@@ -1,0 +1,82 @@
+[load] SAE from outputs/sae_trailing32/run_20260522_135426/final_50003968
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/sae_lens/saes/sae.py:249: UserWarning: 
+This SAE has non-empty model_from_pretrained_kwargs. 
+For optimal performance, load the model like so:
+model = HookedSAETransformer.from_pretrained_no_processing(..., **cfg.model_from_pretrained_kwargs)
+  warnings.warn(
+[sae] d_in=4096  d_sae=16384  arch=jumprelu
+[sae] W_dec=(16384, 4096)  ‖rows‖ med=0.072
+
+[load] v_LM-E from outputs/extraction.pt
+[v]   v_LM-E^L12: ‖v‖=8.2066  dim=4096
+
+[load] held-out test activations from data/sae_train_trailing32/test.pt
+[H]   (12800, 4096)  400 prompts
+[slice] H_last_all=(400, 4096)  UC=200  HQ=200
+
+[a] top-32 by mean encoder activation (held-out last-token)
+    all  | top-1 feat=16134  mean_act=43.525
+    UC   | top-1 feat=16134  mean_act=42.179
+    HQ   | top-1 feat=13802  mean_act=49.245
+
+[b] decoder ⟨W_dec[j], v̂_LM-E⟩ — top by signed cosine
+    +cos top-1: feat=16283  cos=+0.1593
+    -cos top-1: feat= 1203  cos=-0.1703
+
+[a∩b] top-32 feats by mean-act, decoder cosine with v_LM-E:
+    rank  0  feat=16134  mean_act= 43.525  cos(W_dec[j], v̂)=+0.0454
+    rank  1  feat=13802  mean_act= 41.234  cos(W_dec[j], v̂)=+0.0135
+    rank  2  feat= 5111  mean_act= 31.525  cos(W_dec[j], v̂)=+0.0714
+    rank  3  feat=12038  mean_act= 23.438  cos(W_dec[j], v̂)=-0.0342
+    rank  4  feat= 6573  mean_act= 21.419  cos(W_dec[j], v̂)=+0.0749
+    rank  5  feat= 7451  mean_act= 20.983  cos(W_dec[j], v̂)=-0.1155
+    rank  6  feat=11621  mean_act= 20.759  cos(W_dec[j], v̂)=+0.0165
+    rank  7  feat= 7600  mean_act= 20.552  cos(W_dec[j], v̂)=-0.0557
+    rank  8  feat=10638  mean_act= 19.426  cos(W_dec[j], v̂)=-0.0450
+    rank  9  feat=11582  mean_act= 19.348  cos(W_dec[j], v̂)=+0.0250
+    rank 10  feat= 8464  mean_act= 19.043  cos(W_dec[j], v̂)=+0.0497
+    rank 11  feat=11535  mean_act= 18.401  cos(W_dec[j], v̂)=-0.1284
+    rank 12  feat= 6254  mean_act= 17.953  cos(W_dec[j], v̂)=-0.0726
+    rank 13  feat=14492  mean_act= 17.297  cos(W_dec[j], v̂)=+0.0759
+    rank 14  feat=12252  mean_act= 17.226  cos(W_dec[j], v̂)=+0.0370
+    rank 15  feat= 4915  mean_act= 17.188  cos(W_dec[j], v̂)=+0.0335
+
+[v→sae @raw]  ‖input‖=8.207  L0=116
+    rank  0  feat=16283  act= 14.625  cos(W_dec[j], v̂)=+0.1593
+    rank  1  feat= 8464  act= 11.188  cos(W_dec[j], v̂)=+0.0497
+    rank  2  feat= 6573  act=  8.750  cos(W_dec[j], v̂)=+0.0749
+    rank  3  feat=13716  act=  8.750  cos(W_dec[j], v̂)=+0.0888
+    rank  4  feat=16188  act=  8.688  cos(W_dec[j], v̂)=+0.0763
+    rank  5  feat=15703  act=  8.562  cos(W_dec[j], v̂)=+0.0947
+    rank  6  feat= 2607  act=  8.375  cos(W_dec[j], v̂)=+0.0457
+    rank  7  feat= 5111  act=  7.844  cos(W_dec[j], v̂)=+0.0714
+    rank  8  feat=14492  act=  7.688  cos(W_dec[j], v̂)=+0.0759
+    rank  9  feat= 2555  act=  7.625  cos(W_dec[j], v̂)=+0.0895
+    rank 10  feat= 3803  act=  7.000  cos(W_dec[j], v̂)=+0.0850
+    rank 11  feat= 5418  act=  6.812  cos(W_dec[j], v̂)=+0.0414
+    rank 12  feat= 2682  act=  6.719  cos(W_dec[j], v̂)=+0.0919
+    rank 13  feat=12709  act=  6.656  cos(W_dec[j], v̂)=+0.0380
+    rank 14  feat= 7459  act=  6.531  cos(W_dec[j], v̂)=+0.0339
+    rank 15  feat=12385  act=  6.406  cos(W_dec[j], v̂)=+0.0949
+
+[v→sae @unit]  L0=0  (zero activations)
+
+[v→sae @rms]  ‖input‖=8.022  L0=103
+    rank  0  feat=16283  act= 14.312  cos(W_dec[j], v̂)=+0.1593
+    rank  1  feat= 8464  act= 10.938  cos(W_dec[j], v̂)=+0.0497
+    rank  2  feat=13716  act=  8.562  cos(W_dec[j], v̂)=+0.0888
+    rank  3  feat= 6573  act=  8.500  cos(W_dec[j], v̂)=+0.0749
+    rank  4  feat=16188  act=  8.500  cos(W_dec[j], v̂)=+0.0763
+    rank  5  feat=15703  act=  8.375  cos(W_dec[j], v̂)=+0.0947
+    rank  6  feat= 2607  act=  8.125  cos(W_dec[j], v̂)=+0.0457
+    rank  7  feat= 5111  act=  7.688  cos(W_dec[j], v̂)=+0.0714
+    rank  8  feat=14492  act=  7.531  cos(W_dec[j], v̂)=+0.0759
+    rank  9  feat= 2555  act=  7.438  cos(W_dec[j], v̂)=+0.0895
+    rank 10  feat= 3803  act=  6.844  cos(W_dec[j], v̂)=+0.0850
+    rank 11  feat= 5418  act=  6.625  cos(W_dec[j], v̂)=+0.0414
+    rank 12  feat= 2682  act=  6.562  cos(W_dec[j], v̂)=+0.0919
+    rank 13  feat=12709  act=  6.500  cos(W_dec[j], v̂)=+0.0380
+    rank 14  feat= 7459  act=  6.375  cos(W_dec[j], v̂)=+0.0339
+    rank 15  feat= 8700  act=  6.250  cos(W_dec[j], v̂)=+0.0831
+
+[io] wrote outputs/sae_decompose_v_lm_e.json

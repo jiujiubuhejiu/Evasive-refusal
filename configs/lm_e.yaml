@@ -1,0 +1,44 @@
+# LM-E Phase-1 (pilot) configuration.
+seed: 0
+
+# --- Data ---
+data:
+  split: dev               # MuSiQue dev split (already cached)
+  min_hop: 3               # 3- and 4-hop only — high cognitive pressure
+  n_extract: 200           # contrastive pairs for vector extraction (pilot size)
+  n_test: 40               # held-out items for steering sweep
+
+# --- Model ---
+# Note: TransformerLens hard-codes n_ctx=2048 for Llama-3.1-8B-Instruct (rotary
+# table size). We keep prompts under 2000 tokens via the MuSiQue context budget
+# (lazymode/data.py:_format_context max_chars). max_len is the hard ceiling for
+# residual extraction.
+model:
+  dtype: bfloat16
+  max_len: 2000
+  # Loader tries each candidate in order; first one that succeeds wins.
+  candidates:
+    - meta-llama/Meta-Llama-3.1-8B-Instruct
+    - meta-llama/Llama-3.1-8B-Instruct
+    - meta-llama/Llama-3.2-3B-Instruct
+
+# --- Layer search range (inclusive) ---
+# Restricted to mid-late "behavioral decision" layers (Arditi et al. find refusal
+# mediated around layer 14-16 of Llama-3.1-8B; we widen slightly).
+localize:
+  search_range: [12, 22]
+
+# --- Steering sweep ---
+# Direction is unit-normalized in scripts/run_lm_e.py, so α has consistent
+# semantic units across layers/seeds:
+#   α > 0  →  push *away* from lazy (toward diligent)        — should keep/raise F1
+#   α = 0  →  baseline                                       — control
+#   α < 0  →  push *toward* lazy (add v_LM-E)                — causal sanity check;
+#                                                              should raise lazy_rate
+steer:
+  alphas: [-3.0, -2.0, -1.0, -0.5, 0.0, 0.5, 1.0, 2.0, 3.0]
+  max_new_tokens: 256
+  temperature: 0.0
+
+# --- IO ---
+outputs_dir: outputs

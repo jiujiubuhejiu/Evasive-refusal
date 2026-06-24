@@ -1,0 +1,25 @@
+[tok] loading tokenizer meta-llama/Llama-3.1-8B-Instruct ...
+[data] streaming HuggingFaceH4/ultrachat_200k :: train_sft ...
+[plan] target N=30000 dialogues, seq_len=1024, min_tokens=64
+[prog] kept=2000/30000 tokens=1,766,703 elapsed=7.7s
+[prog] kept=4000/30000 tokens=3,551,837 elapsed=14.0s
+[prog] kept=6000/30000 tokens=5,335,585 elapsed=20.2s
+[prog] kept=8000/30000 tokens=7,122,570 elapsed=26.5s
+[prog] kept=10000/30000 tokens=8,903,276 elapsed=32.8s
+[prog] kept=12000/30000 tokens=10,688,933 elapsed=39.2s
+[prog] kept=14000/30000 tokens=12,473,635 elapsed=45.5s
+[prog] kept=16000/30000 tokens=14,263,904 elapsed=51.7s
+[prog] kept=18000/30000 tokens=16,054,445 elapsed=58.1s
+[prog] kept=20000/30000 tokens=17,832,849 elapsed=64.9s
+[prog] kept=22000/30000 tokens=19,631,809 elapsed=71.6s
+[prog] kept=24000/30000 tokens=21,410,926 elapsed=78.1s
+[prog] kept=26000/30000 tokens=23,213,628 elapsed=84.6s
+[prog] kept=28000/30000 tokens=24,997,973 elapsed=91.4s
+[prog] kept=30000/30000 tokens=26,783,189 elapsed=98.2s
+
+[done] streaming: kept=30000 tokens=26,783,189 elapsed=98.2s
+[done] skipped: empty=0 short=0 err=0
+[io] building HF dataset and saving to data/sae_train_ultrachat_llama31 ...
+Saving the dataset (0/1 shards):   0%|          | 0/30000 [00:00<?, ? examples/s]Saving the dataset (0/1 shards):   3%|▎         | 1000/30000 [00:00<00:06, 4217.01 examples/s]Saving the dataset (0/1 shards):   7%|▋         | 2000/30000 [00:00<00:07, 3961.13 examples/s]Saving the dataset (0/1 shards):  10%|█         | 3000/30000 [00:00<00:06, 4135.32 examples/s]Saving the dataset (0/1 shards):  13%|█▎        | 4000/30000 [00:00<00:06, 4194.97 examples/s]Saving the dataset (0/1 shards):  17%|█▋        | 5000/30000 [00:01<00:06, 4003.93 examples/s]Saving the dataset (0/1 shards):  20%|██        | 6000/30000 [00:01<00:05, 4092.97 examples/s]Saving the dataset (0/1 shards):  23%|██▎       | 7000/30000 [00:01<00:05, 4045.17 examples/s]Saving the dataset (0/1 shards):  27%|██▋       | 8000/30000 [00:01<00:05, 4027.02 examples/s]Saving the dataset (0/1 shards):  30%|███       | 9000/30000 [00:02<00:05, 3943.06 examples/s]Saving the dataset (0/1 shards):  33%|███▎      | 10000/30000 [00:02<00:04, 4100.13 examples/s]Saving the dataset (0/1 shards):  37%|███▋      | 11000/30000 [00:02<00:04, 4391.30 examples/s]Saving the dataset (0/1 shards):  40%|████      | 12000/30000 [00:02<00:04, 4471.80 examples/s]Saving the dataset (0/1 shards):  43%|████▎     | 13000/30000 [00:03<00:03, 4507.17 examples/s]Saving the dataset (0/1 shards):  47%|████▋     | 14000/30000 [00:03<00:03, 4527.74 examples/s]Saving the dataset (0/1 shards):  50%|█████     | 15000/30000 [00:03<00:03, 4682.68 examples/s]Saving the dataset (0/1 shards):  53%|█████▎    | 16000/30000 [00:03<00:02, 4734.00 examples/s]Saving the dataset (0/1 shards):  57%|█████▋    | 17000/30000 [00:03<00:02, 4706.71 examples/s]Saving the dataset (0/1 shards):  60%|██████    | 18000/30000 [00:04<00:02, 4653.79 examples/s]Saving the dataset (0/1 shards):  63%|██████▎   | 19000/30000 [00:04<00:02, 4648.72 examples/s]Saving the dataset (0/1 shards):  67%|██████▋   | 20000/30000 [00:04<00:02, 4642.39 examples/s]Saving the dataset (0/1 shards):  70%|███████   | 21000/30000 [00:04<00:01, 4619.56 examples/s]Saving the dataset (0/1 shards):  73%|███████▎  | 22000/30000 [00:05<00:01, 4582.41 examples/s]Saving the dataset (0/1 shards):  77%|███████▋  | 23000/30000 [00:05<00:01, 4571.37 examples/s]Saving the dataset (0/1 shards):  80%|████████  | 24000/30000 [00:05<00:01, 4584.92 examples/s]Saving the dataset (0/1 shards):  83%|████████▎ | 25000/30000 [00:05<00:01, 4557.55 examples/s]Saving the dataset (0/1 shards):  87%|████████▋ | 26000/30000 [00:05<00:00, 4532.38 examples/s]Saving the dataset (0/1 shards):  90%|█████████ | 27000/30000 [00:06<00:00, 4510.23 examples/s]Saving the dataset (0/1 shards):  93%|█████████▎| 28000/30000 [00:06<00:00, 4496.20 examples/s]Saving the dataset (0/1 shards):  97%|█████████▋| 29000/30000 [00:06<00:00, 4503.60 examples/s]Saving the dataset (0/1 shards): 100%|██████████| 30000/30000 [00:06<00:00, 4427.76 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 30000/30000 [00:06<00:00, 4427.76 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 30000/30000 [00:06<00:00, 4412.34 examples/s]
+[io] saved 30000 rows, mean_seq_len=892.8 tokens
+[io] total budget ≈ 26,783,189 tokens (SAE training typically uses 50M–200M; bump --n-dialogues if needed)

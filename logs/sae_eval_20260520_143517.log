@@ -1,0 +1,52 @@
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/sae_lens/saes/sae.py:249: UserWarning: 
+This SAE has non-empty model_from_pretrained_kwargs. 
+For optimal performance, load the model like so:
+model = HookedSAETransformer.from_pretrained_no_processing(..., **cfg.model_from_pretrained_kwargs)
+  warnings.warn(
+[sae] hook recorded in SAE: blocks.12.hook_resid_post
+[sae] d_in=4096, d_sae=32768
+[model] loading Llama-3.1-8B-Instruct ...
+[model] trying meta-llama/Meta-Llama-3.1-8B-Instruct ... (n_ctx=2048)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  6.62it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  6.59it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  6.55it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  6.53it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  6.54it/s]
+[model] failed meta-llama/Meta-Llama-3.1-8B-Instruct: ValueError: meta-llama/Meta-Llama-3.1-8B-Instruct not found. Valid official model names (excl aliases): ['gpt2', 'gpt2-medium', 'gpt2-large', 'gpt2-xl', 'distilgpt2', 'facebook/opt-125m', 'facebook/opt-1.3b', 'fa
+[model] trying meta-llama/Llama-3.1-8B-Instruct ... (n_ctx=2048)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  6.37it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  6.32it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  5.98it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  6.19it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  6.18it/s]
+Loaded pretrained model meta-llama/Llama-3.1-8B-Instruct into HookedTransformer
+[model] loaded: meta-llama/Llama-3.1-8B-Instruct  (n_layers=32, d_model=4096)
+[model] loaded in 31.8s
+[data] HotpotQA bridge+hard, N=200, seed=7 (held-out)
+collect L12 act:   0%|          | 0/200 [00:00<?, ?it/s]collect L12 act:   0%|          | 0/200 [00:00<?, ?it/s]
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/sae_instruct_l12_eval.py", line 273, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/sae_instruct_l12_eval.py", line 132, in main
+    H = collect_l12_activations(lm, items, hook_name, max_prompt_tok)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/sae_instruct_l12_eval.py", line 93, in collect_l12_activations
+    lm.model.run_with_hooks(tok_t, return_type=None,
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformer_lens/hook_points.py", line 456, in run_with_hooks
+    return hooked_model.forward(*model_args, **model_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformer_lens/HookedTransformer.py", line 612, in forward
+    residual = block(
+               ^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformer_lens/components/transformer_block.py", line 187, in forward
+    resid_post = self.hook_resid_post(resid_mid + mlp_out)  # [batch, pos, d_model]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1616, in _call_impl
+    hook_result = hook(self, args, result)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformer_lens/hook_points.py", line 109, in full_hook
+    return hook(module_output, hook=self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: collect_l12_activations.<locals>.hook() got an unexpected keyword argument 'hook'

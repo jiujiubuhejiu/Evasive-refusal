@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/sae_instruct_l12_eval.py", line 273, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/sae_instruct_l12_eval.py", line 110, in main
+    sae = SAE.load_from_disk(args.sae_path)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/sae_lens/saes/sae.py", line 558, in load_from_disk
+    sae_cfg = sae_config_cls.from_dict(cfg_dict)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/sae_lens/saes/sae.py", line 177, in from_dict
+    cfg_class = get_sae_class(config_dict["architecture"])[1]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/sae_lens/registry.py", line 43, in get_sae_class
+    return SAE_CLASS_REGISTRY[architecture]
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'batchtopk'

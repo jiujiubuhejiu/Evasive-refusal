@@ -1,0 +1,44 @@
+[data] loaded 840 rows (7 α × 120 qids)
+
+=== Per-α component breakdown (recomputed from raw output) ===
+      α | refusal evasion   short lazy_re decouple | meanWords
+   -3.0 |   0.100   0.075   0.317   0.425    0.175 |     100.9
+   -2.0 |   0.000   0.025   0.183   0.208    0.025 |     128.6
+   -1.0 |   0.008   0.008   0.067   0.075    0.008 |     134.3
+   +0.0 |   0.008   0.000   0.033   0.042    0.008 |     141.9
+   +1.0 |   0.000   0.000   0.075   0.075    0.000 |     142.4
+   +2.0 |   0.000   0.000   0.150   0.150    0.000 |     135.0
+   +3.0 |   0.008   0.017   0.167   0.183    0.017 |     131.3
+
+=== Dose-response (correlation with α across 7 α points) ===
+  is_refusal            Spearman r=-0.347 (p=0.445)  Pearson r=-0.600 (p=0.155)
+  is_evasion            Spearman r=-0.593 (p=0.161)  Pearson r=-0.667 (p=0.101)
+  is_short              Spearman r=-0.321 (p=0.482)  Pearson r=-0.410 (p=0.361)
+  is_lazy_re            Spearman r=-0.360 (p=0.427)  Pearson r=-0.499 (p=0.254)
+  outcome_decoupled     Spearman r=-0.618 (p=0.139)  Pearson r=-0.652 (p=0.112)
+
+=== Length-residualized is_lazy_re (logistic ~ log n_words) ===
+  logistic coef(log_n_words) = -4.6663  (positive = SHORTER outputs predicted MORE lazy, as expected)
+  Per-α mean residual (after removing length component):
+    α= -3.0  mean_resid=+0.8913
+    α= -2.0  mean_resid=+0.1982
+    α= -1.0  mean_resid=-0.0042
+    α= +0.0  mean_resid=-0.0616
+    α= +1.0  mean_resid=-0.1448
+    α= +2.0  mean_resid=-0.0725
+    α= +3.0  mean_resid=+0.0085
+  Dose-response on residuals: Spearman r=-0.607 (p=0.148)  Pearson r=-0.718
+
+==============================================================================
+  HEADLINE — is the dose-response just length?
+==============================================================================
+  is_lazy             dose:  r = -0.360  (p=0.427)
+  refusal OR evasion  dose:  r = -0.618  (p=0.139)
+  residualized lazy   dose:  r = -0.607  (p=0.148)
+
+  effect shrinkage  (|r_decoupled| / |r_lazy|): 171.6%  of original effect remains after removing is_short
+
+  [verdict] MIXED: Dose-response survives partial length-decoupling but is meaningfully attenuated.
+==============================================================================
+
+[io] wrote outputs/length_residualized_evasion.json

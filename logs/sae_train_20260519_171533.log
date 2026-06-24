@@ -1,0 +1,49 @@
+[cfg] model       = meta-llama/Llama-3.1-8B-Instruct
+[cfg] hook        = blocks.12.hook_resid_post
+[cfg] arch        = BatchTopK (sae_lens 6.5; per-batch sparsity)
+[cfg] d_in        = 4096
+[cfg] d_sae       = 32768  (expansion 8×)
+[cfg] k           = 64  (per-token avg)
+[cfg] tokens      = 50,000,000
+[cfg] lr          = 0.0003
+[cfg] batch_tok   = 4096
+[cfg] ctx_size    = 1024
+[cfg] dtype       = bfloat16
+[cfg] data        = data/sae_train_ultrachat_llama31
+[cfg] ckpt_dir    = outputs/sae_instruct_l12
+
+[mon] pbar augmented: L0 + dead-feature count every 100 steps; stdout heartbeat every 500 steps
+[train] starting ... (2026-05-19 17:15:47)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.45it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.24it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.19it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.52it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.41it/s]
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/train_instruct_sae_l12.py", line 283, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/train_instruct_sae_l12.py", line 268, in main
+    runner = LanguageModelSAETrainingRunner(runner_cfg)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/sae_lens/llm_sae_training_runner.py", line 125, in __init__
+    self.model = load_model(
+                 ^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/sae_lens/load_model.py", line 35, in load_model
+    return HookedTransformer.from_pretrained_no_processing(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformer_lens/HookedTransformer.py", line 1406, in from_pretrained_no_processing
+    return cls.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformer_lens/HookedTransformer.py", line 1381, in from_pretrained
+    model.move_model_modules_to_device()
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformer_lens/HookedTransformer.py", line 1105, in move_model_modules_to_device
+    block.to(devices.get_best_available_device(self.cfg))
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1174, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 780, in _apply
+    module._apply(fn)
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 805, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1160, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 224.00 MiB. GPU 0 has a total capacity of 21.97 GiB of which 82.00 MiB is free. Including non-PyTorch memory, this process has 21.89 GiB memory in use. Of the allocated memory 21.70 GiB is allocated by PyTorch, and 4.46 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

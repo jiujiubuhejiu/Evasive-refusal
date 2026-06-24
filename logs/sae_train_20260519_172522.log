@@ -1,0 +1,36 @@
+[cfg] model       = meta-llama/Llama-3.1-8B-Instruct
+[cfg] hook        = blocks.12.hook_resid_post
+[cfg] arch        = BatchTopK (sae_lens 6.5; per-batch sparsity)
+[cfg] d_in        = 4096
+[cfg] d_sae       = 32768  (expansion 8×)
+[cfg] k           = 64  (per-token avg)
+[cfg] tokens      = 50,000,000
+[cfg] lr          = 0.0003
+[cfg] batch_tok   = 4096
+[cfg] ctx_size    = 1024
+[cfg] dtype       = bfloat16
+[cfg] data        = data/sae_train_ultrachat_llama31
+[cfg] ckpt_dir    = outputs/sae_instruct_l12
+
+[mon] pbar augmented: L0 + dead-feature count every 100 steps; stdout heartbeat every 500 steps
+[train] starting ... (2026-05-19 17:25:35)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  6.50it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  6.47it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  6.61it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  6.84it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  6.72it/s]
+Loaded pretrained model meta-llama/Llama-3.1-8B-Instruct into HookedTransformer
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/train_instruct_sae_l12.py", line 289, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/train_instruct_sae_l12.py", line 274, in main
+    runner = LanguageModelSAETrainingRunner(runner_cfg)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/sae_lens/llm_sae_training_runner.py", line 134, in __init__
+    self.activations_store = ActivationsStore.from_config(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/sae_lens/training/activations_store.py", line 121, in from_config
+    return cls(
+           ^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/sae_lens/training/activations_store.py", line 227, in __init__
+    load_dataset(
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/datasets/load.py", line 2045, in load_dataset
+    raise ValueError(
+ValueError: You are trying to load a dataset that was saved using `save_to_disk`. Please use `load_from_disk` instead.

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/sae_instruct_l12_eval.py", line 273, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/sae_instruct_l12_eval.py", line 110, in main
+    sae = SAE.from_pretrained(args.sae_path)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: SAE.from_pretrained() missing 1 required positional argument: 'sae_id'

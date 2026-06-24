@@ -1,0 +1,40 @@
+[cfg] model       = meta-llama/Llama-3.1-8B-Instruct
+[cfg] hook        = blocks.12.hook_resid_post
+[cfg] arch        = BatchTopK (sae_lens 6.5; per-batch sparsity)
+[cfg] d_in        = 4096
+[cfg] d_sae       = 32768  (expansion 8×)
+[cfg] k           = 64  (per-token avg)
+[cfg] tokens      = 50,000,000
+[cfg] lr          = 0.0003
+[cfg] batch_tok   = 4096
+[cfg] ctx_size    = 1024
+[cfg] dtype       = bfloat16
+[cfg] data        = data/sae_train_ultrachat_llama31
+[cfg] ckpt_dir    = outputs/sae_instruct_l12
+
+[mon] pbar augmented: L0 + dead-feature count every 100 steps; stdout heartbeat every 500 steps
+[data] load_from_disk(data/sae_train_ultrachat_llama31) ...
+[data] loaded 30,000 rows; first row n_tokens=937
+[train] starting ... (2026-05-19 17:27:50)
+You just passed in a dataset which will override the one specified in your configuration: data/sae_train_ultrachat_llama31. As a consequence this run will not be reproducible via configuration alone.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  6.23it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  6.38it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  6.45it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  6.55it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  6.48it/s]
+Loaded pretrained model meta-llama/Llama-3.1-8B-Instruct into HookedTransformer
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/sae_lens/training/activations_store.py:242: UserWarning: The training dataset contains fewer samples (30000) than the number of samples required by your training configuration (50000000). This will result in multiple training epochs and some samples being used more than once.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/train_instruct_sae_l12.py", line 300, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/train_instruct_sae_l12.py", line 285, in main
+    runner = LanguageModelSAETrainingRunner(runner_cfg, override_dataset=dataset_obj)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/sae_lens/llm_sae_training_runner.py", line 134, in __init__
+    self.activations_store = ActivationsStore.from_config(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/sae_lens/training/activations_store.py", line 121, in from_config
+    return cls(
+           ^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/sae_lens/training/activations_store.py", line 294, in __init__
+    raise ValueError(
+ValueError: pretokenized dataset has context_size 937, but the provided context_size is 1024.
+                    The context_size 937 is expected to be larger than or equal to the provided context size 1024.

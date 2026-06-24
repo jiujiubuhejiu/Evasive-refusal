@@ -1,0 +1,57 @@
+[load] activations from outputs/intrinsic_dim/activations.pt
+[acti] trigger=(32, 400, 4096)  normal=(32, 12000, 4096)  cfg={'seed': 0, 'n_extract': 200, 'max_len': 2000, 'K_NORMAL': 30, 'N_SKIP_LEAD': 16, 'N_SKIP_TAIL': 32, 'SEED_NORMAL': 1337, 'n_layers': 32, 'd_model': 4096, 'model': 'meta-llama/Meta-Llama-3.1-8B-Instruct'}
+[load] v_LM-E from outputs/extraction.pt
+[v_LM-E] L12 ‖v‖=8.207
+[load] v_refusal from outputs/extraction_refusal.pt
+[v_refusal] L12 ‖v‖=6.799
+
+=== A. PR(N) convergence at L12 ===
+[A] trigger PR: N=50:1.3±0.0 N=100:1.3±0.0 N=200:1.3±0.0 N=400:1.3±0.0
+[A] normal  PR: N=50:39.4 N=100:66.9 N=200:102.5 N=400:140.2 N=800:168.8 N=1600:192.8 N=3200:204.1 N=6400:211.3 N=12000:215.1
+[A] trigger ER: N=50:2.1 N=100:2.3 N=200:2.5 N=400:2.6
+[A] elapsed 80.9s
+
+=== B. Cross-layer PR / EffRank @ N=400 ===
+  L 0  trig PR=   1.1 ER=   1.4  norm PR= 121.3 ER= 210.4  ratio=112.57x
+  L 1  trig PR=   1.1 ER=   1.3  norm PR= 157.5 ER= 247.4  ratio=148.92x
+  L 2  trig PR=   1.1 ER=   1.3  norm PR= 166.2 ER= 258.2  ratio=157.81x
+  L 3  trig PR=   1.0 ER=   1.2  norm PR= 174.7 ER= 268.1  ratio=166.83x
+  L 4  trig PR=   1.1 ER=   1.3  norm PR= 179.8 ER= 272.3  ratio=170.63x
+  L 5  trig PR=   1.1 ER=   1.3  norm PR= 167.1 ER= 265.8  ratio=156.77x
+  L 6  trig PR=   1.1 ER=   1.3  norm PR= 167.3 ER= 264.8  ratio=158.34x
+  L 7  trig PR=   1.1 ER=   1.4  norm PR= 167.9 ER= 265.5  ratio=156.09x
+  L 8  trig PR=   1.1 ER=   1.5  norm PR= 166.6 ER= 265.0  ratio=152.64x
+  L 9  trig PR=   1.1 ER=   1.6  norm PR= 158.2 ER= 258.1  ratio=140.24x
+  L10  trig PR=   1.2 ER=   1.9  norm PR= 161.8 ER= 261.4  ratio=136.73x
+  L11  trig PR=   1.2 ER=   2.2  norm PR= 152.5 ER= 257.2  ratio=122.96x
+  L12  trig PR=   1.3 ER=   2.6  norm PR= 140.4 ER= 242.6  ratio=107.67x <<<
+  L13  trig PR=   1.5 ER=   3.5  norm PR= 137.4 ER= 239.2  ratio=94.18x
+  L14  trig PR=   1.5 ER=   4.1  norm PR= 144.9 ER= 245.8  ratio=93.51x
+  L15  trig PR=   1.7 ER=   4.8  norm PR= 135.5 ER= 240.0  ratio=81.83x
+  L16  trig PR=   1.6 ER=   4.2  norm PR= 141.3 ER= 248.1  ratio=90.91x
+  L17  trig PR=   1.7 ER=   5.3  norm PR= 142.1 ER= 248.7  ratio=82.34x
+  L18  trig PR=   1.9 ER=   6.0  norm PR= 144.5 ER= 253.9  ratio=78.00x
+  L19  trig PR=   1.8 ER=   5.6  norm PR= 141.1 ER= 256.8  ratio=78.83x
+  L20  trig PR=   1.9 ER=   6.4  norm PR= 145.7 ER= 262.0  ratio=76.58x
+  L21  trig PR=   2.0 ER=   6.7  norm PR= 136.2 ER= 254.8  ratio=69.82x
+  L22  trig PR=   2.0 ER=   7.3  norm PR= 128.8 ER= 254.9  ratio=63.10x
+  L23  trig PR=   2.1 ER=   7.7  norm PR= 118.5 ER= 252.4  ratio=56.76x
+  L24  trig PR=   2.3 ER=   9.8  norm PR= 119.2 ER= 255.1  ratio=51.03x
+  L25  trig PR=   2.5 ER=  11.3  norm PR= 126.6 ER= 259.3  ratio=50.36x
+  L26  trig PR=   2.5 ER=  11.2  norm PR= 118.6 ER= 258.4  ratio=47.70x
+  L27  trig PR=   2.9 ER=  15.0  norm PR= 129.1 ER= 264.0  ratio=44.11x
+  L28  trig PR=   2.9 ER=  15.1  norm PR= 130.4 ER= 265.7  ratio=44.49x
+  L29  trig PR=   2.9 ER=  15.3  norm PR= 144.8 ER= 268.7  ratio=49.21x
+  L30  trig PR=   3.1 ER=  16.8  norm PR= 131.2 ER= 258.8  ratio=42.36x
+  L31  trig PR=   2.7 ER=  11.6  norm PR=  45.0 ER= 147.9  ratio=16.98x
+[B] elapsed 1.4s
+
+=== C. PC projection on L12 trigger basis ===
+[C] using PR_trigger(L12)=1.3  => tail boundary PC index = 1
+  v_LM_E       eff_PC_idx=    0.0  cum50_PC=   0  tail≥PR=0.000
+  v_refusal    eff_PC_idx=  126.3  cum50_PC=  89  tail≥PR=0.845
+  null(64) eff_PC_idx=  200.6±8.4  cum50_PC=202.1±13.4  tail≥PR=0.997±0.004
+[C] elapsed 0.1s
+
+[io] wrote outputs/intrinsic_dim/dim_metrics.json
+[io] wrote outputs/intrinsic_dim/dim_metrics.npz

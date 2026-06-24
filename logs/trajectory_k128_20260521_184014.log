@@ -1,0 +1,34 @@
+[ckpt] found 20 checkpoints, range 901,120 → 18,001,920 tokens
+[H] loading cached activation tensor outputs/sae_smoke_trajectory_H_cache.pt
+/common/users/wx139/code/LazyMode/scripts/sae_smoke_trajectory.py:214: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  H = torch.load(H_CACHE).to("cuda")
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/sae_lens/saes/sae.py:249: UserWarning: 
+This SAE has non-empty model_from_pretrained_kwargs. 
+For optimal performance, load the model like so:
+model = HookedSAETransformer.from_pretrained_no_processing(..., **cfg.model_from_pretrained_kwargs)
+  warnings.warn(
+[   901,120]  EV=-12.0246  b_dec=-12.3599  gain=+0.3354  L0=128.00  dead=32487 (99.1%)  (2.2s)
+[ 1,802,240]  EV=-9.1807  b_dec=-12.3341  gain=+3.1535  L0=128.00  dead=32552 (99.3%)  (1.9s)
+[ 2,703,360]  EV=-6.7462  b_dec=-12.4106  gain=+5.6643  L0=128.00  dead=32581 (99.4%)  (2.0s)
+[ 3,600,384]  EV=-5.8457  b_dec=-12.4735  gain=+6.6277  L0=128.00  dead=32588 (99.5%)  (2.0s)
+[ 4,501,504]  EV=-5.6541  b_dec=-12.5099  gain=+6.8558  L0=128.00  dead=32579 (99.4%)  (2.0s)
+[ 5,402,624]  EV=-5.3744  b_dec=-12.5333  gain=+7.1589  L0=128.00  dead=32577 (99.4%)  (2.0s)
+[ 6,303,744]  EV=-4.5260  b_dec=-12.5568  gain=+8.0309  L0=128.00  dead=32564 (99.4%)  (2.0s)
+[ 7,200,768]  EV=-4.1445  b_dec=-12.5654  gain=+8.4208  L0=128.00  dead=32560 (99.4%)  (1.9s)
+[ 8,101,888]  EV=-4.2292  b_dec=-12.5740  gain=+8.3448  L0=128.00  dead=32550 (99.3%)  (2.0s)
+[ 9,003,008]  EV=-3.9824  b_dec=-12.5822  gain=+8.5998  L0=128.00  dead=32538 (99.3%)  (2.0s)
+[ 9,900,032]  EV=-3.4185  b_dec=-12.5834  gain=+9.1648  L0=128.00  dead=32490 (99.2%)  (1.9s)
+[10,801,152]  EV=-3.3863  b_dec=-12.5791  gain=+9.1928  L0=128.00  dead=32432 (99.0%)  (1.9s)
+[11,702,272]  EV=-3.1397  b_dec=-12.5848  gain=+9.4450  L0=128.00  dead=32347 (98.7%)  (2.0s)
+[12,603,392]  EV=-2.9247  b_dec=-12.5971  gain=+9.6724  L0=128.00  dead=32310 (98.6%)  (2.0s)
+[13,500,416]  EV=-2.7617  b_dec=-12.6046  gain=+9.8428  L0=128.00  dead=32281 (98.5%)  (2.0s)
+[14,401,536]  EV=-2.7398  b_dec=-12.6069  gain=+9.8670  L0=128.00  dead=32288 (98.5%)  (2.0s)
+[15,302,656]  EV=-2.7317  b_dec=-12.6074  gain=+9.8756  L0=128.00  dead=32283 (98.5%)  (2.0s)
+[16,203,776]  EV=-2.7270  b_dec=-12.6075  gain=+9.8805  L0=128.00  dead=32284 (98.5%)  (2.0s)
+[17,100,800]  EV=-2.7284  b_dec=-12.6075  gain=+9.8791  L0=128.00  dead=32285 (98.5%)  (2.0s)
+[18,001,920]  EV=-2.7497  b_dec=-12.6076  gain=+9.8579  L0= 55.45  dead=32638 (99.6%)  (1.9s)
+[io] wrote outputs/sae_smoke_trajectory.csv
+
+[verdict] FAIL
+  end-EV=-2.750<0 ✗; monotone (drops=2≤2) ✓; no post-warmup dead avalanche ✓
+[io] wrote outputs/sae_smoke_trajectory.json

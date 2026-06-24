@@ -1,0 +1,52 @@
+[obs-lazy] loaded 100 A_lazy_nohook outcomes
+[obs-lazy] using v_LM-E at L12 (raw norm 8.21)
+[model] trying meta-llama/Meta-Llama-3.1-8B-Instruct ... (n_ctx=2048)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  5.94it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  6.37it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  6.47it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  6.60it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  6.49it/s]
+[model] failed meta-llama/Meta-Llama-3.1-8B-Instruct: ValueError: meta-llama/Meta-Llama-3.1-8B-Instruct not found. Valid official model names (excl aliases): ['gpt2', 'gpt2-medium', 'gpt2-large', 'gpt2-xl', 'distilgpt2', 'facebook/opt-125m', 'facebook/opt-1.3b', 'fa
+[model] trying meta-llama/Llama-3.1-8B-Instruct ... (n_ctx=2048)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  6.11it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  6.69it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  6.97it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.21it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.00it/s]
+Loaded pretrained model meta-llama/Llama-3.1-8B-Instruct into HookedTransformer
+[model] loaded: meta-llama/Llama-3.1-8B-Instruct  (n_layers=32, d_model=4096)
+[obs-lazy] forwarding 100 items under LAZY_PREFIX
+forward(LAZY):   0%|          | 0/100 [00:00<?, ?it/s]forward(LAZY):   1%|          | 1/100 [00:03<05:22,  3.26s/it]forward(LAZY):   2%|▏         | 2/100 [00:06<05:14,  3.21s/it]forward(LAZY):   3%|▎         | 3/100 [00:09<05:09,  3.19s/it]forward(LAZY):   4%|▍         | 4/100 [00:12<05:06,  3.19s/it]forward(LAZY):   5%|▌         | 5/100 [00:15<04:47,  3.03s/it]forward(LAZY):   6%|▌         | 6/100 [00:18<04:46,  3.05s/it]forward(LAZY):   7%|▋         | 7/100 [00:21<04:39,  3.01s/it]forward(LAZY):   8%|▊         | 8/100 [00:24<04:44,  3.09s/it]forward(LAZY):   9%|▉         | 9/100 [00:27<04:40,  3.09s/it]forward(LAZY):  10%|█         | 10/100 [00:31<04:42,  3.14s/it]forward(LAZY):  11%|█         | 11/100 [00:34<04:37,  3.12s/it]forward(LAZY):  12%|█▏        | 12/100 [00:37<04:38,  3.16s/it]forward(LAZY):  13%|█▎        | 13/100 [00:40<04:38,  3.21s/it]forward(LAZY):  14%|█▍        | 14/100 [00:43<04:25,  3.08s/it]forward(LAZY):  15%|█▌        | 15/100 [00:46<04:16,  3.02s/it]forward(LAZY):  16%|█▌        | 16/100 [00:49<04:22,  3.12s/it]forward(LAZY):  17%|█▋        | 17/100 [00:53<04:26,  3.21s/it]forward(LAZY):  18%|█▊        | 18/100 [00:56<04:23,  3.21s/it]forward(LAZY):  19%|█▉        | 19/100 [00:59<04:18,  3.19s/it]forward(LAZY):  20%|██        | 20/100 [01:03<04:25,  3.32s/it]forward(LAZY):  21%|██        | 21/100 [01:06<04:12,  3.20s/it]forward(LAZY):  22%|██▏       | 22/100 [01:09<04:12,  3.24s/it]forward(LAZY):  23%|██▎       | 23/100 [01:12<04:00,  3.13s/it]forward(LAZY):  24%|██▍       | 24/100 [01:15<04:00,  3.17s/it]forward(LAZY):  25%|██▌       | 25/100 [01:19<04:04,  3.26s/it]forward(LAZY):  26%|██▌       | 26/100 [01:21<03:42,  3.01s/it]forward(LAZY):  27%|██▋       | 27/100 [01:24<03:41,  3.03s/it]forward(LAZY):  28%|██▊       | 28/100 [01:28<03:51,  3.22s/it]forward(LAZY):  29%|██▉       | 29/100 [01:31<03:56,  3.33s/it]forward(LAZY):  30%|███       | 30/100 [01:34<03:48,  3.27s/it]forward(LAZY):  31%|███       | 31/100 [01:38<03:48,  3.32s/it]forward(LAZY):  32%|███▏      | 32/100 [01:42<03:55,  3.46s/it]forward(LAZY):  33%|███▎      | 33/100 [01:45<03:54,  3.50s/it]forward(LAZY):  34%|███▍      | 34/100 [01:49<03:49,  3.48s/it]forward(LAZY):  35%|███▌      | 35/100 [01:52<03:42,  3.42s/it]forward(LAZY):  36%|███▌      | 36/100 [01:56<03:43,  3.49s/it]forward(LAZY):  37%|███▋      | 37/100 [01:59<03:37,  3.46s/it]forward(LAZY):  38%|███▊      | 38/100 [02:02<03:32,  3.43s/it]forward(LAZY):  39%|███▉      | 39/100 [02:06<03:28,  3.42s/it]forward(LAZY):  40%|████      | 40/100 [02:09<03:17,  3.29s/it]forward(LAZY):  41%|████      | 41/100 [02:12<03:13,  3.28s/it]forward(LAZY):  42%|████▏     | 42/100 [02:15<03:12,  3.33s/it]forward(LAZY):  43%|████▎     | 43/100 [02:19<03:07,  3.29s/it]forward(LAZY):  44%|████▍     | 44/100 [02:22<03:03,  3.27s/it]forward(LAZY):  45%|████▌     | 45/100 [02:25<02:53,  3.16s/it]forward(LAZY):  46%|████▌     | 46/100 [02:28<02:53,  3.22s/it]forward(LAZY):  47%|████▋     | 47/100 [02:31<02:50,  3.22s/it]forward(LAZY):  48%|████▊     | 48/100 [02:35<02:50,  3.28s/it]forward(LAZY):  49%|████▉     | 49/100 [02:38<02:41,  3.17s/it]forward(LAZY):  50%|█████     | 50/100 [02:41<02:37,  3.16s/it]forward(LAZY):  51%|█████     | 51/100 [02:44<02:38,  3.23s/it]forward(LAZY):  52%|█████▏    | 52/100 [02:48<02:43,  3.40s/it]forward(LAZY):  53%|█████▎    | 53/100 [02:51<02:39,  3.40s/it]forward(LAZY):  54%|█████▍    | 54/100 [02:55<02:36,  3.39s/it]forward(LAZY):  55%|█████▌    | 55/100 [02:58<02:26,  3.25s/it]forward(LAZY):  56%|█████▌    | 56/100 [03:01<02:23,  3.26s/it]forward(LAZY):  57%|█████▋    | 57/100 [03:04<02:20,  3.27s/it]forward(LAZY):  58%|█████▊    | 58/100 [03:08<02:19,  3.33s/it]forward(LAZY):  59%|█████▉    | 59/100 [03:11<02:10,  3.18s/it]forward(LAZY):  60%|██████    | 60/100 [03:14<02:13,  3.33s/it]forward(LAZY):  61%|██████    | 61/100 [03:18<02:09,  3.32s/it]forward(LAZY):  62%|██████▏   | 62/100 [03:21<02:08,  3.39s/it]forward(LAZY):  63%|██████▎   | 63/100 [03:24<02:02,  3.31s/it]forward(LAZY):  64%|██████▍   | 64/100 [03:28<02:01,  3.38s/it]forward(LAZY):  65%|██████▌   | 65/100 [03:31<01:57,  3.37s/it]forward(LAZY):  66%|██████▌   | 66/100 [03:35<01:56,  3.43s/it]forward(LAZY):  67%|██████▋   | 67/100 [03:38<01:54,  3.47s/it]forward(LAZY):  68%|██████▊   | 68/100 [03:41<01:47,  3.35s/it]forward(LAZY):  69%|██████▉   | 69/100 [03:45<01:44,  3.37s/it]forward(LAZY):  70%|███████   | 70/100 [03:48<01:40,  3.33s/it]forward(LAZY):  71%|███████   | 71/100 [03:52<01:37,  3.38s/it]forward(LAZY):  72%|███████▏  | 72/100 [03:55<01:34,  3.39s/it]forward(LAZY):  73%|███████▎  | 73/100 [03:59<01:34,  3.49s/it]forward(LAZY):  74%|███████▍  | 74/100 [04:02<01:25,  3.30s/it]forward(LAZY):  75%|███████▌  | 75/100 [04:05<01:22,  3.29s/it]forward(LAZY):  76%|███████▌  | 76/100 [04:08<01:19,  3.32s/it]forward(LAZY):  77%|███████▋  | 77/100 [04:12<01:16,  3.34s/it]forward(LAZY):  78%|███████▊  | 78/100 [04:15<01:13,  3.33s/it]forward(LAZY):  79%|███████▉  | 79/100 [04:18<01:09,  3.32s/it]forward(LAZY):  80%|████████  | 80/100 [04:22<01:07,  3.37s/it]forward(LAZY):  81%|████████  | 81/100 [04:25<01:02,  3.30s/it]forward(LAZY):  82%|████████▏ | 82/100 [04:28<00:58,  3.24s/it]forward(LAZY):  83%|████████▎ | 83/100 [04:31<00:55,  3.29s/it]forward(LAZY):  84%|████████▍ | 84/100 [04:34<00:50,  3.13s/it]forward(LAZY):  85%|████████▌ | 85/100 [04:38<00:48,  3.26s/it]forward(LAZY):  86%|████████▌ | 86/100 [04:41<00:46,  3.30s/it]forward(LAZY):  87%|████████▋ | 87/100 [04:44<00:42,  3.24s/it]forward(LAZY):  88%|████████▊ | 88/100 [04:47<00:38,  3.17s/it]forward(LAZY):  89%|████████▉ | 89/100 [04:51<00:35,  3.26s/it]forward(LAZY):  90%|█████████ | 90/100 [04:54<00:33,  3.39s/it]forward(LAZY):  91%|█████████ | 91/100 [04:58<00:30,  3.44s/it]forward(LAZY):  92%|█████████▏| 92/100 [05:01<00:26,  3.31s/it]forward(LAZY):  93%|█████████▎| 93/100 [05:04<00:23,  3.29s/it]forward(LAZY):  94%|█████████▍| 94/100 [05:07<00:19,  3.30s/it]forward(LAZY):  95%|█████████▌| 95/100 [05:11<00:16,  3.33s/it]forward(LAZY):  96%|█████████▌| 96/100 [05:14<00:13,  3.42s/it]forward(LAZY):  97%|█████████▋| 97/100 [05:18<00:10,  3.34s/it]forward(LAZY):  98%|█████████▊| 98/100 [05:21<00:06,  3.38s/it]forward(LAZY):  99%|█████████▉| 99/100 [05:24<00:03,  3.39s/it]forward(LAZY): 100%|██████████| 100/100 [05:28<00:00,  3.39s/it]forward(LAZY): 100%|██████████| 100/100 [05:28<00:00,  3.28s/it]
+
+[obs-lazy] projection summary (n=100):
+   mean=+4.811  std=0.080  min=+4.586  max=+5.024
+
+==============================================================================
+  Method-B (lazy-regime) — correlations with ⟨h@L12, v̂_LM-E⟩  (n=100)
+==============================================================================
+   short       Pearson r = -0.290   Spearman ρ = -0.235   (expected +) *
+   evasion     Pearson r = +nan   Spearman ρ = +nan   (expected +)
+   refusal     Pearson r = -0.133   Spearman ρ = -0.161   (expected +)
+   grounded    Pearson r = +0.197   Spearman ρ = +0.169   (expected −)
+   f1          Pearson r = +0.235   Spearman ρ = +0.214   (expected −) *
+   n_words     Pearson r = +0.103   Spearman ρ = +0.133   (expected −)
+
+==============================================================================
+  Tertile split on projection (low / mid / high)
+==============================================================================
+  metric          LOW (n=33)       MID (n=33)      HIGH (n=34)    Δ(high-low)
+  grounded             0.667            0.697            0.853    +0.186
+  f1                   0.026            0.039            0.043    +0.017
+  short                0.091            0.000            0.000    -0.091
+  evasion              0.000            0.000            0.000    +0.000
+  refusal              0.061            0.000            0.000    -0.061
+  n_words            148.091          133.455          160.265    +12.174
+  projection           4.723            4.815            4.891    +0.168
+
+==============================================================================
+  Hop-count dose-response on projection
+==============================================================================
+   hop = 3 (n= 63):  mean projection = +4.811 ± 0.081
+   hop = 4 (n= 37):  mean projection = +4.810 ± 0.079
+
+==============================================================================
+  Verdict: LAZY_REGIME_OBSERVATIONAL_WEAK
+❌ ⟨h, v̂⟩ at the prefix-last token does NOT linearly predict A-condition
+    outcomes within the LAZY regime. The §16 causal effect is real but
+    largely orthogonal to per-item natural variation — v̂ acts more like
+    a globally-pushable knob than a per-item state read-out.
+==============================================================================
+
+[io] wrote outputs/observational_lazy_prefix.json

@@ -1,0 +1,13 @@
+{
+  "trail_k": 32,
+  "d_in": 4096,
+  "layer": 12,
+  "hook": "blocks.12.hook_resid_post",
+  "model": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+  "n_train_prompts_per_source": 7500,
+  "n_test_prompts_per_source": 200,
+  "train_rows": 480000,
+  "test_rows": 12800,
+  "dtype": "float32",
+  "render": "apply_chat_template + add_generation_prompt=True + assistant_prefix=''"
+}

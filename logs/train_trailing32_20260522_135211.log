@@ -1,0 +1,292 @@
+[data] loading data/sae_train_trailing32/train.pt ...
+[data] H=(480000, 4096)  dtype=torch.float32  (4.6s, 7.86 GB)
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/sae_lens/saes/sae.py:249: UserWarning: 
+This SAE has non-empty model_from_pretrained_kwargs. 
+For optimal performance, load the model like so:
+model = HookedSAETransformer.from_pretrained_no_processing(..., **cfg.model_from_pretrained_kwargs)
+  warnings.warn(
+[cfg] -- TRAILING-32 SAE --
+[cfg] d_in              = 4096
+[cfg] d_sae             = 16384  (expansion 4.0×)
+[cfg] k                 = 64
+[cfg] auxk_alpha        = 0.06250
+[cfg] normalize         = expected_average_only_in
+[cfg] training_samples  = 50,000,000
+[cfg] batch_size        = 4096
+[cfg] total_steps       = 12,207
+[cfg] lr                = 0.00015  (cosine → 1.4999999999999999e-05)
+[cfg] warmup            = 3000
+[cfg] decay_steps       = 2441
+[cfg] n_checkpoints     = 20
+[cfg] dtype             = bfloat16
+[cfg] data rows         = 480,000
+[cfg] epochs (≈)        = 104.2
+[cfg] ckpt_dir          = outputs/sae_trailing32/run_20260522_135213
+
+[mon] pbar patched: heartbeat every 200 steps
+[train] starting ... (2026-05-22 13:52:27)
+Training SAE:   0%|          | 0/50000000 [00:00<?, ?it/s]
+Estimating norm scaling factor:   0%|          | 0/1000 [00:00<?, ?it/s][A
+Estimating norm scaling factor:   0%|          | 3/1000 [00:00<00:38, 25.77it/s][A
+Estimating norm scaling factor:   1%|          | 7/1000 [00:00<00:29, 33.33it/s][A
+Estimating norm scaling factor:   1%|          | 12/1000 [00:00<00:26, 36.69it/s][A
+Estimating norm scaling factor:   2%|▏         | 16/1000 [00:00<00:26, 37.53it/s][A
+Estimating norm scaling factor:   2%|▏         | 20/1000 [00:00<00:26, 37.58it/s][A
+Estimating norm scaling factor:   2%|▏         | 24/1000 [00:00<00:25, 37.73it/s][A
+Estimating norm scaling factor:   3%|▎         | 28/1000 [00:00<00:25, 38.17it/s][A
+Estimating norm scaling factor:   3%|▎         | 33/1000 [00:00<00:24, 38.86it/s][A
+Estimating norm scaling factor:   4%|▍         | 38/1000 [00:01<00:24, 39.35it/s][A
+Estimating norm scaling factor:   4%|▍         | 43/1000 [00:01<00:24, 39.61it/s][A
+Estimating norm scaling factor:   5%|▍         | 47/1000 [00:01<00:24, 39.49it/s][A
+Estimating norm scaling factor:   5%|▌         | 51/1000 [00:01<00:23, 39.59it/s][A
+Estimating norm scaling factor:   6%|▌         | 56/1000 [00:01<00:23, 39.77it/s][A
+Estimating norm scaling factor:   6%|▌         | 60/1000 [00:01<00:23, 39.78it/s][A
+Estimating norm scaling factor:   6%|▋         | 64/1000 [00:01<00:23, 39.75it/s][A
+Estimating norm scaling factor:   7%|▋         | 68/1000 [00:01<00:23, 39.61it/s][A
+Estimating norm scaling factor:   7%|▋         | 72/1000 [00:01<00:23, 39.61it/s][A
+Estimating norm scaling factor:   8%|▊         | 76/1000 [00:01<00:23, 39.61it/s][A
+Estimating norm scaling factor:   8%|▊         | 80/1000 [00:02<00:23, 39.56it/s][A
+Estimating norm scaling factor:   8%|▊         | 84/1000 [00:02<00:23, 39.58it/s][A
+Estimating norm scaling factor:   9%|▉         | 88/1000 [00:02<00:23, 39.61it/s][A
+Estimating norm scaling factor:   9%|▉         | 92/1000 [00:02<00:22, 39.59it/s][A
+Estimating norm scaling factor:  10%|▉         | 96/1000 [00:02<00:22, 39.50it/s][A
+Estimating norm scaling factor:  10%|█         | 100/1000 [00:02<00:22, 39.56it/s][A
+Estimating norm scaling factor:  10%|█         | 104/1000 [00:02<00:22, 39.34it/s][A
+Estimating norm scaling factor:  11%|█         | 108/1000 [00:02<00:22, 38.96it/s][A
+Estimating norm scaling factor:  11%|█         | 112/1000 [00:02<00:22, 38.92it/s][A
+Estimating norm scaling factor:  12%|█▏        | 116/1000 [00:02<00:22, 38.86it/s][A
+Estimating norm scaling factor:  12%|█▏        | 120/1000 [00:03<00:24, 36.49it/s][A
+Estimating norm scaling factor:  12%|█▏        | 124/1000 [00:03<00:23, 37.41it/s][A
+Estimating norm scaling factor:  13%|█▎        | 129/1000 [00:03<00:22, 38.30it/s][A
+Estimating norm scaling factor:  13%|█▎        | 133/1000 [00:03<00:22, 38.64it/s][A
+Estimating norm scaling factor:  14%|█▎        | 137/1000 [00:03<00:22, 38.85it/s][A
+Estimating norm scaling factor:  14%|█▍        | 141/1000 [00:03<00:21, 39.06it/s][A
+Estimating norm scaling factor:  14%|█▍        | 145/1000 [00:03<00:21, 39.23it/s][A
+Estimating norm scaling factor:  15%|█▍        | 149/1000 [00:03<00:21, 39.21it/s][A
+Estimating norm scaling factor:  15%|█▌        | 153/1000 [00:03<00:21, 39.36it/s][A
+Estimating norm scaling factor:  16%|█▌        | 157/1000 [00:04<00:21, 39.40it/s][A
+Estimating norm scaling factor:  16%|█▌        | 161/1000 [00:04<00:21, 39.50it/s][A
+Estimating norm scaling factor:  16%|█▋        | 165/1000 [00:04<00:21, 39.45it/s][A
+Estimating norm scaling factor:  17%|█▋        | 169/1000 [00:04<00:21, 39.06it/s][A
+Estimating norm scaling factor:  17%|█▋        | 173/1000 [00:04<00:21, 38.43it/s][A
+Estimating norm scaling factor:  18%|█▊        | 177/1000 [00:04<00:21, 38.12it/s][A
+Estimating norm scaling factor:  18%|█▊        | 181/1000 [00:04<00:21, 37.81it/s][A
+Estimating norm scaling factor:  18%|█▊        | 185/1000 [00:04<00:21, 37.58it/s][A
+Estimating norm scaling factor:  19%|█▉        | 189/1000 [00:04<00:21, 37.51it/s][A
+Estimating norm scaling factor:  19%|█▉        | 193/1000 [00:04<00:21, 37.27it/s][A
+Estimating norm scaling factor:  20%|█▉        | 197/1000 [00:05<00:21, 37.33it/s][A
+Estimating norm scaling factor:  20%|██        | 201/1000 [00:05<00:21, 37.26it/s][A
+Estimating norm scaling factor:  20%|██        | 205/1000 [00:05<00:21, 37.20it/s][A
+Estimating norm scaling factor:  21%|██        | 209/1000 [00:05<00:21, 36.53it/s][A
+Estimating norm scaling factor:  21%|██▏       | 213/1000 [00:05<00:21, 36.68it/s][A
+Estimating norm scaling factor:  22%|██▏       | 217/1000 [00:05<00:21, 36.71it/s][A
+Estimating norm scaling factor:  22%|██▏       | 221/1000 [00:05<00:21, 35.70it/s][A
+Estimating norm scaling factor:  22%|██▎       | 225/1000 [00:05<00:21, 36.64it/s][A
+Estimating norm scaling factor:  23%|██▎       | 229/1000 [00:05<00:20, 37.15it/s][A
+Estimating norm scaling factor:  23%|██▎       | 233/1000 [00:06<00:20, 37.20it/s][A
+Estimating norm scaling factor:  24%|██▎       | 237/1000 [00:06<00:21, 35.86it/s][A
+Estimating norm scaling factor:  24%|██▍       | 241/1000 [00:06<00:21, 35.63it/s][A
+Estimating norm scaling factor:  24%|██▍       | 245/1000 [00:06<00:20, 36.27it/s][A
+Estimating norm scaling factor:  25%|██▍       | 249/1000 [00:06<00:20, 37.14it/s][A
+Estimating norm scaling factor:  25%|██▌       | 253/1000 [00:06<00:19, 37.46it/s][A
+Estimating norm scaling factor:  26%|██▌       | 257/1000 [00:06<00:19, 37.80it/s][A
+Estimating norm scaling factor:  26%|██▌       | 261/1000 [00:06<00:19, 38.00it/s][A
+Estimating norm scaling factor:  26%|██▋       | 265/1000 [00:06<00:19, 37.74it/s][A
+Estimating norm scaling factor:  27%|██▋       | 269/1000 [00:07<00:19, 37.52it/s][A
+Estimating norm scaling factor:  27%|██▋       | 273/1000 [00:07<00:19, 37.19it/s][A
+Estimating norm scaling factor:  28%|██▊       | 277/1000 [00:07<00:19, 36.91it/s][A
+Estimating norm scaling factor:  28%|██▊       | 281/1000 [00:07<00:19, 37.51it/s][A
+Estimating norm scaling factor:  28%|██▊       | 285/1000 [00:07<00:19, 37.36it/s][A
+Estimating norm scaling factor:  29%|██▉       | 289/1000 [00:07<00:18, 37.56it/s][A
+Estimating norm scaling factor:  29%|██▉       | 293/1000 [00:07<00:18, 37.76it/s][A
+Estimating norm scaling factor:  30%|██▉       | 297/1000 [00:07<00:18, 37.98it/s][A
+Estimating norm scaling factor:  30%|███       | 301/1000 [00:07<00:18, 38.27it/s][A
+Estimating norm scaling factor:  30%|███       | 305/1000 [00:08<00:18, 38.40it/s][A
+Estimating norm scaling factor:  31%|███       | 309/1000 [00:08<00:17, 38.45it/s][A
+Estimating norm scaling factor:  31%|███▏      | 313/1000 [00:08<00:17, 38.35it/s][A
+Estimating norm scaling factor:  32%|███▏      | 317/1000 [00:08<00:17, 38.34it/s][A
+Estimating norm scaling factor:  32%|███▏      | 321/1000 [00:08<00:17, 38.37it/s][A
+Estimating norm scaling factor:  32%|███▎      | 325/1000 [00:08<00:17, 38.26it/s][A
+Estimating norm scaling factor:  33%|███▎      | 329/1000 [00:08<00:17, 38.33it/s][A
+Estimating norm scaling factor:  33%|███▎      | 333/1000 [00:08<00:17, 38.49it/s][A
+Estimating norm scaling factor:  34%|███▎      | 337/1000 [00:08<00:17, 38.51it/s][A
+Estimating norm scaling factor:  34%|███▍      | 341/1000 [00:08<00:17, 38.65it/s][A
+Estimating norm scaling factor:  34%|███▍      | 345/1000 [00:09<00:16, 38.79it/s][A
+Estimating norm scaling factor:  35%|███▌      | 350/1000 [00:09<00:16, 39.40it/s][A
+Estimating norm scaling factor:  35%|███▌      | 354/1000 [00:09<00:16, 38.20it/s][A
+Estimating norm scaling factor:  36%|███▌      | 358/1000 [00:09<00:16, 38.49it/s][A
+Estimating norm scaling factor:  36%|███▌      | 362/1000 [00:09<00:16, 38.85it/s][A
+Estimating norm scaling factor:  37%|███▋      | 366/1000 [00:09<00:16, 39.04it/s][A
+Estimating norm scaling factor:  37%|███▋      | 370/1000 [00:09<00:16, 39.05it/s][A
+Estimating norm scaling factor:  37%|███▋      | 374/1000 [00:09<00:15, 39.27it/s][A
+Estimating norm scaling factor:  38%|███▊      | 378/1000 [00:09<00:15, 39.40it/s][A
+Estimating norm scaling factor:  38%|███▊      | 382/1000 [00:09<00:15, 38.81it/s][A
+Estimating norm scaling factor:  39%|███▊      | 386/1000 [00:10<00:16, 38.33it/s][A
+Estimating norm scaling factor:  39%|███▉      | 390/1000 [00:10<00:15, 38.24it/s][A
+Estimating norm scaling factor:  39%|███▉      | 394/1000 [00:10<00:16, 37.47it/s][A
+Estimating norm scaling factor:  40%|███▉      | 398/1000 [00:10<00:15, 37.81it/s][A
+Estimating norm scaling factor:  40%|████      | 402/1000 [00:10<00:15, 37.97it/s][A
+Estimating norm scaling factor:  41%|████      | 406/1000 [00:10<00:15, 38.04it/s][A
+Estimating norm scaling factor:  41%|████      | 410/1000 [00:10<00:15, 37.74it/s][A
+Estimating norm scaling factor:  41%|████▏     | 414/1000 [00:10<00:15, 37.92it/s][A
+Estimating norm scaling factor:  42%|████▏     | 418/1000 [00:10<00:15, 38.36it/s][A
+Estimating norm scaling factor:  42%|████▏     | 422/1000 [00:11<00:14, 38.80it/s][A
+Estimating norm scaling factor:  43%|████▎     | 426/1000 [00:11<00:15, 38.25it/s][A
+Estimating norm scaling factor:  43%|████▎     | 430/1000 [00:11<00:14, 38.16it/s][A
+Estimating norm scaling factor:  43%|████▎     | 434/1000 [00:11<00:14, 38.47it/s][A
+Estimating norm scaling factor:  44%|████▍     | 438/1000 [00:11<00:14, 38.46it/s][A
+Estimating norm scaling factor:  44%|████▍     | 442/1000 [00:11<00:14, 38.53it/s][A
+Estimating norm scaling factor:  45%|████▍     | 446/1000 [00:11<00:14, 38.37it/s][A
+Estimating norm scaling factor:  45%|████▌     | 450/1000 [00:11<00:14, 37.88it/s][A
+Estimating norm scaling factor:  45%|████▌     | 454/1000 [00:11<00:14, 38.18it/s][A
+Estimating norm scaling factor:  46%|████▌     | 458/1000 [00:11<00:14, 38.40it/s][A
+Estimating norm scaling factor:  46%|████▌     | 462/1000 [00:12<00:14, 38.32it/s][A
+Estimating norm scaling factor:  47%|████▋     | 466/1000 [00:12<00:13, 38.19it/s][A
+Estimating norm scaling factor:  47%|████▋     | 470/1000 [00:12<00:14, 37.27it/s][A
+Estimating norm scaling factor:  47%|████▋     | 474/1000 [00:12<00:14, 37.25it/s][A
+Estimating norm scaling factor:  48%|████▊     | 479/1000 [00:12<00:12, 40.22it/s][A
+Estimating norm scaling factor:  48%|████▊     | 484/1000 [00:12<00:12, 40.49it/s][A
+Estimating norm scaling factor:  49%|████▉     | 489/1000 [00:12<00:13, 39.21it/s][A
+Estimating norm scaling factor:  49%|████▉     | 493/1000 [00:12<00:13, 38.68it/s][A
+Estimating norm scaling factor:  50%|████▉     | 497/1000 [00:12<00:12, 38.84it/s][A
+Estimating norm scaling factor:  50%|█████     | 501/1000 [00:13<00:12, 38.89it/s][A
+Estimating norm scaling factor:  50%|█████     | 505/1000 [00:13<00:12, 38.60it/s][A
+Estimating norm scaling factor:  51%|█████     | 509/1000 [00:13<00:12, 38.37it/s][A
+Estimating norm scaling factor:  51%|█████▏    | 513/1000 [00:13<00:12, 38.44it/s][A
+Estimating norm scaling factor:  52%|█████▏    | 517/1000 [00:13<00:12, 38.85it/s][A
+Estimating norm scaling factor:  52%|█████▏    | 521/1000 [00:13<00:12, 38.20it/s][A
+Estimating norm scaling factor:  52%|█████▎    | 525/1000 [00:13<00:12, 38.12it/s][A
+Estimating norm scaling factor:  53%|█████▎    | 529/1000 [00:13<00:12, 37.32it/s][A
+Estimating norm scaling factor:  53%|█████▎    | 533/1000 [00:13<00:12, 36.78it/s][A
+Estimating norm scaling factor:  54%|█████▎    | 537/1000 [00:14<00:12, 36.63it/s][A
+Estimating norm scaling factor:  54%|█████▍    | 541/1000 [00:14<00:12, 36.60it/s][A
+Estimating norm scaling factor:  55%|█████▍    | 545/1000 [00:14<00:12, 36.35it/s][A
+Estimating norm scaling factor:  55%|█████▌    | 550/1000 [00:14<00:11, 38.07it/s][A
+Estimating norm scaling factor:  56%|█████▌    | 555/1000 [00:14<00:11, 38.88it/s][A
+Estimating norm scaling factor:  56%|█████▌    | 559/1000 [00:14<00:11, 39.14it/s][A
+Estimating norm scaling factor:  56%|█████▋    | 563/1000 [00:14<00:11, 39.33it/s][A
+Estimating norm scaling factor:  57%|█████▋    | 568/1000 [00:14<00:10, 39.67it/s][A
+Estimating norm scaling factor:  57%|█████▋    | 572/1000 [00:14<00:10, 39.34it/s][A
+Estimating norm scaling factor:  58%|█████▊    | 576/1000 [00:15<00:10, 39.12it/s][A
+Estimating norm scaling factor:  58%|█████▊    | 580/1000 [00:15<00:10, 39.29it/s][A
+Estimating norm scaling factor:  58%|█████▊    | 584/1000 [00:15<00:10, 39.37it/s][A
+Estimating norm scaling factor:  59%|█████▉    | 588/1000 [00:15<00:10, 38.14it/s][A
+Estimating norm scaling factor:  59%|█████▉    | 593/1000 [00:15<00:10, 38.93it/s][A
+Estimating norm scaling factor:  60%|█████▉    | 598/1000 [00:15<00:10, 39.44it/s][A
+Estimating norm scaling factor:  60%|██████    | 602/1000 [00:15<00:10, 39.57it/s][A
+Estimating norm scaling factor:  61%|██████    | 606/1000 [00:15<00:09, 39.63it/s][A
+Estimating norm scaling factor:  61%|██████    | 611/1000 [00:15<00:09, 39.86it/s][A
+Estimating norm scaling factor:  62%|██████▏   | 615/1000 [00:16<00:09, 39.15it/s][A
+Estimating norm scaling factor:  62%|██████▏   | 619/1000 [00:16<00:09, 38.89it/s][A
+Estimating norm scaling factor:  62%|██████▏   | 623/1000 [00:16<00:09, 38.96it/s][A
+Estimating norm scaling factor:  63%|██████▎   | 627/1000 [00:16<00:09, 38.71it/s][A
+Estimating norm scaling factor:  63%|██████▎   | 631/1000 [00:16<00:09, 38.66it/s][A
+Estimating norm scaling factor:  64%|██████▎   | 635/1000 [00:16<00:09, 38.65it/s][A
+Estimating norm scaling factor:  64%|██████▍   | 639/1000 [00:16<00:09, 37.98it/s][A
+Estimating norm scaling factor:  64%|██████▍   | 643/1000 [00:16<00:09, 38.24it/s][A
+Estimating norm scaling factor:  65%|██████▍   | 647/1000 [00:16<00:09, 38.44it/s][A
+Estimating norm scaling factor:  65%|██████▌   | 651/1000 [00:16<00:09, 38.49it/s][A
+Estimating norm scaling factor:  66%|██████▌   | 655/1000 [00:17<00:08, 38.50it/s][A
+Estimating norm scaling factor:  66%|██████▌   | 659/1000 [00:17<00:08, 38.36it/s][A
+Estimating norm scaling factor:  66%|██████▋   | 663/1000 [00:17<00:08, 38.11it/s][A
+Estimating norm scaling factor:  67%|██████▋   | 667/1000 [00:17<00:08, 38.12it/s][A
+Estimating norm scaling factor:  67%|██████▋   | 671/1000 [00:17<00:08, 38.23it/s][A
+Estimating norm scaling factor:  68%|██████▊   | 675/1000 [00:17<00:08, 38.43it/s][A
+Estimating norm scaling factor:  68%|██████▊   | 679/1000 [00:17<00:08, 38.48it/s][A
+Estimating norm scaling factor:  68%|██████▊   | 683/1000 [00:17<00:08, 38.44it/s][A
+Estimating norm scaling factor:  69%|██████▊   | 687/1000 [00:17<00:08, 38.55it/s][A
+Estimating norm scaling factor:  69%|██████▉   | 691/1000 [00:18<00:07, 38.63it/s][A
+Estimating norm scaling factor:  70%|██████▉   | 695/1000 [00:18<00:07, 38.43it/s][A
+Estimating norm scaling factor:  70%|██████▉   | 699/1000 [00:18<00:07, 38.46it/s][A
+Estimating norm scaling factor:  70%|███████   | 703/1000 [00:18<00:07, 37.26it/s][A
+Estimating norm scaling factor:  71%|███████   | 707/1000 [00:18<00:07, 37.88it/s][A
+Estimating norm scaling factor:  71%|███████   | 711/1000 [00:18<00:07, 38.24it/s][A
+Estimating norm scaling factor:  72%|███████▏  | 715/1000 [00:18<00:07, 38.49it/s][A
+Estimating norm scaling factor:  72%|███████▏  | 719/1000 [00:18<00:07, 38.65it/s][A
+Estimating norm scaling factor:  72%|███████▏  | 723/1000 [00:18<00:07, 38.88it/s][A
+Estimating norm scaling factor:  73%|███████▎  | 727/1000 [00:18<00:06, 39.10it/s][A
+Estimating norm scaling factor:  73%|███████▎  | 731/1000 [00:19<00:06, 39.24it/s][A
+Estimating norm scaling factor:  74%|███████▎  | 735/1000 [00:19<00:06, 39.19it/s][A
+Estimating norm scaling factor:  74%|███████▍  | 739/1000 [00:19<00:06, 39.22it/s][A
+Estimating norm scaling factor:  74%|███████▍  | 743/1000 [00:19<00:06, 39.30it/s][A
+Estimating norm scaling factor:  75%|███████▍  | 747/1000 [00:19<00:06, 39.43it/s][A
+Estimating norm scaling factor:  75%|███████▌  | 751/1000 [00:19<00:06, 39.49it/s][A
+Estimating norm scaling factor:  76%|███████▌  | 755/1000 [00:19<00:06, 38.90it/s][A
+Estimating norm scaling factor:  76%|███████▌  | 759/1000 [00:19<00:06, 38.29it/s][A
+Estimating norm scaling factor:  76%|███████▋  | 764/1000 [00:19<00:06, 39.33it/s][A
+Estimating norm scaling factor:  77%|███████▋  | 769/1000 [00:20<00:05, 39.86it/s][A
+Estimating norm scaling factor:  77%|███████▋  | 773/1000 [00:20<00:05, 39.63it/s][A
+Estimating norm scaling factor:  78%|███████▊  | 777/1000 [00:20<00:05, 39.64it/s][A
+Estimating norm scaling factor:  78%|███████▊  | 781/1000 [00:20<00:05, 39.65it/s][A
+Estimating norm scaling factor:  78%|███████▊  | 785/1000 [00:20<00:05, 39.73it/s][A
+Estimating norm scaling factor:  79%|███████▉  | 789/1000 [00:20<00:05, 39.72it/s][A
+Estimating norm scaling factor:  79%|███████▉  | 793/1000 [00:20<00:05, 39.61it/s][A
+Estimating norm scaling factor:  80%|███████▉  | 797/1000 [00:20<00:05, 39.60it/s][A
+Estimating norm scaling factor:  80%|████████  | 801/1000 [00:20<00:05, 39.53it/s][A
+Estimating norm scaling factor:  80%|████████  | 805/1000 [00:20<00:04, 39.57it/s][A
+Estimating norm scaling factor:  81%|████████  | 809/1000 [00:21<00:04, 39.55it/s][A
+Estimating norm scaling factor:  81%|████████▏ | 813/1000 [00:21<00:04, 38.56it/s][A
+Estimating norm scaling factor:  82%|████████▏ | 817/1000 [00:21<00:04, 38.08it/s][A
+Estimating norm scaling factor:  82%|████████▏ | 821/1000 [00:21<00:04, 36.75it/s][A
+Estimating norm scaling factor:  82%|████████▎ | 825/1000 [00:21<00:04, 37.02it/s][A
+Estimating norm scaling factor:  83%|████████▎ | 829/1000 [00:21<00:04, 37.35it/s][A
+Estimating norm scaling factor:  83%|████████▎ | 833/1000 [00:21<00:04, 37.64it/s][A
+Estimating norm scaling factor:  84%|████████▎ | 837/1000 [00:21<00:04, 37.55it/s][A
+Estimating norm scaling factor:  84%|████████▍ | 841/1000 [00:21<00:04, 37.72it/s][A
+Estimating norm scaling factor:  84%|████████▍ | 845/1000 [00:22<00:04, 37.92it/s][A
+Estimating norm scaling factor:  85%|████████▌ | 850/1000 [00:22<00:03, 38.90it/s][A
+Estimating norm scaling factor:  85%|████████▌ | 854/1000 [00:22<00:03, 38.50it/s][A
+Estimating norm scaling factor:  86%|████████▌ | 858/1000 [00:22<00:03, 38.34it/s][A
+Estimating norm scaling factor:  86%|████████▌ | 862/1000 [00:22<00:03, 38.29it/s][A
+Estimating norm scaling factor:  87%|████████▋ | 866/1000 [00:22<00:03, 38.38it/s][A
+Estimating norm scaling factor:  87%|████████▋ | 870/1000 [00:22<00:03, 38.30it/s][A
+Estimating norm scaling factor:  87%|████████▋ | 874/1000 [00:22<00:03, 38.22it/s][A
+Estimating norm scaling factor:  88%|████████▊ | 878/1000 [00:22<00:03, 38.36it/s][A
+Estimating norm scaling factor:  88%|████████▊ | 882/1000 [00:22<00:03, 38.34it/s][A
+Estimating norm scaling factor:  89%|████████▊ | 886/1000 [00:23<00:02, 38.29it/s][A
+Estimating norm scaling factor:  89%|████████▉ | 891/1000 [00:23<00:02, 39.08it/s][A
+Estimating norm scaling factor:  90%|████████▉ | 896/1000 [00:23<00:02, 39.81it/s][A
+Estimating norm scaling factor:  90%|█████████ | 900/1000 [00:23<00:02, 39.67it/s][A
+Estimating norm scaling factor:  90%|█████████ | 904/1000 [00:23<00:02, 39.52it/s][A
+Estimating norm scaling factor:  91%|█████████ | 908/1000 [00:23<00:02, 39.50it/s][A
+Estimating norm scaling factor:  91%|█████████ | 912/1000 [00:23<00:02, 39.52it/s][A
+Estimating norm scaling factor:  92%|█████████▏| 916/1000 [00:23<00:02, 39.54it/s][A
+Estimating norm scaling factor:  92%|█████████▏| 920/1000 [00:23<00:02, 39.52it/s][A
+Estimating norm scaling factor:  92%|█████████▏| 924/1000 [00:24<00:01, 39.51it/s][A
+Estimating norm scaling factor:  93%|█████████▎| 928/1000 [00:24<00:01, 39.55it/s][A
+Estimating norm scaling factor:  93%|█████████▎| 932/1000 [00:24<00:01, 38.58it/s][A
+Estimating norm scaling factor:  94%|█████████▎| 937/1000 [00:24<00:01, 38.12it/s][A
+Estimating norm scaling factor:  94%|█████████▍| 942/1000 [00:24<00:01, 39.46it/s][A
+Estimating norm scaling factor:  95%|█████████▍| 947/1000 [00:24<00:01, 39.73it/s][A
+Estimating norm scaling factor:  95%|█████████▌| 952/1000 [00:24<00:01, 39.93it/s][A
+Estimating norm scaling factor:  96%|█████████▌| 957/1000 [00:24<00:01, 40.19it/s][A
+Estimating norm scaling factor:  96%|█████████▌| 962/1000 [00:24<00:00, 40.30it/s][A
+Estimating norm scaling factor:  97%|█████████▋| 967/1000 [00:25<00:00, 40.37it/s][A
+Estimating norm scaling factor:  97%|█████████▋| 972/1000 [00:25<00:00, 40.28it/s][A
+Estimating norm scaling factor:  98%|█████████▊| 977/1000 [00:25<00:00, 40.37it/s][A
+Estimating norm scaling factor:  98%|█████████▊| 982/1000 [00:25<00:00, 40.39it/s][A
+Estimating norm scaling factor:  99%|█████████▊| 987/1000 [00:25<00:00, 40.36it/s][A
+Estimating norm scaling factor:  99%|█████████▉| 992/1000 [00:25<00:00, 40.24it/s][A
+Estimating norm scaling factor: 100%|█████████▉| 997/1000 [00:25<00:00, 40.20it/s][AEstimating norm scaling factor: 100%|██████████| 1000/1000 [00:25<00:00, 38.57it/s]
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/train_trailing32_sae.py", line 242, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/train_trailing32_sae.py", line 227, in main
+    trained_sae = trainer.fit()
+                  ^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/sae_lens/training/sae_trainer.py", line 173, in fit
+    step_output = self._train_step(sae=self.sae, sae_in=scaled_batch)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/sae_lens/training/sae_trainer.py", line 271, in _train_step
+    ).backward()  # loss.backward() if not autocasting
+      ^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/torch/_tensor.py", line 521, in backward
+    torch.autograd.backward(
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 289, in backward
+    _engine_run_backward(
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 769, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Found dtype Float but expected BFloat16
+Training SAE:   0%|          | 0/50000000 [00:26<?, ?it/s]

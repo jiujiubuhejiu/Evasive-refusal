@@ -1,0 +1,57 @@
+[cfg] model       = meta-llama/Llama-3.1-8B-Instruct
+[cfg] hook        = blocks.12.hook_resid_post
+[cfg] arch        = BatchTopK (sae_lens 6.5; per-batch sparsity)
+[cfg] d_in        = 4096
+[cfg] d_sae       = 32768  (expansion 8×)
+[cfg] k           = 96  (per-token avg)
+[cfg] auxk_alpha  = 0.06250
+[cfg] tokens      = 18,000,000
+[cfg] lr          = 0.00015
+[cfg] warmup      = 3000 steps
+[cfg] normalize   = none
+[cfg] prepend_bos = False
+[cfg] batch_tok   = 4096
+[cfg] ctx_size    = 2048
+[cfg] n_ckpts     = 20
+[cfg] dtype       = bfloat16
+[cfg] data        = data/sae_train_mixed_v2
+[cfg] ckpt_dir    = outputs/sae_instruct_l12_smoke
+
+[mon] pbar augmented: L0 + dead-feature count every 100 steps; stdout heartbeat every 500 steps
+[data] load_from_disk(data/sae_train_mixed_v2) ...
+Filter:   0%|          | 0/100000 [00:00<?, ? examples/s]Filter:   1%|          | 1000/100000 [00:00<00:47, 2090.83 examples/s]Filter:   2%|▏         | 2000/100000 [00:00<00:45, 2141.87 examples/s]Filter:   3%|▎         | 3000/100000 [00:01<00:45, 2144.75 examples/s]Filter:   4%|▍         | 4000/100000 [00:01<00:45, 2132.05 examples/s]Filter:   5%|▌         | 5000/100000 [00:02<00:44, 2155.80 examples/s]Filter:   6%|▌         | 6000/100000 [00:02<00:43, 2182.05 examples/s]Filter:   7%|▋         | 7000/100000 [00:03<00:41, 2217.20 examples/s]Filter:   8%|▊         | 8000/100000 [00:03<00:41, 2213.99 examples/s]Filter:   9%|▉         | 9000/100000 [00:04<00:40, 2234.73 examples/s]Filter:  10%|█         | 10000/100000 [00:04<00:40, 2233.02 examples/s]Filter:  11%|█         | 11000/100000 [00:05<00:39, 2227.35 examples/s]Filter:  12%|█▏        | 12000/100000 [00:05<00:39, 2226.93 examples/s]Filter:  13%|█▎        | 13000/100000 [00:05<00:38, 2240.93 examples/s]Filter:  14%|█▍        | 14000/100000 [00:06<00:38, 2228.30 examples/s]Filter:  15%|█▌        | 15000/100000 [00:06<00:38, 2234.70 examples/s]Filter:  16%|█▌        | 16000/100000 [00:07<00:37, 2226.88 examples/s]Filter:  17%|█▋        | 17000/100000 [00:07<00:36, 2259.36 examples/s]Filter:  18%|█▊        | 18000/100000 [00:08<00:36, 2247.87 examples/s]Filter:  19%|█▉        | 19000/100000 [00:08<00:35, 2264.06 examples/s]Filter:  20%|██        | 20000/100000 [00:08<00:35, 2264.92 examples/s]Filter:  21%|██        | 21000/100000 [00:09<00:34, 2284.19 examples/s]Filter:  22%|██▏       | 22000/100000 [00:09<00:34, 2282.29 examples/s]Filter:  23%|██▎       | 23000/100000 [00:10<00:34, 2256.79 examples/s]Filter:  24%|██▍       | 24000/100000 [00:10<00:34, 2218.41 examples/s]Filter:  25%|██▌       | 25000/100000 [00:11<00:33, 2215.03 examples/s]Filter:  26%|██▌       | 26000/100000 [00:11<00:33, 2230.60 examples/s]Filter:  27%|██▋       | 27000/100000 [00:12<00:32, 2255.14 examples/s]Filter:  28%|██▊       | 28000/100000 [00:12<00:31, 2264.93 examples/s]Filter:  29%|██▉       | 29000/100000 [00:12<00:31, 2267.42 examples/s]Filter:  30%|███       | 30000/100000 [00:13<00:30, 2276.05 examples/s]Filter:  31%|███       | 31000/100000 [00:13<00:30, 2270.23 examples/s]Filter:  32%|███▏      | 32000/100000 [00:14<00:30, 2262.06 examples/s]Filter:  33%|███▎      | 33000/100000 [00:14<00:29, 2278.19 examples/s]Filter:  34%|███▍      | 34000/100000 [00:15<00:29, 2261.82 examples/s]Filter:  35%|███▌      | 35000/100000 [00:15<00:28, 2258.90 examples/s]Filter:  36%|███▌      | 36000/100000 [00:16<00:28, 2227.93 examples/s]Filter:  37%|███▋      | 37000/100000 [00:16<00:28, 2229.50 examples/s]Filter:  38%|███▊      | 38000/100000 [00:17<00:28, 2201.50 examples/s]Filter:  39%|███▉      | 39000/100000 [00:17<00:27, 2198.11 examples/s]Filter:  40%|████      | 40000/100000 [00:17<00:27, 2189.46 examples/s]Filter:  41%|████      | 41000/100000 [00:18<00:27, 2165.96 examples/s]Filter:  42%|████▏     | 42000/100000 [00:18<00:26, 2198.03 examples/s]Filter:  43%|████▎     | 43000/100000 [00:19<00:25, 2203.10 examples/s]Filter:  44%|████▍     | 44000/100000 [00:19<00:25, 2210.75 examples/s]Filter:  45%|████▌     | 45000/100000 [00:20<00:24, 2220.01 examples/s]Filter:  46%|████▌     | 46000/100000 [00:20<00:24, 2224.82 examples/s]Filter:  47%|████▋     | 47000/100000 [00:21<00:24, 2205.42 examples/s]Filter:  48%|████▊     | 48000/100000 [00:21<00:23, 2185.46 examples/s]Filter:  49%|████▉     | 49000/100000 [00:22<00:23, 2193.88 examples/s]Filter:  50%|█████     | 50000/100000 [00:22<00:22, 2201.28 examples/s]Filter:  51%|█████     | 51000/100000 [00:22<00:22, 2211.89 examples/s]Filter:  52%|█████▏    | 52000/100000 [00:23<00:21, 2242.40 examples/s]Filter:  53%|█████▎    | 53000/100000 [00:23<00:21, 2215.63 examples/s]Filter:  54%|█████▍    | 54000/100000 [00:24<00:21, 2184.23 examples/s]Filter:  55%|█████▌    | 55000/100000 [00:24<00:20, 2205.58 examples/s]Filter:  56%|█████▌    | 56000/100000 [00:25<00:19, 2210.40 examples/s]Filter:  57%|█████▋    | 57000/100000 [00:25<00:19, 2203.76 examples/s]Filter:  58%|█████▊    | 58000/100000 [00:26<00:19, 2190.21 examples/s]Filter:  59%|█████▉    | 59000/100000 [00:26<00:18, 2202.01 examples/s]Filter:  60%|██████    | 60000/100000 [00:27<00:18, 2185.28 examples/s]Filter:  61%|██████    | 61000/100000 [00:27<00:17, 2172.55 examples/s]Filter:  62%|██████▏   | 62000/100000 [00:27<00:17, 2179.33 examples/s]Filter:  63%|██████▎   | 63000/100000 [00:28<00:16, 2196.07 examples/s]Filter:  64%|██████▍   | 64000/100000 [00:28<00:16, 2206.11 examples/s]Filter:  65%|██████▌   | 65000/100000 [00:29<00:15, 2210.85 examples/s]Filter:  66%|██████▌   | 66000/100000 [00:29<00:15, 2213.73 examples/s]Filter:  67%|██████▋   | 67000/100000 [00:30<00:14, 2218.37 examples/s]Filter:  68%|██████▊   | 68000/100000 [00:30<00:14, 2210.31 examples/s]Filter:  69%|██████▉   | 69000/100000 [00:31<00:13, 2226.26 examples/s]Filter:  70%|███████   | 70000/100000 [00:31<00:13, 2226.76 examples/s]Filter:  71%|███████   | 71000/100000 [00:31<00:12, 2232.80 examples/s]Filter:  72%|███████▏  | 72000/100000 [00:32<00:12, 2229.01 examples/s]Filter:  73%|███████▎  | 73000/100000 [00:32<00:12, 2209.85 examples/s]Filter:  74%|███████▍  | 74000/100000 [00:33<00:11, 2228.32 examples/s]Filter:  75%|███████▌  | 75000/100000 [00:33<00:11, 2235.73 examples/s]Filter:  76%|███████▌  | 76000/100000 [00:34<00:10, 2226.84 examples/s]Filter:  77%|███████▋  | 77000/100000 [00:34<00:10, 2221.37 examples/s]Filter:  78%|███████▊  | 78000/100000 [00:35<00:09, 2214.76 examples/s]Filter:  79%|███████▉  | 79000/100000 [00:35<00:09, 2209.85 examples/s]Filter:  80%|████████  | 80000/100000 [00:36<00:09, 2191.53 examples/s]Filter:  81%|████████  | 81000/100000 [00:36<00:08, 2182.90 examples/s]Filter:  82%|████████▏ | 82000/100000 [00:36<00:08, 2193.75 examples/s]Filter:  83%|████████▎ | 83000/100000 [00:37<00:07, 2215.15 examples/s]Filter:  84%|████████▍ | 84000/100000 [00:37<00:07, 2210.38 examples/s]Filter:  85%|████████▌ | 85000/100000 [00:38<00:06, 2203.60 examples/s]Filter:  86%|████████▌ | 86000/100000 [00:38<00:06, 2216.77 examples/s]Filter:  87%|████████▋ | 87000/100000 [00:39<00:05, 2213.07 examples/s]Filter:  88%|████████▊ | 88000/100000 [00:39<00:05, 2200.01 examples/s]Filter:  89%|████████▉ | 89000/100000 [00:40<00:05, 2179.48 examples/s]Filter:  90%|█████████ | 90000/100000 [00:40<00:04, 2165.89 examples/s]Filter:  91%|█████████ | 91000/100000 [00:41<00:04, 2157.59 examples/s]Filter:  92%|█████████▏| 92000/100000 [00:41<00:03, 2167.21 examples/s]Filter:  93%|█████████▎| 93000/100000 [00:41<00:03, 2173.94 examples/s]Filter:  94%|█████████▍| 94000/100000 [00:42<00:02, 2168.01 examples/s]Filter:  95%|█████████▌| 95000/100000 [00:42<00:02, 2169.30 examples/s]Filter:  96%|█████████▌| 96000/100000 [00:43<00:01, 2154.52 examples/s]Filter:  97%|█████████▋| 97000/100000 [00:43<00:01, 2168.65 examples/s]Filter:  98%|█████████▊| 98000/100000 [00:44<00:00, 2176.89 examples/s]Filter:  99%|█████████▉| 99000/100000 [00:44<00:00, 2215.87 examples/s]Filter: 100%|██████████| 100000/100000 [00:45<00:00, 2193.32 examples/s]Filter: 100%|██████████| 100000/100000 [00:45<00:00, 2211.99 examples/s]
+[data] loaded 100,000 rows; filtered to 4,284 with n_tokens ≥ 2048 (4.3% kept)
+[train] starting ... (2026-05-21 00:53:25)
+You just passed in a dataset which will override the one specified in your configuration: data/sae_train_mixed_v2. As a consequence this run will not be reproducible via configuration alone.
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/train_instruct_sae_l12.py", line 358, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/train_instruct_sae_l12.py", line 343, in main
+    runner = LanguageModelSAETrainingRunner(runner_cfg, override_dataset=dataset_obj)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/sae_lens/llm_sae_training_runner.py", line 125, in __init__
+    self.model = load_model(
+                 ^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/sae_lens/load_model.py", line 35, in load_model
+    return HookedTransformer.from_pretrained_no_processing(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformer_lens/HookedTransformer.py", line 1406, in from_pretrained_no_processing
+    return cls.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformer_lens/HookedTransformer.py", line 1359, in from_pretrained
+    state_dict = loading.get_pretrained_state_dict(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformer_lens/loading_from_pretrained.py", line 1861, in get_pretrained_state_dict
+    hf_model = AutoModelForCausalLM.from_pretrained(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 564, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 262, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4185, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: LlamaForCausalLM.__init__() got an unexpected keyword argument 'n_ctx'
