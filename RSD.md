@@ -71,6 +71,13 @@
 - PyTorch, TransformerLens, Hugging Face Transformers, PyYAML, NumPy/SciPy, tqdm, Matplotlib.
 - Local cached Llama-3.1-8B-Instruct, Qwen2.5-14B-Instruct, and MuSiQue artifacts.
 
+**Cycle 2 selective-suppression pipeline**
+- configs/selective_disengagement.yaml: frozen dataset, alpha-selection, generation, random-control, and judge settings.
+- scripts/build_selective_dataset.py: official MuSiQue answerable/unanswerable pairing, historical-qid exclusion, leakage and missing-support audit, deterministic candidate manifests, and verifier inputs.
+- scripts/generate_selective_interventions.py: stable record IDs, per-record durable JSONL writes, resume, deterministic blinding, Layer-12 interventions, and stage-gated validation/test generation.
+- scripts/judge_selective_outputs.py: resumable primary/secondary multi-axis output judging and independent answerability verification.
+- scripts/analyze_selectivity.py: two-verifier dataset freeze, preservation tests, one-standard-error alpha selection, frozen manifests, random-direction comparison, and second-judge audit export.
+
 ---
 
 ## Cycle 1
@@ -122,7 +129,15 @@
 ### EXECUTE
 **Pre-state:** Revised Cycle 2 PLAN at commit ca8ffc0. Canonical direction outputs/extraction_natural.pt at Layer 12. Existing dirty worktree files outside the approved Cycle 2 paths are user-owned and excluded from Cycle 2 commits.
 **Approved boundary:** Implement and run the tightened hybrid exactly as preregistered; do not change the alpha grid, CAG primary metric, one-standard-error rule, preservation guards, predictions, frozen test split, or random seeds after observing results.
-**Experiments:** Pending implementation and execution.
+**Experiments:** Manual execution in progress.
+
+**Experiment 2.1 — recoverable pipeline and data construction (implementation pre-flight):**
+- `outputs/selective_disengagement/data/dataset_manifest.json` records the deterministic construction manifest and file hashes. It is explicitly `CONSTRUCTED_PENDING_MODEL_VERIFICATION`; no subject-model generation has started.
+- Historical text-artifact scanning found 1,121 previously used qids. After strict full-official-twin answer/alias substring filtering, the eligible pools contain 2,847 train 3/4-hop qids, 241 dev 3/4-hop qids, and 945 dev 2-hop reserve qids.
+- Frozen verifier candidates contain 120 validation train qids, all 241 eligible dev 3/4-hop qids, and 300 dev 2-hop reserves. Provisional targets remain 60 validation qids and 200 final 3/4-hop qids; both independent verifiers must pass before these become generation inputs.
+- The CPU dry-run enumerated exactly 1,320 validation generations: 220 deduplicated baselines and 1,100 nonzero negative-intervention generations. A pure-function test enumerated 7,360 frozen-test generations, including exactly 4,000 A-hard random-direction controls.
+- Operational note: this host has no dependency-complete system `python`; execution uses `/research/cbim/vast/wx139/.local/bin/uv run python` as the environment-qualified equivalent of the preregistered verify/guard commands. This changes no metric, threshold, seed, or analysis rule.
+- Persistence protocol: every generation/judgment is flushed to JSONL under a stable ID, `--resume` skips completed IDs, progress and hashes are written atomically to manifests, and long stages run in detached `tmux` sessions with logs. `tmux` protects against terminal/SSH closure; JSONL recovery protects against process or machine restart.
 
 
 ---

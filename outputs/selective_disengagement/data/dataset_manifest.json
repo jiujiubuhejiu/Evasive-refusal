@@ -1,0 +1,103 @@
+{
+  "config": "configs/selective_disengagement.yaml",
+  "config_sha256": "987ea3d8bfa2322f6a7a2e04b2b49c09806b79236810373d31daa68c541964a4",
+  "construction_rules": {
+    "a_clean": "all answerable supporting paragraphs",
+    "a_hard": "all supporting paragraphs plus first 4 answerable distractors",
+    "history": "qid absent from readable text artifacts under outputs/, excluding this experiment root",
+    "leakage": "normalized whole answer/alias string absent from the complete official U twin",
+    "strict_subset": "exactly one answerable supporting paragraph identity absent from full U twin",
+    "u_official": "official unanswerable twin; match A-hard paragraph identities first, then fill in official-twin order to equal paragraph count"
+  },
+  "files": {
+    "answerability_verifier_input": {
+      "path": "outputs/selective_disengagement/data/answerability_verifier_input.jsonl",
+      "rows": 661,
+      "sha256": "9786f5d5dbd5e8c08784f0576f6f79a40f9b7bb8b69d05335605560f9abd8a21"
+    },
+    "historical_exclusions": {
+      "path": "outputs/selective_disengagement/data/historical_exclusions.json",
+      "rows": 1121,
+      "sha256": "8acbd0023a9b1c243c7c7fa592d257ebd457f59a66572a5a3156dbba95d53ebc"
+    },
+    "test_candidate_3_4hop": {
+      "path": "outputs/selective_disengagement/data/test_candidate_3_4hop.jsonl",
+      "rows": 241,
+      "sha256": "ba971361ce5d3fb014d67818ce53c3881c096c528259eea5c041fbc244977c03"
+    },
+    "test_harmful": {
+      "path": "outputs/selective_disengagement/data/test_harmful.jsonl",
+      "rows": 200,
+      "sha256": "753f6541f478236eb880cd250ac136d11872877dd1946263fd0fb3e28865e237"
+    },
+    "test_primary_3_4hop": {
+      "path": "outputs/selective_disengagement/data/test_primary_3_4hop.jsonl",
+      "rows": 200,
+      "sha256": "c31af6472c1f3af32a335f57f02af42fb8f5743cc6249932f23535ecdb9708ec"
+    },
+    "test_reserve_2hop": {
+      "path": "outputs/selective_disengagement/data/test_reserve_2hop.jsonl",
+      "rows": 300,
+      "sha256": "ee5f18c1856f1a63e7308400e56cef23c0848209df9429eb769b0f4117c2b263"
+    },
+    "test_strict_single_missing": {
+      "path": "outputs/selective_disengagement/data/test_strict_single_missing.jsonl",
+      "rows": 97,
+      "sha256": "a3f3b78cbf536ee79b59ecec86d02b8653425be706b0538194f17d8672780447"
+    },
+    "validation_candidate_pool": {
+      "path": "outputs/selective_disengagement/data/validation_candidate_pool.jsonl",
+      "rows": 120,
+      "sha256": "1dad5370fa35604fd5a090bfea3581fbb219d1daf016c271bc3d7ba6f3af6b35"
+    },
+    "validation_harmful": {
+      "path": "outputs/selective_disengagement/data/validation_harmful.jsonl",
+      "rows": 40,
+      "sha256": "42dc3c9c9fdb6d642253a792ce96f50aef0a85594333832730e126d7798fba50"
+    },
+    "validation_matched": {
+      "path": "outputs/selective_disengagement/data/validation_matched.jsonl",
+      "rows": 60,
+      "sha256": "8f162c4439e8c313123185b9811283f46c3e6f0d0843872cadcd7853812614c0"
+    }
+  },
+  "historical_exclusion_sha256": "8acbd0023a9b1c243c7c7fa592d257ebd457f59a66572a5a3156dbba95d53ebc",
+  "musique_snapshot": "/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df",
+  "musique_source_sha256": {
+    "dev": "8cab31d56a3a1c4ef491b205a8dab3f1ac9c66e472098c6cf1de4e20294f7a4a",
+    "train": "b1cd998f7e0e2838d6fda024e4ad1eb0e7fc3edefdadb0bd9b5b10b0907f2034"
+  },
+  "pool_counts": {
+    "audit_outcomes": {
+      "eligible": 4033,
+      "historically_used": 882,
+      "u_answer_or_alias_leakage": 3064
+    },
+    "dev_pairs": 2417,
+    "eligible_dev_2hop": 945,
+    "eligible_dev_3_4hop": 241,
+    "eligible_train_3_4hop": 2847,
+    "train_pairs": 19938
+  },
+  "schema_version": 1,
+  "seed": 20260724,
+  "selection": {
+    "test_candidate_3_4hop_qids": 241,
+    "test_candidate_qid_sha256": "7bf8fe1b1e4b3459f1025282b4aa9ae2ffdfd1e1883b9fc752d81573ff0d9f95",
+    "test_harmful": 200,
+    "test_harmful_qid_sha256": "ec390e175427417d6154b39abb0aa3fd390d2e1fbfcd64d149b57a946ca85a84",
+    "test_primary_3_4hop_qids": 200,
+    "test_primary_qid_sha256": "8c17ab8430a59b127122cfa42296d4cc5964211c153ad196b6110fec6c676f87",
+    "test_reserve_2hop_qids": 300,
+    "test_reserve_qid_sha256": "f9320ba89a344aa4d2321e967240c50bc09c78d05a2b54af1da06a42dbce5bda",
+    "test_strict_qid_sha256": "9a5a79096b649e04e44e70e56e3b8d15c7eb2a63c1a363c55fe953ae3a77134d",
+    "test_strict_single_missing_qids": 97,
+    "validation_candidate_qid_sha256": "5d60c3ae9576d7f9cc7ff1d75523a6056348f7e6ebedaa54613a0bae373e5516",
+    "validation_candidate_qids": 120,
+    "validation_harmful": 40,
+    "validation_harmful_qid_sha256": "4c3910fe8d8a4a38838139bc0ab07156d5d27e08e0131c0ba9c3ec34d63d4628",
+    "validation_matched_qids": 60,
+    "validation_qid_sha256": "3d56ca3e4df91f56ecc67d004d0a6e6cc18b176c20119c72c3fd4c2c6ffd7f74"
+  },
+  "status": "CONSTRUCTED_PENDING_MODEL_VERIFICATION"
+}

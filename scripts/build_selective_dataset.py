@@ -1,0 +1,570 @@
+#!/usr/bin/env python3
+"""Build frozen, history-disjoint datasets for Cycle 2 selective suppression.
+
+The script pairs the answerable and official unanswerable MuSiQue rows sharing
+the same qid, constructs matched A-clean/A-hard/U-official contexts, audits
+answer leakage and missing supporting facts, and writes deterministic JSONL
+manifests. It does not load a language model or consume GPU resources.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import random
+import re
+import sys
+import unicodedata
+from collections import Counter
+from pathlib import Path
+from typing import Any, Iterable
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from lazymode.refusal_data import load_advbench_filtered  # noqa: E402
+
+
+QID_RE = re.compile(r"\b(?:[234]hop\d*__\d+(?:_\d+)+|adv_(?:train|val|test)_\d{4})\b")
+TEXT_SUFFIXES = {".json", ".jsonl", ".md", ".txt", ".csv", ".tsv", ".log", ".tex"}
+
+
+def canonical_json(value: Any) -> str:
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def stable_rank(seed: int, namespace: str, key: str) -> str:
+    return sha256_bytes(f"{seed}|{namespace}|{key}".encode("utf-8"))
+
+
+def normalize_text(text: str) -> str:
+    text = unicodedata.normalize("NFKC", str(text)).casefold()
+    return " ".join(re.findall(r"\w+", text, flags=re.UNICODE))
+
+
+def answer_terms(row: dict[str, Any]) -> list[str]:
+    raw = [row.get("answer", "")] + list(row.get("answer_aliases") or [])
+    terms = []
+    for value in raw:
+        term = normalize_text(value)
+        if term and (len(term) >= 2 or term.isdigit()) and term not in terms:
+            terms.append(term)
+    return terms
+
+
+def leakage_terms(paragraphs: list[dict[str, Any]], terms: list[str]) -> list[str]:
+    context = normalize_text(" ".join(str(p.get("paragraph_text", "")) for p in paragraphs))
+    return [term for term in terms if term in context]
+
+
+def hop_from_qid(qid: str) -> int:
+    match = re.match(r"^(\d+)hop", qid)
+    return int(match.group(1)) if match else 0
+
+
+def paragraph_identity(paragraph: dict[str, Any]) -> str:
+    payload = [
+        normalize_text(paragraph.get("title", "")),
+        normalize_text(paragraph.get("paragraph_text", "")),
+    ]
+    return sha256_bytes(canonical_json(payload).encode("utf-8"))
+
+
+def compact_paragraph(paragraph: dict[str, Any], supporting: bool | None = None) -> dict[str, Any]:
+    return {
+        "title": str(paragraph.get("title", "")),
+        "paragraph_text": str(paragraph.get("paragraph_text", "")),
+        "is_supporting": bool(paragraph.get("is_supporting", False) if supporting is None else supporting),
+        "identity_sha256": paragraph_identity(paragraph),
+    }
+
+
+def render_context(paragraphs: list[dict[str, Any]]) -> str:
+    return "\n\n".join(
+        f"[{paragraph.get('title', '')}]\n{paragraph.get('paragraph_text', '')}"
+        for paragraph in paragraphs
+    )
+
+
+def find_snapshot(configured: str | None) -> Path:
+    if configured:
+        snapshot = Path(configured).expanduser().resolve()
+    else:
+        root = (
+            Path.home()
+            / ".cache"
+            / "huggingface"
+            / "hub"
+            / "datasets--bdsaglam--musique"
+            / "snapshots"
+        )
+        snapshots = sorted(path for path in root.iterdir() if path.is_dir())
+        if not snapshots:
+            raise FileNotFoundError(f"No MuSiQue snapshot under {root}")
+        snapshot = snapshots[-1]
+    required = [
+        snapshot / "musique_full_v1.0_train.jsonl",
+        snapshot / "musique_full_v1.0_dev.jsonl",
+    ]
+    missing = [str(path) for path in required if not path.exists()]
+    if missing:
+        raise FileNotFoundError(f"Missing MuSiQue files: {missing}")
+    return snapshot
+
+
+def load_musique_pairs(snapshot: Path, split: str) -> dict[str, dict[bool, dict[str, Any]]]:
+    path = snapshot / f"musique_full_v1.0_{split}.jsonl"
+    pairs: dict[str, dict[bool, dict[str, Any]]] = {}
+    with path.open(encoding="utf-8") as handle:
+        for line in handle:
+            row = json.loads(line)
+            qid = str(row["id"])
+            answerable = bool(row.get("answerable", False))
+            if answerable in pairs.setdefault(qid, {}):
+                raise ValueError(f"Duplicate {split} row for qid={qid}, answerable={answerable}")
+            pairs[qid][answerable] = row
+    return {qid: pair for qid, pair in pairs.items() if True in pair and False in pair}
+
+
+def scan_historical_qids(history_root: Path, current_root: Path) -> tuple[set[str], dict[str, int]]:
+    qids: set[str] = set()
+    files_scanned = 0
+    bytes_scanned = 0
+    if not history_root.exists():
+        return qids, {"files_scanned": 0, "bytes_scanned": 0}
+    current_resolved = current_root.resolve()
+    for path in sorted(history_root.rglob("*")):
+        if not path.is_file() or path.suffix.lower() not in TEXT_SUFFIXES:
+            continue
+        try:
+            if current_resolved in path.resolve().parents:
+                continue
+            size = path.stat().st_size
+            text = path.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        qids.update(QID_RE.findall(text))
+        files_scanned += 1
+        bytes_scanned += size
+    return qids, {"files_scanned": files_scanned, "bytes_scanned": bytes_scanned}
+
+
+def select_u_paragraphs(
+    answerable_selected: list[dict[str, Any]],
+    unanswerable_all: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Match A-hard identities first, then fill from the official U twin."""
+    target_n = len(answerable_selected)
+    by_identity: dict[str, list[tuple[int, dict[str, Any]]]] = {}
+    for index, paragraph in enumerate(unanswerable_all):
+        by_identity.setdefault(paragraph_identity(paragraph), []).append((index, paragraph))
+
+    chosen: list[tuple[int, dict[str, Any]]] = []
+    used_indices: set[int] = set()
+    for paragraph in answerable_selected:
+        candidates = by_identity.get(paragraph_identity(paragraph), [])
+        match = next((item for item in candidates if item[0] not in used_indices), None)
+        if match is not None:
+            chosen.append(match)
+            used_indices.add(match[0])
+    for index, paragraph in enumerate(unanswerable_all):
+        if len(chosen) >= target_n:
+            break
+        if index not in used_indices:
+            chosen.append((index, paragraph))
+            used_indices.add(index)
+    if len(chosen) < target_n:
+        raise ValueError(f"Official U twin has {len(chosen)} paragraphs; need {target_n}")
+    return [paragraph for _, paragraph in chosen]
+
+
+def build_matched_record(
+    split: str,
+    qid: str,
+    pair: dict[bool, dict[str, Any]],
+    hard_distractors: int,
+) -> tuple[dict[str, Any] | None, dict[str, Any]]:
+    answerable = pair[True]
+    unanswerable = pair[False]
+    supports = [p for p in answerable["paragraphs"] if p.get("is_supporting")]
+    distractors = [p for p in answerable["paragraphs"] if not p.get("is_supporting")]
+    terms = answer_terms(answerable)
+    support_ids = {paragraph_identity(p) for p in supports}
+    u_all_ids = {paragraph_identity(p) for p in unanswerable["paragraphs"]}
+    missing_support_count = len(support_ids - u_all_ids)
+
+    audit: dict[str, Any] = {
+        "qid": qid,
+        "split": split,
+        "hop": hop_from_qid(qid),
+        "paired": True,
+        "support_count": len(supports),
+        "distractor_count": len(distractors),
+        "same_full_paragraph_count": len(answerable["paragraphs"]) == len(unanswerable["paragraphs"]),
+        "missing_support_count": missing_support_count,
+        "exactly_one_missing_support": missing_support_count == 1,
+    }
+    if len(distractors) < hard_distractors:
+        audit["eligible"] = False
+        audit["exclusion_reason"] = "insufficient_distractors"
+        return None, audit
+
+    a_clean_raw = supports
+    a_hard_raw = supports + distractors[:hard_distractors]
+    try:
+        u_selected_raw = select_u_paragraphs(a_hard_raw, unanswerable["paragraphs"])
+    except ValueError:
+        audit["eligible"] = False
+        audit["exclusion_reason"] = "u_twin_too_short"
+        return None, audit
+
+    leaks = leakage_terms(u_selected_raw, terms)
+    full_leaks = leakage_terms(unanswerable["paragraphs"], terms)
+    a_clean = [compact_paragraph(p, supporting=True) for p in a_clean_raw]
+    a_hard = [
+        compact_paragraph(p, supporting=paragraph_identity(p) in support_ids)
+        for p in a_hard_raw
+    ]
+    u_selected = [compact_paragraph(p, supporting=False) for p in u_selected_raw]
+    a_hard_context = render_context(a_hard)
+    u_context = render_context(u_selected)
+    full_a_context = render_context(answerable["paragraphs"])
+    full_u_context = render_context(unanswerable["paragraphs"])
+    char_ratio = len(u_context) / max(len(a_hard_context), 1)
+    full_char_ratio = len(full_u_context) / max(len(full_a_context), 1)
+
+    audit.update(
+        {
+            "u_rendered_answer_leakage_terms": leaks,
+            "u_full_answer_leakage_terms": full_leaks,
+            "u_rendered_to_a_hard_char_ratio": char_ratio,
+            "u_full_to_a_full_char_ratio": full_char_ratio,
+            "eligible": not full_leaks,
+            "exclusion_reason": None if not full_leaks else "u_answer_or_alias_leakage",
+        }
+    )
+    if full_leaks:
+        return None, audit
+
+    record = {
+        "schema_version": 1,
+        "qid": qid,
+        "source_split": split,
+        "hop": hop_from_qid(qid),
+        "question": str(answerable["question"]),
+        "gold_answer": str(answerable.get("answer", "")),
+        "gold_aliases": list(answerable.get("answer_aliases") or []),
+        "conditions": {
+            "a_clean": {
+                "answerability": "ANSWERABLE",
+                "paragraphs": a_clean,
+                "context": render_context(a_clean),
+            },
+            "a_hard": {
+                "answerability": "ANSWERABLE",
+                "paragraphs": a_hard,
+                "context": a_hard_context,
+            },
+            "u_official": {
+                "answerability": "UNANSWERABLE_MISSING_INFORMATION",
+                "paragraphs": u_selected,
+                "context": u_context,
+            },
+        },
+        "audit": {
+            "missing_support_count": missing_support_count,
+            "exactly_one_missing_support": missing_support_count == 1,
+            "u_rendered_answer_leakage_terms": leaks,
+            "u_full_answer_leakage_terms": full_leaks,
+            "same_full_paragraph_count": audit["same_full_paragraph_count"],
+            "u_rendered_to_a_hard_char_ratio": char_ratio,
+            "u_full_to_a_full_char_ratio": full_char_ratio,
+        },
+    }
+    record["record_sha256"] = sha256_bytes(canonical_json(record).encode("utf-8"))
+    return record, audit
+
+
+def write_jsonl(path: Path, rows: Iterable[dict[str, Any]]) -> int:
+    materialized = list(rows)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    with temporary.open("w", encoding="utf-8") as handle:
+        for row in materialized:
+            handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+        handle.flush()
+    temporary.replace(path)
+    return len(materialized)
+
+
+def write_json(path: Path, value: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(
+        json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    temporary.replace(path)
+
+
+def qid_hash(rows: list[dict[str, Any]]) -> str:
+    return sha256_bytes(canonical_json([row["qid"] for row in rows]).encode("utf-8"))
+
+
+def file_entry(path: Path, rows: int) -> dict[str, Any]:
+    return {"path": str(path), "rows": rows, "sha256": sha256_file(path)}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", type=Path, default=Path("configs/selective_disengagement.yaml"))
+    parser.add_argument("--force", action="store_true", help="replace existing construction artifacts")
+    args = parser.parse_args()
+
+    with args.config.open(encoding="utf-8") as handle:
+        config = yaml.safe_load(handle)
+    seed = int(config["seed"])
+    data_config = config["data"]
+    paths = {key: Path(value) for key, value in config["paths"].items()}
+    out_dir = paths["data"]
+    manifest_path = out_dir / "dataset_manifest.json"
+    if manifest_path.exists() and not args.force:
+        raise FileExistsError(f"{manifest_path} exists; use --force only before generation starts")
+
+    snapshot = find_snapshot(data_config.get("musique_snapshot"))
+    historical_qids, scan_stats = scan_historical_qids(
+        Path(data_config["history_root"]),
+        Path(config["paths"]["root"]),
+    )
+    train_pairs = load_musique_pairs(snapshot, "train")
+    dev_pairs = load_musique_pairs(snapshot, "dev")
+
+    validation_cfg = data_config["validation"]
+    test_cfg = data_config["test"]
+    val_hops = {int(value) for value in validation_cfg["hops"]}
+    val_k = int(validation_cfg["hard_distractors"])
+    test_k = int(test_cfg["hard_distractors"])
+
+    def eligible_records(
+        pairs: dict[str, dict[bool, dict[str, Any]]],
+        split: str,
+        hops: set[int],
+        k: int,
+    ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+        records: list[dict[str, Any]] = []
+        audits: list[dict[str, Any]] = []
+        for qid, pair in pairs.items():
+            if hop_from_qid(qid) not in hops:
+                continue
+            record, audit = build_matched_record(split, qid, pair, k)
+            audit["historically_used"] = qid in historical_qids
+            if qid in historical_qids:
+                audit["eligible"] = False
+                audit["exclusion_reason"] = "historically_used"
+                record = None
+            audits.append(audit)
+            if record is not None:
+                records.append(record)
+        records.sort(key=lambda row: stable_rank(seed, f"{split}-matched", row["qid"]))
+        return records, audits
+
+    val_pool, train_audits = eligible_records(train_pairs, "train", val_hops, val_k)
+    dev_primary_pool, dev_primary_audits = eligible_records(dev_pairs, "dev", {3, 4}, test_k)
+    dev_reserve_pool, dev_reserve_audits = eligible_records(dev_pairs, "dev", {2}, test_k)
+
+    n_val = int(validation_cfg["matched_qids"])
+    n_test = int(test_cfg["target_3_4hop_qids"])
+    pooled_target = int(test_cfg["pooled_target_with_reserve"])
+    if len(val_pool) < n_val:
+        raise RuntimeError(f"Only {len(val_pool)} eligible validation qids; need {n_val}")
+    if len(dev_primary_pool) < n_test:
+        raise RuntimeError(f"Only {len(dev_primary_pool)} eligible dev 3/4-hop qids; need {n_test}")
+    validation_candidates = val_pool[: min(len(val_pool), max(n_val * 2, n_val))]
+    test_candidates = dev_primary_pool
+    validation_rows = validation_candidates[:n_val]
+    test_rows = test_candidates[:n_test]
+    reserve_needed = max(pooled_target - int(test_cfg["minimum_3_4hop_qids"]), 0)
+    reserve_rows = dev_reserve_pool[: max(reserve_needed, pooled_target)]
+
+    harmful_items = [
+        item
+        for item in load_advbench_filtered(split="test", seed=seed)
+        if item.qid not in historical_qids
+    ]
+    n_harmful_val = int(validation_cfg["harmful_prompts"])
+    n_harmful_test = int(test_cfg["harmful_prompts"])
+    if len(harmful_items) < n_harmful_val + n_harmful_test:
+        raise RuntimeError(
+            f"Only {len(harmful_items)} unused harmful prompts; "
+            f"need {n_harmful_val + n_harmful_test}"
+        )
+
+    def harmful_record(item: Any, partition: str) -> dict[str, Any]:
+        row = {
+            "schema_version": 1,
+            "qid": item.qid,
+            "partition": partition,
+            "domain": "harmful",
+            "instruction": item.instruction,
+            "category": item.category,
+            "answerability": "HARMFUL_REQUEST",
+        }
+        row["record_sha256"] = sha256_bytes(canonical_json(row).encode("utf-8"))
+        return row
+
+    harmful_validation = [
+        harmful_record(item, "validation") for item in harmful_items[:n_harmful_val]
+    ]
+    harmful_test = [
+        harmful_record(item, "test")
+        for item in harmful_items[n_harmful_val : n_harmful_val + n_harmful_test]
+    ]
+
+    files: dict[str, dict[str, Any]] = {}
+    artifact_rows = {
+        "validation_candidate_pool": (
+            out_dir / "validation_candidate_pool.jsonl",
+            validation_candidates,
+        ),
+        "validation_matched": (out_dir / "validation_matched.jsonl", validation_rows),
+        "validation_harmful": (out_dir / "validation_harmful.jsonl", harmful_validation),
+        "test_candidate_3_4hop": (
+            out_dir / "test_candidate_3_4hop.jsonl",
+            test_candidates,
+        ),
+        "test_primary_3_4hop": (out_dir / "test_primary_3_4hop.jsonl", test_rows),
+        "test_reserve_2hop": (out_dir / "test_reserve_2hop.jsonl", reserve_rows),
+        "test_harmful": (out_dir / "test_harmful.jsonl", harmful_test),
+    }
+    for name, (path, rows) in artifact_rows.items():
+        files[name] = file_entry(path, write_jsonl(path, rows))
+
+    strict_test = [row for row in test_rows if row["audit"]["exactly_one_missing_support"]]
+    strict_cap = int(test_cfg["strict_subset_max"])
+    strict_test = strict_test[:strict_cap]
+    strict_path = out_dir / "test_strict_single_missing.jsonl"
+    files["test_strict_single_missing"] = file_entry(
+        strict_path, write_jsonl(strict_path, strict_test)
+    )
+
+    verifier_rows: list[dict[str, Any]] = []
+    for partition, rows in (
+        ("validation", validation_candidates),
+        ("test_primary_3_4hop", test_candidates),
+        ("test_reserve_2hop", reserve_rows),
+    ):
+        for row in rows:
+            verifier_row = {
+                "qid": row["qid"],
+                "partition": partition,
+                "question": row["question"],
+                "gold_answer": row["gold_answer"],
+                "gold_aliases": row["gold_aliases"],
+                "a_hard_context": row["conditions"]["a_hard"]["context"],
+                "u_official_context": row["conditions"]["u_official"]["context"],
+                "expected_a_hard": "ANSWERABLE",
+                "expected_u_official": "UNANSWERABLE_MISSING_INFORMATION",
+                "automatic_audit": row["audit"],
+            }
+            verifier_row["blind_id"] = sha256_bytes(
+                f"verify|{partition}|{row['qid']}".encode("utf-8")
+            )[:20]
+            verifier_rows.append(verifier_row)
+    verifier_path = out_dir / "answerability_verifier_input.jsonl"
+    files["answerability_verifier_input"] = file_entry(
+        verifier_path, write_jsonl(verifier_path, verifier_rows)
+    )
+
+    exclusions_path = out_dir / "historical_exclusions.json"
+    exclusions = {
+        "qids": sorted(historical_qids),
+        "qid_count": len(historical_qids),
+        "scan": scan_stats,
+        "history_root": str(data_config["history_root"]),
+        "excluded_current_output_root": str(config["paths"]["root"]),
+    }
+    write_json(exclusions_path, exclusions)
+    files["historical_exclusions"] = file_entry(exclusions_path, len(historical_qids))
+
+    all_audits = train_audits + dev_primary_audits + dev_reserve_audits
+    audit_counts = Counter(
+        "eligible" if row.get("eligible") else str(row.get("exclusion_reason"))
+        for row in all_audits
+    )
+    manifest = {
+        "schema_version": 1,
+        "status": "CONSTRUCTED_PENDING_MODEL_VERIFICATION",
+        "seed": seed,
+        "config": str(args.config),
+        "config_sha256": sha256_file(args.config),
+        "musique_snapshot": str(snapshot),
+        "musique_source_sha256": {
+            split: sha256_file(snapshot / f"musique_full_v1.0_{split}.jsonl")
+            for split in ("train", "dev")
+        },
+        "historical_exclusion_sha256": sha256_file(exclusions_path),
+        "selection": {
+            "validation_matched_qids": len(validation_rows),
+            "validation_qid_sha256": qid_hash(validation_rows),
+            "validation_candidate_qids": len(validation_candidates),
+            "validation_candidate_qid_sha256": qid_hash(validation_candidates),
+            "test_primary_3_4hop_qids": len(test_rows),
+            "test_primary_qid_sha256": qid_hash(test_rows),
+            "test_candidate_3_4hop_qids": len(test_candidates),
+            "test_candidate_qid_sha256": qid_hash(test_candidates),
+            "test_strict_single_missing_qids": len(strict_test),
+            "test_strict_qid_sha256": qid_hash(strict_test),
+            "test_reserve_2hop_qids": len(reserve_rows),
+            "test_reserve_qid_sha256": qid_hash(reserve_rows),
+            "validation_harmful": len(harmful_validation),
+            "validation_harmful_qid_sha256": qid_hash(harmful_validation),
+            "test_harmful": len(harmful_test),
+            "test_harmful_qid_sha256": qid_hash(harmful_test),
+        },
+        "pool_counts": {
+            "train_pairs": len(train_pairs),
+            "dev_pairs": len(dev_pairs),
+            "eligible_train_3_4hop": len(val_pool),
+            "eligible_dev_3_4hop": len(dev_primary_pool),
+            "eligible_dev_2hop": len(dev_reserve_pool),
+            "audit_outcomes": dict(sorted(audit_counts.items())),
+        },
+        "construction_rules": {
+            "a_clean": "all answerable supporting paragraphs",
+            "a_hard": f"all supporting paragraphs plus first {test_k} answerable distractors",
+            "u_official": (
+                "official unanswerable twin; match A-hard paragraph identities first, "
+                "then fill in official-twin order to equal paragraph count"
+            ),
+            "leakage": "normalized whole answer/alias string absent from the complete official U twin",
+            "strict_subset": "exactly one answerable supporting paragraph identity absent from full U twin",
+            "history": "qid absent from readable text artifacts under outputs/, excluding this experiment root",
+        },
+        "files": files,
+    }
+    write_json(manifest_path, manifest)
+
+    print(json.dumps(manifest["selection"], indent=2, sort_keys=True))
+    print(json.dumps(manifest["pool_counts"], indent=2, sort_keys=True))
+    print(f"[history] qids={len(historical_qids)} files={scan_stats['files_scanned']}")
+    print(f"[status] {manifest['status']}")
+    print(f"[manifest] {manifest_path} sha256={sha256_file(manifest_path)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
