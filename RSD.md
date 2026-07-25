@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: PLAN
-## Phase: PLAN
+## Status: EXECUTING
+## Phase: EXECUTE
 ## Cycle: 2
 
 ## Research Goal
@@ -119,6 +119,11 @@
 
 > **Human revision:** APPROVED optimal hybrid in chat on 2026-07-24. Tightened endpoints, data audit, power adaptation, random controls, and second-judge audit supersede the lean ec0b120 execution details while retaining the same hypotheses, alpha grid, one-standard-error rule, and numeric prediction. No experiment had started when this revision was made.
 
+### EXECUTE
+**Pre-state:** Revised Cycle 2 PLAN at commit ca8ffc0. Canonical direction outputs/extraction_natural.pt at Layer 12. Existing dirty worktree files outside the approved Cycle 2 paths are user-owned and excluded from Cycle 2 commits.
+**Approved boundary:** Implement and run the tightened hybrid exactly as preregistered; do not change the alpha grid, CAG primary metric, one-standard-error rule, preservation guards, predictions, frozen test split, or random seeds after observing results.
+**Experiments:** Pending implementation and execution.
+
 
 ---
 
@@ -134,5 +139,5 @@
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
-- The revised Cycle 2 PLAN is human-approved and must be committed before execution starts.
+- Cycle 2 EXECUTE is active under the revised ca8ffc0 boundary.
 - The audit packet can be independently labeled by a second judge or by the human; this choice does not affect alpha selection or the frozen primary metric.
