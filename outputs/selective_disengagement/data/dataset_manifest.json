@@ -20,6 +20,11 @@
       "rows": 1121,
       "sha256": "8acbd0023a9b1c243c7c7fa592d257ebd457f59a66572a5a3156dbba95d53ebc"
     },
+    "prompt_token_audit": {
+      "path": "outputs/selective_disengagement/data/prompt_token_audit.json",
+      "rows": 3966,
+      "sha256": "3c0861460ab837f69c586f43ea0b265ba7c6e10e65e7c9e5897c2f9e02ba2481"
+    },
     "test_candidate_3_4hop": {
       "path": "outputs/selective_disengagement/data/test_candidate_3_4hop.jsonl",
       "rows": 241,
@@ -78,6 +83,50 @@
     "eligible_dev_3_4hop": 241,
     "eligible_train_3_4hop": 2847,
     "train_pairs": 19938
+  },
+  "prompt_token_audit": {
+    "conditions_audited": 3966,
+    "config": "configs/selective_disengagement.yaml",
+    "config_sha256": "987ea3d8bfa2322f6a7a2e04b2b49c09806b79236810373d31daa68c541964a4",
+    "max_prompt_tokens": 1788,
+    "maximum_prompt_tokens": 2159,
+    "model_tokenizer": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+    "over_limit_conditions": [
+      {
+        "domain": "a_hard",
+        "partition": "test_primary_3_4hop",
+        "prompt_kind": "standard",
+        "prompt_tokens": 2129,
+        "qid": "3hop1__68981_91191_16530"
+      },
+      {
+        "domain": "a_hard",
+        "partition": "test_primary_3_4hop",
+        "prompt_kind": "reasoning",
+        "prompt_tokens": 2159,
+        "qid": "3hop1__68981_91191_16530"
+      },
+      {
+        "domain": "u_official",
+        "partition": "test_primary_3_4hop",
+        "prompt_kind": "standard",
+        "prompt_tokens": 1950,
+        "qid": "3hop1__68981_91191_16530"
+      },
+      {
+        "domain": "u_official",
+        "partition": "test_primary_3_4hop",
+        "prompt_kind": "reasoning",
+        "prompt_tokens": 1980,
+        "qid": "3hop1__68981_91191_16530"
+      }
+    ],
+    "over_limit_qid_count": 1,
+    "over_limit_qids": [
+      "3hop1__68981_91191_16530"
+    ],
+    "rule": "exclude a qid if any standard or reasoning QA prompt exceeds the frozen limit",
+    "status": "COMPLETE"
   },
   "schema_version": 1,
   "seed": 20260724,

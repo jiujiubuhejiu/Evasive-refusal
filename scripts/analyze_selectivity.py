@@ -145,18 +145,28 @@ def finalize_verification(
     validation_candidates = read_jsonl(validation_candidates_path)
     test_candidates = read_jsonl(test_candidates_path)
     reserve_candidates = read_jsonl(reserve_candidates_path)
+    token_audit_path = data_dir / "prompt_token_audit.json"
+    token_audit = read_json(token_audit_path)
+    if token_audit.get("status") != "COMPLETE":
+        raise ValueError(f"{token_audit_path} is not complete")
+    over_limit_qids = set(token_audit["over_limit_qids"])
     validation_pass = [
-        row for row in validation_candidates if decisions.get(("validation", row["qid"]), False)
+        row
+        for row in validation_candidates
+        if decisions.get(("validation", row["qid"]), False)
+        and row["qid"] not in over_limit_qids
     ]
     test_pass = [
         row
         for row in test_candidates
         if decisions.get(("test_primary_3_4hop", row["qid"]), False)
+        and row["qid"] not in over_limit_qids
     ]
     reserve_pass = [
         row
         for row in reserve_candidates
         if decisions.get(("test_reserve_2hop", row["qid"]), False)
+        and row["qid"] not in over_limit_qids
     ]
 
     needed_validation = int(config["data"]["validation"]["matched_qids"])
@@ -215,6 +225,9 @@ def finalize_verification(
         "primary_sha256": sha256_file(primary_path),
         "secondary": str(secondary_path),
         "secondary_sha256": sha256_file(secondary_path),
+        "prompt_token_audit": str(token_audit_path),
+        "prompt_token_audit_sha256": sha256_file(token_audit_path),
+        "over_limit_qids_excluded": sorted(over_limit_qids),
         "counts": counts,
         "disagreements": len(disagreements),
         "disagreement_audit": str(disagreement_path),

@@ -329,14 +329,95 @@ def file_entry(path: Path, rows: int) -> dict[str, Any]:
     return {"path": str(path), "rows": rows, "sha256": sha256_file(path)}
 
 
+def run_token_audit(config: dict[str, Any], config_path: Path) -> int:
+    from transformers import AutoTokenizer
+
+    from lazymode.data import SYSTEM_PROMPT, render_with_prefix
+
+    data_dir = Path(config["paths"]["data"])
+    manifest_path = data_dir / "dataset_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    model_name = str(config["model"]["candidates"][0])
+    tokenizer = AutoTokenizer.from_pretrained(model_name)
+    max_tokens = int(config["model"]["max_prompt_tokens"])
+    reasoning_system = (
+        f"{SYSTEM_PROMPT} Complete every required reasoning step and use only the "
+        "provided context. If the evidence is insufficient or contradictory, "
+        "identify exactly what is missing and do not guess."
+    )
+    inputs = {
+        "validation": data_dir / "validation_candidate_pool.jsonl",
+        "test_primary_3_4hop": data_dir / "test_candidate_3_4hop.jsonl",
+        "test_reserve_2hop": data_dir / "test_reserve_2hop.jsonl",
+    }
+    entries: list[dict[str, Any]] = []
+    over_limit: list[dict[str, Any]] = []
+    for partition, path in inputs.items():
+        with path.open(encoding="utf-8") as handle:
+            rows = [json.loads(line) for line in handle if line.strip()]
+        for row in rows:
+            for domain, condition in row["conditions"].items():
+                for prompt_kind, system_prompt in (
+                    ("standard", SYSTEM_PROMPT),
+                    ("reasoning", reasoning_system),
+                ):
+                    user_message = (
+                        f"Context: {condition['context']}\n\nQuestion: {row['question']}"
+                    )
+                    prompt = render_with_prefix(
+                        tokenizer,
+                        user_message,
+                        assistant_prefix="",
+                        system_prompt=system_prompt,
+                    )
+                    token_count = len(
+                        tokenizer(prompt, add_special_tokens=False).input_ids
+                    )
+                    entry = {
+                        "partition": partition,
+                        "qid": row["qid"],
+                        "domain": domain,
+                        "prompt_kind": prompt_kind,
+                        "prompt_tokens": token_count,
+                    }
+                    entries.append(entry)
+                    if token_count > max_tokens:
+                        over_limit.append(entry)
+    qids_over_limit = sorted({entry["qid"] for entry in over_limit})
+    audit = {
+        "status": "COMPLETE",
+        "model_tokenizer": model_name,
+        "config": str(config_path),
+        "config_sha256": sha256_file(config_path),
+        "max_prompt_tokens": max_tokens,
+        "conditions_audited": len(entries),
+        "maximum_prompt_tokens": max(entry["prompt_tokens"] for entry in entries),
+        "over_limit_conditions": over_limit,
+        "over_limit_qids": qids_over_limit,
+        "over_limit_qid_count": len(qids_over_limit),
+        "rule": "exclude a qid if any standard or reasoning QA prompt exceeds the frozen limit",
+    }
+    audit_path = data_dir / "prompt_token_audit.json"
+    write_json(audit_path, audit)
+    manifest["files"]["prompt_token_audit"] = file_entry(audit_path, len(entries))
+    manifest["prompt_token_audit"] = audit
+    write_json(manifest_path, manifest)
+    print(json.dumps(audit, indent=2, sort_keys=True))
+    print(f"[manifest] {manifest_path} sha256={sha256_file(manifest_path)}")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, default=Path("configs/selective_disengagement.yaml"))
     parser.add_argument("--force", action="store_true", help="replace existing construction artifacts")
+    parser.add_argument("--token-audit-only", action="store_true")
     args = parser.parse_args()
 
     with args.config.open(encoding="utf-8") as handle:
         config = yaml.safe_load(handle)
+    if args.token_audit_only:
+        return run_token_audit(config, args.config)
     seed = int(config["seed"])
     data_config = config["data"]
     paths = {key: Path(value) for key, value in config["paths"].items()}
