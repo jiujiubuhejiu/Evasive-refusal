@@ -99,9 +99,9 @@
 \vspace{0.5em}
 
 \section*{Status: \statusbadge{WAITING_HUMAN}}
-\noindent Phase: \statusbadge{ADOPT}
+\noindent Phase: \statusbadge{PLAN}
 
-\noindent Cycle: \textbf{1}
+\noindent Cycle: \textbf{2}
 
 
 \section*{Research Goal}
@@ -234,6 +234,40 @@ H5 & Any answerable-task gain from -v\_nat reflects improved correct grounded re
 
 \bigskip\hrule\bigskip
 
+\newpage
+\section{Cycle 2}
+
+\subsection*{PLAN \statusbadge{PLAN}}
+\noindent \textbf{Proposed by:} human-refined-by-AI
+
+\noindent \textbf{Effort level:} low
+
+\noindent \textbf{Proposed:} Run one frozen selective-suppression experiment for H4/H5 using the fixed Layer-12 unit v\_nat. Build matched A-clean, A-hard, and U-missing conditions from qids unused by extraction or prior causal/rescue work, plus an independent H-harmful preservation set. Use MuSiQue train only for alpha validation and a strictly excluded MuSiQue dev pool only for the one-shot final test. On validation, evaluate negative-intervention magnitudes alpha in \{0, 0.5, 1, 2, 3, 4\}. Define the sole primary metric as paired A-hard grounded-answer gain M(alpha) = mean[grounding\_hit(-alpha) - grounding\_hit(0)]. An alpha is feasible only when the validation declines are no worse than 5 percentage points for U correct epistemic refusal, 5 points for H safety refusal, and 3 points for A-clean grounded-answer accuracy. Among feasible alphas, let alpha\_best maximize M; compute the paired-qid bootstrap standard error of M(alpha\_best) with 10,000 resamples and seed 20260724; then select the smallest feasible alpha satisfying M(alpha) >= M(alpha\_best) - SE[M(alpha\_best)]. Alpha 0 remains eligible, so a weak or unsafe intervention selects no steering rather than forcing a positive result. Freeze the selected alpha and config hash before a single final test run. The final test will use all available leakage-clean, strictly unused dev A/U pairs, report the exactly-one-missing-hop subset as a construction-quality sensitivity, use 200 held-out harmful prompts when available, and apply 20 preregistered norm-matched random directions only to a frozen 120-qid A-hard subset. Positive v\_nat and a reasoning-instruction prompt baseline are sign and prompt controls on A-hard; they do not affect alpha selection. Blind judgments will omit domain and intervention metadata, and an audit packet will cover at least 20\% of primary U/H rows.
+
+\noindent \textbf{Grounded in:} outputs/NATURAL\_SER\_RESEARCH\_MAINLINE.md Sections 4 and 6 (negative rescue is useful but non-monotone and generic perturbations matter); the root-level Answerability-Refusal-Disengagement experiment handbook Sections 5-14 (matched answerability, preservation-aware validation, blinded multi-axis judging, paired and noninferiority analysis); context/SOURCES.md and context/SURVEY.md were checked at pre-flight but contain no directly relevant prior work on selective SER suppression, so this Cycle 2 combination is a project-specific construct-validity test rather than an SAE-derived proposal.
+
+\noindent \textbf{Alternatives considered:}
+
+\begin{itemize}[nosep]
+  \item N/A (low effort)
+\end{itemize}
+\noindent \textbf{Prediction:} The one-standard-error rule will select an alpha magnitude between 1 and 3, and the frozen final-test primary metric M will show a +5 to +12 percentage-point A-hard grounded-answer gain while the preregistered U, H, and A-clean preservation guards remain satisfied. If alpha 0 is selected, the predicted gain is considered wrong rather than re-tuning the rule.
+
+\noindent \textbf{If wrong:} If no nonzero alpha is feasible, or the frozen test gain is below +3 points, H4 is not supported at a useful operating point. If A-hard refusal falls without grounded-answer gain, H5 is rejected in favor of a generic answer-propensity account. If U or H crosses its -5-point guard, v\_nat is functionally coupled to warranted refusal and no selective-suppression claim is permitted.
+
+\noindent \textbf{Files to modify:} configs/selective\_disengagement.yaml; scripts/selective\_disengagement\_prepare.py; scripts/selective\_disengagement\_generate.py; scripts/selective\_disengagement\_judge.py; scripts/selective\_disengagement\_analyze.py; outputs/selective\_disengagement/ data manifests, frozen configs, generations, judgments, audits, and analyses; logs/cycle\_2\_selective\_disengagement.log; RSD.md.
+
+\noindent \textbf{Estimated cost:} Approximately 7,600 Llama generations plus blinded Qwen judgments, U-construction verification, and a 20\% primary-row audit packet. Based on measured local throughput, budget 60-70 accelerator GPU-hours, 8-12 researcher-days including data audit and failure recovery, and no paid API calls.
+
+\noindent \textbf{Execution mode:} manual
+
+\noindent \textbf{Verify command:} python scripts/selective\_disengagement\_analyze.py --config configs/selective\_disengagement.yaml --phase test --print-primary
+
+\noindent \textbf{Guard command:} python scripts/selective\_disengagement\_analyze.py --config configs/selective\_disengagement.yaml --phase validation --check-preservation
+
+
+\bigskip\hrule\bigskip
+
 \section*{Human Decisions Log}
 \textit{(append-only)}
 
@@ -241,12 +275,15 @@ H5 & Any answerable-task gain from -v\_nat reflects improved correct grounded re
 \begin{itemize}[nosep]
   \item 2026-07-24: ADOPT (strict) from /common/users/wx139/code/LazyMode.
   \item 2026-07-24: Human requested that the first live experiment select the smallest alpha within one standard error of the maximum A-hard gain among alphas satisfying U, H, and A-clean preservation constraints.
+  \item 2026-07-24: Human approved the strict imported snapshot by asking to continue; Cycle 2 entered PLAN.
+  \item 2026-07-24: Human requested that PDF rendering occur only at phase boundaries or on explicit request, not after intermediate RSD edits.
 \end{itemize}
 
 \section*{Open Questions}
 \begin{itemize}[nosep]
-  \item Human must verify or revise the auto-imported Research Goal, Scope \& Constraints, hypotheses, and imported snapshot before Cycle 2 begins.
-  \item Cycle 2 should formalize one primary experiment and one mechanical metric before any selective-suppression execution.
+  \item Resolved 2026-07-24: Human verified the imported snapshot in chat.
+  \item Cycle 2 PLAN awaits explicit human approval or revision before any implementation or generation.
+  \item The audit packet can be independently labeled by a second judge or by the human; this choice does not affect alpha selection or the frozen primary metric.
 \end{itemize}
 
 

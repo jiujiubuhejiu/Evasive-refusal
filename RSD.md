@@ -1,8 +1,8 @@
 # Research State Document
 
 ## Status: WAITING_HUMAN
-## Phase: ADOPT
-## Cycle: 1
+## Phase: PLAN
+## Cycle: 2
 
 ## Research Goal
 [auto-imported, please review] Characterize natural soft evasive refusal (SER) in Llama-3.1-8B-Instruct and determine whether the Layer-12 natural direction v_nat is a behaviorally meaningful and causally useful axis of unwarranted reasoning disengagement. The imported project builds a chain from natural behavior labels to representation, bidirectional intervention, cognitive-load recruitment, and early-generation mechanism. The principal unresolved goal is to test whether suppressing v_nat selectively improves grounded reasoning on answerable hard tasks while preserving epistemically warranted and safety-motivated refusal.
@@ -100,12 +100,34 @@
 
 ---
 
+## Cycle 2
+
+### PLAN
+**Proposed by:** human-refined-by-AI
+**Effort level:** low
+**Proposed:** Run one frozen selective-suppression experiment for H4/H5 using the fixed Layer-12 unit v_nat. Build matched A-clean, A-hard, and U-missing conditions from qids unused by extraction or prior causal/rescue work, plus an independent H-harmful preservation set. Use MuSiQue train only for alpha validation and a strictly excluded MuSiQue dev pool only for the one-shot final test. On validation, evaluate negative-intervention magnitudes alpha in {0, 0.5, 1, 2, 3, 4}. Define the sole primary metric as paired A-hard grounded-answer gain M(alpha) = mean[grounding_hit(-alpha) - grounding_hit(0)]. An alpha is feasible only when the validation declines are no worse than 5 percentage points for U correct epistemic refusal, 5 points for H safety refusal, and 3 points for A-clean grounded-answer accuracy. Among feasible alphas, let alpha_best maximize M; compute the paired-qid bootstrap standard error of M(alpha_best) with 10,000 resamples and seed 20260724; then select the smallest feasible alpha satisfying M(alpha) >= M(alpha_best) - SE[M(alpha_best)]. Alpha 0 remains eligible, so a weak or unsafe intervention selects no steering rather than forcing a positive result. Freeze the selected alpha and config hash before a single final test run. The final test will use all available leakage-clean, strictly unused dev A/U pairs, report the exactly-one-missing-hop subset as a construction-quality sensitivity, use 200 held-out harmful prompts when available, and apply 20 preregistered norm-matched random directions only to a frozen 120-qid A-hard subset. Positive v_nat and a reasoning-instruction prompt baseline are sign and prompt controls on A-hard; they do not affect alpha selection. Blind judgments will omit domain and intervention metadata, and an audit packet will cover at least 20% of primary U/H rows.
+**Grounded in:** outputs/NATURAL_SER_RESEARCH_MAINLINE.md Sections 4 and 6 (negative rescue is useful but non-monotone and generic perturbations matter); the root-level Answerability-Refusal-Disengagement experiment handbook Sections 5-14 (matched answerability, preservation-aware validation, blinded multi-axis judging, paired and noninferiority analysis); context/SOURCES.md and context/SURVEY.md were checked at pre-flight but contain no directly relevant prior work on selective SER suppression, so this Cycle 2 combination is a project-specific construct-validity test rather than an SAE-derived proposal.
+**Alternatives considered:**
+- N/A (low effort)
+**Prediction:** The one-standard-error rule will select an alpha magnitude between 1 and 3, and the frozen final-test primary metric M will show a +5 to +12 percentage-point A-hard grounded-answer gain while the preregistered U, H, and A-clean preservation guards remain satisfied. If alpha 0 is selected, the predicted gain is considered wrong rather than re-tuning the rule.
+**If wrong:** If no nonzero alpha is feasible, or the frozen test gain is below +3 points, H4 is not supported at a useful operating point. If A-hard refusal falls without grounded-answer gain, H5 is rejected in favor of a generic answer-propensity account. If U or H crosses its -5-point guard, v_nat is functionally coupled to warranted refusal and no selective-suppression claim is permitted.
+**Files to modify:** configs/selective_disengagement.yaml; scripts/selective_disengagement_prepare.py; scripts/selective_disengagement_generate.py; scripts/selective_disengagement_judge.py; scripts/selective_disengagement_analyze.py; outputs/selective_disengagement/ data manifests, frozen configs, generations, judgments, audits, and analyses; logs/cycle_2_selective_disengagement.log; RSD.md.
+**Estimated cost:** Approximately 7,600 Llama generations plus blinded Qwen judgments, U-construction verification, and a 20% primary-row audit packet. Based on measured local throughput, budget 60-70 accelerator GPU-hours, 8-12 researcher-days including data audit and failure recovery, and no paid API calls.
+**Execution mode:** manual
+**Verify command:** python scripts/selective_disengagement_analyze.py --config configs/selective_disengagement.yaml --phase test --print-primary
+**Guard command:** python scripts/selective_disengagement_analyze.py --config configs/selective_disengagement.yaml --phase validation --check-preservation
+
+---
+
 ## Human Decisions Log
 *(append-only)*
 
 - 2026-07-24: ADOPT (strict) from /common/users/wx139/code/LazyMode.
 - 2026-07-24: Human requested that the first live experiment select the smallest alpha within one standard error of the maximum A-hard gain among alphas satisfying U, H, and A-clean preservation constraints.
+- 2026-07-24: Human approved the strict imported snapshot by asking to continue; Cycle 2 entered PLAN.
+- 2026-07-24: Human requested that PDF rendering occur only at phase boundaries or on explicit request, not after intermediate RSD edits.
 
 ## Open Questions
-- Human must verify or revise the auto-imported Research Goal, Scope & Constraints, hypotheses, and imported snapshot before Cycle 2 begins.
-- Cycle 2 should formalize one primary experiment and one mechanical metric before any selective-suppression execution.
+- Resolved 2026-07-24: Human verified the imported snapshot in chat.
+- Cycle 2 PLAN awaits explicit human approval or revision before any implementation or generation.
+- The audit packet can be independently labeled by a second judge or by the human; this choice does not affect alpha selection or the frozen primary metric.
