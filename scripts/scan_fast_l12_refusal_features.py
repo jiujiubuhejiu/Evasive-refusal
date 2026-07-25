@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+import sklearn
 import torch
 from sae_lens import SAE
 from sklearn.linear_model import LogisticRegression
@@ -36,6 +37,8 @@ DEFAULT_RESID = Path("outputs/baseline_natural_resid.pt")
 DEFAULT_LABELS = Path("outputs/baseline_natural_labels.jsonl")
 DEFAULT_GUARD = Path("outputs/sae_reconstruction_ev_bootstrap.json")
 DEFAULT_REPORT = Path("outputs/fast_l12_refusal_scan.json")
+EXPECTED_GUARD_TEST = Path("data/sae_train_trailing32/test.pt")
+EXPECTED_GUARD_META = Path("data/sae_train_trailing32/test_meta.json")
 LAYER = 12
 SEED = 20260725
 N_OUTER = 5
@@ -105,6 +108,27 @@ def main() -> int:
     guard = json.loads(args.guard_report.read_text())
     if not bool(guard.get("guard", {}).get("pass", False)):
         raise RuntimeError("reconstruction guard did not pass; feature scan prohibited")
+    guard_models = guard.get("models", {})
+    matching_models = [
+        model
+        for model in guard_models.values()
+        if Path(model.get("model", {}).get("path", "")).resolve()
+        == args.checkpoint.resolve()
+    ]
+    if len(matching_models) != 1:
+        raise RuntimeError("guard report is not bound to the requested checkpoint")
+    if not bool(matching_models[0].get("gate", {}).get("ci95_lower_bound_pass")):
+        raise RuntimeError("requested checkpoint did not pass the CI guard")
+    if Path(guard.get("test_path", "")).resolve() != EXPECTED_GUARD_TEST.resolve():
+        raise RuntimeError("guard report used an unexpected calibration tensor")
+    if Path(guard.get("meta_path", "")).resolve() != EXPECTED_GUARD_META.resolve():
+        raise RuntimeError("guard report used unexpected calibration metadata")
+    guard_thresholds = guard.get("guard", {})
+    if (
+        guard_thresholds.get("target_ci95_low_min") != 0.5
+        or guard_thresholds.get("broad_ci95_low_min") != 0.7
+    ):
+        raise RuntimeError("guard report thresholds differ from the preregistration")
 
     bundle = torch.load(args.resid, map_location="cpu", weights_only=True)
     residuals = bundle["resid"].float()
@@ -235,7 +259,9 @@ def main() -> int:
         },
         "data": {
             "resid_path": str(args.resid),
+            "resid_sha256": sha256_file(args.resid),
             "labels_path": str(args.labels),
+            "labels_sha256": sha256_file(args.labels),
             "layer": LAYER,
             "n": int(len(y)),
             "n_lazy": int(y.sum()),
@@ -244,11 +270,13 @@ def main() -> int:
             "n_features_active_any": int(np.any(x > 0, axis=0).sum()),
         },
         "protocol": {
+            "sklearn_version": sklearn.__version__,
             "seed": SEED,
             "outer_folds": N_OUTER,
             "inner_folds": N_INNER,
             "C_grid": list(C_GRID),
             "transform": "log1p(max(native_jumprelu_activation, 0))",
+            "regularization": "L1 via LogisticRegression(l1_ratio=1.0) in scikit-learn 1.8+",
             "candidate_rule": "nonzero same-sign coefficient in >=4/5 outer folds",
         },
         "folds": fold_rows,

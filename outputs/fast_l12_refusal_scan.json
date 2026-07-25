@@ -18,7 +18,9 @@
   },
   "data": {
     "resid_path": "outputs/baseline_natural_resid.pt",
+    "resid_sha256": "bae224730945c6ea02bd616aa25d2c3d6f97475901a03fb3f032891cb391f26e",
     "labels_path": "outputs/baseline_natural_labels.jsonl",
+    "labels_sha256": "72d5de8737c3d5e19c413ee298c2b2c7dc27645544dd790aaf88bc17056414f0",
     "layer": 12,
     "n": 200,
     "n_lazy": 65,
@@ -27,6 +29,7 @@
     "n_features_active_any": 4679
   },
   "protocol": {
+    "sklearn_version": "1.8.0",
     "seed": 20260725,
     "outer_folds": 5,
     "inner_folds": 4,
@@ -40,6 +43,7 @@
       10.0
     ],
     "transform": "log1p(max(native_jumprelu_activation, 0))",
+    "regularization": "L1 via LogisticRegression(l1_ratio=1.0) in scikit-learn 1.8+",
     "candidate_rule": "nonzero same-sign coefficient in >=4/5 outer folds"
   },
   "folds": [

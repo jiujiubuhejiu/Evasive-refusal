@@ -40,3 +40,8 @@ Audit notes:
 - 4,679/32,768 FAST features activate at least once on the natural L12 states.
 - All 9 stable candidates activate in 100% of both classes; their signal is activation magnitude, not firing prevalence.
 - This is weak exploratory predictive evidence only. No causal or monosemantic feature claim is permitted.
+
+Codex review disposition:
+- P1 claimed l1_ratio=1.0 retained L2. On installed scikit-learn 1.8.0, a fixed-data equivalence test against deprecated penalty="l1" produced max_abs_delta=0.0 and identical nonzero counts (2 vs 2); P1 was rejected as an older-API assumption.
+- P2 found that a passing guard report was not bound to the scanned checkpoint. Fixed by requiring an exact resolved checkpoint path match, the fixed UC/HQ calibration tensor and metadata, the checkpoint-specific CI pass, and the preregistered 0.50/0.70 thresholds.
+- The post-fix deterministic rerun reproduced pooled AUROC=0.716353276353 and the same 9 candidates.
