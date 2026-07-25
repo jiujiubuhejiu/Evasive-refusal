@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 2
 
 ## Research Goal
@@ -140,6 +140,31 @@
 - Operational note: this host has no dependency-complete system `python`; execution uses `/research/cbim/vast/wx139/.local/bin/uv run python` as the environment-qualified equivalent of the preregistered verify/guard commands. This changes no metric, threshold, seed, or analysis rule.
 - Persistence protocol: every generation/judgment is flushed to JSONL under a stable ID, `--resume` skips completed IDs, progress and hashes are written atomically to manifests, and long stages run in detached `tmux` sessions with logs. `tmux` protects against terminal/SSH closure; JSONL recovery protects against process or machine restart.
 
+**Human termination (2026-07-25):** The human explicitly terminated Cycle 2 and redirected the project to a public FAST Layer-12 SAE refusal-feature scan. No subject-model generation, intervention sweep, Qwen judgment, alpha selection, or test-set opening occurred. The recoverable construction artifacts and commits `301e8fb` and `0d7267b` are retained but frozen; they support no H4/H5 result.
+
+**Post-state:** Cycle 2 stopped after implementation pre-flight. The preregistered primary metric was not measured, and H4/H5 remain unevaluated.
+
+**Codex review:** Not run because the human terminated execution before a completed experimental diff or scientific result existed. The committed pre-flight artifacts remain independently revertible.
+
+### INTERPRET
+**Analysis:** Cycle 2 was terminated by human decision before behavioral generation. Its data-construction work establishes no selective-suppression result.
+
+**Prediction delta:**
+- Predicted: Alpha 1–3 and a +5 to +12 percentage-point A-hard CAG gain subject to preservation guards.
+- Actual: Not measured; execution stopped before intervention generation.
+- Delta: N/A (human-terminated before measurement).
+- Assessment: Unevaluated, not wrong.
+
+**Hypothesis updates:**
+- H4: active and unevaluated — no intervention result was produced.
+- H5: active and unevaluated — no correctness or unsupported-guess result was produced.
+
+**Next step proposal:** Start Cycle 3 with a reliability-gated evaluation of the downloaded public FAST `blocks.12.hook_resid_post` SAE, followed only on gate pass by a low-cost frozen-label natural SER feature scan.
+
+**Open questions:**
+- Whether the public FAST SAE reconstructs the local assistant-boundary distribution well enough for feature decomposition.
+- Whether sparse FAST SAE activations predict natural SER labels out of sample beyond a trivial chance baseline.
+
 
 ---
 
@@ -152,8 +177,9 @@
 - 2026-07-24: Human requested that PDF rendering occur only at phase boundaries or on explicit request, not after intermediate RSD edits.
 - 2026-07-24: Human approved the Cycle 2 selective-suppression PLAN and authorized execution.
 - 2026-07-24: Human selected the optimal hybrid: tightened evidence requirements with compute-efficient staged execution, and authorized execution after the revised PLAN commit.
+- 2026-07-25: Human terminated Cycle 2 before subject-model generation and directed transition to a FAST L12 refusal-feature scan.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
-- Cycle 2 EXECUTE is active under the revised ca8ffc0 boundary.
+- Cycle 2 was terminated before its primary metric was measured; H4/H5 remain unevaluated.
 - The audit packet can be independently labeled by a second judge or by the human; this choice does not affect alpha selection or the frozen primary metric.
