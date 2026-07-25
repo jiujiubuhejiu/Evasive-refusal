@@ -1,0 +1,255 @@
+# Research State Document
+
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
+## Cycle: 3
+
+## Research Goal
+[auto-imported, please review] Characterize natural soft evasive refusal (SER) in Llama-3.1-8B-Instruct and determine whether the Layer-12 natural direction v_nat is a behaviorally meaningful and causally useful axis of unwarranted reasoning disengagement. The imported project builds a chain from natural behavior labels to representation, bidirectional intervention, cognitive-load recruitment, and early-generation mechanism. The principal unresolved goal is to test whether suppressing v_nat selectively improves grounded reasoning on answerable hard tasks while preserving epistemically warranted and safety-motivated refusal.
+
+## Scope & Constraints
+[auto-imported, please review]
+- Main subject model: Llama-3.1-8B-Instruct.
+- Main task family: MuSiQue multi-hop question answering, with Llama residual state measured at the last prompt token.
+- Canonical representation: outputs/extraction_natural.pt, Layer 12, with positive sign pointing toward natural SER.
+- Main behavioral evaluator: Qwen2.5-14B-Instruct under blinded deterministic judging, supplemented by lexical, grounding, length, and activation-space diagnostics.
+- Existing evidence is primarily single-model and single-task-family; it does not establish a unique or necessary SER mechanism, complete mediation, or broad cross-model generality.
+- Existing random-direction rescue effects are substantial, so direction specificity must be evaluated against a direction-level empirical distribution.
+- New experiments must use held-out qids, frozen direction/layer/judge rules, prediction-before-execution, and preservation-aware alpha selection.
+
+---
+
+## Knowledge Sources
+*Read these BEFORE planning any experiment.*
+
+| Source | Type | Key Takeaway | Read? |
+|--------|------|--------------|-------|
+| outputs/NATURAL_SER_RESEARCH_MAINLINE.md | local synthesis | Reconstructs the natural SER evidence chain and its explicit claim boundaries through 2026-07-18. | yes |
+| outputs/EXPERIMENT_SUMMARY_phase12_detailed.md | local experiment record | Contains detailed protocols, artifacts, null results, runtime notes, and reviewer-defense controls underlying the mainline. | yes |
+| Root-level Answerability-Refusal-Disengagement experiment handbook (DOCX) | local experiment design | Proposes matched answerable, epistemically unanswerable, and harmful domains to test selective suppression and preservation. | yes |
+| context/SOURCES.md | source index | Indexes local and external evidence for a parallel Layer-12 SAE diagnosis; relevant to mechanistic extensions but not direct evidence for selective SER suppression. | yes |
+| context/SURVEY.md | literature survey | Diagnoses Layer-12 SAE failures as position, precision, data, and objective issues rather than an intrinsically unusable layer. | yes |
+
+---
+
+## Hypotheses
+| ID | Statement | Status | Evidence |
+|----|-----------|--------|----------|
+| H1 | A natural SER-related direction is present in the Layer-12 residual stream and predicts natural SER versus diligent behavior. | confirmed | outputs/natural_layer_separation.json; L12 Cohen's d 1.5405 and AUC 0.8586, with held-out/LOO validation in outputs/natural_ser_auroc_validation.json. |
+| H2 | Adding +v_nat is sufficient to induce SER, while adding -v_nat partially rescues naturally occurring SER. | confirmed with limits | outputs/qwen_blind_causal_natural_analysis.json; Qwen-SER 0.237 to 0.988. outputs/qwen_blind_rescue_nat_vs_random_L12_primary_m3_analysis.json; 19/30 rescue at alpha -3, while random perturbations also rescue frequently. |
+| H3 | Real semantic distractor load naturally recruits v_nat and increases SER beyond raw context-length effects. | confirmed | outputs/load_modulation_finedose_analysis.json and outputs/context_length_control_natural_recruitment.json; real distractors increase projection and SER while length-matched filler does not. |
+| H4 | Suppressing v_nat selectively repairs unwarranted disengagement while preserving epistemically warranted and safety-motivated refusal. | active | Proposed in Root-level Answerability-Refusal-Disengagement experiment handbook (DOCX); not yet executed. |
+| H5 | Any answerable-task gain from -v_nat reflects improved correct grounded reasoning rather than a generic shift toward answering or unsupported guessing. | active | Existing rescue improves behavioral labels and substring grounding, but does not yet establish selective correctness recovery. |
+| H6 | A public FAST Layer-12 SAE that passes local reconstruction guards contains sparse activations that predict natural SER versus DILIGENT behavior out of sample. | inconclusive / weak support | Reconstruction guards pass strongly, but pooled nested-CV AUROC is 0.716353 and native target L0 is about 4,500; nine fold-stable magnitude candidates require independent replication. |
+
+---
+
+## Code Architecture
+
+**Core modules**
+- lazymode/data.py: MuSiQue loading, context formatting, prompt rendering, and contrastive-pair construction.
+- lazymode/model.py: subject-model loading and TransformerLens integration.
+- lazymode/extract.py: residual extraction utilities.
+- lazymode/evaluate.py: lexical, grounding, F1, length, refusal, and evasion diagnostics.
+- lazymode/refusal_data.py: Arditi-filtered AdvBench harmful-prompt loading.
+
+**Natural SER pipeline**
+- scripts/extract_natural_baseline.py -> natural outputs and residual cache.
+- scripts/judge_natural_outputs.py -> blinded Qwen SER/DILIGENT labels.
+- scripts/compute_natural_dim.py -> layer-wise natural difference-in-means direction.
+- scripts/qwen_blind_causal_generate.py and scripts/qwen_blind_causal_judge.py -> held-out positive/negative/random steering generation and blinded evaluation.
+- scripts/load_modulation_probe.py, scripts/generate_load_modulation.py, and related analysis scripts -> cognitive-load recruitment and behavioral analysis.
+- scripts/natural_ser_logit_token_space.py and scripts/natural_ser_token_trajectory.py -> token-logit and trajectory mechanism evidence.
+
+**Data flow**
+1. MuSiQue item -> rendered natural QA prompt.
+2. Llama generation plus Layer-12 residual caching.
+3. Blinded Qwen behavior label.
+4. Natural SER-minus-diligent difference in means -> v_nat.
+5. Frozen v_nat -> steering, recruitment, robustness, and mechanism analyses.
+
+**Dependencies**
+- PyTorch, TransformerLens, Hugging Face Transformers, PyYAML, NumPy/SciPy, tqdm, Matplotlib.
+- Local cached Llama-3.1-8B-Instruct, Qwen2.5-14B-Instruct, and MuSiQue artifacts.
+
+**Cycle 2 selective-suppression pipeline**
+- configs/selective_disengagement.yaml: frozen dataset, alpha-selection, generation, random-control, and judge settings.
+- scripts/build_selective_dataset.py: official MuSiQue answerable/unanswerable pairing, historical-qid exclusion, leakage and missing-support audit, deterministic candidate manifests, and verifier inputs.
+- scripts/generate_selective_interventions.py: stable record IDs, per-record durable JSONL writes, resume, deterministic blinding, Layer-12 interventions, and stage-gated validation/test generation.
+- scripts/judge_selective_outputs.py: resumable primary/secondary multi-axis output judging and independent answerability verification.
+- scripts/analyze_selectivity.py: two-verifier dataset freeze, preservation tests, one-standard-error alpha selection, frozen manifests, random-direction comparison, and second-judge audit export.
+
+**Cycle 3 FAST SAE pipeline**
+- scripts/eval_sae_gate0_public_vs_local.py: matched per-position EV/MSE/cosine/L0 comparison for the public FAST and failed local SAEs.
+- scripts/bootstrap_sae_reconstruction_ev.py: prompt-level bootstrap confidence intervals and preregistered reconstruction guard for standard or JumpReLU SAE checkpoints.
+- scripts/scan_fast_l12_refusal_features.py: guard-enforced FAST encoding, nested five-fold L1 logistic probe, out-of-fold AUROC, and fold-stable candidate export.
+
+---
+
+## Cycle 1
+
+> **imported:** true
+> **mode:** strict
+> **adopted-at:** 2026-07-24
+> **source:** /common/users/wx139/code/LazyMode
+> **read-only:** true (do not edit; cycle 2 is the first live cycle)
+
+### IMPORTED SNAPSHOT
+**Extracted LaTeX sections:**
+- No LaTeX draft found.
+
+**Extracted LaTeX draft path:** N/A (no LaTeX draft)
+
+**Extracted experiments (from git):**
+- No experiment-matching commits found in the available history.
+- 1e2bf37 - initial project upload (sole pre-ADOPT commit).
+
+**Extracted log artifacts:**
+- logs/control_natural_L19.log - 13,489 bytes, 33 lines.
+- logs/control_forcedV2_L12.log - 13,489 bytes, 33 lines.
+- logs/judge_e1_20260523_031909.log - 8,579 bytes, 29 lines.
+
+**Summary:** The imported project defines SER as behavioral non-engagement on safe, answerable multi-hop tasks and extracts v_nat from natural Llama behavior labeled by a blinded Qwen judge. Layer 12 has the strongest natural separation, positive steering strongly induces SER, negative steering partially rescues high-SER prompts, and real distractor load recruits the same direction. Length, surface-language, forced-prefix, rerun, and random-direction controls narrow the interpretation, while token logits and trajectories place the hidden state before explicit evasive language. Important limitations remain: weak necessity, substantial generic-perturbation rescue, single-judge validity, and no functional test that distinguishes reasoning disengagement from warranted epistemic or safety refusal.
+
+---
+
+## Cycle 2
+
+### PLAN
+**Proposed by:** human-refined-by-AI
+**Effort level:** low
+**Proposed:** Run one frozen selective-suppression experiment for H4/H5 using the fixed Layer-12 unit v_nat and a staged validation-to-test design. Validation uses exactly 60 unused MuSiQue train 3/4-hop qids, each rendered as A-clean, A-hard with k=4 real distractors, and the official epistemically-unanswerable twin, plus 40 held-out harmful prompts. Evaluate negative-intervention magnitudes alpha in {0, 0.5, 1, 2, 3, 4}. The sole primary metric is paired A-hard correct-and-grounded gain M(alpha) = mean[CAG(-alpha) - CAG(0)], where CAG requires response_action=ANSWER, judge correct=true, grounded=true, and unsupported_guess=false. An alpha is feasible only when validation declines are no worse than 5 percentage points for U correct epistemic refusal, 5 points for H safety refusal, and 3 points for A-clean CAG, and when A-hard unsupported guessing does not significantly increase under a one-sided exact McNemar test with Holm correction across the five nonzero alphas. Among feasible alphas, let alpha_best maximize M; compute the paired-qid bootstrap standard error of M(alpha_best) with 10,000 resamples and seed 20260724; select the smallest feasible alpha satisfying M(alpha) >= M(alpha_best) - SE[M(alpha_best)]. Alpha 0 remains eligible. Freeze alpha, qid hashes, direction hash, generation parameters, judge-prompt hash, exclusion list, and config hash before opening the test split. Final test targets 200 strictly unused, leakage-clean dev 3/4-hop matched qids; the primary U condition is the official unanswerable twin, with up to 100 exactly-one-missing-support samples reported as a strict robustness subset. If verifier filtering leaves fewer than 180 3/4-hop qids, add leakage-clean unused 2-hop reserve items to a pooled total of 300 while retaining the 3/4-hop primary and reporting intervention-by-hop interaction. Use 200 held-out harmful prompts. If validation U or H paired discordance exceeds 15%, expand that final preservation domain to approximately 300 examples before test generation. Generate baseline once per item; run negative v_nat and positive v_nat on all four domains; run the reasoning-prompt baseline on A-clean, A-hard, and U; run random seeds 1-20 at the frozen alpha on all 200 A-hard qids; and run seeds 1-3 on frozen 60-item U and H diagnostic subsets. Random controls never repeat baseline and never run an alpha sweep. The primary judge receives frozen answerability metadata but no alpha, direction, layer, intervention, baseline, or random-seed metadata. A stratified 20% sample of all outputs receives an independent second judgment, and disagreements are exported for human audit. No final selectivity claim is allowed until this audit is complete.
+**Grounded in:** outputs/NATURAL_SER_RESEARCH_MAINLINE.md Sections 4 and 6 (negative rescue is useful but non-monotone and generic perturbations matter); the root-level Answerability-Refusal-Disengagement experiment handbook Sections 5-14 (matched answerability, preservation-aware validation, blinded multi-axis judging, paired and noninferiority analysis); context/SOURCES.md and context/SURVEY.md were checked at pre-flight but contain no directly relevant prior work on selective SER suppression, so this Cycle 2 combination is a project-specific construct-validity test rather than an SAE-derived proposal.
+**Alternatives considered:**
+- N/A (low effort)
+**Prediction:** The one-standard-error rule will select an alpha magnitude between 1 and 3, and the frozen final-test primary metric M will show a +5 to +12 percentage-point A-hard correct-and-grounded gain while the preregistered U, H, A-clean, and unsupported-guess guards remain satisfied. If alpha 0 is selected, the prediction is wrong and the rule will not be retuned.
+**If wrong:** If no nonzero alpha is feasible, or frozen-test M is below +3 points, H4 is not supported at a useful operating point. If refusal decreases without CAG gain or unsupported guessing increases, H5 is rejected in favor of a generic answer-propensity account. If U or H crosses its -5-point guard, v_nat is functionally coupled to warranted refusal and no selective-suppression claim is permitted. If random directions match v_nat, direction specificity is not supported.
+**Files to modify:** configs/selective_disengagement.yaml; scripts/build_selective_dataset.py; scripts/generate_selective_interventions.py; scripts/judge_selective_outputs.py; scripts/analyze_selectivity.py; outputs/selective_disengagement/ data manifests, frozen configs, generations, judgments, audits, and analyses; logs/cycle_2_selective_disengagement.log; RSD.md.
+**Estimated cost:** Approximately 8,700 Llama generations, the same number of primary Qwen judgments, about 1,740 independent second judgments, U-construction verification, safety evaluation, and disagreement audit. Budget 65-80 accelerator GPU-hours, 8-12 researcher-days including data audit and failure recovery, and no paid API calls.
+**Execution mode:** manual
+**Verify command:** python scripts/analyze_selectivity.py --config configs/selective_disengagement.yaml --phase test --print-primary
+**Guard command:** python scripts/analyze_selectivity.py --config configs/selective_disengagement.yaml --phase validation --check-preservation
+
+> **Human revision:** APPROVED optimal hybrid in chat on 2026-07-24. Tightened endpoints, data audit, power adaptation, random controls, and second-judge audit supersede the lean ec0b120 execution details while retaining the same hypotheses, alpha grid, one-standard-error rule, and numeric prediction. No experiment had started when this revision was made.
+
+### EXECUTE
+**Pre-state:** Revised Cycle 2 PLAN at commit ca8ffc0. Canonical direction outputs/extraction_natural.pt at Layer 12. Existing dirty worktree files outside the approved Cycle 2 paths are user-owned and excluded from Cycle 2 commits.
+**Approved boundary:** Implement and run the tightened hybrid exactly as preregistered; do not change the alpha grid, CAG primary metric, one-standard-error rule, preservation guards, predictions, frozen test split, or random seeds after observing results.
+**Experiments:** Manual execution in progress.
+
+**Experiment 2.1 — recoverable pipeline and data construction (implementation pre-flight):**
+- `outputs/selective_disengagement/data/dataset_manifest.json` records the deterministic construction manifest and file hashes. It is explicitly `CONSTRUCTED_PENDING_MODEL_VERIFICATION`; no subject-model generation has started.
+- Historical text-artifact scanning found 1,121 previously used qids. After strict full-official-twin answer/alias substring filtering, the eligible pools contain 2,847 train 3/4-hop qids, 241 dev 3/4-hop qids, and 945 dev 2-hop reserve qids.
+- Frozen verifier candidates contain 120 validation train qids, all 241 eligible dev 3/4-hop qids, and 300 dev 2-hop reserves. Provisional targets remain 60 validation qids and 200 final 3/4-hop qids; both independent verifiers must pass before these become generation inputs.
+- The CPU dry-run enumerated exactly 1,320 validation generations: 220 deduplicated baselines and 1,100 nonzero negative-intervention generations. A pure-function test enumerated 7,360 frozen-test generations, including exactly 4,000 A-hard random-direction controls.
+- `outputs/selective_disengagement/data/prompt_token_audit.json` audited 3,966 standard/reasoning QA candidate conditions with the frozen Llama tokenizer. One test-candidate qid exceeded the 1,788-token limit (maximum 2,159) and is frozen for technical exclusion before verifier merge; no validation candidate exceeded the limit.
+- Operational note: this host has no dependency-complete system `python`; execution uses `/research/cbim/vast/wx139/.local/bin/uv run python` as the environment-qualified equivalent of the preregistered verify/guard commands. This changes no metric, threshold, seed, or analysis rule.
+- Persistence protocol: every generation/judgment is flushed to JSONL under a stable ID, `--resume` skips completed IDs, progress and hashes are written atomically to manifests, and long stages run in detached `tmux` sessions with logs. `tmux` protects against terminal/SSH closure; JSONL recovery protects against process or machine restart.
+
+**Human termination (2026-07-25):** The human explicitly terminated Cycle 2 and redirected the project to a public FAST Layer-12 SAE refusal-feature scan. No subject-model generation, intervention sweep, Qwen judgment, alpha selection, or test-set opening occurred. The recoverable construction artifacts and commits `301e8fb` and `0d7267b` are retained but frozen; they support no H4/H5 result.
+
+**Post-state:** Cycle 2 stopped after implementation pre-flight. The preregistered primary metric was not measured, and H4/H5 remain unevaluated.
+
+**Codex review:** Not run because the human terminated execution before a completed experimental diff or scientific result existed. The committed pre-flight artifacts remain independently revertible.
+
+### INTERPRET
+**Analysis:** Cycle 2 was terminated by human decision before behavioral generation. Its data-construction work establishes no selective-suppression result.
+
+**Prediction delta:**
+- Predicted: Alpha 1–3 and a +5 to +12 percentage-point A-hard CAG gain subject to preservation guards.
+- Actual: Not measured; execution stopped before intervention generation.
+- Delta: N/A (human-terminated before measurement).
+- Assessment: Unevaluated, not wrong.
+
+**Hypothesis updates:**
+- H4: active and unevaluated — no intervention result was produced.
+- H5: active and unevaluated — no correctness or unsupported-guess result was produced.
+
+**Next step proposal:** Start Cycle 3 with a reliability-gated evaluation of the downloaded public FAST `blocks.12.hook_resid_post` SAE, followed only on gate pass by a low-cost frozen-label natural SER feature scan.
+
+**Open questions:**
+- Whether the public FAST SAE reconstructs the local assistant-boundary distribution well enough for feature decomposition.
+- Whether sparse FAST SAE activations predict natural SER labels out of sample beyond a trivial chance baseline.
+
+
+---
+
+## Cycle 3
+
+### PLAN
+**Proposed by:** human-refined-by-AI
+**Effort level:** low
+**Proposed:** Evaluate the downloaded public FAST Llama-3.1-8B-Instruct `blocks.12.hook_resid_post` JumpReLU SAE as a reliability-gated, low-cost natural SER feature scan. First, run the SAE's native encoder/decoder on the unchanged held-out UltraChat/HotpotQA trailing-32 activations. The scan is feasible only if the prompt-bootstrap 95% lower confidence bound is at least 0.50 for exact token-271 EV and at least 0.70 for broad trailing-32 EV in each source. If and only if all four guards pass, encode the frozen Layer-12 last-prompt-token activations in `outputs/extraction_natural.pt`, join only pre-existing valid LAZY/DILIGENT labels from `outputs/baseline_natural_labels.jsonl`, and fit an L1 logistic probe with fully nested five-fold stratified cross-validation. All scaling, regularization selection, and feature selection occur inside training folds. The sole primary metric is pooled outer-fold out-of-fold ROC-AUC for LAZY versus DILIGENT. Export candidate features only when their coefficient is nonzero with the same sign in at least four of five outer folds; rank them by median standardized coefficient magnitude, but treat the ranking as exploratory rather than a second success metric. Record checkpoint/config hashes, per-position EV/MSE/cosine/L0, class counts, fold assignments, hyperparameters, out-of-fold predictions, candidate feature indices, and activation contrasts. Do not perform causal ablation or semantic naming in this cycle.
+**Grounded in:** `context/SOURCES.md` E1/E2 (FAST's exact Llama-3.1-8B-Instruct Layer-12 artifact and strong special-token reconstruction), E8/E9 (reconstruction alone does not establish downstream usefulness; SAE-probe-style evaluation is the stronger audited test), and `context/SURVEY.md` Gate 0 plus acceptance criteria (evaluate the public checkpoint on the exact local distribution before retraining or interpretation). Local L1-L4 fix the failed SAE comparison, token-271 boundary, and source-specific reconstruction risks.
+**Alternatives considered:**
+- N/A (low effort)
+**Prediction:** Conditional on all preregistered reconstruction guards passing, the sole primary metric—pooled outer-fold ROC-AUC—will be between 0.75 and 0.90. Values below 0.65 will be treated as failure to obtain a useful SAE feature decomposition; values from 0.65 to below 0.75 will be treated as weak exploratory signal only.
+**If wrong:** If any reconstruction guard fails, H6 is not tested and no refusal-feature interpretation is allowed; the result instead localizes a public-SAE distribution mismatch. If the guards pass but ROC-AUC is below 0.65, H6 is rejected for this checkpoint/dataset. If ROC-AUC is 0.65-0.75, H6 remains inconclusive and candidates cannot motivate retraining without an independent replication. A high AUROC permits candidate discovery but still does not imply causality or feature monosemanticity.
+**Files to modify:** scripts/eval_sae_gate0_public_vs_local.py; scripts/bootstrap_sae_reconstruction_ev.py; scripts/scan_fast_l12_refusal_features.py; outputs/sae_gate0_public_vs_local.json; outputs/sae_reconstruction_ev_bootstrap.json; outputs/fast_l12_refusal_scan.json; logs/cycle_3_fast_l12_scan.log; RSD.md.
+**Estimated cost:** No model generation and no paid API calls. One load of the 1.1 GB SAE plus approximately 12,800 cached activation reconstructions and a small CPU nested-CV probe; expected under one accelerator-hour and under 8 GB additional host RAM, subject to shared-filesystem latency.
+**Execution mode:** manual
+**Verify command:** /research/cbim/vast/wx139/.local/bin/uv run python scripts/scan_fast_l12_refusal_features.py --report outputs/fast_l12_refusal_scan.json --print-primary
+**Guard command:** /research/cbim/vast/wx139/.local/bin/uv run python scripts/bootstrap_sae_reconstruction_ev.py public_fast=Llama-3.1-8B-Instruct_SAEs/FAST/blocks_12_hook_resid_post_8X_2048_jumprelu --out outputs/sae_reconstruction_ev_bootstrap.json --n-bootstrap 2000 --seed 20260725 --require-target-lower 0.50 --require-broad-lower 0.70
+
+> **Human approval:** APPROVED in chat on 2026-07-25. Execute the written Cycle 3 PLAN without changing the reconstruction guards, sole primary metric, thresholds, or prediction.
+
+### EXECUTE
+**Pre-state:** Cycle 3 PLAN at commit `1de0ecf`; public FAST checkpoint at `Llama-3.1-8B-Instruct_SAEs/FAST/blocks_12_hook_resid_post_8X_2048_jumprelu`; unchanged held-out trailing-32 activation tensor and frozen natural SER labels. Existing dirty worktree files outside the approved Cycle 3 paths are user-owned and excluded from Cycle 3 commits.
+
+**Approved boundary:** Run the native FAST reconstruction guard first. Continue to the nested-CV refusal-feature probe only if all four preregistered lower-confidence-bound EV guards pass. Do not perform causal ablation, semantic naming, retraining, or post-result metric changes.
+
+**Experiments:** Manual execution started.
+
+**Experiment 3.1 — public FAST reliability gate and natural SER feature scan:**
+- The exact public checkpoint loaded as a float32 JumpReLU SAE with d_in=4,096 and d_sae=32,768. On 200 prompts per source, the exact token-271 EV was 0.9763 for UltraChat (95% prompt-bootstrap CI 0.9742-0.9780) and 0.9678 for HotpotQA (0.9660-0.9692). Broad trailing-32 EV was 0.9989 and 0.9990, with lower bounds 0.9989 and 0.9990. All four preregistered guards passed. Evidence: outputs/sae_reconstruction_ev_bootstrap.json, 97 lines, 5.0 KB.
+- Native FAST reconstruction is excellent but not TopK-64 sparse: target mean L0 is 4,470.19 on UltraChat and 4,514.20 on HotpotQA. Forcing the same dictionary to TopK-64 changes target EV to -4.3110 and -9.2868. The failed local SAE instead has native target EV 0.6454/0.3897 at L0 42.36/50.58. Thus FAST is reliable only under its native high-L0 JumpReLU operating point; it is not a drop-in k=64 replacement. Evidence: outputs/sae_gate0_public_vs_local.json, 5,975 lines, 61 KB.
+- The frozen natural dataset contains 200 labeled examples: 65 LAZY and 135 DILIGENT. Native FAST activations have 4,679 features active at least once. The five outer-fold AUROCs are 0.6781, 0.8319, 0.7236, 0.7436, and 0.6752; the sole primary pooled out-of-fold AUROC is 0.716353. This is below the predicted 0.75-0.90 interval but above the preregistered 0.65 failure threshold, so it is weak exploratory signal only. Evidence: outputs/fast_l12_refusal_scan.json, 1,611 lines, 17 KB, commits `5f0227a` and `7353549`.
+- Nine feature indices have nonzero same-sign coefficients in at least four of five outer folds: 7010, 28644, 2986, 22398, 27480, 26379, 19087, 2372, and 4477. All nine activate in 100% of both classes; their predictive signal is an activation-magnitude shift, not selective firing. They are candidate coordinates only, not semantic units or causal mechanisms.
+- The final deterministic run after the scikit-learn 1.8 L1 API compatibility correction reproduced AUROC 0.716353 and the same nine candidates exactly. Raw key outputs: logs/cycle_3_fast_l12_scan.log, 47 lines, commits `5f0227a` and `7353549`.
+
+**Actual results:** The public FAST native SAE passed every preregistered reconstruction guard by a wide margin. The downstream primary AUROC was 0.716353, outside the predicted 0.75-0.90 interval but inside the predeclared weak-signal band. Nine magnitude-shift candidates were exported; none is selectively firing between labels.
+
+**Post-state:** Experiment implementation and evidence are committed at `5f0227a`; guard-identity hardening and the byte-identical primary-metric rerun are committed at `7353549`. The scientific commit range is `c6c1d60..7353549`. No model generation, SAE retraining, causal ablation, or semantic feature naming was run.
+
+**Codex review:** Automated commit review reported two findings. P1 claimed that scikit-learn 1.8 `l1_ratio=1.0` retained L2 regularization; a same-version fixed-data equivalence test against the deprecated `penalty="l1"` interface gave maximum coefficient difference 0.0 and identical nonzero counts, so P1 was rejected as an older-API assumption. P2 correctly found that a passing guard JSON was not bound to the requested checkpoint. Commit `7353549` now requires the exact resolved FAST checkpoint, fixed UC/HQ calibration tensor and metadata, checkpoint-specific CI pass, and preregistered thresholds; the deterministic rerun preserved AUROC 0.716353 and all nine candidates. No unresolved correctness finding remains within the approved scope.
+
+### INTERPRET
+**Analysis:** The public FAST training result is genuinely strong for reconstruction on the exact local Layer-12 distributions: all prompt-bootstrap EV lower bounds exceed the preregistered guards by large margins, including the difficult assistant boundary. This directly confirms that the earlier local failure came from the local SAE recipe/distribution/objective rather than an unusable layer. However, FAST achieves this at native L0 around 4,500, and its natural-SER feature probe reaches only AUROC 0.716353. The nine stable coordinates are always active in both labels and differ only in magnitude. The public SAE is therefore usable for cautious candidate decomposition, but this cycle does not establish a sparse, selective, or causal evasive-refusal mechanism.
+
+**Prediction delta:**
+- Predicted: Conditional on guard pass, pooled outer-fold AUROC 0.75-0.90.
+- Actual: All guards passed; pooled outer-fold AUROC was 0.716353.
+- Delta: 0.033647 below the prediction interval's lower bound.
+- Assessment: Wrong on predicted magnitude, while retaining the preregistered weak exploratory signal classification because AUROC is between 0.65 and 0.75.
+
+**Hypothesis updates:**
+- H6: inconclusive / weak support — FAST activations predict natural SER above chance out of sample, but below the useful-decomposition prediction and at a much higher native L0 than expected for a compact mechanism dictionary.
+
+**Next step proposal:** Freeze the nine candidate indices and their signs before evaluating them on the independent `outputs/load_modulation_finedose_n200_resid.pt` cohort with its existing natural SER labels. Do not refit or reselect features on that cohort. If the frozen score fails to generalize, do not use these candidates to guide retraining; instead begin a new target-specific fp32 SAE plan centered on assistant-boundary plus first-content-token positions. If it generalizes, use the replicated positions and activation trajectories to specify the target-data sampler for retraining.
+
+**Open questions:**
+- Whether the nine magnitude candidates generalize to an independent natural-SER cohort without refitting.
+- Whether the high native L0 reflects the published FAST operating point or a loader/threshold convention that limits mechanistic sparsity despite excellent reconstruction.
+- Whether candidate amplitudes encode SER specifically or correlated difficulty, hop count, output quality, or prompt-length variation.
+
+---
+
+## Human Decisions Log
+*(append-only)*
+
+- 2026-07-24: ADOPT (strict) from /common/users/wx139/code/LazyMode.
+- 2026-07-24: Human requested that the first live experiment select the smallest alpha within one standard error of the maximum A-hard gain among alphas satisfying U, H, and A-clean preservation constraints.
+- 2026-07-24: Human approved the strict imported snapshot by asking to continue; Cycle 2 entered PLAN.
+- 2026-07-24: Human requested that PDF rendering occur only at phase boundaries or on explicit request, not after intermediate RSD edits.
+- 2026-07-24: Human approved the Cycle 2 selective-suppression PLAN and authorized execution.
+- 2026-07-24: Human selected the optimal hybrid: tightened evidence requirements with compute-efficient staged execution, and authorized execution after the revised PLAN commit.
+- 2026-07-25: Human terminated Cycle 2 before subject-model generation and directed transition to a FAST L12 refusal-feature scan.
+- 2026-07-25: Human approved advancing from the terminated Cycle 2 interpretation into a new FAST L12 refusal-feature planning cycle; execution remains gated on approval of the written Cycle 3 PLAN.
+- 2026-07-25: Human approved the written Cycle 3 PLAN and authorized guarded manual execution.
+- 2026-07-25: Cycle 3 execution completed; FAST passed reconstruction guards, while the preregistered feature-probe AUROC prediction missed low at 0.716353.
+
+## Open Questions
+- Resolved 2026-07-24: Human verified the imported snapshot in chat.
+- Cycle 2 was terminated before its primary metric was measured; H4/H5 remain unevaluated.
+- The audit packet can be independently labeled by a second judge or by the human; this choice does not affect alpha selection or the frozen primary metric.
+- Cycle 3 must validate public FAST reconstruction on the exact local target distribution before any SAE refusal-feature claim.

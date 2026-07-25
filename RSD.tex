@@ -98,8 +98,8 @@
 \end{center}
 \vspace{0.5em}
 
-\section*{Status: \statusbadge{EXECUTING}}
-\noindent Phase: \statusbadge{EXECUTE}
+\section*{Status: \statusbadge{WAITING_HUMAN}}
+\noindent Phase: \statusbadge{INTERPRET}
 
 \noindent Cycle: \textbf{3}
 
@@ -153,7 +153,7 @@ H2 & Adding +v\_nat is sufficient to induce SER, while adding -v\_nat partially 
 H3 & Real semantic distractor load naturally recruits v\_nat and increases SER beyond raw context-length effects. & confirmed & outputs/load\_modulation\_finedose\_analysis.json and outputs/context\_length\_control\_natural\_recruitment.json; real distractors increase projection and SER while length-matched filler does not. \\
 H4 & Suppressing v\_nat selectively repairs unwarranted disengagement while preserving epistemically warranted and safety-motivated refusal. & active & Proposed in Root-level Answerability-Refusal-Disengagement experiment handbook (DOCX); not yet executed. \\
 H5 & Any answerable-task gain from -v\_nat reflects improved correct grounded reasoning rather than a generic shift toward answering or unsupported guessing. & active & Existing rescue improves behavioral labels and substring grounding, but does not yet establish selective correctness recovery. \\
-H6 & A public FAST Layer-12 SAE that passes local reconstruction guards contains sparse activations that predict natural SER versus DILIGENT behavior out of sample. & proposed & Exact public checkpoint E2 plus the frozen natural labels and residual cache; untested locally. \\
+H6 & A public FAST Layer-12 SAE that passes local reconstruction guards contains sparse activations that predict natural SER versus DILIGENT behavior out of sample. & inconclusive / weak support & Reconstruction guards pass strongly, but pooled nested-CV AUROC is 0.716353 and native target L0 is about 4,500; nine fold-stable magnitude candidates require independent replication. \\
 \bottomrule
 \end{longtable}
 
@@ -416,6 +416,36 @@ H6 & A public FAST Layer-12 SAE that passes local reconstruction guards contains
 \noindent \textbf{Codex review:} Automated commit review reported two findings. P1 claimed that scikit-learn 1.8 \texttt{l1\\_ratio=1.0} retained L2 regularization; a same-version fixed-data equivalence test against the deprecated \texttt{penalty="l1"} interface gave maximum coefficient difference 0.0 and identical nonzero counts, so P1 was rejected as an older-API assumption. P2 correctly found that a passing guard JSON was not bound to the requested checkpoint. Commit \texttt{7353549} now requires the exact resolved FAST checkpoint, fixed UC/HQ calibration tensor and metadata, checkpoint-specific CI pass, and preregistered thresholds; the deterministic rerun preserved AUROC 0.716353 and all nine candidates. No unresolved correctness finding remains within the approved scope.
 
 
+\subsection*{INTERPRET \statusbadge{INTERPRET}}
+\noindent \textbf{Analysis:} The public FAST training result is genuinely strong for reconstruction on the exact local Layer-12 distributions: all prompt-bootstrap EV lower bounds exceed the preregistered guards by large margins, including the difficult assistant boundary. This directly confirms that the earlier local failure came from the local SAE recipe/distribution/objective rather than an unusable layer. However, FAST achieves this at native L0 around 4,500, and its natural-SER feature probe reaches only AUROC 0.716353. The nine stable coordinates are always active in both labels and differ only in magnitude. The public SAE is therefore usable for cautious candidate decomposition, but this cycle does not establish a sparse, selective, or causal evasive-refusal mechanism.
+
+
+\noindent \textbf{Prediction delta:}
+
+\begin{itemize}[nosep]
+  \item Predicted: Conditional on guard pass, pooled outer-fold AUROC 0.75-0.90.
+  \item Actual: All guards passed; pooled outer-fold AUROC was 0.716353.
+  \item Delta: 0.033647 below the prediction interval's lower bound.
+  \item Assessment: Wrong on predicted magnitude, while retaining the preregistered weak exploratory signal classification because AUROC is between 0.65 and 0.75.
+\end{itemize}
+
+\noindent \textbf{Hypothesis updates:}
+
+\begin{itemize}[nosep]
+  \item H6: inconclusive / weak support — FAST activations predict natural SER above chance out of sample, but below the useful-decomposition prediction and at a much higher native L0 than expected for a compact mechanism dictionary.
+\end{itemize}
+
+\noindent \textbf{Next step proposal:} Freeze the nine candidate indices and their signs before evaluating them on the independent \texttt{outputs/load\\_modulation\\_finedose\\_n200\\_resid.pt} cohort with its existing natural SER labels. Do not refit or reselect features on that cohort. If the frozen score fails to generalize, do not use these candidates to guide retraining; instead begin a new target-specific fp32 SAE plan centered on assistant-boundary plus first-content-token positions. If it generalizes, use the replicated positions and activation trajectories to specify the target-data sampler for retraining.
+
+
+\noindent \textbf{Open questions:}
+
+\begin{itemize}[nosep]
+  \item Whether the nine magnitude candidates generalize to an independent natural-SER cohort without refitting.
+  \item Whether the high native L0 reflects the published FAST operating point or a loader/threshold convention that limits mechanistic sparsity despite excellent reconstruction.
+  \item Whether candidate amplitudes encode SER specifically or correlated difficulty, hop count, output quality, or prompt-length variation.
+\end{itemize}
+
 \bigskip\hrule\bigskip
 
 \section*{Human Decisions Log}
@@ -432,6 +462,7 @@ H6 & A public FAST Layer-12 SAE that passes local reconstruction guards contains
   \item 2026-07-25: Human terminated Cycle 2 before subject-model generation and directed transition to a FAST L12 refusal-feature scan.
   \item 2026-07-25: Human approved advancing from the terminated Cycle 2 interpretation into a new FAST L12 refusal-feature planning cycle; execution remains gated on approval of the written Cycle 3 PLAN.
   \item 2026-07-25: Human approved the written Cycle 3 PLAN and authorized guarded manual execution.
+  \item 2026-07-25: Cycle 3 execution completed; FAST passed reconstruction guards, while the preregistered feature-probe AUROC prediction missed low at 0.716353.
 \end{itemize}
 
 \section*{Open Questions}

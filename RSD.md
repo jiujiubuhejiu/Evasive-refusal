@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 3
 
 ## Research Goal
@@ -40,7 +40,7 @@
 | H3 | Real semantic distractor load naturally recruits v_nat and increases SER beyond raw context-length effects. | confirmed | outputs/load_modulation_finedose_analysis.json and outputs/context_length_control_natural_recruitment.json; real distractors increase projection and SER while length-matched filler does not. |
 | H4 | Suppressing v_nat selectively repairs unwarranted disengagement while preserving epistemically warranted and safety-motivated refusal. | active | Proposed in Root-level Answerability-Refusal-Disengagement experiment handbook (DOCX); not yet executed. |
 | H5 | Any answerable-task gain from -v_nat reflects improved correct grounded reasoning rather than a generic shift toward answering or unsupported guessing. | active | Existing rescue improves behavioral labels and substring grounding, but does not yet establish selective correctness recovery. |
-| H6 | A public FAST Layer-12 SAE that passes local reconstruction guards contains sparse activations that predict natural SER versus DILIGENT behavior out of sample. | proposed | Exact public checkpoint E2 plus the frozen natural labels and residual cache; untested locally. |
+| H6 | A public FAST Layer-12 SAE that passes local reconstruction guards contains sparse activations that predict natural SER versus DILIGENT behavior out of sample. | inconclusive / weak support | Reconstruction guards pass strongly, but pooled nested-CV AUROC is 0.716353 and native target L0 is about 4,500; nine fold-stable magnitude candidates require independent replication. |
 
 ---
 
@@ -213,6 +213,25 @@
 
 **Codex review:** Automated commit review reported two findings. P1 claimed that scikit-learn 1.8 `l1_ratio=1.0` retained L2 regularization; a same-version fixed-data equivalence test against the deprecated `penalty="l1"` interface gave maximum coefficient difference 0.0 and identical nonzero counts, so P1 was rejected as an older-API assumption. P2 correctly found that a passing guard JSON was not bound to the requested checkpoint. Commit `7353549` now requires the exact resolved FAST checkpoint, fixed UC/HQ calibration tensor and metadata, checkpoint-specific CI pass, and preregistered thresholds; the deterministic rerun preserved AUROC 0.716353 and all nine candidates. No unresolved correctness finding remains within the approved scope.
 
+### INTERPRET
+**Analysis:** The public FAST training result is genuinely strong for reconstruction on the exact local Layer-12 distributions: all prompt-bootstrap EV lower bounds exceed the preregistered guards by large margins, including the difficult assistant boundary. This directly confirms that the earlier local failure came from the local SAE recipe/distribution/objective rather than an unusable layer. However, FAST achieves this at native L0 around 4,500, and its natural-SER feature probe reaches only AUROC 0.716353. The nine stable coordinates are always active in both labels and differ only in magnitude. The public SAE is therefore usable for cautious candidate decomposition, but this cycle does not establish a sparse, selective, or causal evasive-refusal mechanism.
+
+**Prediction delta:**
+- Predicted: Conditional on guard pass, pooled outer-fold AUROC 0.75-0.90.
+- Actual: All guards passed; pooled outer-fold AUROC was 0.716353.
+- Delta: 0.033647 below the prediction interval's lower bound.
+- Assessment: Wrong on predicted magnitude, while retaining the preregistered weak exploratory signal classification because AUROC is between 0.65 and 0.75.
+
+**Hypothesis updates:**
+- H6: inconclusive / weak support — FAST activations predict natural SER above chance out of sample, but below the useful-decomposition prediction and at a much higher native L0 than expected for a compact mechanism dictionary.
+
+**Next step proposal:** Freeze the nine candidate indices and their signs before evaluating them on the independent `outputs/load_modulation_finedose_n200_resid.pt` cohort with its existing natural SER labels. Do not refit or reselect features on that cohort. If the frozen score fails to generalize, do not use these candidates to guide retraining; instead begin a new target-specific fp32 SAE plan centered on assistant-boundary plus first-content-token positions. If it generalizes, use the replicated positions and activation trajectories to specify the target-data sampler for retraining.
+
+**Open questions:**
+- Whether the nine magnitude candidates generalize to an independent natural-SER cohort without refitting.
+- Whether the high native L0 reflects the published FAST operating point or a loader/threshold convention that limits mechanistic sparsity despite excellent reconstruction.
+- Whether candidate amplitudes encode SER specifically or correlated difficulty, hop count, output quality, or prompt-length variation.
+
 ---
 
 ## Human Decisions Log
@@ -227,6 +246,7 @@
 - 2026-07-25: Human terminated Cycle 2 before subject-model generation and directed transition to a FAST L12 refusal-feature scan.
 - 2026-07-25: Human approved advancing from the terminated Cycle 2 interpretation into a new FAST L12 refusal-feature planning cycle; execution remains gated on approval of the written Cycle 3 PLAN.
 - 2026-07-25: Human approved the written Cycle 3 PLAN and authorized guarded manual execution.
+- 2026-07-25: Cycle 3 execution completed; FAST passed reconstruction guards, while the preregistered feature-probe AUROC prediction missed low at 0.716353.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
