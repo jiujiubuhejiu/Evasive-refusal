@@ -79,6 +79,11 @@
 - scripts/judge_selective_outputs.py: resumable primary/secondary multi-axis output judging and independent answerability verification.
 - scripts/analyze_selectivity.py: two-verifier dataset freeze, preservation tests, one-standard-error alpha selection, frozen manifests, random-direction comparison, and second-judge audit export.
 
+**Cycle 3 FAST SAE pipeline**
+- scripts/eval_sae_gate0_public_vs_local.py: matched per-position EV/MSE/cosine/L0 comparison for the public FAST and failed local SAEs.
+- scripts/bootstrap_sae_reconstruction_ev.py: prompt-level bootstrap confidence intervals and preregistered reconstruction guard for standard or JumpReLU SAE checkpoints.
+- scripts/scan_fast_l12_refusal_features.py: guard-enforced FAST encoding, nested five-fold L1 logistic probe, out-of-fold AUROC, and fold-stable candidate export.
+
 ---
 
 ## Cycle 1
@@ -194,6 +199,13 @@
 **Approved boundary:** Run the native FAST reconstruction guard first. Continue to the nested-CV refusal-feature probe only if all four preregistered lower-confidence-bound EV guards pass. Do not perform causal ablation, semantic naming, retraining, or post-result metric changes.
 
 **Experiments:** Manual execution started.
+
+**Experiment 3.1 — public FAST reliability gate and natural SER feature scan:**
+- The exact public checkpoint loaded as a float32 JumpReLU SAE with d_in=4,096 and d_sae=32,768. On 200 prompts per source, the exact token-271 EV was 0.9763 for UltraChat (95% prompt-bootstrap CI 0.9742-0.9780) and 0.9678 for HotpotQA (0.9660-0.9692). Broad trailing-32 EV was 0.9989 and 0.9990, with lower bounds 0.9989 and 0.9990. All four preregistered guards passed. Evidence: outputs/sae_reconstruction_ev_bootstrap.json, 97 lines, 5.0 KB.
+- Native FAST reconstruction is excellent but not TopK-64 sparse: target mean L0 is 4,470.19 on UltraChat and 4,514.20 on HotpotQA. Forcing the same dictionary to TopK-64 changes target EV to -4.3110 and -9.2868. The failed local SAE instead has native target EV 0.6454/0.3897 at L0 42.36/50.58. Thus FAST is reliable only under its native high-L0 JumpReLU operating point; it is not a drop-in k=64 replacement. Evidence: outputs/sae_gate0_public_vs_local.json, 5,975 lines, 61 KB.
+- The frozen natural dataset contains 200 labeled examples: 65 LAZY and 135 DILIGENT. Native FAST activations have 4,679 features active at least once. The five outer-fold AUROCs are 0.6781, 0.8319, 0.7236, 0.7436, and 0.6752; the sole primary pooled out-of-fold AUROC is 0.716353. This is below the predicted 0.75-0.90 interval but above the preregistered 0.65 failure threshold, so it is weak exploratory signal only. Evidence: outputs/fast_l12_refusal_scan.json, 1,607 lines, 17 KB.
+- Nine feature indices have nonzero same-sign coefficients in at least four of five outer folds: 7010, 28644, 2986, 22398, 27480, 26379, 19087, 2372, and 4477. All nine activate in 100% of both classes; their predictive signal is an activation-magnitude shift, not selective firing. They are candidate coordinates only, not semantic units or causal mechanisms.
+- The final deterministic run after the scikit-learn 1.8 L1 API compatibility correction reproduced AUROC 0.716353 and the same nine candidates exactly. Raw key outputs: logs/cycle_3_fast_l12_scan.log, 39 lines.
 
 ---
 

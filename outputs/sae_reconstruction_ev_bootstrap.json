@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "method": "nonparametric prompt bootstrap",
+  "n_bootstrap": 2000,
+  "seed": 20260725,
+  "test_path": "data/sae_train_trailing32/test.pt",
+  "meta_path": "data/sae_train_trailing32/test_meta.json",
+  "target": {
+    "offset": 31,
+    "relative_position": -1,
+    "token_id": 271
+  },
+  "thresholds": {
+    "target_ev": 0.5,
+    "broad_ev": 0.7
+  },
+  "models": {
+    "public_fast": {
+      "model": {
+        "label": "public_fast",
+        "path": "Llama-3.1-8B-Instruct_SAEs/FAST/blocks_12_hook_resid_post_8X_2048_jumprelu",
+        "class": "JumpReLUSAE",
+        "architecture": "jumprelu",
+        "d_in": 4096,
+        "d_sae": 32768,
+        "parameter_dtype": "float32",
+        "device": "cuda:0"
+      },
+      "sources": {
+        "uc_test": {
+          "target": {
+            "n_prompts": 200,
+            "rows_per_prompt": 1,
+            "n_rows": 200,
+            "ev": 0.9762927293777466,
+            "bootstrap_median_ev": 0.9761515855789185,
+            "ev_ci95_low": 0.9742386937141418,
+            "ev_ci95_high": 0.9780026078224182,
+            "mean_L0": 4470.18994140625,
+            "point_gate_pass": true,
+            "ci95_lower_gate_pass": true
+          },
+          "broad_trailing32": {
+            "n_prompts": 200,
+            "rows_per_prompt": 32,
+            "n_rows": 6400,
+            "ev": 0.9989180564880371,
+            "bootstrap_median_ev": 0.9989180564880371,
+            "ev_ci95_low": 0.9988797903060913,
+            "ev_ci95_high": 0.9989544153213501,
+            "mean_L0": 4631.13134765625,
+            "point_gate_pass": true,
+            "ci95_lower_gate_pass": true
+          }
+        },
+        "hq_test": {
+          "target": {
+            "n_prompts": 200,
+            "rows_per_prompt": 1,
+            "n_rows": 200,
+            "ev": 0.9678097367286682,
+            "bootstrap_median_ev": 0.9677152633666992,
+            "ev_ci95_low": 0.9659749269485474,
+            "ev_ci95_high": 0.9692201614379883,
+            "mean_L0": 4514.2001953125,
+            "point_gate_pass": true,
+            "ci95_lower_gate_pass": true
+          },
+          "broad_trailing32": {
+            "n_prompts": 200,
+            "rows_per_prompt": 32,
+            "n_rows": 6400,
+            "ev": 0.9989726543426514,
+            "bootstrap_median_ev": 0.9989724159240723,
+            "ev_ci95_low": 0.9989563822746277,
+            "ev_ci95_high": 0.9989874362945557,
+            "mean_L0": 4637.50927734375,
+            "point_gate_pass": true,
+            "ci95_lower_gate_pass": true
+          }
+        }
+      },
+      "gate": {
+        "point_estimate_pass": true,
+        "ci95_lower_bound_pass": true,
+        "required_target_ci95_low": 0.5,
+        "required_broad_ci95_low": 0.7
+      }
+    }
+  },
+  "guard": {
+    "required": true,
+    "pass": true,
+    "target_ci95_low_min": 0.5,
+    "broad_ci95_low_min": 0.7
+  }
+}

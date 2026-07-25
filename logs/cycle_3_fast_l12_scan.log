@@ -1,0 +1,42 @@
+Cycle 3 FAST L12 reliability-gated natural SER feature scan
+Date: 2026-07-25
+Plan commit: 1de0ecf
+Execute-start commit: c6c1d60
+
+Guard command:
+CUDA_VISIBLE_DEVICES=6 /research/cbim/vast/wx139/.local/bin/uv run python scripts/bootstrap_sae_reconstruction_ev.py public_fast=Llama-3.1-8B-Instruct_SAEs/FAST/blocks_12_hook_resid_post_8X_2048_jumprelu --out outputs/sae_reconstruction_ev_bootstrap.json --n-bootstrap 2000 --seed 20260725 --require-target-lower 0.50 --require-broad-lower 0.70
+
+Guard output:
+[public_fast/uc_test] target EV=0.9763 CI=[0.9742, 0.9780]; broad EV=0.9989 CI=[0.9989, 0.9990]
+[public_fast/hq_test] target EV=0.9678 CI=[0.9660, 0.9692]; broad EV=0.9990 CI=[0.9990, 0.9990]
+[guard] PASS
+
+Per-position comparison command:
+CUDA_VISIBLE_DEVICES=6 /research/cbim/vast/wx139/.local/bin/uv run python scripts/eval_sae_gate0_public_vs_local.py --public-root Llama-3.1-8B-Instruct_SAEs --local-only --out outputs/sae_gate0_public_vs_local.json --batch-size 512
+
+Comparison key output:
+public native UC all EV=0.9989, target EV=0.9763, target L0=4470.19
+public native HQ all EV=0.9990, target EV=0.9678, target L0=4514.20
+public forced TopK-64 UC target EV=-4.3110
+public forced TopK-64 HQ target EV=-9.2868
+local native UC all EV=0.7443, target EV=0.6454, target L0=42.36
+local native HQ all EV=0.7082, target EV=0.3897, target L0=50.58
+
+Verify command:
+CUDA_VISIBLE_DEVICES=6 /research/cbim/vast/wx139/.local/bin/uv run python scripts/scan_fast_l12_refusal_features.py --report outputs/fast_l12_refusal_scan.json --print-primary
+
+Final deterministic verify output after scikit-learn 1.8 L1 API correction:
+[fold 0] active=4679 C=10.0 outer_auc=0.6781
+[fold 1] active=4678 C=0.1 outer_auc=0.8319
+[fold 2] active=4678 C=0.1 outer_auc=0.7236
+[fold 3] active=4679 C=0.1 outer_auc=0.7436
+[fold 4] active=4678 C=0.1 outer_auc=0.6752
+[primary] pooled_outer_fold_oof_roc_auc=0.716353
+[candidates] stable=9
+0.716353276353
+
+Audit notes:
+- N=200: 65 LAZY, 135 DILIGENT.
+- 4,679/32,768 FAST features activate at least once on the natural L12 states.
+- All 9 stable candidates activate in 100% of both classes; their signal is activation magnitude, not firing prevalence.
+- This is weak exploratory predictive evidence only. No causal or monosemantic feature claim is permitted.
