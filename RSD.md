@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: PLAN
+## Status: EXECUTING
+## Phase: EXECUTE
 ## Cycle: 3
 
 ## Research Goal
@@ -186,6 +186,15 @@
 **Verify command:** /research/cbim/vast/wx139/.local/bin/uv run python scripts/scan_fast_l12_refusal_features.py --report outputs/fast_l12_refusal_scan.json --print-primary
 **Guard command:** /research/cbim/vast/wx139/.local/bin/uv run python scripts/bootstrap_sae_reconstruction_ev.py public_fast=Llama-3.1-8B-Instruct_SAEs/FAST/blocks_12_hook_resid_post_8X_2048_jumprelu --out outputs/sae_reconstruction_ev_bootstrap.json --n-bootstrap 2000 --seed 20260725 --require-target-lower 0.50 --require-broad-lower 0.70
 
+> **Human approval:** APPROVED in chat on 2026-07-25. Execute the written Cycle 3 PLAN without changing the reconstruction guards, sole primary metric, thresholds, or prediction.
+
+### EXECUTE
+**Pre-state:** Cycle 3 PLAN at commit `1de0ecf`; public FAST checkpoint at `Llama-3.1-8B-Instruct_SAEs/FAST/blocks_12_hook_resid_post_8X_2048_jumprelu`; unchanged held-out trailing-32 activation tensor and frozen natural SER labels. Existing dirty worktree files outside the approved Cycle 3 paths are user-owned and excluded from Cycle 3 commits.
+
+**Approved boundary:** Run the native FAST reconstruction guard first. Continue to the nested-CV refusal-feature probe only if all four preregistered lower-confidence-bound EV guards pass. Do not perform causal ablation, semantic naming, retraining, or post-result metric changes.
+
+**Experiments:** Manual execution started.
+
 ---
 
 ## Human Decisions Log
@@ -199,6 +208,7 @@
 - 2026-07-24: Human selected the optimal hybrid: tightened evidence requirements with compute-efficient staged execution, and authorized execution after the revised PLAN commit.
 - 2026-07-25: Human terminated Cycle 2 before subject-model generation and directed transition to a FAST L12 refusal-feature scan.
 - 2026-07-25: Human approved advancing from the terminated Cycle 2 interpretation into a new FAST L12 refusal-feature planning cycle; execution remains gated on approval of the written Cycle 3 PLAN.
+- 2026-07-25: Human approved the written Cycle 3 PLAN and authorized guarded manual execution.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
