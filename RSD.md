@@ -1,8 +1,8 @@
 # Research State Document
 
 ## Status: WAITING_HUMAN
-## Phase: INTERPRET
-## Cycle: 2
+## Phase: PLAN
+## Cycle: 3
 
 ## Research Goal
 [auto-imported, please review] Characterize natural soft evasive refusal (SER) in Llama-3.1-8B-Instruct and determine whether the Layer-12 natural direction v_nat is a behaviorally meaningful and causally useful axis of unwarranted reasoning disengagement. The imported project builds a chain from natural behavior labels to representation, bidirectional intervention, cognitive-load recruitment, and early-generation mechanism. The principal unresolved goal is to test whether suppressing v_nat selectively improves grounded reasoning on answerable hard tasks while preserving epistemically warranted and safety-motivated refusal.
@@ -40,6 +40,7 @@
 | H3 | Real semantic distractor load naturally recruits v_nat and increases SER beyond raw context-length effects. | confirmed | outputs/load_modulation_finedose_analysis.json and outputs/context_length_control_natural_recruitment.json; real distractors increase projection and SER while length-matched filler does not. |
 | H4 | Suppressing v_nat selectively repairs unwarranted disengagement while preserving epistemically warranted and safety-motivated refusal. | active | Proposed in Root-level Answerability-Refusal-Disengagement experiment handbook (DOCX); not yet executed. |
 | H5 | Any answerable-task gain from -v_nat reflects improved correct grounded reasoning rather than a generic shift toward answering or unsupported guessing. | active | Existing rescue improves behavioral labels and substring grounding, but does not yet establish selective correctness recovery. |
+| H6 | A public FAST Layer-12 SAE that passes local reconstruction guards contains sparse activations that predict natural SER versus DILIGENT behavior out of sample. | proposed | Exact public checkpoint E2 plus the frozen natural labels and residual cache; untested locally. |
 
 ---
 
@@ -168,6 +169,25 @@
 
 ---
 
+## Cycle 3
+
+### PLAN
+**Proposed by:** human-refined-by-AI
+**Effort level:** low
+**Proposed:** Evaluate the downloaded public FAST Llama-3.1-8B-Instruct `blocks.12.hook_resid_post` JumpReLU SAE as a reliability-gated, low-cost natural SER feature scan. First, run the SAE's native encoder/decoder on the unchanged held-out UltraChat/HotpotQA trailing-32 activations. The scan is feasible only if the prompt-bootstrap 95% lower confidence bound is at least 0.50 for exact token-271 EV and at least 0.70 for broad trailing-32 EV in each source. If and only if all four guards pass, encode the frozen Layer-12 last-prompt-token activations in `outputs/extraction_natural.pt`, join only pre-existing valid LAZY/DILIGENT labels from `outputs/baseline_natural_labels.jsonl`, and fit an L1 logistic probe with fully nested five-fold stratified cross-validation. All scaling, regularization selection, and feature selection occur inside training folds. The sole primary metric is pooled outer-fold out-of-fold ROC-AUC for LAZY versus DILIGENT. Export candidate features only when their coefficient is nonzero with the same sign in at least four of five outer folds; rank them by median standardized coefficient magnitude, but treat the ranking as exploratory rather than a second success metric. Record checkpoint/config hashes, per-position EV/MSE/cosine/L0, class counts, fold assignments, hyperparameters, out-of-fold predictions, candidate feature indices, and activation contrasts. Do not perform causal ablation or semantic naming in this cycle.
+**Grounded in:** `context/SOURCES.md` E1/E2 (FAST's exact Llama-3.1-8B-Instruct Layer-12 artifact and strong special-token reconstruction), E8/E9 (reconstruction alone does not establish downstream usefulness; SAE-probe-style evaluation is the stronger audited test), and `context/SURVEY.md` Gate 0 plus acceptance criteria (evaluate the public checkpoint on the exact local distribution before retraining or interpretation). Local L1-L4 fix the failed SAE comparison, token-271 boundary, and source-specific reconstruction risks.
+**Alternatives considered:**
+- N/A (low effort)
+**Prediction:** Conditional on all preregistered reconstruction guards passing, the sole primary metric—pooled outer-fold ROC-AUC—will be between 0.75 and 0.90. Values below 0.65 will be treated as failure to obtain a useful SAE feature decomposition; values from 0.65 to below 0.75 will be treated as weak exploratory signal only.
+**If wrong:** If any reconstruction guard fails, H6 is not tested and no refusal-feature interpretation is allowed; the result instead localizes a public-SAE distribution mismatch. If the guards pass but ROC-AUC is below 0.65, H6 is rejected for this checkpoint/dataset. If ROC-AUC is 0.65-0.75, H6 remains inconclusive and candidates cannot motivate retraining without an independent replication. A high AUROC permits candidate discovery but still does not imply causality or feature monosemanticity.
+**Files to modify:** scripts/eval_sae_gate0_public_vs_local.py; scripts/bootstrap_sae_reconstruction_ev.py; scripts/scan_fast_l12_refusal_features.py; outputs/sae_gate0_public_vs_local.json; outputs/sae_reconstruction_ev_bootstrap.json; outputs/fast_l12_refusal_scan.json; logs/cycle_3_fast_l12_scan.log; RSD.md.
+**Estimated cost:** No model generation and no paid API calls. One load of the 1.1 GB SAE plus approximately 12,800 cached activation reconstructions and a small CPU nested-CV probe; expected under one accelerator-hour and under 8 GB additional host RAM, subject to shared-filesystem latency.
+**Execution mode:** manual
+**Verify command:** /research/cbim/vast/wx139/.local/bin/uv run python scripts/scan_fast_l12_refusal_features.py --report outputs/fast_l12_refusal_scan.json --print-primary
+**Guard command:** /research/cbim/vast/wx139/.local/bin/uv run python scripts/bootstrap_sae_reconstruction_ev.py public_fast=Llama-3.1-8B-Instruct_SAEs/FAST/blocks_12_hook_resid_post_8X_2048_jumprelu --out outputs/sae_reconstruction_ev_bootstrap.json --n-bootstrap 2000 --seed 20260725 --require-target-lower 0.50 --require-broad-lower 0.70
+
+---
+
 ## Human Decisions Log
 *(append-only)*
 
@@ -178,8 +198,10 @@
 - 2026-07-24: Human approved the Cycle 2 selective-suppression PLAN and authorized execution.
 - 2026-07-24: Human selected the optimal hybrid: tightened evidence requirements with compute-efficient staged execution, and authorized execution after the revised PLAN commit.
 - 2026-07-25: Human terminated Cycle 2 before subject-model generation and directed transition to a FAST L12 refusal-feature scan.
+- 2026-07-25: Human approved advancing from the terminated Cycle 2 interpretation into a new FAST L12 refusal-feature planning cycle; execution remains gated on approval of the written Cycle 3 PLAN.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
 - Cycle 2 was terminated before its primary metric was measured; H4/H5 remain unevaluated.
 - The audit packet can be independently labeled by a second judge or by the human; this choice does not affect alpha selection or the frozen primary metric.
+- Cycle 3 must validate public FAST reconstruction on the exact local target distribution before any SAE refusal-feature claim.
