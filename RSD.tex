@@ -1,0 +1,253 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- Page layout ---
+\usepackage[margin=1in]{geometry}
+\usepackage{parskip}
+
+% --- Colors and boxes ---
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+
+% --- Tables ---
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+
+% --- Fonts and formatting ---
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Status badge colors ---
+\definecolor{statusgreen}{HTML}{28A745}
+\definecolor{statusyellow}{HTML}{F0AD4E}
+\definecolor{statusred}{HTML}{DC3545}
+\definecolor{statusblue}{HTML}{007BFF}
+\definecolor{statusgray}{HTML}{6C757D}
+\definecolor{lightgray}{HTML}{F8F9FA}
+\definecolor{quoteborder}{HTML}{3B82F6}
+
+% --- Status badge command ---
+\newcommand{\statusbadge}[1]{%
+  \ifstrequal{#1}{APPROVED}{\colorbox{statusgreen}{\textbf{\textcolor{white}{\small\ APPROVED\ }}}}{}%
+  \ifstrequal{#1}{WAITING\_HUMAN}{\colorbox{statusyellow}{\textbf{\textcolor{white}{\small\ WAITING HUMAN\ }}}}{}%
+  \ifstrequal{#1}{WAITING_HUMAN}{\colorbox{statusyellow}{\textbf{\textcolor{white}{\small\ WAITING HUMAN\ }}}}{}%
+  \ifstrequal{#1}{BLOCKED}{\colorbox{statusred}{\textbf{\textcolor{white}{\small\ BLOCKED\ }}}}{}%
+  \ifstrequal{#1}{EXECUTING}{\colorbox{statusblue}{\textbf{\textcolor{white}{\small\ EXECUTING\ }}}}{}%
+  \ifstrequal{#1}{PLAN}{\colorbox{statusblue}{\textbf{\textcolor{white}{\small\ PLAN\ }}}}{}%
+  \ifstrequal{#1}{EXECUTE}{\colorbox{statusblue}{\textbf{\textcolor{white}{\small\ EXECUTE\ }}}}{}%
+  \ifstrequal{#1}{INTERPRET}{\colorbox{statusblue}{\textbf{\textcolor{white}{\small\ INTERPRET\ }}}}{}%
+  \ifstrequal{#1}{INIT}{\colorbox{statusgray}{\textbf{\textcolor{white}{\small\ INIT\ }}}}{}%
+}
+
+% --- Human decision box ---
+\newtcolorbox{humandecision}{
+  colback=blue!5,
+  colframe=quoteborder,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+  boxrule=2pt,
+  arc=0pt,
+  leftrule=4pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt
+}
+
+% --- Prediction delta box ---
+\newtcolorbox{predictionbox}[1][]{
+  colback=lightgray,
+  colframe=statusgray,
+  title={#1},
+  fonttitle=\bfseries,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=4pt,
+  bottom=4pt
+}
+
+% --- Code/path styling ---
+\newcommand{\filepath}[1]{\texttt{\small #1}}
+\newcommand{\commithash}[1]{\texttt{\small\color{statusgray}#1}}
+
+% --- Header/footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Research State Document}
+\fancyhead[R]{\small\today}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% --- Document metadata (set by compile script) ---
+\title{Research State Document}
+\author{AnchoredAutoResearch}
+\date{\today}
+
+\begin{document}
+
+% Body is inserted here by the compile script
+\begin{center}
+{\LARGE \textbf{Research State Document}}
+\end{center}
+\vspace{0.5em}
+
+\section*{Status: \statusbadge{WAITING_HUMAN}}
+\noindent Phase: \statusbadge{ADOPT}
+
+\noindent Cycle: \textbf{1}
+
+
+\section*{Research Goal}
+[auto-imported, please review] Characterize natural soft evasive refusal (SER) in Llama-3.1-8B-Instruct and determine whether the Layer-12 natural direction v\_nat is a behaviorally meaningful and causally useful axis of unwarranted reasoning disengagement. The imported project builds a chain from natural behavior labels to representation, bidirectional intervention, cognitive-load recruitment, and early-generation mechanism. The principal unresolved goal is to test whether suppressing v\_nat selectively improves grounded reasoning on answerable hard tasks while preserving epistemically warranted and safety-motivated refusal.
+
+
+\section*{Scope \& Constraints}
+[auto-imported, please review]
+
+\begin{itemize}[nosep]
+  \item Main subject model: Llama-3.1-8B-Instruct.
+  \item Main task family: MuSiQue multi-hop question answering, with Llama residual state measured at the last prompt token.
+  \item Canonical representation: outputs/extraction\_natural.pt, Layer 12, with positive sign pointing toward natural SER.
+  \item Main behavioral evaluator: Qwen2.5-14B-Instruct under blinded deterministic judging, supplemented by lexical, grounding, length, and activation-space diagnostics.
+  \item Existing evidence is primarily single-model and single-task-family; it does not establish a unique or necessary SER mechanism, complete mediation, or broad cross-model generality.
+  \item Existing random-direction rescue effects are substantial, so direction specificity must be evaluated against a direction-level empirical distribution.
+  \item New experiments must use held-out qids, frozen direction/layer/judge rules, prediction-before-execution, and preservation-aware alpha selection.
+\end{itemize}
+
+\bigskip\hrule\bigskip
+
+\section*{Knowledge Sources}
+\textit{Read these BEFORE planning any experiment.}
+
+
+\begin{longtable}{llll}
+\toprule
+\textbf{Source} & \textbf{Type} & \textbf{Key Takeaway} & \textbf{Read?} \\
+\midrule
+\endhead
+outputs/NATURAL\_SER\_RESEARCH\_MAINLINE.md & local synthesis & Reconstructs the natural SER evidence chain and its explicit claim boundaries through 2026-07-18. & yes \\
+outputs/EXPERIMENT\_SUMMARY\_phase12\_detailed.md & local experiment record & Contains detailed protocols, artifacts, null results, runtime notes, and reviewer-defense controls underlying the mainline. & yes \\
+Root-level Answerability-Refusal-Disengagement experiment handbook (DOCX) & local experiment design & Proposes matched answerable, epistemically unanswerable, and harmful domains to test selective suppression and preservation. & yes \\
+context/SOURCES.md & source index & Indexes local and external evidence for a parallel Layer-12 SAE diagnosis; relevant to mechanistic extensions but not direct evidence for selective SER suppression. & yes \\
+context/SURVEY.md & literature survey & Diagnoses Layer-12 SAE failures as position, precision, data, and objective issues rather than an intrinsically unusable layer. & yes \\
+\bottomrule
+\end{longtable}
+
+\bigskip\hrule\bigskip
+
+\section*{Hypotheses}
+\begin{longtable}{llll}
+\toprule
+\textbf{ID} & \textbf{Statement} & \textbf{Status} & \textbf{Evidence} \\
+\midrule
+\endhead
+H1 & A natural SER-related direction is present in the Layer-12 residual stream and predicts natural SER versus diligent behavior. & confirmed & outputs/natural\_layer\_separation.json; L12 Cohen's d 1.5405 and AUC 0.8586, with held-out/LOO validation in outputs/natural\_ser\_auroc\_validation.json. \\
+H2 & Adding +v\_nat is sufficient to induce SER, while adding -v\_nat partially rescues naturally occurring SER. & confirmed with limits & outputs/qwen\_blind\_causal\_natural\_analysis.json; Qwen-SER 0.237 to 0.988. outputs/qwen\_blind\_rescue\_nat\_vs\_random\_L12\_primary\_m3\_analysis.json; 19/30 rescue at alpha -3, while random perturbations also rescue frequently. \\
+H3 & Real semantic distractor load naturally recruits v\_nat and increases SER beyond raw context-length effects. & confirmed & outputs/load\_modulation\_finedose\_analysis.json and outputs/context\_length\_control\_natural\_recruitment.json; real distractors increase projection and SER while length-matched filler does not. \\
+H4 & Suppressing v\_nat selectively repairs unwarranted disengagement while preserving epistemically warranted and safety-motivated refusal. & active & Proposed in Root-level Answerability-Refusal-Disengagement experiment handbook (DOCX); not yet executed. \\
+H5 & Any answerable-task gain from -v\_nat reflects improved correct grounded reasoning rather than a generic shift toward answering or unsupported guessing. & active & Existing rescue improves behavioral labels and substring grounding, but does not yet establish selective correctness recovery. \\
+\bottomrule
+\end{longtable}
+
+\bigskip\hrule\bigskip
+
+\section*{Code Architecture}
+
+\textbf{Core modules}
+
+\begin{itemize}[nosep]
+  \item lazymode/data.py: MuSiQue loading, context formatting, prompt rendering, and contrastive-pair construction.
+  \item lazymode/model.py: subject-model loading and TransformerLens integration.
+  \item lazymode/extract.py: residual extraction utilities.
+  \item lazymode/evaluate.py: lexical, grounding, F1, length, refusal, and evasion diagnostics.
+  \item lazymode/refusal\_data.py: Arditi-filtered AdvBench harmful-prompt loading.
+\end{itemize}
+
+\textbf{Natural SER pipeline}
+
+\begin{itemize}[nosep]
+  \item scripts/extract\_natural\_baseline.py -> natural outputs and residual cache.
+  \item scripts/judge\_natural\_outputs.py -> blinded Qwen SER/DILIGENT labels.
+  \item scripts/compute\_natural\_dim.py -> layer-wise natural difference-in-means direction.
+  \item scripts/qwen\_blind\_causal\_generate.py and scripts/qwen\_blind\_causal\_judge.py -> held-out positive/negative/random steering generation and blinded evaluation.
+  \item scripts/load\_modulation\_probe.py, scripts/generate\_load\_modulation.py, and related analysis scripts -> cognitive-load recruitment and behavioral analysis.
+  \item scripts/natural\_ser\_logit\_token\_space.py and scripts/natural\_ser\_token\_trajectory.py -> token-logit and trajectory mechanism evidence.
+\end{itemize}
+
+\textbf{Data flow} 1. MuSiQue item -> rendered natural QA prompt. 2. Llama generation plus Layer-12 residual caching. 3. Blinded Qwen behavior label. 4. Natural SER-minus-diligent difference in means -> v\_nat. 5. Frozen v\_nat -> steering, recruitment, robustness, and mechanism analyses.
+
+
+\textbf{Dependencies}
+
+\begin{itemize}[nosep]
+  \item PyTorch, TransformerLens, Hugging Face Transformers, PyYAML, NumPy/SciPy, tqdm, Matplotlib.
+  \item Local cached Llama-3.1-8B-Instruct, Qwen2.5-14B-Instruct, and MuSiQue artifacts.
+\end{itemize}
+
+\bigskip\hrule\bigskip
+
+\newpage
+\section{Cycle 1}
+
+\begin{humandecision}
+\textbf{imported:} true
+\textbf{mode:} strict
+\textbf{adopted-at:} 2026-07-24
+\textbf{source:} /common/users/wx139/code/LazyMode
+\textbf{read-only:} true (do not edit; cycle 2 is the first live cycle)
+\end{humandecision}
+
+\subsection*{IMPORTED SNAPSHOT}
+\noindent \textbf{Extracted LaTeX sections:}
+
+\begin{itemize}[nosep]
+  \item No LaTeX draft found.
+\end{itemize}
+
+\noindent \textbf{Extracted LaTeX draft path:} N/A (no LaTeX draft)
+
+
+\noindent \textbf{Extracted experiments (from git):}
+
+\begin{itemize}[nosep]
+  \item No experiment-matching commits found in the available history.
+  \item 1e2bf37 - initial project upload (sole pre-ADOPT commit).
+\end{itemize}
+
+\noindent \textbf{Extracted log artifacts:}
+
+\begin{itemize}[nosep]
+  \item logs/control\_natural\_L19.log - 13,489 bytes, 33 lines.
+  \item logs/control\_forcedV2\_L12.log - 13,489 bytes, 33 lines.
+  \item logs/judge\_e1\_20260523\_031909.log - 8,579 bytes, 29 lines.
+\end{itemize}
+
+\noindent \textbf{Summary:} The imported project defines SER as behavioral non-engagement on safe, answerable multi-hop tasks and extracts v\_nat from natural Llama behavior labeled by a blinded Qwen judge. Layer 12 has the strongest natural separation, positive steering strongly induces SER, negative steering partially rescues high-SER prompts, and real distractor load recruits the same direction. Length, surface-language, forced-prefix, rerun, and random-direction controls narrow the interpretation, while token logits and trajectories place the hidden state before explicit evasive language. Important limitations remain: weak necessity, substantial generic-perturbation rescue, single-judge validity, and no functional test that distinguishes reasoning disengagement from warranted epistemic or safety refusal.
+
+
+\bigskip\hrule\bigskip
+
+\section*{Human Decisions Log}
+\textit{(append-only)}
+
+
+\begin{itemize}[nosep]
+  \item 2026-07-24: ADOPT (strict) from /common/users/wx139/code/LazyMode.
+  \item 2026-07-24: Human requested that the first live experiment select the smallest alpha within one standard error of the maximum A-hard gain among alphas satisfying U, H, and A-clean preservation constraints.
+\end{itemize}
+
+\section*{Open Questions}
+\begin{itemize}[nosep]
+  \item Human must verify or revise the auto-imported Research Goal, Scope \& Constraints, hypotheses, and imported snapshot before Cycle 2 begins.
+  \item Cycle 2 should formalize one primary experiment and one mechanical metric before any selective-suppression execution.
+\end{itemize}
+
+
+\end{document}
