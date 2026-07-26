@@ -262,7 +262,7 @@
 
 **Approved boundary:** Validate the frozen candidate identity first, then run one no-refit independent score and descriptive evidence-packet generation. Do not retrain, reselect, change signs, recalibrate on independent labels, ablate, steer, or make causal/monosemantic claims.
 
-**Experiments:** Manual execution completed; code review pending.
+**Experiments:** Manual execution and post-execute review completed.
 
 **Experiment 4.1 — frozen independent validation and descriptive evidence packet:**
 - The frozen-input guard passed before candidate encoding. It matched all nine Cycle 3 indices/signs, the FAST checkpoint/config hashes, the Cycle 3 derivation artifacts, and the independent residual/label/output hashes. The derivation and independent cohorts each contain 200 qids with zero qid overlap; the independent cohort contains exactly 800 rows with k={0,1,2,4} for every qid.
@@ -276,7 +276,7 @@
 
 **Codex review:** Automated review of experiment commit `5931e75` found two P2 reproducibility gaps and one P3 I/O issue: the independent cohort and canonical v_nat were recorded but not hard-bound to predeclared paths/hashes, and custom packet parent directories were not created. The guard now binds the Cycle 3 report, FAST files, derivation artifacts, all three independent artifacts, and v_nat by resolved path and SHA256; all output parents are created before writes. The strengthened guard passed, and a full rerun reproduced ROC-AUC 0.622469635628 and the same CI exactly. The descriptive packet JSON/Markdown hashes remained byte-identical; the primary report hash changed only because it now records the additional frozen-input identities. No unresolved correctness finding remains within the approved scope.
 
-**Post-state:** The approved no-refit independent score, descriptive evidence packet, and review hardening are complete. Scientific output is committed at `5931e75`; review hardening follows in the next Cycle 4 commit. No generation, SAE retraining, feature reselection, sign change, causal ablation, or steering was performed.
+**Post-state:** The approved no-refit independent score, descriptive evidence packet, and review hardening are complete. Scientific output is committed at `5931e75`; frozen-input identity hardening and the byte-stable metric rerun are committed at `fc613bf`. The Cycle 4 execution range is `0898a71..fc613bf`. No generation, SAE retraining, feature reselection, sign change, causal ablation, or steering was performed.
 
 ---
 

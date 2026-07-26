@@ -98,8 +98,8 @@
 \end{center}
 \vspace{0.5em}
 
-\section*{Status: \statusbadge{WAITING_HUMAN}}
-\noindent Phase: \statusbadge{PLAN}
+\section*{Status: \statusbadge{EXECUTING}}
+\noindent Phase: \statusbadge{EXECUTE}
 
 \noindent Cycle: \textbf{4}
 
@@ -209,6 +209,12 @@ H7 & The frozen nine-feature FAST signature from Cycle 3 predicts natural SER on
   \item scripts/eval\_sae\_gate0\_public\_vs\_local.py: matched per-position EV/MSE/cosine/L0 comparison for the public FAST and failed local SAEs.
   \item scripts/bootstrap\_sae\_reconstruction\_ev.py: prompt-level bootstrap confidence intervals and preregistered reconstruction guard for standard or JumpReLU SAE checkpoints.
   \item scripts/scan\_fast\_l12\_refusal\_features.py: guard-enforced FAST encoding, nested five-fold L1 logistic probe, out-of-fold AUROC, and fold-stable candidate export.
+\end{itemize}
+
+\textbf{Cycle 4 FAST feature-interpretation pipeline}
+
+\begin{itemize}[nosep]
+  \item scripts/interpret\_fast\_l12\_refusal\_features.py: hash-bound candidate and cohort guard, frozen equal-weight independent score, qid-cluster bootstrap, and bounded top/bottom activation evidence packet with load, geometry, and confound diagnostics.
 \end{itemize}
 
 \bigskip\hrule\bigskip
@@ -481,6 +487,40 @@ H7 & The frozen nine-feature FAST signature from Cycle 3 predicts natural SER on
 \noindent \textbf{Guard command:} /research/cbim/vast/wx139/.local/bin/uv run python scripts/interpret\_fast\_l12\_refusal\_features.py --check-frozen-only
 
 
+\begin{humandecision}
+\textbf{Human approval:} APPROVED in chat on 2026-07-26. Execute the written Cycle 4 PLAN without changing the frozen feature set/signs, score definition, independent cohort, primary metric, thresholds, or prediction.
+\end{humandecision}
+
+\subsection*{EXECUTE \statusbadge{EXECUTE}}
+\noindent \textbf{Pre-state:} Cycle 4 PLAN at commit \texttt{1a4e82e}; Cycle 3 frozen candidates at commits \texttt{5f0227a} and \texttt{7353549}; independent residual, output, and label artifacts already exist and have not been scored with the frozen candidates. Existing dirty worktree files outside the approved Cycle 4 paths are user-owned and excluded from Cycle 4 commits.
+
+
+\noindent \textbf{Approved boundary:} Validate the frozen candidate identity first, then run one no-refit independent score and descriptive evidence-packet generation. Do not retrain, reselect, change signs, recalibrate on independent labels, ablate, steer, or make causal/monosemantic claims.
+
+
+\noindent \textbf{Experiments:} Manual execution and post-execute review completed.
+
+
+\noindent \textbf{Experiment 4.1 — frozen independent validation and descriptive evidence packet:}
+
+\begin{itemize}[nosep]
+  \item The frozen-input guard passed before candidate encoding. It matched all nine Cycle 3 indices/signs, the FAST checkpoint/config hashes, the Cycle 3 derivation artifacts, and the independent residual/label/output hashes. The derivation and independent cohorts each contain 200 qids with zero qid overlap; the independent cohort contains exactly 800 rows with k=\{0,1,2,4\} for every qid.
+  \item Without refitting or changing any sign, the frozen equal-weight nine-feature score obtained the sole primary row-level ROC-AUC 0.622470 on 228 LAZY and 572 DILIGENT independent rows. The 10,000-resample qid-cluster bootstrap 95\% CI is [0.559209, 0.682187]. The point estimate is inside the predicted 0.62-0.75 interval, above the 0.58 H7 rejection boundary, and below the 0.65 retain-for-causal-planning boundary; by the preregistered rule this is non-actionable weak transfer.
+  \item Descriptive hop-stratified AUROCs are 0.618152, 0.621649, and 0.656990 for hops 2, 3, and 4. k-stratified AUROCs are 0.624949, 0.564348, 0.679881, and 0.624474 for k=0,1,2,4. The score is correlated with prompt length (Spearman -0.275593) and hop (-0.304643), but minimally with output length (-0.010993), distractor k (0.013633), and F1 (0.056261); these are descriptive diagnostics, not adjusted metrics.
+  \item Eight of nine candidate signs reproduce by independent Cohen's d. The largest magnitude shifts are feature 27480 (+0.355023, frozen LAZY-positive), feature 2986 (-0.352840, frozen DILIGENT-positive), and feature 2372 (+0.303051, frozen LAZY-positive). Feature 22398 reverses its frozen LAZY-positive direction (d=-0.221796). All candidates activate in at least 98.25\% of each class, so the evidence again concerns dense amplitude differences rather than selective feature firing.
+  \item No individual decoder direction aligns strongly with the frozen Layer-12 v\_nat: the maximum absolute cosine is 0.064220 (feature 7010). Several LAZY- and DILIGENT-positive coordinates both change with distractor load, so load response is not uniquely tied to the frozen behavioral sign. Top/bottom activation examples and fixed-taxonomy summaries are therefore semantic hypotheses only.
+  \item Evidence: outputs/fast\_l12\_refusal\_independent.json (SHA256 \texttt{e0997a2c3ad069ac16d6fd3c108e69da46cb91a9f0b82bdd44489969c66f89b8} after review hardening); outputs/fast\_l12\_refusal\_feature\_packet.json (6,727 lines, 515,818 bytes, SHA256 \texttt{c85c58fc2443d018a12ee84b8b41afce2a6ab7a57212d7b032ab9225786d50ec}); outputs/fast\_l12\_refusal\_feature\_packet.md (1,600 lines, 266,436 bytes, SHA256 \texttt{6d353c285e96f1cd5f3ac9f015110348075009c352362a06e9a8da3530110a97}); logs/cycle\_4\_fast\_feature\_interpretation.log.
+\end{itemize}
+
+\noindent \textbf{Actual results:} The sole primary ROC-AUC is 0.622470 with qid-cluster bootstrap 95\% CI [0.559209, 0.682187]. This is inside the numeric prediction interval but in the preregistered 0.58-to-below-0.65 non-actionable weak-transfer band.
+
+
+\noindent \textbf{Codex review:} Automated review of experiment commit \texttt{5931e75} found two P2 reproducibility gaps and one P3 I/O issue: the independent cohort and canonical v\_nat were recorded but not hard-bound to predeclared paths/hashes, and custom packet parent directories were not created. The guard now binds the Cycle 3 report, FAST files, derivation artifacts, all three independent artifacts, and v\_nat by resolved path and SHA256; all output parents are created before writes. The strengthened guard passed, and a full rerun reproduced ROC-AUC 0.622469635628 and the same CI exactly. The descriptive packet JSON/Markdown hashes remained byte-identical; the primary report hash changed only because it now records the additional frozen-input identities. No unresolved correctness finding remains within the approved scope.
+
+
+\noindent \textbf{Post-state:} The approved no-refit independent score, descriptive evidence packet, and review hardening are complete. Scientific output is committed at \texttt{5931e75}; frozen-input identity hardening and the byte-stable metric rerun are committed at \texttt{fc613bf}. The Cycle 4 execution range is \texttt{0898a71..fc613bf}. No generation, SAE retraining, feature reselection, sign change, causal ablation, or steering was performed.
+
+
 \bigskip\hrule\bigskip
 
 \section*{Human Decisions Log}
@@ -499,6 +539,7 @@ H7 & The frozen nine-feature FAST signature from Cycle 3 predicts natural SER on
   \item 2026-07-25: Human approved the written Cycle 3 PLAN and authorized guarded manual execution.
   \item 2026-07-25: Cycle 3 execution completed; FAST passed reconstruction guards, while the preregistered feature-probe AUROC prediction missed low at 0.716353.
   \item 2026-07-26: Human approved the Cycle 3 interpretation direction and requested further FAST SAE feature explanation for evasive refusal; Cycle 4 enters a frozen independent-validation PLAN.
+  \item 2026-07-26: Human approved the written Cycle 4 PLAN and authorized guarded manual execution.
 \end{itemize}
 
 \section*{Open Questions}
