@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: PLAN
+## Status: EXECUTING
+## Phase: EXECUTE
 ## Cycle: 4
 
 ## Research Goal
@@ -252,6 +252,15 @@
 **Verify command:** /research/cbim/vast/wx139/.local/bin/uv run python scripts/interpret_fast_l12_refusal_features.py --report outputs/fast_l12_refusal_independent.json --packet-json outputs/fast_l12_refusal_feature_packet.json --packet-md outputs/fast_l12_refusal_feature_packet.md --print-primary
 **Guard command:** /research/cbim/vast/wx139/.local/bin/uv run python scripts/interpret_fast_l12_refusal_features.py --check-frozen-only
 
+> **Human approval:** APPROVED in chat on 2026-07-26. Execute the written Cycle 4 PLAN without changing the frozen feature set/signs, score definition, independent cohort, primary metric, thresholds, or prediction.
+
+### EXECUTE
+**Pre-state:** Cycle 4 PLAN at commit `1a4e82e`; Cycle 3 frozen candidates at commits `5f0227a` and `7353549`; independent residual, output, and label artifacts already exist and have not been scored with the frozen candidates. Existing dirty worktree files outside the approved Cycle 4 paths are user-owned and excluded from Cycle 4 commits.
+
+**Approved boundary:** Validate the frozen candidate identity first, then run one no-refit independent score and descriptive evidence-packet generation. Do not retrain, reselect, change signs, recalibrate on independent labels, ablate, steer, or make causal/monosemantic claims.
+
+**Experiments:** Manual execution started.
+
 ---
 
 ## Human Decisions Log
@@ -268,6 +277,7 @@
 - 2026-07-25: Human approved the written Cycle 3 PLAN and authorized guarded manual execution.
 - 2026-07-25: Cycle 3 execution completed; FAST passed reconstruction guards, while the preregistered feature-probe AUROC prediction missed low at 0.716353.
 - 2026-07-26: Human approved the Cycle 3 interpretation direction and requested further FAST SAE feature explanation for evasive refusal; Cycle 4 enters a frozen independent-validation PLAN.
+- 2026-07-26: Human approved the written Cycle 4 PLAN and authorized guarded manual execution.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
