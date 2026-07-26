@@ -85,6 +85,9 @@
 - scripts/bootstrap_sae_reconstruction_ev.py: prompt-level bootstrap confidence intervals and preregistered reconstruction guard for standard or JumpReLU SAE checkpoints.
 - scripts/scan_fast_l12_refusal_features.py: guard-enforced FAST encoding, nested five-fold L1 logistic probe, out-of-fold AUROC, and fold-stable candidate export.
 
+**Cycle 4 FAST feature-interpretation pipeline**
+- scripts/interpret_fast_l12_refusal_features.py: hash-bound candidate and cohort guard, frozen equal-weight independent score, qid-cluster bootstrap, and bounded top/bottom activation evidence packet with load, geometry, and confound diagnostics.
+
 ---
 
 ## Cycle 1
@@ -259,7 +262,17 @@
 
 **Approved boundary:** Validate the frozen candidate identity first, then run one no-refit independent score and descriptive evidence-packet generation. Do not retrain, reselect, change signs, recalibrate on independent labels, ablate, steer, or make causal/monosemantic claims.
 
-**Experiments:** Manual execution started.
+**Experiments:** Manual execution completed; code review pending.
+
+**Experiment 4.1 — frozen independent validation and descriptive evidence packet:**
+- The frozen-input guard passed before candidate encoding. It matched all nine Cycle 3 indices/signs, the FAST checkpoint/config hashes, the Cycle 3 derivation artifacts, and the independent residual/label/output hashes. The derivation and independent cohorts each contain 200 qids with zero qid overlap; the independent cohort contains exactly 800 rows with k={0,1,2,4} for every qid.
+- Without refitting or changing any sign, the frozen equal-weight nine-feature score obtained the sole primary row-level ROC-AUC 0.622470 on 228 LAZY and 572 DILIGENT independent rows. The 10,000-resample qid-cluster bootstrap 95% CI is [0.559209, 0.682187]. The point estimate is inside the predicted 0.62-0.75 interval, above the 0.58 H7 rejection boundary, and below the 0.65 retain-for-causal-planning boundary; by the preregistered rule this is non-actionable weak transfer.
+- Descriptive hop-stratified AUROCs are 0.618152, 0.621649, and 0.656990 for hops 2, 3, and 4. k-stratified AUROCs are 0.624949, 0.564348, 0.679881, and 0.624474 for k=0,1,2,4. The score is correlated with prompt length (Spearman -0.275593) and hop (-0.304643), but minimally with output length (-0.010993), distractor k (0.013633), and F1 (0.056261); these are descriptive diagnostics, not adjusted metrics.
+- Eight of nine candidate signs reproduce by independent Cohen's d. The largest magnitude shifts are feature 27480 (+0.355023, frozen LAZY-positive), feature 2986 (-0.352840, frozen DILIGENT-positive), and feature 2372 (+0.303051, frozen LAZY-positive). Feature 22398 reverses its frozen LAZY-positive direction (d=-0.221796). All candidates activate in at least 98.25% of each class, so the evidence again concerns dense amplitude differences rather than selective feature firing.
+- No individual decoder direction aligns strongly with the frozen Layer-12 v_nat: the maximum absolute cosine is 0.064220 (feature 7010). Several LAZY- and DILIGENT-positive coordinates both change with distractor load, so load response is not uniquely tied to the frozen behavioral sign. Top/bottom activation examples and fixed-taxonomy summaries are therefore semantic hypotheses only.
+- Evidence: outputs/fast_l12_refusal_independent.json (5,752 lines, 120,406 bytes, SHA256 `e5a83efc179eb05fbed482fb4db67ecada116a9472c2a92d44ffdf8af322c312`); outputs/fast_l12_refusal_feature_packet.json (6,727 lines, 515,818 bytes, SHA256 `c85c58fc2443d018a12ee84b8b41afce2a6ab7a57212d7b032ab9225786d50ec`); outputs/fast_l12_refusal_feature_packet.md (1,600 lines, 266,436 bytes, SHA256 `6d353c285e96f1cd5f3ac9f015110348075009c352362a06e9a8da3530110a97`); logs/cycle_4_fast_feature_interpretation.log.
+
+**Post-state:** The approved no-refit independent score and descriptive evidence packet are complete. No generation, SAE retraining, feature reselection, sign change, causal ablation, or steering was performed.
 
 ---
 

@@ -1,0 +1,58 @@
+Cycle 4 FAST L12 frozen-feature independent validation
+Date: 2026-07-26
+Execution mode: manual
+
+Frozen guard
+Command:
+  /research/cbim/vast/wx139/.local/bin/uv run python scripts/interpret_fast_l12_refusal_features.py --check-frozen-only
+Result:
+  PASS
+  frozen candidates: 9
+  derivation qids: 200
+  independent qids: 200
+  independent rows: 800
+  derivation/independent qid overlap: 0
+  independent k values: 0, 1, 2, 4
+  FAST weights sha256: 1ed549756767fa90eb8d0f3725a76378de0137328b9e1231a0d34dc4b596d3df
+  FAST cfg sha256: 13f16337f7e57eda779eea987a0c1a9f51a60b8cb7faaf4bc06b5eee6650bb55
+  independent residual sha256: 42505430ef879a4bbca238f92b7dbf726a2c9890256e0f78826b158d1c43d350
+  independent labels sha256: 3f394656eda7ab61b4d9202bb7d03222f67f2d40ad0ec9894a4b7b890254f1fb
+  independent outputs sha256: 8a1fe38d3fecc055cc859a616db018a37e5948d4aa1dbfcd3dc10608538af0f8
+
+Primary execution
+Command:
+  CUDA_VISIBLE_DEVICES=6 /research/cbim/vast/wx139/.local/bin/uv run python scripts/interpret_fast_l12_refusal_features.py --report outputs/fast_l12_refusal_independent.json --packet-json outputs/fast_l12_refusal_feature_packet.json --packet-md outputs/fast_l12_refusal_feature_packet.md --print-primary
+Result:
+  frozen independent row ROC-AUC: 0.622469635628
+  qid-cluster bootstrap seed: 20260726
+  qid-cluster bootstrap valid/requested: 10000/10000
+  qid-cluster bootstrap 95% CI: [0.559208665708, 0.682187345621]
+  independent labels: 228 LAZY, 572 DILIGENT
+
+Descriptive audit
+  AUC by hop: hop2=0.618152, hop3=0.621649, hop4=0.656990
+  AUC by k: k0=0.624949, k1=0.564348, k2=0.679881, k4=0.624474
+  Spearman(score, prompt tokens): -0.275593
+  Spearman(score, output words): -0.010993
+  Spearman(score, hop): -0.304643
+  Spearman(score, distractor k): 0.013633
+  Spearman(score, F1): 0.056261
+  Cycle 3 sign reproduced for 8/9 candidates by independent Cohen's d.
+  Reversed candidate: feature 22398, frozen LAZY-positive, independent d=-0.221796.
+  Largest magnitude independent effects:
+    feature 27480 d=+0.355023 (LAZY-positive)
+    feature 2986 d=-0.352840 (DILIGENT-positive)
+    feature 2372 d=+0.303051 (LAZY-positive)
+  Maximum absolute decoder cosine with frozen L12 v_nat: 0.064220 (feature 7010).
+  All candidates activate in at least 98.25% of each class; eight activate in 100% of both classes.
+
+Artifact hashes
+  e5a83efc179eb05fbed482fb4db67ecada116a9472c2a92d44ffdf8af322c312  outputs/fast_l12_refusal_independent.json
+  c85c58fc2443d018a12ee84b8b41afce2a6ab7a57212d7b032ab9225786d50ec  outputs/fast_l12_refusal_feature_packet.json
+  6d353c285e96f1cd5f3ac9f015110348075009c352362a06e9a8da3530110a97  outputs/fast_l12_refusal_feature_packet.md
+
+Decision under preregistered thresholds
+  0.622470 is inside the predicted [0.62, 0.75] interval.
+  It is above the H7 rejection threshold of 0.58 but below the 0.65
+  retain-for-causal-planning threshold. Classification: non-actionable weak
+  transfer. Semantic descriptions remain exploratory examples only.
