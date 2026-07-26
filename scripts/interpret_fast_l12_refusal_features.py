@@ -63,6 +63,17 @@ DEFAULT_VNAT = Path("outputs/extraction_natural.pt")
 DEFAULT_REPORT = Path("outputs/fast_l12_refusal_independent.json")
 DEFAULT_PACKET_JSON = Path("outputs/fast_l12_refusal_feature_packet.json")
 DEFAULT_PACKET_MD = Path("outputs/fast_l12_refusal_feature_packet.md")
+EXPECTED_HASHES = {
+    "cycle3_report": "9c7ba20b98db7ed8ffec9c7f5707799fafb0fb214510c6a5ee75672d27b27b8c",
+    "weights": "1ed549756767fa90eb8d0f3725a76378de0137328b9e1231a0d34dc4b596d3df",
+    "cfg": "13f16337f7e57eda779eea987a0c1a9f51a60b8cb7faaf4bc06b5eee6650bb55",
+    "deriv_resid": "bae224730945c6ea02bd616aa25d2c3d6f97475901a03fb3f032891cb391f26e",
+    "deriv_labels": "72d5de8737c3d5e19c413ee298c2b2c7dc27645544dd790aaf88bc17056414f0",
+    "indep_resid": "42505430ef879a4bbca238f92b7dbf726a2c9890256e0f78826b158d1c43d350",
+    "indep_labels": "3f394656eda7ab61b4d9202bb7d03222f67f2d40ad0ec9894a4b7b890254f1fb",
+    "indep_outputs": "8a1fe38d3fecc055cc859a616db018a37e5948d4aa1dbfcd3dc10608538af0f8",
+    "vnat": "59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38",
+}
 
 
 def sha256_file(path: Path, chunk_size: int = 8 << 20) -> str:
@@ -71,6 +82,26 @@ def sha256_file(path: Path, chunk_size: int = 8 << 20) -> str:
         while chunk := handle.read(chunk_size):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def require_frozen_file(
+    actual_path: Path,
+    expected_path: Path,
+    expected_hash: str,
+    label: str,
+) -> str:
+    expected_resolved = (ROOT / expected_path).resolve()
+    if actual_path.resolve() != expected_resolved:
+        raise RuntimeError(
+            f"{label} path differs from frozen plan: "
+            f"{actual_path.resolve()} != {expected_resolved}"
+        )
+    actual_hash = sha256_file(actual_path)
+    if actual_hash != expected_hash:
+        raise RuntimeError(
+            f"{label} hash differs from frozen plan: {actual_hash} != {expected_hash}"
+        )
+    return actual_hash
 
 
 def read_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -94,6 +125,63 @@ def expected_frozen_map() -> dict[int, str]:
 
 
 def validate_frozen_inputs(args: argparse.Namespace) -> dict[str, Any]:
+    cycle3_hash = require_frozen_file(
+        args.cycle3_report,
+        DEFAULT_CYCLE3,
+        EXPECTED_HASHES["cycle3_report"],
+        "Cycle 3 report",
+    )
+    if args.checkpoint.resolve() != (ROOT / DEFAULT_CHECKPOINT).resolve():
+        raise RuntimeError("FAST checkpoint path differs from frozen plan")
+    weights_hash = require_frozen_file(
+        args.checkpoint / "sae_weights.safetensors",
+        DEFAULT_CHECKPOINT / "sae_weights.safetensors",
+        EXPECTED_HASHES["weights"],
+        "FAST weights",
+    )
+    cfg_hash = require_frozen_file(
+        args.checkpoint / "cfg.json",
+        DEFAULT_CHECKPOINT / "cfg.json",
+        EXPECTED_HASHES["cfg"],
+        "FAST config",
+    )
+    deriv_resid_hash = require_frozen_file(
+        args.deriv_resid,
+        DEFAULT_DERIV_RESID,
+        EXPECTED_HASHES["deriv_resid"],
+        "derivation residual",
+    )
+    deriv_labels_hash = require_frozen_file(
+        args.deriv_labels,
+        DEFAULT_DERIV_LABELS,
+        EXPECTED_HASHES["deriv_labels"],
+        "derivation labels",
+    )
+    indep_resid_hash = require_frozen_file(
+        args.indep_resid,
+        DEFAULT_INDEP_RESID,
+        EXPECTED_HASHES["indep_resid"],
+        "independent residual",
+    )
+    indep_labels_hash = require_frozen_file(
+        args.indep_labels,
+        DEFAULT_INDEP_LABELS,
+        EXPECTED_HASHES["indep_labels"],
+        "independent labels",
+    )
+    indep_outputs_hash = require_frozen_file(
+        args.indep_outputs,
+        DEFAULT_INDEP_OUTPUTS,
+        EXPECTED_HASHES["indep_outputs"],
+        "independent outputs",
+    )
+    vnat_hash = require_frozen_file(
+        args.vnat,
+        DEFAULT_VNAT,
+        EXPECTED_HASHES["vnat"],
+        "Layer-12 v_nat bundle",
+    )
+
     cycle3 = json.loads(args.cycle3_report.read_text())
     observed = {
         int(row["feature"]): str(row["sign"])
@@ -110,8 +198,6 @@ def validate_frozen_inputs(args: argparse.Namespace) -> dict[str, Any]:
     checkpoint_record = cycle3.get("checkpoint", {})
     if Path(checkpoint_record.get("path", "")).resolve() != args.checkpoint.resolve():
         raise RuntimeError("Cycle 3 report is not bound to the requested checkpoint")
-    weights_hash = sha256_file(args.checkpoint / "sae_weights.safetensors")
-    cfg_hash = sha256_file(args.checkpoint / "cfg.json")
     if checkpoint_record.get("weights_sha256") != weights_hash:
         raise RuntimeError("FAST weights hash differs from Cycle 3")
     if checkpoint_record.get("cfg_sha256") != cfg_hash:
@@ -122,9 +208,9 @@ def validate_frozen_inputs(args: argparse.Namespace) -> dict[str, Any]:
         raise RuntimeError("Cycle 3 derivation residual path changed")
     if Path(data_record.get("labels_path", "")).resolve() != args.deriv_labels.resolve():
         raise RuntimeError("Cycle 3 derivation label path changed")
-    if data_record.get("resid_sha256") != sha256_file(args.deriv_resid):
+    if data_record.get("resid_sha256") != deriv_resid_hash:
         raise RuntimeError("Cycle 3 derivation residual hash changed")
-    if data_record.get("labels_sha256") != sha256_file(args.deriv_labels):
+    if data_record.get("labels_sha256") != deriv_labels_hash:
         raise RuntimeError("Cycle 3 derivation label hash changed")
 
     deriv = torch.load(args.deriv_resid, map_location="cpu", weights_only=True)
@@ -165,16 +251,20 @@ def validate_frozen_inputs(args: argparse.Namespace) -> dict[str, Any]:
     return {
         "status": "pass",
         "frozen_features": expected,
+        "cycle3_report_sha256": cycle3_hash,
         "weights_sha256": weights_hash,
         "cfg_sha256": cfg_hash,
+        "derivation_resid_sha256": deriv_resid_hash,
+        "derivation_labels_sha256": deriv_labels_hash,
         "derivation_qids": len(deriv_qids),
         "independent_qids": len(independent_qids),
         "independent_rows": len(independent_rows),
         "qid_overlap": 0,
         "k_values": list(K_VALUES),
-        "independent_resid_sha256": sha256_file(args.indep_resid),
-        "independent_labels_sha256": sha256_file(args.indep_labels),
-        "independent_outputs_sha256": sha256_file(args.indep_outputs),
+        "independent_resid_sha256": indep_resid_hash,
+        "independent_labels_sha256": indep_labels_hash,
+        "independent_outputs_sha256": indep_outputs_hash,
+        "vnat_sha256": vnat_hash,
     }
 
 
@@ -595,6 +685,8 @@ def main() -> int:
     }
 
     args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.packet_json.parent.mkdir(parents=True, exist_ok=True)
+    args.packet_md.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     args.packet_json.write_text(json.dumps(packet, indent=2, allow_nan=False) + "\n")
     args.packet_md.write_text(markdown_packet(feature_packets, primary))

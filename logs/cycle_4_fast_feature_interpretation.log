@@ -56,3 +56,16 @@ Decision under preregistered thresholds
   It is above the H7 rejection threshold of 0.58 but below the 0.65
   retain-for-causal-planning threshold. Classification: non-actionable weak
   transfer. Semantic descriptions remain exploratory examples only.
+
+Post-execute Codex review and hardening
+  Review target: commit 5931e75
+  Findings: two P2 frozen-identity gaps; one P3 output-parent issue.
+  Resolution: bind Cycle 3 report, FAST checkpoint/config, derivation inputs,
+  independent residual/labels/outputs, and v_nat by resolved path and SHA256;
+  create all requested output parent directories before writing.
+  Strengthened frozen-only guard: PASS
+  Full rerun ROC-AUC: 0.622469635628
+  Full rerun 95% CI: [0.559208665708, 0.682187345621]
+  Updated primary report SHA256:
+    e0997a2c3ad069ac16d6fd3c108e69da46cb91a9f0b82bdd44489969c66f89b8
+  Packet JSON/Markdown SHA256 values remained byte-identical.
