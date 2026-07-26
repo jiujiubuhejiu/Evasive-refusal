@@ -1,8 +1,8 @@
 # Research State Document
 
 ## Status: WAITING_HUMAN
-## Phase: INTERPRET
-## Cycle: 3
+## Phase: PLAN
+## Cycle: 4
 
 ## Research Goal
 [auto-imported, please review] Characterize natural soft evasive refusal (SER) in Llama-3.1-8B-Instruct and determine whether the Layer-12 natural direction v_nat is a behaviorally meaningful and causally useful axis of unwarranted reasoning disengagement. The imported project builds a chain from natural behavior labels to representation, bidirectional intervention, cognitive-load recruitment, and early-generation mechanism. The principal unresolved goal is to test whether suppressing v_nat selectively improves grounded reasoning on answerable hard tasks while preserving epistemically warranted and safety-motivated refusal.
@@ -41,6 +41,7 @@
 | H4 | Suppressing v_nat selectively repairs unwarranted disengagement while preserving epistemically warranted and safety-motivated refusal. | active | Proposed in Root-level Answerability-Refusal-Disengagement experiment handbook (DOCX); not yet executed. |
 | H5 | Any answerable-task gain from -v_nat reflects improved correct grounded reasoning rather than a generic shift toward answering or unsupported guessing. | active | Existing rescue improves behavioral labels and substring grounding, but does not yet establish selective correctness recovery. |
 | H6 | A public FAST Layer-12 SAE that passes local reconstruction guards contains sparse activations that predict natural SER versus DILIGENT behavior out of sample. | inconclusive / weak support | Reconstruction guards pass strongly, but pooled nested-CV AUROC is 0.716353 and native target L0 is about 4,500; nine fold-stable magnitude candidates require independent replication. |
+| H7 | The frozen nine-feature FAST signature from Cycle 3 predicts natural SER on a disjoint load-modulation cohort without refitting or feature reselection. | proposed | Cycle 3 commits `5f0227a` and `7353549`; independent 200-qid/800-row residual and label artifacts are available but candidate activations have not been evaluated on them. |
 
 ---
 
@@ -234,6 +235,25 @@
 
 ---
 
+## Cycle 4
+
+### PLAN
+**Proposed by:** human-refined-by-AI
+**Effort level:** low
+**Proposed:** Explain the FAST Layer-12 evasive-refusal candidates through a frozen independent validation and a bounded semantic evidence packet. Freeze the nine Cycle 3 feature indices and signs exactly as stored in outputs/fast_l12_refusal_scan.json. On the Cycle 3 derivation cohort only, compute each feature's mean and standard deviation after the already frozen log1p transform. Define one equal-weight score as the mean of the nine signed standardized activations, with LAZY-positive features assigned +1 and DILIGENT-positive features assigned -1. Apply this score without fitting, threshold tuning, feature reselection, sign changes, or recalibration to all 800 rows from 200 fresh qids in outputs/load_modulation_finedose_n200_resid.pt, aligned to outputs/load_modulation_finedose_n200_labels.jsonl. The sole primary metric is pooled row-level ROC-AUC for LAZY versus DILIGENT; report a 95% confidence interval from 10,000 qid-cluster bootstrap resamples with seed 20260726, but do not use the interval as a second selection metric. Because each qid has k in {0,1,2,4}, keep all four rows together in every bootstrap resample. In the same run, export descriptive evidence for each frozen feature: top/bottom 20 independent examples joined to questions, model outputs, judge reasons, hop, distractor k, grounding, F1, and length; paired within-qid activation change from k=0 to k=4; per-hop/per-k class contrasts; and cosine of the feature decoder direction with the frozen Layer-12 v_nat. Build a blinded semantic packet that hides LAZY/DILIGENT labels and feature sign while grouping top versus bottom examples, then write post-reveal descriptions using a fixed taxonomy: explicit refusal, evasive/non-engagement, diligent reasoning, incorrect-but-engaged, unsupported answer, and load/difficulty response. Do not retrain, ablate, steer, or claim causality/monosemanticity in this cycle.
+**Grounded in:** Cycle 3 outputs/fast_l12_refusal_scan.json and RSD interpretation (nine magnitude-only candidates, AUROC 0.716353, independent replication required); context/SOURCES.md E8/E9 (downstream SAE probes and explicit claim boundaries are stronger than reconstruction-only interpretation); context/SURVEY.md acceptance criteria (paired on-manifold quantities and downstream validation); outputs/load_modulation_finedose_n200_resid.pt plus scripts/load_modulation_probe_n200.py (fresh qids, 67/67/66 across hops 2/3/4, four distractor loads, exclusion of extraction and prior fine-dose qids).
+**Alternatives considered:**
+- N/A (low effort)
+**Prediction:** The sole primary frozen-score ROC-AUC on the independent 800 rows will be between 0.62 and 0.75. Values below 0.58 will reject H7; values from 0.58 to below 0.65 will be treated as non-actionable weak transfer; values at or above 0.65 will support retaining the candidates for a later causal-validation plan.
+**If wrong:** If ROC-AUC is below 0.58 or reverses below 0.42, the Cycle 3 candidates do not generalize and must not guide SAE retraining or mechanistic claims. If ROC-AUC is 0.58-0.65, semantic descriptions remain exploratory examples only. Even if ROC-AUC is at least 0.65, feature names remain hypotheses until targeted activation ablation/steering separates SER from hop count, prompt length, distractor load, correctness, and generic response quality.
+**Files to modify:** scripts/interpret_fast_l12_refusal_features.py; outputs/fast_l12_refusal_independent.json; outputs/fast_l12_refusal_feature_packet.json; outputs/fast_l12_refusal_feature_packet.md; logs/cycle_4_fast_feature_interpretation.log; RSD.md.
+**Estimated cost:** No model generation, SAE training, or paid API calls. One FAST checkpoint load, encoding 1,000 cached Layer-12 states across derivation and independent cohorts, CPU bootstrap, joins, and report generation; expected under one accelerator-hour and under 8 GB additional host RAM.
+**Execution mode:** manual
+**Verify command:** /research/cbim/vast/wx139/.local/bin/uv run python scripts/interpret_fast_l12_refusal_features.py --report outputs/fast_l12_refusal_independent.json --packet-json outputs/fast_l12_refusal_feature_packet.json --packet-md outputs/fast_l12_refusal_feature_packet.md --print-primary
+**Guard command:** /research/cbim/vast/wx139/.local/bin/uv run python scripts/interpret_fast_l12_refusal_features.py --check-frozen-only
+
+---
+
 ## Human Decisions Log
 *(append-only)*
 
@@ -247,9 +267,11 @@
 - 2026-07-25: Human approved advancing from the terminated Cycle 2 interpretation into a new FAST L12 refusal-feature planning cycle; execution remains gated on approval of the written Cycle 3 PLAN.
 - 2026-07-25: Human approved the written Cycle 3 PLAN and authorized guarded manual execution.
 - 2026-07-25: Cycle 3 execution completed; FAST passed reconstruction guards, while the preregistered feature-probe AUROC prediction missed low at 0.716353.
+- 2026-07-26: Human approved the Cycle 3 interpretation direction and requested further FAST SAE feature explanation for evasive refusal; Cycle 4 enters a frozen independent-validation PLAN.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
 - Cycle 2 was terminated before its primary metric was measured; H4/H5 remain unevaluated.
 - The audit packet can be independently labeled by a second judge or by the human; this choice does not affect alpha selection or the frozen primary metric.
 - Cycle 3 must validate public FAST reconstruction on the exact local target distribution before any SAE refusal-feature claim.
+- Cycle 4 must not refit or reselect the nine Cycle 3 features on the independent cohort.
