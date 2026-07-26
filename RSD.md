@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 4
 
 ## Research Goal
@@ -41,7 +41,7 @@
 | H4 | Suppressing v_nat selectively repairs unwarranted disengagement while preserving epistemically warranted and safety-motivated refusal. | active | Proposed in Root-level Answerability-Refusal-Disengagement experiment handbook (DOCX); not yet executed. |
 | H5 | Any answerable-task gain from -v_nat reflects improved correct grounded reasoning rather than a generic shift toward answering or unsupported guessing. | active | Existing rescue improves behavioral labels and substring grounding, but does not yet establish selective correctness recovery. |
 | H6 | A public FAST Layer-12 SAE that passes local reconstruction guards contains sparse activations that predict natural SER versus DILIGENT behavior out of sample. | inconclusive / weak support | Reconstruction guards pass strongly, but pooled nested-CV AUROC is 0.716353 and native target L0 is about 4,500; nine fold-stable magnitude candidates require independent replication. |
-| H7 | The frozen nine-feature FAST signature from Cycle 3 predicts natural SER on a disjoint load-modulation cohort without refitting or feature reselection. | proposed | Cycle 3 commits `5f0227a` and `7353549`; independent 200-qid/800-row residual and label artifacts are available but candidate activations have not been evaluated on them. |
+| H7 | The frozen nine-feature FAST signature from Cycle 3 predicts natural SER on a disjoint load-modulation cohort without refitting or feature reselection. | inconclusive / non-actionable weak transfer | Independent no-refit ROC-AUC 0.622470, qid-cluster bootstrap 95% CI [0.559209, 0.682187]; below the preregistered 0.65 retain-for-causal-planning threshold. |
 
 ---
 
@@ -278,6 +278,25 @@
 
 **Post-state:** The approved no-refit independent score, descriptive evidence packet, and review hardening are complete. Scientific output is committed at `5931e75`; frozen-input identity hardening and the byte-stable metric rerun are committed at `fc613bf`. The Cycle 4 execution range is `0898a71..fc613bf`. No generation, SAE retraining, feature reselection, sign change, causal ablation, or steering was performed.
 
+### INTERPRET
+**Analysis:** The frozen nine-feature FAST score transfers above chance in point estimate, but not strongly enough to be scientifically actionable under the preregistered rule. Its ROC-AUC of 0.622470 lies only 0.002470 above the predicted interval's lower edge, its 95% qid-cluster interval includes 0.5, and it remains below the 0.65 threshold required to retain the candidates for a causal-validation plan. Eight of nine feature-effect signs reproduce, but all features remain densely active and the score correlates more with prompt length and hop count than with output length, distractor k, or F1. Decoder cosines with v_nat are also very small. Taken together, this supports a diffuse, partly transferable amplitude signature, not a compact or direction-aligned SER mechanism. The top/bottom examples are useful only as exploratory semantic material.
+
+**Prediction delta:**
+- Predicted: Frozen independent ROC-AUC 0.62-0.75; below 0.58 rejects H7, 0.58-to-below-0.65 is non-actionable weak transfer, and at least 0.65 retains candidates for later causal validation.
+- Actual: ROC-AUC 0.622470 with qid-cluster bootstrap 95% CI [0.559209, 0.682187].
+- Delta: The point estimate is 0.002470 above the prediction interval's lower bound and 0.027530 below the causal-planning threshold.
+- Assessment: Numerically accurate at the lower edge, but scientifically non-actionable by the predeclared decision rule.
+
+**Hypothesis updates:**
+- H7: inconclusive / non-actionable weak transfer — the frozen signature generalizes weakly without refitting, but its effect is below the threshold required to justify causal validation or mechanistic naming.
+
+**Next step proposal:** Stop the causal-validation path for these nine FAST coordinates and do not use them to guide SAE retraining. For the project's main story, the highest-value next cycle is a fresh, explicitly approved H4/H5 selective-suppression plan that tests correct grounded reasoning against warranted epistemic and safety refusal; all post-termination Cycle 2 artifacts must remain excluded unless a new plan explicitly reauthorizes and revalidates them. If the priority remains SAE development instead, that should be a separate target-specific fp32 training plan centered on assistant-boundary and first-content-token states, not an extension of the current nine-feature packet.
+
+**Open questions:**
+- Whether the human wants the next cycle to return to the mainline H4/H5 selectivity experiment or prioritize a new target-specific SAE training cycle.
+- Whether a human or independent judge should annotate the blinded top/bottom packet; such annotation would remain descriptive and cannot change the Cycle 4 decision.
+- Whether prompt-length/hop-matched evaluation would explain the remaining weak transfer; this would require a new prediction and plan rather than post-hoc adjustment here.
+
 ---
 
 ## Human Decisions Log
@@ -295,6 +314,7 @@
 - 2026-07-25: Cycle 3 execution completed; FAST passed reconstruction guards, while the preregistered feature-probe AUROC prediction missed low at 0.716353.
 - 2026-07-26: Human approved the Cycle 3 interpretation direction and requested further FAST SAE feature explanation for evasive refusal; Cycle 4 enters a frozen independent-validation PLAN.
 - 2026-07-26: Human approved the written Cycle 4 PLAN and authorized guarded manual execution.
+- 2026-07-26: Cycle 4 frozen independent validation completed at ROC-AUC 0.622470; by the preregistered threshold it is non-actionable weak transfer, so the nine FAST coordinates do not advance to causal validation.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
