@@ -45,7 +45,7 @@ runtime_event() {
     --arg resume_command "bash scripts/run_selective_cycle5_tmux.sh launch $WORKFLOW_GPUS $WORKFLOW_SESSION" \
     --args \
     '{schema_version:1,timestamp_utc:$timestamp_utc,stage:$stage,status:$status,session:$session,cuda_visible_devices:$gpu_ids,exit_code:(if $exit_code=="" then null else ($exit_code|tonumber) end),resume_command:$resume_command,command_argv:$ARGS.positional}' \
-    "$@" \
+    -- "$@" \
     >> "$RUNTIME"
   sync "$RUNTIME"
 }
@@ -78,10 +78,11 @@ run_workflow() {
     "$OUTPUT_ROOT/audits" "$OUTPUT_ROOT/analyses" logs
   exec >> "$LOG" 2>&1
 
-  local complete="false"
+  WORKFLOW_COMPLETE="false"
+  export WORKFLOW_COMPLETE
   on_exit() {
     local code=$?
-    if [[ "$complete" != "true" ]]; then
+    if [[ "${WORKFLOW_COMPLETE:-false}" != "true" ]]; then
       runtime_event "workflow" "FAILED" "$code"
       echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] WORKFLOW FAILED exit=$code"
     fi
@@ -149,7 +150,7 @@ run_workflow() {
       --config "$CONFIG" --stage post-validation --require-parse-complete \
       --require-secondary-audit --require-no-test-generation
 
-  complete="true"
+  WORKFLOW_COMPLETE="true"
   runtime_event "workflow" "COMPLETE" "0"
   echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] WORKFLOW COMPLETE"
   trap - EXIT

@@ -644,6 +644,9 @@ H7 & The frozen nine-feature FAST signature from Cycle 3 predicts natural SER on
 \noindent \textbf{Checkpoint:} Experiment 5.1 is construction/preflight evidence only. The next authorized action is the detached tmux workflow: both answerability verifiers, verified-data freeze, pre-subject-generation guard, exactly 1,320 validation generations, primary selection, 20\% secondary audit, and final guard. Final-test, +v\_nat, prompt-baseline, and random-direction execution remain prohibited.
 
 
+\noindent \textbf{Launcher smoke check (2026-07-27):} The first detached launch exited before the construction guard or any model load because the runtime logger passed recorded \texttt{--config} argv tokens to \texttt{jq} without an option terminator; its EXIT trap then exposed a local-variable lifetime bug. No Cycle 5 judgment or subject-model generation artifact was created. The launcher now inserts \texttt{--} before recorded argv and uses an exported workflow-completion flag for the EXIT trap. A direct logger test preserves dash-prefixed argv correctly, and shell syntax/whitespace checks pass. The incomplete first workflow-start event remains in the append-only runtime JSONL as operational evidence; relaunch will use the same collision-free session name after confirming the failed session is gone.
+
+
 \noindent \textbf{Experiment 5.1 — fail-closed implementation and CPU/data pre-flight:}
 
 \begin{itemize}[nosep]
