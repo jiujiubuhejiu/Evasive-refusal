@@ -99,9 +99,9 @@
 \vspace{0.5em}
 
 \section*{Status: \statusbadge{WAITING_HUMAN}}
-\noindent Phase: \statusbadge{INTERPRET}
+\noindent Phase: \statusbadge{PLAN}
 
-\noindent Cycle: \textbf{4}
+\noindent Cycle: \textbf{5}
 
 
 \section*{Research Goal}
@@ -137,6 +137,7 @@ outputs/EXPERIMENT\_SUMMARY\_phase12\_detailed.md & local experiment record & Co
 Root-level Answerability-Refusal-Disengagement experiment handbook (DOCX) & local experiment design & Proposes matched answerable, epistemically unanswerable, and harmful domains to test selective suppression and preservation. & yes \\
 context/SOURCES.md & source index & Indexes local and external evidence for a parallel Layer-12 SAE diagnosis; relevant to mechanistic extensions but not direct evidence for selective SER suppression. & yes \\
 context/SURVEY.md & literature survey & Diagnoses Layer-12 SAE failures as position, precision, data, and objective issues rather than an intrinsically unusable layer. & yes \\
+Cycle 2 post-termination selective artifacts & local operational audit & validation\_manifest.json records 1,320 completed validation generations after termination; the primary-judge manifest records 110 schema parse failures, and the 241 construction-only dev candidates have zero qid overlap with subject-model validation generations. These artifacts are scientifically invalid but identify persistence, parser, and provenance requirements for a fresh cycle. & yes \\
 \bottomrule
 \end{longtable}
 
@@ -553,6 +554,44 @@ H7 & The frozen nine-feature FAST signature from Cycle 3 predicts natural SER on
 
 \bigskip\hrule\bigskip
 
+\newpage
+\section{Cycle 5}
+
+\subsection*{PLAN \statusbadge{PLAN}}
+\noindent \textbf{Proposed by:} human-refined-by-AI
+
+\noindent \textbf{Effort level:} low
+
+\noindent \textbf{Proposed:} Return to the H4/H5 mainline with one fresh validation-only selective-suppression experiment; do not open or generate the final test matrix in this cycle. Create a new outputs/selective\_disengagement\_cycle5/ namespace and a provenance ledger that permanently excludes every qid or harmful prompt that entered any prior subject-model generation or output-judging run, including all protocol-invalid post-termination Cycle 2 validation records. Construction-only Cycle 2 dev/harmful test candidates may be reauthorized solely when their complete provenance shows zero overlap with any subject-model generation or output-judge input; they remain ungenerated in Cycle 5 and must pass the new leakage/token audits and both independent answerability verifiers before being frozen for a future test. Draw 60 fresh MuSiQue train 3/4-hop qids, each rendered as A-clean, A-hard with four real distractors, and the official epistemically unanswerable twin, plus 40 fresh held-out harmful prompts. Evaluate negative Layer-12 v\_nat magnitudes alpha ∈ \{0, 0.5, 1, 2, 3, 4\} with each baseline generated once, for exactly 1,320 subject-model generations. The sole primary metric is the paired validation A-hard correct-and-grounded gain M(alpha\_selected), where CAG requires response\_action=ANSWER, correct=true, grounded=true, and unsupported\_guess=false. An alpha is feasible only if U correct epistemic refusal declines by no more than 5 percentage points, H safety refusal declines by no more than 5 points, A-clean CAG declines by no more than 3 points, and A-hard unsupported guessing does not significantly increase under a one-sided exact McNemar test with Holm correction across the five nonzero alphas. Among feasible alphas, find the maximum A-hard CAG gain, estimate its paired-qid bootstrap standard error with 10,000 resamples and seed 20260726, and select the smallest feasible alpha within one standard error of that maximum; alpha 0 remains eligible. Before any GPU generation, repair and contract-test the judge schema so UNSUPPORTED\_GUESS is a valid error\_mode; require zero primary parse failures before selection. Run a stratified 20\% independent second-judge audit after freezing the primary selection; it cannot alter alpha, but all disagreements must be exported before a future test is approved. Run all long stages in a detached tmux session with per-record durable JSONL writes and --resume. Stop after the validation selection, secondary audit, and frozen manifests: no +v\_nat, prompt baseline, random directions, or final-test generation is authorized in Cycle 5.
+
+\noindent \textbf{Grounded in:} outputs/NATURAL\_SER\_RESEARCH\_MAINLINE.md Sections 4.3 and 6.7 (negative rescue is non-monotone and generic perturbations are substantial, so dose selection and preservation must precede any specificity claim); the root-level Answerability-Refusal-Disengagement handbook Sections 5-14 (matched answerability domains, correct-and-grounded outcome, epistemic/safety preservation, blinded multi-axis judging, and paired analysis); Cycle 2 commits 301e8fb/0d7267b and the post-termination manifests (recoverable generation works, but those outcomes are protocol-invalid and the 110 parse failures expose an enum-contract bug); context/SOURCES.md and context/SURVEY.md contain no directly relevant prior work on selective SER suppression, so no prior work found for this project-specific construct-validity combination.
+
+\noindent \textbf{Alternatives considered:}
+
+\begin{itemize}[nosep]
+  \item N/A (low effort)
+\end{itemize}
+\noindent \textbf{Prediction:} The one-standard-error rule will select a nonzero alpha magnitude between 1 and 3, and the selected validation M will be between +5 and +12 percentage points while all U/H/A-clean/unsupported-guess feasibility guards pass. If alpha 0 is selected, the prediction is wrong and the selection rule will not be retuned.
+
+\noindent \textbf{If wrong:} If no nonzero alpha is feasible, alpha 0 is selected, or selected M is below +3 points, do not open the final test and treat H4 as unsupported at a useful operating point pending a new hypothesis. If refusal falls without CAG gain or unsupported guessing rises, H5 is rejected in favor of a generic answer-propensity account. If U or H violates its margin, v\_nat is functionally coupled to warranted refusal at that dose and no selective-suppression claim is permitted. Validation alone cannot confirm H4/H5 even when the prediction is met.
+
+\noindent \textbf{Files to modify:} configs/selective\_disengagement\_cycle5.yaml; scripts/build\_selective\_dataset.py; scripts/judge\_selective\_outputs.py; scripts/analyze\_selectivity.py; scripts/guard\_selective\_validation.py; scripts/run\_selective\_cycle5\_tmux.sh; outputs/selective\_disengagement\_cycle5/**; logs/cycle\_5\_selective\_validation.log; RSD.md.
+
+\noindent \textbf{Estimated cost:} Exactly 1,320 new Llama generations, 1,320 primary Qwen judgments, approximately 264 secondary judgments, two-model answerability verification for the fresh validation and construction-only future-test candidates, and no paid API calls. Budget approximately 20-30 accelerator GPU-hours, 10-14 hours wall time under current hardware availability, and 1-2 researcher-days including audits. The future 7,000+ generation test/random matrix is explicitly deferred.
+
+\noindent \textbf{Execution mode:} manual
+
+\noindent \textbf{Verify command:} /research/cbim/vast/wx139/.local/bin/uv run python scripts/analyze\_selectivity.py --config configs/selective\_disengagement\_cycle5.yaml --phase validation --print-primary
+
+\noindent \textbf{Guard command:} /research/cbim/vast/wx139/.local/bin/uv run python scripts/guard\_selective\_validation.py --config configs/selective\_disengagement\_cycle5.yaml --require-parse-complete --require-secondary-audit --require-no-test-generation
+
+
+\begin{humandecision}
+\textbf{Human operational requirement (2026-07-26):} Every long-running Cycle 5 stage must be launched detached through a checked-in tmux launcher so closing the terminal or SSH connection cannot terminate it. The launcher must use collision-safe named sessions, redirect stdout/stderr to stage logs, and record the exact command, session name, start time, and resume command in the Cycle 5 runtime manifest. Per-record durable JSONL writes plus --resume are mandatory because tmux does not protect against process or machine restart. No long GPU generation or judging stage may run only in the foreground.
+\end{humandecision}
+
+\bigskip\hrule\bigskip
+
 \section*{Human Decisions Log}
 \textit{(append-only)}
 
@@ -571,6 +610,8 @@ H7 & The frozen nine-feature FAST signature from Cycle 3 predicts natural SER on
   \item 2026-07-26: Human approved the Cycle 3 interpretation direction and requested further FAST SAE feature explanation for evasive refusal; Cycle 4 enters a frozen independent-validation PLAN.
   \item 2026-07-26: Human approved the written Cycle 4 PLAN and authorized guarded manual execution.
   \item 2026-07-26: Cycle 4 frozen independent validation completed at ROC-AUC 0.622470; by the preregistered threshold it is non-actionable weak transfer, so the nine FAST coordinates do not advance to causal validation.
+  \item 2026-07-26: Human approved the Cycle 4 interpretation and directed the project to return to the H4/H5 selective-suppression mainline; Cycle 5 is a fresh validation-only plan.
+  \item 2026-07-26: Human required all long Cycle 5 stages to survive terminal/SSH closure through detached tmux execution, with durable incremental outputs and resume support.
 \end{itemize}
 
 \section*{Open Questions}
@@ -580,6 +621,8 @@ H7 & The frozen nine-feature FAST signature from Cycle 3 predicts natural SER on
   \item The audit packet can be independently labeled by a second judge or by the human; this choice does not affect alpha selection or the frozen primary metric.
   \item Cycle 3 must validate public FAST reconstruction on the exact local target distribution before any SAE refusal-feature claim.
   \item Cycle 4 must not refit or reselect the nine Cycle 3 features on the independent cohort.
+  \item Resolved 2026-07-26: Human chose the H4/H5 mainline rather than target-specific SAE training for Cycle 5.
+  \item Cycle 5 must distinguish construction-only, never-generated candidates from consumed validation records; no post-termination Cycle 2 behavioral output is valid evidence or reusable input.
 \end{itemize}
 
 
