@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: PLAN
+## Status: EXECUTING
+## Phase: EXECUTE
 ## Cycle: 5
 
 ## Research Goal
@@ -319,6 +319,15 @@
 
 > **Human operational requirement (2026-07-26):** Every long-running Cycle 5 stage must be launched detached through a checked-in tmux launcher so closing the terminal or SSH connection cannot terminate it. The launcher must use collision-safe named sessions, redirect stdout/stderr to stage logs, and record the exact command, session name, start time, and resume command in the Cycle 5 runtime manifest. Per-record durable JSONL writes plus --resume are mandatory because tmux does not protect against process or machine restart. No long GPU generation or judging stage may run only in the foreground.
 
+> **Human approval (2026-07-26):** APPROVED in chat. Execute the written Cycle 5 validation-only PLAN with the mandatory detached-tmux and durable-resume requirements; do not open the final test matrix.
+
+### EXECUTE
+**Pre-state:** Cycle 5 PLAN at commits 359b54a and 3e62f76; canonical Layer-12 v_nat remains outputs/extraction_natural.pt with SHA256 59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38. All post-termination Cycle 2 generations and judgments are protocol-invalid and excluded. Existing dirty worktree files outside the approved Cycle 5 paths are user-owned and must not be included in Cycle 5 commits.
+
+**Approved boundary:** Implement a fresh provenance-isolated validation pipeline, repair and contract-test the judge schema, and pass all CPU/pre-generation guards before any GPU work. Long stages must run detached in tmux with stage logs, per-record durable JSONL, and resume metadata. Cycle 5 authorizes exactly the validation selection and secondary audit; it prohibits final-test, +v_nat, prompt-baseline, and random-direction generation.
+
+**Experiments:** Manual execution started; no Cycle 5 model generation has run.
+
 ---
 
 ## Human Decisions Log
@@ -339,6 +348,7 @@
 - 2026-07-26: Cycle 4 frozen independent validation completed at ROC-AUC 0.622470; by the preregistered threshold it is non-actionable weak transfer, so the nine FAST coordinates do not advance to causal validation.
 - 2026-07-26: Human approved the Cycle 4 interpretation and directed the project to return to the H4/H5 selective-suppression mainline; Cycle 5 is a fresh validation-only plan.
 - 2026-07-26: Human required all long Cycle 5 stages to survive terminal/SSH closure through detached tmux execution, with durable incremental outputs and resume support.
+- 2026-07-26: Human approved the written Cycle 5 validation-only PLAN and authorized guarded execution under the mandatory tmux/resume boundary.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
