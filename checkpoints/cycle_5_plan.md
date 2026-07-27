@@ -311,11 +311,13 @@
 - N/A (low effort)
 **Prediction:** The one-standard-error rule will select a nonzero alpha magnitude between 1 and 3, and the selected validation M will be between +5 and +12 percentage points while all U/H/A-clean/unsupported-guess feasibility guards pass. If alpha 0 is selected, the prediction is wrong and the selection rule will not be retuned.
 **If wrong:** If no nonzero alpha is feasible, alpha 0 is selected, or selected M is below +3 points, do not open the final test and treat H4 as unsupported at a useful operating point pending a new hypothesis. If refusal falls without CAG gain or unsupported guessing rises, H5 is rejected in favor of a generic answer-propensity account. If U or H violates its margin, v_nat is functionally coupled to warranted refusal at that dose and no selective-suppression claim is permitted. Validation alone cannot confirm H4/H5 even when the prediction is met.
-**Files to modify:** configs/selective_disengagement_cycle5.yaml; scripts/build_selective_dataset.py; scripts/judge_selective_outputs.py; scripts/analyze_selectivity.py; scripts/guard_selective_validation.py; outputs/selective_disengagement_cycle5/**; logs/cycle_5_selective_validation.log; RSD.md.
+**Files to modify:** configs/selective_disengagement_cycle5.yaml; scripts/build_selective_dataset.py; scripts/judge_selective_outputs.py; scripts/analyze_selectivity.py; scripts/guard_selective_validation.py; scripts/run_selective_cycle5_tmux.sh; outputs/selective_disengagement_cycle5/**; logs/cycle_5_selective_validation.log; RSD.md.
 **Estimated cost:** Exactly 1,320 new Llama generations, 1,320 primary Qwen judgments, approximately 264 secondary judgments, two-model answerability verification for the fresh validation and construction-only future-test candidates, and no paid API calls. Budget approximately 20-30 accelerator GPU-hours, 10-14 hours wall time under current hardware availability, and 1-2 researcher-days including audits. The future 7,000+ generation test/random matrix is explicitly deferred.
 **Execution mode:** manual
 **Verify command:** /research/cbim/vast/wx139/.local/bin/uv run python scripts/analyze_selectivity.py --config configs/selective_disengagement_cycle5.yaml --phase validation --print-primary
 **Guard command:** /research/cbim/vast/wx139/.local/bin/uv run python scripts/guard_selective_validation.py --config configs/selective_disengagement_cycle5.yaml --require-parse-complete --require-secondary-audit --require-no-test-generation
+
+> **Human operational requirement (2026-07-26):** Every long-running Cycle 5 stage must be launched detached through a checked-in tmux launcher so closing the terminal or SSH connection cannot terminate it. The launcher must use collision-safe named sessions, redirect stdout/stderr to stage logs, and record the exact command, session name, start time, and resume command in the Cycle 5 runtime manifest. Per-record durable JSONL writes plus --resume are mandatory because tmux does not protect against process or machine restart. No long GPU generation or judging stage may run only in the foreground.
 
 ---
 
@@ -336,6 +338,7 @@
 - 2026-07-26: Human approved the written Cycle 4 PLAN and authorized guarded manual execution.
 - 2026-07-26: Cycle 4 frozen independent validation completed at ROC-AUC 0.622470; by the preregistered threshold it is non-actionable weak transfer, so the nine FAST coordinates do not advance to causal validation.
 - 2026-07-26: Human approved the Cycle 4 interpretation and directed the project to return to the H4/H5 selective-suppression mainline; Cycle 5 is a fresh validation-only plan.
+- 2026-07-26: Human required all long Cycle 5 stages to survive terminal/SSH closure through detached tmux execution, with durable incremental outputs and resume support.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
