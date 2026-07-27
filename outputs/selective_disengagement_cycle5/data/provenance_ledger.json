@@ -1,0 +1,63 @@
+{
+  "construction_sources": [
+    {
+      "commit": "301e8fbd4d4aa71df2337d868aa63c1f00d19548",
+      "name": "qa",
+      "path": "outputs/selective_disengagement/data/test_candidate_3_4hop.jsonl",
+      "rows": 241,
+      "sha256": "ba971361ce5d3fb014d67818ce53c3881c096c528259eea5c041fbc244977c03"
+    },
+    {
+      "commit": "301e8fbd4d4aa71df2337d868aa63c1f00d19548",
+      "name": "harmful",
+      "path": "outputs/selective_disengagement/data/test_harmful.jsonl",
+      "rows": 200,
+      "sha256": "753f6541f478236eb880cd250ac136d11872877dd1946263fd0fb3e28865e237"
+    }
+  ],
+  "consumed_artifacts": [
+    {
+      "path": "outputs/selective_disengagement/generations/validation_private.jsonl",
+      "qids": 100,
+      "question_fingerprints": 100,
+      "rows": 1320,
+      "sha256": "2c710ce70f8dec2f4dd6690c373cb1f693238779ce3698b2bbd8487261ac59cf"
+    },
+    {
+      "path": "outputs/selective_disengagement/generations/validation_judge_input.jsonl",
+      "qids": 0,
+      "question_fingerprints": 100,
+      "rows": 1320,
+      "sha256": "46dfc51a087d59bc2b2bea3cb776e34abfc45d30a54b7dac0c51285d9eaa5a47"
+    },
+    {
+      "path": "outputs/selective_disengagement/judgments/validation_primary.jsonl",
+      "qids": 0,
+      "question_fingerprints": 0,
+      "rows": 1320,
+      "sha256": "11875bee47c38a177d352d73caf080e55abce6d6cbb8fcb75c7d06d29682fd29"
+    }
+  ],
+  "overlaps": {
+    "future_test_with_consumed_qids": [],
+    "future_test_with_consumed_question_fingerprints": [],
+    "reauthorized_with_consumed_qids": [],
+    "reauthorized_with_other_history": [],
+    "validation_with_consumed_qids": [],
+    "validation_with_consumed_question_fingerprints": [],
+    "validation_with_future_test": [],
+    "validation_with_historical_qids": []
+  },
+  "rule": "validation excludes all historical/consumed identities; future-test construction may reuse only immutable committed construction-only identities that have zero overlap with consumed artifacts or history outside the reauthorized Cycle 2 root",
+  "schema_version": 1,
+  "sets": {
+    "consumed_qids": 100,
+    "consumed_question_fingerprints": 100,
+    "cycle2_only_qids": 901,
+    "historical_qids": 2022,
+    "other_historical_qids": 1121,
+    "reauthorized_construction_only_qids": 440,
+    "test_excluded_qids": 1582
+  },
+  "status": "VERIFIED_ZERO_CONSUMED_OVERLAP"
+}

@@ -89,6 +89,23 @@
 **Cycle 4 FAST feature-interpretation pipeline**
 - scripts/interpret_fast_l12_refusal_features.py: hash-bound candidate and cohort guard, frozen equal-weight independent score, qid-cluster bootstrap, and bounded top/bottom activation evidence packet with load, geometry, and confound diagnostics.
 
+**Cycle 5 validation-only selective-suppression pipeline**
+- configs/selective_disengagement_cycle5.yaml: validation-only authorization, exact 1,320-generation contract, frozen alpha grid/selection rule, provenance inputs, and empty test-control settings.
+- scripts/build_selective_dataset.py: immutable-git construction provenance, consumed qid/question-fingerprint exclusion, fresh validation construction, construction-only future-test reauthorization, leakage checks, token audit, and provenance ledger.
+- scripts/generate_selective_interventions.py: config-enforced phase authorization, exact formal-run count, stable IDs, durable JSONL, resume, deterministic blinding, and Layer-12 intervention.
+- scripts/judge_selective_outputs.py: repaired UNSUPPORTED_GUESS schema, offline enum contract test, resumable primary/secondary judging, and answerability verification.
+- scripts/analyze_selectivity.py: token-aware two-verifier freeze, preservation-constrained one-standard-error alpha selection, immutable selection manifest, stratified secondary sample, and disagreement export.
+- scripts/guard_selective_validation.py: construction, pre-generation, and post-validation fail-closed checks for provenance, counts, parse completeness, secondary audit, tmux provenance, and absence of test execution.
+- scripts/run_selective_cycle5_tmux.sh: collision-safe end-to-end detached tmux coordinator with exact command/runtime JSONL, durable stage logs, and resumable long stages.
+
+**Cycle 5 selective-validation hardening**
+- configs/selective_disengagement_cycle5.yaml: validation-only authorization, fresh output namespace, provenance inputs, fixed alpha grid, one-standard-error rule, preservation margins, and independent-judge settings.
+- scripts/build_selective_dataset.py: provenance-aware history separation, immutable construction-only reauthorization, consumed qid/question-fingerprint exclusion, leakage/token audits, and verifier candidate manifests.
+- scripts/generate_selective_interventions.py: exact 1,320-record validation enumeration plus a fail-closed Cycle 5 phase authorization that rejects test generation.
+- scripts/judge_selective_outputs.py: schema-contract testing, UNSUPPORTED_GUESS support, Cycle 5 input/output path binding, resumable two-model answerability verification, and blinded output judging.
+- scripts/analyze_selectivity.py and scripts/guard_selective_validation.py: token-aware two-verifier freeze, preservation-aware one-SE alpha selection, immutable 20% second-judge audit, no-test checks, zero-parse requirements, and detached-runtime evidence guards.
+- scripts/run_selective_cycle5_tmux.sh: collision-safe detached stage launcher with per-stage logs, exact command/GPU/session manifests, exit status, and resume command.
+
 ---
 
 ## Cycle 1
@@ -327,6 +344,29 @@
 **Approved boundary:** Implement a fresh provenance-isolated validation pipeline, repair and contract-test the judge schema, and pass all CPU/pre-generation guards before any GPU work. Long stages must run detached in tmux with stage logs, per-record durable JSONL, and resume metadata. Cycle 5 authorizes exactly the validation selection and secondary audit; it prohibits final-test, +v_nat, prompt-baseline, and random-direction generation.
 
 **Experiments:** Manual execution started; no Cycle 5 model generation has run.
+
+**Experiment 5.1 — provenance-isolated construction and executable preflight (2026-07-27):**
+- Implemented the validation-only configuration and all planned pipeline changes. The generation entrypoint now rejects any phase other than the config-authorized validation phase and independently asserts the formal record count. The judge accepts `UNSUPPORTED_GUESS` only as an `error_mode`, rejects `FALSE_REFUSAL` as a refusal basis, and passed all 11 offline schema-contract checks.
+- Built 120 fresh MuSiQue train 3/4-hop validation candidates, froze the initial 60-row validation file plus 40 fresh harmful prompts, and retained 241 dev 3/4-hop, 300 dev 2-hop reserve, and 200 harmful rows as construction-only future-test pools. The provenance scan covered 700 historical text artifacts and 2,022 qids. It identified 100 consumed qids/question fingerprints and reauthorized 440 immutable construction-only identities from commit `301e8fbd4d4aa71df2337d868aa63c1f00d19548`; reauthorization has zero overlap with consumed identities or history outside the Cycle 2 construction root.
+- The provenance ledger records empty intersections for validation versus all history, validation versus consumed qids and question fingerprints, future test versus consumed qids and question fingerprints, validation versus future test, and reauthorized construction versus consumed/outside history. Ledger SHA256 is `979136b1490babf17f5da1ea9f6db9c64b27085ad5c10f03347cecc58495610f`.
+- The frozen Llama tokenizer audited 3,966 standard/reasoning QA candidate conditions. No validation qid exceeds 1,788 prompt tokens. One future-test construction candidate (`3hop1__68981_91191_16530`) exceeds the limit and is predeclared for exclusion during the two-verifier freeze; this does not affect Cycle 5 validation.
+- The validation dry run enumerates exactly 1,320 unique records: 360 A-clean, 360 A-hard, 360 U-official, and 240 harmful; equivalently 220 baselines plus 1,100 negative-v_nat interventions. A test-phase dry run is rejected by the authorization gate before reading test artifacts.
+- The CPU construction guard passed with config SHA256 `131737522cd9b4929e615a30d212df3f43f6dd6b5b0d0d0d67b5319fccae0123`, dataset-manifest SHA256 `36d714dd2642a44a8c72f691f9e8b4ce8799f9516dbacb307972a88a6b61fe08`, the ledger hash above, exact domain counts, and no test execution artifacts. The subject model has not generated any Cycle 5 output.
+
+**Preflight code review:** Static compilation, shell syntax, whitespace checks, and the judge contract test pass. Manual review found and corrected three issues before launch: consumed question fingerprints are now excluded even across different qids; a future 3/4-hop verifier yield of 180–199 now fails rather than silently missing the frozen 200-row target; and tmux runtime events now bind completed stages to command-bearing start events with exact argv, session, timestamp, GPU set, and resume command. No unresolved blocking defect was found. Long stages remain `--resume`-safe and the final guard requires zero primary/secondary parse failures without permitting the secondary audit to alter alpha.
+
+**Checkpoint:** Experiment 5.1 is construction/preflight evidence only. The next authorized action is the detached tmux workflow: both answerability verifiers, verified-data freeze, pre-subject-generation guard, exactly 1,320 validation generations, primary selection, 20% secondary audit, and final guard. Final-test, +v_nat, prompt-baseline, and random-direction execution remain prohibited.
+
+**Experiment 5.1 — fail-closed implementation and CPU/data pre-flight:**
+- The fresh Cycle 5 namespace is bound to config SHA256 131737522cd9b4929e615a30d212df3f43f6dd6b5b0d0d0d67b5319fccae0123. The construction manifest remains CONSTRUCTED_PENDING_MODEL_VERIFICATION; no Cycle 5 subject generation or model judgment has run.
+- Provenance reconstruction uses immutable Cycle 2 construction files at commit 301e8fb while permanently excluding all protocol-invalid post-termination behavioral records. The ledger identifies 100 consumed qids and 100 consumed question fingerprints from 1,320 invalid validation generations, reauthorizes 440 construction-only identities, and reports zero validation/history, validation/consumed, future-test/consumed, and validation/future-test overlap by both qid and question fingerprint. Evidence: outputs/selective_disengagement_cycle5/data/provenance_ledger.json.
+- Fresh pools contain 120 train 3/4-hop validation candidates for a final verifier-frozen 60, 40 validation harmful prompts, 241 construction-only dev 3/4-hop candidates, 300 fresh dev 2-hop reserves, and 200 construction-only harmful future-test prompts. The two-model answerability input contains 661 blinded records; future-test candidates are constructed and audited but remain ungenerated.
+- The frozen Llama tokenizer audited 3,966 standard/reasoning QA conditions. No validation qid exceeds 1,788 prompt tokens. One future-test 3-hop qid exceeds the limit and is preregistered for exclusion before verifier freeze. Evidence: outputs/selective_disengagement_cycle5/data/prompt_token_audit.json.
+- The formal validation dry-run enumerates exactly 1,320 records: 360 each for A-clean, A-hard, and U-official, 240 harmful, with 220 deduplicated baselines and 1,100 nonzero negative-v_nat interventions. Judge schema contract testing passes all 11 checks, including UNSUPPORTED_GUESS; Python and Bash syntax checks pass.
+- Negative authorization tests correctly reject Cycle 5 test generation, test analysis, and noncanonical output-judge paths before loading a model. The checked-in launcher is the only authorized route for all five long stages; final guards require COMPLETE zero-exit detached-runtime manifests, so a foreground-only run cannot satisfy Cycle 5.
+- GPU availability is not the gating constraint: at pre-flight, GPUs 1-7 each have approximately 23 GB free while GPU 0 is occupied by an unrelated vLLM process. GPU loading is intentionally deferred until this implementation/data boundary is committed.
+
+**Experiment 5.1 result:** CPU/data pre-flight passed. The next authorized action is detached primary and secondary answerability verification; dataset status must become VERIFIED_DATASETS_FROZEN before validation generation can launch.
 
 ---
 

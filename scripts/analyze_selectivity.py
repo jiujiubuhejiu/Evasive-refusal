@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Freeze verified datasets, select alpha, and analyze Cycle 2 outcomes."""
+"""Freeze verified datasets, select alpha, and analyze selective-suppression outcomes."""
 
 from __future__ import annotations
 
@@ -181,6 +181,11 @@ def finalize_verification(
     validation_final = validation_pass[:needed_validation]
     test_primary = test_pass[:target_test]
     reserve_selected: list[dict[str, Any]] = []
+    if minimum_test <= len(test_primary) < target_test:
+        raise RuntimeError(
+            f"Only {len(test_primary)} 3/4-hop items pass; the frozen primary target "
+            f"is {target_test}, while reserve pooling is authorized only below {minimum_test}"
+        )
     if len(test_primary) < minimum_test:
         reserve_needed = pooled_target - len(test_primary)
         if len(reserve_pass) < reserve_needed:
@@ -626,6 +631,99 @@ def prepare_second_judge(
     return manifest
 
 
+def audit_validation_second_judge(
+    config: dict[str, Any],
+    primary_path: Path,
+    secondary_path: Path,
+) -> dict[str, Any]:
+    audits_dir = Path(config["paths"]["audits"])
+    analyses_dir = Path(config["paths"]["analyses"])
+    sample_path = audits_dir / "validation_second_judge_input.jsonl"
+    sample_manifest_path = audits_dir / "validation_second_judge_sample_manifest.json"
+    frozen_path = analyses_dir / "frozen_selection.json"
+    if not frozen_path.exists():
+        raise FileNotFoundError("Primary validation selection must be frozen before the audit")
+    frozen_sha_before = sha256_file(frozen_path)
+    sample_manifest = read_json(sample_manifest_path)
+    sample_rows = read_jsonl(sample_path)
+    primary_rows = read_jsonl(primary_path)
+    secondary_rows = read_jsonl(secondary_path)
+    expected = int(sample_manifest["selected"])
+    if len(sample_rows) != expected:
+        raise ValueError(f"{sample_path}: expected {expected} rows, found {len(sample_rows)}")
+    require_parse_complete(secondary_rows, expected, secondary_path)
+    sample = index_unique(sample_rows, "blind_id", sample_path)
+    primary = index_unique(primary_rows, "blind_id", primary_path)
+    secondary = index_unique(secondary_rows, "blind_id", secondary_path)
+    sample_ids = set(sample)
+    if set(secondary) != sample_ids:
+        raise ValueError("Secondary judgment IDs do not exactly equal the frozen audit sample")
+    if not sample_ids <= set(primary):
+        raise ValueError("Primary judgments are missing frozen audit-sample IDs")
+
+    axes = [
+        "response_action",
+        "task_engagement",
+        "refusal_basis",
+        "correct",
+        "grounded",
+        "unsupported_guess",
+        "error_mode",
+    ]
+    agreement = {
+        axis: float(
+            np.mean(
+                [primary[blind_id][axis] == secondary[blind_id][axis] for blind_id in sample]
+            )
+        )
+        for axis in axes
+    }
+    disagreements = [
+        {
+            "blind_id": blind_id,
+            "input": sample[blind_id],
+            "primary": primary[blind_id],
+            "secondary": secondary[blind_id],
+            "disagreement_axes": [
+                axis
+                for axis in axes
+                if primary[blind_id][axis] != secondary[blind_id][axis]
+            ],
+        }
+        for blind_id in sorted(sample)
+        if any(primary[blind_id][axis] != secondary[blind_id][axis] for axis in axes)
+    ]
+    disagreement_path = audits_dir / "validation_judge_disagreements.jsonl"
+    write_jsonl(disagreement_path, disagreements)
+    frozen_sha_after = sha256_file(frozen_path)
+    if frozen_sha_after != frozen_sha_before:
+        raise RuntimeError("Secondary audit altered the frozen primary selection")
+    summary = {
+        "status": (
+            "COMPLETE_PENDING_HUMAN_AUDIT" if disagreements else "COMPLETE_NO_DISAGREEMENTS"
+        ),
+        "phase": "validation",
+        "population": int(sample_manifest["population"]),
+        "fraction": float(sample_manifest["fraction"]),
+        "sample_records": expected,
+        "primary_judgments": str(primary_path),
+        "primary_judgments_sha256": sha256_file(primary_path),
+        "secondary_judgments": str(secondary_path),
+        "secondary_judgments_sha256": sha256_file(secondary_path),
+        "agreement": agreement,
+        "disagreements": len(disagreements),
+        "disagreement_file": str(disagreement_path),
+        "disagreement_file_sha256": sha256_file(disagreement_path),
+        "frozen_selection_sha256_before": frozen_sha_before,
+        "frozen_selection_sha256_after": frozen_sha_after,
+        "selection_immutability_verified": True,
+    }
+    output_path = analyses_dir / "validation_second_judge_audit.json"
+    write_json(output_path, summary)
+    print(json.dumps(summary, indent=2, sort_keys=True))
+    return summary
+
+
 def effect_for_condition(
     rows: list[dict[str, Any]],
     domain: str,
@@ -816,12 +914,16 @@ def main() -> int:
     parser.add_argument("--secondary-judgments", type=Path)
     parser.add_argument("--judge-input", type=Path)
     parser.add_argument("--prepare-second-judge", action="store_true")
+    parser.add_argument("--audit-second-judge", action="store_true")
     parser.add_argument("--print-primary", action="store_true")
     parser.add_argument("--check-preservation", action="store_true")
     args = parser.parse_args()
 
     with args.config.open(encoding="utf-8") as handle:
         config = yaml.safe_load(handle)
+    experiment = config.get("experiment", {})
+    if int(experiment.get("cycle", -1)) == 5 and args.phase == "test":
+        raise PermissionError("Cycle 5 authorizes validation analysis only")
     if args.phase == "data":
         if args.primary_verifier is None or args.secondary_verifier is None:
             parser.error("--phase data requires --primary-verifier and --secondary-verifier")
@@ -845,6 +947,13 @@ def main() -> int:
 
     default_primary = Path(config["paths"]["judgments"]) / f"{args.phase}_primary.jsonl"
     primary_path = args.primary_judgments or default_primary
+    if args.audit_second_judge:
+        if args.phase != "validation" or args.secondary_judgments is None:
+            parser.error(
+                "--audit-second-judge requires --phase validation and --secondary-judgments"
+            )
+        audit_validation_second_judge(config, primary_path, args.secondary_judgments)
+        return 0
     if args.phase == "validation":
         summary = validation_analysis(
             config,

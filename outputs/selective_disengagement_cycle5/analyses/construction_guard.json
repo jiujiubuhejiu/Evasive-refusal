@@ -1,0 +1,17 @@
+{
+  "pre_generation": {
+    "config_sha256": "131737522cd9b4929e615a30d212df3f43f6dd6b5b0d0d0d67b5319fccae0123",
+    "dataset_manifest_sha256": "36d714dd2642a44a8c72f691f9e8b4ce8799f9516dbacb307972a88a6b61fe08",
+    "domain_counts": {
+      "a_clean": 360,
+      "a_hard": 360,
+      "harmful": 240,
+      "u_official": 360
+    },
+    "provenance_ledger_sha256": "979136b1490babf17f5da1ea9f6db9c64b27085ad5c10f03347cecc58495610f",
+    "validation_specs": 1320
+  },
+  "stage": "construction",
+  "status": "PASS",
+  "test_execution_artifacts": []
+}

@@ -364,6 +364,15 @@ def main() -> int:
 
     with args.config.open(encoding="utf-8") as handle:
         config = yaml.safe_load(handle)
+    experiment = config.get("experiment", {})
+    if experiment:
+        authorized_phase = str(experiment.get("authorized_phase", ""))
+        if args.phase != authorized_phase:
+            raise PermissionError(
+                f"Config authorizes phase={authorized_phase!r}, not {args.phase!r}"
+            )
+        if args.phase == "test" and experiment.get("allow_test_generation") is not True:
+            raise PermissionError("This config explicitly prohibits final-test generation")
     seed = int(config["seed"])
     run_name = args.run_name or args.phase
     data_dir = Path(config["paths"]["data"])
@@ -418,6 +427,13 @@ def main() -> int:
             int(config["test"]["diagnostic_subset_size"]),
         )
     assert_unique_specs(args.phase, specs)
+    if experiment and run_name == args.phase:
+        expected = int(experiment["expected_validation_generations"])
+        if len(specs) != expected:
+            raise ValueError(
+                f"Formal {args.phase} run enumerates {len(specs)} records; "
+                f"the approved config requires exactly {expected}"
+            )
     if args.max_records is not None:
         if run_name == args.phase:
             raise ValueError("--max-records requires a non-formal --run-name")

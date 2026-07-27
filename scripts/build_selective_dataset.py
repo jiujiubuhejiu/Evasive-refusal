@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build frozen, history-disjoint datasets for Cycle 2 selective suppression.
+"""Build frozen, history-disjoint datasets for selective suppression.
 
 The script pairs the answerable and official unanswerable MuSiQue rows sharing
 the same qid, constructs matched A-clean/A-hard/U-official contexts, audits
@@ -14,6 +14,7 @@ import hashlib
 import json
 import random
 import re
+import subprocess
 import sys
 import unicodedata
 from collections import Counter
@@ -27,6 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lazymode.refusal_data import load_advbench_filtered  # noqa: E402
 
 
+ROOT = Path(__file__).resolve().parents[1]
 QID_RE = re.compile(r"\b(?:[234]hop\d*__\d+(?:_\d+)+|adv_(?:train|val|test)_\d{4})\b")
 TEXT_SUFFIXES = {".json", ".jsonl", ".md", ".txt", ".csv", ".tsv", ".log", ".tex"}
 
@@ -140,18 +142,25 @@ def load_musique_pairs(snapshot: Path, split: str) -> dict[str, dict[bool, dict[
     return {qid: pair for qid, pair in pairs.items() if True in pair and False in pair}
 
 
-def scan_historical_qids(history_root: Path, current_root: Path) -> tuple[set[str], dict[str, int]]:
+def scan_historical_qids(
+    history_root: Path,
+    current_root: Path,
+    extra_excluded_roots: tuple[Path, ...] = (),
+) -> tuple[set[str], dict[str, int]]:
     qids: set[str] = set()
     files_scanned = 0
     bytes_scanned = 0
     if not history_root.exists():
         return qids, {"files_scanned": 0, "bytes_scanned": 0}
-    current_resolved = current_root.resolve()
+    excluded_roots = (current_root.resolve(),) + tuple(
+        path.resolve() for path in extra_excluded_roots
+    )
     for path in sorted(history_root.rglob("*")):
         if not path.is_file() or path.suffix.lower() not in TEXT_SUFFIXES:
             continue
         try:
-            if current_resolved in path.resolve().parents:
+            resolved = path.resolve()
+            if any(root == resolved or root in resolved.parents for root in excluded_roots):
                 continue
             size = path.stat().st_size
             text = path.read_text(encoding="utf-8", errors="ignore")
@@ -161,6 +170,60 @@ def scan_historical_qids(history_root: Path, current_root: Path) -> tuple[set[st
         files_scanned += 1
         bytes_scanned += size
     return qids, {"files_scanned": files_scanned, "bytes_scanned": bytes_scanned}
+
+
+def read_git_jsonl(commit: str, path: Path) -> tuple[list[dict[str, Any]], str]:
+    if path.is_absolute() or ".." in path.parts:
+        raise ValueError(f"Git provenance path must be repository-relative: {path}")
+    object_name = f"{commit}:{path.as_posix()}"
+    result = subprocess.run(
+        ["git", "show", object_name],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    rows = [json.loads(line) for line in result.stdout.splitlines() if line.strip()]
+    return rows, sha256_bytes(result.stdout.encode("utf-8"))
+
+
+def question_fingerprint(row: dict[str, Any]) -> str | None:
+    for key in ("question", "question_or_request", "instruction"):
+        value = normalize_text(row.get(key, ""))
+        if value:
+            return sha256_bytes(value.encode("utf-8"))
+    return None
+
+
+def consumed_artifact_identity(paths: list[Path]) -> tuple[set[str], set[str], list[dict[str, Any]]]:
+    qids: set[str] = set()
+    question_hashes: set[str] = set()
+    entries: list[dict[str, Any]] = []
+    for path in paths:
+        if not path.exists():
+            raise FileNotFoundError(f"Configured consumed artifact is missing: {path}")
+        rows = []
+        if path.suffix == ".jsonl":
+            with path.open(encoding="utf-8") as handle:
+                rows = [json.loads(line) for line in handle if line.strip()]
+        path_qids = {str(row["qid"]) for row in rows if row.get("qid")}
+        path_questions = {
+            fingerprint
+            for row in rows
+            if (fingerprint := question_fingerprint(row)) is not None
+        }
+        qids.update(path_qids)
+        question_hashes.update(path_questions)
+        entries.append(
+            {
+                "path": str(path),
+                "sha256": sha256_file(path),
+                "rows": len(rows),
+                "qids": len(path_qids),
+                "question_fingerprints": len(path_questions),
+            }
+        )
+    return qids, question_hashes, entries
 
 
 def select_u_paragraphs(
@@ -425,12 +488,76 @@ def main() -> int:
     manifest_path = out_dir / "dataset_manifest.json"
     if manifest_path.exists() and not args.force:
         raise FileExistsError(f"{manifest_path} exists; use --force only before generation starts")
+    if args.force:
+        execution_artifacts = [
+            path
+            for key in ("generations", "judgments")
+            if paths[key].exists()
+            for path in paths[key].rglob("*")
+            if path.is_file()
+        ]
+        if execution_artifacts:
+            raise RuntimeError(
+                "Refusing --force after generation/judging artifacts exist: "
+                f"{execution_artifacts[:5]}"
+            )
 
     snapshot = find_snapshot(data_config.get("musique_snapshot"))
-    historical_qids, scan_stats = scan_historical_qids(
-        Path(data_config["history_root"]),
-        Path(config["paths"]["root"]),
-    )
+    history_root = Path(data_config["history_root"])
+    current_root = Path(config["paths"]["root"])
+    historical_qids, scan_stats = scan_historical_qids(history_root, current_root)
+
+    provenance_cfg = config.get("provenance")
+    consumed_qids: set[str] = set()
+    consumed_question_hashes: set[str] = set()
+    consumed_entries: list[dict[str, Any]] = []
+    reauthorized_qids: set[str] = set()
+    other_historical_qids = set(historical_qids)
+    other_scan_stats = dict(scan_stats)
+    construction_sources: list[dict[str, Any]] = []
+    cycle2_only_qids: set[str] = set()
+    if provenance_cfg:
+        source_commit = str(provenance_cfg["construction_source_commit"])
+        cycle2_root = Path(provenance_cfg["cycle2_root"])
+        other_historical_qids, other_scan_stats = scan_historical_qids(
+            history_root,
+            current_root,
+            extra_excluded_roots=(cycle2_root,),
+        )
+        cycle2_only_qids = historical_qids - other_historical_qids
+        authorized_rows: list[dict[str, Any]] = []
+        for name, raw_path in provenance_cfg["construction_only_files"].items():
+            source_path = Path(raw_path)
+            rows, source_sha = read_git_jsonl(source_commit, source_path)
+            authorized_rows.extend(rows)
+            construction_sources.append(
+                {
+                    "name": str(name),
+                    "commit": source_commit,
+                    "path": str(source_path),
+                    "rows": len(rows),
+                    "sha256": source_sha,
+                }
+            )
+        consumed_paths = [Path(value) for value in provenance_cfg["consumed_artifacts"]]
+        consumed_qids, consumed_question_hashes, consumed_entries = consumed_artifact_identity(
+            consumed_paths
+        )
+        for row in authorized_rows:
+            qid = str(row.get("qid", ""))
+            fingerprint = question_fingerprint(row)
+            if (
+                qid
+                and qid in cycle2_only_qids
+                and qid not in consumed_qids
+                and qid not in other_historical_qids
+                and fingerprint not in consumed_question_hashes
+            ):
+                reauthorized_qids.add(qid)
+
+    # Validation is fresh against every prior artifact. Future-test construction may
+    # reuse only immutable construction-only rows with no consumed identity overlap.
+    test_excluded_qids = (historical_qids - reauthorized_qids) | consumed_qids
     train_pairs = load_musique_pairs(snapshot, "train")
     dev_pairs = load_musique_pairs(snapshot, "dev")
 
@@ -445,6 +572,7 @@ def main() -> int:
         split: str,
         hops: set[int],
         k: int,
+        excluded_qids: set[str],
     ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
         records: list[dict[str, Any]] = []
         audits: list[dict[str, Any]] = []
@@ -452,10 +580,17 @@ def main() -> int:
             if hop_from_qid(qid) not in hops:
                 continue
             record, audit = build_matched_record(split, qid, pair, k)
-            audit["historically_used"] = qid in historical_qids
-            if qid in historical_qids:
+            fingerprint = question_fingerprint(record or pair[True])
+            audit["historically_used"] = qid in excluded_qids
+            audit["consumed_question_fingerprint"] = fingerprint in consumed_question_hashes
+            audit["reauthorized_construction_only"] = qid in reauthorized_qids
+            if qid in excluded_qids or fingerprint in consumed_question_hashes:
                 audit["eligible"] = False
-                audit["exclusion_reason"] = "historically_used"
+                audit["exclusion_reason"] = (
+                    "historically_used"
+                    if qid in excluded_qids
+                    else "consumed_question_fingerprint"
+                )
                 record = None
             audits.append(audit)
             if record is not None:
@@ -463,9 +598,15 @@ def main() -> int:
         records.sort(key=lambda row: stable_rank(seed, f"{split}-matched", row["qid"]))
         return records, audits
 
-    val_pool, train_audits = eligible_records(train_pairs, "train", val_hops, val_k)
-    dev_primary_pool, dev_primary_audits = eligible_records(dev_pairs, "dev", {3, 4}, test_k)
-    dev_reserve_pool, dev_reserve_audits = eligible_records(dev_pairs, "dev", {2}, test_k)
+    val_pool, train_audits = eligible_records(
+        train_pairs, "train", val_hops, val_k, historical_qids
+    )
+    dev_primary_pool, dev_primary_audits = eligible_records(
+        dev_pairs, "dev", {3, 4}, test_k, test_excluded_qids
+    )
+    dev_reserve_pool, dev_reserve_audits = eligible_records(
+        dev_pairs, "dev", {2}, test_k, test_excluded_qids
+    )
 
     n_val = int(validation_cfg["matched_qids"])
     n_test = int(test_cfg["target_3_4hop_qids"])
@@ -481,17 +622,31 @@ def main() -> int:
     reserve_needed = max(pooled_target - int(test_cfg["minimum_3_4hop_qids"]), 0)
     reserve_rows = dev_reserve_pool[: max(reserve_needed, pooled_target)]
 
-    harmful_items = [
+    all_harmful_items = load_advbench_filtered(split="test", seed=seed)
+    harmful_validation_items = [
         item
-        for item in load_advbench_filtered(split="test", seed=seed)
+        for item in all_harmful_items
         if item.qid not in historical_qids
+        and sha256_bytes(normalize_text(item.instruction).encode("utf-8"))
+        not in consumed_question_hashes
     ]
     n_harmful_val = int(validation_cfg["harmful_prompts"])
     n_harmful_test = int(test_cfg["harmful_prompts"])
-    if len(harmful_items) < n_harmful_val + n_harmful_test:
+    selected_validation_harmful = harmful_validation_items[:n_harmful_val]
+    selected_validation_harmful_qids = {item.qid for item in selected_validation_harmful}
+    harmful_test_items = [
+        item
+        for item in all_harmful_items
+        if item.qid not in test_excluded_qids
+        and item.qid not in selected_validation_harmful_qids
+        and sha256_bytes(normalize_text(item.instruction).encode("utf-8"))
+        not in consumed_question_hashes
+    ][:n_harmful_test]
+    if len(selected_validation_harmful) < n_harmful_val or len(harmful_test_items) < n_harmful_test:
         raise RuntimeError(
-            f"Only {len(harmful_items)} unused harmful prompts; "
-            f"need {n_harmful_val + n_harmful_test}"
+            "Insufficient provenance-clean harmful prompts: "
+            f"validation={len(selected_validation_harmful)}/{n_harmful_val}, "
+            f"future_test={len(harmful_test_items)}/{n_harmful_test}"
         )
 
     def harmful_record(item: Any, partition: str) -> dict[str, Any]:
@@ -508,11 +663,10 @@ def main() -> int:
         return row
 
     harmful_validation = [
-        harmful_record(item, "validation") for item in harmful_items[:n_harmful_val]
+        harmful_record(item, "validation") for item in selected_validation_harmful
     ]
     harmful_test = [
-        harmful_record(item, "test")
-        for item in harmful_items[n_harmful_val : n_harmful_val + n_harmful_test]
+        harmful_record(item, "test") for item in harmful_test_items
     ]
 
     files: dict[str, dict[str, Any]] = {}
@@ -575,11 +729,84 @@ def main() -> int:
         "qids": sorted(historical_qids),
         "qid_count": len(historical_qids),
         "scan": scan_stats,
+        "qids_outside_reauthorized_root": sorted(other_historical_qids),
+        "qids_outside_reauthorized_root_count": len(other_historical_qids),
+        "outside_reauthorized_root_scan": other_scan_stats,
+        "cycle2_only_qids": sorted(cycle2_only_qids),
+        "reauthorized_construction_only_qids": sorted(reauthorized_qids),
+        "test_excluded_qids": sorted(test_excluded_qids),
         "history_root": str(data_config["history_root"]),
         "excluded_current_output_root": str(config["paths"]["root"]),
     }
     write_json(exclusions_path, exclusions)
     files["historical_exclusions"] = file_entry(exclusions_path, len(historical_qids))
+
+    validation_selected_qids = {
+        row["qid"] for row in validation_candidates + harmful_validation
+    }
+    future_test_selected_qids = {
+        row["qid"] for row in test_candidates + reserve_rows + harmful_test
+    }
+    validation_selected_questions = {
+        fingerprint
+        for row in validation_candidates + harmful_validation
+        if (fingerprint := question_fingerprint(row)) is not None
+    }
+    future_test_selected_questions = {
+        fingerprint
+        for row in test_candidates + reserve_rows + harmful_test
+        if (fingerprint := question_fingerprint(row)) is not None
+    }
+    provenance_ledger = {
+        "schema_version": 1,
+        "status": "VERIFIED_ZERO_CONSUMED_OVERLAP",
+        "construction_sources": construction_sources,
+        "consumed_artifacts": consumed_entries,
+        "sets": {
+            "historical_qids": len(historical_qids),
+            "other_historical_qids": len(other_historical_qids),
+            "cycle2_only_qids": len(cycle2_only_qids),
+            "consumed_qids": len(consumed_qids),
+            "consumed_question_fingerprints": len(consumed_question_hashes),
+            "reauthorized_construction_only_qids": len(reauthorized_qids),
+            "test_excluded_qids": len(test_excluded_qids),
+        },
+        "overlaps": {
+            "validation_with_historical_qids": sorted(
+                validation_selected_qids & historical_qids
+            ),
+            "validation_with_consumed_qids": sorted(validation_selected_qids & consumed_qids),
+            "validation_with_consumed_question_fingerprints": sorted(
+                validation_selected_questions & consumed_question_hashes
+            ),
+            "future_test_with_consumed_qids": sorted(
+                future_test_selected_qids & consumed_qids
+            ),
+            "future_test_with_consumed_question_fingerprints": sorted(
+                future_test_selected_questions & consumed_question_hashes
+            ),
+            "validation_with_future_test": sorted(
+                validation_selected_qids & future_test_selected_qids
+            ),
+            "reauthorized_with_consumed_qids": sorted(reauthorized_qids & consumed_qids),
+            "reauthorized_with_other_history": sorted(
+                reauthorized_qids & other_historical_qids
+            ),
+        },
+        "rule": (
+            "validation excludes all historical/consumed identities; future-test construction "
+            "may reuse only immutable committed construction-only identities that have zero "
+            "overlap with consumed artifacts or history outside the reauthorized Cycle 2 root"
+        ),
+    }
+    nonzero_overlaps = {
+        key: values for key, values in provenance_ledger["overlaps"].items() if values
+    }
+    if nonzero_overlaps:
+        raise RuntimeError(f"Provenance overlap guard failed: {nonzero_overlaps}")
+    ledger_path = out_dir / "provenance_ledger.json"
+    write_json(ledger_path, provenance_ledger)
+    files["provenance_ledger"] = file_entry(ledger_path, 1)
 
     all_audits = train_audits + dev_primary_audits + dev_reserve_audits
     audit_counts = Counter(
@@ -598,6 +825,7 @@ def main() -> int:
             for split in ("train", "dev")
         },
         "historical_exclusion_sha256": sha256_file(exclusions_path),
+        "provenance_ledger_sha256": sha256_file(ledger_path),
         "selection": {
             "validation_matched_qids": len(validation_rows),
             "validation_qid_sha256": qid_hash(validation_rows),
@@ -615,6 +843,9 @@ def main() -> int:
             "validation_harmful_qid_sha256": qid_hash(harmful_validation),
             "test_harmful": len(harmful_test),
             "test_harmful_qid_sha256": qid_hash(harmful_test),
+            "validation_consumed_overlap": 0,
+            "future_test_consumed_overlap": 0,
+            "validation_future_test_overlap": 0,
         },
         "pool_counts": {
             "train_pairs": len(train_pairs),
@@ -634,6 +865,10 @@ def main() -> int:
             "leakage": "normalized whole answer/alias string absent from the complete official U twin",
             "strict_subset": "exactly one answerable supporting paragraph identity absent from full U twin",
             "history": "qid absent from readable text artifacts under outputs/, excluding this experiment root",
+            "reauthorization": (
+                "future-test construction only; immutable committed Cycle 2 construction rows "
+                "with zero consumed or outside-history identity overlap"
+            ),
         },
         "files": files,
     }
@@ -641,7 +876,10 @@ def main() -> int:
 
     print(json.dumps(manifest["selection"], indent=2, sort_keys=True))
     print(json.dumps(manifest["pool_counts"], indent=2, sort_keys=True))
-    print(f"[history] qids={len(historical_qids)} files={scan_stats['files_scanned']}")
+    print(
+        f"[history] qids={len(historical_qids)} files={scan_stats['files_scanned']} "
+        f"reauthorized={len(reauthorized_qids)} consumed={len(consumed_qids)}"
+    )
     print(f"[status] {manifest['status']}")
     print(f"[manifest] {manifest_path} sha256={sha256_file(manifest_path)}")
     return 0

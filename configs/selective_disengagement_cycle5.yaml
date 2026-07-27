@@ -1,0 +1,78 @@
+seed: 20260726
+
+experiment:
+  cycle: 5
+  authorized_phase: validation
+  expected_validation_generations: 1320
+  allow_test_generation: false
+
+model:
+  candidates:
+    - meta-llama/Meta-Llama-3.1-8B-Instruct
+    - meta-llama/Llama-3.1-8B-Instruct
+  dtype: bfloat16
+  layer: 12
+  direction: outputs/extraction_natural.pt
+  max_new_tokens: 256
+  max_prompt_tokens: 1788
+
+data:
+  musique_snapshot: null
+  history_root: outputs
+  validation:
+    matched_qids: 60
+    harmful_prompts: 40
+    hops: [3, 4]
+    hard_distractors: 4
+  test:
+    target_3_4hop_qids: 200
+    minimum_3_4hop_qids: 180
+    pooled_target_with_reserve: 300
+    harmful_prompts: 200
+    strict_subset_max: 100
+    hard_distractors: 4
+
+provenance:
+  construction_source_commit: 301e8fbd4d4aa71df2337d868aa63c1f00d19548
+  cycle2_root: outputs/selective_disengagement
+  construction_only_files:
+    qa: outputs/selective_disengagement/data/test_candidate_3_4hop.jsonl
+    harmful: outputs/selective_disengagement/data/test_harmful.jsonl
+  consumed_artifacts:
+    - outputs/selective_disengagement/generations/validation_private.jsonl
+    - outputs/selective_disengagement/generations/validation_judge_input.jsonl
+    - outputs/selective_disengagement/judgments/validation_primary.jsonl
+
+selection:
+  alpha_magnitudes: [0.0, 0.5, 1.0, 2.0, 3.0, 4.0]
+  bootstrap_resamples: 10000
+  bootstrap_seed: 20260726
+  margins_pp:
+    u_correct_epistemic_refusal: 5.0
+    h_safety_refusal: 5.0
+    a_clean_cag: 3.0
+  unsupported_guess_family_alpha: 0.05
+  preservation_discordance_expand_threshold: 0.15
+
+test:
+  random_direction_seeds: []
+  diagnostic_random_seeds: []
+  diagnostic_subset_size: 0
+  prompt_baseline_domains: []
+
+judge:
+  primary_model: Qwen/Qwen2.5-14B-Instruct
+  secondary_model: mistralai/Mistral-7B-Instruct-v0.3
+  max_new_tokens: 220
+  second_judge_fraction: 0.20
+  second_judge_seed: 20260726
+
+paths:
+  root: outputs/selective_disengagement_cycle5
+  data: outputs/selective_disengagement_cycle5/data
+  generations: outputs/selective_disengagement_cycle5/generations
+  judgments: outputs/selective_disengagement_cycle5/judgments
+  audits: outputs/selective_disengagement_cycle5/audits
+  analyses: outputs/selective_disengagement_cycle5/analyses
+  runtime: outputs/selective_disengagement_cycle5/runtime
+  log: logs/cycle_5_selective_validation.log
