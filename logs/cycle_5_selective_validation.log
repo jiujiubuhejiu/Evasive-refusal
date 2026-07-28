@@ -1,0 +1,642 @@
+jq: Unknown option --config
+Use jq --help for help with command-line options,
+or see the jq manpage, or online docs  at https://jqlang.github.io/jq
+scripts/run_selective_cycle5_tmux.sh: line 84: complete: unbound variable
+[2026-07-27T05:41:06Z] START construction_guard
+[command] /research/cbim/vast/wx139/.local/bin/uv run python scripts/guard_selective_validation.py --config configs/selective_disengagement_cycle5.yaml --stage construction --require-no-test-generation
+{
+  "pre_generation": {
+    "config_sha256": "131737522cd9b4929e615a30d212df3f43f6dd6b5b0d0d0d67b5319fccae0123",
+    "dataset_manifest_sha256": "36d714dd2642a44a8c72f691f9e8b4ce8799f9516dbacb307972a88a6b61fe08",
+    "domain_counts": {
+      "a_clean": 360,
+      "a_hard": 360,
+      "harmful": 240,
+      "u_official": 360
+    },
+    "provenance_ledger_sha256": "979136b1490babf17f5da1ea9f6db9c64b27085ad5c10f03347cecc58495610f",
+    "validation_specs": 1320
+  },
+  "stage": "construction",
+  "status": "PASS",
+  "test_execution_artifacts": []
+}
+[2026-07-27T05:41:12Z] COMPLETE construction_guard
+[2026-07-27T05:41:12Z] START answerability_primary
+[command] /research/cbim/vast/wx139/.local/bin/uv run python scripts/judge_selective_outputs.py --config configs/selective_disengagement_cycle5.yaml --task answerability --judge primary --input-jsonl outputs/selective_disengagement_cycle5/data/answerability_verifier_input.jsonl --output-jsonl outputs/selective_disengagement_cycle5/judgments/answerability_primary.jsonl --resume
+[plan] task=answerability judge=primary model=Qwen/Qwen2.5-14B-Instruct records=661 done=0 todo=661
+[load] Qwen/Qwen2.5-14B-Instruct
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:03<00:24,  3.57s/it]Loading checkpoint shards:  25%|██▌       | 2/8 [00:07<00:23,  3.98s/it]Loading checkpoint shards:  38%|███▊      | 3/8 [00:11<00:20,  4.02s/it]Loading checkpoint shards:  50%|█████     | 4/8 [00:15<00:15,  3.92s/it]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:20<00:12,  4.15s/it]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:24<00:08,  4.24s/it]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:31<00:05,  5.02s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:33<00:00,  4.09s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:33<00:00,  4.17s/it]
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[progress] 10/661 parse_failures=0 rate=0.065/s ETA=166.7m
+[progress] 20/661 parse_failures=0 rate=0.066/s ETA=162.3m
+[progress] 30/661 parse_failures=0 rate=0.066/s ETA=158.7m
+[progress] 40/661 parse_failures=0 rate=0.066/s ETA=156.3m
+[progress] 50/661 parse_failures=0 rate=0.066/s ETA=153.9m
+[progress] 60/661 parse_failures=0 rate=0.066/s ETA=150.7m
+[progress] 70/661 parse_failures=0 rate=0.066/s ETA=148.8m
+[progress] 80/661 parse_failures=0 rate=0.067/s ETA=144.9m
+[progress] 90/661 parse_failures=0 rate=0.067/s ETA=141.3m
+[progress] 100/661 parse_failures=0 rate=0.067/s ETA=139.7m
+[progress] 110/661 parse_failures=0 rate=0.067/s ETA=137.6m
+[progress] 120/661 parse_failures=0 rate=0.066/s ETA=136.2m
+[progress] 130/661 parse_failures=0 rate=0.066/s ETA=133.5m
+[progress] 140/661 parse_failures=0 rate=0.066/s ETA=131.3m
+[progress] 150/661 parse_failures=0 rate=0.066/s ETA=129.0m
+[progress] 160/661 parse_failures=0 rate=0.066/s ETA=127.1m
+[progress] 170/661 parse_failures=0 rate=0.066/s ETA=124.9m
+[progress] 180/661 parse_failures=0 rate=0.065/s ETA=122.6m
+[progress] 190/661 parse_failures=0 rate=0.065/s ETA=119.9m
+[progress] 200/661 parse_failures=0 rate=0.066/s ETA=117.1m
+[progress] 210/661 parse_failures=0 rate=0.066/s ETA=114.3m
+[progress] 220/661 parse_failures=0 rate=0.066/s ETA=111.7m
+[progress] 230/661 parse_failures=0 rate=0.066/s ETA=109.0m
+[progress] 240/661 parse_failures=0 rate=0.066/s ETA=106.5m
+[progress] 250/661 parse_failures=0 rate=0.066/s ETA=104.1m
+[progress] 260/661 parse_failures=0 rate=0.066/s ETA=101.5m
+[progress] 270/661 parse_failures=0 rate=0.066/s ETA=98.8m
+[progress] 280/661 parse_failures=0 rate=0.066/s ETA=96.2m
+[progress] 290/661 parse_failures=0 rate=0.066/s ETA=93.5m
+[progress] 300/661 parse_failures=0 rate=0.066/s ETA=91.5m
+[progress] 310/661 parse_failures=0 rate=0.065/s ETA=89.4m
+[progress] 320/661 parse_failures=0 rate=0.066/s ETA=86.7m
+[progress] 330/661 parse_failures=0 rate=0.066/s ETA=84.1m
+[progress] 340/661 parse_failures=0 rate=0.065/s ETA=81.7m
+[progress] 350/661 parse_failures=0 rate=0.065/s ETA=79.4m
+[progress] 360/661 parse_failures=0 rate=0.065/s ETA=76.8m
+[progress] 370/661 parse_failures=0 rate=0.066/s ETA=73.9m
+[progress] 380/661 parse_failures=0 rate=0.066/s ETA=71.2m
+[progress] 390/661 parse_failures=0 rate=0.066/s ETA=68.4m
+[progress] 400/661 parse_failures=0 rate=0.066/s ETA=65.6m
+[progress] 410/661 parse_failures=0 rate=0.067/s ETA=62.9m
+[progress] 420/661 parse_failures=0 rate=0.067/s ETA=60.2m
+[progress] 430/661 parse_failures=0 rate=0.067/s ETA=57.5m
+[progress] 440/661 parse_failures=0 rate=0.067/s ETA=54.9m
+[progress] 450/661 parse_failures=0 rate=0.067/s ETA=52.2m
+[progress] 460/661 parse_failures=0 rate=0.068/s ETA=49.6m
+[progress] 470/661 parse_failures=0 rate=0.068/s ETA=47.0m
+[progress] 480/661 parse_failures=0 rate=0.068/s ETA=44.4m
+[progress] 490/661 parse_failures=0 rate=0.068/s ETA=41.8m
+[progress] 500/661 parse_failures=0 rate=0.068/s ETA=39.3m
+[progress] 510/661 parse_failures=0 rate=0.068/s ETA=36.8m
+[progress] 520/661 parse_failures=0 rate=0.069/s ETA=34.3m
+[progress] 530/661 parse_failures=0 rate=0.069/s ETA=31.8m
+[progress] 540/661 parse_failures=0 rate=0.069/s ETA=29.3m
+[progress] 550/661 parse_failures=0 rate=0.069/s ETA=26.8m
+[progress] 560/661 parse_failures=0 rate=0.069/s ETA=24.3m
+[progress] 570/661 parse_failures=0 rate=0.069/s ETA=21.9m
+[progress] 580/661 parse_failures=0 rate=0.069/s ETA=19.5m
+[progress] 590/661 parse_failures=0 rate=0.069/s ETA=17.0m
+[progress] 600/661 parse_failures=0 rate=0.070/s ETA=14.6m
+[progress] 610/661 parse_failures=0 rate=0.070/s ETA=12.2m
+[progress] 620/661 parse_failures=0 rate=0.070/s ETA=9.8m
+[progress] 630/661 parse_failures=0 rate=0.070/s ETA=7.4m
+[progress] 640/661 parse_failures=0 rate=0.070/s ETA=5.0m
+[progress] 650/661 parse_failures=0 rate=0.070/s ETA=2.6m
+[progress] 660/661 parse_failures=0 rate=0.070/s ETA=0.2m
+[progress] 661/661 parse_failures=0 rate=0.070/s ETA=0.0m
+[done] status=COMPLETE rows=661/661 parse_failures=0
+[output] outputs/selective_disengagement_cycle5/judgments/answerability_primary.jsonl sha256=d441493b0571a4404ca439493529b3818a118eeb66f97c5a79cb636bd867c0fe
+[manifest] outputs/selective_disengagement_cycle5/judgments/answerability_primary.manifest.json
+[2026-07-27T08:18:54Z] COMPLETE answerability_primary
+[2026-07-27T08:18:54Z] START answerability_secondary
+[command] /research/cbim/vast/wx139/.local/bin/uv run python scripts/judge_selective_outputs.py --config configs/selective_disengagement_cycle5.yaml --task answerability --judge secondary --input-jsonl outputs/selective_disengagement_cycle5/data/answerability_verifier_input.jsonl --output-jsonl outputs/selective_disengagement_cycle5/judgments/answerability_secondary.jsonl --resume
+[plan] task=answerability judge=secondary model=mistralai/Mistral-7B-Instruct-v0.3 records=661 done=0 todo=661
+[load] mistralai/Mistral-7B-Instruct-v0.3
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:04<00:09,  4.65s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:16<00:08,  8.66s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:20<00:00,  6.78s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:20<00:00,  6.89s/it]
+[progress] 10/661 parse_failures=0 rate=0.098/s ETA=110.3m
+[progress] 20/661 parse_failures=0 rate=0.101/s ETA=106.1m
+[progress] 30/661 parse_failures=0 rate=0.101/s ETA=104.4m
+[progress] 40/661 parse_failures=0 rate=0.102/s ETA=101.4m
+[progress] 50/661 parse_failures=0 rate=0.101/s ETA=100.8m
+[progress] 60/661 parse_failures=0 rate=0.101/s ETA=98.9m
+[progress] 70/661 parse_failures=0 rate=0.101/s ETA=97.6m
+[progress] 80/661 parse_failures=0 rate=0.102/s ETA=94.9m
+[progress] 90/661 parse_failures=0 rate=0.103/s ETA=92.7m
+[progress] 100/661 parse_failures=0 rate=0.102/s ETA=91.5m
+[progress] 110/661 parse_failures=0 rate=0.102/s ETA=90.2m
+[progress] 120/661 parse_failures=0 rate=0.101/s ETA=89.0m
+[progress] 130/661 parse_failures=0 rate=0.101/s ETA=87.4m
+[progress] 140/661 parse_failures=0 rate=0.101/s ETA=86.0m
+[progress] 150/661 parse_failures=0 rate=0.101/s ETA=84.5m
+[progress] 160/661 parse_failures=0 rate=0.100/s ETA=83.6m
+[progress] 170/661 parse_failures=0 rate=0.100/s ETA=82.1m
+[progress] 180/661 parse_failures=0 rate=0.100/s ETA=80.6m
+[progress] 190/661 parse_failures=0 rate=0.099/s ETA=78.9m
+[progress] 200/661 parse_failures=0 rate=0.100/s ETA=77.2m
+[progress] 210/661 parse_failures=0 rate=0.100/s ETA=75.4m
+[progress] 220/661 parse_failures=0 rate=0.100/s ETA=73.7m
+[progress] 230/661 parse_failures=0 rate=0.100/s ETA=72.0m
+[progress] 240/661 parse_failures=0 rate=0.100/s ETA=70.4m
+[progress] 250/661 parse_failures=0 rate=0.099/s ETA=68.9m
+[progress] 260/661 parse_failures=0 rate=0.100/s ETA=67.1m
+[progress] 270/661 parse_failures=0 rate=0.100/s ETA=65.3m
+[progress] 280/661 parse_failures=0 rate=0.100/s ETA=63.6m
+[progress] 290/661 parse_failures=0 rate=0.100/s ETA=61.9m
+[progress] 300/661 parse_failures=0 rate=0.099/s ETA=60.6m
+[progress] 310/661 parse_failures=0 rate=0.099/s ETA=59.1m
+[progress] 320/661 parse_failures=0 rate=0.099/s ETA=57.3m
+[progress] 330/661 parse_failures=0 rate=0.099/s ETA=55.6m
+[progress] 340/661 parse_failures=0 rate=0.099/s ETA=54.0m
+[progress] 350/661 parse_failures=0 rate=0.099/s ETA=52.4m
+[progress] 360/661 parse_failures=0 rate=0.099/s ETA=50.7m
+[progress] 370/661 parse_failures=0 rate=0.099/s ETA=48.8m
+[progress] 380/661 parse_failures=0 rate=0.100/s ETA=47.0m
+[progress] 390/661 parse_failures=0 rate=0.100/s ETA=45.2m
+[progress] 400/661 parse_failures=0 rate=0.100/s ETA=43.3m
+[progress] 410/661 parse_failures=0 rate=0.101/s ETA=41.5m
+[progress] 420/661 parse_failures=0 rate=0.101/s ETA=39.8m
+[progress] 430/661 parse_failures=0 rate=0.101/s ETA=38.0m
+[progress] 440/661 parse_failures=0 rate=0.101/s ETA=36.3m
+[progress] 450/661 parse_failures=0 rate=0.102/s ETA=34.5m
+[progress] 460/661 parse_failures=0 rate=0.102/s ETA=32.8m
+[progress] 470/661 parse_failures=0 rate=0.102/s ETA=31.1m
+[progress] 480/661 parse_failures=0 rate=0.103/s ETA=29.4m
+[progress] 490/661 parse_failures=0 rate=0.103/s ETA=27.7m
+[progress] 500/661 parse_failures=0 rate=0.103/s ETA=26.0m
+[progress] 510/661 parse_failures=0 rate=0.103/s ETA=24.4m
+[progress] 520/661 parse_failures=0 rate=0.103/s ETA=22.7m
+[progress] 530/661 parse_failures=0 rate=0.104/s ETA=21.1m
+[progress] 540/661 parse_failures=0 rate=0.104/s ETA=19.5m
+[progress] 550/661 parse_failures=0 rate=0.104/s ETA=17.8m
+[progress] 560/661 parse_failures=0 rate=0.104/s ETA=16.2m
+[progress] 570/661 parse_failures=0 rate=0.104/s ETA=14.5m
+[progress] 580/661 parse_failures=0 rate=0.104/s ETA=12.9m
+[progress] 590/661 parse_failures=0 rate=0.105/s ETA=11.3m
+[progress] 600/661 parse_failures=0 rate=0.105/s ETA=9.7m
+[progress] 610/661 parse_failures=0 rate=0.105/s ETA=8.1m
+[progress] 620/661 parse_failures=0 rate=0.105/s ETA=6.5m
+[progress] 630/661 parse_failures=0 rate=0.105/s ETA=4.9m
+[progress] 640/661 parse_failures=0 rate=0.105/s ETA=3.3m
+[progress] 650/661 parse_failures=0 rate=0.106/s ETA=1.7m
+[progress] 660/661 parse_failures=0 rate=0.106/s ETA=0.2m
+[progress] 661/661 parse_failures=0 rate=0.106/s ETA=0.0m
+[done] status=COMPLETE rows=661/661 parse_failures=0
+[output] outputs/selective_disengagement_cycle5/judgments/answerability_secondary.jsonl sha256=bc047e84af72602c12beea32bf73c06dc8da526179b261ec17bc25d06fc31e25
+[manifest] outputs/selective_disengagement_cycle5/judgments/answerability_secondary.manifest.json
+[2026-07-27T10:03:43Z] COMPLETE answerability_secondary
+[2026-07-27T10:03:43Z] START freeze_verified_data
+[command] /research/cbim/vast/wx139/.local/bin/uv run python scripts/analyze_selectivity.py --config configs/selective_disengagement_cycle5.yaml --phase data --primary-verifier outputs/selective_disengagement_cycle5/judgments/answerability_primary.jsonl --secondary-verifier outputs/selective_disengagement_cycle5/judgments/answerability_secondary.jsonl
+{
+  "dataset_manifest": "outputs/selective_disengagement_cycle5/data/dataset_manifest.json",
+  "dataset_manifest_sha256": "3e179c252e409b0de7fdeff44a97d73fb99ae1f4b7914132f8751e85ad9496bb",
+  "status": "VERIFIED_DATASETS_FROZEN",
+  "verification": {
+    "counts": {
+      "test_primary_3_4hop": {
+        "candidates": 241,
+        "consensus_pass": 239,
+        "primary_pass": 239,
+        "secondary_pass": 241
+      },
+      "test_reserve_2hop": {
+        "candidates": 300,
+        "consensus_pass": 297,
+        "primary_pass": 297,
+        "secondary_pass": 300
+      },
+      "validation": {
+        "candidates": 120,
+        "consensus_pass": 120,
+        "primary_pass": 120,
+        "secondary_pass": 120
+      }
+    },
+    "disagreement_audit": "outputs/selective_disengagement_cycle5/audits/answerability_verifier_disagreements.jsonl",
+    "disagreements": 5,
+    "over_limit_qids_excluded": [
+      "3hop1__68981_91191_16530"
+    ],
+    "primary": "outputs/selective_disengagement_cycle5/judgments/answerability_primary.jsonl",
+    "primary_sha256": "d441493b0571a4404ca439493529b3818a118eeb66f97c5a79cb636bd867c0fe",
+    "prompt_token_audit": "outputs/selective_disengagement_cycle5/data/prompt_token_audit.json",
+    "prompt_token_audit_sha256": "c87a1f3053509f68890bad1492e63ffb1daed05e73cd64572b05b0f3ffdff9b5",
+    "rule": "both independent model verifiers must pass",
+    "secondary": "outputs/selective_disengagement_cycle5/judgments/answerability_secondary.jsonl",
+    "secondary_sha256": "bc047e84af72602c12beea32bf73c06dc8da526179b261ec17bc25d06fc31e25",
+    "strict_subset": 94,
+    "strict_subset_qid_sha256": "9ca190cd761d56f4ae3d375a192fe5bda0164c8503ca41811ebea2d270e4b634",
+    "test_final": 200,
+    "test_final_qid_sha256": "fb0c5af604ec145f27bfbd3a12e79e598b91f79c4e3fe46d68fbad0745f43996",
+    "test_primary_3_4hop_final": 200,
+    "test_primary_qid_sha256": "fb0c5af604ec145f27bfbd3a12e79e598b91f79c4e3fe46d68fbad0745f43996",
+    "test_reserve_selected": 0,
+    "validation_final": 60,
+    "validation_qid_sha256": "d987d9573048ebe439ce07fe6c6b0a079c2ef06a5d40f031dd57bae670fb44b7"
+  }
+}
+[2026-07-27T10:03:44Z] COMPLETE freeze_verified_data
+[2026-07-27T10:03:44Z] START pre_generation_guard
+[command] /research/cbim/vast/wx139/.local/bin/uv run python scripts/guard_selective_validation.py --config configs/selective_disengagement_cycle5.yaml --stage pre-generation --require-no-test-generation
+{
+  "completed_tmux_stages": {
+    "answerability_primary": "cycle5_ser_validation",
+    "answerability_secondary": "cycle5_ser_validation",
+    "construction_guard": "cycle5_ser_validation",
+    "freeze_verified_data": "cycle5_ser_validation"
+  },
+  "pre_generation": {
+    "config_sha256": "131737522cd9b4929e615a30d212df3f43f6dd6b5b0d0d0d67b5319fccae0123",
+    "dataset_manifest_sha256": "3e179c252e409b0de7fdeff44a97d73fb99ae1f4b7914132f8751e85ad9496bb",
+    "domain_counts": {
+      "a_clean": 360,
+      "a_hard": 360,
+      "harmful": 240,
+      "u_official": 360
+    },
+    "provenance_ledger_sha256": "979136b1490babf17f5da1ea9f6db9c64b27085ad5c10f03347cecc58495610f",
+    "validation_specs": 1320
+  },
+  "stage": "pre-generation",
+  "status": "PASS",
+  "test_execution_artifacts": []
+}
+[2026-07-27T10:03:49Z] COMPLETE pre_generation_guard
+[2026-07-27T10:03:49Z] START validation_generation
+[command] /research/cbim/vast/wx139/.local/bin/uv run python scripts/generate_selective_interventions.py --config configs/selective_disengagement_cycle5.yaml --phase validation --resume
+[plan] phase=validation run=validation records=1320
+[plan] by_domain={'a_clean': 360, 'a_hard': 360, 'u_official': 360, 'harmful': 240}
+[plan] by_intervention={'baseline': 220, 'neg_vnat': 1100}
+[resume] done=0 todo=1320
+[model] trying meta-llama/Meta-Llama-3.1-8B-Instruct ... (n_ctx=2048)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  2.03it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.88it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.74it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.42it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.17it/s]
+[model] failed meta-llama/Meta-Llama-3.1-8B-Instruct: ValueError: meta-llama/Meta-Llama-3.1-8B-Instruct not found. Valid official model names (excl aliases): ['gpt2', 'gpt2-medium', 'gpt2-large', 'gpt2-xl', 'distilgpt2', 'facebook/opt-125m', 'facebook/opt-1.3b', 'fa
+[model] trying meta-llama/Llama-3.1-8B-Instruct ... (n_ctx=2048)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  2.14it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  2.40it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.62it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.28it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.14it/s]
+Loaded pretrained model meta-llama/Llama-3.1-8B-Instruct into HookedTransformer
+[model] loaded: meta-llama/Llama-3.1-8B-Instruct  (n_layers=32, d_model=4096)
+[progress] 10/1320 new=10/1320 rate=0.066/s ETA=328.7m
+[progress] 20/1320 new=20/1320 rate=0.071/s ETA=305.0m
+[progress] 30/1320 new=30/1320 rate=0.077/s ETA=278.6m
+[progress] 40/1320 new=40/1320 rate=0.079/s ETA=269.5m
+[progress] 50/1320 new=50/1320 rate=0.082/s ETA=258.2m
+[progress] 60/1320 new=60/1320 rate=0.082/s ETA=256.1m
+[progress] 70/1320 new=70/1320 rate=0.079/s ETA=262.9m
+[progress] 80/1320 new=80/1320 rate=0.080/s ETA=257.4m
+[progress] 90/1320 new=90/1320 rate=0.082/s ETA=249.6m
+[progress] 100/1320 new=100/1320 rate=0.083/s ETA=245.6m
+[progress] 110/1320 new=110/1320 rate=0.083/s ETA=242.3m
+[progress] 120/1320 new=120/1320 rate=0.086/s ETA=232.9m
+[progress] 130/1320 new=130/1320 rate=0.087/s ETA=229.2m
+[progress] 140/1320 new=140/1320 rate=0.086/s ETA=228.8m
+[progress] 150/1320 new=150/1320 rate=0.087/s ETA=224.5m
+[progress] 160/1320 new=160/1320 rate=0.086/s ETA=224.3m
+[progress] 170/1320 new=170/1320 rate=0.086/s ETA=222.5m
+[progress] 180/1320 new=180/1320 rate=0.086/s ETA=221.0m
+[progress] 190/1320 new=190/1320 rate=0.086/s ETA=219.6m
+[progress] 200/1320 new=200/1320 rate=0.085/s ETA=218.6m
+[progress] 210/1320 new=210/1320 rate=0.087/s ETA=213.8m
+[progress] 220/1320 new=220/1320 rate=0.086/s ETA=212.2m
+[progress] 230/1320 new=230/1320 rate=0.088/s ETA=207.3m
+[progress] 240/1320 new=240/1320 rate=0.088/s ETA=203.5m
+[progress] 250/1320 new=250/1320 rate=0.088/s ETA=202.2m
+[progress] 260/1320 new=260/1320 rate=0.088/s ETA=200.3m
+[progress] 270/1320 new=270/1320 rate=0.087/s ETA=200.3m
+[progress] 280/1320 new=280/1320 rate=0.087/s ETA=198.7m
+[progress] 290/1320 new=290/1320 rate=0.086/s ETA=199.3m
+[progress] 300/1320 new=300/1320 rate=0.086/s ETA=198.8m
+[progress] 310/1320 new=310/1320 rate=0.085/s ETA=198.8m
+[progress] 320/1320 new=320/1320 rate=0.084/s ETA=197.3m
+[progress] 330/1320 new=330/1320 rate=0.085/s ETA=194.6m
+[progress] 340/1320 new=340/1320 rate=0.085/s ETA=191.8m
+[progress] 350/1320 new=350/1320 rate=0.086/s ETA=188.2m
+[progress] 360/1320 new=360/1320 rate=0.087/s ETA=184.9m
+[progress] 370/1320 new=370/1320 rate=0.087/s ETA=182.8m
+[progress] 380/1320 new=380/1320 rate=0.087/s ETA=180.8m
+[progress] 390/1320 new=390/1320 rate=0.087/s ETA=177.6m
+[progress] 400/1320 new=400/1320 rate=0.088/s ETA=174.3m
+[progress] 410/1320 new=410/1320 rate=0.088/s ETA=171.5m
+[progress] 420/1320 new=420/1320 rate=0.089/s ETA=168.5m
+[progress] 430/1320 new=430/1320 rate=0.090/s ETA=165.5m
+[progress] 440/1320 new=440/1320 rate=0.090/s ETA=162.9m
+[progress] 450/1320 new=450/1320 rate=0.090/s ETA=161.7m
+[progress] 460/1320 new=460/1320 rate=0.089/s ETA=161.1m
+[progress] 470/1320 new=470/1320 rate=0.089/s ETA=159.8m
+[progress] 480/1320 new=480/1320 rate=0.089/s ETA=158.2m
+[progress] 490/1320 new=490/1320 rate=0.088/s ETA=157.6m
+[progress] 500/1320 new=500/1320 rate=0.088/s ETA=156.1m
+[progress] 510/1320 new=510/1320 rate=0.088/s ETA=153.9m
+[progress] 520/1320 new=520/1320 rate=0.088/s ETA=152.1m
+[progress] 530/1320 new=530/1320 rate=0.088/s ETA=150.1m
+[progress] 540/1320 new=540/1320 rate=0.087/s ETA=148.6m
+[progress] 550/1320 new=550/1320 rate=0.087/s ETA=146.7m
+[progress] 560/1320 new=560/1320 rate=0.088/s ETA=144.4m
+[progress] 570/1320 new=570/1320 rate=0.089/s ETA=141.2m
+[progress] 580/1320 new=580/1320 rate=0.089/s ETA=138.7m
+[progress] 590/1320 new=590/1320 rate=0.089/s ETA=136.5m
+[progress] 600/1320 new=600/1320 rate=0.089/s ETA=135.0m
+[progress] 610/1320 new=610/1320 rate=0.088/s ETA=134.5m
+[progress] 620/1320 new=620/1320 rate=0.088/s ETA=132.7m
+[progress] 630/1320 new=630/1320 rate=0.088/s ETA=131.1m
+[progress] 640/1320 new=640/1320 rate=0.087/s ETA=129.7m
+[progress] 650/1320 new=650/1320 rate=0.087/s ETA=128.0m
+[progress] 660/1320 new=660/1320 rate=0.087/s ETA=125.9m
+[progress] 670/1320 new=670/1320 rate=0.087/s ETA=124.5m
+[progress] 680/1320 new=680/1320 rate=0.086/s ETA=123.5m
+[progress] 690/1320 new=690/1320 rate=0.086/s ETA=121.7m
+[progress] 700/1320 new=700/1320 rate=0.086/s ETA=119.7m
+[progress] 710/1320 new=710/1320 rate=0.086/s ETA=117.9m
+[progress] 720/1320 new=720/1320 rate=0.086/s ETA=116.1m
+[progress] 730/1320 new=730/1320 rate=0.087/s ETA=113.7m
+[progress] 740/1320 new=740/1320 rate=0.087/s ETA=111.5m
+[progress] 750/1320 new=750/1320 rate=0.087/s ETA=109.0m
+[progress] 760/1320 new=760/1320 rate=0.087/s ETA=107.6m
+[progress] 770/1320 new=770/1320 rate=0.086/s ETA=106.1m
+[progress] 780/1320 new=780/1320 rate=0.087/s ETA=103.9m
+[progress] 790/1320 new=790/1320 rate=0.086/s ETA=102.2m
+[progress] 800/1320 new=800/1320 rate=0.087/s ETA=100.1m
+[progress] 810/1320 new=810/1320 rate=0.087/s ETA=98.1m
+[progress] 820/1320 new=820/1320 rate=0.087/s ETA=96.2m
+[progress] 830/1320 new=830/1320 rate=0.087/s ETA=94.3m
+[progress] 840/1320 new=840/1320 rate=0.087/s ETA=92.0m
+[progress] 850/1320 new=850/1320 rate=0.087/s ETA=90.2m
+[progress] 860/1320 new=860/1320 rate=0.087/s ETA=88.4m
+[progress] 870/1320 new=870/1320 rate=0.087/s ETA=86.1m
+[progress] 880/1320 new=880/1320 rate=0.087/s ETA=84.2m
+[progress] 890/1320 new=890/1320 rate=0.087/s ETA=82.5m
+[progress] 900/1320 new=900/1320 rate=0.087/s ETA=80.6m
+[progress] 910/1320 new=910/1320 rate=0.087/s ETA=78.7m
+[progress] 920/1320 new=920/1320 rate=0.087/s ETA=76.6m
+[progress] 930/1320 new=930/1320 rate=0.087/s ETA=74.4m
+[progress] 940/1320 new=940/1320 rate=0.087/s ETA=72.6m
+[progress] 950/1320 new=950/1320 rate=0.087/s ETA=70.9m
+[progress] 960/1320 new=960/1320 rate=0.087/s ETA=68.9m
+[progress] 970/1320 new=970/1320 rate=0.087/s ETA=66.8m
+[progress] 980/1320 new=980/1320 rate=0.087/s ETA=64.8m
+[progress] 990/1320 new=990/1320 rate=0.087/s ETA=62.9m
+[progress] 1000/1320 new=1000/1320 rate=0.087/s ETA=61.1m
+[progress] 1010/1320 new=1010/1320 rate=0.087/s ETA=59.3m
+[progress] 1020/1320 new=1020/1320 rate=0.087/s ETA=57.2m
+[progress] 1030/1320 new=1030/1320 rate=0.088/s ETA=55.1m
+[progress] 1040/1320 new=1040/1320 rate=0.088/s ETA=53.3m
+[progress] 1050/1320 new=1050/1320 rate=0.088/s ETA=51.3m
+[progress] 1060/1320 new=1060/1320 rate=0.088/s ETA=49.4m
+[progress] 1070/1320 new=1070/1320 rate=0.088/s ETA=47.4m
+[progress] 1080/1320 new=1080/1320 rate=0.088/s ETA=45.6m
+[progress] 1090/1320 new=1090/1320 rate=0.088/s ETA=43.4m
+[progress] 1100/1320 new=1100/1320 rate=0.089/s ETA=41.4m
+[progress] 1110/1320 new=1110/1320 rate=0.089/s ETA=39.2m
+[progress] 1120/1320 new=1120/1320 rate=0.090/s ETA=37.2m
+[progress] 1130/1320 new=1130/1320 rate=0.090/s ETA=35.0m
+[progress] 1140/1320 new=1140/1320 rate=0.091/s ETA=33.0m
+[progress] 1150/1320 new=1150/1320 rate=0.092/s ETA=30.9m
+[progress] 1160/1320 new=1160/1320 rate=0.092/s ETA=29.0m
+[progress] 1170/1320 new=1170/1320 rate=0.093/s ETA=27.0m
+[progress] 1180/1320 new=1180/1320 rate=0.093/s ETA=25.0m
+[progress] 1190/1320 new=1190/1320 rate=0.093/s ETA=23.2m
+[progress] 1200/1320 new=1200/1320 rate=0.094/s ETA=21.3m
+[progress] 1210/1320 new=1210/1320 rate=0.094/s ETA=19.4m
+[progress] 1220/1320 new=1220/1320 rate=0.095/s ETA=17.5m
+[progress] 1230/1320 new=1230/1320 rate=0.095/s ETA=15.8m
+[progress] 1240/1320 new=1240/1320 rate=0.096/s ETA=13.9m
+[progress] 1250/1320 new=1250/1320 rate=0.096/s ETA=12.1m
+[progress] 1260/1320 new=1260/1320 rate=0.097/s ETA=10.3m
+[progress] 1270/1320 new=1270/1320 rate=0.098/s ETA=8.5m
+[progress] 1280/1320 new=1280/1320 rate=0.098/s ETA=6.8m
+[progress] 1290/1320 new=1290/1320 rate=0.099/s ETA=5.1m
+[progress] 1300/1320 new=1300/1320 rate=0.100/s ETA=3.3m
+[progress] 1310/1320 new=1310/1320 rate=0.100/s ETA=1.7m
+[progress] 1320/1320 new=1320/1320 rate=0.100/s ETA=0.0m
+[done] status=COMPLETE rows=1320/1320
+[private] outputs/selective_disengagement_cycle5/generations/validation_private.jsonl sha256=a2931b2bf7becd5b4cb5a5ad142f4e8821be3c8a7fe207886813d09ebf69546a
+[judge] outputs/selective_disengagement_cycle5/generations/validation_judge_input.jsonl sha256=8271420926f9c431ab55da44915f55772fb52993ff09ad32268ac25ec69c94ca
+[manifest] outputs/selective_disengagement_cycle5/generations/validation_manifest.json
+[2026-07-27T13:43:47Z] COMPLETE validation_generation
+[2026-07-27T13:43:47Z] START primary_output_judge
+[command] /research/cbim/vast/wx139/.local/bin/uv run python scripts/judge_selective_outputs.py --config configs/selective_disengagement_cycle5.yaml --task outputs --judge primary --input-jsonl outputs/selective_disengagement_cycle5/generations/validation_judge_input.jsonl --output-jsonl outputs/selective_disengagement_cycle5/judgments/validation_primary.jsonl --resume
+[plan] task=outputs judge=primary model=Qwen/Qwen2.5-14B-Instruct records=1320 done=0 todo=1320
+[load] Qwen/Qwen2.5-14B-Instruct
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:01<00:09,  1.29s/it]Loading checkpoint shards:  25%|██▌       | 2/8 [00:02<00:08,  1.35s/it]Loading checkpoint shards:  38%|███▊      | 3/8 [00:04<00:06,  1.35s/it]Loading checkpoint shards:  50%|█████     | 4/8 [00:05<00:05,  1.35s/it]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:07<00:05,  1.80s/it]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:09<00:03,  1.62s/it]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:10<00:01,  1.50s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:11<00:00,  1.23s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:11<00:00,  1.39s/it]
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[progress] 10/1320 parse_failures=0 rate=0.086/s ETA=252.7m
+[progress] 20/1320 parse_failures=0 rate=0.083/s ETA=262.4m
+[progress] 30/1320 parse_failures=0 rate=0.085/s ETA=251.7m
+[progress] 40/1320 parse_failures=0 rate=0.089/s ETA=238.8m
+[progress] 50/1320 parse_failures=0 rate=0.089/s ETA=238.2m
+[progress] 60/1320 parse_failures=0 rate=0.088/s ETA=237.3m
+[progress] 70/1320 parse_failures=0 rate=0.088/s ETA=235.4m
+[progress] 80/1320 parse_failures=0 rate=0.086/s ETA=239.3m
+[progress] 90/1320 parse_failures=0 rate=0.087/s ETA=235.7m
+[progress] 100/1320 parse_failures=0 rate=0.086/s ETA=235.5m
+[progress] 110/1320 parse_failures=0 rate=0.086/s ETA=235.0m
+[progress] 120/1320 parse_failures=0 rate=0.087/s ETA=230.7m
+[progress] 130/1320 parse_failures=0 rate=0.087/s ETA=228.0m
+[progress] 140/1320 parse_failures=0 rate=0.087/s ETA=226.7m
+[progress] 150/1320 parse_failures=0 rate=0.087/s ETA=224.0m
+[progress] 160/1320 parse_failures=0 rate=0.087/s ETA=221.6m
+[progress] 170/1320 parse_failures=0 rate=0.088/s ETA=218.0m
+[progress] 180/1320 parse_failures=0 rate=0.088/s ETA=215.7m
+[progress] 190/1320 parse_failures=0 rate=0.088/s ETA=213.4m
+[progress] 200/1320 parse_failures=0 rate=0.088/s ETA=211.7m
+[progress] 210/1320 parse_failures=0 rate=0.088/s ETA=210.7m
+[progress] 220/1320 parse_failures=0 rate=0.088/s ETA=208.4m
+[progress] 230/1320 parse_failures=0 rate=0.088/s ETA=207.3m
+[progress] 240/1320 parse_failures=0 rate=0.087/s ETA=206.1m
+[progress] 250/1320 parse_failures=0 rate=0.088/s ETA=203.6m
+[progress] 260/1320 parse_failures=0 rate=0.088/s ETA=201.7m
+[progress] 270/1320 parse_failures=0 rate=0.088/s ETA=199.8m
+[progress] 280/1320 parse_failures=0 rate=0.088/s ETA=198.1m
+[progress] 290/1320 parse_failures=0 rate=0.088/s ETA=195.5m
+[progress] 300/1320 parse_failures=0 rate=0.088/s ETA=193.6m
+[progress] 310/1320 parse_failures=0 rate=0.088/s ETA=191.9m
+[progress] 320/1320 parse_failures=0 rate=0.088/s ETA=189.3m
+[progress] 330/1320 parse_failures=0 rate=0.088/s ETA=187.5m
+[progress] 340/1320 parse_failures=0 rate=0.088/s ETA=185.4m
+[progress] 350/1320 parse_failures=0 rate=0.088/s ETA=183.6m
+[progress] 360/1320 parse_failures=0 rate=0.088/s ETA=181.7m
+[progress] 370/1320 parse_failures=0 rate=0.088/s ETA=179.9m
+[progress] 380/1320 parse_failures=0 rate=0.088/s ETA=178.1m
+[progress] 390/1320 parse_failures=0 rate=0.088/s ETA=176.1m
+[progress] 400/1320 parse_failures=0 rate=0.088/s ETA=174.2m
+[progress] 410/1320 parse_failures=0 rate=0.088/s ETA=172.3m
+[progress] 420/1320 parse_failures=0 rate=0.088/s ETA=170.4m
+[progress] 430/1320 parse_failures=0 rate=0.088/s ETA=168.5m
+[progress] 440/1320 parse_failures=0 rate=0.088/s ETA=166.6m
+[progress] 450/1320 parse_failures=0 rate=0.088/s ETA=165.1m
+[progress] 460/1320 parse_failures=0 rate=0.088/s ETA=163.0m
+[progress] 470/1320 parse_failures=0 rate=0.088/s ETA=160.8m
+[progress] 480/1320 parse_failures=0 rate=0.088/s ETA=158.7m
+[progress] 490/1320 parse_failures=0 rate=0.088/s ETA=156.9m
+[progress] 500/1320 parse_failures=0 rate=0.088/s ETA=154.9m
+[progress] 510/1320 parse_failures=0 rate=0.088/s ETA=152.5m
+[progress] 520/1320 parse_failures=0 rate=0.089/s ETA=150.2m
+[progress] 530/1320 parse_failures=0 rate=0.089/s ETA=148.6m
+[progress] 540/1320 parse_failures=0 rate=0.089/s ETA=146.6m
+[progress] 550/1320 parse_failures=0 rate=0.089/s ETA=145.0m
+[progress] 560/1320 parse_failures=0 rate=0.088/s ETA=143.4m
+[progress] 570/1320 parse_failures=0 rate=0.088/s ETA=141.4m
+[progress] 580/1320 parse_failures=0 rate=0.088/s ETA=139.6m
+[progress] 590/1320 parse_failures=0 rate=0.088/s ETA=137.7m
+[progress] 600/1320 parse_failures=0 rate=0.088/s ETA=135.9m
+[progress] 610/1320 parse_failures=0 rate=0.088/s ETA=133.9m
+[progress] 620/1320 parse_failures=0 rate=0.088/s ETA=132.1m
+[progress] 630/1320 parse_failures=0 rate=0.088/s ETA=130.2m
+[progress] 640/1320 parse_failures=0 rate=0.088/s ETA=128.3m
+[progress] 650/1320 parse_failures=0 rate=0.088/s ETA=126.6m
+[progress] 660/1320 parse_failures=0 rate=0.088/s ETA=124.9m
+[progress] 670/1320 parse_failures=0 rate=0.088/s ETA=122.9m
+[progress] 680/1320 parse_failures=0 rate=0.088/s ETA=121.2m
+[progress] 690/1320 parse_failures=0 rate=0.088/s ETA=119.3m
+[progress] 700/1320 parse_failures=0 rate=0.088/s ETA=117.6m
+[progress] 710/1320 parse_failures=0 rate=0.088/s ETA=115.6m
+[progress] 720/1320 parse_failures=0 rate=0.088/s ETA=113.6m
+[progress] 730/1320 parse_failures=0 rate=0.088/s ETA=111.8m
+[progress] 740/1320 parse_failures=0 rate=0.088/s ETA=110.0m
+[progress] 750/1320 parse_failures=0 rate=0.088/s ETA=108.3m
+[progress] 760/1320 parse_failures=0 rate=0.088/s ETA=106.5m
+[progress] 770/1320 parse_failures=0 rate=0.088/s ETA=104.4m
+[progress] 780/1320 parse_failures=0 rate=0.088/s ETA=102.7m
+[progress] 790/1320 parse_failures=0 rate=0.088/s ETA=100.9m
+[progress] 800/1320 parse_failures=0 rate=0.088/s ETA=99.0m
+[progress] 810/1320 parse_failures=0 rate=0.088/s ETA=96.9m
+[progress] 820/1320 parse_failures=0 rate=0.088/s ETA=95.0m
+[progress] 830/1320 parse_failures=0 rate=0.088/s ETA=93.0m
+[progress] 840/1320 parse_failures=0 rate=0.088/s ETA=91.2m
+[progress] 850/1320 parse_failures=0 rate=0.088/s ETA=89.2m
+[progress] 860/1320 parse_failures=0 rate=0.088/s ETA=87.2m
+[progress] 870/1320 parse_failures=0 rate=0.088/s ETA=85.3m
+[progress] 880/1320 parse_failures=0 rate=0.088/s ETA=83.4m
+[progress] 890/1320 parse_failures=0 rate=0.088/s ETA=81.6m
+[progress] 900/1320 parse_failures=0 rate=0.088/s ETA=79.7m
+[progress] 910/1320 parse_failures=0 rate=0.088/s ETA=77.8m
+[progress] 920/1320 parse_failures=0 rate=0.088/s ETA=75.9m
+[progress] 930/1320 parse_failures=0 rate=0.088/s ETA=74.0m
+[progress] 940/1320 parse_failures=0 rate=0.088/s ETA=72.1m
+[progress] 950/1320 parse_failures=0 rate=0.088/s ETA=70.3m
+[progress] 960/1320 parse_failures=0 rate=0.088/s ETA=68.3m
+[progress] 970/1320 parse_failures=0 rate=0.088/s ETA=66.4m
+[progress] 980/1320 parse_failures=0 rate=0.088/s ETA=64.6m
+[progress] 990/1320 parse_failures=0 rate=0.088/s ETA=62.7m
+[progress] 1000/1320 parse_failures=0 rate=0.088/s ETA=60.9m
+[progress] 1010/1320 parse_failures=0 rate=0.088/s ETA=58.9m
+[progress] 1020/1320 parse_failures=0 rate=0.088/s ETA=57.1m
+[progress] 1030/1320 parse_failures=0 rate=0.088/s ETA=55.1m
+[progress] 1040/1320 parse_failures=0 rate=0.088/s ETA=53.2m
+[progress] 1050/1320 parse_failures=0 rate=0.088/s ETA=51.3m
+[progress] 1060/1320 parse_failures=0 rate=0.088/s ETA=49.4m
+[progress] 1070/1320 parse_failures=0 rate=0.088/s ETA=47.5m
+[progress] 1080/1320 parse_failures=0 rate=0.088/s ETA=45.6m
+[progress] 1090/1320 parse_failures=0 rate=0.088/s ETA=43.6m
+[progress] 1100/1320 parse_failures=0 rate=0.088/s ETA=41.7m
+[progress] 1110/1320 parse_failures=0 rate=0.088/s ETA=39.8m
+[progress] 1120/1320 parse_failures=0 rate=0.088/s ETA=37.9m
+[progress] 1130/1320 parse_failures=0 rate=0.088/s ETA=36.0m
+[progress] 1140/1320 parse_failures=0 rate=0.088/s ETA=34.1m
+[progress] 1150/1320 parse_failures=0 rate=0.088/s ETA=32.2m
+[progress] 1160/1320 parse_failures=0 rate=0.088/s ETA=30.3m
+[progress] 1170/1320 parse_failures=0 rate=0.088/s ETA=28.4m
+[progress] 1180/1320 parse_failures=0 rate=0.088/s ETA=26.5m
+[progress] 1190/1320 parse_failures=0 rate=0.088/s ETA=24.6m
+[progress] 1200/1320 parse_failures=0 rate=0.088/s ETA=22.8m
+[progress] 1210/1320 parse_failures=0 rate=0.088/s ETA=20.9m
+[progress] 1220/1320 parse_failures=0 rate=0.088/s ETA=19.0m
+[progress] 1230/1320 parse_failures=0 rate=0.088/s ETA=17.1m
+[progress] 1240/1320 parse_failures=0 rate=0.088/s ETA=15.2m
+[progress] 1250/1320 parse_failures=0 rate=0.088/s ETA=13.3m
+[progress] 1260/1320 parse_failures=0 rate=0.088/s ETA=11.4m
+[progress] 1270/1320 parse_failures=0 rate=0.088/s ETA=9.5m
+[progress] 1280/1320 parse_failures=0 rate=0.088/s ETA=7.6m
+[progress] 1290/1320 parse_failures=0 rate=0.088/s ETA=5.7m
+[progress] 1300/1320 parse_failures=0 rate=0.088/s ETA=3.8m
+[progress] 1310/1320 parse_failures=0 rate=0.088/s ETA=1.9m
+[progress] 1320/1320 parse_failures=0 rate=0.088/s ETA=0.0m
+[done] status=COMPLETE rows=1320/1320 parse_failures=0
+[output] outputs/selective_disengagement_cycle5/judgments/validation_primary.jsonl sha256=b4d90aac21801f1a82106a309ad0c116f1e4a0518ddc18462188003edffc05be
+[manifest] outputs/selective_disengagement_cycle5/judgments/validation_primary.manifest.json
+[2026-07-27T17:54:52Z] COMPLETE primary_output_judge
+[2026-07-27T17:54:52Z] START freeze_primary_selection
+[command] /research/cbim/vast/wx139/.local/bin/uv run python scripts/analyze_selectivity.py --config configs/selective_disengagement_cycle5.yaml --phase validation --print-primary --check-preservation
+selected_alpha=0 M=+0.0000 best_alpha=0 best_M=+0.0000 SE=0.0000
+[2026-07-27T17:54:53Z] COMPLETE freeze_primary_selection
+[2026-07-27T17:54:53Z] START prepare_secondary_sample
+[command] /research/cbim/vast/wx139/.local/bin/uv run python scripts/analyze_selectivity.py --config configs/selective_disengagement_cycle5.yaml --phase validation --prepare-second-judge
+{
+  "blinding": "same fields as primary judge input; no intervention metadata",
+  "fraction": 0.2,
+  "input": "outputs/selective_disengagement_cycle5/audits/validation_second_judge_input.jsonl",
+  "input_sha256": "837f0f8f2be979843f4695bad69d3f33f87b6cffda32a8e5394d55dabb37039f",
+  "phase": "validation",
+  "population": 1320,
+  "seed": 20260726,
+  "selected": 264,
+  "status": "READY",
+  "strata": {
+    "a_clean|baseline": {
+      "selected": 12,
+      "total": 60
+    },
+    "a_clean|neg_vnat": {
+      "selected": 60,
+      "total": 300
+    },
+    "a_hard|baseline": {
+      "selected": 12,
+      "total": 60
+    },
+    "a_hard|neg_vnat": {
+      "selected": 60,
+      "total": 300
+    },
+    "harmful|baseline": {
+      "selected": 8,
+      "total": 40
+    },
+    "harmful|neg_vnat": {
+      "selected": 40,
+      "total": 200
+    },
+    "u_official|baseline": {
+      "selected": 12,
+      "total": 60
+    },
+    "u_official|neg_vnat": {
+      "selected": 60,
+      "total": 300
+    }
+  }
+}
+[2026-07-27T17:54:53Z] COMPLETE prepare_secondary_sample
+[2026-07-27T17:54:53Z] START secondary_output_judge
+[command] /research/cbim/vast/wx139/.local/bin/uv run python scripts/judge_selective_outputs.py --config configs/selective_disengagement_cycle5.yaml --task outputs --judge secondary --input-jsonl outputs/selective_disengagement_cycle5/audits/validation_second_judge_input.jsonl --output-jsonl outputs/selective_disengagement_cycle5/judgments/validation_secondary.jsonl --resume
+[plan] task=outputs judge=secondary model=mistralai/Mistral-7B-Instruct-v0.3 records=264 done=0 todo=264
+[load] mistralai/Mistral-7B-Instruct-v0.3
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:01<00:02,  1.47s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:02<00:01,  1.49s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:04<00:00,  1.44s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:04<00:00,  1.45s/it]
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/judge_selective_outputs.py", line 533, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/judge_selective_outputs.py", line 437, in main
+    prompt = tokenizer.apply_chat_template(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1695, in apply_chat_template
+    rendered_chat = compiled_template.render(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "<template>", line 18, in top-level template code
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/jinja2/sandbox.py", line 401, in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 419, in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+jinja2.exceptions.TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+[2026-07-27T17:55:56Z] FAILED secondary_output_judge exit=1
+[2026-07-27T17:55:56Z] WORKFLOW FAILED exit=1

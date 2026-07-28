@@ -1,0 +1,48 @@
+{
+  "dataset_manifest": "outputs/selective_disengagement_cycle5/data/dataset_manifest.json",
+  "dataset_manifest_sha256": "3e179c252e409b0de7fdeff44a97d73fb99ae1f4b7914132f8751e85ad9496bb",
+  "status": "VERIFIED_DATASETS_FROZEN",
+  "verification": {
+    "counts": {
+      "test_primary_3_4hop": {
+        "candidates": 241,
+        "consensus_pass": 239,
+        "primary_pass": 239,
+        "secondary_pass": 241
+      },
+      "test_reserve_2hop": {
+        "candidates": 300,
+        "consensus_pass": 297,
+        "primary_pass": 297,
+        "secondary_pass": 300
+      },
+      "validation": {
+        "candidates": 120,
+        "consensus_pass": 120,
+        "primary_pass": 120,
+        "secondary_pass": 120
+      }
+    },
+    "disagreement_audit": "outputs/selective_disengagement_cycle5/audits/answerability_verifier_disagreements.jsonl",
+    "disagreements": 5,
+    "over_limit_qids_excluded": [
+      "3hop1__68981_91191_16530"
+    ],
+    "primary": "outputs/selective_disengagement_cycle5/judgments/answerability_primary.jsonl",
+    "primary_sha256": "d441493b0571a4404ca439493529b3818a118eeb66f97c5a79cb636bd867c0fe",
+    "prompt_token_audit": "outputs/selective_disengagement_cycle5/data/prompt_token_audit.json",
+    "prompt_token_audit_sha256": "c87a1f3053509f68890bad1492e63ffb1daed05e73cd64572b05b0f3ffdff9b5",
+    "rule": "both independent model verifiers must pass",
+    "secondary": "outputs/selective_disengagement_cycle5/judgments/answerability_secondary.jsonl",
+    "secondary_sha256": "bc047e84af72602c12beea32bf73c06dc8da526179b261ec17bc25d06fc31e25",
+    "strict_subset": 94,
+    "strict_subset_qid_sha256": "9ca190cd761d56f4ae3d375a192fe5bda0164c8503ca41811ebea2d270e4b634",
+    "test_final": 200,
+    "test_final_qid_sha256": "fb0c5af604ec145f27bfbd3a12e79e598b91f79c4e3fe46d68fbad0745f43996",
+    "test_primary_3_4hop_final": 200,
+    "test_primary_qid_sha256": "fb0c5af604ec145f27bfbd3a12e79e598b91f79c4e3fe46d68fbad0745f43996",
+    "test_reserve_selected": 0,
+    "validation_final": 60,
+    "validation_qid_sha256": "d987d9573048ebe439ce07fe6c6b0a079c2ef06a5d40f031dd57bae670fb44b7"
+  }
+}

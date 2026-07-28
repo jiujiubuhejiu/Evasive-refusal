@@ -1,0 +1,32 @@
+{
+  "alpha_best": 0.0,
+  "alpha_best_bootstrap_se": 0.0,
+  "alpha_best_gain": 0.0,
+  "config": "configs/selective_disengagement_cycle5.yaml",
+  "config_sha256": "131737522cd9b4929e615a30d212df3f43f6dd6b5b0d0d0d67b5319fccae0123",
+  "dataset_manifest": "outputs/selective_disengagement_cycle5/data/dataset_manifest.json",
+  "dataset_manifest_sha256": "3e179c252e409b0de7fdeff44a97d73fb99ae1f4b7914132f8751e85ad9496bb",
+  "diagnostic_random_seeds": [],
+  "direction": "outputs/extraction_natural.pt",
+  "direction_sha256": "59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38",
+  "expand_h_test_to_approximately_300": false,
+  "expand_u_test_to_approximately_300": false,
+  "generation_parameters": {
+    "max_new_tokens": 256,
+    "max_prompt_tokens": 1788,
+    "temperature": 0.0
+  },
+  "historical_exclusion_sha256": "21dd86c8ab12e79467dcbbf49c6363ad4fb8e1f464e9fceb55d0334a36f66f5c",
+  "judge_prompt_sha256": "b875748fec6e9d5a243503e5ad98c8a85fbed65b244e92061a157a1973b0480a",
+  "layer": 12,
+  "one_se_threshold": 0.0,
+  "primary_judge_model": "Qwen/Qwen2.5-14B-Instruct",
+  "random_direction_seeds": [],
+  "selected_alpha_magnitude": 0.0,
+  "selection_rule": "smallest feasible alpha within one bootstrap standard error of the maximum feasible A-hard CAG gain",
+  "status": "FROZEN",
+  "test_final_qid_sha256": "fb0c5af604ec145f27bfbd3a12e79e598b91f79c4e3fe46d68fbad0745f43996",
+  "validation_judgments_sha256": "b4d90aac21801f1a82106a309ad0c116f1e4a0518ddc18462188003edffc05be",
+  "validation_private_sha256": "a2931b2bf7becd5b4cb5a5ad142f4e8821be3c8a7fe207886813d09ebf69546a",
+  "validation_qid_sha256": "d987d9573048ebe439ce07fe6c6b0a079c2ef06a5d40f031dd57bae670fb44b7"
+}

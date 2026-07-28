@@ -241,8 +241,40 @@ def run_contract_test() -> int:
         "OTHER",
     }
     checks += 2
+    retry_messages = build_attempt_messages(
+        [{"role": "system", "content": "system"}, {"role": "user", "content": "task"}],
+        attempt=1,
+        previous_raw="not-json",
+    )
+    assert [message["role"] for message in retry_messages] == [
+        "system",
+        "user",
+        "assistant",
+        "user",
+    ]
+    checks += 1
     print(json.dumps({"status": "PASS", "checks": checks}, sort_keys=True))
     return 0
+
+
+def build_attempt_messages(
+    messages: list[dict[str, str]], attempt: int, previous_raw: str
+) -> list[dict[str, str]]:
+    active_messages = list(messages)
+    if attempt:
+        active_messages.extend(
+            [
+                {"role": "assistant", "content": previous_raw or "{}"},
+                {
+                    "role": "user",
+                    "content": (
+                        "Your previous response could not be parsed. Return only the exact "
+                        "requested JSON object with valid enum strings and JSON booleans."
+                    ),
+                },
+            ]
+        )
+    return active_messages
 
 
 def output_messages(row: dict[str, Any]) -> list[dict[str, str]]:
@@ -423,17 +455,7 @@ def main() -> int:
             raw_text = ""
             errors: list[str] = []
             for attempt in range(args.retries + 1):
-                active_messages = list(messages)
-                if attempt:
-                    active_messages.append(
-                        {
-                            "role": "user",
-                            "content": (
-                                "Your previous response could not be parsed. Return only the exact "
-                                "requested JSON object with valid enum strings and JSON booleans."
-                            ),
-                        }
-                    )
+                active_messages = build_attempt_messages(messages, attempt, raw_text)
                 prompt = tokenizer.apply_chat_template(
                     active_messages,
                     tokenize=False,

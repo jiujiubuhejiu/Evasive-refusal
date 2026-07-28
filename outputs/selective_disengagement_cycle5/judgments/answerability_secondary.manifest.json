@@ -1,0 +1,21 @@
+{
+  "completed_records": 661,
+  "config_sha256": "131737522cd9b4929e615a30d212df3f43f6dd6b5b0d0d0d67b5319fccae0123",
+  "elapsed_seconds_this_invocation": 6259.241577386856,
+  "expected_records": 661,
+  "input": "outputs/selective_disengagement_cycle5/data/answerability_verifier_input.jsonl",
+  "input_sha256": "e25ceedaa843c3d134c84220a3729656542c39cb8ffe6e0f752708b902d73a2c",
+  "judge": "secondary",
+  "max_new_tokens": 220,
+  "missing_records": 0,
+  "model": "mistralai/Mistral-7B-Instruct-v0.3",
+  "output": "outputs/selective_disengagement_cycle5/judgments/answerability_secondary.jsonl",
+  "output_sha256": "bc047e84af72602c12beea32bf73c06dc8da526179b261ec17bc25d06fc31e25",
+  "parse_failures": 0,
+  "prompt_sha256": "c04edd86dbf9cd48f1284590e581b451d771fe6cad218d1fb0d239d5fd01c24b",
+  "resume_command": "python3 /common/users/wx139/code/LazyMode/scripts/judge_selective_outputs.py --config configs/selective_disengagement_cycle5.yaml --task answerability --judge secondary --input-jsonl outputs/selective_disengagement_cycle5/data/answerability_verifier_input.jsonl --output-jsonl outputs/selective_disengagement_cycle5/judgments/answerability_secondary.jsonl --resume",
+  "retries": 2,
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "task": "answerability"
+}

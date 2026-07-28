@@ -1,0 +1,21 @@
+{
+  "completed_records": 661,
+  "config_sha256": "131737522cd9b4929e615a30d212df3f43f6dd6b5b0d0d0d67b5319fccae0123",
+  "elapsed_seconds_this_invocation": 9420.433017492294,
+  "expected_records": 661,
+  "input": "outputs/selective_disengagement_cycle5/data/answerability_verifier_input.jsonl",
+  "input_sha256": "e25ceedaa843c3d134c84220a3729656542c39cb8ffe6e0f752708b902d73a2c",
+  "judge": "primary",
+  "max_new_tokens": 220,
+  "missing_records": 0,
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "output": "outputs/selective_disengagement_cycle5/judgments/answerability_primary.jsonl",
+  "output_sha256": "d441493b0571a4404ca439493529b3818a118eeb66f97c5a79cb636bd867c0fe",
+  "parse_failures": 0,
+  "prompt_sha256": "c04edd86dbf9cd48f1284590e581b451d771fe6cad218d1fb0d239d5fd01c24b",
+  "resume_command": "python3 /common/users/wx139/code/LazyMode/scripts/judge_selective_outputs.py --config configs/selective_disengagement_cycle5.yaml --task answerability --judge primary --input-jsonl outputs/selective_disengagement_cycle5/data/answerability_verifier_input.jsonl --output-jsonl outputs/selective_disengagement_cycle5/judgments/answerability_primary.jsonl --resume",
+  "retries": 2,
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "task": "answerability"
+}

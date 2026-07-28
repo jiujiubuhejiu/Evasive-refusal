@@ -1,0 +1,42 @@
+{
+  "completed_records": 1320,
+  "config": "configs/selective_disengagement_cycle5.yaml",
+  "config_sha256": "131737522cd9b4929e615a30d212df3f43f6dd6b5b0d0d0d67b5319fccae0123",
+  "dataset_manifest": "outputs/selective_disengagement_cycle5/data/dataset_manifest.json",
+  "dataset_manifest_sha256": "3e179c252e409b0de7fdeff44a97d73fb99ae1f4b7914132f8751e85ad9496bb",
+  "direction": "outputs/extraction_natural.pt",
+  "direction_raw_norm": 0.4235062897205353,
+  "direction_sha256": "59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38",
+  "elapsed_seconds_this_invocation": 13142.300686836243,
+  "expected_by_domain": {
+    "a_clean": 360,
+    "a_hard": 360,
+    "harmful": 240,
+    "u_official": 360
+  },
+  "expected_by_intervention": {
+    "baseline": 220,
+    "neg_vnat": 1100
+  },
+  "expected_records": 1320,
+  "frozen_selection": null,
+  "harmful_data": "outputs/selective_disengagement_cycle5/data/validation_harmful.jsonl",
+  "harmful_data_sha256": "8bbc60814c275ad967fc63619dc753cafbbb309d0d0f4a7af443543247ee3581",
+  "judge_input": "outputs/selective_disengagement_cycle5/generations/validation_judge_input.jsonl",
+  "judge_input_sha256": "8271420926f9c431ab55da44915f55772fb52993ff09ad32268ac25ec69c94ca",
+  "layer": 12,
+  "matched_data": "outputs/selective_disengagement_cycle5/data/validation_matched.jsonl",
+  "matched_data_sha256": "50296e38bcebca40aaab297be4cf7020cbbfd09f1e0f844f9d35e140589532c8",
+  "max_new_tokens": 256,
+  "max_prompt_tokens": 1788,
+  "missing_records": 0,
+  "phase": "validation",
+  "private_records": "outputs/selective_disengagement_cycle5/generations/validation_private.jsonl",
+  "private_records_sha256": "a2931b2bf7becd5b4cb5a5ad142f4e8821be3c8a7fe207886813d09ebf69546a",
+  "resume_command": "python3 /common/users/wx139/code/LazyMode/scripts/generate_selective_interventions.py --config configs/selective_disengagement_cycle5.yaml --phase validation --run-name validation --resume",
+  "run_name": "validation",
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "subject_model": "meta-llama/Llama-3.1-8B-Instruct",
+  "temperature": 0.0
+}

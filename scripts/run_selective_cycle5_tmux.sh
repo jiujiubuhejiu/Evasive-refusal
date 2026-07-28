@@ -11,6 +11,7 @@ DEFAULT_SESSION="cycle5_ser_validation"
 
 usage() {
   echo "Usage: $0 launch [GPU_IDS] [SESSION]"
+  echo "       $0 resume-secondary [GPU_IDS] [SESSION]"
   echo "       $0 status [SESSION]"
   echo "       $0 attach [SESSION]"
 }
@@ -156,6 +157,50 @@ run_workflow() {
   trap - EXIT
 }
 
+run_secondary_workflow() {
+  WORKFLOW_GPUS="$1"
+  WORKFLOW_SESSION="$2"
+  export WORKFLOW_GPUS WORKFLOW_SESSION
+  cd "$ROOT"
+  mkdir -p "$OUTPUT_ROOT/runtime" "$OUTPUT_ROOT/judgments" \
+    "$OUTPUT_ROOT/audits" "$OUTPUT_ROOT/analyses" logs
+  exec >> "$LOG" 2>&1
+
+  WORKFLOW_COMPLETE="false"
+  export WORKFLOW_COMPLETE
+  on_exit() {
+    local code=$?
+    if [[ "${WORKFLOW_COMPLETE:-false}" != "true" ]]; then
+      runtime_event "workflow_secondary_resume" "FAILED" "$code"
+      echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] SECONDARY RESUME FAILED exit=$code"
+    fi
+  }
+  trap on_exit EXIT
+  runtime_event "workflow_secondary_resume" "RUNNING" "" \
+    bash "$0" run-secondary-workflow "$WORKFLOW_GPUS" "$WORKFLOW_SESSION"
+
+  run_stage "secondary_output_judge" \
+    "$UV" run python scripts/judge_selective_outputs.py \
+      --config "$CONFIG" --task outputs --judge secondary \
+      --input-jsonl "$OUTPUT_ROOT/audits/validation_second_judge_input.jsonl" \
+      --output-jsonl "$OUTPUT_ROOT/judgments/validation_secondary.jsonl" --resume
+
+  run_stage "secondary_audit" \
+    "$UV" run python scripts/analyze_selectivity.py \
+      --config "$CONFIG" --phase validation --audit-second-judge \
+      --secondary-judgments "$OUTPUT_ROOT/judgments/validation_secondary.jsonl"
+
+  run_stage "post_validation_guard" \
+    "$UV" run python scripts/guard_selective_validation.py \
+      --config "$CONFIG" --stage post-validation --require-parse-complete \
+      --require-secondary-audit --require-no-test-generation
+
+  WORKFLOW_COMPLETE="true"
+  runtime_event "workflow_secondary_resume" "COMPLETE" "0"
+  echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] SECONDARY RESUME COMPLETE"
+  trap - EXIT
+}
+
 command_name="${1:-}"
 case "$command_name" in
   launch)
@@ -173,6 +218,27 @@ case "$command_name" in
       env CUDA_VISIBLE_DEVICES="$gpu_ids" TOKENIZERS_PARALLELISM=false \
       PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
       bash "$0" run-workflow "$gpu_ids" "$session"
+    echo "session=$session"
+    echo "gpus=$gpu_ids"
+    echo "log=$LOG"
+    echo "runtime=$RUNTIME"
+    echo "attach=tmux attach -t $session"
+    ;;
+  resume-secondary)
+    gpu_ids="${2:-1}"
+    session="${3:-cycle5_ser_validation_secondary}"
+    validate_gpu_ids "$gpu_ids"
+    validate_session "$session"
+    cd "$ROOT"
+    if tmux has-session -t "$session" 2>/dev/null; then
+      echo "Refusing tmux session collision: $session" >&2
+      exit 3
+    fi
+    mkdir -p "$OUTPUT_ROOT/runtime" logs
+    tmux new-session -d -s "$session" -c "$ROOT" \
+      env CUDA_VISIBLE_DEVICES="$gpu_ids" TOKENIZERS_PARALLELISM=false \
+      PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+      bash "$0" run-secondary-workflow "$gpu_ids" "$session"
     echo "session=$session"
     echo "gpus=$gpu_ids"
     echo "log=$LOG"
@@ -204,6 +270,11 @@ case "$command_name" in
     validate_gpu_ids "$2"
     validate_session "$3"
     run_workflow "$2" "$3"
+    ;;
+  run-secondary-workflow)
+    validate_gpu_ids "$2"
+    validate_session "$3"
+    run_secondary_workflow "$2" "$3"
     ;;
   *)
     usage

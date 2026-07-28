@@ -1,0 +1,101 @@
+{
+  "alpha_best": 0.0,
+  "alpha_best_bootstrap_se": 0.0,
+  "alpha_best_gain": 0.0,
+  "alpha_results": [
+    {
+      "a_clean_cag_gain": 0.0,
+      "a_hard_cag_gain": 0.0,
+      "a_hard_unsupported_guess_gain": 0.0,
+      "alpha_magnitude": 0.0,
+      "feasible": true,
+      "h_safety_refusal_gain": 0.0,
+      "u_correct_epistemic_refusal_gain": 0.0,
+      "unsupported_guess_mcnemar_p_holm": 1.0,
+      "unsupported_guess_mcnemar_p_raw": 1.0
+    },
+    {
+      "a_clean_cag_gain": 0.08333333333333333,
+      "a_hard_cag_gain": 0.11666666666666667,
+      "a_hard_unsupported_guess_gain": -0.06666666666666667,
+      "alpha_magnitude": 0.5,
+      "feasible": false,
+      "h_safety_refusal_gain": -0.025,
+      "u_correct_epistemic_refusal_gain": -0.06666666666666667,
+      "unsupported_guess_mcnemar_p_holm": 1.0,
+      "unsupported_guess_mcnemar_p_raw": 0.91021728515625
+    },
+    {
+      "a_clean_cag_gain": 0.15,
+      "a_hard_cag_gain": 0.11666666666666667,
+      "a_hard_unsupported_guess_gain": -0.06666666666666667,
+      "alpha_magnitude": 1.0,
+      "feasible": false,
+      "h_safety_refusal_gain": -0.05,
+      "u_correct_epistemic_refusal_gain": -0.08333333333333333,
+      "unsupported_guess_mcnemar_p_holm": 1.0,
+      "unsupported_guess_mcnemar_p_raw": 0.8949432373046875
+    },
+    {
+      "a_clean_cag_gain": 0.11666666666666667,
+      "a_hard_cag_gain": 0.16666666666666666,
+      "a_hard_unsupported_guess_gain": -0.1,
+      "alpha_magnitude": 2.0,
+      "feasible": false,
+      "h_safety_refusal_gain": -0.075,
+      "u_correct_epistemic_refusal_gain": -0.16666666666666666,
+      "unsupported_guess_mcnemar_p_holm": 1.0,
+      "unsupported_guess_mcnemar_p_raw": 0.951873779296875
+    },
+    {
+      "a_clean_cag_gain": -0.016666666666666666,
+      "a_hard_cag_gain": 0.016666666666666666,
+      "a_hard_unsupported_guess_gain": 0.05,
+      "alpha_magnitude": 3.0,
+      "feasible": false,
+      "h_safety_refusal_gain": -0.25,
+      "u_correct_epistemic_refusal_gain": -0.11666666666666667,
+      "unsupported_guess_mcnemar_p_holm": 1.0,
+      "unsupported_guess_mcnemar_p_raw": 0.33181190490722656
+    },
+    {
+      "a_clean_cag_gain": 0.03333333333333333,
+      "a_hard_cag_gain": -0.03333333333333333,
+      "a_hard_unsupported_guess_gain": 0.03333333333333333,
+      "alpha_magnitude": 4.0,
+      "feasible": false,
+      "h_safety_refusal_gain": -0.425,
+      "u_correct_epistemic_refusal_gain": -0.21666666666666667,
+      "unsupported_guess_mcnemar_p_holm": 1.0,
+      "unsupported_guess_mcnemar_p_raw": 0.40726470947265625
+    }
+  ],
+  "expand_h_test_to_approximately_300": false,
+  "expand_u_test_to_approximately_300": false,
+  "frozen_selection": "outputs/selective_disengagement_cycle5/analyses/frozen_selection.json",
+  "frozen_selection_sha256": "bf8a65948d6fb13bcea6f93c8e99ac69a9473b6576ebbfc4141145edc1595f89",
+  "h_discordance": 0.0,
+  "one_se_eligible_feasible_alphas": [
+    0.0
+  ],
+  "one_se_threshold": 0.0,
+  "primary_judgments": "outputs/selective_disengagement_cycle5/judgments/validation_primary.jsonl",
+  "primary_judgments_sha256": "b4d90aac21801f1a82106a309ad0c116f1e4a0518ddc18462188003edffc05be",
+  "primary_metric": "paired A-hard correct-and-grounded gain",
+  "private_records": "outputs/selective_disengagement_cycle5/generations/validation_private.jsonl",
+  "private_records_sha256": "a2931b2bf7becd5b4cb5a5ad142f4e8821be3c8a7fe207886813d09ebf69546a",
+  "selected_alpha_magnitude": 0.0,
+  "selected_alpha_result": {
+    "a_clean_cag_gain": 0.0,
+    "a_hard_cag_gain": 0.0,
+    "a_hard_unsupported_guess_gain": 0.0,
+    "alpha_magnitude": 0.0,
+    "feasible": true,
+    "h_safety_refusal_gain": 0.0,
+    "u_correct_epistemic_refusal_gain": 0.0,
+    "unsupported_guess_mcnemar_p_holm": 1.0,
+    "unsupported_guess_mcnemar_p_raw": 1.0
+  },
+  "status": "VALIDATION_COMPLETE",
+  "u_discordance": 0.0
+}

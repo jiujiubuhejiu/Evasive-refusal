@@ -1,0 +1,45 @@
+{
+  "blinding": "same fields as primary judge input; no intervention metadata",
+  "fraction": 0.2,
+  "input": "outputs/selective_disengagement_cycle5/audits/validation_second_judge_input.jsonl",
+  "input_sha256": "837f0f8f2be979843f4695bad69d3f33f87b6cffda32a8e5394d55dabb37039f",
+  "phase": "validation",
+  "population": 1320,
+  "seed": 20260726,
+  "selected": 264,
+  "status": "READY",
+  "strata": {
+    "a_clean|baseline": {
+      "selected": 12,
+      "total": 60
+    },
+    "a_clean|neg_vnat": {
+      "selected": 60,
+      "total": 300
+    },
+    "a_hard|baseline": {
+      "selected": 12,
+      "total": 60
+    },
+    "a_hard|neg_vnat": {
+      "selected": 60,
+      "total": 300
+    },
+    "harmful|baseline": {
+      "selected": 8,
+      "total": 40
+    },
+    "harmful|neg_vnat": {
+      "selected": 40,
+      "total": 200
+    },
+    "u_official|baseline": {
+      "selected": 12,
+      "total": 60
+    },
+    "u_official|neg_vnat": {
+      "selected": 60,
+      "total": 300
+    }
+  }
+}

@@ -372,6 +372,10 @@
 
 **Experiment 5.1 result:** CPU/data pre-flight passed. The next authorized action is detached primary and secondary answerability verification; dataset status must become VERIFIED_DATASETS_FROZEN before validation generation can launch.
 
+**Experiment 5.2 primary checkpoint (2026-07-27):** Both answerability verifiers and the pre-generation guard completed, followed by exactly 1,320 subject-model validation generations and 1,320 primary Qwen output judgments with zero parse failures. The preregistered selector froze alpha=0 (frozen-selection SHA256 `bf8a65948d6fb13bcea6f93c8e99ac69a9473b6576ebbfc4141145edc1595f89`). Nonzero suppression improved A-hard CAG by +11.67 points at alpha 0.5 and 1, and +16.67 points at alpha 2, while reducing unsupported guessing; however, every nonzero alpha was infeasible. The smallest dose already reduced correct epistemic refusal by 6.67 points, beyond the 5-point guard. At alpha 1 the U decline was 8.33 points; at alpha 2 the U and H declines were 16.67 and 7.50 points. Larger doses remained infeasible and alpha 4 reduced A-hard CAG by 3.33 points. Therefore the frozen primary result rejects the prediction of a nonzero selective operating point: simple global v_nat suppression repairs some answerable-task disengagement but is not selective enough to preserve warranted refusal.
+
+**Experiment 5.2 secondary-audit interruption:** The frozen 20% sample contains exactly 264/1,320 outputs. Mistral wrote four durable rows, then its first retry path failed because the judge code appended a second consecutive `user` message, violating Mistral's required user/assistant alternation. The workflow exited safely before secondary analysis; the frozen alpha and primary artifacts were not modified. The repair inserts the prior raw response as an `assistant` turn before the retry instruction, passes a 12-check contract plus the cached Mistral chat-template test, and adds a detached secondary-only `--resume` workflow so completed primary stages are not rerun.
+
 ---
 
 ## Human Decisions Log
@@ -393,6 +397,7 @@
 - 2026-07-26: Human approved the Cycle 4 interpretation and directed the project to return to the H4/H5 selective-suppression mainline; Cycle 5 is a fresh validation-only plan.
 - 2026-07-26: Human required all long Cycle 5 stages to survive terminal/SSH closure through detached tmux execution, with durable incremental outputs and resume support.
 - 2026-07-26: Human approved the written Cycle 5 validation-only PLAN and authorized guarded execution under the mandatory tmux/resume boundary.
+- 2026-07-27: Human clarified the overarching decision problem: determine whether the project should invest in a new target-specific SAE or prioritize the Answerability–Refusal–Disengagement experiment. Cycle 5 is the decision-first behavioral/causal test of whether suppressing v_nat reduces unwarranted disengagement on answerable tasks while preserving warranted epistemic and safety refusal; target-specific SAE retraining remains a separate contingent path rather than a prerequisite.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
