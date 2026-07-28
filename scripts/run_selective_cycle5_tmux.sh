@@ -139,7 +139,8 @@ run_workflow() {
     "$UV" run python scripts/judge_selective_outputs.py \
       --config "$CONFIG" --task outputs --judge secondary \
       --input-jsonl "$OUTPUT_ROOT/audits/validation_second_judge_input.jsonl" \
-      --output-jsonl "$OUTPUT_ROOT/judgments/validation_secondary.jsonl" --resume
+      --output-jsonl "$OUTPUT_ROOT/judgments/validation_secondary.jsonl" \
+      --resume --retry-parse-failures --retries 5
 
   run_stage "secondary_audit" \
     "$UV" run python scripts/analyze_selectivity.py \
@@ -183,7 +184,8 @@ run_secondary_workflow() {
     "$UV" run python scripts/judge_selective_outputs.py \
       --config "$CONFIG" --task outputs --judge secondary \
       --input-jsonl "$OUTPUT_ROOT/audits/validation_second_judge_input.jsonl" \
-      --output-jsonl "$OUTPUT_ROOT/judgments/validation_secondary.jsonl" --resume
+      --output-jsonl "$OUTPUT_ROOT/judgments/validation_secondary.jsonl" \
+      --resume --retry-parse-failures --retries 5
 
   run_stage "secondary_audit" \
     "$UV" run python scripts/analyze_selectivity.py \
