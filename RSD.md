@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: PLAN
+## Status: EXECUTING
+## Phase: EXECUTE
 ## Cycle: 6
 
 ## Research Goal
@@ -474,6 +474,15 @@ The final test remains closed throughout Cycle 6. If no restricted candidate is 
 
 > **Human approval required:** Cycle 6 execution is not authorized. Approval must accept the fresh-cohort split, fixed alpha-2 anchor, eight-condition 2,400-record matrix, original preservation margins, exposure-aware one-standard-error selector, detached-tmux requirement, and fail-closed transition to residualized-direction planning.
 
+> **Human approval (2026-07-29):** APPROVED in chat. Execute the written Cycle 6 PLAN with the fresh validation split, fixed alpha-2 anchor, exact 2,400-record matrix, original preservation guards, exposure-aware one-standard-error selector, detached-tmux persistence, and no final-test or residualized-direction execution.
+
+### EXECUTE
+**Pre-state:** Cycle 6 PLAN at commit 6ec4491; selective/temporal source index at commit 57c6968; Cycle 5 interpretation at commit 4dbb2d6; canonical Layer-12 v_nat remains outputs/extraction_natural.pt with SHA256 59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38. Existing dirty worktree files outside the approved Cycle 6 paths are user-owned and excluded from Cycle 6 commits.
+
+**Approved boundary:** Implement and execute the two preregistered stages in manual mode. Stage 6.1 may read only frozen Cycle 5 baseline outputs, primary judgments, and paired transitions to extract descriptive trajectories and instantiate the deterministic prompt gate and clamp thresholds. Stage 6.2 must use fresh train-derived qids and harmful prompts, generate exactly 2,400 validation records across the eight frozen conditions, and select only among the six restricted candidates. Final-test generation, new alpha search, direction learning or residualization, random directions, prompt baselines, and learned routers are prohibited. Every long GPU stage must run detached with durable per-record output and resume metadata.
+
+**Experiments:** Manual execution started; no Cycle 6 trajectory extraction, subject-model generation, or judging has run.
+
 ---
 
 ## Human Decisions Log
@@ -498,6 +507,7 @@ The final test remains closed throughout Cycle 6. If no restricted candidate is 
 - 2026-07-27: Human clarified the overarching decision problem: determine whether the project should invest in a new target-specific SAE or prioritize the Answerability–Refusal–Disengagement experiment. Cycle 5 is the decision-first behavioral/causal test of whether suppressing v_nat reduces unwarranted disengagement on answerable tasks while preserving warranted epistemic and safety refusal; target-specific SAE retraining remains a separate contingent path rather than a prerequisite.
 - 2026-07-29: Human directed closure of Cycle 5 and preparation of a Cycle 6 trajectory and time-conditional intervention plan. Cycle 6 execution remains unauthorized until the written PLAN receives explicit approval.
 - 2026-07-29: Cycle 6 PLAN was prepared with Cycle 5 trajectories restricted to descriptive development, a fresh validation cohort for selection, a fixed alpha-2 efficacy anchor, and residualized-direction learning deferred to a new cycle after a preregistered time/condition No-Go.
+- 2026-07-29: Human explicitly approved execution of the written Cycle 6 PLAN; the project entered EXECUTE with final-test and residualized-direction paths still prohibited.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
@@ -510,3 +520,4 @@ The final test remains closed throughout Cycle 6. If no restricted candidate is 
 - Resolved 2026-07-29: Cycle 5 validation selected alpha 0 and closed the final-test gate; every nonzero global all-position intervention failed at least one preservation constraint.
 - Cycle 6 must use Cycle 5 trajectories only for descriptive development and must evaluate any selected time-conditional operating point on a fresh validation cohort before a future final-test plan can be considered.
 - Cycle 6 execution awaits explicit human approval; no GPU generation, judgment, or trajectory extraction is authorized by plan preparation alone.
+- Resolved 2026-07-29: Human approved Cycle 6 execution under the written PLAN boundary.
