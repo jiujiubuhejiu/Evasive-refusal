@@ -1,0 +1,282 @@
+# Llama-3.1-8B-Instruct Layer-12 SAE Diagnosis
+
+Last updated: 2026-07-29
+
+## Scope
+
+Question: do the current results show that a TopK/BatchTopK SAE at
+`blocks.12.hook_resid_post` is intrinsically unusable, and which changes have
+the highest probability of rescuing the target application?
+
+Short answer: no. The current universal SAE is unusable on the target slice,
+and the trailing-32 SAE is only partially usable, but exact public layer-12
+SAEs demonstrate that the layer itself is trainable. The dominant problems are
+the target-position distribution, the objective's allocation of capacity, and
+SAE numerical/optimization choices—not the raw training loss or layer number.
+
+## Local result interpretation
+
+1. The universal 8x BatchTopK model fails decisively on the held-out target
+   slice: EV = -2.9388 and mean L0 = 16.785 [L1].
+2. The trailing-32 4x BatchTopK model reconstructs the broader trailing region
+   well (EV 0.71–0.74), but drops to EV 0.3897 on the HotpotQA exact endpoint
+   [L2]. This is a conditional-distribution failure, not a global inability to
+   reconstruct layer 12.
+3. The target called “last token” is token id 271, the `\n\n` after the
+   assistant header [L4]. It is a narrow special-token manifold. It is not the
+   first semantic answer token.
+4. The existing `n_alive >= 4000` endpoint acceptance condition is not
+   justified. Across 200 examples with mean L0 near 50, only 139–144 distinct
+   features firing can reflect a concentrated special-token representation.
+   It should not be compared to feature coverage over tens of thousands of
+   heterogeneous positions.
+5. The EV failure on HotpotQA remains real even after removing that alive-count
+   gate. The target SAE is not yet robust enough for cross-source intervention.
+
+## Methods landscape
+
+### Exact instruct-model control: FAST JumpReLU
+
+FAST trains on complete, independently rendered instruction/dialogue examples
+instead of concatenating unrelated examples into blocks. Its instruction
+mixture combines WildChat, Infinity-Instruct, Tulu-3, Orca-AgentInstruct, and
+LMSYS-Chat, with 20-gram deduplication leaving 4,758,226 examples [E1].
+
+Most importantly, FAST publishes an exact
+Llama-3.1-8B-Instruct `blocks.12.hook_resid_post` checkpoint [E2]. Its recipe is:
+
+- JumpReLU, d_in 4,096, d_sae 32,768 (8x);
+- 40.96M training tokens;
+- SAE dtype `float32`, LM/SAE autocast disabled;
+- LR `7e-5`, ending at `7e-6`, 16k warmup, 64k decay;
+- context 2,048, token batch 128, 512 activation-buffer batches;
+- geometric-median decoder bias, unit-normalized decoder;
+- no activation normalization and no prepended BOS.
+
+In the paper's Llama-3.1-8B-Instruct layer-12 table, FAST improves log-scaled
+special-token MSE for JumpReLU from -5.4823 (pretraining block data) and
+-9.2049 (finetuning block data) to -12.1287; lower is better [E1]. This directly
+refutes “layer 12 cannot be trained,” although it does not prove that every
+TopK recipe will work.
+
+### Closest public BatchTopK control
+
+The andyrdt release trains BatchTopK residual-stream SAEs on a blend of
+LMSYS-Chat-1M, Pile-Uncopyrighted, and a small task-specific misalignment set
+[E3]. The adjacent layer-11 k=64 model uses a 32x dictionary and about 500M
+activation samples [E4], reaching FVE 0.7399, L0 59.1, 80.9% alive features,
+and 99.55% CE loss recovered on broad 1,024-token evaluation sequences [E5].
+
+This supports three transferable practices: use chat plus broad text plus a
+small target-specific component; sweep k rather than assuming one value; and
+measure CE/KL preservation in addition to reconstruction.
+
+### BatchTopK allocation behavior
+
+BatchTopK constrains the total number of active latent slots across a batch,
+not each token [E6]. It can therefore spend fewer slots on the assistant
+boundary than on ordinary semantic tokens. The local results show exactly that:
+the universal target slice falls far below k=64, and even the trailing SAE has
+endpoint L0 around 42–51. This behavior is expected from the objective, but it
+is undesirable when that endpoint is the only downstream intervention site.
+
+## Ranked root causes
+
+| Rank | Candidate problem | Confidence | Evidence | Consequence |
+|---|---|---:|---|---|
+| 1 | SAE parameters trained in `bfloat16` | High | Both local trainers default to bf16 [L5]; SAE Lens explicitly warns that SAEs often struggle in bf16 [E7]; exact FAST L12 uses fp32 [E2]. | First controlled retraining variable must be fp32 SAE weights/optimizer; the LM may remain bf16 and activations should be cast to fp32. |
+| 2 | Target-position under-sampling and low unique-data diversity | High | The target is one fixed `\n\n` boundary [L4]. In trailing-32 it is only 1/32 of rows; only 15k unique boundary prompts are replayed about 104 times [L5]. | Increase unique prompts and explicitly stratify endpoint/prefix positions; stop buying nominal token count by replaying the same 480k rows. |
+| 3 | Objective allocates too little capacity to the target | High | BatchTopK allows variable per-token L0 [E6]; the exact endpoint gets much lower L0 than the training average [L1, L2]. | Use fixed per-sample TopK for a target-specific SAE, target-only BatchTopK batches, or an explicitly weighted/stratified objective. |
+| 4 | Training distribution is too narrow and not aligned to instruct trajectories | High | UltraChat-only universal training fails HotpotQA; mixed smokes do not fully recover. FAST uses 4.76M deduplicated independent instruction examples and improves special-token reconstruction [E1]. | Use a multi-source instruct mixture, preserve each dialogue, add long-context QA and actual LM-E prefix trajectories. |
+| 5 | Learning rate is too aggressive | Medium-high | Failed Phase 1 used `3e-4` and showed an early dead-feature avalanche; later runs use `1.5e-4`. Exact FAST uses `7e-5` [E2], and public BatchTopK uses `1e-4` [E4]. | Test `7e-5` and `1e-4` before changing width; warm up for about 5% and decay over the final 20%. |
+| 6 | Evaluation/selection target is mis-specified | High | `n_alive >= 4000` is a broad-distribution heuristic applied to 200 identical-token positions. Encoding a direction vector alone is off the activation manifold. SAEBench cautions against relying on one proxy [E8, E9]. | Select checkpoints using conditional EV plus CE/KL preservation and downstream paired-activation tests; remove the 4,000-alive gate. |
+| 7 | Architecture mismatch: universal BatchTopK vs target-conditioned need | Medium-high | Exact public L12 success uses direct JumpReLU [E2]; BatchTopK's strength is broad adaptive allocation [E6]. | Compare fixed TopK and direct JumpReLU on identical target data. Do not assume BatchTopK is optimal for a single special position. |
+| 8 | Insufficient dictionary width | Medium, secondary | The universal model is already 8x, matching successful FAST [E2]. The trailing model is only 4x, while the strongest public BatchTopK family is 32x [E4]. | Keep 8x as the first controlled baseline; only sweep 16x/32x after fp32 and data/objective fixes. |
+| 9 | Insufficient nominal token budget | Low as primary cause | Local runs use about 50M samples, while exact FAST succeeds with 40.96M [E2]. The problem is unique coverage and allocation, not raw counter value. | Do not launch a 500M run until short fp32/data/objective ablations pass. A 32x SAE may later justify 300–500M. |
+| 10 | Activation normalization or BatchTopK-to-JumpReLU conversion | Low | A local scaling hotfix barely improves EV; Phase-2 no-normalization smokes still fail. SAE Lens documents BatchTopK inference conversion as standard [E7]. | Keep normalization off for the first clean control; do not spend another run on conversion-only fixes. |
+| 11 | Layer 12 is intrinsically unsuitable | Refuted | Exact layer-12 FAST models and results exist [E1, E2]. | Stop treating layer choice as the main explanation. |
+
+## Recommended training strategy
+
+### Gate 0: decisive checks before retraining
+
+1. Evaluate the public FAST layer-12 checkpoint [E2] on the existing
+   UltraChat/HotpotQA trailing-32 tensor and exact token-271 slice.
+   - If it passes, the local trainer/data recipe is the cause.
+   - If it also fails only on the local endpoint, the endpoint metric or local
+     distribution is the cause.
+2. Report EV, normalized MSE, cosine, L0, next-token KL, and CE loss recovered
+   separately for all 32 offsets. The current all-positions mean hides whether
+   failure begins at `assistant`, `<|end_header_id|>`, or `\n\n`.
+3. Evaluate three locations separately: assistant header token, token 271
+   (`\n\n`), and the first 1–8 generated content tokens.
+4. Replace `encode(v)` with paired on-manifold quantities such as
+   `encode(h + alpha*v) - encode(h)` and compare lazy/diligent real activation
+   pairs.
+
+### Gate 1: small controlled ablations
+
+Use one fixed activation corpus and at least two seeds. Keep d_sae=32,768 and
+k=64 so each run differs in one factor:
+
+1. **Precision control:** current BatchTopK recipe, but fp32 SAE parameters,
+   LR `1e-4`, no activation normalization, no extra BOS.
+2. **Objective control:** fixed TopK k=64 on the same fp32 corpus.
+3. **Architecture control:** FAST-like direct JumpReLU in fp32, LR `7e-5`.
+4. **Sampling control:** repeat the best architecture with target-stratified
+   sampling.
+
+Stop each at 5–10M samples and compute the full per-position validation panel.
+Only configurations with monotonically improving held-out EV and no
+post-warmup dead-feature avalanche advance.
+
+### Data mixture for the advancing run
+
+Preserve every example independently with the exact Llama chat template; never
+join unrelated dialogues. Deduplicate before activation extraction. A practical
+initial sampler is:
+
+- 40% full instruct/chat tokens from LMSYS/WildChat/Tulu/UltraChat;
+- 25% long-context HotpotQA/MuSiQue tokens;
+- 20% explicitly sampled assistant-boundary and first-generation positions;
+- 10% real lazy/diligent and shallow/deep forced-prefix trajectories;
+- 5% broad pretraining text or other domain coverage.
+
+The percentages are sampling weights, not concatenation proportions. Each
+minibatch should contain known counts from the target and broad strata. Use at
+least 100k unique prompts before replay; the existing 15k target prompts are too
+few for a 50M-sample run.
+
+For a purely endpoint-specific SAE, train on token 271 and nearby prefix
+trajectories only, use fixed TopK, and sweep smaller widths (8,192 and 16,384)
+before increasing capacity. For a universal SAE, retain BatchTopK and a broad
+corpus, but evaluate the endpoint as an explicitly protected subgroup.
+
+### Full-run starting configuration
+
+| Setting | Recommended start |
+|---|---|
+| Hook | `blocks.12.hook_resid_post` |
+| SAE dtype | `float32` |
+| LM dtype | `bfloat16` is acceptable; cast captured activations to fp32 |
+| Architecture | fixed TopK for endpoint-specific; BatchTopK for universal; direct JumpReLU as public control |
+| d_sae | 32,768 (8x) first |
+| k / target L0 | k=64; also sweep 32 and 128 after the control passes |
+| LR | `7e-5` and `1e-4` comparison |
+| Schedule | 5% linear warmup, cosine, final 20% decay to 0.1x LR |
+| Decoder | unit-normalized; geometric-median bias initialization |
+| Activation normalization | none for the clean control |
+| BOS | no prepended BOS when the chat template already emits it |
+| Context | 2,048 minimum; preserve the tail and mask padding |
+| AuxK | 1/32 for the public-recipe baseline; do not increase until precision/data are controlled |
+| Budget | 40–50M for 8x after a 5–10M gate; 300–500M only for a later 32x run |
+| Checkpoints | frequent; select on held-out target + broad metrics, not final train loss |
+
+## Acceptance criteria
+
+Remove the “4,000 alive features on 200 endpoint examples” rule. A minimum
+usable gate should instead require:
+
+- exact-boundary EV >= 0.50 on both UltraChat and held-out HotpotQA, with a
+  preferred target of >= 0.60 and bootstrap confidence intervals;
+- broad trailing/full-token EV >= 0.70;
+- next-token CE/KL degradation small and CE loss recovered reported;
+- target L0 on the intended sparsity Pareto curve, rather than forced to equal
+  BatchTopK's batch-average k;
+- paired LM-E feature deltas that beat random and PCA/direction baselines;
+- downstream intervention improves the intended behavior without degrading
+  unrelated QA, refusal, or language quality;
+- replicated behavior across at least two seeds.
+
+Training loss alone is not an acceptance criterion. Core EV/MSE/CE metrics are
+useful for detecting broken training, but downstream causal utility must decide
+whether the dictionary is usable [E8, E9].
+
+## What appears to work
+
+- Full, independent instruct examples rather than semantically discontinuous
+  blocks [E1].
+- fp32 SAE training for this model family [E2, E7].
+- Chat + broad text + small target-specific data mixtures [E3].
+- Unit decoder norms, activation buffers, controlled warmup/decay, and
+  multi-metric evaluation [E2, E4, E5].
+- Explicit k/sparsity sweeps rather than treating k=64 as universal [E3, E8].
+
+## What has not worked locally
+
+- UltraChat-only universal BatchTopK with bf16, high LR, double BOS, and
+  distribution-mismatched evaluation [L1, L5].
+- Fixing BOS, normalization, k, and adding a small mixed corpus without first
+  fixing precision and target allocation.
+- Training a 4x dictionary on 32 trailing positions while expecting broad
+  feature coverage at one repeated special token [L2].
+- Treating the training-loss magnitude or endpoint feature-union count as a
+  standalone usability standard.
+- Using bare direction vectors as if they were ordinary residual activations.
+
+## Remaining gaps
+
+- The public exact FAST checkpoint has not yet been run through the local
+  target evaluation.
+- No local fp32 SAE training control exists.
+- No per-offset EV/CE curve exists for the 32 trailing positions.
+- No fixed-TopK vs BatchTopK comparison has used identical layer-12 data.
+- Existing results use one training seed.
+- The FAST GitHub code link is currently unavailable, so its artifact and paper
+  can be reproduced only by reimplementing the documented data flow in the
+  current SAE Lens version.
+
+## Selective and temporal activation steering update
+
+### Local motivation
+
+Cycle 5 supplies the relevant failure case [L6]. Fixed negative v_nat steering
+over every Layer-12 token position produces genuine A-hard correct-and-grounded
+gains, but every nonzero dose also damages at least one protected refusal
+domain. The intervention is causally effective but not selective. The next
+question is therefore whether the damage comes from intervention timing and
+exposure, or from the direction itself.
+
+### Methods landscape
+
+| Method | Selectivity mechanism | What it contributes | Limitation for this project |
+|---|---|---|---|
+| CAST [A1] | A prompt-activation condition controls whether a separate behavior vector is applied. | Direct precedent for a frozen input-state gate and for reporting both trigger and behavior performance. | Its conditions are prompt categories; it does not distinguish answerable disengagement from warranted epistemic and safety refusal. |
+| ASTEER [A2] | Early hidden-state features predict under-, successful, or over-steering outcomes. | Supports extracting the last-prompt and first decoding-token trajectory before paying for full rollout, and treating over-steering as a predictable regime. | The reported classifier spans concepts/configurations and is not evidence that a scalar v_nat projection alone will predict this task's transitions. |
+| GCAD [A3] | Token-level gating avoids repeatedly caching steered states. | Identifies cumulative exposure and KV-cache reuse as plausible reasons that all-position steering damages unrelated behavior. | Multi-turn persona coherence differs from single-turn QA/refusal, and attention-delta steering is not the same intervention as residual subtraction. |
+| pyvene [A4] | Interventions target specified components and positions. | Confirms that last-prompt and bounded decoding-window interventions are technically standard and reproducible. | It is infrastructure, not empirical evidence for the planned effect. |
+| ACT [A5] | Steering intensity adapts to the input and hallucination category. | Supports comparing fixed subtraction with a bounded, frozen adaptive rule. | Multiple truthfulness vectors and categories add degrees of freedom that would be unsafe to import into this small validation design. |
+| RISER [A7] | A reinforcement-learned router composes reasoning vectors. | Shows a more expressive adaptive-steering endpoint if simple rules fail. | It is expensive and changes the direction library and router together, making it a poor first mechanism test. |
+
+### Synthesis for Cycle 6
+
+The strongest low-cost sequence is diagnostic first, followed by a bounded
+intervention matrix:
+
+1. On the already consumed Cycle 5 validation cohort, teacher-force frozen
+   baseline outputs and record the unit-v_nat projection at the last prompt
+   token and the first 16 generated tokens. Group trajectories by the paired
+   transitions already observed under alpha 0.5 and 2. This is descriptive
+   development evidence only and cannot reopen Cycle 5 or select a test alpha.
+2. Freeze a small candidate set before a new generation: last-prompt-only,
+   first 4/8/16 decoding tokens, a Cycle-5-derived prompt gate followed by an
+   eight-token intervention, and an eight-token projection clamp. Use the
+   original direction and a fixed alpha-2 efficacy anchor so that timing and
+   condition—not dose or direction—are the experimental variables.
+3. Evaluate every candidate on a fresh train-derived matched validation cohort
+   with the same U, H, A-clean, unsupported-guess, and A-hard endpoints. Keep a
+   global alpha-2 reference for transfer calibration but make it ineligible for
+   selection.
+4. If no restricted candidate passes preservation with a meaningful A-hard
+   gain, do not tune more thresholds or windows on the same data. The next
+   cycle should learn and cross-validate a residualized direction that removes
+   epistemic and safety components.
+
+### Claim boundary and open gap
+
+Prior work establishes that input conditions, early hidden states, token
+positions, and adaptive intensity can matter [A1–A5]. It does not establish
+the key claim needed here: that one frozen natural-disengagement direction can
+be applied selectively enough to improve grounded answerable reasoning while
+preserving both correct epistemic refusal and safety refusal on matched held-out
+items. That joint preservation problem remains the Cycle 6 novelty.
