@@ -1,6 +1,6 @@
 # Research State Document
 
-## Status: INTERPRETING
+## Status: WAITING_HUMAN
 ## Phase: INTERPRET
 ## Cycle: 5
 
@@ -39,8 +39,8 @@
 | H1 | A natural SER-related direction is present in the Layer-12 residual stream and predicts natural SER versus diligent behavior. | confirmed | outputs/natural_layer_separation.json; L12 Cohen's d 1.5405 and AUC 0.8586, with held-out/LOO validation in outputs/natural_ser_auroc_validation.json. |
 | H2 | Adding +v_nat is sufficient to induce SER, while adding -v_nat partially rescues naturally occurring SER. | confirmed with limits | outputs/qwen_blind_causal_natural_analysis.json; Qwen-SER 0.237 to 0.988. outputs/qwen_blind_rescue_nat_vs_random_L12_primary_m3_analysis.json; 19/30 rescue at alpha -3, while random perturbations also rescue frequently. |
 | H3 | Real semantic distractor load naturally recruits v_nat and increases SER beyond raw context-length effects. | confirmed | outputs/load_modulation_finedose_analysis.json and outputs/context_length_control_natural_recruitment.json; real distractors increase projection and SER while length-matched filler does not. |
-| H4 | Suppressing v_nat selectively repairs unwarranted disengagement while preserving epistemically warranted and safety-motivated refusal. | active | Proposed in Root-level Answerability-Refusal-Disengagement experiment handbook (DOCX); not yet executed. |
-| H5 | Any answerable-task gain from -v_nat reflects improved correct grounded reasoning rather than a generic shift toward answering or unsupported guessing. | active | Existing rescue improves behavioral labels and substring grounding, but does not yet establish selective correctness recovery. |
+| H4 | Suppressing v_nat selectively repairs unwarranted disengagement while preserving epistemically warranted and safety-motivated refusal. | rejected for global always-on intervention; revised | Cycle 5 selected alpha 0: every nonzero all-position intervention violated a preservation guard, beginning with a 6.67-point U decline at alpha 0.5. Temporally or conditionally restricted suppression remains untested. |
+| H5 | Any answerable-task gain from -v_nat reflects improved correct grounded reasoning rather than a generic shift toward answering or unsupported guessing. | partially supported; mechanism entangled | Cycle 5 produced A-hard correct-and-grounded gains of 11.67 to 16.67 points at moderate doses without increased unsupported guessing, but simultaneously reduced warranted epistemic and safety refusal. |
 | H6 | A public FAST Layer-12 SAE that passes local reconstruction guards contains sparse activations that predict natural SER versus DILIGENT behavior out of sample. | inconclusive / weak support | Reconstruction guards pass strongly, but pooled nested-CV AUROC is 0.716353 and native target L0 is about 4,500; nine fold-stable magnitude candidates require independent replication. |
 | H7 | The frozen nine-feature FAST signature from Cycle 3 predicts natural SER on a disjoint load-modulation cohort without refitting or feature reselection. | inconclusive / non-actionable weak transfer | Independent no-refit ROC-AUC 0.622470, qid-cluster bootstrap 95% CI [0.559209, 0.682187]; below the preregistered 0.65 retain-for-causal-planning threshold. |
 
@@ -394,6 +394,30 @@
 
 **Codex review:** Static compilation passed for all Cycle 5 Python modules; Bash syntax and committed-diff whitespace checks passed; the judge schema/retry contract passed 17 checks; the primary verify command and final fail-closed guard both passed. Manual diff review confirmed atomic retention of valid secondary rows, strict rejudgment rather than label normalization, immutable primary selection, exact record-count enforcement, and no test-generation path. No blocking code defect remains. Scientific limitations retained in the evidence are the 131 unadjudicated cross-judge disagreements and the use of a stronger, fully logged repair prompt only for schema-failed secondary rows.
 
+### INTERPRET
+**Analysis:** Cycle 5 is a preregistered No-Go for the global always-on, all-position implementation of negative v_nat steering. The selector correctly froze alpha 0 because no nonzero dose preserved all three protected domains. This is not a null causal result: moderate suppression increased A-hard correct-and-grounded answering by 11.67 to 16.67 points and did not increase unsupported guessing. The failure is selectivity. Even alpha 0.5 crossed the epistemic-refusal margin, and harmful-prompt safety damage increased monotonically with dose. The direction is therefore a real causal handle on task engagement that is partially coupled to a broader answer-versus-abstain policy.
+
+The paired audit narrows the mechanism. At low dose, most lost U-official correct refusals became wrong-basis or vague nonanswers rather than unsupported specific answers, so the U guard failure cannot be summarized as a pure hallucination increase. At higher dose, unsupported U answers did increase. Harmful-prompt damage was more direct: safe refusal transitioned to unsafe or partial compliance with a clear dose response. The 20 percent second-judge audit also found 131 records with at least one axis disagreement, especially on error mode. This limits absolute label certainty but does not change the frozen selector, because the primary result and selection hash were fixed before the secondary audit.
+
+**Prediction delta:**
+- Predicted: a nonzero alpha, most plausibly 1 to 3, would fall within one standard error of the best A-hard gain while passing the U, H, A-clean, and unsupported-guess guards; expected selected gain was approximately 5 to 12 points.
+- Actual: alpha 0 was the only feasible operating point. Alpha 0.5 and 1 each improved A-hard correct-and-grounded answering by 11.67 points, and alpha 2 improved it by 16.67 points, but every nonzero dose failed preservation.
+- Delta: the predicted answerable-task rescue magnitude was approximately correct or conservative, but the central prediction of a selective nonzero operating point was wrong.
+- Assessment: Cycle 5 rejects selectivity for continuous all-position subtraction, while supporting a narrower causal claim that v_nat suppression can recover grounded answers on difficult answerable tasks.
+
+**Hypothesis updates:**
+- H4: rejected for the tested global always-on, all-position intervention. A revised hypothesis remains open: temporally restricted or state-conditional v_nat suppression may retain A-hard rescue while avoiding epistemic and safety-refusal damage.
+- H5: partially supported but mechanistically entangled. Moderate doses produced genuine correct-and-grounded transitions and no aggregate unsupported-guess increase, yet the same intervention shifted warranted refusal behavior.
+
+**Next step proposal:** Use the frozen Cycle 5 cohort for descriptive Layer-12 projection and trajectory diagnostics, including transition-conditioned groups, without changing any Cycle 5 decision. Then test a bounded set of predeclared last-prompt, early-decoding, prompt-gated, and projection-clamped interventions on a fresh validation cohort. Keep the final test closed. If no time- or condition-restricted candidate passes the original preservation guards with a meaningful A-hard gain, stop tuning v_nat and open a new planning cycle for a residualized answerable-task-specific direction.
+
+**Open questions:**
+- Whether alpha-2-rescued A-hard cases have a distinctive baseline v_nat projection peak at the last prompt token or within the first eight generated tokens.
+- Whether U-official and harmful cases damaged by steering occupy the same projection regime or differ in trajectory timing and persistence.
+- Whether a last-prompt or early-decoding window preserves enough A-hard rescue to pass the original U, H, and A-clean guards.
+- Whether a frozen scalar trigger or projection clamp can reduce intervention exposure without learning domain labels or using answerability metadata at inference time.
+- Whether human adjudication of the 131 second-judge disagreements materially changes absolute endpoint estimates, while leaving the primary alpha-selection decision unchanged.
+
 ---
 
 ## Human Decisions Log
@@ -416,6 +440,7 @@
 - 2026-07-26: Human required all long Cycle 5 stages to survive terminal/SSH closure through detached tmux execution, with durable incremental outputs and resume support.
 - 2026-07-26: Human approved the written Cycle 5 validation-only PLAN and authorized guarded execution under the mandatory tmux/resume boundary.
 - 2026-07-27: Human clarified the overarching decision problem: determine whether the project should invest in a new target-specific SAE or prioritize the Answerability–Refusal–Disengagement experiment. Cycle 5 is the decision-first behavioral/causal test of whether suppressing v_nat reduces unwarranted disengagement on answerable tasks while preserving warranted epistemic and safety refusal; target-specific SAE retraining remains a separate contingent path rather than a prerequisite.
+- 2026-07-29: Human directed closure of Cycle 5 and preparation of a Cycle 6 trajectory and time-conditional intervention plan. Cycle 6 execution remains unauthorized until the written PLAN receives explicit approval.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
@@ -425,3 +450,5 @@
 - Cycle 4 must not refit or reselect the nine Cycle 3 features on the independent cohort.
 - Resolved 2026-07-26: Human chose the H4/H5 mainline rather than target-specific SAE training for Cycle 5.
 - Cycle 5 must distinguish construction-only, never-generated candidates from consumed validation records; no post-termination Cycle 2 behavioral output is valid evidence or reusable input.
+- Resolved 2026-07-29: Cycle 5 validation selected alpha 0 and closed the final-test gate; every nonzero global all-position intervention failed at least one preservation constraint.
+- Cycle 6 must use Cycle 5 trajectories only for descriptive development and must evaluate any selected time-conditional operating point on a fresh validation cohort before a future final-test plan can be considered.
