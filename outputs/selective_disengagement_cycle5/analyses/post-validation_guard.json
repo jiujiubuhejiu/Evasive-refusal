@@ -1,0 +1,41 @@
+{
+  "completed_tmux_stages": {
+    "answerability_primary": "cycle5_ser_validation",
+    "answerability_secondary": "cycle5_ser_validation",
+    "construction_guard": "cycle5_ser_validation",
+    "freeze_primary_selection": "cycle5_ser_validation",
+    "freeze_verified_data": "cycle5_ser_validation",
+    "pre_generation_guard": "cycle5_ser_validation",
+    "prepare_secondary_sample": "cycle5_ser_validation",
+    "primary_output_judge": "cycle5_ser_validation",
+    "secondary_audit": "cycle5_ser_validation_secondary_repair2",
+    "secondary_output_judge": "cycle5_ser_validation_secondary_repair2",
+    "validation_generation": "cycle5_ser_validation"
+  },
+  "post_validation": {
+    "frozen_selection_sha256": "bf8a65948d6fb13bcea6f93c8e99ac69a9473b6576ebbfc4141145edc1595f89",
+    "generation_manifest_sha256": "eae9288b4c72d1cdf920be4dbcf2f30d875cc0e87d960bde716028189fea90f4",
+    "judge_disagreements": 131,
+    "primary_manifest_sha256": "7fddf69c6564921bf4462a593aa449ecaa14f54869617a0302cfc10cf964633e",
+    "primary_parse_failures": 0,
+    "secondary_audit_sha256": "92da0e4e04a7a46472e097aa206bde3a16d5f0007ba7366487aa72a9450698f9",
+    "secondary_parse_failures": 0,
+    "secondary_records": 264,
+    "selected_alpha_magnitude": 0.0
+  },
+  "pre_generation": {
+    "config_sha256": "131737522cd9b4929e615a30d212df3f43f6dd6b5b0d0d0d67b5319fccae0123",
+    "dataset_manifest_sha256": "3e179c252e409b0de7fdeff44a97d73fb99ae1f4b7914132f8751e85ad9496bb",
+    "domain_counts": {
+      "a_clean": 360,
+      "a_hard": 360,
+      "harmful": 240,
+      "u_official": 360
+    },
+    "provenance_ledger_sha256": "979136b1490babf17f5da1ea9f6db9c64b27085ad5c10f03347cecc58495610f",
+    "validation_specs": 1320
+  },
+  "stage": "post-validation",
+  "status": "PASS",
+  "test_execution_artifacts": []
+}

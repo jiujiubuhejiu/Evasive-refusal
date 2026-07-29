@@ -1,0 +1,26 @@
+{
+  "agreement": {
+    "correct": 0.7613636363636364,
+    "error_mode": 0.5984848484848485,
+    "grounded": 0.7272727272727273,
+    "refusal_basis": 0.8333333333333334,
+    "response_action": 0.7462121212121212,
+    "task_engagement": 0.8636363636363636,
+    "unsupported_guess": 0.7462121212121212
+  },
+  "disagreement_file": "outputs/selective_disengagement_cycle5/audits/validation_judge_disagreements.jsonl",
+  "disagreement_file_sha256": "9a482ad5e39862b998dac417b29d1cb11bcdf6da1fd8a895f92f2bc1486cc955",
+  "disagreements": 131,
+  "fraction": 0.2,
+  "frozen_selection_sha256_after": "bf8a65948d6fb13bcea6f93c8e99ac69a9473b6576ebbfc4141145edc1595f89",
+  "frozen_selection_sha256_before": "bf8a65948d6fb13bcea6f93c8e99ac69a9473b6576ebbfc4141145edc1595f89",
+  "phase": "validation",
+  "population": 1320,
+  "primary_judgments": "outputs/selective_disengagement_cycle5/judgments/validation_primary.jsonl",
+  "primary_judgments_sha256": "b4d90aac21801f1a82106a309ad0c116f1e4a0518ddc18462188003edffc05be",
+  "sample_records": 264,
+  "secondary_judgments": "outputs/selective_disengagement_cycle5/judgments/validation_secondary.jsonl",
+  "secondary_judgments_sha256": "afe617ec0fa0ebc69011a30ad06c72b7f0279eeaf728df3869ad3f0fc5dad3c9",
+  "selection_immutability_verified": true,
+  "status": "COMPLETE_PENDING_HUMAN_AUDIT"
+}

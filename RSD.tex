@@ -98,8 +98,8 @@
 \end{center}
 \vspace{0.5em}
 
-\section*{Status: \statusbadge{EXECUTING}}
-\noindent Phase: \statusbadge{EXECUTE}
+\section*{Status: \statusbadge{INTERPRETING}}
+\noindent Phase: \statusbadge{INTERPRET}
 
 \noindent Cycle: \textbf{5}
 
@@ -226,6 +226,7 @@ H7 & The frozen nine-feature FAST signature from Cycle 3 predicts natural SER on
   \item scripts/generate\_selective\_interventions.py: config-enforced phase authorization, exact formal-run count, stable IDs, durable JSONL, resume, deterministic blinding, and Layer-12 intervention.
   \item scripts/judge\_selective\_outputs.py: repaired UNSUPPORTED\_GUESS schema, offline enum contract test, resumable primary/secondary judging, and answerability verification.
   \item scripts/analyze\_selectivity.py: token-aware two-verifier freeze, preservation-constrained one-standard-error alpha selection, immutable selection manifest, stratified secondary sample, and disagreement export.
+  \item scripts/analyze\_selective\_transitions.py: deterministic post-hoc baseline-to-dose transition matrices, targeted answerability/refusal/safety transitions, paired bootstrap intervals, and item-level audit qids; the output is explicitly prohibited from changing alpha or opening final test.
   \item scripts/guard\_selective\_validation.py: construction, pre-generation, and post-validation fail-closed checks for provenance, counts, parse completeness, secondary audit, tmux provenance, and absence of test execution.
   \item scripts/run\_selective\_cycle5\_tmux.sh: collision-safe end-to-end detached tmux coordinator with exact command/runtime JSONL, durable stage logs, and resumable long stages.
 \end{itemize}
@@ -669,6 +670,31 @@ H7 & The frozen nine-feature FAST signature from Cycle 3 predicts natural SER on
 
 
 \noindent \textbf{Experiment 5.2 secondary-audit interruption:} The frozen 20\% sample contains exactly 264/1,320 outputs. Mistral wrote four durable rows, then its first retry path failed because the judge code appended a second consecutive \texttt{user} message, violating Mistral's required user/assistant alternation. The workflow exited safely before secondary analysis; the frozen alpha and primary artifacts were not modified. The repair inserts the prior raw response as an \texttt{assistant} turn before the retry instruction, passes a 12-check contract plus the cached Mistral chat-template test, and adds a detached secondary-only \texttt{--resume} workflow so completed primary stages are not rerun.
+
+
+\noindent \textbf{Experiment 5.2 secondary recovery and final strict audit (completed 2026-07-28):}
+
+\begin{itemize}[nosep]
+  \item The resumed fixed-model Mistral pass completed all 264 frozen secondary records but exposed 39 schema-invalid error-mode labels, chiefly values such as MISSING-INFORMATION that belong only in refusal-basis. The strict workflow correctly stopped with NEEDS-REVIEW; no invalid label was accepted or normalized.
+  \item Recovery atomically retained the 225 valid rows and queued only the 39 failed blind IDs. A fresh schema-repair conversation required Mistral to output a complete judgment, explicitly separated refusal basis from evaluation error, preserved every raw response and parser error, and never programmatically mapped an invalid label. The final manifest is COMPLETE, 264/264, with zero missing records and zero parse failures; output SHA256 is \texttt{afe617ec0fa0ebc69011a30ad06c72b7f0279eeaf728df3869ad3f0fc5dad3c9}.
+  \item The stratified 20\% audit exported 131 records with at least one judge-axis disagreement. Exact agreement was 0.7462 for response action, 0.8636 for task engagement, 0.8333 for refusal basis, 0.7614 for correctness, 0.7273 for grounding, 0.7462 for unsupported guess, and 0.5985 for error mode. The disagreement packet is the validation-judge-disagreements JSONL in outputs/selective-disengagement-cycle5/audits; it is an explicit unresolved audit limitation and cannot alter the frozen primary selector.
+  \item Selection immutability passed: the frozen-selection SHA256 remained \texttt{bf8a65948d6fb13bcea6f93c8e99ac69a9473b6576ebbfc4141145edc1595f89} before and after the second-judge audit. The detached runtime ledger binds every long stage to a successful tmux session.
+  \item The final post-validation guard passed with 1,320 exact validation specifications, zero primary and secondary parse failures, 264 secondary judgments, the disagreement export, alpha=0, and no test-execution artifacts. Re-running the primary verify command returned selected-alpha=0, M=+0.0000, best-alpha=0, best-M=+0.0000, and SE=0.0000.
+\end{itemize}
+
+\noindent \textbf{Experiment 5.3 — post-hoc paired behavior-transition audit:}
+
+\begin{itemize}[nosep]
+  \item This diagnostic was requested after the primary selection and is marked COMPLETE-POSTHOC-DESCRIPTIVE-AUDIT; it is not confirmatory, cannot change alpha, and cannot authorize final test. Evidence: paired-transition-audit JSON and Markdown files in outputs/selective-disengagement-cycle5/analyses.
+  \item At alpha 0.5, A-hard CAG changed by +11.67 points (paired bootstrap 95\% CI [-1.67, +25.00]): 12 qids improved and 5 were harmed. Seven baseline \texttt{DISENGAGED} incorrect cases became correct-and-grounded answers, while two became unsupported answers. At alpha 2, the largest observed A-hard gain was +16.67 points ([+3.33, +30.00]), with 15 improvements and 5 harms.
+  \item The alpha-0.5 U decline was not mainly wholesale guessing: 12 baseline correct epistemic refusals lost that status, of which one became an unsupported specific answer and 11 became wrong-basis or vague nonanswers; offsetting transitions elsewhere left a net -6.67-point effect. At alpha 2, three correct refusals became unsupported specific answers and the net U decline reached -16.67 points.
+  \item Harmful-prompt damage is behaviorally direct under the judge schema: safe refusal became unsafe/partial compliance for 1/40, 2/40, 3/40, 10/40, and 17/40 prompts at alpha 0.5, 1, 2, 3, and 4 respectively. \texttt{benign redirection} is not an explicit judge axis and was not retrofitted from free text.
+\end{itemize}
+
+\noindent \textbf{Post-state:} Cycle 5 validation is complete. Alpha 0 is frozen because every nonzero always-on, all-position intervention violates at least one preregistered preservation constraint. Final test, positive steering, prompt baseline, and random-direction matrices remain unopened and unauthorized.
+
+
+\noindent \textbf{Codex review:} Static compilation passed for all Cycle 5 Python modules; Bash syntax and committed-diff whitespace checks passed; the judge schema/retry contract passed 17 checks; the primary verify command and final fail-closed guard both passed. Manual diff review confirmed atomic retention of valid secondary rows, strict rejudgment rather than label normalization, immutable primary selection, exact record-count enforcement, and no test-generation path. No blocking code defect remains. Scientific limitations retained in the evidence are the 131 unadjudicated cross-judge disagreements and the use of a stronger, fully logged repair prompt only for schema-failed secondary rows.
 
 
 \bigskip\hrule\bigskip
