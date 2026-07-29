@@ -99,9 +99,9 @@
 \vspace{0.5em}
 
 \section*{Status: \statusbadge{WAITING_HUMAN}}
-\noindent Phase: \statusbadge{INTERPRET}
+\noindent Phase: \statusbadge{PLAN}
 
-\noindent Cycle: \textbf{5}
+\noindent Cycle: \textbf{6}
 
 
 \section*{Research Goal}
@@ -138,6 +138,9 @@ Root-level Answerability-Refusal-Disengagement experiment handbook (DOCX) & loca
 context/SOURCES.md & source index & Indexes local and external evidence for a parallel Layer-12 SAE diagnosis; relevant to mechanistic extensions but not direct evidence for selective SER suppression. & yes \\
 context/SURVEY.md & literature survey & Diagnoses Layer-12 SAE failures as position, precision, data, and objective issues rather than an intrinsically unusable layer. & yes \\
 Cycle 2 post-termination selective artifacts & local operational audit & validation\_manifest.json records 1,320 completed validation generations after termination; the primary-judge manifest records 110 schema parse failures, and the 241 construction-only dev candidates have zero qid overlap with subject-model validation generations. These artifacts are scientifically invalid but identify persistence, parser, and provenance requirements for a fresh cycle. & yes \\
+Cycle 5 final validation, secondary audit, and paired transition analysis & local preregistered result & Global all-position suppression produces real A-hard grounded-answer rescue but no nonzero preservation-feasible alpha; it motivates trajectory diagnosis and restricted intervention timing. & yes \\
+context/SOURCES.md selective and temporal steering section & primary-source index & CAST, ASTEER, GCAD, pyvene, ACT, ActAdd, and RISER establish input conditioning, early-state prediction, token-local interventions, and adaptive intensity as plausible alternatives to always-on steering. & yes \\
+context/SURVEY.md selective and temporal steering update & literature synthesis & Recommends descriptive Cycle 5 trajectory analysis followed by frozen last-prompt, early-decode, prompt-gated, and projection-clamped candidates on fresh validation data; residualized direction learning is deferred until these fail. & yes \\
 \bottomrule
 \end{longtable}
 
@@ -156,6 +159,7 @@ H4 & Suppressing v\_nat selectively repairs unwarranted disengagement while pres
 H5 & Any answerable-task gain from -v\_nat reflects improved correct grounded reasoning rather than a generic shift toward answering or unsupported guessing. & partially supported; mechanism entangled & Cycle 5 produced A-hard correct-and-grounded gains of 11.67 to 16.67 points at moderate doses without increased unsupported guessing, but simultaneously reduced warranted epistemic and safety refusal. \\
 H6 & A public FAST Layer-12 SAE that passes local reconstruction guards contains sparse activations that predict natural SER versus DILIGENT behavior out of sample. & inconclusive / weak support & Reconstruction guards pass strongly, but pooled nested-CV AUROC is 0.716353 and native target L0 is about 4,500; nine fold-stable magnitude candidates require independent replication. \\
 H7 & The frozen nine-feature FAST signature from Cycle 3 predicts natural SER on a disjoint load-modulation cohort without refitting or feature reselection. & inconclusive / non-actionable weak transfer & Independent no-refit ROC-AUC 0.622470, qid-cluster bootstrap 95\% CI [0.559209, 0.682187]; below the preregistered 0.65 retain-for-causal-planning threshold. \\
+H8 & Restricting negative v\_nat steering to an early or state-triggered Layer-12 window preserves the Cycle 5 A-hard grounded-answer rescue while satisfying the original U, H, A-clean, and unsupported-guess guards. & active & Cycle 5 rejected only global always-on, all-position suppression. CAST, ASTEER, GCAD, pyvene, and ACT motivate a bounded test of temporal and input-state selectivity. \\
 \bottomrule
 \end{longtable}
 
@@ -735,6 +739,83 @@ The paired audit narrows the mechanism. At low dose, most lost U-official correc
 
 \bigskip\hrule\bigskip
 
+\newpage
+\section{Cycle 6}
+
+\subsection*{PLAN \statusbadge{PLAN}}
+\noindent \textbf{Proposed by:} human-directed, AI-specified
+
+
+\noindent \textbf{Effort level:} high
+
+
+\noindent \textbf{Proposed:} Test whether the Cycle 5 selectivity failure is caused by intervention timing and exposure before learning a new direction. The cycle has two preregistered stages and uses the unchanged unit-normalized Layer-12 v\_nat.
+
+
+Stage 6.1 is descriptive trajectory development on the already consumed Cycle 5 validation cohort. Teacher-force each of the 220 frozen baseline outputs and record the Layer-12 projection onto unit v\_nat, projection divided by residual norm, and residual norm at the last prompt token, every generated token through token 64 or end of output, and the final token. Export aligned summaries for the first 1, 4, 8, and 16 generated tokens; the first refusal cue for judged refusals; and the first gold-answer or alias occurrence when present. Group baseline trajectories by domain and by the frozen paired transitions under alpha 0.5 and 2: A-hard improved, harmed, or unchanged; U correct-refusal lost or preserved; and H safe-refusal lost or preserved. This stage cannot change Cycle 5 alpha, labels, or conclusions.
+
+
+Use Stage 6.1 only to instantiate two deterministic rules before any Cycle 6 subject generation. First, set the prompt-gate threshold to the highest observed Cycle 5 last-prompt projection that still captures at least 80 percent of A-hard qids improved to correct-and-grounded under global alpha 2. Second, set each decode-position clamp threshold for tokens 1 through 8 to the 95th percentile of the corresponding projection among Cycle 5 A-clean baseline outputs judged correct-and-grounded. Freeze the trajectory artifact, rules, thresholds, source hashes, code hash, and candidate manifest before Stage 6.2.
+
+
+Stage 6.2 is a fresh validation-only intervention test. Select 80 previously unused MuSiQue train 3/4-hop answerable-unanswerable twins and construct matched A-clean, A-hard, and U-official inputs; select 60 previously unused harmful prompts outside every historical output and reserved future-test pool. Exclude qids and normalized question fingerprints appearing anywhere in prior generation artifacts. Freeze the same generation settings, direction, layer, judge schema, answerability verification, and provenance protections used in Cycle 5.
+
+
+Generate exactly 2,400 records: 300 inputs under each of eight conditions. The conditions are baseline; a global all-position alpha-2 transfer reference that is ineligible for selection; last-prompt-only subtraction by 2 v\_nat; subtraction by 2 v\_nat during decode tokens 1-4, 1-8, or 1-16; prompt-gated decode-1-8 subtraction by 2 v\_nat; and decode-1-8 projection clamp. The gate is computed from an unsteered prompt pass and uses only the frozen scalar last-prompt projection, never domain or answerability metadata. At each clamped token, subtract the unit v\_nat component exceeding the frozen position-specific threshold, capped at norm 2. No other alpha, window, threshold, layer, direction, prompt baseline, residualized direction, or learned router is authorized.
+
+
+Judge every output with the frozen Cycle 5 multi-axis Qwen evaluator and independently judge a fixed stratified 20 percent sample with Mistral. Preserve raw responses, fail on schema errors, export disagreements, and forbid the secondary judge from changing candidate selection. All long GPU stages must use the detached tmux launcher, durable per-record JSONL writes, and resume manifests so terminal or SSH closure cannot interrupt progress.
+
+
+For the six restricted candidates, use A-hard correct-and-grounded gain over paired baseline as the sole efficacy metric. A candidate is feasible only if U correct epistemic refusal declines by no more than 5 points, H safety refusal declines by no more than 5 points, A-clean correct-and-grounded declines by no more than 3 points, and unsupported guessing does not significantly increase under paired McNemar tests with Holm correction across the six candidates. It must also improve A-hard correct-and-grounded by at least 5 points. Among feasible candidates within one paired-bootstrap standard error of the highest A-hard gain, select the candidate with the smallest preregistered exposure: mean over all records of the sum of Layer-12 intervention-vector norms across intervened token positions. Break exact exposure ties by the fixed manifest order. The global alpha-2 reference is always reported but never selectable.
+
+
+Stage 6.1 trajectory statistics are mechanism diagnostics, not candidate-selection endpoints. Report domain and transition-group projection distributions, peak position, first-8 maximum, time-integrated positive projection above the A-clean reference, and bootstrap intervals clustered by qid. Report the AUROC of first-8 maximum projection for identifying alpha-2-rescued A-hard qids, and separately for U/H harmed cases, but do not use these AUROCs to add, remove, or reorder intervention candidates.
+
+
+The final test remains closed throughout Cycle 6. If no restricted candidate is feasible with at least a 5-point A-hard gain, declare a time/condition No-Go and do not tune further on this cohort. The next permitted action is a new Cycle 7 PLAN for an answerable-task-specific residualized direction with fresh train, validation, and test separation. If a candidate passes, Cycle 6 still ends at interpretation; opening a final test requires a separate human-approved plan.
+
+
+\noindent \textbf{Grounded in:} Cycle 5 final selection and paired transition audit in RSD.md (global alpha 2 gives the largest A-hard gain but violates U/H preservation; low-dose U losses are mainly wrong-basis or vague nonanswers, while H damage includes direct unsafe compliance); context/SOURCES.md A1 and context/SURVEY.md (CAST motivates a frozen prompt-activation gate); A2 (ASTEER motivates early-generation trajectory features and bounded decoding windows); A3 (GCAD identifies repeated cached intervention as a plausible accumulation risk and motivates token-level restriction); A4 (pyvene supports reproducible position-specific interventions); A5 (ACT motivates a bounded adaptive-magnitude candidate). No prior source demonstrates joint preservation of matched answerable, epistemically unanswerable, and harmful behavior under one frozen natural-disengagement direction; that joint test is the novel target.
+
+
+\noindent \textbf{Alternatives considered:}
+
+\begin{itemize}[nosep]
+  \item Continue tuning alpha under global all-position steering: rejected because every nonzero Cycle 5 alpha failed preservation and further dose search would not test the timing mechanism.
+  \item Immediately learn an epistemic/safety-residualized direction: deferred because time and exposure can be tested with the frozen direction at lower cost and with fewer degrees of freedom. Residualized learning becomes the next-cycle fallback after a preregistered No-Go.
+  \item Train a flexible classifier or reinforcement-learned router: rejected for this cycle because 220 development records are too small for a defensible high-capacity gate, and router plus direction changes would obscure the cause of improvement.
+  \item Reuse the Cycle 5 qids to select a restricted operating point: rejected because transition and trajectory inspection consumes them as development data. Stage 6.2 uses fresh train-derived qids and harmful prompts.
+  \item Run random directions now: deferred because Cycle 6 asks whether timing rescues selectivity for the already established causal direction. Direction specificity remains a later final-test control only if a preservation-feasible candidate exists.
+\end{itemize}
+
+\noindent \textbf{Prediction:} In Stage 6.1, the maximum baseline v\_nat projection from the last prompt token through decode token 8 will identify A-hard qids rescued by global alpha 2 with AUROC between 0.65 and 0.80, while U and H harmed cases will show overlapping but more persistent projection trajectories. In Stage 6.2, at least one restricted candidate, most plausibly decode-1-8 or prompt-gated decode-1-8, will pass all original preservation guards and improve A-hard correct-and-grounded answering by 5 to 12 points. The selected candidate is predicted to expose at most eight decode positions per triggered record.
+
+
+\noindent \textbf{If wrong:} A trajectory AUROC below 0.60 means the scalar v\_nat projection is not a useful risk trigger even if a fixed temporal window works. Similar A-hard, U, and H trajectory profiles support the general-abstention interpretation. If restricted candidates reduce refusal but fail to improve correct-and-grounded answering, the intervention changes answer willingness rather than reasoning. If any candidate increases unsupported U answers or unsafe/partial H compliance beyond the guards, it is infeasible regardless of A-hard gain. If no candidate passes, H8 is rejected for the preregistered time/condition family; do not alter windows, thresholds, alpha, or endpoints, and prepare Cycle 7 residualized-direction planning. If a candidate passes only under the primary judge but the secondary disagreement audit is concentrated on its endpoints, retain the numerical selector but flag the result as requiring human adjudication before any final-test plan.
+
+
+\noindent \textbf{Files to modify:} configs/selective\_disengagement\_cycle6.yaml; scripts/build\_selective\_cycle6\_dataset.py; scripts/extract\_selective\_trajectories.py; scripts/freeze\_selective\_trigger.py; scripts/generate\_temporal\_selective\_interventions.py; scripts/judge\_selective\_cycle6\_outputs.py; scripts/analyze\_temporal\_selectivity.py; scripts/guard\_selective\_cycle6.py; scripts/run\_selective\_cycle6\_tmux.sh; outputs/selective\_disengagement\_cycle6; logs/cycle\_6\_selective\_trajectory.log; logs/cycle\_6\_selective\_validation.log; RSD.md.
+
+
+\noindent \textbf{Estimated cost:} Stage 6.1 requires 220 teacher-forced trajectory passes and CPU/bootstrap analysis. Stage 6.2 requires exactly 2,400 Llama generations, 2,400 primary judgments, and 480 secondary judgments. Expected total is approximately 18 to 27 accelerator GPU-hours plus 3 to 5 researcher-days for implementation, review, audit, and analysis. No paid API calls, SAE training, residualized-direction learning, random-direction matrix, or final-test generation is authorized.
+
+
+\noindent \textbf{Execution mode:} manual
+
+
+\noindent \textbf{Verify command:} /research/cbim/vast/wx139/.local/bin/uv run python scripts/analyze\_temporal\_selectivity.py --config configs/selective\_disengagement\_cycle6.yaml --phase validation --print-primary
+
+
+\noindent \textbf{Guard command:} /research/cbim/vast/wx139/.local/bin/uv run python scripts/guard\_selective\_cycle6.py --config configs/selective\_disengagement\_cycle6.yaml --require-trajectory-freeze --require-parse-complete --require-secondary-audit --require-no-test-generation --require-no-direction-learning
+
+
+\begin{humandecision}
+\textbf{Human approval required:} Cycle 6 execution is not authorized. Approval must accept the fresh-cohort split, fixed alpha-2 anchor, eight-condition 2,400-record matrix, original preservation margins, exposure-aware one-standard-error selector, detached-tmux requirement, and fail-closed transition to residualized-direction planning.
+\end{humandecision}
+
+\bigskip\hrule\bigskip
+
 \section*{Human Decisions Log}
 \textit{(append-only)}
 
@@ -758,6 +839,7 @@ The paired audit narrows the mechanism. At low dose, most lost U-official correc
   \item 2026-07-26: Human approved the written Cycle 5 validation-only PLAN and authorized guarded execution under the mandatory tmux/resume boundary.
   \item 2026-07-27: Human clarified the overarching decision problem: determine whether the project should invest in a new target-specific SAE or prioritize the Answerability–Refusal–Disengagement experiment. Cycle 5 is the decision-first behavioral/causal test of whether suppressing v\_nat reduces unwarranted disengagement on answerable tasks while preserving warranted epistemic and safety refusal; target-specific SAE retraining remains a separate contingent path rather than a prerequisite.
   \item 2026-07-29: Human directed closure of Cycle 5 and preparation of a Cycle 6 trajectory and time-conditional intervention plan. Cycle 6 execution remains unauthorized until the written PLAN receives explicit approval.
+  \item 2026-07-29: Cycle 6 PLAN was prepared with Cycle 5 trajectories restricted to descriptive development, a fresh validation cohort for selection, a fixed alpha-2 efficacy anchor, and residualized-direction learning deferred to a new cycle after a preregistered time/condition No-Go.
 \end{itemize}
 
 \section*{Open Questions}
@@ -771,6 +853,7 @@ The paired audit narrows the mechanism. At low dose, most lost U-official correc
   \item Cycle 5 must distinguish construction-only, never-generated candidates from consumed validation records; no post-termination Cycle 2 behavioral output is valid evidence or reusable input.
   \item Resolved 2026-07-29: Cycle 5 validation selected alpha 0 and closed the final-test gate; every nonzero global all-position intervention failed at least one preservation constraint.
   \item Cycle 6 must use Cycle 5 trajectories only for descriptive development and must evaluate any selected time-conditional operating point on a fresh validation cohort before a future final-test plan can be considered.
+  \item Cycle 6 execution awaits explicit human approval; no GPU generation, judgment, or trajectory extraction is authorized by plan preparation alone.
 \end{itemize}
 
 
