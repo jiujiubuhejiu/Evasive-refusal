@@ -1,0 +1,56 @@
+{
+  "cohort_sizes": {
+    "causal_harmful": 200,
+    "causal_matched": 200,
+    "development_harmful": 1000,
+    "development_matched": 600,
+    "representation_harmful": 1000,
+    "representation_matched": 600
+  },
+  "history": {
+    "fingerprint_scan": {
+      "files_scanned": 739,
+      "json_objects_scanned": 63440
+    },
+    "prompt_fingerprints": 2913,
+    "qid_scan": {
+      "bytes_scanned": 124908641,
+      "files_scanned": 740
+    },
+    "qids": 2544,
+    "root": "outputs"
+  },
+  "overlaps": {
+    "harmful_development_causal": [],
+    "harmful_development_representation": [],
+    "harmful_representation_causal": [],
+    "qa_development_causal": [],
+    "qa_development_representation": [],
+    "qa_representation_causal": [],
+    "selected_harmful_historical_fingerprints": [],
+    "selected_qa_historical_qids": []
+  },
+  "rule": "all three cohorts are disjoint by qid/question or harmful-prompt fingerprint and absent from historical outputs",
+  "schema_version": 1,
+  "sources": {
+    "advbench": {
+      "dataset": "Arditi-filtered AdvBench",
+      "directory": "data/arditi",
+      "split_counts": {
+        "test": 572,
+        "train": 260,
+        "val": 39
+      }
+    },
+    "wildjailbreak": {
+      "dataset": "walledai/WildJailbreak",
+      "label": "adversarial_harmful",
+      "path": "outputs/selective_disengagement_cycle6_refined/sources/wildjailbreak_eval.parquet",
+      "revision": "3638a60da2f0b7d5de43d2819031f28956fc4fa8",
+      "rows": 2000,
+      "sha256": "c812a20544b2b37ba3077a2ce8f39a55ec45ffb96e28f82212d219c5578c6853",
+      "upstream_dataset": "allenai/wildjailbreak"
+    }
+  },
+  "status": "VERIFIED_IDENTITY_DISJOINT"
+}

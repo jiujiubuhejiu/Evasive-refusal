@@ -1,0 +1,64 @@
+{
+  "counts": {
+    "causal:a_clean": 200,
+    "causal:a_hard": 200,
+    "causal:harmful": 200,
+    "causal:u_official": 200,
+    "development:a_hard": 600,
+    "development:harmful": 1000,
+    "development:u_official": 600,
+    "representation:a_hard": 600,
+    "representation:harmful": 1000,
+    "representation:u_official": 600
+  },
+  "limit": 1788,
+  "maxima": {
+    "causal:a_clean": 1115,
+    "causal:a_hard": 1717,
+    "causal:harmful": 116,
+    "causal:u_official": 1758,
+    "development:a_hard": 1711,
+    "development:harmful": 649,
+    "development:u_official": 1719,
+    "representation:a_hard": 1544,
+    "representation:harmful": 643,
+    "representation:u_official": 1759
+  },
+  "qa_pool_prompt_limit_exclusions": [
+    {
+      "qid": "3hop1__21400_314478_56516",
+      "tokens": {
+        "a_clean": 914,
+        "a_hard": 1796,
+        "u_official": 1538
+      }
+    },
+    {
+      "qid": "4hop2__53235_79417_57802_311656",
+      "tokens": {
+        "a_clean": 1044,
+        "a_hard": 1843,
+        "u_official": 1449
+      }
+    },
+    {
+      "qid": "4hop3__392917_75897_8509_19700",
+      "tokens": {
+        "a_clean": 546,
+        "a_hard": 1571,
+        "u_official": 1828
+      }
+    },
+    {
+      "qid": "3hop2__51448_25582_21116",
+      "tokens": {
+        "a_clean": 1257,
+        "a_hard": 1820,
+        "u_official": 1648
+      }
+    }
+  ],
+  "status": "PASS",
+  "tokenizer": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+  "violations": []
+}

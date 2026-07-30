@@ -1,0 +1,21 @@
+{
+  "construction": {
+    "cohort_sizes": {
+      "causal_harmful": 200,
+      "causal_matched": 200,
+      "development_harmful": 1000,
+      "development_matched": 600,
+      "representation_harmful": 1000,
+      "representation_matched": 600
+    },
+    "manifest_sha256": "cbf8505c52de26b3777ab73e35a2c5eb0f303bd7cbe8831ad2ee8f27960d0446"
+  },
+  "no_search": {
+    "allow_alpha_search": false,
+    "allow_final_test": false,
+    "allow_temporal_search": false
+  },
+  "phase": "construction",
+  "schema_version": 1,
+  "status": "PASS"
+}

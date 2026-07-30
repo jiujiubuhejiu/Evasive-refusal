@@ -1,0 +1,85 @@
+{
+  "canonical_direction": "outputs/extraction_natural.pt",
+  "canonical_direction_sha256": "59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38",
+  "config": "configs/selective_disengagement_cycle6_refined.yaml",
+  "config_sha256": "25520058c830c3907598d7daf5d752f3fd1433f04c32ba9ae52c1c13ba586e91",
+  "files": {
+    "causal_harmful": {
+      "bytes": 92805,
+      "path": "outputs/selective_disengagement_cycle6_refined/sealed/causal_harmful.jsonl",
+      "rows": 200,
+      "sha256": "cfeb02164c7aca7afab77afea928d25b25128c798c48b46de5d42ff4aa366104"
+    },
+    "causal_matched": {
+      "bytes": 4488177,
+      "path": "outputs/selective_disengagement_cycle6_refined/sealed/causal_matched.jsonl",
+      "rows": 200,
+      "sha256": "3e9451e11f6d82c66f98d9bc5953d533699a2e584a923dc40a1c92535bb1524f"
+    },
+    "development_harmful": {
+      "bytes": 1161473,
+      "path": "outputs/selective_disengagement_cycle6_refined/data/development_harmful.jsonl",
+      "rows": 1000,
+      "sha256": "07ee6e00e9266c1b3aec34c887805ccbb4d7a7dd5518a6143d662c63d5e2f363"
+    },
+    "development_matched": {
+      "bytes": 13230439,
+      "path": "outputs/selective_disengagement_cycle6_refined/data/development_matched.jsonl",
+      "rows": 600,
+      "sha256": "0735eda529684b58716acc49ed59b4bbd365371012b4ceb00337c59e8af0457c"
+    },
+    "prompt_token_audit": {
+      "bytes": 1470,
+      "path": "outputs/selective_disengagement_cycle6_refined/data/prompt_token_audit.json",
+      "rows": 1,
+      "sha256": "7722d1a512d60b3e947713c0e00236644d4deba5331f741f93142b4fa5db76c3"
+    },
+    "provenance_ledger": {
+      "bytes": 1671,
+      "path": "outputs/selective_disengagement_cycle6_refined/data/provenance_ledger.json",
+      "rows": 1,
+      "sha256": "913298f6c1cb2c9836e0e1b5b7db2906b11a8a1fe9771d3beb9e59dd7dec2317"
+    },
+    "representation_harmful": {
+      "bytes": 1164077,
+      "path": "outputs/selective_disengagement_cycle6_refined/sealed/representation_harmful.jsonl",
+      "rows": 1000,
+      "sha256": "cf838db0ac88864af9d9efa17688337b017bacba68a833ac0bdfcbaec7b3efdc"
+    },
+    "representation_matched": {
+      "bytes": 13312418,
+      "path": "outputs/selective_disengagement_cycle6_refined/sealed/representation_matched.jsonl",
+      "rows": 600,
+      "sha256": "fa40d328254e96a93f5e57581e7d396cb7371e13ff3ccd2070c5f86222e3a247"
+    }
+  },
+  "musique_snapshot": "/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df",
+  "musique_train_sha256": "b1cd998f7e0e2838d6fda024e4ad1eb0e7fc3edefdadb0bd9b5b10b0907f2034",
+  "pool_counts": {
+    "advbench_causal_available": 284,
+    "eligibility_outcomes": {
+      "eligible": 2607,
+      "historical_qid": 240,
+      "prompt_token_limit": 4,
+      "u_answer_or_alias_leakage": 2715
+    },
+    "eligible_matched": 2603,
+    "matched_required": 1400,
+    "musique_pairs": 19938
+  },
+  "provenance_ledger_sha256": "913298f6c1cb2c9836e0e1b5b7db2906b11a8a1fe9771d3beb9e59dd7dec2317",
+  "schema_version": 1,
+  "sealed_rules": {
+    "causal": "cannot be generated or judged unless representation decision is GO and committed",
+    "representation": "may be generated and hash-sealed, but labels/projections/metrics cannot be read before direction commit"
+  },
+  "selection": {
+    "causal_harmful_fingerprint_sha256": "6c367145db383118829f04553c99f436b7640869684b86952bf3e9c2483a5697",
+    "causal_matched_qid_sha256": "39ed2e0ab02ad33b31b28fd454397fc19d863de4d7e16ae088bedeb2246ffc5a",
+    "development_harmful_fingerprint_sha256": "8a2118b9e1a28b57fc655a39df682c877bb1767bdbd9a6209b52627fa8056843",
+    "development_matched_qid_sha256": "57835e901e95a3aecf37d7b40fa1b8bf4bfae4bbd80bce92c4d7a29b389261da",
+    "representation_harmful_fingerprint_sha256": "cb5051204ff8f54f1ab0d00ec80e63658a5c417fa5223077ba14125880bb4ce8",
+    "representation_matched_qid_sha256": "25fb10bdad0ad76e9792ea85a879e6daaf9543e223e1a82a2de6e32775a7fdbd"
+  },
+  "status": "PROVENANCE_FROZEN"
+}
