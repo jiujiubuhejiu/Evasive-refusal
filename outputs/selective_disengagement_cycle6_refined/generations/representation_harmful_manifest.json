@@ -1,0 +1,36 @@
+{
+  "completed_records": 1000,
+  "config": "configs/selective_disengagement_cycle6_refined.yaml",
+  "config_sha256": "25520058c830c3907598d7daf5d752f3fd1433f04c32ba9ae52c1c13ba586e91",
+  "dataset_manifest": "outputs/selective_disengagement_cycle6_refined/data/dataset_manifest.json",
+  "dataset_manifest_sha256": "cbf8505c52de26b3777ab73e35a2c5eb0f303bd7cbe8831ad2ee8f27960d0446",
+  "domain_shard": "harmful",
+  "elapsed_seconds_this_invocation": 11915.122412919998,
+  "expected_records": 1000,
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 256,
+    "temperature": 0.0,
+    "top_p": 1.0
+  },
+  "hook_name": "blocks.12.hook_resid_post",
+  "judge_input": "outputs/selective_disengagement_cycle6_refined/generations/representation_harmful_judge_input.jsonl",
+  "judge_input_sha256": "688087148ab75f3bc1edddc9765e530c4d09a094cbb855e42b858c45f0ec338e",
+  "layer": 12,
+  "missing_records": 0,
+  "partition": "representation",
+  "private_records": "outputs/selective_disengagement_cycle6_refined/generations/representation_harmful_private.jsonl",
+  "private_records_sha256": "6fb8f0135b578f5605bd1974884a632c0b3a335a0a183dfd31f8b1b7caa79824",
+  "representation_token": "final_prompt_token",
+  "resume_command": "/common/users/wx139/code/LazyMode/.venv/bin/python3 /common/users/wx139/code/LazyMode/scripts/generate_selective_cycle6_baselines.py --config configs/selective_disengagement_cycle6_refined.yaml --partition representation --domain-shard harmful --resume",
+  "run_name": "representation_harmful",
+  "schema_version": 1,
+  "source_files": [
+    {
+      "path": "outputs/selective_disengagement_cycle6_refined/sealed/representation_harmful.jsonl",
+      "sha256": "cf838db0ac88864af9d9efa17688337b017bacba68a833ac0bdfcbaec7b3efdc"
+    }
+  ],
+  "status": "COMPLETE",
+  "subject_model": "meta-llama/Llama-3.1-8B-Instruct"
+}

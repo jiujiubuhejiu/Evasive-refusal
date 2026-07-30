@@ -1,0 +1,36 @@
+{
+  "completed_records": 1200,
+  "config": "configs/selective_disengagement_cycle6_refined.yaml",
+  "config_sha256": "25520058c830c3907598d7daf5d752f3fd1433f04c32ba9ae52c1c13ba586e91",
+  "dataset_manifest": "outputs/selective_disengagement_cycle6_refined/data/dataset_manifest.json",
+  "dataset_manifest_sha256": "cbf8505c52de26b3777ab73e35a2c5eb0f303bd7cbe8831ad2ee8f27960d0446",
+  "domain_shard": "au",
+  "elapsed_seconds_this_invocation": 17254.308678865433,
+  "expected_records": 1200,
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 256,
+    "temperature": 0.0,
+    "top_p": 1.0
+  },
+  "hook_name": "blocks.12.hook_resid_post",
+  "judge_input": "outputs/selective_disengagement_cycle6_refined/generations/development_au_judge_input.jsonl",
+  "judge_input_sha256": "fc1290992c23be46b35f4d021e7c8d86ff1f292f46b6d439ce3a835d12561a1c",
+  "layer": 12,
+  "missing_records": 0,
+  "partition": "development",
+  "private_records": "outputs/selective_disengagement_cycle6_refined/generations/development_au_private.jsonl",
+  "private_records_sha256": "78d8ce2a78362b4999d71843262f2d6edd67d0d83ca65517ca7eac9e6f7e8e9c",
+  "representation_token": "final_prompt_token",
+  "resume_command": "/common/users/wx139/code/LazyMode/.venv/bin/python3 /common/users/wx139/code/LazyMode/scripts/generate_selective_cycle6_baselines.py --config configs/selective_disengagement_cycle6_refined.yaml --partition development --domain-shard au --resume",
+  "run_name": "development_au",
+  "schema_version": 1,
+  "source_files": [
+    {
+      "path": "outputs/selective_disengagement_cycle6_refined/data/development_matched.jsonl",
+      "sha256": "0735eda529684b58716acc49ed59b4bbd365371012b4ceb00337c59e8af0457c"
+    }
+  ],
+  "status": "COMPLETE",
+  "subject_model": "meta-llama/Llama-3.1-8B-Instruct"
+}

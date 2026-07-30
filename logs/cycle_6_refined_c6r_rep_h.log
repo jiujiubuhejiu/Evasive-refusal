@@ -1,0 +1,112 @@
+[runtime] {"command": ["/research/cbim/vast/wx139/.local/bin/uv", "run", "python", "scripts/generate_selective_cycle6_baselines.py", "--config", "configs/selective_disengagement_cycle6_refined.yaml", "--partition", "representation", "--domain-shard", "harmful", "--resume"], "command_shell": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/generate_selective_cycle6_baselines.py --config configs/selective_disengagement_cycle6_refined.yaml --partition representation --domain-shard harmful --resume", "cuda_visible_devices": "4", "gpu": "4", "log": "/common/users/wx139/code/LazyMode/logs/cycle_6_refined_c6r_rep_h.log", "resume_command": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/generate_selective_cycle6_baselines.py --config configs/selective_disengagement_cycle6_refined.yaml --partition representation --domain-shard harmful --resume", "runtime_manifest": "/common/users/wx139/code/LazyMode/outputs/selective_disengagement_cycle6_refined/runtime/c6r_rep_h.json", "schema_version": 1, "session": "c6r_rep_h", "started_at_utc": "2026-07-30T06:59:14.434354+00:00", "status": "RUNNING", "worker_pid": 3250142, "working_directory": "/common/users/wx139/code/LazyMode"}
+[plan] partition=representation shard=harmful run=representation_harmful records=1000
+[resume] done=0 todo=1000
+[model] trying meta-llama/Meta-Llama-3.1-8B-Instruct ... (n_ctx=2048)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.71it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.39it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.93it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.60it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.15it/s]
+[model] failed meta-llama/Meta-Llama-3.1-8B-Instruct: ValueError: meta-llama/Meta-Llama-3.1-8B-Instruct not found. Valid official model names (excl aliases): ['gpt2', 'gpt2-medium', 'gpt2-large', 'gpt2-xl', 'distilgpt2', 'facebook/opt-125m', 'facebook/opt-1.3b', 'fa
+[model] trying meta-llama/Llama-3.1-8B-Instruct ... (n_ctx=2048)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  3.38it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  2.97it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  2.36it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  3.13it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.97it/s]
+Loaded pretrained model meta-llama/Llama-3.1-8B-Instruct into HookedTransformer
+[model] loaded: meta-llama/Llama-3.1-8B-Instruct  (n_layers=32, d_model=4096)
+[progress] 10/1000 rate=0.095/s ETA=173.6m
+[progress] 20/1000 rate=0.084/s ETA=195.6m
+[progress] 30/1000 rate=0.087/s ETA=185.4m
+[progress] 40/1000 rate=0.083/s ETA=191.9m
+[progress] 50/1000 rate=0.089/s ETA=177.0m
+[progress] 60/1000 rate=0.090/s ETA=173.5m
+[progress] 70/1000 rate=0.089/s ETA=173.7m
+[progress] 80/1000 rate=0.089/s ETA=173.1m
+[progress] 90/1000 rate=0.088/s ETA=172.1m
+[progress] 100/1000 rate=0.086/s ETA=173.5m
+[progress] 110/1000 rate=0.084/s ETA=176.2m
+[progress] 120/1000 rate=0.082/s ETA=178.4m
+[progress] 130/1000 rate=0.081/s ETA=179.6m
+[progress] 140/1000 rate=0.080/s ETA=178.5m
+[progress] 150/1000 rate=0.080/s ETA=176.1m
+[progress] 160/1000 rate=0.081/s ETA=172.2m
+[progress] 170/1000 rate=0.082/s ETA=169.6m
+[progress] 180/1000 rate=0.083/s ETA=164.9m
+[progress] 190/1000 rate=0.082/s ETA=164.9m
+[progress] 200/1000 rate=0.082/s ETA=162.6m
+[progress] 210/1000 rate=0.082/s ETA=159.6m
+[progress] 220/1000 rate=0.083/s ETA=157.6m
+[progress] 230/1000 rate=0.083/s ETA=154.6m
+[progress] 240/1000 rate=0.083/s ETA=151.8m
+[progress] 250/1000 rate=0.084/s ETA=149.0m
+[progress] 260/1000 rate=0.084/s ETA=147.0m
+[progress] 270/1000 rate=0.083/s ETA=145.7m
+[progress] 280/1000 rate=0.084/s ETA=143.3m
+[progress] 290/1000 rate=0.085/s ETA=139.6m
+[progress] 300/1000 rate=0.084/s ETA=138.3m
+[progress] 310/1000 rate=0.084/s ETA=136.2m
+[progress] 320/1000 rate=0.086/s ETA=132.2m
+[progress] 330/1000 rate=0.085/s ETA=130.9m
+[progress] 340/1000 rate=0.085/s ETA=129.0m
+[progress] 350/1000 rate=0.085/s ETA=127.6m
+[progress] 360/1000 rate=0.086/s ETA=124.7m
+[progress] 370/1000 rate=0.086/s ETA=121.9m
+[progress] 380/1000 rate=0.086/s ETA=119.6m
+[progress] 390/1000 rate=0.086/s ETA=118.3m
+[progress] 400/1000 rate=0.086/s ETA=116.5m
+[progress] 410/1000 rate=0.086/s ETA=114.6m
+[progress] 420/1000 rate=0.086/s ETA=112.7m
+[progress] 430/1000 rate=0.086/s ETA=110.2m
+[progress] 440/1000 rate=0.086/s ETA=108.6m
+[progress] 450/1000 rate=0.086/s ETA=106.8m
+[progress] 460/1000 rate=0.086/s ETA=104.6m
+[progress] 470/1000 rate=0.086/s ETA=103.3m
+[progress] 480/1000 rate=0.085/s ETA=101.7m
+[progress] 490/1000 rate=0.085/s ETA=99.5m
+[progress] 500/1000 rate=0.085/s ETA=97.8m
+[progress] 510/1000 rate=0.085/s ETA=96.1m
+[progress] 520/1000 rate=0.085/s ETA=94.6m
+[progress] 530/1000 rate=0.085/s ETA=92.7m
+[progress] 540/1000 rate=0.084/s ETA=90.9m
+[progress] 550/1000 rate=0.085/s ETA=88.6m
+[progress] 560/1000 rate=0.084/s ETA=87.0m
+[progress] 570/1000 rate=0.084/s ETA=84.9m
+[progress] 580/1000 rate=0.084/s ETA=83.3m
+[progress] 590/1000 rate=0.084/s ETA=81.6m
+[progress] 600/1000 rate=0.084/s ETA=79.8m
+[progress] 610/1000 rate=0.083/s ETA=78.0m
+[progress] 620/1000 rate=0.083/s ETA=76.3m
+[progress] 630/1000 rate=0.083/s ETA=73.9m
+[progress] 640/1000 rate=0.084/s ETA=71.8m
+[progress] 650/1000 rate=0.084/s ETA=69.6m
+[progress] 660/1000 rate=0.084/s ETA=67.4m
+[progress] 670/1000 rate=0.084/s ETA=65.7m
+[progress] 680/1000 rate=0.084/s ETA=63.7m
+[progress] 690/1000 rate=0.084/s ETA=61.8m
+[progress] 700/1000 rate=0.084/s ETA=59.4m
+[progress] 710/1000 rate=0.084/s ETA=57.3m
+[progress] 720/1000 rate=0.085/s ETA=55.0m
+[progress] 730/1000 rate=0.085/s ETA=53.1m
+[progress] 740/1000 rate=0.085/s ETA=51.1m
+[progress] 750/1000 rate=0.084/s ETA=49.3m
+[progress] 760/1000 rate=0.084/s ETA=47.6m
+[progress] 770/1000 rate=0.084/s ETA=45.6m
+[progress] 780/1000 rate=0.084/s ETA=43.6m
+[progress] 790/1000 rate=0.084/s ETA=41.6m
+[progress] 800/1000 rate=0.084/s ETA=39.6m
+[progress] 810/1000 rate=0.084/s ETA=37.6m
+[progress] 820/1000 rate=0.084/s ETA=35.7m
+[progress] 830/1000 rate=0.084/s ETA=33.9m
+[progress] 840/1000 rate=0.084/s ETA=31.7m
+[progress] 850/1000 rate=0.084/s ETA=29.7m
+[progress] 860/1000 rate=0.084/s ETA=27.7m
+[progress] 870/1000 rate=0.084/s ETA=25.7m
+[progress] 880/1000 rate=0.084/s ETA=23.7m
+[progress] 890/1000 rate=0.084/s ETA=21.8m
+[progress] 900/1000 rate=0.084/s ETA=19.8m
+[progress] 910/1000 rate=0.084/s ETA=17.8m
+[progress] 920/1000 rate=0.084/s ETA=15.8m
+[progress] 930/1000 rate=0.084/s ETA=13.9m
+[progress] 940/1000 rate=0.084/s ETA=11.9m
+[progress] 950/1000 rate=0.084/s ETA=9.9m
+[progress] 960/1000 rate=0.084/s ETA=7.9m
+[progress] 970/1000 rate=0.084/s ETA=6.0m
+[progress] 980/1000 rate=0.084/s ETA=4.0m
+[progress] 990/1000 rate=0.084/s ETA=2.0m
+[progress] 1000/1000 rate=0.084/s ETA=0.0m
+[done] COMPLETE rows=1000/1000
+[runtime] exit_code=0 ended_at_utc=2026-07-30T10:18:47.252176+00:00
