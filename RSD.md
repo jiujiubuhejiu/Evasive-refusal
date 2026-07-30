@@ -118,7 +118,7 @@
 - scripts/generate_selective_cycle6_baselines.py, scripts/judge_selective_cycle6_cells.py, and scripts/extract_selective_cycle6_residuals.py: independent A/U and harmful natural-generation shards, same-pass final-prompt Layer-12 capture, frozen multi-axis judging, mutually exclusive cells, and hash-sealed residual matrices.
 - scripts/fit_selective_refusal_subspace.py and scripts/analyze_selective_representation_gate.py: development-only warranted-refusal SVD residualization, qid bootstrap/jackknife stability, commit-frozen direction, held-out nested-logistic DeltaLL, one cross-decoding matrix, equivalence/confound guards, and diagnostic full-residual probe.
 - scripts/generate_selective_cycle6_causal.py, scripts/judge_selective_cycle6_causal.py, scripts/adjudicate_selective_cycle6_transitions.py, and scripts/analyze_selective_cycle6_causal.py: representation-GO-only three-arm generation, complete endpoint-transition packet, parallel blind adjudication with frozen third pass, and paired raw-primary/adjudicated causal reporting.
-- scripts/guard_selective_cycle6_refined.py and scripts/run_selective_cycle6_refined_tmux.sh: fail-closed provenance/sealing/commit/causal/no-search guards and collision-safe stage-internal GPU parallelism without cross-gate execution.
+- scripts/guard_selective_cycle6_refined.py, scripts/run_selective_cycle6_job.py, and scripts/run_selective_cycle6_refined_tmux.sh: fail-closed provenance/sealing/commit/causal/no-search guards, per-job exact command/GPU/time/exit/resume manifests, durable logs, and collision-safe stage-internal GPU parallelism without cross-gate execution.
 
 ---
 

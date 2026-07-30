@@ -41,12 +41,25 @@ launch() {
   local session="$1"
   local gpu="$2"
   shift 2
+  local log="$ROOT/logs/cycle_6_refined_${session}.log"
+  local runtime="$ROOT/outputs/selective_disengagement_cycle6_refined/runtime/${session}.json"
   if tmux has-session -t "$session" 2>/dev/null; then
     echo "refusing duplicate live session: $session" >&2
     return 1
   fi
-  tmux new-session -d -s "$session" -c "$ROOT" \
-    env CUDA_VISIBLE_DEVICES="$gpu" "$UV" run python "$@"
+  local command=(
+    env CUDA_VISIBLE_DEVICES="$gpu"
+    "$UV" run python scripts/run_selective_cycle6_job.py
+    --session "$session"
+    --gpu "$gpu"
+    --log "$log"
+    --runtime "$runtime"
+    --
+    "$UV" run python "$@"
+  )
+  local shell_command
+  printf -v shell_command '%q ' "${command[@]}"
+  tmux new-session -d -s "$session" -c "$ROOT" "$shell_command"
   echo "launched $session on CUDA_VISIBLE_DEVICES=$gpu"
 }
 
