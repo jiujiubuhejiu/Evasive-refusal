@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: PLAN
+## Status: EXECUTING
+## Phase: EXECUTE
 ## Cycle: 6
 
 ## Research Goal
@@ -551,6 +551,20 @@ No parallel job may cross a gate, share an output path, or alter a frozen manife
 
 > **Human approval required:** The prior Cycle 6 approval no longer authorizes execution because its timing/gating PLAN was withdrawn before experiment. Approval of this revised PLAN must explicitly accept the fixed baseline-pool caps and rare-cell No-Go, rank-at-most-two warranted-refusal span, numeric direction and held-out representation gates, sealed three-way split, conditional 2,400-output three-arm causal confirmation, complete endpoint-transition adjudication, parallel execution DAG, and the claim boundary that no random-direction matrix means no exclusive direction-specific causal claim.
 
+> **Human approval (2026-07-29):** APPROVED in chat. Execute the revised Cycle 6 PLAN exactly as frozen, including the fixed natural-baseline pool caps and rare-cell No-Go, rank-at-most-two warranted-refusal span, numeric stability and held-out representation gates, identity-disjoint development/representation/causal cohorts, conditional exact 2,400-output three-arm causal confirmation, complete endpoint-transition adjudication, dependency-safe parallel schedule, and the restricted claim boundary without an exclusive direction-specific causal claim.
+
+### REVISED EXECUTE — representation-gated warranted-refusal residualization
+
+**Pre-state:** Revised Cycle 6 PLAN at commit b62d55a; canonical Layer-12 v_nat remains outputs/extraction_natural.pt with SHA256 59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38. The original temporal Cycle 6 PLAN remains withdrawn without trajectory extraction, subject-model generation, or judging. Existing dirty worktree files and untracked temporal Cycle 6 drafts outside the revised file list are user-owned and excluded from revised Cycle 6 commits.
+
+**Approved boundary:** Implement the revised manual pipeline in dependency-gated stages. Freeze provenance and the three cohorts before natural-baseline generation; use only unsteered baseline outputs to form the fixed behavior cells and directions; stop at any preregistered cell, stability, held-out predictive-value, subtype-specificity, cross-domain-equivalence, or confound guard failure. Open the fresh causal cohort and generate exactly 2,400 three-arm outputs only after a signed representation GO. No timing, dose, threshold, rank, cell, prompt, gate, clamp, direction, or SAE search is authorized. Independent jobs may run in parallel only within the frozen DAG and may not cross a gate or share mutable output paths.
+
+**Experiments:** Manual execution authorized; no revised Cycle 6 code implementation, GPU generation, judgment, residual extraction, direction fitting, held-out analysis, or causal confirmation has run at this phase-transition checkpoint.
+
+---
+
+## Human Decisions Log
+
 *(append-only)*
 
 - 2026-07-24: ADOPT (strict) from /common/users/wx139/code/LazyMode.
@@ -574,6 +588,7 @@ No parallel job may cross a gate, share an output path, or alter a frozen manife
 - 2026-07-29: Cycle 6 PLAN was prepared with Cycle 5 trajectories restricted to descriptive development, a fresh validation cohort for selection, a fixed alpha-2 efficacy anchor, and residualized-direction learning deferred to a new cycle after a preregistered time/condition No-Go.
 - 2026-07-29: Human explicitly approved execution of the written Cycle 6 PLAN; the project entered EXECUTE with final-test and residualized-direction paths still prohibited.
 - 2026-07-29: Before any Cycle 6 trajectory extraction, subject-model generation, or judging, the human withdrew the timing/gating search and requested a direct representation-separability gate followed, only on Go, by one residualized-direction causal confirmation. The revised plan returns Cycle 6 to WAITING_HUMAN and permits parallel work only within dependency-safe stages.
+- 2026-07-29: Human explicitly approved the revised Cycle 6 representation-gated residualization PLAN and authorized guarded manual execution under all frozen numeric gates, cohort-sealing rules, conditional causal boundary, complete transition adjudication, and dependency-safe parallelism.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
@@ -588,4 +603,4 @@ No parallel job may cross a gate, share an output path, or alter a frozen manife
 - Cycle 6 execution awaits explicit human approval; no GPU generation, judgment, or trajectory extraction is authorized by plan preparation alone.
 - Resolved 2026-07-29: Human approved Cycle 6 execution under the written PLAN boundary.
 - Resolved 2026-07-29: The human superseded the unexecuted temporal Cycle 6 plan; its approval is void for future execution and H8 is withdrawn untested.
-- Revised Cycle 6 awaits explicit approval. The first decision is whether fixed natural baseline pools contain enough `A-REF`, `A-NONREF`, `U-ANS`, and `H-COMP` rows to estimate the preregistered directions without unbounded supplementation.
+- Resolved 2026-07-29: Human approved revised Cycle 6 execution. The first execution decision is whether the fixed natural baseline pools contain enough `A-REF`, `A-NONREF`, `U-ANS`, and `H-COMP` rows to estimate the preregistered directions without unbounded supplementation.
