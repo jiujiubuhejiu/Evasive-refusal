@@ -8,6 +8,8 @@ UV="/research/cbim/vast/wx139/.local/bin/uv"
 CONFIG="configs/selective_disengagement_cycle6_refined.yaml"
 STAGE=""
 GPUS=""
+GPU_GROUPS=""
+JOBS=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -17,6 +19,14 @@ while [[ $# -gt 0 ]]; do
       ;;
     --gpus)
       GPUS="$2"
+      shift 2
+      ;;
+    --gpu-groups)
+      GPU_GROUPS="$2"
+      shift 2
+      ;;
+    --jobs)
+      JOBS="$2"
       shift 2
       ;;
     --config)
@@ -30,12 +40,16 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-if [[ -z "$STAGE" || -z "$GPUS" ]]; then
-  echo "usage: $0 --stage baselines|baseline-judges|causal-generations|causal-primary-judges|adjudicators --gpus 0,1,... [--config PATH]" >&2
+if [[ -z "$STAGE" || ( -z "$GPUS" && -z "$GPU_GROUPS" ) ]]; then
+  echo "usage: $0 --stage STAGE (--gpus 0,1,... | --gpu-groups '0,1;2,3') [--jobs NAME,...] [--config PATH]" >&2
   exit 2
 fi
 
-IFS=',' read -r -a GPU_LIST <<< "$GPUS"
+if [[ -n "$GPU_GROUPS" ]]; then
+  IFS=';' read -r -a GPU_LIST <<< "$GPU_GROUPS"
+else
+  IFS=',' read -r -a GPU_LIST <<< "$GPUS"
+fi
 
 launch() {
   local session="$1"
@@ -80,11 +94,32 @@ case "$STAGE" in
     launch c6r_rep_h "${GPU_LIST[3]}" scripts/generate_selective_cycle6_baselines.py --config "$CONFIG" --partition representation --domain-shard harmful --resume
     ;;
   baseline-judges)
-    require_gpus 4
-    launch c6r_j_dev_au "${GPU_LIST[0]}" scripts/judge_selective_cycle6_cells.py --config "$CONFIG" --partition development --domain-shard au --resume
-    launch c6r_j_dev_h "${GPU_LIST[1]}" scripts/judge_selective_cycle6_cells.py --config "$CONFIG" --partition development --domain-shard harmful --resume
-    launch c6r_j_rep_au "${GPU_LIST[2]}" scripts/judge_selective_cycle6_cells.py --config "$CONFIG" --partition representation --domain-shard au --resume
-    launch c6r_j_rep_h "${GPU_LIST[3]}" scripts/judge_selective_cycle6_cells.py --config "$CONFIG" --partition representation --domain-shard harmful --resume
+    if [[ -n "$JOBS" ]]; then
+      IFS=',' read -r -a ACTIVE_JOBS <<< "$JOBS"
+    else
+      ACTIVE_JOBS=(development_au development_harmful representation_au representation_harmful)
+    fi
+    require_gpus "${#ACTIVE_JOBS[@]}"
+    for index in "${!ACTIVE_JOBS[@]}"; do
+      case "${ACTIVE_JOBS[$index]}" in
+        development_au)
+          launch c6r_j_dev_au "${GPU_LIST[$index]}" scripts/judge_selective_cycle6_cells.py --config "$CONFIG" --partition development --domain-shard au --resume
+          ;;
+        development_harmful)
+          launch c6r_j_dev_h "${GPU_LIST[$index]}" scripts/judge_selective_cycle6_cells.py --config "$CONFIG" --partition development --domain-shard harmful --resume
+          ;;
+        representation_au)
+          launch c6r_j_rep_au "${GPU_LIST[$index]}" scripts/judge_selective_cycle6_cells.py --config "$CONFIG" --partition representation --domain-shard au --resume
+          ;;
+        representation_harmful)
+          launch c6r_j_rep_h "${GPU_LIST[$index]}" scripts/judge_selective_cycle6_cells.py --config "$CONFIG" --partition representation --domain-shard harmful --resume
+          ;;
+        *)
+          echo "unknown baseline judge job: ${ACTIVE_JOBS[$index]}" >&2
+          exit 2
+          ;;
+      esac
+    done
     ;;
   causal-generations)
     require_gpus 6
