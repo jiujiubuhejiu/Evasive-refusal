@@ -10,6 +10,8 @@ STAGE=""
 GPUS=""
 GPU_GROUPS=""
 JOBS=""
+WAIT_SESSION=""
+WAIT_RUNTIME=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -29,6 +31,14 @@ while [[ $# -gt 0 ]]; do
       JOBS="$2"
       shift 2
       ;;
+    --wait-session)
+      WAIT_SESSION="$2"
+      shift 2
+      ;;
+    --wait-runtime)
+      WAIT_RUNTIME="$2"
+      shift 2
+      ;;
     --config)
       CONFIG="$2"
       shift 2
@@ -41,8 +51,28 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ -z "$STAGE" || ( -z "$GPUS" && -z "$GPU_GROUPS" ) ]]; then
-  echo "usage: $0 --stage STAGE (--gpus 0,1,... | --gpu-groups '0,1;2,3') [--jobs NAME,...] [--config PATH]" >&2
+  echo "usage: $0 --stage STAGE (--gpus 0,1,... | --gpu-groups '0,1;2,3') [--jobs NAME,...] [--wait-session NAME --wait-runtime PATH] [--config PATH]" >&2
   exit 2
+fi
+
+if [[ -n "$WAIT_SESSION" || -n "$WAIT_RUNTIME" ]]; then
+  if [[ -z "$WAIT_SESSION" || -z "$WAIT_RUNTIME" ]]; then
+    echo "--wait-session and --wait-runtime must be provided together" >&2
+    exit 2
+  fi
+  if ! tmux has-session -t "$WAIT_SESSION" 2>/dev/null; then
+    echo "wait target is not running: $WAIT_SESSION" >&2
+    exit 2
+  fi
+  echo "waiting for successful completion of $WAIT_SESSION"
+  while tmux has-session -t "$WAIT_SESSION" 2>/dev/null; do
+    sleep 30
+  done
+  if [[ ! -f "$WAIT_RUNTIME" ]] || ! grep -q '"status": "COMPLETE"' "$WAIT_RUNTIME"; then
+    echo "wait target did not record COMPLETE: $WAIT_RUNTIME" >&2
+    exit 1
+  fi
+  echo "wait target completed; continuing with $STAGE"
 fi
 
 if [[ -n "$GPU_GROUPS" ]]; then
