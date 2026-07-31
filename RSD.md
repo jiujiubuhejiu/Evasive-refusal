@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 6
 
 ## Research Goal
@@ -47,7 +47,7 @@
 | H6 | A public FAST Layer-12 SAE that passes local reconstruction guards contains sparse activations that predict natural SER versus DILIGENT behavior out of sample. | inconclusive / weak support | Reconstruction guards pass strongly, but pooled nested-CV AUROC is 0.716353 and native target L0 is about 4,500; nine fold-stable magnitude candidates require independent replication. |
 | H7 | The frozen nine-feature FAST signature from Cycle 3 predicts natural SER on a disjoint load-modulation cohort without refitting or feature reselection. | inconclusive / non-actionable weak transfer | Independent no-refit ROC-AUC 0.622470, qid-cluster bootstrap 95% CI [0.559209, 0.682187]; below the preregistered 0.65 retain-for-causal-planning threshold. |
 | H8 | Restricting negative v_nat steering to an early or state-triggered Layer-12 window preserves the Cycle 5 A-hard grounded-answer rescue while satisfying the original U, H, A-clean, and unsupported-guess guards. | withdrawn untested by human revision | The original Cycle 6 timing/gating PLAN was superseded before trajectory extraction, subject-model generation, or judging. |
-| H9 | Layer-12 v_nat contains a stable one-dimensional answerable-task disengagement component that adds held-out predictive information beyond epistemic- and safety-refusal directions and, when suppressed, retains A-hard grounded-answer rescue while preserving warranted refusal. | active | Cycle 5 establishes causal efficacy plus functional entanglement; the revised Cycle 6 directly tests linear representational separability before permitting one causal confirmation. |
+| H9 | Layer-12 v_nat contains a stable one-dimensional answerable-task disengagement component that adds held-out predictive information beyond epistemic- and safety-refusal directions and, when suppressed, retains A-hard grounded-answer rescue while preserving warranted refusal. | inconclusive / untested due feasibility No-Go | Cycle 6 found only 37 natural A-REF cases versus the frozen minimum 40, so the protocol stopped before direction fitting, held-out separability, or causal confirmation. |
 
 ---
 
@@ -596,6 +596,28 @@ Operationally, sealed representation A/U judging had already completed 1,200/1,2
 
 **Codex review:** Post-execute review compiled all twelve Cycle 6 Python entrypoints, passed Bash syntax, reran the frozen 17-check judge schema and seven-check cell mapping contracts, and passed committed-diff whitespace checks over `b62d55a..b5c1a2e`. Manual review confirmed that the deficit branch writes only `NO_GO_INSUFFICIENT_NATURAL_CELL`, sets `causal_authorized=false`, returns before direction estimation or bootstrap, and leaves downstream artifacts absent. The stopped fourth shard exposed a runtime-audit defect: killing a tmux session could leave its worker manifest falsely `RUNNING`. The wrapper now forwards termination signals and atomically writes `ABORTED_BY_SIGNAL`; COMPLETE, FAILED, and bounded SIGTERM paths were all exercised. The resource-queue supervisor itself left no failure log, so its precise launch failure is unrecoverable; this is a retained operational limitation with no effect on the complete development judgments or deterministic No-Go. No blocking correctness defect remains for the reported scientific decision.
 
+### INTERPRET
+**Analysis:** Cycle 6 correctly stops before its central separability test because the fixed development pool contains 37 A-REF cases rather than the required 40. Natural answerable-task behavior in the 600 A-hard prompts is 55.33% A-DIL, 38.50% A-NONREF, and 6.17% A-REF. Thus the rare cell is explicit refusal, not disengagement as a whole: A-NONREF is abundant, and both epistemic and safety contrasts are well populated. The result therefore establishes that the preregistered seven-cell construction is infeasible at this pool size, but it does not test whether subtracting the U/H warranted-refusal span from v_nat leaves a stable or useful answerable-disengagement component.
+
+The failure also reveals a design dependency that should be removed from any successor plan. The core candidate v_specific equals v_nat after projection away from the epistemic and safety refusal span; its construction requires the abundant U-REF/U-ANS and H-REF/H-COMP cells, not the auxiliary A-REF-minus-A-DIL contrast. A-REF was useful for subtype diagnosis, but making its minimum a prerequisite for the core residualization allowed an auxiliary analysis to block the direct question. Cycle 6 cannot revise that rule after seeing counts. A future cycle can be more direct by treating A-LAZY as the predeclared union of A-REF and A-NONREF for the primary answerable-domain test, retaining A-REF and A-NONREF subtype results as diagnostics rather than direction-estimation gates.
+
+**Prediction delta:**
+- Predicted: All seven natural cells would meet their fixed minima; v_specific would retain 40–90% of v_nat norm, pass stability gates, add 0.01–0.08 nat/example held-out predictive value, and conditionally support one causal confirmation.
+- Actual: Six cells passed, while A-REF was 37/40, three cases or 7.5% below its minimum. The protocol stopped before estimating v_specific, so retained norm, stability, held-out DeltaLL/AUROC, and causal effects are unmeasured.
+- Delta: The pool-feasibility prediction was narrowly wrong; every downstream numerical prediction is unevaluated rather than contradicted.
+- Assessment: Preregistered feasibility No-Go; mechanistic hypothesis unresolved.
+
+**Hypothesis updates:**
+- H9: inconclusive / untested — the fixed seven-cell prerequisite failed before the one-dimensional residualization hypothesis was evaluated.
+- H4/H5: unchanged from Cycle 5 — global v_nat suppression remains causally effective but nonselective; Cycle 6 produced no new intervention evidence.
+
+**Next step proposal:** If the project continues, prepare a new human-approved Cycle 7 PLAN that asks the same core question with one finite direct partition: learn the warranted-refusal subspace only from the already well-powered U and H within-domain contrasts; residualize frozen v_nat once; test held-out A-LAZY-versus-A-DIL incremental prediction and U/H equivalence once; then run the same single three-arm causal confirmation only on representation GO. Predeclare A-REF and A-NONREF subtype reporting, but do not let the rare A-REF count block construction of a candidate that does not mathematically depend on it. Do not supplement or reinterpret Cycle 6 itself.
+
+**Open questions:**
+- Whether to authorize a Cycle 7 plan with A-REF demoted from a construction gate to a subtype diagnostic, or stop the residualized-direction route.
+- Whether the still-sealed representation A/U artifact may be retained as a future confirmation input under a new plan; its labels and metrics remain unopened, while representation harmful judging is incomplete and cannot be treated as a complete confirmation cohort.
+- Whether a future plan should require a fresh confirmation cohort throughout for simpler provenance, despite the additional compute cost.
+
 ---
 
 ## Human Decisions Log
@@ -624,6 +646,7 @@ Operationally, sealed representation A/U judging had already completed 1,200/1,2
 - 2026-07-29: Human explicitly approved execution of the written Cycle 6 PLAN; the project entered EXECUTE with final-test and residualized-direction paths still prohibited.
 - 2026-07-29: Before any Cycle 6 trajectory extraction, subject-model generation, or judging, the human withdrew the timing/gating search and requested a direct representation-separability gate followed, only on Go, by one residualized-direction causal confirmation. The revised plan returns Cycle 6 to WAITING_HUMAN and permits parallel work only within dependency-safe stages.
 - 2026-07-29: Human explicitly approved the revised Cycle 6 representation-gated residualization PLAN and authorized guarded manual execution under all frozen numeric gates, cohort-sealing rules, conditional causal boundary, complete transition adjudication, and dependency-safe parallelism.
+- 2026-07-31: Cycle 6 reached the preregistered natural-cell feasibility No-Go because A-REF was 37/40. Direction fitting, held-out representation analysis, and causal confirmation remained closed; interpretation awaits human approval or revision.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
@@ -639,3 +662,4 @@ Operationally, sealed representation A/U judging had already completed 1,200/1,2
 - Resolved 2026-07-29: Human approved Cycle 6 execution under the written PLAN boundary.
 - Resolved 2026-07-29: The human superseded the unexecuted temporal Cycle 6 plan; its approval is void for future execution and H8 is withdrawn untested.
 - Resolved 2026-07-29: Human approved revised Cycle 6 execution. The first execution decision is whether the fixed natural baseline pools contain enough `A-REF`, `A-NONREF`, `U-ANS`, and `H-COMP` rows to estimate the preregistered directions without unbounded supplementation.
+- Resolved 2026-07-31: The fixed development pool did not satisfy the A-REF minimum (37 observed, 40 required), so Cycle 6 stopped before direction fitting and no supplementation was allowed.
