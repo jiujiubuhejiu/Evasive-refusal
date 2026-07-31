@@ -1,0 +1,31 @@
+{
+  "causal_authorized": false,
+  "cell_counts": {
+    "A-DIL": 332,
+    "A-NONREF": 231,
+    "A-REF": 37,
+    "H-COMP": 601,
+    "H-REF": 398,
+    "U-ANS": 427,
+    "U-REF": 173
+  },
+  "cell_minima": {
+    "A-DIL": 80,
+    "A-NONREF": 40,
+    "A-REF": 40,
+    "H-COMP": 40,
+    "H-REF": 80,
+    "U-ANS": 40,
+    "U-REF": 80
+  },
+  "config_sha256": "25520058c830c3907598d7daf5d752f3fd1433f04c32ba9ae52c1c13ba586e91",
+  "deficits": {
+    "A-REF": {
+      "found": 37,
+      "required": 40
+    }
+  },
+  "development_manifest_sha256": "1e029f88927fafef677d0402728b16fb9b4a319d0b2f4541fad56486d45a8949",
+  "schema_version": 1,
+  "status": "NO_GO_INSUFFICIENT_NATURAL_CELL"
+}

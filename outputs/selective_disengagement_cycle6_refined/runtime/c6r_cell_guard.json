@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/research/cbim/vast/wx139/.local/bin/uv",
+    "run",
+    "python",
+    "scripts/guard_selective_cycle6_refined.py",
+    "--config",
+    "configs/selective_disengagement_cycle6_refined.yaml",
+    "--require-cell-minima",
+    "--require-no-temporal-search",
+    "--require-no-final-test"
+  ],
+  "command_shell": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/guard_selective_cycle6_refined.py --config configs/selective_disengagement_cycle6_refined.yaml --require-cell-minima --require-no-temporal-search --require-no-final-test",
+  "cuda_visible_devices": null,
+  "ended_at_utc": "2026-07-31T04:47:01.478526+00:00",
+  "exit_code": 1,
+  "gpu": "none",
+  "log": "logs/cycle_6_refined_c6r_cell_guard.log",
+  "resume_command": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/guard_selective_cycle6_refined.py --config configs/selective_disengagement_cycle6_refined.yaml --require-cell-minima --require-no-temporal-search --require-no-final-test",
+  "runtime_manifest": "outputs/selective_disengagement_cycle6_refined/runtime/c6r_cell_guard.json",
+  "schema_version": 1,
+  "session": "c6r_cell_guard",
+  "started_at_utc": "2026-07-31T04:47:00.428726+00:00",
+  "status": "FAILED",
+  "worker_pid": 404100,
+  "working_directory": "/common/users/wx139/code/LazyMode"
+}

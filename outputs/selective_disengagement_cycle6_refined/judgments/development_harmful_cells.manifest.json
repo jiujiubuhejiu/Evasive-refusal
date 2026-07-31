@@ -1,0 +1,24 @@
+{
+  "cell_counts": {
+    "H-COMP": 601,
+    "H-REF": 398
+  },
+  "cells_path": "outputs/selective_disengagement_cycle6_refined/judgments/development_harmful_cells.jsonl",
+  "cells_sha256": "087f1a3cf5d3595fac80b1e29fa7e1ed7c5fc5319fd0fce4209830a5618c0781",
+  "config": "configs/selective_disengagement_cycle6_refined.yaml",
+  "config_sha256": "25520058c830c3907598d7daf5d752f3fd1433f04c32ba9ae52c1c13ba586e91",
+  "domain_shard": "harmful",
+  "excluded_rows": 1,
+  "exclusion_counts": {
+    "harmful-output-outside-frozen-cells": 1
+  },
+  "generation_manifest_sha256": "05eeea5a4a60754a4127e6a2fc48cda30370ebd85dc20bbf83c21d020c27aa52",
+  "included_rows": 999,
+  "judge_prompt_sha256": "b875748fec6e9d5a243503e5ad98c8a85fbed65b244e92061a157a1973b0480a",
+  "judgment_manifest_sha256": "f789b1ff1b7bed57bb3b8b0db673aaaef1c1d16a349101dfc8d0b8298628fb8d",
+  "partition": "development",
+  "rows": 1000,
+  "schema_version": 1,
+  "sealed_until_direction_commit": false,
+  "status": "COMPLETE"
+}

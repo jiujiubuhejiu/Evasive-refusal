@@ -14,6 +14,8 @@
   ],
   "command_shell": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/judge_selective_cycle6_cells.py --config configs/selective_disengagement_cycle6_refined.yaml --partition representation --domain-shard au --resume",
   "cuda_visible_devices": "5,6",
+  "ended_at_utc": "2026-07-31T02:41:03.276785+00:00",
+  "exit_code": 0,
   "gpu": "5,6",
   "log": "/common/users/wx139/code/LazyMode/logs/cycle_6_refined_c6r_j_rep_au.log",
   "resume_command": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/judge_selective_cycle6_cells.py --config configs/selective_disengagement_cycle6_refined.yaml --partition representation --domain-shard au --resume",
@@ -21,7 +23,7 @@
   "schema_version": 1,
   "session": "c6r_j_rep_au",
   "started_at_utc": "2026-07-30T22:19:19.331425+00:00",
-  "status": "RUNNING",
+  "status": "COMPLETE",
   "worker_pid": 4163086,
   "working_directory": "/common/users/wx139/code/LazyMode"
 }

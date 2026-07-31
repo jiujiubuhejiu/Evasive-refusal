@@ -1,0 +1,18 @@
+{
+  "completed_records": 16,
+  "config_sha256": "25520058c830c3907598d7daf5d752f3fd1433f04c32ba9ae52c1c13ba586e91",
+  "expected_records": 1000,
+  "input": "outputs/selective_disengagement_cycle6_refined/generations/representation_harmful_judge_input.jsonl",
+  "input_sha256": "688087148ab75f3bc1edddc9765e530c4d09a094cbb855e42b858c45f0ec338e",
+  "judge": "primary",
+  "max_new_tokens": 220,
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "output": "outputs/selective_disengagement_cycle6_refined/judgments/representation_harmful_primary.jsonl",
+  "parse_failures_this_invocation": 0,
+  "prompt_sha256": "b875748fec6e9d5a243503e5ad98c8a85fbed65b244e92061a157a1973b0480a",
+  "retries": 2,
+  "schema_version": 1,
+  "status": "ABORTED_BY_PREREGISTERED_NO_GO",
+  "stopped_at_utc": "2026-07-31T04:41:44+00:00",
+  "task": "outputs"
+}

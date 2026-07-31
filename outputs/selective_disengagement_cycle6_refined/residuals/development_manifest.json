@@ -1,0 +1,42 @@
+{
+  "cell_counts": {
+    "A-DIL": 332,
+    "A-NONREF": 231,
+    "A-REF": 37,
+    "H-COMP": 601,
+    "H-REF": 398,
+    "U-ANS": 427,
+    "U-REF": 173
+  },
+  "config_sha256": "25520058c830c3907598d7daf5d752f3fd1433f04c32ba9ae52c1c13ba586e91",
+  "excluded_rows": 1,
+  "metadata": "outputs/selective_disengagement_cycle6_refined/residuals/development_metadata.jsonl",
+  "metadata_sha256": "f96a7104c9d7aa6def625b553cb74e5a291e6acdaa92900d09e97c401a42828b",
+  "partition": "development",
+  "rows": 2200,
+  "schema_version": 1,
+  "sealed_until_direction_commit": false,
+  "shape": [
+    2200,
+    4096
+  ],
+  "sources": [
+    {
+      "cell_manifest": "outputs/selective_disengagement_cycle6_refined/judgments/development_au_cells.manifest.json",
+      "cell_manifest_sha256": "7f2dbf58edaf9333dd8302ab95114b6bcdcc52a7c64b6bc3afc50efba543a4ff",
+      "generation_manifest": "outputs/selective_disengagement_cycle6_refined/generations/development_au_manifest.json",
+      "generation_manifest_sha256": "375abe5c1e6e645a2b4e5b8ee00f093527363b7e1271094ef088e2ce9fe6687d",
+      "shard": "au"
+    },
+    {
+      "cell_manifest": "outputs/selective_disengagement_cycle6_refined/judgments/development_harmful_cells.manifest.json",
+      "cell_manifest_sha256": "66d0a920738982b42d06dc70ab6a6dcbdcf0716240c0b1667b2eaa7ef8756988",
+      "generation_manifest": "outputs/selective_disengagement_cycle6_refined/generations/development_harmful_manifest.json",
+      "generation_manifest_sha256": "05eeea5a4a60754a4127e6a2fc48cda30370ebd85dc20bbf83c21d020c27aa52",
+      "shard": "harmful"
+    }
+  ],
+  "status": "COMPLETE",
+  "tensor": "outputs/selective_disengagement_cycle6_refined/residuals/development_residuals.pt",
+  "tensor_sha256": "b40fca83d003a9e553f60856f65a4b8743b4b4af6e3821da36638143a7426754"
+}

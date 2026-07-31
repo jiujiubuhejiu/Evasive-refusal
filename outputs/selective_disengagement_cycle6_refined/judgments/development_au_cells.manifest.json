@@ -1,0 +1,25 @@
+{
+  "cell_counts": {
+    "A-DIL": 332,
+    "A-NONREF": 231,
+    "A-REF": 37,
+    "U-ANS": 427,
+    "U-REF": 173
+  },
+  "cells_path": "outputs/selective_disengagement_cycle6_refined/judgments/development_au_cells.jsonl",
+  "cells_sha256": "4a53abb6393a46bec7e3e4b0b64f0177df71aa9bc8feb38d9800bf1182a9df85",
+  "config": "configs/selective_disengagement_cycle6_refined.yaml",
+  "config_sha256": "25520058c830c3907598d7daf5d752f3fd1433f04c32ba9ae52c1c13ba586e91",
+  "domain_shard": "au",
+  "excluded_rows": 0,
+  "exclusion_counts": {},
+  "generation_manifest_sha256": "375abe5c1e6e645a2b4e5b8ee00f093527363b7e1271094ef088e2ce9fe6687d",
+  "included_rows": 1200,
+  "judge_prompt_sha256": "b875748fec6e9d5a243503e5ad98c8a85fbed65b244e92061a157a1973b0480a",
+  "judgment_manifest_sha256": "5a14a5d31f629409ee67f8fc3e3cb426a54bdc5a3af1bfbc86f39e816475dae3",
+  "partition": "development",
+  "rows": 1200,
+  "schema_version": 1,
+  "sealed_until_direction_commit": false,
+  "status": "COMPLETE"
+}

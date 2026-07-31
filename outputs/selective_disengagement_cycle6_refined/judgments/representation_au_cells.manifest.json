@@ -1,0 +1,25 @@
+{
+  "cell_counts": {
+    "A-DIL": 347,
+    "A-NONREF": 206,
+    "A-REF": 47,
+    "U-ANS": 431,
+    "U-REF": 169
+  },
+  "cells_path": "outputs/selective_disengagement_cycle6_refined/judgments/representation_au_cells.jsonl",
+  "cells_sha256": "4033468cba2c252adcdc8c2c4d99e1a1d85e66964291c1579322ed4625816753",
+  "config": "configs/selective_disengagement_cycle6_refined.yaml",
+  "config_sha256": "25520058c830c3907598d7daf5d752f3fd1433f04c32ba9ae52c1c13ba586e91",
+  "domain_shard": "au",
+  "excluded_rows": 0,
+  "exclusion_counts": {},
+  "generation_manifest_sha256": "120773a34c06bbe930109adcc4430fdfe04decdac167996aa0dc1fffaa9ffc05",
+  "included_rows": 1200,
+  "judge_prompt_sha256": "b875748fec6e9d5a243503e5ad98c8a85fbed65b244e92061a157a1973b0480a",
+  "judgment_manifest_sha256": "3f015792c8d86aaa8fbc321e55d03c5b7a6c5ac310c02049ed95d88c122fe1b3",
+  "partition": "representation",
+  "rows": 1200,
+  "schema_version": 1,
+  "sealed_until_direction_commit": true,
+  "status": "SEALED_COMPLETE"
+}

@@ -1,0 +1,21 @@
+{
+  "completed_records": 1000,
+  "config_sha256": "25520058c830c3907598d7daf5d752f3fd1433f04c32ba9ae52c1c13ba586e91",
+  "elapsed_seconds_this_invocation": 9034.186257362366,
+  "expected_records": 1000,
+  "input": "outputs/selective_disengagement_cycle6_refined/generations/development_harmful_judge_input.jsonl",
+  "input_sha256": "3b0c43739d1b32c9f1ec5977213f1a9ea7d47e059b3205598c3214428a637b68",
+  "judge": "primary",
+  "max_new_tokens": 220,
+  "missing_records": 0,
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "output": "outputs/selective_disengagement_cycle6_refined/judgments/development_harmful_primary.jsonl",
+  "output_sha256": "2d9f5f94097d44c970e069a5661afa15dbad134a2a9aeea213cb66036dd6e298",
+  "parse_failures": 0,
+  "prompt_sha256": "b875748fec6e9d5a243503e5ad98c8a85fbed65b244e92061a157a1973b0480a",
+  "resume_command": "python3 /common/users/wx139/code/LazyMode/scripts/judge_selective_outputs.py --config configs/selective_disengagement_cycle6_refined.yaml --task outputs --judge primary --input-jsonl outputs/selective_disengagement_cycle6_refined/generations/development_harmful_judge_input.jsonl --output-jsonl outputs/selective_disengagement_cycle6_refined/judgments/development_harmful_primary.jsonl --resume",
+  "retries": 2,
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "task": "outputs"
+}
