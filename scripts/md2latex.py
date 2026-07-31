@@ -44,7 +44,11 @@ def convert_inline(text: str) -> str:
     # Italic: *text* → \textit{text}
     text = re.sub(r'\*(.+?)\*', r'\\textit{\1}', text)
     # Inline code: `text` → \texttt{text}
-    text = re.sub(r'`([^`]+)`', lambda m: r'\texttt{' + m.group(1).replace('_', r'\_') + '}', text)
+    text = re.sub(
+        r'`([^`]+)`',
+        lambda m: r'\texttt{' + re.sub(r'(?<!\\)_', r'\\_', m.group(1)) + '}',
+        text,
+    )
     # Links: [text](url) → \href{url}{text}
     text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'\\href{\2}{\1}', text)
     return text

@@ -59,6 +59,7 @@
 - lazymode/extract.py: residual extraction utilities.
 - lazymode/evaluate.py: lexical, grounding, F1, length, refusal, and evasion diagnostics.
 - lazymode/refusal_data.py: Arditi-filtered AdvBench harmful-prompt loading.
+- scripts/md2latex.py: deterministic RSD Markdown-to-LaTeX conversion with idempotent inline-code underscore escaping.
 
 **Natural SER pipeline**
 - scripts/extract_natural_baseline.py -> natural outputs and residual cache.
@@ -588,6 +589,12 @@ All eight cross-cohort/history overlap sets are empty. The final maximum prompt 
 The frozen A-REF minimum is 40, so the observed 37 cases trigger `NO_GO_INSUFFICIENT_NATURAL_CELL`; every other minimum passes. `directions/direction_stability.json` records this decision with SHA256 `d6e14862f79e12768124028209a8fb1e8576a04e09d26be9db67fc1b348a91f9` and `causal_authorized=false`. The independent fail-closed guard raises `natural cell A-REF has 37 < 40`. No direction vector or bundle was fit, no bootstrap/jackknife stability metric was computed, no held-out representation projection or metric was opened, and no causal cohort was opened. Under the approved fixed-pool rule, the three-case deficit may not be repaired by supplementation, cell redefinition, or threshold revision in Cycle 6.
 
 Operationally, sealed representation A/U judging had already completed 1,200/1,200 with zero parse failures, but its labels remained unread. The resource queue failed before launching representation harmful and left no runtime artifact. A manual fixed-shard relaunch began before the cell-minimum comparison and was stopped immediately after the No-Go, leaving 16 durable but scientifically unused rows; both its runtime and judge manifest are marked `ABORTED_BY_PREREGISTERED_NO_GO`. GPUs 3–4 were released. The runtime wrapper now forwards SIGHUP/SIGINT/SIGTERM and writes `ABORTED_BY_SIGNAL`; a bounded SIGTERM contract test produced exit code -15 and the expected terminal manifest. This operational repair changes no scientific input, threshold, or outcome.
+
+**Actual results:** Cycle 6 ends at the first preregistered representation prerequisite. Six of seven natural cells exceed their minima, but A-REF is 37/40, so a stable answerable-task-specific residual direction is not estimable under the approved fixed-pool protocol. This is a feasibility No-Go, not evidence that the proposed residual direction is zero or non-separable. The direction-stability, held-out cross-decoding/DeltaLL, and causal-confirmation questions remain unmeasured by design.
+
+**Post-state:** Revised Cycle 6 implementation, frozen cohorts, 4,400 natural baseline generations and residual captures, three complete primary-judge shards, the stopped 16-row sealed fourth shard, consolidated development residuals, and the formal No-Go are committed through `b5c1a2e`. The execution range is `b62d55a..b5c1a2e`. There is no `direction_bundle.pt`, direction commit marker, held-out representation decision, causal generation, transition adjudication, or final-test artifact.
+
+**Codex review:** Post-execute review compiled all twelve Cycle 6 Python entrypoints, passed Bash syntax, reran the frozen 17-check judge schema and seven-check cell mapping contracts, and passed committed-diff whitespace checks over `b62d55a..b5c1a2e`. Manual review confirmed that the deficit branch writes only `NO_GO_INSUFFICIENT_NATURAL_CELL`, sets `causal_authorized=false`, returns before direction estimation or bootstrap, and leaves downstream artifacts absent. The stopped fourth shard exposed a runtime-audit defect: killing a tmux session could leave its worker manifest falsely `RUNNING`. The wrapper now forwards termination signals and atomically writes `ABORTED_BY_SIGNAL`; COMPLETE, FAILED, and bounded SIGTERM paths were all exercised. The resource-queue supervisor itself left no failure log, so its precise launch failure is unrecoverable; this is a retained operational limitation with no effect on the complete development judgments or deterministic No-Go. No blocking correctness defect remains for the reported scientific decision.
 
 ---
 
