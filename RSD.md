@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: PLAN
+## Status: EXECUTING
+## Phase: EXECUTE
 ## Cycle: 7
 
 ## Research Goal
@@ -672,6 +672,15 @@ This plan yields one finite decision chain: `U/H-only residualization -> sealed 
 
 > **Human approval required:** Cycle 7 execution is not authorized. Approval must accept the immutable Cycle 6 artifact reuse, fresh replacement of the aborted 16-row representation-H judgment with one complete 1,000-row shard, U/H-only construction of the sole v_specific candidate, union-level held-out decision with non-gating A subtypes, unchanged numeric representation and preservation gates, conditional exact 2,400-output three-arm causal confirmation, complete transition adjudication, and the prohibition on supplementation or any temporal/alpha/direction search.
 
+> **Human approval (2026-07-31):** APPROVED in chat. Execute the written Cycle 7 PLAN with immutable Cycle 6 artifact reuse, no repeated natural-baseline generation, one fresh complete representation-H judgment shard, U/H-only construction of the sole v_specific candidate, union-level held-out decision with non-gating A subtypes, unchanged numeric gates, and causal execution only after a committed representation GO.
+
+### EXECUTE
+**Pre-state:** Cycle 7 PLAN at commit `9847d60`; Cycle 6 interpretation at `ec3c42b`; Cycle 6 execution artifacts through `b5c1a2e`. The canonical Layer-12 v_nat remains `outputs/extraction_natural.pt` with SHA256 `59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38`. Development U/H labels and the complete 2,200-by-4,096 residual tensor are committed inputs. Representation A/U judgments remain sealed and unread; representation harmful generation/residual capture is complete while its prior 16-row judgment is aborted and excluded. The identity-disjoint causal inputs remain unopened. Existing dirty worktree files outside the approved Cycle 7 paths are user-owned and excluded from Cycle 7 commits.
+
+**Approved boundary:** Implement and execute the manual, dependency-gated Cycle 7 PLAN exactly. Cycle 6 artifacts are immutable read-only inputs. Before the representation decision, authorize only reuse validation, one fresh complete representation-H judgment artifact, the U/H-only direction fit/stability gate, and the single sealed representation analysis. Do not regenerate natural baselines, use answerable rows in direction construction, impose A-REF/A-NONREF subtype gates, or run temporal/alpha/direction searches. Generate the exact 2,400-output causal matrix only after a commit-frozen `REPRESENTATION_GO`.
+
+**Experiments:** Manual execution started. No Cycle 7 code implementation, direction fitting, sealed-label opening, new judgment, representation analysis, or causal generation has run at this approval checkpoint.
+
 ---
 
 ## Human Decisions Log
@@ -703,6 +712,7 @@ This plan yields one finite decision chain: `U/H-only residualization -> sealed 
 - 2026-07-31: Cycle 6 reached the preregistered natural-cell feasibility No-Go because A-REF was 37/40. Direction fitting, held-out representation analysis, and causal confirmation remained closed; interpretation awaits human approval or revision.
 - 2026-07-31: Human accepted the Cycle 6 interpretation direction and requested the most favorable direct Cycle 7 design: no A-REF supplementation, no temporal/gating search, one U/H-only residual candidate, one sealed union-level representation decision, and one conditional three-arm causal confirmation.
 - 2026-07-31: Human confirmed the artifact-reuse premise for Cycle 7. The 4,400 Cycle 6 natural baselines and residuals need not be regenerated: development U/H data are complete and sufficient for warranted-refusal subspace construction, sealed representation A/U remains held out, and only representation harmful judgment—not harmful generation or residual capture—must be completed before the representation test.
+- 2026-07-31: Human explicitly approved the written Cycle 7 PLAN and authorized guarded manual execution. The representation-H completion and U/H-only direction fit may run in parallel, but sealed analysis and causal generation remain protected by their respective commit-frozen gates.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
@@ -719,4 +729,4 @@ This plan yields one finite decision chain: `U/H-only residualization -> sealed 
 - Resolved 2026-07-29: The human superseded the unexecuted temporal Cycle 6 plan; its approval is void for future execution and H8 is withdrawn untested.
 - Resolved 2026-07-29: Human approved revised Cycle 6 execution. The first execution decision is whether the fixed natural baseline pools contain enough `A-REF`, `A-NONREF`, `U-ANS`, and `H-COMP` rows to estimate the preregistered directions without unbounded supplementation.
 - Resolved 2026-07-31: The fixed development pool did not satisfy the A-REF minimum (37 observed, 40 required), so Cycle 6 stopped before direction fitting and no supplementation was allowed.
-- Cycle 7 PLAN is written and awaits explicit human approval. No direction fitting, sealed-label opening, representation analysis, or causal generation is authorized by plan preparation alone.
+- Resolved 2026-07-31: Human approved Cycle 7 execution under the written direct-plan boundary; representation and causal gates remain fail-closed.
