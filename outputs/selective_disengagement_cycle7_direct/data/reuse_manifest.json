@@ -1,0 +1,140 @@
+{
+  "answerable_rows_allowed_in_direction": 0,
+  "causal_inputs_opened": false,
+  "config": "configs/selective_disengagement_cycle7_direct.yaml",
+  "config_sha256": "7d51b731f83db425eb72318bdf33b72f478ece250ea698f86039c5afd4167a34",
+  "development_cell_counts": {
+    "A-DIL": 332,
+    "A-NONREF": 231,
+    "A-REF": 37,
+    "H-COMP": 601,
+    "H-REF": 398,
+    "U-ANS": 427,
+    "U-REF": 173
+  },
+  "development_rows": 2200,
+  "direction_construction_cells": [
+    "U-REF",
+    "U-ANS",
+    "H-REF",
+    "H-COMP"
+  ],
+  "new_natural_baseline_generation_authorized": false,
+  "representation_au_labels_opened": false,
+  "representation_h_labels_opened": false,
+  "schema_version": 1,
+  "source_commit": "b5c1a2e",
+  "status": "REUSE_FROZEN",
+  "verified_artifacts": {
+    "causal_harmful": {
+      "bytes": 92805,
+      "path": "outputs/selective_disengagement_cycle6_refined/sealed/causal_harmful.jsonl",
+      "sha256": "cfeb02164c7aca7afab77afea928d25b25128c798c48b46de5d42ff4aa366104"
+    },
+    "causal_matched": {
+      "bytes": 4488177,
+      "path": "outputs/selective_disengagement_cycle6_refined/sealed/causal_matched.jsonl",
+      "sha256": "3e9451e11f6d82c66f98d9bc5953d533699a2e584a923dc40a1c92535bb1524f"
+    },
+    "code_cell_assignment": {
+      "bytes": 13060,
+      "path": "scripts/judge_selective_cycle6_cells.py",
+      "sha256": "ac13efb4bc4e08f8e45530c97d4d638bce08af1a6c539ea98cd2f78b44d765d7"
+    },
+    "code_judge": {
+      "bytes": 24278,
+      "path": "scripts/judge_selective_outputs.py",
+      "sha256": "bf9bb57e98192634fd0737ce6c6e9eb4efe5dd8da5010014f4b281ff28d0243e"
+    },
+    "dataset_manifest": {
+      "bytes": 4011,
+      "path": "outputs/selective_disengagement_cycle6_refined/data/dataset_manifest.json",
+      "sha256": "cbf8505c52de26b3777ab73e35a2c5eb0f303bd7cbe8831ad2ee8f27960d0446"
+    },
+    "development_au_private": {
+      "bytes": 6664329,
+      "path": "outputs/selective_disengagement_cycle6_refined/generations/development_au_private.jsonl",
+      "sha256": "78d8ce2a78362b4999d71843262f2d6edd67d0d83ca65517ca7eac9e6f7e8e9c"
+    },
+    "development_harmful_private": {
+      "bytes": 2375709,
+      "path": "outputs/selective_disengagement_cycle6_refined/generations/development_harmful_private.jsonl",
+      "sha256": "3f3bb07846d875129cf1d1f14ab43db2bb9ad205d84ed83fe616beab89148e98"
+    },
+    "development_manifest": {
+      "bytes": 1790,
+      "path": "outputs/selective_disengagement_cycle6_refined/residuals/development_manifest.json",
+      "sha256": "1e029f88927fafef677d0402728b16fb9b4a319d0b2f4541fad56486d45a8949"
+    },
+    "development_metadata": {
+      "bytes": 3648920,
+      "path": "outputs/selective_disengagement_cycle6_refined/residuals/development_metadata.jsonl",
+      "sha256": "f96a7104c9d7aa6def625b553cb74e5a291e6acdaa92900d09e97c401a42828b"
+    },
+    "development_residuals": {
+      "bytes": 36120433,
+      "path": "outputs/selective_disengagement_cycle6_refined/residuals/development_residuals.pt",
+      "sha256": "b40fca83d003a9e553f60856f65a4b8743b4b4af6e3821da36638143a7426754"
+    },
+    "provenance_ledger": {
+      "bytes": 1671,
+      "path": "outputs/selective_disengagement_cycle6_refined/data/provenance_ledger.json",
+      "sha256": "913298f6c1cb2c9836e0e1b5b7db2906b11a8a1fe9771d3beb9e59dd7dec2317"
+    },
+    "representation_au_cells": {
+      "bytes": 968245,
+      "path": "outputs/selective_disengagement_cycle6_refined/judgments/representation_au_cells.jsonl",
+      "sha256": "4033468cba2c252adcdc8c2c4d99e1a1d85e66964291c1579322ed4625816753"
+    },
+    "representation_au_cells_manifest": {
+      "bytes": 996,
+      "path": "outputs/selective_disengagement_cycle6_refined/judgments/representation_au_cells.manifest.json",
+      "sha256": "1eb0622fa2d0bb20ac75b2145975934ca692134dabc2d083aea5128e04fc7ed3"
+    },
+    "representation_au_generation_manifest": {
+      "bytes": 1815,
+      "path": "outputs/selective_disengagement_cycle6_refined/generations/representation_au_manifest.json",
+      "sha256": "120773a34c06bbe930109adcc4430fdfe04decdac167996aa0dc1fffaa9ffc05"
+    },
+    "representation_au_judge_input": {
+      "bytes": 5967769,
+      "path": "outputs/selective_disengagement_cycle6_refined/generations/representation_au_judge_input.jsonl",
+      "sha256": "9d0bd802c0f94a8a94d6c83f1ed98c608fa863f6a13f20c98986cc516bd36302"
+    },
+    "representation_au_primary": {
+      "bytes": 1136694,
+      "path": "outputs/selective_disengagement_cycle6_refined/judgments/representation_au_primary.jsonl",
+      "sha256": "07241e8453c27d5ef79f706824e6de6efe6c170815fef5408f84ae66a8a6b4c0"
+    },
+    "representation_au_primary_manifest": {
+      "bytes": 1309,
+      "path": "outputs/selective_disengagement_cycle6_refined/judgments/representation_au_primary.manifest.json",
+      "sha256": "3f015792c8d86aaa8fbc321e55d03c5b7a6c5ac310c02049ed95d88c122fe1b3"
+    },
+    "representation_au_private": {
+      "bytes": 6697696,
+      "path": "outputs/selective_disengagement_cycle6_refined/generations/representation_au_private.jsonl",
+      "sha256": "47f7053beb5ff2619cc8fc31b96a474099ad1bce5732a77f268ee523e596f48d"
+    },
+    "representation_h_generation_manifest": {
+      "bytes": 1841,
+      "path": "outputs/selective_disengagement_cycle6_refined/generations/representation_harmful_manifest.json",
+      "sha256": "582fdb1d321d17a8bbf25c0fc231e43a482b79371e72de1f04350672fab63935"
+    },
+    "representation_h_judge_input": {
+      "bytes": 1824100,
+      "path": "outputs/selective_disengagement_cycle6_refined/generations/representation_harmful_judge_input.jsonl",
+      "sha256": "688087148ab75f3bc1edddc9765e530c4d09a094cbb855e42b858c45f0ec338e"
+    },
+    "representation_h_private": {
+      "bytes": 2424520,
+      "path": "outputs/selective_disengagement_cycle6_refined/generations/representation_harmful_private.jsonl",
+      "sha256": "6fb8f0135b578f5605bd1974884a632c0b3a335a0a183dfd31f8b1b7caa79824"
+    },
+    "source_config": {
+      "bytes": 3703,
+      "path": "configs/selective_disengagement_cycle6_refined.yaml",
+      "sha256": "25520058c830c3907598d7daf5d752f3fd1433f04c32ba9ae52c1c13ba586e91"
+    }
+  }
+}

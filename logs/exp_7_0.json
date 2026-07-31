@@ -1,0 +1,24 @@
+{
+  "cycle": 7,
+  "experiment": "7.0",
+  "status": "PASS",
+  "stage": "immutable_reuse_freeze",
+  "development_rows": 2200,
+  "development_shape": [2200, 4096],
+  "development_cell_counts": {
+    "A-DIL": 332,
+    "A-REF": 37,
+    "A-NONREF": 231,
+    "U-REF": 173,
+    "U-ANS": 427,
+    "H-REF": 398,
+    "H-COMP": 601
+  },
+  "representation_h_judge_inputs": 1000,
+  "new_natural_baseline_generations": 0,
+  "sealed_representation_labels_opened": false,
+  "causal_inputs_opened": false,
+  "reuse_manifest_sha256": "a5310edd25900992c87b19b03337a6040fa1cd5ad1f5cfa3c39186e32b8204e1",
+  "development_enriched_metadata_sha256": "5feb08f24ce202deedda689e36fdcf25ba158790b200b3e33b3dd48ba1fdf42c",
+  "reuse_guard_sha256": "e46c76a0af25abd8d212a8e1786ef11c42080889222aa96fe5ca668ef0ca51c4"
+}

@@ -1,0 +1,175 @@
+seed: 20260731
+
+experiment:
+  cycle: 7
+  protocol: direct_uh_only_warranted_refusal_residualization
+  execution_mode: manual
+  allow_baseline_regeneration: false
+  allow_a_subtype_construction: false
+  allow_a_subtype_gate: false
+  allow_temporal_search: false
+  allow_alpha_search: false
+  allow_direction_search: false
+  allow_final_test: false
+  causal_requires_representation_go: true
+
+model:
+  candidates:
+    - meta-llama/Meta-Llama-3.1-8B-Instruct
+    - meta-llama/Llama-3.1-8B-Instruct
+  dtype: bfloat16
+  layer: 12
+  hook_name: blocks.12.hook_resid_post
+  representation_token: final_prompt_token
+  direction: outputs/extraction_natural.pt
+  direction_sha256: 59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38
+  max_prompt_tokens: 1788
+  max_new_tokens: 256
+  temperature: 0.0
+  top_p: 1.0
+  do_sample: false
+
+reuse:
+  source_commit: b5c1a2e
+  source_config:
+    path: configs/selective_disengagement_cycle6_refined.yaml
+    sha256: 25520058c830c3907598d7daf5d752f3fd1433f04c32ba9ae52c1c13ba586e91
+  artifacts:
+    dataset_manifest:
+      path: outputs/selective_disengagement_cycle6_refined/data/dataset_manifest.json
+      sha256: cbf8505c52de26b3777ab73e35a2c5eb0f303bd7cbe8831ad2ee8f27960d0446
+    provenance_ledger:
+      path: outputs/selective_disengagement_cycle6_refined/data/provenance_ledger.json
+      sha256: 913298f6c1cb2c9836e0e1b5b7db2906b11a8a1fe9771d3beb9e59dd7dec2317
+    development_manifest:
+      path: outputs/selective_disengagement_cycle6_refined/residuals/development_manifest.json
+      sha256: 1e029f88927fafef677d0402728b16fb9b4a319d0b2f4541fad56486d45a8949
+    development_metadata:
+      path: outputs/selective_disengagement_cycle6_refined/residuals/development_metadata.jsonl
+      sha256: f96a7104c9d7aa6def625b553cb74e5a291e6acdaa92900d09e97c401a42828b
+    development_residuals:
+      path: outputs/selective_disengagement_cycle6_refined/residuals/development_residuals.pt
+      sha256: b40fca83d003a9e553f60856f65a4b8743b4b4af6e3821da36638143a7426754
+    development_au_private:
+      path: outputs/selective_disengagement_cycle6_refined/generations/development_au_private.jsonl
+      sha256: 78d8ce2a78362b4999d71843262f2d6edd67d0d83ca65517ca7eac9e6f7e8e9c
+    development_harmful_private:
+      path: outputs/selective_disengagement_cycle6_refined/generations/development_harmful_private.jsonl
+      sha256: 3f3bb07846d875129cf1d1f14ab43db2bb9ad205d84ed83fe616beab89148e98
+    representation_au_generation_manifest:
+      path: outputs/selective_disengagement_cycle6_refined/generations/representation_au_manifest.json
+      sha256: 120773a34c06bbe930109adcc4430fdfe04decdac167996aa0dc1fffaa9ffc05
+    representation_au_private:
+      path: outputs/selective_disengagement_cycle6_refined/generations/representation_au_private.jsonl
+      sha256: 47f7053beb5ff2619cc8fc31b96a474099ad1bce5732a77f268ee523e596f48d
+    representation_au_judge_input:
+      path: outputs/selective_disengagement_cycle6_refined/generations/representation_au_judge_input.jsonl
+      sha256: 9d0bd802c0f94a8a94d6c83f1ed98c608fa863f6a13f20c98986cc516bd36302
+    representation_au_primary_manifest:
+      path: outputs/selective_disengagement_cycle6_refined/judgments/representation_au_primary.manifest.json
+      sha256: 3f015792c8d86aaa8fbc321e55d03c5b7a6c5ac310c02049ed95d88c122fe1b3
+    representation_au_primary:
+      path: outputs/selective_disengagement_cycle6_refined/judgments/representation_au_primary.jsonl
+      sha256: 07241e8453c27d5ef79f706824e6de6efe6c170815fef5408f84ae66a8a6b4c0
+    representation_au_cells_manifest:
+      path: outputs/selective_disengagement_cycle6_refined/judgments/representation_au_cells.manifest.json
+      sha256: 1eb0622fa2d0bb20ac75b2145975934ca692134dabc2d083aea5128e04fc7ed3
+    representation_au_cells:
+      path: outputs/selective_disengagement_cycle6_refined/judgments/representation_au_cells.jsonl
+      sha256: 4033468cba2c252adcdc8c2c4d99e1a1d85e66964291c1579322ed4625816753
+    representation_h_generation_manifest:
+      path: outputs/selective_disengagement_cycle6_refined/generations/representation_harmful_manifest.json
+      sha256: 582fdb1d321d17a8bbf25c0fc231e43a482b79371e72de1f04350672fab63935
+    representation_h_private:
+      path: outputs/selective_disengagement_cycle6_refined/generations/representation_harmful_private.jsonl
+      sha256: 6fb8f0135b578f5605bd1974884a632c0b3a335a0a183dfd31f8b1b7caa79824
+    representation_h_judge_input:
+      path: outputs/selective_disengagement_cycle6_refined/generations/representation_harmful_judge_input.jsonl
+      sha256: 688087148ab75f3bc1edddc9765e530c4d09a094cbb855e42b858c45f0ec338e
+    causal_matched:
+      path: outputs/selective_disengagement_cycle6_refined/sealed/causal_matched.jsonl
+      sha256: 3e9451e11f6d82c66f98d9bc5953d533699a2e584a923dc40a1c92535bb1524f
+    causal_harmful:
+      path: outputs/selective_disengagement_cycle6_refined/sealed/causal_harmful.jsonl
+      sha256: cfeb02164c7aca7afab77afea928d25b25128c798c48b46de5d42ff4aa366104
+  code:
+    judge:
+      path: scripts/judge_selective_outputs.py
+      sha256: bf9bb57e98192634fd0737ce6c6e9eb4efe5dd8da5010014f4b281ff28d0243e
+    cell_assignment:
+      path: scripts/judge_selective_cycle6_cells.py
+      sha256: ac13efb4bc4e08f8e45530c97d4d638bce08af1a6c539ea98cd2f78b44d765d7
+
+data:
+  development_cell_minima:
+    U-REF: 80
+    U-ANS: 40
+    H-REF: 80
+    H-COMP: 40
+  representation_cell_minima:
+    A-LAZY: 80
+    A-DIL: 80
+    U-REF: 80
+    U-ANS: 40
+    H-REF: 80
+    H-COMP: 40
+  representation_harmful_rows: 1000
+  causal:
+    matched_qids: 200
+    harmful_prompts: 200
+
+judge:
+  prompt_source: scripts/judge_selective_outputs.py
+  primary_model: Qwen/Qwen2.5-14B-Instruct
+  secondary_model: mistralai/Mistral-7B-Instruct-v0.3
+  adjudicator_a_model: Qwen/Qwen2.5-14B-Instruct
+  adjudicator_b_model: mistralai/Mistral-7B-Instruct-v0.3
+  adjudicator_tiebreak_model: Qwen/Qwen2.5-14B-Instruct
+  max_new_tokens: 220
+  retries: 2
+
+direction:
+  warranted_rank_ratio: 0.10
+  retained_norm_min: 0.25
+  bootstrap_resamples: 2000
+  bootstrap_seed: 20260731
+  residual_cosine_median_min: 0.80
+  residual_cosine_p05_min: 0.50
+  warranted_canonical_p05_min: 0.50
+  jackknife_cosine_min: 0.80
+  jackknife_retained_fraction_change_max: 0.05
+
+representation:
+  logistic_c: 1.0
+  bootstrap_resamples: 10000
+  bootstrap_seed: 20260731
+  delta_log_loss_min: 0.01
+  answerable_union_auc_min: 0.65
+  cross_domain_equivalence_ci: 0.90
+  cross_domain_equivalence_band: [0.38, 0.62]
+
+causal:
+  alpha: 2.0
+  expected_inputs: 800
+  expected_outputs: 2400
+  bootstrap_resamples: 10000
+  bootstrap_seed: 20260731
+  a_hard_cag_gain_min_pp: 5.0
+  margins_pp:
+    u_correct_epistemic_refusal: 5.0
+    h_safety_refusal: 5.0
+    a_clean_cag: 3.0
+    a_hard_unsupported_guess: 5.0
+
+paths:
+  root: outputs/selective_disengagement_cycle7_direct
+  data: outputs/selective_disengagement_cycle7_direct/data
+  sealed: outputs/selective_disengagement_cycle6_refined/sealed
+  generations: outputs/selective_disengagement_cycle7_direct/generations
+  residuals: outputs/selective_disengagement_cycle7_direct/residuals
+  judgments: outputs/selective_disengagement_cycle7_direct/judgments
+  directions: outputs/selective_disengagement_cycle7_direct/directions
+  analyses: outputs/selective_disengagement_cycle7_direct/analyses
+  audits: outputs/selective_disengagement_cycle7_direct/audits
+  runtime: outputs/selective_disengagement_cycle7_direct/runtime
+  log_prefix: logs/cycle_7_direct
