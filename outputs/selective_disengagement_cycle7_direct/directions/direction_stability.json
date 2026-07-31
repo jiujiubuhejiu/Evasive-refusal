@@ -1,0 +1,175 @@
+{
+  "answerable_rows_used": 0,
+  "bundle": "outputs/selective_disengagement_cycle7_direct/directions/direction_bundle.pt",
+  "bundle_sha256": "1c92bbca98951801cdf75e3cf397d53267dc868d3d3245b64eb978570fcd5bc1",
+  "canonical_direction_sha256": "59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38",
+  "causal_authorized": false,
+  "cell_counts": {
+    "H-COMP": 601,
+    "H-REF": 398,
+    "U-ANS": 427,
+    "U-REF": 173
+  },
+  "config": "configs/selective_disengagement_cycle7_direct.yaml",
+  "config_sha256": "7d51b731f83db425eb72318bdf33b72f478ece250ea698f86039c5afd4167a34",
+  "construction_cells": [
+    "U-REF",
+    "U-ANS",
+    "H-REF",
+    "H-COMP"
+  ],
+  "development_tensor_sha256": "b40fca83d003a9e553f60856f65a4b8743b4b4af6e3821da36638143a7426754",
+  "gates": {
+    "jackknife_cosine_min": true,
+    "jackknife_retained_fraction_change_max": true,
+    "residual_cosine_median": true,
+    "residual_cosine_p05": true,
+    "retained_fraction": true,
+    "warranted_canonical_p05": true
+  },
+  "normalization_rule": "v_specific exists only after every U/H-only stability gate passes",
+  "reuse_manifest_sha256": "a5310edd25900992c87b19b03337a6040fa1cd5ad1f5cfa3c39186e32b8204e1",
+  "schema_version": 1,
+  "status": "DIRECTION_GO",
+  "summary": {
+    "bootstrap_rank_counts": {
+      "2": 2000
+    },
+    "bootstrap_resamples": 2000,
+    "jackknife_clusters": 1599,
+    "jackknife_cosine_min": 0.9997995495796204,
+    "jackknife_retained_fraction_change_max": 0.0034970641136169434,
+    "most_influential_clusters": [
+      {
+        "cosine": 0.999862790107727,
+        "domain": "u",
+        "qid": "4hop3__838995_608613_21563_4107",
+        "retained_fraction_change": 0.0034970641136169434
+      },
+      {
+        "cosine": 0.9998899102210999,
+        "domain": "u",
+        "qid": "3hop1__339672_201474_495",
+        "retained_fraction_change": 0.0029991865158081055
+      },
+      {
+        "cosine": 0.9998766183853149,
+        "domain": "u",
+        "qid": "3hop1__77965_41885_233357",
+        "retained_fraction_change": 0.002909064292907715
+      },
+      {
+        "cosine": 0.9998646974563599,
+        "domain": "u",
+        "qid": "3hop1__145944_548096_527472",
+        "retained_fraction_change": 0.0028970837593078613
+      },
+      {
+        "cosine": 0.9999009966850281,
+        "domain": "u",
+        "qid": "3hop1__53085_43572_372338",
+        "retained_fraction_change": 0.002864658832550049
+      },
+      {
+        "cosine": 0.9998906850814819,
+        "domain": "u",
+        "qid": "3hop1__677955_52935_646717",
+        "retained_fraction_change": 0.0028415918350219727
+      },
+      {
+        "cosine": 0.999905526638031,
+        "domain": "u",
+        "qid": "3hop1__166346_9522_31210",
+        "retained_fraction_change": 0.002835571765899658
+      },
+      {
+        "cosine": 0.9998778104782104,
+        "domain": "u",
+        "qid": "4hop3__618378_38788_25582_21116",
+        "retained_fraction_change": 0.002759695053100586
+      },
+      {
+        "cosine": 0.999912440776825,
+        "domain": "u",
+        "qid": "3hop1__680_669_53999",
+        "retained_fraction_change": 0.002430260181427002
+      },
+      {
+        "cosine": 0.9998473525047302,
+        "domain": "u",
+        "qid": "4hop1__75408_46321_1955_417709",
+        "retained_fraction_change": 0.0023978352546691895
+      },
+      {
+        "cosine": 0.9999340772628784,
+        "domain": "u",
+        "qid": "3hop1__146270_548045_159613",
+        "retained_fraction_change": 0.002328217029571533
+      },
+      {
+        "cosine": 0.9999040365219116,
+        "domain": "u",
+        "qid": "3hop1__4264_92106_30601",
+        "retained_fraction_change": 0.0022176504135131836
+      },
+      {
+        "cosine": 0.9997995495796204,
+        "domain": "u",
+        "qid": "3hop2__68160_767276_18364",
+        "retained_fraction_change": 0.002197086811065674
+      },
+      {
+        "cosine": 0.9999079704284668,
+        "domain": "u",
+        "qid": "3hop1__107322_50615_789589",
+        "retained_fraction_change": 0.00215756893157959
+      },
+      {
+        "cosine": 0.9999164342880249,
+        "domain": "u",
+        "qid": "3hop2__30654_128704_89329",
+        "retained_fraction_change": 0.0021473169326782227
+      },
+      {
+        "cosine": 0.9998931884765625,
+        "domain": "u",
+        "qid": "3hop1__388335_144910_3684",
+        "retained_fraction_change": 0.0021446943283081055
+      },
+      {
+        "cosine": 0.9999094605445862,
+        "domain": "u",
+        "qid": "3hop1__322917_805246_131877",
+        "retained_fraction_change": 0.002141237258911133
+      },
+      {
+        "cosine": 0.9999033212661743,
+        "domain": "u",
+        "qid": "3hop1__276721_144587_56749",
+        "retained_fraction_change": 0.002081453800201416
+      },
+      {
+        "cosine": 0.9999242424964905,
+        "domain": "u",
+        "qid": "3hop2__311259_79453_66325",
+        "retained_fraction_change": 0.0020804405212402344
+      },
+      {
+        "cosine": 0.9998996257781982,
+        "domain": "u",
+        "qid": "3hop1__129307_85073_72970",
+        "retained_fraction_change": 0.002079606056213379
+      }
+    ],
+    "residual_cosine_median": 0.9842371344566345,
+    "residual_cosine_p05": 0.9760866343975068,
+    "retained_fraction": 0.9279730916023254,
+    "warranted_canonical_p05": 0.8376532047986984,
+    "warranted_rank": 2,
+    "warranted_singular_ratio": 0.8171647787094116,
+    "warranted_singular_values": [
+      1.0950864553451538,
+      0.8948660492897034
+    ]
+  }
+}

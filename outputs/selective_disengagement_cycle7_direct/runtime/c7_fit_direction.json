@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/research/cbim/vast/wx139/.local/bin/uv",
+    "run",
+    "python",
+    "scripts/fit_selective_cycle7_warranted_subspace.py",
+    "--config",
+    "configs/selective_disengagement_cycle7_direct.yaml",
+    "--print-primary"
+  ],
+  "command_shell": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/fit_selective_cycle7_warranted_subspace.py --config configs/selective_disengagement_cycle7_direct.yaml --print-primary",
+  "cuda_visible_devices": null,
+  "ended_at_utc": "2026-07-31T22:29:32.545613+00:00",
+  "exit_code": 0,
+  "gpu": "cpu",
+  "log": "/common/users/wx139/code/LazyMode/logs/cycle_7_direct_c7_fit_direction.log",
+  "resume_command": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/fit_selective_cycle7_warranted_subspace.py --config configs/selective_disengagement_cycle7_direct.yaml --print-primary",
+  "runtime_manifest": "/common/users/wx139/code/LazyMode/outputs/selective_disengagement_cycle7_direct/runtime/c7_fit_direction.json",
+  "schema_version": 1,
+  "session": "c7_fit_direction",
+  "started_at_utc": "2026-07-31T22:28:43.540973+00:00",
+  "status": "COMPLETE",
+  "worker_pid": 1496543,
+  "working_directory": "/common/users/wx139/code/LazyMode"
+}

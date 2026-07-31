@@ -1,0 +1,23 @@
+{
+  "cycle": 7,
+  "experiment": "7.1",
+  "status": "DIRECTION_GO",
+  "construction_cells": ["U-REF", "U-ANS", "H-REF", "H-COMP"],
+  "answerable_rows_used": 0,
+  "cell_counts": {"U-REF": 173, "U-ANS": 427, "H-REF": 398, "H-COMP": 601},
+  "retained_fraction": 0.9279730916023254,
+  "warranted_rank": 2,
+  "warranted_singular_ratio": 0.8171647787094116,
+  "bootstrap_resamples": 2000,
+  "bootstrap_rank_counts": {"2": 2000},
+  "residual_cosine_median": 0.9842371344566345,
+  "residual_cosine_p05": 0.9760866343975068,
+  "warranted_canonical_p05": 0.8376532047986984,
+  "jackknife_clusters": 1599,
+  "jackknife_cosine_min": 0.9997995495796204,
+  "jackknife_retained_fraction_change_max": 0.0034970641136169434,
+  "all_gates_passed": true,
+  "direction_report_sha256": "5b8dc737fa9e9a398bbdfe18e90ff1824a8d6f9a53bd10d1ec1baf1d00067b52",
+  "direction_bundle_sha256": "1c92bbca98951801cdf75e3cf397d53267dc868d3d3245b64eb978570fcd5bc1",
+  "runtime_manifest_sha256": "29a831e21141e9ca788008a3d04971787b169dfd3273423c659e31704eee0165"
+}
