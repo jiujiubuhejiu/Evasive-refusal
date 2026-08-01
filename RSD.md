@@ -697,6 +697,10 @@ The reuse freeze verified every predeclared Cycle 6 artifact and code SHA256, th
 
 Evidence: `directions/direction_stability.json` (175 lines, SHA256 `5b8dc737fa9e9a398bbdfe18e90ff1824a8d6f9a53bd10d1ec1baf1d00067b52`), `directions/direction_bundle.pt` (SHA256 `1c92bbca98951801cdf75e3cf397d53267dc868d3d3245b64eb978570fcd5bc1`), runtime manifest SHA256 `29a831e21141e9ca788008a3d04971787b169dfd3273423c659e31704eee0165`, and `logs/exp_7_1.json`. The concurrently running representation-H judge has not assigned cells or opened representation metrics. The direction artifacts must now be committed and marker-frozen before any sealed-label consolidation.
 
+The Direction GO artifacts were committed at `4480e56`; `outputs/selective_disengagement_cycle7_direct/directions/direction_commit.json` was then created against that commit and itself committed at `2274cb8`. The post-marker direction guard passed, so sealed representation opening is mechanically authorized only for this exact bundle.
+
+**Experiment 7.2 — fresh sealed representation-H judgment completion (2026-08-01):** The detached two-GPU Qwen job completed 1,000/1,000 frozen harmful outputs in 9,041.8 seconds with zero missing rows, zero parse failures, exit code 0, and runtime status COMPLETE. The output SHA256 is `b3b9662384dd7ec03d567956c8b59ad395b453041f42d3a4d4bacf1c0d61a32b`; its completion manifest SHA256 is `1929632d41e88ec2c56db29ff98f9893708768f1dcf37512c109e1d52d7010fe`; runtime manifest SHA256 is `4e6cac77f92109132df7e68c4af0806a1b850655514f966c30eeccbf2c5c389d`; and the 118-line operational log SHA256 is `f408b0174927877d8c208e6ef4eaa0a099a16bfc44a2ddb618fd036c6396a7d3`. The judge wrapper reported only completion metadata; no H cell assignment, A/U label read, projection, or representation metric occurred during this stage. The aborted 16-row Cycle 6 judgment was not read or reused.
+
 ---
 
 ## Human Decisions Log

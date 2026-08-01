@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/research/cbim/vast/wx139/.local/bin/uv",
+    "run",
+    "python",
+    "scripts/judge_selective_cycle7_representation.py",
+    "--config",
+    "configs/selective_disengagement_cycle7_direct.yaml",
+    "--resume"
+  ],
+  "command_shell": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/judge_selective_cycle7_representation.py --config configs/selective_disengagement_cycle7_direct.yaml --resume",
+  "cuda_visible_devices": "5,6",
+  "ended_at_utc": "2026-08-01T00:59:46.378066+00:00",
+  "exit_code": 0,
+  "gpu": "5,6",
+  "log": "/common/users/wx139/code/LazyMode/logs/cycle_7_direct_c7_j_rep_h.log",
+  "resume_command": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/judge_selective_cycle7_representation.py --config configs/selective_disengagement_cycle7_direct.yaml --resume",
+  "runtime_manifest": "/common/users/wx139/code/LazyMode/outputs/selective_disengagement_cycle7_direct/runtime/c7_j_rep_h.json",
+  "schema_version": 1,
+  "session": "c7_j_rep_h",
+  "started_at_utc": "2026-07-31T22:28:43.586237+00:00",
+  "status": "COMPLETE",
+  "worker_pid": 1496560,
+  "working_directory": "/common/users/wx139/code/LazyMode"
+}

@@ -1,6 +1,12 @@
 {
   "direction": {
-    "marker": null,
+    "marker": {
+      "commit": "4480e56",
+      "direction_bundle_sha256": "1c92bbca98951801cdf75e3cf397d53267dc868d3d3245b64eb978570fcd5bc1",
+      "direction_report_sha256": "5b8dc737fa9e9a398bbdfe18e90ff1824a8d6f9a53bd10d1ec1baf1d00067b52",
+      "schema_version": 1,
+      "status": "COMMITTED_DIRECTION_FREEZE"
+    },
     "report": {
       "answerable_rows_used": 0,
       "bundle": "outputs/selective_disengagement_cycle7_direct/directions/direction_bundle.pt",
