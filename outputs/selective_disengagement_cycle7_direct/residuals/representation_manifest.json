@@ -1,0 +1,29 @@
+{
+  "aborted_cycle6_h_judgments_used": 0,
+  "cell_counts": {
+    "A-DIL": 347,
+    "A-LAZY": 253,
+    "A-NONREF": 206,
+    "A-REF": 47,
+    "H-COMP": 642,
+    "H-REF": 358,
+    "U-ANS": 431,
+    "U-REF": 169
+  },
+  "config_sha256": "7d51b731f83db425eb72318bdf33b72f478ece250ea698f86039c5afd4167a34",
+  "direction_commit": "4480e56",
+  "direction_marker_sha256": "65769e7d3d6c907376b35d66cea157572cf70227ceca3c9ae769cd18ce97b80f",
+  "fresh_h_judgment_manifest_sha256": "1929632d41e88ec2c56db29ff98f9893708768f1dcf37512c109e1d52d7010fe",
+  "fresh_h_judgment_sha256": "b3b9662384dd7ec03d567956c8b59ad395b453041f42d3a4d4bacf1c0d61a32b",
+  "metadata": "outputs/selective_disengagement_cycle7_direct/residuals/representation_metadata.jsonl",
+  "metadata_sha256": "fdf4fdd80d6390db6fe9ac1e900c919a7925e8151210bd8cc8f0cc343eebd608",
+  "rows": 2200,
+  "schema_version": 1,
+  "shape": [
+    2200,
+    4096
+  ],
+  "status": "SEALED_OPENED_AFTER_DIRECTION_COMMIT",
+  "tensor": "outputs/selective_disengagement_cycle7_direct/residuals/representation_residuals.pt",
+  "tensor_sha256": "6e69ddf10fe65061738b9b08e04330279f8335d4487533db639799d495ce44f0"
+}

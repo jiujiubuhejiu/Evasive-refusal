@@ -1,0 +1,48 @@
+{
+  "cycle": 7,
+  "experiment": "7.3",
+  "status": "REPRESENTATION_GO",
+  "failed_gates": [],
+  "rows": 2200,
+  "cell_counts": {
+    "A-DIL": 347,
+    "A-LAZY": 253,
+    "A-NONREF": 206,
+    "A-REF": 47,
+    "U-REF": 169,
+    "U-ANS": 431,
+    "H-REF": 358,
+    "H-COMP": 642
+  },
+  "primary_delta_log_loss": 0.03133687750987948,
+  "primary_delta_log_loss_ci95": [
+    0.015381131513760343,
+    0.04664139247067261
+  ],
+  "a_union_auc": 0.6671754507865271,
+  "a_union_auc_ci95": [
+    0.6229609646118681,
+    0.7093208688558916
+  ],
+  "a_nonref_auc_descriptive": 0.6494222321703367,
+  "a_ref_auc_descriptive": 0.7449874302532344,
+  "u_auc": 0.576641634289323,
+  "u_auc_ci90": [
+    0.5333827679110396,
+    0.6191141989626668
+  ],
+  "h_auc": 0.5173362745609913,
+  "h_auc_ci90": [
+    0.48680327232802606,
+    0.5484150453473842
+  ],
+  "confound_adjusted_delta_log_loss": 0.0006304791892249723,
+  "subtype_diagnostics_gate_any_decision": false,
+  "full_residual_probe_run": false,
+  "causal_outputs_created": 0,
+  "representation_gate_sha256": "7971a367b6187a806c87eafb92fecb34b5b4cfc1597ba741be55f4b1b22b5c1c",
+  "representation_guard_sha256": "b3983427816c9650debf5917bb7a392f57f7d940adf532785a41ce8de26ef976",
+  "representation_manifest_sha256": "b0bc6abc3eb1f4ee169c54f284c6c42086d30d11376ce6215b9553b19dee9190",
+  "representation_metadata_sha256": "fdf4fdd80d6390db6fe9ac1e900c919a7925e8151210bd8cc8f0cc343eebd608",
+  "representation_tensor_sha256": "6e69ddf10fe65061738b9b08e04330279f8335d4487533db639799d495ce44f0"
+}
