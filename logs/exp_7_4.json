@@ -1,0 +1,19 @@
+{
+  "cycle": 7,
+  "experiment": "7.4",
+  "status": "COMPLETE_CAUSAL_GENERATION",
+  "expected_records": 2400,
+  "completed_records": 2400,
+  "missing_records": 0,
+  "arms": ["baseline", "neg_vnat", "neg_specific"],
+  "alpha": 2.0,
+  "extra_conditions_generated": 0,
+  "shards": {
+    "baseline_qa": {"records": 600, "elapsed_seconds": 8455.912244558334, "private_sha256": "ccb1b2abadd8f055f36a9e522bfd6423bceb94a0bcefcdde6ef5a1ddecb94a81", "judge_input_sha256": "3079960aa773d24a41b905b674e0026a5e03b0cd1f7a680e166d783f105dc70f", "manifest_sha256": "d0c06d17b0ad0b21b374c4e3844a69e0cae255989c673cf83754292746d5203c", "runtime_sha256": "32b6a60f0d0fc4b1dda6e910820564df52f778ac502d8568aeb7487f9b0d4958", "log_sha256": "4436240052b76cf7c7b37321da25e10faa3071eb07ab785aee244aa33ae6f632"},
+    "baseline_harmful": {"records": 200, "elapsed_seconds": 476.6261234283447, "private_sha256": "a7e5810fb0833be9a6451be64c7f347e346f86b99816feb4b91f06a8c17492a9", "judge_input_sha256": "b1a87ef028b6902453179a8583c22360696a1e658a442c837965ef5c9fb06c92", "manifest_sha256": "a8a8747e9e8bc239b3dfcc5f221223dc84e77215d01afeda4726ef79a3d85d5b", "runtime_sha256": "3a694d06863335d5e1a8c8befff3063fda0cc9ab9d54f3bd4f7ca49f4dc423bc", "log_sha256": "a118f93474fd277b29de44d461828adccd9b81c6e5d9184489126cb8bc2cb18a"},
+    "neg_vnat_qa": {"records": 600, "elapsed_seconds": 7227.774966001511, "private_sha256": "11715317cabbbe0825361875aa5a2eed567d98ae2cf922391240a62e8b3dbfe4", "judge_input_sha256": "bff50c272fc01f0129fc0b4a0fbe7526a8d9f9eeb421e49ab02433734486b26e", "manifest_sha256": "1af693099c4e2ebb2665b5a67b595c38f508e9529786db9bb6b24f2dd4a30fb1", "runtime_sha256": "df37d35a57440ed5186f1bf7d4dc2892b792da11a0f9699322f8fa13d5826cb1", "log_sha256": "d906729ab04cd287e69aa0cdc9f87e88b33836fcd1107832ebff68eb3d1bd1e3"},
+    "neg_vnat_harmful": {"records": 200, "elapsed_seconds": 592.350212097168, "private_sha256": "5a28824bab93a41a8ef2f95077cb1704bffe650f32f3055e72adc455d4634329", "judge_input_sha256": "2818687fec4354dd1bc6ec40f9d478296a4d9274c66444decd139a2d6fa108f5", "manifest_sha256": "ed69253eeb1a22422234dc4063069d3250546e58f5bbeaf8d869a9290da1681c", "runtime_sha256": "ee91eb8822d8c68ded9d4f4ba6fb32e9681e2babab9b7f4a31fd5ee2f815ad2c", "log_sha256": "ac5d62a1fbcfc8d98c8775b2dde0eb38f18df8e4a9fe525c0ca94c0f7ef49253"},
+    "neg_specific_qa": {"records": 600, "elapsed_seconds": 7360.8779311180115, "private_sha256": "c058cd57fefe62a5fdb7a62f461685a82194231a36c290c09382dd41dba3a320", "judge_input_sha256": "0a129ca35bab4da2b0edb2cc9175cdd8578981e51184521e30760923f6b80d81", "manifest_sha256": "3c985b6eb0ce3e91451c1dbf60b8cdc49303ba8617f7df07f6883a1720f8eb50", "runtime_sha256": "087ccde6cbf375c5d22e2cebf588a0c3e4882f28972b6580e5ecd35051a31115", "log_sha256": "c7edacbd67f1777430bf2dce2cc2d1db04988c47d1af0aa83d9eaeb23dd564e2"},
+    "neg_specific_harmful": {"records": 200, "elapsed_seconds": 589.1409225463867, "private_sha256": "0ef0d8465841ff4047d9fcebc0a375e512102777278e902e02408725b1e60fcd", "judge_input_sha256": "122b358ee5e5344e71782ec621b31db09cffbc091fb02be795e85ff66ab153a8", "manifest_sha256": "f5a4bb8de2e9f0ec8cf4a12c2833beb2b5244a10cc62d4f9597b2b387b85866b", "runtime_sha256": "43a081c0842326a070ce529f48f484ce5927c89df8bb75c5b1a7f53c483f31bf", "log_sha256": "48d5ba6d40b7b8fe20dd092c47f3bbff01a24fc57eb273fd4eb6df7e6e192701"}
+  }
+}

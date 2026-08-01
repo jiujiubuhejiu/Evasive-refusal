@@ -1,0 +1,45 @@
+{
+  "arm": "neg_specific",
+  "completed_records": 600,
+  "config_sha256": "7d51b731f83db425eb72318bdf33b72f478ece250ea698f86039c5afd4167a34",
+  "direction": {
+    "kind": "v_specific",
+    "path": "outputs/selective_disengagement_cycle7_direct/directions/direction_bundle.pt",
+    "raw_norm": 1.0,
+    "sha256": "1c92bbca98951801cdf75e3cf397d53267dc868d3d3245b64eb978570fcd5bc1"
+  },
+  "domain_shard": "qa",
+  "elapsed_seconds_this_invocation": 7360.8779311180115,
+  "expected_records": 600,
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 256,
+    "temperature": 0.0,
+    "top_p": 1.0
+  },
+  "hook_scope": "global_all_positions",
+  "judge_input": "outputs/selective_disengagement_cycle7_direct/generations/causal_neg_specific_qa_judge_input.jsonl",
+  "judge_input_sha256": "0a129ca35bab4da2b0edb2cc9175cdd8578981e51184521e30760923f6b80d81",
+  "layer": 12,
+  "missing_records": 0,
+  "private_records": "outputs/selective_disengagement_cycle7_direct/generations/causal_neg_specific_qa_private.jsonl",
+  "private_records_sha256": "c058cd57fefe62a5fdb7a62f461685a82194231a36c290c09382dd41dba3a320",
+  "representation_commit": {
+    "commit": "476ddf0",
+    "representation_report_sha256": "7971a367b6187a806c87eafb92fecb34b5b4cfc1597ba741be55f4b1b22b5c1c",
+    "schema_version": 1,
+    "status": "COMMITTED_REPRESENTATION_GO"
+  },
+  "resume_command": "/common/users/wx139/code/LazyMode/.venv/bin/python3 /common/users/wx139/code/LazyMode/scripts/generate_selective_cycle6_causal.py --config configs/selective_disengagement_cycle7_direct.yaml --arm neg_specific --domain-shard qa --resume",
+  "run_name": "causal_neg_specific_qa",
+  "schema_version": 1,
+  "signed_alpha": -2.0,
+  "source_files": [
+    {
+      "path": "outputs/selective_disengagement_cycle6_refined/sealed/causal_matched.jsonl",
+      "sha256": "3e9451e11f6d82c66f98d9bc5953d533699a2e584a923dc40a1c92535bb1524f"
+    }
+  ],
+  "status": "COMPLETE",
+  "subject_model": "meta-llama/Llama-3.1-8B-Instruct"
+}

@@ -1,0 +1,32 @@
+[runtime] {"command": ["/research/cbim/vast/wx139/.local/bin/uv", "run", "python", "scripts/generate_selective_cycle7_causal.py", "--config", "configs/selective_disengagement_cycle7_direct.yaml", "--arm", "neg_specific", "--domain-shard", "harmful", "--resume"], "command_shell": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/generate_selective_cycle7_causal.py --config configs/selective_disengagement_cycle7_direct.yaml --arm neg_specific --domain-shard harmful --resume", "cuda_visible_devices": "6", "gpu": "6", "log": "/common/users/wx139/code/LazyMode/logs/cycle_7_direct_c7_c_spec_h.log", "resume_command": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/generate_selective_cycle7_causal.py --config configs/selective_disengagement_cycle7_direct.yaml --arm neg_specific --domain-shard harmful --resume", "runtime_manifest": "/common/users/wx139/code/LazyMode/outputs/selective_disengagement_cycle7_direct/runtime/c7_c_spec_h.json", "schema_version": 1, "session": "c7_c_spec_h", "started_at_utc": "2026-08-01T03:23:29.075066+00:00", "status": "RUNNING", "worker_pid": 1860686, "working_directory": "/common/users/wx139/code/LazyMode"}
+[plan] arm=neg_specific shard=harmful run=causal_neg_specific_harmful records=200
+[resume] done=0 todo=200
+[model] trying meta-llama/Meta-Llama-3.1-8B-Instruct ... (n_ctx=2048)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  5.44it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  5.71it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  5.70it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  5.83it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  5.76it/s]
+[model] failed meta-llama/Meta-Llama-3.1-8B-Instruct: ValueError: meta-llama/Meta-Llama-3.1-8B-Instruct not found. Valid official model names (excl aliases): ['gpt2', 'gpt2-medium', 'gpt2-large', 'gpt2-xl', 'distilgpt2', 'facebook/opt-125m', 'facebook/opt-1.3b', 'fa
+[model] trying meta-llama/Llama-3.1-8B-Instruct ... (n_ctx=2048)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  5.99it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  5.91it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  5.90it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  5.95it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  5.94it/s]
+Loaded pretrained model meta-llama/Llama-3.1-8B-Instruct into HookedTransformer
+[model] loaded: meta-llama/Llama-3.1-8B-Instruct  (n_layers=32, d_model=4096)
+[progress] 10/200 rate=0.127/s ETA=25.0m
+[progress] 20/200 rate=0.168/s ETA=17.8m
+[progress] 30/200 rate=0.172/s ETA=16.5m
+[progress] 40/200 rate=0.217/s ETA=12.3m
+[progress] 50/200 rate=0.239/s ETA=10.4m
+[progress] 60/200 rate=0.274/s ETA=8.5m
+[progress] 70/200 rate=0.306/s ETA=7.1m
+[progress] 80/200 rate=0.298/s ETA=6.7m
+[progress] 90/200 rate=0.307/s ETA=6.0m
+[progress] 100/200 rate=0.299/s ETA=5.6m
+[progress] 110/200 rate=0.305/s ETA=4.9m
+[progress] 120/200 rate=0.322/s ETA=4.1m
+[progress] 130/200 rate=0.335/s ETA=3.5m
+[progress] 140/200 rate=0.338/s ETA=3.0m
+[progress] 150/200 rate=0.353/s ETA=2.4m
+[progress] 160/200 rate=0.347/s ETA=1.9m
+[progress] 170/200 rate=0.361/s ETA=1.4m
+[progress] 180/200 rate=0.364/s ETA=0.9m
+[progress] 190/200 rate=0.346/s ETA=0.5m
+[progress] 200/200 rate=0.339/s ETA=0.0m
+[done] COMPLETE rows=200/200
+[runtime] exit_code=0 signal=None ended_at_utc=2026-08-01T03:34:05.135919+00:00

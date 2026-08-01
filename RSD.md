@@ -707,6 +707,10 @@ The frozen `v_specific` score achieved A-LAZY-union AUROC 0.667175 (95% CI [0.62
 
 Evidence: `analyses/representation_gate.json` (346 lines, SHA256 `7971a367b6187a806c87eafb92fecb34b5b4cfc1597ba741be55f4b1b22b5c1c`), `analyses/representation_guard.json` (720 lines, SHA256 `b3983427816c9650debf5917bb7a392f57f7d940adf532785a41ce8de26ef976`), `residuals/representation_manifest.json` (SHA256 `b0bc6abc3eb1f4ee169c54f284c6c42086d30d11376ce6215b9553b19dee9190`), the 2,200-row representation metadata (SHA256 `fdf4fdd80d6390db6fe9ac1e900c919a7925e8151210bd8cc8f0cc343eebd608`), the 2,200-by-4,096 tensor (SHA256 `6e69ddf10fe65061738b9b08e04330279f8335d4487533db639799d495ce44f0`), and `logs/exp_7_3.json`. No full-residual probe, subtype construction/gate, candidate search, alpha search, temporal/gating search, causal generation, or final-test access occurred.
 
+The `REPRESENTATION_GO` report was committed at `476ddf0`; its commit-bound authorization marker was committed at `3a16412` before causal inputs were opened.
+
+**Experiment 7.4 — exact three-arm causal generation (2026-08-01):** After marker authorization, six disjoint, resumable GPU shards generated the preregistered matrix: baseline, `-2*v_nat`, and `-2*v_specific`, each with 600 QA records and 200 harmful records. All six runtime manifests report COMPLETE with exit code 0. The six generation manifests each report the exact expected count and zero missing rows, yielding 2,400/2,400 total outputs and six complete blinded judge-input files. QA shards took 7,227.8–8,455.9 seconds; harmful shards took 476.6–592.4 seconds. No extra arm, alpha, direction, temporal condition, gate, clamp, or final-test row was generated. Evidence and all 30 file hashes are recorded in `logs/exp_7_4.json`; primary labels have not yet been opened.
+
 ---
 
 ## Human Decisions Log

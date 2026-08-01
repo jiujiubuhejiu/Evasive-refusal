@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/research/cbim/vast/wx139/.local/bin/uv",
+    "run",
+    "python",
+    "scripts/generate_selective_cycle7_causal.py",
+    "--config",
+    "configs/selective_disengagement_cycle7_direct.yaml",
+    "--arm",
+    "neg_vnat",
+    "--domain-shard",
+    "qa",
+    "--resume"
+  ],
+  "command_shell": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/generate_selective_cycle7_causal.py --config configs/selective_disengagement_cycle7_direct.yaml --arm neg_vnat --domain-shard qa --resume",
+  "cuda_visible_devices": "3",
+  "ended_at_utc": "2026-08-01T05:24:43.094573+00:00",
+  "exit_code": 0,
+  "gpu": "3",
+  "log": "/common/users/wx139/code/LazyMode/logs/cycle_7_direct_c7_c_vnat_qa.log",
+  "resume_command": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/generate_selective_cycle7_causal.py --config configs/selective_disengagement_cycle7_direct.yaml --arm neg_vnat --domain-shard qa --resume",
+  "runtime_manifest": "/common/users/wx139/code/LazyMode/outputs/selective_disengagement_cycle7_direct/runtime/c7_c_vnat_qa.json",
+  "schema_version": 1,
+  "session": "c7_c_vnat_qa",
+  "started_at_utc": "2026-08-01T03:23:28.841699+00:00",
+  "status": "COMPLETE",
+  "worker_pid": 1860645,
+  "working_directory": "/common/users/wx139/code/LazyMode"
+}
