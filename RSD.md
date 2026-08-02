@@ -713,6 +713,8 @@ The `REPRESENTATION_GO` report was committed at `476ddf0`; its commit-bound auth
 
 **Experiment 7.5 — complete primary causal judgment (2026-08-02):** Three QA shards ran concurrently and the fail-closed queue launched the three harmful shards only after all QA runtimes were COMPLETE. All six primary-judge runtimes completed with exit code 0. Their manifests report exactly 600 QA and 200 harmful judgments per arm, zero missing rows, and zero parse failures, yielding 2,400/2,400 frozen primary labels. QA judging took approximately 2.1 hours and harmful judging approximately 25–26 minutes. Artifact, manifest, runtime, and operational-log hashes are recorded in `logs/exp_7_5.json`. No aggregate endpoint result was inspected and no causal claim is made at this stage; the primary labels now authorize construction of the complete endpoint-changing transition packet.
 
+**Experiment 7.6 — complete transition-packet freeze (2026-08-02):** Applying the preregistered endpoint-change rule to all frozen primary labels selected 434 baseline-to-treatment pairs involving 716 unique output records. Every selected record is included in the blinded adjudicator input; there is no sampling. The pair list SHA256 is `bca8ff092ae8fd2e425df9cd5bdfa33ef39a67bf7fa40518e5ec5ba8d4b1a0c3`, record-map SHA256 is `437592aa623e7526ab2598dc795bceb3eccca5d46a36ad8506ec5ab8fe967587`, blinded-input SHA256 is `d2e12317ef3789d6c18362c8075d941d17904380110d9a1f6d0959523a4c7d2e`, and preparation-manifest SHA256 is `5b4712d6b3b3763368f1ac2e097d30826dc1ba9dc593037aca85804e425922e3`. Aggregate causal endpoints remain unopened. This commit-frozen packet is the sole input to adjudicators A and B.
+
 ---
 
 ## Human Decisions Log
