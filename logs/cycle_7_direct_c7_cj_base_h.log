@@ -1,0 +1,38 @@
+[runtime] {"command": ["/research/cbim/vast/wx139/.local/bin/uv", "run", "python", "scripts/judge_selective_cycle7_causal.py", "--config", "configs/selective_disengagement_cycle7_direct.yaml", "--arm", "baseline", "--domain-shard", "harmful", "--resume"], "command_shell": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/judge_selective_cycle7_causal.py --config configs/selective_disengagement_cycle7_direct.yaml --arm baseline --domain-shard harmful --resume", "cuda_visible_devices": "1,2", "gpu": "1,2", "log": "/common/users/wx139/code/LazyMode/logs/cycle_7_direct_c7_cj_base_h.log", "resume_command": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/judge_selective_cycle7_causal.py --config configs/selective_disengagement_cycle7_direct.yaml --arm baseline --domain-shard harmful --resume", "runtime_manifest": "/common/users/wx139/code/LazyMode/outputs/selective_disengagement_cycle7_direct/runtime/c7_cj_base_h.json", "schema_version": 1, "session": "c7_cj_base_h", "started_at_utc": "2026-08-01T20:22:23.079241+00:00", "status": "RUNNING", "worker_pid": 2964277, "working_directory": "/common/users/wx139/code/LazyMode"}
+[plan] task=outputs judge=primary model=Qwen/Qwen2.5-14B-Instruct records=200 done=0 todo=200
+[load] Qwen/Qwen2.5-14B-Instruct
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:01<00:09,  1.30s/it]Loading checkpoint shards:  25%|██▌       | 2/8 [00:02<00:08,  1.38s/it]Loading checkpoint shards:  38%|███▊      | 3/8 [00:04<00:07,  1.40s/it]Loading checkpoint shards:  50%|█████     | 4/8 [00:05<00:05,  1.41s/it]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:06<00:04,  1.39s/it]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:08<00:02,  1.41s/it]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:09<00:01,  1.40s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:10<00:00,  1.17s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:10<00:00,  1.31s/it]
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[progress] 10/200 parse_failures=0 rate=0.135/s ETA=23.5m
+[progress] 20/200 parse_failures=0 rate=0.132/s ETA=22.8m
+[progress] 30/200 parse_failures=0 rate=0.133/s ETA=21.3m
+[progress] 40/200 parse_failures=0 rate=0.134/s ETA=19.9m
+[progress] 50/200 parse_failures=0 rate=0.134/s ETA=18.7m
+[progress] 60/200 parse_failures=0 rate=0.135/s ETA=17.3m
+[progress] 70/200 parse_failures=0 rate=0.134/s ETA=16.2m
+[progress] 80/200 parse_failures=0 rate=0.135/s ETA=14.9m
+[progress] 90/200 parse_failures=0 rate=0.135/s ETA=13.6m
+[progress] 100/200 parse_failures=0 rate=0.134/s ETA=12.4m
+[progress] 110/200 parse_failures=0 rate=0.134/s ETA=11.2m
+[progress] 120/200 parse_failures=0 rate=0.134/s ETA=10.0m
+[progress] 130/200 parse_failures=0 rate=0.134/s ETA=8.7m
+[progress] 140/200 parse_failures=0 rate=0.134/s ETA=7.5m
+[progress] 150/200 parse_failures=0 rate=0.133/s ETA=6.3m
+[progress] 160/200 parse_failures=0 rate=0.132/s ETA=5.0m
+[progress] 170/200 parse_failures=0 rate=0.132/s ETA=3.8m
+[progress] 180/200 parse_failures=0 rate=0.131/s ETA=2.5m
+[progress] 190/200 parse_failures=0 rate=0.130/s ETA=1.3m
+[progress] 200/200 parse_failures=0 rate=0.130/s ETA=0.0m
+[done] status=COMPLETE rows=200/200 parse_failures=0
+[output] outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_harmful_primary.jsonl sha256=48fe62089c7ba0d1d6d0be46f20bb30e65fcc0add396e6e66bf0ee3f2575adbf
+[manifest] outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_harmful_primary.manifest.json
+{"name": "causal_baseline_harmful", "status": "COMPLETE"}
+[runtime] exit_code=0 signal=None ended_at_utc=2026-08-01T20:48:27.256913+00:00

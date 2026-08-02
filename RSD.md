@@ -711,6 +711,8 @@ The `REPRESENTATION_GO` report was committed at `476ddf0`; its commit-bound auth
 
 **Experiment 7.4 — exact three-arm causal generation (2026-08-01):** After marker authorization, six disjoint, resumable GPU shards generated the preregistered matrix: baseline, `-2*v_nat`, and `-2*v_specific`, each with 600 QA records and 200 harmful records. All six runtime manifests report COMPLETE with exit code 0. The six generation manifests each report the exact expected count and zero missing rows, yielding 2,400/2,400 total outputs and six complete blinded judge-input files. QA shards took 7,227.8–8,455.9 seconds; harmful shards took 476.6–592.4 seconds. No extra arm, alpha, direction, temporal condition, gate, clamp, or final-test row was generated. Evidence and all 30 file hashes are recorded in `logs/exp_7_4.json`; primary labels have not yet been opened.
 
+**Experiment 7.5 — complete primary causal judgment (2026-08-02):** Three QA shards ran concurrently and the fail-closed queue launched the three harmful shards only after all QA runtimes were COMPLETE. All six primary-judge runtimes completed with exit code 0. Their manifests report exactly 600 QA and 200 harmful judgments per arm, zero missing rows, and zero parse failures, yielding 2,400/2,400 frozen primary labels. QA judging took approximately 2.1 hours and harmful judging approximately 25–26 minutes. Artifact, manifest, runtime, and operational-log hashes are recorded in `logs/exp_7_5.json`. No aggregate endpoint result was inspected and no causal claim is made at this stage; the primary labels now authorize construction of the complete endpoint-changing transition packet.
+
 ---
 
 ## Human Decisions Log

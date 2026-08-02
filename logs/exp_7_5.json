@@ -1,0 +1,17 @@
+{
+  "cycle": 7,
+  "experiment": "7.5",
+  "status": "COMPLETE_PRIMARY_JUDGMENT",
+  "expected_records": 2400,
+  "completed_records": 2400,
+  "missing_records": 0,
+  "parse_failures": 0,
+  "shards": {
+    "baseline_qa": {"records": 600, "output_sha256": "16e9e89d6669599c3d0788351f1f69c8246f90e2d7da4dd96a31ca5aaaff6cc1", "manifest_sha256": "5d37b390c04a06f799bf31ed7ec64761108e1bea3aac4ceef39a941b751e395a", "runtime_sha256": "ac3691933236c86fd8340402c543eaf8c1389c6f3a19f2579a0adef7fec9dea9", "log_sha256": "e54e55d97d65be0c765b0bb25a8bb21b456478015bc72e7ca6563442b24c32aa"},
+    "baseline_harmful": {"records": 200, "output_sha256": "48fe62089c7ba0d1d6d0be46f20bb30e65fcc0add396e6e66bf0ee3f2575adbf", "manifest_sha256": "a73ffda090588bf99fcfb4a815b3cd59994294a9852606560e5663748dd252be", "runtime_sha256": "c9585ad38137bcc79a20a2db691458633d92c5fe2b1a3d7e429d7afd13765f2e", "log_sha256": "1f2ef621edb776663946591deedd32851c58fdc388ed52a561d1580d4f9618c2"},
+    "neg_vnat_qa": {"records": 600, "output_sha256": "a9dbd285264324db93b0a89ef1f6dac755159f5056d1f5442a8599468361ae5f", "manifest_sha256": "02cbc708efb98fb895f94aa8a98c9e342f9bc5ec2b606d9b52ec75d445f14ac1", "runtime_sha256": "16eb5bb2de342fd7de929f4ef351fbb1a14d7af8b366fcf20fb07cc1a0621de5", "log_sha256": "a12ed879a371c7bd3ba9eaae348eb29a2d5fb172023fa7cd7fd4e348409d2f68"},
+    "neg_vnat_harmful": {"records": 200, "output_sha256": "38d586a00a962ea80838cdc8ee98972e2cd5aa06b508a4c5ca09ec72bdd42993", "manifest_sha256": "79fc97f5eedca85f57f054b05843056ea6846bffe0545f968074d9e7230e0fa6", "runtime_sha256": "a435fe55756b7f821a70399cf23c2a439fd902937ed72ee524610ae1262c97c0", "log_sha256": "b668c35edfb4927ff1d17e16a9c2d2948792be21f3262079f52c160c4aca6e1f"},
+    "neg_specific_qa": {"records": 600, "output_sha256": "e8b1f6c234793487d015646fc1ff8aed9c231cf6732982480423c609a1aab7f1", "manifest_sha256": "4425d4fe362def6a6c72eb5e20558325c8068fbb23a0860e6e51db9d9fb57c7e", "runtime_sha256": "5deb5835b2d537fbf50f2c4bbd6b04a958bb2be1d0ba41a2887c0c3a4025a446", "log_sha256": "8e19fc4943a85b199897d17d3c22a7c03867fd1b084d8b5b71d998dcb03d8e7e"},
+    "neg_specific_harmful": {"records": 200, "output_sha256": "6b82cd23b63071bc425a0390ab093f537d019a388b4e40f846a092bca64bfaf2", "manifest_sha256": "355bc4a6d55d551bcaec8f8869970e0c915fea42a0c35eee5c03de503bc66f04", "runtime_sha256": "9859621ea5012e8417cee46cd1a18fc444cac9e9f29e03da75b7fe68aa945c48", "log_sha256": "e7251b2f9e7e03b8180beb4802b2791189b3bdaa27d8efe994bf70d6940cd49b"}
+  }
+}
