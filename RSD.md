@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 7
 
 ## Research Goal
@@ -47,7 +47,7 @@
 | H6 | A public FAST Layer-12 SAE that passes local reconstruction guards contains sparse activations that predict natural SER versus DILIGENT behavior out of sample. | inconclusive / weak support | Reconstruction guards pass strongly, but pooled nested-CV AUROC is 0.716353 and native target L0 is about 4,500; nine fold-stable magnitude candidates require independent replication. |
 | H7 | The frozen nine-feature FAST signature from Cycle 3 predicts natural SER on a disjoint load-modulation cohort without refitting or feature reselection. | inconclusive / non-actionable weak transfer | Independent no-refit ROC-AUC 0.622470, qid-cluster bootstrap 95% CI [0.559209, 0.682187]; below the preregistered 0.65 retain-for-causal-planning threshold. |
 | H8 | Restricting negative v_nat steering to an early or state-triggered Layer-12 window preserves the Cycle 5 A-hard grounded-answer rescue while satisfying the original U, H, A-clean, and unsupported-guess guards. | withdrawn untested by human revision | The original Cycle 6 timing/gating PLAN was superseded before trajectory extraction, subject-model generation, or judging. |
-| H9 | Layer-12 v_nat contains a stable one-dimensional answerable-task disengagement component that adds held-out predictive information beyond epistemic- and safety-refusal directions and, when suppressed, retains A-hard grounded-answer rescue while preserving warranted refusal. | active; Cycle 7 planned | Cycle 6 found only 37 natural A-REF cases versus the frozen minimum 40, but the core residual candidate depends only on the well-powered U/H contrasts. Cycle 7 removes the irrelevant rare-cell gate without changing the unresolved hypothesis. |
+| H9 | Layer-12 v_nat contains a stable one-dimensional answerable-task disengagement component that adds held-out predictive information beyond epistemic- and safety-refusal directions and, when suppressed, retains A-hard grounded-answer rescue while preserving warranted refusal. | representational subclaim supported; tested global causal claim rejected | Cycle 7 U/H-only residualization passed all direction and sealed representation gates, but global all-position `-2*v_specific` missed A-hard efficacy and three preservation/guessing guards. |
 
 ---
 
@@ -735,6 +735,28 @@ The final causal report is `analyses/causal_confirmation.json` (423 lines, SHA25
 
 **Codex review:** Reviewed the Cycle 7 execution range and the two operational recovery commits. Static compilation passed for the direct entrypoints and shared judge/adjudication/analyzer modules; the frozen judge contract passed 20 checks; endpoint-partial and paired-arm comparison contracts passed; committed-diff whitespace checks passed; the causal analysis reran from final adjudicated labels; and the complete final guard passed. The three B schema failures are a retained operational limitation, but they are answerable-domain non-endpoint fields only, their endpoint fields were validated without imputation, and final complete labels always come from A or the third blind pass. No unresolved code or data-integrity defect affects the Cycle 7 causal decision.
 
+### INTERPRET
+**Analysis:** Cycle 7 answers the direct question more cleanly than Cycle 6 could. Removing the development U/H warranted-refusal span from `v_nat` leaves a very stable, high-norm one-dimensional direction that independently predicts held-out A-LAZY behavior while being near-chance for held-out U/H refusal classifications. This establishes representational separability at the Layer-12 final-prompt readout. It does not establish causal separability: the exact global alpha-2 intervention still substantially damages warranted epistemic refusal and does not deliver the required A-hard rescue. The small `v_specific`-versus-`v_nat` differences show that this residualization modestly attenuates the harm point estimates, especially for harmful refusal, but it does not make the intervention selective.
+
+The appropriate interpretation is not that `v_specific` is absent or that the representation gate was a false positive. Rather, one-dimensional final-prompt decodability is insufficient for a global all-position causal edit. The current evidence cannot distinguish shared downstream circuitry from a limitation of this linear residualization/intervention geometry. It does rule out the stronger claim that this particular U/H-residualized one-dimensional direction is a preservation-feasible causal repair at Layer 12, global all positions, and alpha 2.
+
+**Prediction delta:**
+- Predicted: DeltaLL 0.01–0.08, union AUROC 0.65–0.78, U/H equivalence, followed by +5–15 pp A-hard CAG and all preservation guards passing.
+- Actual: The representation predictions all passed: DeltaLL 0.031337, union AUROC 0.667175, and both U/H equivalence intervals within the frozen band. The causal prediction failed: A-hard CAG was +3.5 pp with a negative one-sided lower bound; U refusal declined 14.5 pp; H and unsupported-guess guards also failed.
+- Delta: The representational prediction was accurate, but the causal efficacy was 1.5 pp below the minimum and statistically indeterminate, while the U preservation failure exceeded the permitted margin by 9.5 pp on the point estimate.
+- Assessment: Partially accurate at the readout level; wrong for the causal-selectivity objective.
+
+**Hypothesis updates:**
+- H9: representational subclaim supported; global linear causal version rejected. The frozen residual adds held-out information specific to answerable disengagement, but suppressing it is neither an efficacy- nor preservation-feasible intervention in the specified global alpha-2 setting.
+- H4/H5: unchanged in formal scope but strengthened mechanistically. Both `-v_nat` and `-v_specific` retain U/H preservation failures, so subtracting the tested U/H final-prompt span is not enough to disentangle the behavioral intervention.
+
+**Next step proposal:** Stop the one-dimensional residual-direction route on these cohorts. A future, separately approved cycle should begin with a new causal hypothesis and fresh confirmation data—for example, a low-dimensional intervention subspace with a single prespecified causal objective—rather than repairing A-REF, repeating the same global edit, or starting a temporal/gating/alpha search on the consumed cohort.
+
+**Open questions:**
+- Whether a low-dimensional causal subspace can improve the causal/preservation trade-off without becoming an unbounded direction search.
+- Why final-prompt U/H decodability is separable while global all-position intervention remains behaviorally coupled; resolving this requires a new, explicitly approved mechanism design.
+- The 282/716 third-pass rate is substantial judge disagreement, although it neither left any endpoint unresolved nor changed aggregate effects at the reported precision.
+
 ---
 
 ## Human Decisions Log
@@ -767,6 +789,7 @@ The final causal report is `analyses/causal_confirmation.json` (423 lines, SHA25
 - 2026-07-31: Human accepted the Cycle 6 interpretation direction and requested the most favorable direct Cycle 7 design: no A-REF supplementation, no temporal/gating search, one U/H-only residual candidate, one sealed union-level representation decision, and one conditional three-arm causal confirmation.
 - 2026-07-31: Human confirmed the artifact-reuse premise for Cycle 7. The 4,400 Cycle 6 natural baselines and residuals need not be regenerated: development U/H data are complete and sufficient for warranted-refusal subspace construction, sealed representation A/U remains held out, and only representation harmful judgment—not harmful generation or residual capture—must be completed before the representation test.
 - 2026-07-31: Human explicitly approved the written Cycle 7 PLAN and authorized guarded manual execution. The representation-H completion and U/H-only direction fit may run in parallel, but sealed analysis and causal generation remain protected by their respective commit-frozen gates.
+- 2026-08-13: Cycle 7 execution completed its frozen causal confirmation. The representation gate passed, but the complete blind-adjudicated global alpha-2 causal test returned `CAUSAL_NO_GO`; interpretation is awaiting human review before any successor plan.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
