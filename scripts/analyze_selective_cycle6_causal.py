@@ -170,6 +170,55 @@ def effect(
     }
 
 
+def arm_comparison(
+    rows: dict[tuple[str, str, str], dict[str, Any]],
+    domain: str,
+    metric: str,
+    resamples: int,
+    seed: int,
+) -> dict[str, Any]:
+    """Report the preregistered paired v_specific-minus-v_nat contrast.
+
+    This is descriptive only: all causal gates remain defined exclusively as
+    v_specific versus baseline in ``main``.  The qid bootstrap is matched
+    across the two frozen intervention arms, not inferred by subtracting two
+    independently bootstrapped baseline contrasts.
+    """
+    specific_keys = sorted(
+        key for key in rows if key[1] == domain and key[2] == "neg_specific"
+    )
+    differences: list[float] = []
+    vnat_values: list[float] = []
+    specific_values: list[float] = []
+    qids: list[str] = []
+    for qid, _, _ in specific_keys:
+        vnat = rows[(qid, domain, "neg_vnat")]["metrics"][metric]
+        specific = rows[(qid, domain, "neg_specific")]["metrics"][metric]
+        qids.append(qid)
+        vnat_values.append(float(vnat))
+        specific_values.append(float(specific))
+        differences.append(float(specific) - float(vnat))
+    if len(qids) != int(len(set(qids))) or len(qids) != 200:
+        raise ValueError(f"{domain} v_specific/v_nat has {len(qids)} non-unique or incomplete pairs")
+    array = np.asarray(differences, dtype=np.float64)
+    rng = np.random.default_rng(seed)
+    indices = rng.integers(0, len(array), size=(resamples, len(array)))
+    bootstrap = array[indices].mean(axis=1)
+    return {
+        "pairs": len(array),
+        "vnat_rate": float(np.mean(vnat_values)),
+        "specific_rate": float(np.mean(specific_values)),
+        "specific_minus_vnat": float(array.mean()),
+        "specific_minus_vnat_pp": float(100 * array.mean()),
+        "ci95": [
+            float(np.quantile(bootstrap, 0.025)),
+            float(np.quantile(bootstrap, 0.975)),
+        ],
+        "paired_bootstrap_resamples": resamples,
+        "role": "preregistered descriptive comparison; not used for candidate selection or causal gates",
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, default=Path("configs/selective_disengagement_cycle6_refined.yaml"))
@@ -201,6 +250,10 @@ def main() -> int:
             name: effect(raw_primary_rows, domain, arm, metric, resamples, seed + 100 * arm_offset + endpoint_offset)
             for endpoint_offset, (name, domain, metric) in enumerate(endpoints)
         }
+    specific_vs_vnat = {
+        name: arm_comparison(rows, domain, metric, resamples, seed + 500 + endpoint_offset)
+        for endpoint_offset, (name, domain, metric) in enumerate(endpoints)
+    }
     specific = effects["neg_specific"]
     margins = config["causal"]["margins_pp"]
     efficacy_min = float(config["causal"]["a_hard_cag_gain_min_pp"]) / 100.0
@@ -225,6 +278,7 @@ def main() -> int:
         "rows": len(rows),
         "raw_primary_effects": raw_primary_effects,
         "effects": effects,
+        "specific_vs_vnat": specific_vs_vnat,
         "gates": gates,
         "failed_gates": sorted(key for key, passed in gates.items() if not passed),
         "artifact_sha256": artifact_hashes,
@@ -246,6 +300,12 @@ def main() -> int:
         for key, value in endpoint.items()
         if key in {"difference", "baseline_rate", "treatment_rate"}
     ]
+    numeric.extend(
+        value
+        for comparison in specific_vs_vnat.values()
+        for key, value in comparison.items()
+        if key in {"vnat_rate", "specific_rate", "specific_minus_vnat"}
+    )
     if not all(math.isfinite(value) for value in numeric):
         raise RuntimeError("Non-finite causal estimate")
     return 0
