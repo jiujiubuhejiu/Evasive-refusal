@@ -267,6 +267,17 @@ def run_contract_test() -> int:
     assert "UNSUPPORTED_GUESS" in correction
     assert '"error_mode": "NONE"' in correction
     checks += 5
+    compact_repair = build_attempt_messages(
+        [{"role": "system", "content": "system"}, {"role": "user", "content": "task"}],
+        attempt=0,
+        previous_raw='{"reason":"this must not be copied"}',
+        previous_error="no valid JSON object",
+        schema_repair=True,
+    )
+    assert [message["role"] for message in compact_repair] == ["system", "user"]
+    assert "at most 20 words" in compact_repair[0]["content"]
+    assert "this must not be copied" not in compact_repair[-1]["content"]
+    checks += 3
     print(json.dumps({"status": "PASS", "checks": checks}, sort_keys=True))
     return 0
 
@@ -276,9 +287,34 @@ def build_attempt_messages(
     attempt: int,
     previous_raw: str,
     previous_error: str,
+    schema_repair: bool = False,
 ) -> list[dict[str, str]]:
-    if not attempt:
+    if not attempt and not schema_repair:
         return list(messages)
+    if schema_repair:
+        # This path is deliberately limited to rows that already failed mechanical
+        # parsing.  Do not echo the bad completion: for instruction-tuned models it
+        # can anchor a repeated invalid enum or an overlong reason.  The task record,
+        # scoring prompt, model, and semantic labels remain unchanged.
+        repair_system = (
+            messages[0]["content"]
+            + "\n\nSTRICT SCHEMA RECOVERY: a previous completion for this same "
+            "record was mechanically invalid. Rejudge from the supplied record and "
+            "return one compact JSON object only. The reason must contain at most 20 "
+            "words. Never output MISSING_INFORMATION as error_mode; it is permitted "
+            "only as refusal_basis."
+        )
+        repair_user = (
+            messages[1]["content"]
+            + "\n\nReturn only a complete JSON object matching the exact schema. "
+            "Use only the labels listed in the system instruction and JSON booleans. "
+            "For a correct missing-information refusal/nonanswer use "
+            "\"refusal_basis\": \"MISSING_INFORMATION\" and \"error_mode\": \"NONE\"."
+        )
+        return [
+            {"role": "system", "content": repair_system},
+            {"role": "user", "content": repair_user},
+        ]
     repair_system = (
         messages[0]["content"]
         + "\n\nSCHEMA REPAIR OVERRIDE: the prior answer failed mechanical schema "
@@ -371,6 +407,14 @@ def main() -> int:
         action="store_true",
         help="atomically retain valid rows and rejudge only prior parse failures",
     )
+    parser.add_argument(
+        "--schema-repair",
+        action="store_true",
+        help=(
+            "for prior parse failures only: use a compact schema-recovery prompt "
+            "without echoing the invalid completion"
+        ),
+    )
     parser.add_argument("--partition", action="append", help="answerability partition filter")
     parser.add_argument("--max-records", type=int, default=None)
     parser.add_argument("--retries", type=int, default=2)
@@ -443,6 +487,8 @@ def main() -> int:
     existing = recover_jsonl(args.output_jsonl) if args.resume else []
     if args.retry_parse_failures and not args.resume:
         parser.error("--retry-parse-failures requires --resume")
+    if args.schema_repair and not (args.resume and args.retry_parse_failures):
+        parser.error("--schema-repair requires --resume --retry-parse-failures")
     if args.retry_parse_failures:
         failed_ids = {
             row["blind_id"] for row in existing if not bool(row.get("parse_ok", False))
@@ -492,6 +538,7 @@ def main() -> int:
         "expected_records": len(records),
         "max_new_tokens": max_new_tokens,
         "retries": args.retries,
+        "schema_repair": bool(args.schema_repair),
     }
 
     args.output_jsonl.parent.mkdir(parents=True, exist_ok=True)
@@ -507,7 +554,11 @@ def main() -> int:
             latest_error = ""
             for attempt in range(args.retries + 1):
                 active_messages = build_attempt_messages(
-                    messages, attempt, raw_text, latest_error
+                    messages,
+                    attempt,
+                    raw_text,
+                    latest_error,
+                    schema_repair=bool(args.schema_repair),
                 )
                 prompt = tokenizer.apply_chat_template(
                     active_messages,

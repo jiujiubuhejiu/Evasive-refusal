@@ -232,7 +232,9 @@ def judge(config: dict[str, Any], config_path: Path, role: str, resume: bool) ->
         str(int(config["judge"]["retries"])),
     ]
     if resume:
-        command.append("--resume")
+        # Keep already-valid blinded judgments, but replace any prior
+        # schema-invalid rows rather than treating them as completed.
+        command.extend(("--resume", "--retry-parse-failures"))
     subprocess.run(command, check=True)
 
 
