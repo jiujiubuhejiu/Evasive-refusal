@@ -1,0 +1,21 @@
+[runtime] {"command": ["/research/cbim/vast/wx139/.local/bin/uv", "run", "python", "scripts/adjudicate_selective_cycle7_transitions.py", "--config", "configs/selective_disengagement_cycle7_direct.yaml", "--stage", "b", "--resume"], "command_shell": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/adjudicate_selective_cycle7_transitions.py --config configs/selective_disengagement_cycle7_direct.yaml --stage b --resume", "cuda_visible_devices": "3,4", "gpu": "3,4", "log": "/common/users/wx139/code/LazyMode/logs/cycle_7_direct_c7_adj_b_repair.log", "resume_command": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/adjudicate_selective_cycle7_transitions.py --config configs/selective_disengagement_cycle7_direct.yaml --stage b --resume", "runtime_manifest": "/common/users/wx139/code/LazyMode/outputs/selective_disengagement_cycle7_direct/runtime/c7_adj_b_repair.json", "schema_version": 1, "session": "c7_adj_b_repair", "started_at_utc": "2026-08-13T00:50:10.924831+00:00", "status": "RUNNING", "worker_pid": 1637906, "working_directory": "/common/users/wx139/code/LazyMode"}
+[resume] atomically retained 713 valid rows and queued 3 parse failures for rejudging
+[plan] task=outputs judge=primary model=mistralai/Mistral-7B-Instruct-v0.3 records=716 done=713 todo=3
+[load] mistralai/Mistral-7B-Instruct-v0.3
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:01<00:03,  1.60s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:03<00:01,  1.68s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:04<00:00,  1.62s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:04<00:00,  1.63s/it]
+[progress] 716/716 parse_failures=3 rate=0.025/s ETA=0.0m
+[done] status=NEEDS_REVIEW rows=716/716 parse_failures=3
+[output] outputs/selective_disengagement_cycle7_direct/judgments/transition_b.jsonl sha256=e5878457d29099c145e5a55be5f40b60694f1298c44745ef3e0996e11be8236e
+[manifest] outputs/selective_disengagement_cycle7_direct/judgments/transition_b.manifest.json
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/adjudicate_selective_cycle7_transitions.py", line 13, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/adjudicate_selective_cycle6_transitions.py", line 359, in main
+    judge(config, args.config, args.stage, args.resume)
+  File "/common/users/wx139/code/LazyMode/scripts/adjudicate_selective_cycle6_transitions.py", line 238, in judge
+    subprocess.run(command, check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/common/users/wx139/code/LazyMode/.venv/bin/python3', '/common/users/wx139/code/LazyMode/scripts/judge_selective_outputs.py', '--config', 'outputs/selective_disengagement_cycle7_direct/runtime/adjudicator_b_config.yaml', '--task', 'outputs', '--judge', 'primary', '--input-jsonl', 'outputs/selective_disengagement_cycle7_direct/audits/transition_judge_input.jsonl', '--output-jsonl', 'outputs/selective_disengagement_cycle7_direct/judgments/transition_b.jsonl', '--manifest', 'outputs/selective_disengagement_cycle7_direct/judgments/transition_b.manifest.json', '--retries', '2', '--resume', '--retry-parse-failures']' returned non-zero exit status 2.
+[runtime] exit_code=1 signal=None ended_at_utc=2026-08-13T00:52:29.740150+00:00

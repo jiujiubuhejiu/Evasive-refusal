@@ -1,0 +1,8 @@
+[resume] atomically retained 713 valid rows and queued 3 parse failures for rejudging
+[plan] task=outputs judge=primary model=mistralai/Mistral-7B-Instruct-v0.3 records=716 done=713 todo=3
+[load] mistralai/Mistral-7B-Instruct-v0.3
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:01<00:03,  1.63s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:03<00:01,  1.72s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:05<00:00,  1.67s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:05<00:00,  1.68s/it]
+[progress] 716/716 parse_failures=3 rate=0.021/s ETA=0.0m
+[done] status=NEEDS_REVIEW rows=716/716 parse_failures=3
+[output] outputs/selective_disengagement_cycle7_direct/judgments/transition_b.jsonl sha256=09f2f7bdfa68a603fb61026fe16b0aa719255db3ab5afced4349e01a27ad9402
+[manifest] outputs/selective_disengagement_cycle7_direct/judgments/transition_b.manifest.json

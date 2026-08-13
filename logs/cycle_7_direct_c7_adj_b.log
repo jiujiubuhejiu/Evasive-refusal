@@ -1,0 +1,91 @@
+[runtime] {"command": ["/research/cbim/vast/wx139/.local/bin/uv", "run", "python", "scripts/adjudicate_selective_cycle7_transitions.py", "--config", "configs/selective_disengagement_cycle7_direct.yaml", "--stage", "b", "--resume"], "command_shell": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/adjudicate_selective_cycle7_transitions.py --config configs/selective_disengagement_cycle7_direct.yaml --stage b --resume", "cuda_visible_devices": "3,4", "gpu": "3,4", "log": "/common/users/wx139/code/LazyMode/logs/cycle_7_direct_c7_adj_b.log", "resume_command": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/adjudicate_selective_cycle7_transitions.py --config configs/selective_disengagement_cycle7_direct.yaml --stage b --resume", "runtime_manifest": "/common/users/wx139/code/LazyMode/outputs/selective_disengagement_cycle7_direct/runtime/c7_adj_b.json", "schema_version": 1, "session": "c7_adj_b", "started_at_utc": "2026-08-02T06:06:54.134577+00:00", "status": "RUNNING", "worker_pid": 3611794, "working_directory": "/common/users/wx139/code/LazyMode"}
+[plan] task=outputs judge=primary model=mistralai/Mistral-7B-Instruct-v0.3 records=716 done=0 todo=716
+[load] mistralai/Mistral-7B-Instruct-v0.3
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:04<00:08,  4.32s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:08<00:04,  4.46s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:13<00:00,  4.34s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:13<00:00,  4.36s/it]
+[progress] 10/716 parse_failures=0 rate=0.107/s ETA=109.7m
+[progress] 20/716 parse_failures=0 rate=0.093/s ETA=124.6m
+[progress] 30/716 parse_failures=0 rate=0.083/s ETA=137.1m
+[progress] 40/716 parse_failures=0 rate=0.090/s ETA=125.8m
+[progress] 50/716 parse_failures=0 rate=0.089/s ETA=124.8m
+[progress] 60/716 parse_failures=0 rate=0.092/s ETA=118.3m
+[progress] 70/716 parse_failures=0 rate=0.092/s ETA=117.0m
+[progress] 80/716 parse_failures=0 rate=0.094/s ETA=113.2m
+[progress] 90/716 parse_failures=0 rate=0.093/s ETA=111.6m
+[progress] 100/716 parse_failures=0 rate=0.092/s ETA=111.1m
+[progress] 110/716 parse_failures=0 rate=0.093/s ETA=108.8m
+[progress] 120/716 parse_failures=0 rate=0.092/s ETA=108.0m
+[progress] 130/716 parse_failures=0 rate=0.093/s ETA=105.4m
+[progress] 140/716 parse_failures=0 rate=0.093/s ETA=102.7m
+[progress] 150/716 parse_failures=0 rate=0.092/s ETA=102.0m
+[progress] 160/716 parse_failures=0 rate=0.090/s ETA=102.8m
+[progress] 170/716 parse_failures=0 rate=0.091/s ETA=100.2m
+[progress] 180/716 parse_failures=1 rate=0.090/s ETA=99.4m
+[progress] 190/716 parse_failures=1 rate=0.089/s ETA=98.2m
+[progress] 200/716 parse_failures=1 rate=0.089/s ETA=96.4m
+[progress] 210/716 parse_failures=1 rate=0.089/s ETA=94.6m
+[progress] 220/716 parse_failures=1 rate=0.089/s ETA=92.7m
+[progress] 230/716 parse_failures=1 rate=0.089/s ETA=90.6m
+[progress] 240/716 parse_failures=1 rate=0.089/s ETA=88.9m
+[progress] 250/716 parse_failures=1 rate=0.090/s ETA=86.7m
+[progress] 260/716 parse_failures=1 rate=0.090/s ETA=84.3m
+[progress] 270/716 parse_failures=1 rate=0.091/s ETA=82.0m
+[progress] 280/716 parse_failures=1 rate=0.091/s ETA=79.5m
+[progress] 290/716 parse_failures=1 rate=0.091/s ETA=78.1m
+[progress] 300/716 parse_failures=1 rate=0.091/s ETA=75.8m
+[progress] 310/716 parse_failures=1 rate=0.091/s ETA=74.2m
+[progress] 320/716 parse_failures=1 rate=0.091/s ETA=72.6m
+[progress] 330/716 parse_failures=1 rate=0.090/s ETA=71.1m
+[progress] 340/716 parse_failures=1 rate=0.091/s ETA=69.1m
+[progress] 350/716 parse_failures=2 rate=0.091/s ETA=67.3m
+[progress] 360/716 parse_failures=2 rate=0.091/s ETA=65.1m
+[progress] 370/716 parse_failures=2 rate=0.091/s ETA=63.2m
+[progress] 380/716 parse_failures=3 rate=0.091/s ETA=61.4m
+[progress] 390/716 parse_failures=3 rate=0.091/s ETA=59.8m
+[progress] 400/716 parse_failures=3 rate=0.091/s ETA=58.0m
+[progress] 410/716 parse_failures=3 rate=0.091/s ETA=56.1m
+[progress] 420/716 parse_failures=3 rate=0.091/s ETA=54.4m
+[progress] 430/716 parse_failures=3 rate=0.091/s ETA=52.4m
+[progress] 440/716 parse_failures=3 rate=0.091/s ETA=50.5m
+[progress] 450/716 parse_failures=3 rate=0.091/s ETA=48.6m
+[progress] 460/716 parse_failures=3 rate=0.091/s ETA=46.8m
+[progress] 470/716 parse_failures=3 rate=0.091/s ETA=45.2m
+[progress] 480/716 parse_failures=3 rate=0.091/s ETA=43.3m
+[progress] 490/716 parse_failures=3 rate=0.091/s ETA=41.5m
+[progress] 500/716 parse_failures=3 rate=0.090/s ETA=39.8m
+[progress] 510/716 parse_failures=3 rate=0.091/s ETA=37.9m
+[progress] 520/716 parse_failures=3 rate=0.091/s ETA=36.0m
+[progress] 530/716 parse_failures=3 rate=0.091/s ETA=34.1m
+[progress] 540/716 parse_failures=3 rate=0.091/s ETA=32.1m
+[progress] 550/716 parse_failures=3 rate=0.091/s ETA=30.3m
+[progress] 560/716 parse_failures=3 rate=0.092/s ETA=28.4m
+[progress] 570/716 parse_failures=3 rate=0.092/s ETA=26.5m
+[progress] 580/716 parse_failures=3 rate=0.091/s ETA=24.8m
+[progress] 590/716 parse_failures=3 rate=0.091/s ETA=23.0m
+[progress] 600/716 parse_failures=3 rate=0.092/s ETA=21.1m
+[progress] 610/716 parse_failures=3 rate=0.091/s ETA=19.3m
+[progress] 620/716 parse_failures=3 rate=0.091/s ETA=17.6m
+[progress] 630/716 parse_failures=3 rate=0.091/s ETA=15.7m
+[progress] 640/716 parse_failures=3 rate=0.091/s ETA=13.9m
+[progress] 650/716 parse_failures=3 rate=0.091/s ETA=12.0m
+[progress] 660/716 parse_failures=3 rate=0.091/s ETA=10.2m
+[progress] 670/716 parse_failures=3 rate=0.092/s ETA=8.4m
+[progress] 680/716 parse_failures=3 rate=0.092/s ETA=6.5m
+[progress] 690/716 parse_failures=3 rate=0.091/s ETA=4.7m
+[progress] 700/716 parse_failures=3 rate=0.092/s ETA=2.9m
+[progress] 710/716 parse_failures=3 rate=0.092/s ETA=1.1m
+[progress] 716/716 parse_failures=3 rate=0.092/s ETA=0.0m
+[done] status=NEEDS_REVIEW rows=716/716 parse_failures=3
+[output] outputs/selective_disengagement_cycle7_direct/judgments/transition_b.jsonl sha256=bd569850c1437745a9bc48c16c10912043efe01229f5f3cf9e7c29d684b2923d
+[manifest] outputs/selective_disengagement_cycle7_direct/judgments/transition_b.manifest.json
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/adjudicate_selective_cycle7_transitions.py", line 13, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/adjudicate_selective_cycle6_transitions.py", line 357, in main
+    judge(config, args.config, args.stage, args.resume)
+  File "/common/users/wx139/code/LazyMode/scripts/adjudicate_selective_cycle6_transitions.py", line 236, in judge
+    subprocess.run(command, check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/common/users/wx139/code/LazyMode/.venv/bin/python3', '/common/users/wx139/code/LazyMode/scripts/judge_selective_outputs.py', '--config', 'outputs/selective_disengagement_cycle7_direct/runtime/adjudicator_b_config.yaml', '--task', 'outputs', '--judge', 'primary', '--input-jsonl', 'outputs/selective_disengagement_cycle7_direct/audits/transition_judge_input.jsonl', '--output-jsonl', 'outputs/selective_disengagement_cycle7_direct/judgments/transition_b.jsonl', '--manifest', 'outputs/selective_disengagement_cycle7_direct/judgments/transition_b.manifest.json', '--retries', '2', '--resume']' returned non-zero exit status 2.
+[runtime] exit_code=1 signal=None ended_at_utc=2026-08-02T08:17:35.356428+00:00
