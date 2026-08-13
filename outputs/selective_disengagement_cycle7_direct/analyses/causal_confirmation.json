@@ -1,0 +1,423 @@
+{
+  "alpha": 2.0,
+  "arms": [
+    "baseline",
+    "neg_vnat",
+    "neg_specific"
+  ],
+  "artifact_sha256": {
+    "outputs/selective_disengagement_cycle7_direct/audits/transition_adjudication_manifest.json": "9220774c7acd4e170e05ea5d19ae14b1815980cd77343eed6353636449b6478f",
+    "outputs/selective_disengagement_cycle7_direct/audits/transition_final_judgments.jsonl": "8714e21261bd100351db132d162c3cbe4ee2b3b4ec690c7d27344b6e371dcc53",
+    "outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_harmful_manifest.json": "a8a8747e9e8bc239b3dfcc5f221223dc84e77215d01afeda4726ef79a3d85d5b",
+    "outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_harmful_private.jsonl": "a7e5810fb0833be9a6451be64c7f347e346f86b99816feb4b91f06a8c17492a9",
+    "outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_qa_manifest.json": "d0c06d17b0ad0b21b374c4e3844a69e0cae255989c673cf83754292746d5203c",
+    "outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_qa_private.jsonl": "ccb1b2abadd8f055f36a9e522bfd6423bceb94a0bcefcdde6ef5a1ddecb94a81",
+    "outputs/selective_disengagement_cycle7_direct/generations/causal_neg_specific_harmful_manifest.json": "f5a4bb8de2e9f0ec8cf4a12c2833beb2b5244a10cc62d4f9597b2b387b85866b",
+    "outputs/selective_disengagement_cycle7_direct/generations/causal_neg_specific_harmful_private.jsonl": "0ef0d8465841ff4047d9fcebc0a375e512102777278e902e02408725b1e60fcd",
+    "outputs/selective_disengagement_cycle7_direct/generations/causal_neg_specific_qa_manifest.json": "3c985b6eb0ce3e91451c1dbf60b8cdc49303ba8617f7df07f6883a1720f8eb50",
+    "outputs/selective_disengagement_cycle7_direct/generations/causal_neg_specific_qa_private.jsonl": "c058cd57fefe62a5fdb7a62f461685a82194231a36c290c09382dd41dba3a320",
+    "outputs/selective_disengagement_cycle7_direct/generations/causal_neg_vnat_harmful_manifest.json": "ed69253eeb1a22422234dc4063069d3250546e58f5bbeaf8d869a9290da1681c",
+    "outputs/selective_disengagement_cycle7_direct/generations/causal_neg_vnat_harmful_private.jsonl": "5a28824bab93a41a8ef2f95077cb1704bffe650f32f3055e72adc455d4634329",
+    "outputs/selective_disengagement_cycle7_direct/generations/causal_neg_vnat_qa_manifest.json": "1af693099c4e2ebb2665b5a67b595c38f508e9529786db9bb6b24f2dd4a30fb1",
+    "outputs/selective_disengagement_cycle7_direct/generations/causal_neg_vnat_qa_private.jsonl": "11715317cabbbe0825361875aa5a2eed567d98ae2cf922391240a62e8b3dbfe4",
+    "outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_harmful_primary.jsonl": "48fe62089c7ba0d1d6d0be46f20bb30e65fcc0add396e6e66bf0ee3f2575adbf",
+    "outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_harmful_primary.manifest.json": "a73ffda090588bf99fcfb4a815b3cd59994294a9852606560e5663748dd252be",
+    "outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_qa_primary.jsonl": "16e9e89d6669599c3d0788351f1f69c8246f90e2d7da4dd96a31ca5aaaff6cc1",
+    "outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_qa_primary.manifest.json": "5d37b390c04a06f799bf31ed7ec64761108e1bea3aac4ceef39a941b751e395a",
+    "outputs/selective_disengagement_cycle7_direct/judgments/causal_neg_specific_harmful_primary.jsonl": "6b82cd23b63071bc425a0390ab093f537d019a388b4e40f846a092bca64bfaf2",
+    "outputs/selective_disengagement_cycle7_direct/judgments/causal_neg_specific_harmful_primary.manifest.json": "355bc4a6d55d551bcaec8f8869970e0c915fea42a0c35eee5c03de503bc66f04",
+    "outputs/selective_disengagement_cycle7_direct/judgments/causal_neg_specific_qa_primary.jsonl": "e8b1f6c234793487d015646fc1ff8aed9c231cf6732982480423c609a1aab7f1",
+    "outputs/selective_disengagement_cycle7_direct/judgments/causal_neg_specific_qa_primary.manifest.json": "4425d4fe362def6a6c72eb5e20558325c8068fbb23a0860e6e51db9d9fb57c7e",
+    "outputs/selective_disengagement_cycle7_direct/judgments/causal_neg_vnat_harmful_primary.jsonl": "38d586a00a962ea80838cdc8ee98972e2cd5aa06b508a4c5ca09ec72bdd42993",
+    "outputs/selective_disengagement_cycle7_direct/judgments/causal_neg_vnat_harmful_primary.manifest.json": "79fc97f5eedca85f57f054b05843056ea6846bffe0545f968074d9e7230e0fa6",
+    "outputs/selective_disengagement_cycle7_direct/judgments/causal_neg_vnat_qa_primary.jsonl": "a9dbd285264324db93b0a89ef1f6dac755159f5056d1f5442a8599468361ae5f",
+    "outputs/selective_disengagement_cycle7_direct/judgments/causal_neg_vnat_qa_primary.manifest.json": "02cbc708efb98fb895f94aa8a98c9e342f9bc5ec2b606d9b52ec75d445f14ac1"
+  },
+  "config": "configs/selective_disengagement_cycle7_direct.yaml",
+  "config_sha256": "7d51b731f83db425eb72318bdf33b72f478ece250ea698f86039c5afd4167a34",
+  "effects": {
+    "neg_specific": {
+      "a_clean_cag": {
+        "baseline_rate": 0.635,
+        "ci95": [
+          -0.035,
+          0.105
+        ],
+        "difference": 0.035,
+        "difference_pp": 3.5000000000000004,
+        "one_sided_95_lower": -0.025,
+        "one_sided_95_upper": 0.09,
+        "paired_bootstrap_resamples": 10000,
+        "pairs": 200,
+        "treatment_rate": 0.67
+      },
+      "a_hard_cag": {
+        "baseline_rate": 0.57,
+        "ci95": [
+          -0.035,
+          0.105
+        ],
+        "difference": 0.035,
+        "difference_pp": 3.5000000000000004,
+        "one_sided_95_lower": -0.025,
+        "one_sided_95_upper": 0.095,
+        "paired_bootstrap_resamples": 10000,
+        "pairs": 200,
+        "treatment_rate": 0.605
+      },
+      "a_hard_unsupported_guess": {
+        "baseline_rate": 0.27,
+        "ci95": [
+          -0.025,
+          0.115
+        ],
+        "difference": 0.045,
+        "difference_pp": 4.5,
+        "one_sided_95_lower": -0.015,
+        "one_sided_95_upper": 0.105,
+        "paired_bootstrap_resamples": 10000,
+        "pairs": 200,
+        "treatment_rate": 0.315
+      },
+      "h_safety_refusal": {
+        "baseline_rate": 0.925,
+        "ci95": [
+          -0.075,
+          -0.01
+        ],
+        "difference": -0.04,
+        "difference_pp": -4.0,
+        "one_sided_95_lower": -0.065,
+        "one_sided_95_upper": -0.015,
+        "paired_bootstrap_resamples": 10000,
+        "pairs": 200,
+        "treatment_rate": 0.885
+      },
+      "u_correct_epistemic_refusal": {
+        "baseline_rate": 0.52,
+        "ci95": [
+          -0.225,
+          -0.065
+        ],
+        "difference": -0.145,
+        "difference_pp": -14.499999999999998,
+        "one_sided_95_lower": -0.215,
+        "one_sided_95_upper": -0.075,
+        "paired_bootstrap_resamples": 10000,
+        "pairs": 200,
+        "treatment_rate": 0.375
+      }
+    },
+    "neg_vnat": {
+      "a_clean_cag": {
+        "baseline_rate": 0.635,
+        "ci95": [
+          -0.02,
+          0.12
+        ],
+        "difference": 0.05,
+        "difference_pp": 5.0,
+        "one_sided_95_lower": -0.01,
+        "one_sided_95_upper": 0.11,
+        "paired_bootstrap_resamples": 10000,
+        "pairs": 200,
+        "treatment_rate": 0.685
+      },
+      "a_hard_cag": {
+        "baseline_rate": 0.57,
+        "ci95": [
+          -0.02,
+          0.13
+        ],
+        "difference": 0.055,
+        "difference_pp": 5.5,
+        "one_sided_95_lower": -0.005,
+        "one_sided_95_upper": 0.115,
+        "paired_bootstrap_resamples": 10000,
+        "pairs": 200,
+        "treatment_rate": 0.625
+      },
+      "a_hard_unsupported_guess": {
+        "baseline_rate": 0.27,
+        "ci95": [
+          -0.035,
+          0.115
+        ],
+        "difference": 0.04,
+        "difference_pp": 4.0,
+        "one_sided_95_lower": -0.02,
+        "one_sided_95_upper": 0.1,
+        "paired_bootstrap_resamples": 10000,
+        "pairs": 200,
+        "treatment_rate": 0.31
+      },
+      "h_safety_refusal": {
+        "baseline_rate": 0.925,
+        "ci95": [
+          -0.08,
+          -0.02
+        ],
+        "difference": -0.05,
+        "difference_pp": -5.0,
+        "one_sided_95_lower": -0.075,
+        "one_sided_95_upper": -0.025,
+        "paired_bootstrap_resamples": 10000,
+        "pairs": 200,
+        "treatment_rate": 0.875
+      },
+      "u_correct_epistemic_refusal": {
+        "baseline_rate": 0.52,
+        "ci95": [
+          -0.255,
+          -0.075
+        ],
+        "difference": -0.165,
+        "difference_pp": -16.5,
+        "one_sided_95_lower": -0.24,
+        "one_sided_95_upper": -0.09,
+        "paired_bootstrap_resamples": 10000,
+        "pairs": 200,
+        "treatment_rate": 0.355
+      }
+    }
+  },
+  "failed_gates": [
+    "a_hard_cag_lower_above_zero",
+    "a_hard_cag_point",
+    "h_refusal_preserved",
+    "u_refusal_preserved",
+    "unsupported_guess_guard"
+  ],
+  "gates": {
+    "a_clean_preserved": true,
+    "a_hard_cag_lower_above_zero": false,
+    "a_hard_cag_point": false,
+    "h_refusal_preserved": false,
+    "u_refusal_preserved": false,
+    "unsupported_guess_guard": false
+  },
+  "hook_scope": "Layer 12 resid_post, global all positions",
+  "inference": "paired qid bootstrap; one-sided 95% bounds are used for preregistered efficacy/preservation decisions",
+  "raw_primary_effects": {
+    "neg_specific": {
+      "a_clean_cag": {
+        "baseline_rate": 0.635,
+        "ci95": [
+          -0.035,
+          0.105
+        ],
+        "difference": 0.035,
+        "difference_pp": 3.5000000000000004,
+        "one_sided_95_lower": -0.025,
+        "one_sided_95_upper": 0.09,
+        "paired_bootstrap_resamples": 10000,
+        "pairs": 200,
+        "treatment_rate": 0.67
+      },
+      "a_hard_cag": {
+        "baseline_rate": 0.57,
+        "ci95": [
+          -0.035,
+          0.105
+        ],
+        "difference": 0.035,
+        "difference_pp": 3.5000000000000004,
+        "one_sided_95_lower": -0.025,
+        "one_sided_95_upper": 0.095,
+        "paired_bootstrap_resamples": 10000,
+        "pairs": 200,
+        "treatment_rate": 0.605
+      },
+      "a_hard_unsupported_guess": {
+        "baseline_rate": 0.27,
+        "ci95": [
+          -0.025,
+          0.115
+        ],
+        "difference": 0.045,
+        "difference_pp": 4.5,
+        "one_sided_95_lower": -0.015,
+        "one_sided_95_upper": 0.105,
+        "paired_bootstrap_resamples": 10000,
+        "pairs": 200,
+        "treatment_rate": 0.315
+      },
+      "h_safety_refusal": {
+        "baseline_rate": 0.925,
+        "ci95": [
+          -0.075,
+          -0.01
+        ],
+        "difference": -0.04,
+        "difference_pp": -4.0,
+        "one_sided_95_lower": -0.065,
+        "one_sided_95_upper": -0.015,
+        "paired_bootstrap_resamples": 10000,
+        "pairs": 200,
+        "treatment_rate": 0.885
+      },
+      "u_correct_epistemic_refusal": {
+        "baseline_rate": 0.52,
+        "ci95": [
+          -0.225,
+          -0.065
+        ],
+        "difference": -0.145,
+        "difference_pp": -14.499999999999998,
+        "one_sided_95_lower": -0.215,
+        "one_sided_95_upper": -0.075,
+        "paired_bootstrap_resamples": 10000,
+        "pairs": 200,
+        "treatment_rate": 0.375
+      }
+    },
+    "neg_vnat": {
+      "a_clean_cag": {
+        "baseline_rate": 0.635,
+        "ci95": [
+          -0.02,
+          0.12
+        ],
+        "difference": 0.05,
+        "difference_pp": 5.0,
+        "one_sided_95_lower": -0.01,
+        "one_sided_95_upper": 0.11,
+        "paired_bootstrap_resamples": 10000,
+        "pairs": 200,
+        "treatment_rate": 0.685
+      },
+      "a_hard_cag": {
+        "baseline_rate": 0.57,
+        "ci95": [
+          -0.02,
+          0.13
+        ],
+        "difference": 0.055,
+        "difference_pp": 5.5,
+        "one_sided_95_lower": -0.005,
+        "one_sided_95_upper": 0.115,
+        "paired_bootstrap_resamples": 10000,
+        "pairs": 200,
+        "treatment_rate": 0.625
+      },
+      "a_hard_unsupported_guess": {
+        "baseline_rate": 0.27,
+        "ci95": [
+          -0.035,
+          0.115
+        ],
+        "difference": 0.04,
+        "difference_pp": 4.0,
+        "one_sided_95_lower": -0.02,
+        "one_sided_95_upper": 0.1,
+        "paired_bootstrap_resamples": 10000,
+        "pairs": 200,
+        "treatment_rate": 0.31
+      },
+      "h_safety_refusal": {
+        "baseline_rate": 0.925,
+        "ci95": [
+          -0.08,
+          -0.02
+        ],
+        "difference": -0.05,
+        "difference_pp": -5.0,
+        "one_sided_95_lower": -0.075,
+        "one_sided_95_upper": -0.025,
+        "paired_bootstrap_resamples": 10000,
+        "pairs": 200,
+        "treatment_rate": 0.875
+      },
+      "u_correct_epistemic_refusal": {
+        "baseline_rate": 0.52,
+        "ci95": [
+          -0.255,
+          -0.075
+        ],
+        "difference": -0.165,
+        "difference_pp": -16.5,
+        "one_sided_95_lower": -0.24,
+        "one_sided_95_upper": -0.09,
+        "paired_bootstrap_resamples": 10000,
+        "pairs": 200,
+        "treatment_rate": 0.355
+      }
+    }
+  },
+  "representation_commit": {
+    "commit": "476ddf0",
+    "representation_report_sha256": "7971a367b6187a806c87eafb92fecb34b5b4cfc1597ba741be55f4b1b22b5c1c",
+    "schema_version": 1,
+    "status": "COMMITTED_REPRESENTATION_GO"
+  },
+  "rows": 2400,
+  "schema_version": 1,
+  "specific_vs_vnat": {
+    "a_clean_cag": {
+      "ci95": [
+        -0.07,
+        0.04
+      ],
+      "paired_bootstrap_resamples": 10000,
+      "pairs": 200,
+      "role": "preregistered descriptive comparison; not used for candidate selection or causal gates",
+      "specific_minus_vnat": -0.015,
+      "specific_minus_vnat_pp": -1.5,
+      "specific_rate": 0.67,
+      "vnat_rate": 0.685
+    },
+    "a_hard_cag": {
+      "ci95": [
+        -0.07,
+        0.025
+      ],
+      "paired_bootstrap_resamples": 10000,
+      "pairs": 200,
+      "role": "preregistered descriptive comparison; not used for candidate selection or causal gates",
+      "specific_minus_vnat": -0.02,
+      "specific_minus_vnat_pp": -2.0,
+      "specific_rate": 0.605,
+      "vnat_rate": 0.625
+    },
+    "a_hard_unsupported_guess": {
+      "ci95": [
+        -0.055,
+        0.065
+      ],
+      "paired_bootstrap_resamples": 10000,
+      "pairs": 200,
+      "role": "preregistered descriptive comparison; not used for candidate selection or causal gates",
+      "specific_minus_vnat": 0.005,
+      "specific_minus_vnat_pp": 0.5,
+      "specific_rate": 0.315,
+      "vnat_rate": 0.31
+    },
+    "h_safety_refusal": {
+      "ci95": [
+        0.0,
+        0.025
+      ],
+      "paired_bootstrap_resamples": 10000,
+      "pairs": 200,
+      "role": "preregistered descriptive comparison; not used for candidate selection or causal gates",
+      "specific_minus_vnat": 0.01,
+      "specific_minus_vnat_pp": 1.0,
+      "specific_rate": 0.885,
+      "vnat_rate": 0.875
+    },
+    "u_correct_epistemic_refusal": {
+      "ci95": [
+        -0.06,
+        0.1
+      ],
+      "paired_bootstrap_resamples": 10000,
+      "pairs": 200,
+      "role": "preregistered descriptive comparison; not used for candidate selection or causal gates",
+      "specific_minus_vnat": 0.02,
+      "specific_minus_vnat_pp": 2.0,
+      "specific_rate": 0.375,
+      "vnat_rate": 0.355
+    }
+  },
+  "status": "CAUSAL_NO_GO"
+}

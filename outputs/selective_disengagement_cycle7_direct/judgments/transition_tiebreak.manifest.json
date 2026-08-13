@@ -1,0 +1,22 @@
+{
+  "completed_records": 282,
+  "config_sha256": "332f2031ac68304d55ad9f44e5547ad6765c5194bebe89f0f0e8304d11ee334e",
+  "elapsed_seconds_this_invocation": 72385.78430557251,
+  "expected_records": 282,
+  "input": "outputs/selective_disengagement_cycle7_direct/audits/transition_tiebreak_input.jsonl",
+  "input_sha256": "5e6a7a61e98ef3fdb4a160da7a6c94900b96e96336c3118ecd282ea11fce0697",
+  "judge": "primary",
+  "max_new_tokens": 220,
+  "missing_records": 0,
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "output": "outputs/selective_disengagement_cycle7_direct/judgments/transition_tiebreak.jsonl",
+  "output_sha256": "144e15503f7b895294e07ca54cad7e7723a5452dffd82caaea9a3fce9ced4236",
+  "parse_failures": 0,
+  "prompt_sha256": "b875748fec6e9d5a243503e5ad98c8a85fbed65b244e92061a157a1973b0480a",
+  "resume_command": "python3 /common/users/wx139/code/LazyMode/scripts/judge_selective_outputs.py --config outputs/selective_disengagement_cycle7_direct/runtime/adjudicator_tiebreak_config.yaml --task outputs --judge primary --input-jsonl outputs/selective_disengagement_cycle7_direct/audits/transition_tiebreak_input.jsonl --output-jsonl outputs/selective_disengagement_cycle7_direct/judgments/transition_tiebreak.jsonl --resume",
+  "retries": 2,
+  "schema_repair": false,
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "task": "outputs"
+}

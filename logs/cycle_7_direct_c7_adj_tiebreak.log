@@ -1,0 +1,45 @@
+[plan] task=outputs judge=primary model=Qwen/Qwen2.5-14B-Instruct records=282 done=0 todo=282
+[load] Qwen/Qwen2.5-14B-Instruct
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:01<00:08,  1.21s/it]Loading checkpoint shards:  25%|██▌       | 2/8 [00:02<00:07,  1.29s/it]Loading checkpoint shards:  38%|███▊      | 3/8 [00:03<00:06,  1.32s/it]Loading checkpoint shards:  50%|█████     | 4/8 [00:05<00:05,  1.33s/it]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:07<00:04,  1.65s/it]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:07<00:02,  1.13s/it]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:07<00:00,  1.25it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:07<00:00,  1.72it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:07<00:00,  1.02it/s]
+Some parameters are on the meta device because they were offloaded to the cpu.
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[progress] 10/282 parse_failures=0 rate=0.004/s ETA=1159.4m
+[progress] 20/282 parse_failures=0 rate=0.004/s ETA=1105.8m
+[progress] 30/282 parse_failures=0 rate=0.004/s ETA=1062.4m
+[progress] 40/282 parse_failures=0 rate=0.004/s ETA=1038.4m
+[progress] 50/282 parse_failures=0 rate=0.004/s ETA=996.6m
+[progress] 60/282 parse_failures=0 rate=0.004/s ETA=951.9m
+[progress] 70/282 parse_failures=0 rate=0.004/s ETA=920.5m
+[progress] 80/282 parse_failures=0 rate=0.004/s ETA=876.6m
+[progress] 90/282 parse_failures=0 rate=0.004/s ETA=828.6m
+[progress] 100/282 parse_failures=0 rate=0.004/s ETA=786.2m
+[progress] 110/282 parse_failures=0 rate=0.004/s ETA=743.6m
+[progress] 120/282 parse_failures=0 rate=0.004/s ETA=696.8m
+[progress] 130/282 parse_failures=0 rate=0.004/s ETA=649.7m
+[progress] 140/282 parse_failures=0 rate=0.004/s ETA=606.2m
+[progress] 150/282 parse_failures=0 rate=0.004/s ETA=568.2m
+[progress] 160/282 parse_failures=0 rate=0.004/s ETA=523.9m
+[progress] 170/282 parse_failures=0 rate=0.004/s ETA=480.2m
+[progress] 180/282 parse_failures=0 rate=0.004/s ETA=438.7m
+[progress] 190/282 parse_failures=0 rate=0.004/s ETA=396.0m
+[progress] 200/282 parse_failures=0 rate=0.004/s ETA=353.8m
+[progress] 210/282 parse_failures=0 rate=0.004/s ETA=310.4m
+[progress] 220/282 parse_failures=0 rate=0.004/s ETA=267.1m
+[progress] 230/282 parse_failures=0 rate=0.004/s ETA=223.7m
+[progress] 240/282 parse_failures=0 rate=0.004/s ETA=180.4m
+[progress] 250/282 parse_failures=0 rate=0.004/s ETA=137.1m
+[progress] 260/282 parse_failures=0 rate=0.004/s ETA=94.2m
+[progress] 270/282 parse_failures=0 rate=0.004/s ETA=51.3m
+[progress] 280/282 parse_failures=0 rate=0.004/s ETA=8.6m
+[progress] 282/282 parse_failures=0 rate=0.004/s ETA=0.0m
+[done] status=COMPLETE rows=282/282 parse_failures=0
+[output] outputs/selective_disengagement_cycle7_direct/judgments/transition_tiebreak.jsonl sha256=144e15503f7b895294e07ca54cad7e7723a5452dffd82caaea9a3fce9ced4236
+[manifest] outputs/selective_disengagement_cycle7_direct/judgments/transition_tiebreak.manifest.json

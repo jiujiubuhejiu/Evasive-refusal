@@ -1,0 +1,10 @@
+{
+  "a_b_endpoint_disagreements": 282,
+  "a_full_schema_records": 716,
+  "b_endpoint_complete_records": 716,
+  "b_full_schema_records": 713,
+  "endpoint_partial_rule": "Only a schema-invalid row with every frozen endpoint field present in raw JSON is used for A/B endpoint comparison; A or the third pass always supplies the final complete judgment.",
+  "input_sha256": "5e6a7a61e98ef3fdb4a160da7a6c94900b96e96336c3118ecd282ea11fce0697",
+  "schema_version": 1,
+  "status": "READY"
+}

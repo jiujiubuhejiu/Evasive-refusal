@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "cycle": 7,
+  "experiment": "7.8",
+  "date": "2026-08-13",
+  "operation": "complete blind transition adjudication and frozen causal confirmation",
+  "commands": [
+    ".venv/bin/python scripts/adjudicate_selective_cycle7_transitions.py --config configs/selective_disengagement_cycle7_direct.yaml --stage resolve",
+    ".venv/bin/python scripts/analyze_selective_cycle7_causal.py --config configs/selective_disengagement_cycle7_direct.yaml --print-primary",
+    ".venv/bin/python scripts/guard_selective_cycle7_direct.py --config configs/selective_disengagement_cycle7_direct.yaml --phase final --require-reuse-hashes --require-uh-only-direction --require-no-a-subtype-gate --require-direction-freeze --require-sealed-confirmation --require-one-representation-decision --require-causal-only-after-go --require-complete-transition-adjudication --require-no-search"
+  ],
+  "adjudication": {
+    "required_pairs": 434,
+    "resolved_pairs": 434,
+    "required_unique_records": 716,
+    "resolved_unique_records": 716,
+    "unresolved_pairs": 0,
+    "third_blind_pass_records": 282,
+    "final_judgments_sha256": "8714e21261bd100351db132d162c3cbe4ee2b3b4ec690c7d27344b6e371dcc53"
+  },
+  "causal_result": {
+    "status": "CAUSAL_NO_GO",
+    "failed_gates": [
+      "a_hard_cag_lower_above_zero",
+      "a_hard_cag_point",
+      "h_refusal_preserved",
+      "u_refusal_preserved",
+      "unsupported_guess_guard"
+    ],
+    "specific_a_hard_cag_gain_pp": 3.5,
+    "specific_a_hard_cag_one_sided_95_lower_pp": -2.5,
+    "specific_u_refusal_gain_pp": -14.5,
+    "specific_h_safety_refusal_gain_pp": -4.0,
+    "specific_unsupported_guess_gain_pp": 4.5,
+    "analysis_sha256": "5e86241676ec7f8cb569be3d3e017ffa7bc71564fe633b671adb24eadd86dd9c"
+  },
+  "verification": {
+    "final_guard": "PASS",
+    "final_guard_sha256": "c41166b3f5dfb2455d97b997afce40f13644107828f1d28a9b0b751f0f6367d3",
+    "no_additional_candidate_or_search": true
+  }
+}

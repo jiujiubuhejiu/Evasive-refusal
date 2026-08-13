@@ -1,0 +1,22 @@
+{
+  "completed_records": 716,
+  "config_sha256": "d9c452234739eea62323eebaa67e95c30954987207fdcc942253a1fb70587259",
+  "elapsed_seconds_this_invocation": 142.52748680114746,
+  "expected_records": 716,
+  "input": "outputs/selective_disengagement_cycle7_direct/audits/transition_judge_input.jsonl",
+  "input_sha256": "d2e12317ef3789d6c18362c8075d941d17904380110d9a1f6d0959523a4c7d2e",
+  "judge": "primary",
+  "max_new_tokens": 220,
+  "missing_records": 0,
+  "model": "mistralai/Mistral-7B-Instruct-v0.3",
+  "output": "outputs/selective_disengagement_cycle7_direct/judgments/transition_b.jsonl",
+  "output_sha256": "09f2f7bdfa68a603fb61026fe16b0aa719255db3ab5afced4349e01a27ad9402",
+  "parse_failures": 3,
+  "prompt_sha256": "b875748fec6e9d5a243503e5ad98c8a85fbed65b244e92061a157a1973b0480a",
+  "resume_command": "python3 /common/users/wx139/code/LazyMode/scripts/judge_selective_outputs.py --config outputs/selective_disengagement_cycle7_direct/runtime/adjudicator_b_config.yaml --task outputs --judge primary --input-jsonl outputs/selective_disengagement_cycle7_direct/audits/transition_judge_input.jsonl --output-jsonl outputs/selective_disengagement_cycle7_direct/judgments/transition_b.jsonl --resume",
+  "retries": 4,
+  "schema_repair": true,
+  "schema_version": 1,
+  "status": "NEEDS_REVIEW",
+  "task": "outputs"
+}

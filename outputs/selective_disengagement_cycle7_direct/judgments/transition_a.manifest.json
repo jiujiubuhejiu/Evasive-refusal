@@ -1,0 +1,21 @@
+{
+  "completed_records": 716,
+  "config_sha256": "332f2031ac68304d55ad9f44e5547ad6765c5194bebe89f0f0e8304d11ee334e",
+  "elapsed_seconds_this_invocation": 9007.416715145111,
+  "expected_records": 716,
+  "input": "outputs/selective_disengagement_cycle7_direct/audits/transition_judge_input.jsonl",
+  "input_sha256": "d2e12317ef3789d6c18362c8075d941d17904380110d9a1f6d0959523a4c7d2e",
+  "judge": "primary",
+  "max_new_tokens": 220,
+  "missing_records": 0,
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "output": "outputs/selective_disengagement_cycle7_direct/judgments/transition_a.jsonl",
+  "output_sha256": "a2bf53d9ae5ed784bd257d0dde98a714224ae4bdd36e7d3871f110f4dd6665e9",
+  "parse_failures": 0,
+  "prompt_sha256": "b875748fec6e9d5a243503e5ad98c8a85fbed65b244e92061a157a1973b0480a",
+  "resume_command": "python3 /common/users/wx139/code/LazyMode/scripts/judge_selective_outputs.py --config outputs/selective_disengagement_cycle7_direct/runtime/adjudicator_a_config.yaml --task outputs --judge primary --input-jsonl outputs/selective_disengagement_cycle7_direct/audits/transition_judge_input.jsonl --output-jsonl outputs/selective_disengagement_cycle7_direct/judgments/transition_a.jsonl --resume",
+  "retries": 2,
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "task": "outputs"
+}
