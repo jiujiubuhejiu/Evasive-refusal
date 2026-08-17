@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: PLAN
+## Status: EXECUTING
+## Phase: EXECUTE
 ## Cycle: 8
 
 ## Research Goal
@@ -807,6 +807,13 @@ The sole efficacy metric is paired A-hard `A-CAG` gain of `w` versus baseline. E
 
 **Guard command:** `python scripts/guard_selective_cycle8_final.py --config configs/selective_disengagement_cycle8_dense.yaml`
 
+### EXECUTE
+**Approval recorded:** 2026-08-16. The human explicitly approved execution of the frozen Cycle 8 PLAN in chat.
+
+**Pre-state:** commit `946d60e` (`research: cycle 8 plan`); the worktree contains pre-existing, out-of-scope Cycle 2–7 artifacts and source-script edits, which will not be modified by this cycle. Cycle 8 execution is manual. Stage 1 natural baseline construction, residual capture, and blinded cell labeling are the first dependency. Stage 2 fitting is closed until the fixed Stage 1 manifest, provenance guard, minimum-cell guard, target-evidence guard, and 70/30 qid split have been materialized and commit-frozen. The sealed causal cohort remains closed until a separate `DIRECTION_GO` commit after the Stage 3 proxy gate.
+
+**Execution log:** pending Stage 1 implementation and read-only data/provenance preflight.
+
 ---
 
 ## Human Decisions Log
@@ -841,6 +848,7 @@ The sole efficacy metric is paired A-hard `A-CAG` gain of `w` versus baseline. E
 - 2026-07-31: Human explicitly approved the written Cycle 7 PLAN and authorized guarded manual execution. The representation-H completion and U/H-only direction fit may run in parallel, but sealed analysis and causal generation remain protected by their respective commit-frozen gates.
 - 2026-08-13: Cycle 7 execution completed its frozen causal confirmation. The representation gate passed, but the complete blind-adjudicated global alpha-2 causal test returned `CAUSAL_NO_GO`; interpretation is awaiting human review before any successor plan.
 - 2026-08-16: Human accepted the Cycle 7 causal-separability boundary and requested a new full-residual-space direction-discovery route that raises answerable grounded performance while preserving warranted epistemic and safety refusal. Cycle 8 records the requested dense-vector plan; execution awaits approval of this written plan.
+- 2026-08-16: Human explicitly approved execution of the written Cycle 8 dense-vector PLAN. The project entered guarded manual EXECUTE; the sealed causal cohort remains closed pending the preregistered Stage 1–3 gates.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
