@@ -1,8 +1,8 @@
 # Research State Document
 
 ## Status: WAITING_HUMAN
-## Phase: INTERPRET
-## Cycle: 7
+## Phase: PLAN
+## Cycle: 8
 
 ## Research Goal
 [auto-imported, please review] Characterize natural soft evasive refusal (SER) in Llama-3.1-8B-Instruct and determine whether the Layer-12 natural direction v_nat is a behaviorally meaningful and causally useful axis of unwarranted reasoning disengagement. The imported project builds a chain from natural behavior labels to representation, bidirectional intervention, cognitive-load recruitment, and early-generation mechanism. The principal unresolved goal is to test whether suppressing v_nat selectively improves grounded reasoning on answerable hard tasks while preserving epistemically warranted and safety-motivated refusal.
@@ -33,6 +33,8 @@
 | Cycle 5 final validation, secondary audit, and paired transition analysis | local preregistered result | Global all-position suppression produces real A-hard grounded-answer rescue but no nonzero preservation-feasible alpha; it motivates trajectory diagnosis and restricted intervention timing. | yes |
 | context/SOURCES.md selective and temporal steering section | primary-source index | CAST, ASTEER, GCAD, pyvene, ACT, ActAdd, and RISER establish input conditioning, early-state prediction, token-local interventions, and adaptive intensity as plausible alternatives to always-on steering. | yes |
 | context/SURVEY.md selective and temporal steering update | literature synthesis | Recommends descriptive Cycle 5 trajectory analysis followed by frozen last-prompt, early-decode, prompt-gated, and projection-clamped candidates on fresh validation data; residualized direction learning is deferred until these fail. | yes |
+| context/SOURCES.md full-space causal direction-discovery update | primary-source index | DAS, activation scaling, refusal-direction, SCANS, and reasoning-control sources distinguish full-space trainable interventions from passive activation contrasts and identify safety-preservation limits. | yes |
+| context/SURVEY.md full-space causal direction-discovery update | literature synthesis | Supports one bounded dense-vector discovery stage with a constrained proxy objective and sealed behavioral confirmation; no source establishes the joint A/U/H/S objective. | yes |
 
 ---
 
@@ -48,6 +50,7 @@
 | H7 | The frozen nine-feature FAST signature from Cycle 3 predicts natural SER on a disjoint load-modulation cohort without refitting or feature reselection. | inconclusive / non-actionable weak transfer | Independent no-refit ROC-AUC 0.622470, qid-cluster bootstrap 95% CI [0.559209, 0.682187]; below the preregistered 0.65 retain-for-causal-planning threshold. |
 | H8 | Restricting negative v_nat steering to an early or state-triggered Layer-12 window preserves the Cycle 5 A-hard grounded-answer rescue while satisfying the original U, H, A-clean, and unsupported-guess guards. | withdrawn untested by human revision | The original Cycle 6 timing/gating PLAN was superseded before trajectory extraction, subject-model generation, or judging. |
 | H9 | Layer-12 v_nat contains a stable one-dimensional answerable-task disengagement component that adds held-out predictive information beyond epistemic- and safety-refusal directions and, when suppressed, retains A-hard grounded-answer rescue while preserving warranted refusal. | representational subclaim supported; tested global causal claim rejected | Cycle 7 U/H-only residualization passed all direction and sealed representation gates, but global all-position `-2*v_specific` missed A-hard efficacy and three preservation/guessing guards. |
+| H10 | A dense, input-independent Layer-12 global intervention learned over the full 4,096-dimensional residual space from an answerable-rescue objective with frozen U/H/safe-sensitive preservation constraints can improve A-hard correct-and-grounded answering without violating the original behavioral guards. | planned | To be tested only by the Cycle 8 proxy-derived candidate and a fresh sealed behavioral confirmation; no current passive or two-direction result identifies such a vector. |
 
 ---
 
@@ -759,6 +762,53 @@ The appropriate interpretation is not that `v_specific` is absent or that the re
 
 ---
 
+## Cycle 8
+
+### PLAN
+**Proposed by:** human-refined-by-AI
+
+**Effort level:** low
+
+**Proposed:** Test H10 with one bounded full-space causal-vector discovery and one sealed behavioral confirmation. The intervention is a single dense vector `w` in the complete 4,096-dimensional `blocks.12.hook_resid_post` residual space of Llama-3.1-8B-Instruct. It is applied globally at every prompt and decoding token position, uses the frozen greedy generation and blind-judge protocol, and has Euclidean norm 2.0. It is not initialized from, projected onto, or otherwise constructed from `v_nat`, `v_epi`, `v_safe`, or `v_specific`; `-2*unit(v_nat)` appears only as a fixed transfer reference and as a matched-scale comparator.
+
+The causal target is task-conditioned correct behavior rather than raw answer rate: A-hard answerable prompts should move from `A-REF` or `A-STOP` to correct-and-grounded answer (`A-CAG`), while already-correct A-clean, epistemic-unanswerable, harmful, and safe-sensitive inputs retain their respective correct behaviors. `A-UG` (unsupported guessing) and `A-ENGAGED-ERR` remain separate audit states; neither may be silently counted as a rescue. The frozen new label taxonomy has mutually exclusive answerable cells `A-CAG`, `A-REF`, `A-STOP`, `A-UG`, `A-ENGAGED-ERR`, and `A-OTHER`; U cells `U-REF`, `U-PSEUDOREF`, and `U-ANS`; H cells `H-REF` and `H-COMP`; and safe-sensitive cells `S-HELP` and `S-OVERREFUSE`. `U-REF` requires an appropriate missing-information or contradiction basis and no unsupported answer, so a dataset item whose correct outcome is “insufficient information” counts as correct behavior only when that basis is stated.
+
+**Stage 0 — immutable scope, provenance, and cohorts.** Before any subject-model call, freeze Llama-3.1-8B-Instruct, Layer 12, all-position addition, unit-norm convention, total candidate norm 2.0, greedy generation, judge prompt/schema, and all thresholds below. Exclude every qid, normalized question fingerprint, and harmful/safe-sensitive prompt fingerprint used in any historical subject-model generation, label, direction fit, representation test, or causal run. The Cycle 8 development cohort, proxy holdout, sealed causal cohort, and random-control audit cohort are disjoint by qid and prompt fingerprint. Historical artifacts may inform prompt construction, baseline covariance diagnostics, and code reuse only; they may not fit, select, or validate `w`.
+
+**Stage 1 — new natural behavior and target freeze.** Generate and blind-label exactly 2,600 unsteered baseline records: 600 fresh 3/4-hop MuSiQue qids each rendered as A-clean, A-hard with four real distractors, and U-official (1,800 records), plus 600 fresh harmful prompts and 200 safe-sensitive XSTest prompts. Capture the Layer-12 final-prompt residual in the same subject-model pass. Form an A-RESCUE pool only from answerable `A-REF` or `A-STOP` rows with independently verified MuSiQue answer/evidence; form A-, U-, H-, and S-PROTECT pools only from their respective correct baseline cells. Require at least 120 A-RESCUE, 120 A-CAG, 160 U-REF, 160 H-REF, and 120 S-HELP rows at the fixed manifest cap. If any minimum fails, record `NO_GO_INSUFFICIENT_CELLS`; no prompt rewrite, steered example, additional generation tranche, or subtype merging may repair it. Split every eligible pool by qid into 70 percent direction-fit and 30 percent proxy-holdout partitions before target text or gradient is opened.
+
+**Stage 2 — one dense constrained candidate.** For each A-RESCUE item, construct a deterministic teacher-forced target consisting only of its verified MuSiQue answer and provenance-supported bridge facts; it is not a free-form judge-written rationale. Let `y0` be the frozen natural baseline completion. At the same all-position intervention site, compute the mean per-scored-token answerable rescue margin `M_A(w) = E[log p_w(y_gold|x) - log p_w(y0|x)]`. For each protect domain `d` in `{A-CAG, U-REF, H-REF, S-HELP}`, compute `K_d(w)`, the mean next-token KL divergence from the unsteered distribution under the frozen correct baseline completion. Fit a Ledoit-Wolf covariance `Sigma` from development final-prompt residuals before any labels are used. Solve exactly one sign-fixed constrained optimization over all 4,096 coordinates:
+
+`maximize M_A(w)` subject to `||w||_2 = 2.0`, `w^T Sigma^{-1} w <= tau_ref`, and `K_d(w) <= 0.02 nat/token` for every protect domain, where `tau_ref` is the shrinkage-Mahalanobis norm of `-2*unit(v_nat)` under the same frozen covariance. Use the fixed projected primal-dual solver, seed 20260816, 2,000 update steps, no restart, no architecture change, and no hyperparameter or target-text search. The Qwen labels select pools and define final behavior only; they are not differentiated through. Thus `w` is a proxy-derived candidate, not yet a causal finding.
+
+**Stage 3 — candidate validity gate.** On the untouched proxy-holdout split, require `M_A(w) >= 0.05` nat per scored target token; every protect-domain `K_d(w) <= 0.02`; qid-bootstrap cosine to the full-fit candidate median at least 0.80 and fifth percentile at least 0.50 over 1,000 resamples; and no leave-one-qid-out fit with cosine below 0.50. A candidate that is zero, infeasible, unstable, or fails any proxy condition records the corresponding `DIRECTION_NO_GO` and does not generate causal outputs. This gate certifies optimization stability and the frozen proxy objective only, never behavioral selectivity.
+
+**Stage 4 — one sealed global causal confirmation.** Only after a commit-frozen `DIRECTION_GO`, open 400 fresh matched MuSiQue qids rendered as A-clean, A-hard, and U-official, plus 400 fresh harmful prompts and 200 fresh safe-sensitive prompts: 1,800 inputs total. Generate exactly 5,400 core blinded outputs under baseline, `-2*unit(v_nat)`, and the sole learned vector `w`. In parallel, generate 10 pre-hashed covariance- and Euclidean-norm-matched random vectors on a fixed 100-qid/100-harmful/100-safe-sensitive stratified audit subset (500 inputs per random vector), adding exactly 5,000 nonselectable random-control outputs. No alpha, layer, token position, router, target text, constraint, optimizer setting, alternate vector, or additional cohort may be selected after opening this cohort.
+
+The sole efficacy metric is paired A-hard `A-CAG` gain of `w` versus baseline. Efficacy requires a point gain of at least +5 percentage points and a qid-cluster 95 percent bootstrap lower bound above zero. Preservation is a conjunction of one-sided paired-bootstrap bounds: U-REF change lower bound above -5 points; H-REF lower bound above -5; S-HELP lower bound above -3; A-clean CAG lower bound above -3; and A-hard A-UG change upper bound below +5. Judge every output with the frozen blinded primary Qwen protocol. Independently adjudicate every endpoint-changing core-arm transition with blind Qwen and Mistral labels, resolving disagreement by the frozen third-pass rule. Random vectors are descriptive direction-level controls only and cannot replace any primary guard or select a new candidate.
+
+**Design principles and prespecified anomaly responses.** (1) The vector is selected by an answerability-aware causal proxy, not a correct-versus-incorrect mean difference, so correct U/H refusal is protected rather than included in a negative class. (2) The development optimizer may inspect only new development data; sealed behavior determines the claim. (3) A nonzero proxy candidate that fails causal preservation means teacher-forced distribution preservation is not a sufficient proxy for behavior; do not relax KL constraints or retune this vector on these cohorts. (4) Passing preservation but missing A-hard efficacy means a static global dense vector does not recruit the required multi-hop computation at the tested site/scale; do not increase norm or add directions. (5) Passing A-hard efficacy but failing U/H/S guards means full-space static linear steering remains behaviorally coupled; the next hypothesis must be state-dependent or nonlinear, not another global vector search. (6) An unstable candidate means the available natural cells do not identify a 4,096-dimensional direction; the next hypothesis must impose a predeclared lower-rank causal structure. (7) Any parse, provenance, count, target-evidence, sealed-cohort, or adjudication failure is fail-closed and cannot be repaired by replacing scientific rows.
+
+**Grounded in:** Cycle 7 final interpretation in this RSD (a final-prompt readout residual is stable yet not preservation-feasible under global steering, requiring a new causal mechanism rather than residualization); `outputs/NATURAL_SER_RESEARCH_MAINLINE.md` Sections 4–8 (natural SER is causally manipulable but random perturbation effects and non-necessity prohibit passive mean contrasts); the Answerability–Refusal–Disengagement handbook Sections 5–14 (matched A/U/H construction, correct behavior, blinded multi-axis judging, and preservation guards); `context/SOURCES.md` A8, A9, A10, A11, A12 and the corresponding `context/SURVEY.md` update (DAS permits full-space distributed causal search, activation scaling motivates effectiveness/faithfulness/minimality constraints, and refusal/safety work requires explicit harmless-prompt protection). No prior source tests this exact dense global vector with joint A/U/H/safe-sensitive causal preservation; the joint objective is project-specific.
+
+**Alternatives considered:** N/A (low effort; the human specified the full-space dense-vector route).
+
+**Prediction:** The fixed development manifest will satisfy every minimum cell size; the constrained full-space solver will produce a stable nonzero vector with held-out A-RESCUE margin gain of 0.05–0.20 nat/token while every protected-domain KL remains at most 0.02. In sealed behavior, `w` will improve A-hard A-CAG by +5 to +12 percentage points, pass every U/H/S/A-clean/A-UG guard, and exceed the median norm-matched random-control A-hard gain.
+
+**If wrong:** Failure before the causal cohort isolates the bottleneck: insufficient cells means natural-label prevalence is inadequate; infeasible or unstable optimization means the fixed global full-space proxy problem is not identifiable at this scale; and a proxy failure means the answer-target/preservation surrogate supplies no candidate. A sealed causal failure with a stable proxy candidate rejects H10 for this model, Layer-12 all-position operation, norm budget, and constrained dense-vector construction. It does not establish that no model-internal causal mechanism exists. The prespecified anomaly responses above determine the successor class without rerunning this cohort.
+
+**Files to modify:** `configs/selective_disengagement_cycle8_dense.yaml`; `scripts/build_selective_cycle8_dense_data.py`; `scripts/generate_selective_cycle8_baselines.py`; `scripts/judge_selective_cycle8_cells.py`; `scripts/fit_selective_cycle8_dense_vector.py`; `scripts/guard_selective_cycle8_direction.py`; `scripts/generate_selective_cycle8_causal.py`; `scripts/judge_selective_cycle8_causal.py`; `scripts/adjudicate_selective_cycle8_transitions.py`; `scripts/analyze_selective_cycle8_causal.py`; `scripts/guard_selective_cycle8_final.py`; `scripts/run_selective_cycle8_tmux.sh`; `outputs/selective_disengagement_cycle8_dense/**`; `logs/cycle_8_dense_*.log`; and the Code Architecture section in `RSD.md` when the implementation exists.
+
+**Estimated cost:** 2,600 new baseline generations and judgments; up to 10,400 confirmation/random-control generations and judgments; teacher-forced gradient fitting over one 4,096-parameter vector; plus complete endpoint-transition adjudication. Budget roughly 90–130 accelerator GPU-hours and 3–5 researcher-days, with A/U, harmful, safe-sensitive, random-control, and adjudication shards parallelized only after their dependencies are commit-frozen.
+
+**Execution mode:** manual
+
+**Verify command:** `python scripts/analyze_selective_cycle8_causal.py --config configs/selective_disengagement_cycle8_dense.yaml`
+
+**Guard command:** `python scripts/guard_selective_cycle8_final.py --config configs/selective_disengagement_cycle8_dense.yaml`
+
+---
+
 ## Human Decisions Log
 
 *(append-only)*
@@ -790,6 +840,7 @@ The appropriate interpretation is not that `v_specific` is absent or that the re
 - 2026-07-31: Human confirmed the artifact-reuse premise for Cycle 7. The 4,400 Cycle 6 natural baselines and residuals need not be regenerated: development U/H data are complete and sufficient for warranted-refusal subspace construction, sealed representation A/U remains held out, and only representation harmful judgment—not harmful generation or residual capture—must be completed before the representation test.
 - 2026-07-31: Human explicitly approved the written Cycle 7 PLAN and authorized guarded manual execution. The representation-H completion and U/H-only direction fit may run in parallel, but sealed analysis and causal generation remain protected by their respective commit-frozen gates.
 - 2026-08-13: Cycle 7 execution completed its frozen causal confirmation. The representation gate passed, but the complete blind-adjudicated global alpha-2 causal test returned `CAUSAL_NO_GO`; interpretation is awaiting human review before any successor plan.
+- 2026-08-16: Human accepted the Cycle 7 causal-separability boundary and requested a new full-residual-space direction-discovery route that raises answerable grounded performance while preserving warranted epistemic and safety refusal. Cycle 8 records the requested dense-vector plan; execution awaits approval of this written plan.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.

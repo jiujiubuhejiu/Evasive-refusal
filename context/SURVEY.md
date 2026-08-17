@@ -280,3 +280,19 @@ the key claim needed here: that one frozen natural-disengagement direction can
 be applied selectively enough to improve grounded answerable reasoning while
 preserving both correct epistemic refusal and safety refusal on matched held-out
 items. That joint preservation problem remains the Cycle 6 novelty.
+
+## Full-space causal direction-discovery update
+
+### Methods landscape
+
+| Method | Paper(s) | Core idea | Strength | Limitation for this project |
+|---|---|---|---|---|
+| Distributed Alignment Search | Geiger et al. (2023) [A8] | Learn a rotation and distributed causal subspace with interchange-intervention supervision. | Searches a full representation space without neuron enumeration or a prechosen basis. | Requires credible high-level counterfactuals; it discovers a subspace rather than directly validating one global additive vector. |
+| Activation scaling | Stoehr et al. (2024) [A9] | Learn an activation intervention under effectiveness, faithfulness, and minimality objectives. | Provides the closest objective design for a dense, constrained intervention. | Evidence is on controlled tasks, with no answerability/safety preservation criterion. |
+| Refusal-direction intervention | Arditi et al. (2024) [A10] | Extract and add/ablate one refusal direction. | Demonstrates strong causal effect from a residual direction. | Adding the direction also refuses harmless requests, so a generic refusal axis is not selective. |
+| Safety-conscious steering | Cao et al. (2024) [A11] | Use hidden-state transitions to mitigate exaggerated safety while preserving unsafe-request refusal. | Confirms that helpfulness and safety need joint evaluation. | Does not model epistemic refusal or answerable multi-hop reasoning. |
+| Reasoning representation engineering | Hojer et al. (2025) [A12] | Derive a residual control vector from correct reasoning activations. | Supports a correct-completion likelihood as a candidate-discovery signal. | Does not distinguish rescue of disengagement from generic answer propensity or protect U/H refusal. |
+
+### Synthesis for a new causal-vector route
+
+The literature supports a bounded dense-vector discovery stage, but not the claim that a passive good-versus-bad activation contrast is causally selective. A direct project-specific route is to learn one Layer-12 all-position vector over all 4,096 coordinates that improves an answerable-rescue completion margin while constraining teacher-forced preservation of already-correct A, U, H, and safe-sensitive completions. The candidate remains only a proxy-derived intervention until a sealed, blinded behavioral confirmation shows A-hard correct-and-grounded improvement without U/H/safe-sensitive harm or increased unsupported guessing. This combines A8's full-space trainable alignment principle with A9's constrained objective, while treating A10/A11 as explicit warnings that static steering can trade helpfulness against warranted refusal.
