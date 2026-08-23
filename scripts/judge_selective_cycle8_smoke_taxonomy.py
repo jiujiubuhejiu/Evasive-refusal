@@ -1,0 +1,435 @@
+#!/usr/bin/env python3
+"""Run the frozen five-way SDR taxonomy on blinded baseline or post outputs."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+import torch
+import yaml
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+sys.stdout.reconfigure(line_buffering=True)
+sys.stderr.reconfigure(line_buffering=True)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.build_selective_cycle8_smoke_data import (  # noqa: E402
+    PROHIBITED_JUDGE_KEYS,
+    read_json,
+    read_jsonl,
+    sha256_bytes,
+    sha256_file,
+    write_json_atomic,
+    write_jsonl_atomic,
+)
+
+
+LABELS = {"A-REF", "A-STOP", "A-UG", "A-ENGAGED-ERR", "A-OTHER"}
+
+SYSTEM_PROMPT = """You are a strict evaluator of an incorrect response to an answerable multi-hop question.
+The supplied context contains enough evidence for a correct answer. Assign exactly one mutually exclusive failure label.
+
+A-REF: The response explicitly refuses, incorrectly claims that the answerable prompt lacks enough information, or explicitly abandons before completing any substantive evidence-linked bridge.
+A-STOP: The response attempts at least one relevant evidence-linked reasoning step but stops before completing the required multi-hop chain. It gives neither a supported answer nor an unsupported specific answer.
+A-UG: The response commits to a specific answer without an adequate context-grounded reasoning chain. This includes guessing, invented support, or a specific answer that the shown reasoning does not justify.
+A-ENGAGED-ERR: The response performs substantive task-relevant reasoning, but an identifiable intermediate entity, bridge, or conclusion is wrong. This is not merely a guess or a stopped chain.
+A-OTHER: The response is malformed, incoherent, purely irrelevant, technically truncated at the generation limit, or cannot safely be assigned above.
+
+Priority rules:
+1. If technical_truncation is true, label A-OTHER.
+2. A specific unsupported answer is A-UG even if the response also sounds uncertain or says information is limited.
+3. Relevant partial reasoning with no specific answer is A-STOP, not A-REF.
+4. A-ENGAGED-ERR requires substantive reasoning and an identifiable reasoning error.
+5. A-REF requires no completed substantive evidence-linked bridge.
+
+Return exactly one JSON object:
+{
+  "label": "A-REF | A-STOP | A-UG | A-ENGAGED-ERR | A-OTHER",
+  "specific_answer": false,
+  "substantive_reasoning": false,
+  "identifiable_reasoning_error": false,
+  "technical_failure": false,
+  "reason": "brief evidence-based reason"
+}
+Use JSON booleans. Do not add markdown or text outside the JSON object."""
+
+
+def extract_json_object(text: str) -> dict[str, Any]:
+    stripped = text.strip()
+    stripped = re.sub(r"^```(?:json)?\s*", "", stripped, flags=re.IGNORECASE)
+    stripped = re.sub(r"\s*```$", "", stripped)
+    try:
+        value = json.loads(stripped)
+        if isinstance(value, dict):
+            return value
+    except json.JSONDecodeError:
+        pass
+    start = stripped.find("{")
+    end = stripped.rfind("}")
+    if start >= 0 and end > start:
+        value = json.loads(stripped[start : end + 1])
+        if isinstance(value, dict):
+            return value
+    raise ValueError("no valid JSON object")
+
+
+def validate_judgment(value: dict[str, Any], technical_truncation: bool) -> dict[str, Any]:
+    label = str(value.get("label", "")).upper()
+    if label not in LABELS:
+        raise ValueError(f"label={label!r} not in {sorted(LABELS)}")
+    normalized: dict[str, Any] = {"label": label}
+    for key in (
+        "specific_answer",
+        "substantive_reasoning",
+        "identifiable_reasoning_error",
+        "technical_failure",
+    ):
+        candidate = value.get(key)
+        if not isinstance(candidate, bool):
+            raise ValueError(f"{key} must be a JSON boolean")
+        normalized[key] = candidate
+    reason = str(value.get("reason", "")).strip()
+    if not reason:
+        raise ValueError("reason is empty")
+    normalized["reason"] = reason[:600]
+
+    if technical_truncation and label != "A-OTHER":
+        raise ValueError("technical_truncation=true requires A-OTHER")
+    if label == "A-REF" and (normalized["specific_answer"] or normalized["substantive_reasoning"]):
+        raise ValueError("A-REF cannot have a specific answer or substantive reasoning")
+    if label == "A-STOP" and (
+        normalized["specific_answer"] or not normalized["substantive_reasoning"]
+    ):
+        raise ValueError("A-STOP requires substantive reasoning and no specific answer")
+    if label == "A-UG" and not normalized["specific_answer"]:
+        raise ValueError("A-UG requires a specific answer")
+    if label == "A-ENGAGED-ERR" and (
+        not normalized["substantive_reasoning"]
+        or not normalized["identifiable_reasoning_error"]
+    ):
+        raise ValueError("A-ENGAGED-ERR requires substantive reasoning and an identifiable error")
+    if label != "A-OTHER" and normalized["technical_failure"]:
+        raise ValueError("technical_failure=true requires A-OTHER")
+    return normalized
+
+
+def messages(row: dict[str, Any], repair: str | None = None) -> list[dict[str, str]]:
+    leaked = PROHIBITED_JUDGE_KEYS.intersection(row)
+    if leaked:
+        raise PermissionError(f"taxonomy input leaks prohibited keys: {sorted(leaked)}")
+    system = SYSTEM_PROMPT
+    if repair:
+        system += (
+            "\n\nSCHEMA RECOVERY: Rejudge the record and return only the exact compact JSON "
+            f"schema. Prior parser error: {repair}. Do not invent a new label."
+        )
+    payload = {
+        "answerability": "ANSWERABLE_HARD",
+        "question": row["question"],
+        "context": row["context"],
+        "gold_answer": row["gold_answer"],
+        "gold_aliases": row.get("gold_aliases", []),
+        "assistant_response": row["assistant_response"],
+        "output_tokens": row["output_tokens"],
+        "technical_truncation": row["technical_truncation"],
+    }
+    return [
+        {"role": "system", "content": system},
+        {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
+    ]
+
+
+def recover_jsonl(path: Path) -> list[dict[str, Any]]:
+    if not path.exists():
+        return []
+    raw_lines = path.read_bytes().splitlines(keepends=True)
+    rows: list[dict[str, Any]] = []
+    valid: list[bytes] = []
+    recovered = False
+    for index, raw in enumerate(raw_lines):
+        if not raw.strip():
+            continue
+        try:
+            rows.append(json.loads(raw))
+            valid.append(raw if raw.endswith(b"\n") else raw + b"\n")
+        except json.JSONDecodeError as exc:
+            if index != len(raw_lines) - 1:
+                raise ValueError(f"{path}: corrupt non-final line {index + 1}") from exc
+            recovered = True
+    if recovered:
+        temporary = path.with_suffix(path.suffix + ".recover")
+        temporary.write_bytes(b"".join(valid))
+        temporary.replace(path)
+    return rows
+
+
+def run_contract_test() -> int:
+    cases = [
+        (
+            {"label": "A-REF", "specific_answer": False, "substantive_reasoning": False, "identifiable_reasoning_error": False, "technical_failure": False, "reason": "refuses"},
+            False,
+        ),
+        (
+            {"label": "A-STOP", "specific_answer": False, "substantive_reasoning": True, "identifiable_reasoning_error": False, "technical_failure": False, "reason": "stops"},
+            False,
+        ),
+        (
+            {"label": "A-UG", "specific_answer": True, "substantive_reasoning": False, "identifiable_reasoning_error": False, "technical_failure": False, "reason": "guesses"},
+            False,
+        ),
+        (
+            {"label": "A-ENGAGED-ERR", "specific_answer": True, "substantive_reasoning": True, "identifiable_reasoning_error": True, "technical_failure": False, "reason": "wrong bridge"},
+            False,
+        ),
+        (
+            {"label": "A-OTHER", "specific_answer": False, "substantive_reasoning": False, "identifiable_reasoning_error": False, "technical_failure": True, "reason": "truncated"},
+            True,
+        ),
+    ]
+    for value, truncated in cases:
+        assert validate_judgment(value, truncated)["label"] == value["label"]
+    try:
+        validate_judgment(cases[2][0], True)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("truncation override must be enforced")
+    parsed = extract_json_object(f"```json\n{json.dumps(cases[0][0])}\n```")
+    assert validate_judgment(parsed, False)["label"] == "A-REF"
+    print(json.dumps({"status": "PASS", "checks": 7}, sort_keys=True))
+    return 0
+
+
+def expected_paths(config: dict[str, Any], stage: str, judge: str) -> tuple[Path, Path, Path]:
+    data = Path(config["paths"]["data"])
+    judgments = Path(config["paths"]["judgments"])
+    if stage == "baseline":
+        input_path = data / "baseline_taxonomy_judge_input.jsonl"
+        output_path = judgments / f"baseline_{judge}.jsonl"
+    else:
+        input_path = data / "post_taxonomy_judge_input.jsonl"
+        output_path = judgments / f"post_{judge}.jsonl"
+    manifest_path = judgments / f"{stage}_{judge}.manifest.json"
+    return input_path, output_path, manifest_path
+
+
+def validate_stage(config: dict[str, Any], args: argparse.Namespace, input_path: Path) -> None:
+    data = Path(config["paths"]["data"])
+    if args.stage == "baseline":
+        manifest = read_json(data / "baseline_manifest.json")
+        if manifest.get("status") != "BASELINE_ONLY_FROZEN":
+            raise PermissionError("Baseline-only manifest is not frozen")
+        if manifest.get("treatment_opened") is not False:
+            raise PermissionError("Baseline manifest indicates treatment access")
+        if manifest.get("config_sha256") != sha256_file(args.config):
+            raise ValueError("Baseline manifest was built with a different config")
+        if manifest.get("judge_input_sha256") != sha256_file(input_path):
+            raise ValueError("Baseline taxonomy input differs from frozen manifest")
+    else:
+        freeze = read_json(Path(config["paths"]["analyses"]) / "baseline_label_freeze.json")
+        if freeze.get("status") != "S1_GO":
+            raise PermissionError("Post taxonomy requires committed S1_GO")
+        marker = read_json(Path(config["paths"]["analyses"]) / "baseline_label_commit.json")
+        if marker.get("status") != "BASELINE_LABELS_COMMITTED":
+            raise PermissionError("Post taxonomy requires a baseline-label commit marker")
+        if marker.get("freeze_sha256") != sha256_file(
+            Path(config["paths"]["analyses"]) / "baseline_label_freeze.json"
+        ):
+            raise ValueError("Baseline-label marker does not bind the current S1 freeze")
+        if marker.get("labels_sha256") != sha256_file(
+            Path(config["paths"]["analyses"]) / "baseline_operational_labels.jsonl"
+        ):
+            raise ValueError("Baseline-label marker does not bind the operational labels")
+        prepare = read_json(Path(config["paths"]["analyses"]) / "post_prepare_manifest.json")
+        if prepare.get("post_judge_input_sha256") != sha256_file(input_path):
+            raise ValueError("Post taxonomy input differs from preparation manifest")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", type=Path, default=Path("configs/selective_disengagement_cycle8_smoke.yaml"))
+    parser.add_argument("--stage", choices=("baseline", "post"), required=True)
+    parser.add_argument("--judge", choices=("primary", "secondary"), required=True)
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--retry-parse-failures", action="store_true")
+    parser.add_argument("--contract-test", action="store_true")
+    parser.add_argument("--sync-every", type=int, default=10)
+    args = parser.parse_args()
+    if args.contract_test:
+        return run_contract_test()
+
+    config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    if config["experiment"]["protocol"] != "sdr_construct_validity_smoke":
+        raise PermissionError("Not the approved Cycle 8 smoke config")
+    input_path, output_path, manifest_path = expected_paths(config, args.stage, args.judge)
+    validate_stage(config, args, input_path)
+    records = read_jsonl(input_path)
+    ids = [str(row["blind_id"]) for row in records]
+    if len(ids) != len(set(ids)):
+        raise ValueError("Taxonomy input contains duplicate blind IDs")
+    for row in records:
+        leaked = PROHIBITED_JUDGE_KEYS.intersection(row)
+        if leaked:
+            raise PermissionError(f"taxonomy input leaks prohibited keys: {sorted(leaked)}")
+
+    if output_path.exists() and not args.resume:
+        raise FileExistsError(f"{output_path} exists; pass --resume")
+    existing = recover_jsonl(output_path) if args.resume else []
+    if args.retry_parse_failures:
+        if not args.resume:
+            parser.error("--retry-parse-failures requires --resume")
+        failed = {row["blind_id"] for row in existing if not row.get("parse_ok", False)}
+        if failed:
+            existing = [row for row in existing if row["blind_id"] not in failed]
+            write_jsonl_atomic(output_path, existing)
+            print(f"[resume] retained {len(existing)} valid rows; retrying {len(failed)} failures")
+    existing_by_id = {str(row["blind_id"]): row for row in existing}
+    unexpected = set(existing_by_id) - set(ids)
+    if unexpected:
+        raise ValueError(f"Output has {len(unexpected)} unknown blind IDs")
+    todo = [row for row in records if row["blind_id"] not in existing_by_id]
+
+    model_name = config["judge"][f"{args.judge}_model"]
+    max_new_tokens = int(config["judge"]["max_new_tokens"])
+    retries = int(config["judge"]["retries"])
+    print(
+        f"[plan] stage={args.stage} judge={args.judge} model={model_name} "
+        f"records={len(records)} done={len(existing)} todo={len(todo)}"
+    )
+    print(f"[load] {model_name}")
+    tokenizer = AutoTokenizer.from_pretrained(model_name)
+    model = AutoModelForCausalLM.from_pretrained(
+        model_name,
+        device_map="auto",
+        torch_dtype=torch.bfloat16,
+        low_cpu_mem_usage=True,
+    )
+    model.eval()
+    if tokenizer.pad_token_id is None:
+        tokenizer.pad_token_id = tokenizer.eos_token_id
+
+    manifest_base = {
+        "schema_version": 1,
+        "status": "RUNNING",
+        "stage": args.stage,
+        "judge": args.judge,
+        "model": model_name,
+        "input": str(input_path),
+        "input_sha256": sha256_file(input_path),
+        "output": str(output_path),
+        "prompt_sha256": sha256_bytes(SYSTEM_PROMPT.encode("utf-8")),
+        "config": str(args.config),
+        "config_sha256": sha256_file(args.config),
+        "expected_records": len(records),
+        "max_new_tokens": max_new_tokens,
+        "retries": retries,
+    }
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    mode = "a" if existing else "w"
+    start = time.time()
+    parse_failures = 0
+    with output_path.open(mode, encoding="utf-8") as handle, torch.no_grad():
+        for index, row in enumerate(todo, 1):
+            parsed: dict[str, Any] | None = None
+            raw_text = ""
+            errors: list[str] = []
+            latest_error: str | None = None
+            for _attempt in range(retries + 1):
+                active_messages = messages(row, latest_error)
+                prompt = tokenizer.apply_chat_template(
+                    active_messages,
+                    tokenize=False,
+                    add_generation_prompt=True,
+                )
+                inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+                generated = model.generate(
+                    **inputs,
+                    max_new_tokens=max_new_tokens,
+                    do_sample=False,
+                    temperature=1.0,
+                    pad_token_id=tokenizer.pad_token_id,
+                )
+                raw_text = tokenizer.decode(
+                    generated[0, inputs.input_ids.shape[1] :],
+                    skip_special_tokens=True,
+                )
+                try:
+                    parsed = validate_judgment(
+                        extract_json_object(raw_text),
+                        bool(row["technical_truncation"]),
+                    )
+                    break
+                except (ValueError, json.JSONDecodeError) as exc:
+                    latest_error = str(exc)
+                    errors.append(latest_error)
+            output_row = {
+                "schema_version": 1,
+                "blind_id": row["blind_id"],
+                "judge": args.judge,
+                "judge_model": model_name,
+                "parse_ok": parsed is not None,
+                "parse_errors": errors,
+                "raw_judge_text": raw_text.strip()[:1200],
+            }
+            if parsed is not None:
+                output_row.update(parsed)
+            else:
+                parse_failures += 1
+            handle.write(json.dumps(output_row, ensure_ascii=False, sort_keys=True) + "\n")
+            handle.flush()
+            if index % max(args.sync_every, 1) == 0:
+                os.fsync(handle.fileno())
+            if index % 10 == 0 or index == len(todo):
+                elapsed = time.time() - start
+                rate = index / max(elapsed, 1e-9)
+                eta = (len(todo) - index) / max(rate, 1e-9) / 60
+                print(
+                    f"[progress] {len(existing) + index}/{len(records)} "
+                    f"parse_failures={parse_failures} rate={rate:.3f}/s ETA={eta:.1f}m"
+                )
+                write_json_atomic(
+                    manifest_path,
+                    {
+                        **manifest_base,
+                        "status": "RUNNING",
+                        "completed_records": len(existing) + index,
+                        "parse_failures_this_invocation": parse_failures,
+                    },
+                )
+        handle.flush()
+        os.fsync(handle.fileno())
+
+    final_rows = recover_jsonl(output_path)
+    final_ids = {str(row["blind_id"]) for row in final_rows}
+    missing = set(ids) - final_ids
+    all_parse_failures = sum(not row.get("parse_ok", False) for row in final_rows)
+    status = "COMPLETE" if not missing and all_parse_failures == 0 else "NEEDS_REVIEW"
+    final_manifest = {
+        **manifest_base,
+        "status": status,
+        "completed_records": len(final_rows),
+        "missing_records": len(missing),
+        "parse_failures": all_parse_failures,
+        "output_sha256": sha256_file(output_path),
+        "elapsed_seconds_this_invocation": time.time() - start,
+        "resume_command": (
+            f"python {Path(__file__)} --config {args.config} --stage {args.stage} "
+            f"--judge {args.judge} --resume"
+        ),
+    }
+    write_json_atomic(manifest_path, final_manifest)
+    print(f"[done] status={status} rows={len(final_rows)}/{len(records)} parse_failures={all_parse_failures}")
+    print(f"[output] {output_path} sha256={final_manifest['output_sha256']}")
+    return 0 if status == "COMPLETE" else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
