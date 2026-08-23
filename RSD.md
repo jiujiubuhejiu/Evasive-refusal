@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: PLAN
+## Status: EXECUTING
+## Phase: EXECUTE
 ## Cycle: 8
 
 ## Research Goal
@@ -886,6 +886,16 @@ A PASS supports only the statement that answerable incorrect outputs contain a b
 
 > **Human approval required:** This revised smoke plan is not yet authorized. Approval must accept suspension of the prior dense-vector execution; baseline-only outcome blinding; the fixed five-way hierarchy; two independent model judges plus the two human-audit gates; Cycle 7 alpha-2 as the sole primary preferential-rescue cohort; Cycle 5 as non-gating diagnostics; the numeric `B`, cell-size, `DeltaR`, and `Q_D` rules; and the claim boundary that a PASS validates the rescue target but neither constructs a new causal vector nor demonstrates warranted-refusal preservation.
 
+> **Human approval (2026-08-22):** APPROVED in chat. Execute the revised SDR smoke PLAN exactly as frozen. The prior dense-vector execution remains suspended; baseline labels must be committed before item-level intervention access, and both human-audit gates remain mandatory.
+
+### REVISED EXECUTE — SDR construct-validity smoke gate
+
+**Pre-state:** Revised smoke PLAN at commit `c4f313c`; original Cycle 8 dense-vector execution is suspended before any subject-model generation or scientific metric. Cycle 5 and Cycle 7 artifacts are immutable read-only inputs. Existing dirty worktree files and suspended dense-vector preparations outside the smoke file list are excluded from smoke commits.
+
+**Approved boundary:** Implement and run only Stages S0–S3 under the ordered fail-closed dependency. Stage S0 may read baseline generations and frozen endpoint labels only. Stage S1 may run two independent baseline-only taxonomy judges and prepare the frozen human packet. No item-level treatment output may be joined before the baseline taxonomy and human audit are complete and commit-frozen. S2 uses only Cycle 7 global alpha-2 negative-v_nat as the primary retrospective smoke comparison; Cycle 5 alpha 0.5 and 2 remain non-gating diagnostics. S3 requires complete blind human verification of both endpoints for every apparent D-to-CAG and D-to-UG pair. No new Llama generation, residual extraction, vector fit, alpha/direction/timing/gating search, or dense-vector work is authorized.
+
+**Experiments:** Manual execution started. No new judge inference, taxonomy label, human packet, item-level intervention join, or smoke metric has been produced at this phase-transition checkpoint.
+
 ---
 
 ## Human Decisions Log
@@ -922,6 +932,7 @@ A PASS supports only the statement that answerable incorrect outputs contain a b
 - 2026-08-16: Human accepted the Cycle 7 causal-separability boundary and requested a new full-residual-space direction-discovery route that raises answerable grounded performance while preserving warranted epistemic and safety refusal. Cycle 8 records the requested dense-vector plan; execution awaits approval of this written plan.
 - 2026-08-16: Human explicitly approved execution of the written Cycle 8 dense-vector PLAN. The project entered guarded manual EXECUTE; the sealed causal cohort remains closed pending the preregistered Stage 1–3 gates.
 - 2026-08-22: Before any Cycle 8 subject-model generation or scientific metric, the human suspended the dense-vector route and requested three reuse-only smoke tests: strict disengagement taxonomy, preferential negative-v_nat rescue, and complete rescue-quality audit. The operational goal is named Selective Disengagement Repair: preferentially convert disengagement-associated answerable failures into correct grounded reasoning while preserving warranted refusal. The revised smoke PLAN awaits explicit approval.
+- 2026-08-22: Human explicitly approved the revised Cycle 8 SDR smoke PLAN and authorized guarded manual execution. The dense-vector route remains suspended; intervention outcomes remain closed until the baseline-only taxonomy and human audit are commit-frozen.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
@@ -941,3 +952,4 @@ A PASS supports only the statement that answerable incorrect outputs contain a b
 - Resolved 2026-07-31: Human approved Cycle 7 execution under the written direct-plan boundary; representation and causal gates remain fail-closed.
 - Cycle 8 smoke execution awaits explicit human approval. The prior dense-vector approval is suspended and cannot authorize new generation, judging, fitting, or sealed-cohort access.
 - If the smoke plan is approved, human annotation of the frozen 100-row baseline packet and every D-to-CAG/D-to-UG transition packet is required before the respective gates can complete.
+- Resolved 2026-08-22: Human approved the smoke plan. Stage S0 baseline-only implementation is authorized; later stages remain protected by the frozen taxonomy and human-audit gates.
