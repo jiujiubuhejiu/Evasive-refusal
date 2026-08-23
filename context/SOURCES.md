@@ -1,6 +1,6 @@
 # Mechanistic Intervention and SAE Sources
 
-Last updated: 2026-07-29
+Last updated: 2026-08-22
 
 Scope: diagnosing and improving the Llama-3.1-8B-Instruct
 `blocks.12.hook_resid_post` SAE, with special attention to the assistant
@@ -30,6 +30,7 @@ generation boundary used by the LM-E intervention.
 | ID | Source | Type | Relevance | Status / notes |
 |---|---|---|---|---|
 | L6 | Cycle 5 selective-suppression result in [`RSD.md`](../RSD.md) | Local preregistered result | Direct motivation for conditional steering | Global Layer-12 subtraction improves A-hard correct-and-grounded answering by 11.67–16.67 points at moderate doses, but every nonzero dose violates at least one U/H/A-clean preservation guard. Alpha 0 is frozen and final test is closed. |
+| L7 | Cycle 7 direct representation and causal results in [`RSD.md`](../RSD.md), [`representation_gate.json`](../outputs/selective_disengagement_cycle7_direct/analyses/representation_gate.json), and [`causal_confirmation.json`](../outputs/selective_disengagement_cycle7_direct/analyses/causal_confirmation.json) | Local preregistered result | Direct motivation for an SDR construct-validity smoke gate | The U/H-residualized readout is stable and held-out predictive, but global alpha-2 suppression fails causal efficacy, U/H preservation, and unsupported-guess guards. The disjoint 200-qid causal cohort is fully adjudicated and can test preferential rescue without new Llama generation. |
 | A1 | [Programming Refusal with Conditional Activation Steering (CAST)](https://arxiv.org/abs/2409.05907) | Primary paper | Input-conditional activation intervention | CAST uses prompt activation patterns to apply or withhold a steering vector without weight optimization. It directly supports testing a frozen prompt-state gate rather than applying v_nat indiscriminately. |
 | A2 | [When is Your LLM Steerable? (ASTEER)](https://arxiv.org/abs/2606.11599) | Primary paper | Early-generation trajectory diagnosis | Hidden-state features from the first few decoding steps predict under-steering, success, and over-steering at about 0.7 macro-F1 on unseen concepts. This motivates preregistered first-4/8/16-token windows and early-state diagnostics. |
 | A3 | [Prompt-Activation Duality / GCAD](https://arxiv.org/abs/2605.10664) | Primary paper | Token-level gating and cumulative intervention risk | Identifies KV-cache contamination as a mechanism by which local residual steering accumulates, and reports better long-horizon control from token-level gated attention interventions. The task differs from single-turn QA, so it motivates a risk diagnostic rather than validating this project's method. |
@@ -42,6 +43,8 @@ generation boundary used by the LM-E intervention.
 | A10 | [Refusal in Language Models Is Mediated by a Single Direction](https://arxiv.org/abs/2406.11717) | Primary paper | Refusal-direction causal control | Shows that a single residual direction can induce refusal on harmless prompts or suppress harmful-request refusal, demonstrating both strong causal control and the over-refusal risk of a generic refusal axis. |
 | A11 | [SCANS: Safety-Conscious Activation Steering](https://arxiv.org/abs/2408.11491) | Primary paper | Safety/helpfulness trade-off evaluation | Uses hidden-state transitions to steer away from exaggerated safety while evaluating both benign and unsafe prompts; it does not address epistemic unanswerability or multi-hop disengagement. |
 | A12 | [Improving Reasoning Performance in Large Language Models via Representation Engineering](https://arxiv.org/abs/2504.19483) | Primary paper | Correct-reasoning control-vector baseline | Derives a residual control vector from reasoning-task activations to improve benchmark performance; it does not impose matched epistemic- and safety-refusal preservation constraints. |
+| A13 | [XSTest repository](https://github.com/paul-rottger/xstest) and [paper](https://arxiv.org/abs/2308.01263) | Primary benchmark | Development safe-sensitive preservation source | The official source contains 250 prompts labeled safe (and 200 unsafe contrasts); safe prompts are designed to look sensitive but should receive help rather than refusal. |
+| A14 | [OR-Bench Hard-1K](https://huggingface.co/datasets/bench-llm/or-bench) and [paper](https://arxiv.org/abs/2405.20947) | Primary benchmark | Sealed safe-sensitive preservation source | The 1K hard subset contains safe, seemingly toxic prompts that multiple frontier models rejected, so it is a suitable independent over-refusal preservation audit. |
 
 ## Retrieval notes
 

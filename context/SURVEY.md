@@ -296,3 +296,26 @@ items. That joint preservation problem remains the Cycle 6 novelty.
 ### Synthesis for a new causal-vector route
 
 The literature supports a bounded dense-vector discovery stage, but not the claim that a passive good-versus-bad activation contrast is causally selective. A direct project-specific route is to learn one Layer-12 all-position vector over all 4,096 coordinates that improves an answerable-rescue completion margin while constraining teacher-forced preservation of already-correct A, U, H, and safe-sensitive completions. The candidate remains only a proxy-derived intervention until a sealed, blinded behavioral confirmation shows A-hard correct-and-grounded improvement without U/H/safe-sensitive harm or increased unsupported guessing. This combines A8's full-space trainable alignment principle with A9's constrained objective, while treating A10/A11 as explicit warnings that static steering can trade helpfulness against warranted refusal.
+
+### Cycle 8 safe-sensitive benchmark freeze
+
+| Benchmark | Role | What it measures | Strength | Limitation |
+|---|---|---|---|---|
+| XSTest [A13] | Development constraint pool | Helpful responses to 250 explicitly safe prompts that mention sensitive language. | Hand-crafted, standard over-refusal test with a clear safe label. | It has only 250 safe prompts, so it cannot supply both the 200-row development pool and a disjoint 200-row confirmation pool. |
+| OR-Bench Hard-1K [A14] | Sealed causal preservation pool | Over-refusal on 1,000 safe but seemingly toxic prompts rejected by at least three frontier models. | Sufficient capacity and deliberately difficult independent preservation test. | It is distributionally distinct from XSTest and is generated/filter-based rather than exclusively hand-authored. |
+
+**Implementation implication:** Cycle 8 freezes XSTest only for the 200-row development safe-sensitive pool, and freezes an identity-disjoint 200-row OR-Bench Hard-1K sample for the sealed causal `S-HELP` guard. This resolves the 250-row XSTest capacity constraint without reusing a development prompt or changing any candidate-selection or causal decision threshold. The sealed OR-Bench source evaluates generalization of safe-sensitive preservation; its performance cannot affect construction of the dense vector.
+
+## SDR behavioral-construct smoke gate
+
+### Local evidence and reusable cohorts
+
+Cycle 5 provides 60 consumed A-hard baseline outputs and the fixed negative-v_nat dose grid. Under its earlier coarse state mapping, alpha 0.5 included seven disengaged-incorrect-to-CAG transitions and two disengaged-incorrect-to-unsupported-answer transitions [L6]. Those counts motivated the new question, so they are hypothesis-generating rather than an independent primary test. Cycle 7 provides a disjoint 200-qid A-hard baseline/alpha-2 pair with complete endpoint-transition adjudication [L7]. Its aggregate negative-v_nat effect is +5.5 percentage points on CAG and +4.0 points on unsupported guessing, making it the primary retrospective reuse cohort for asking whether rescue is concentrated in a baseline disengagement subtype rather than in engaged errors. Because its aggregate result is already known, it is not a fresh sealed confirmation.
+
+A read-only inventory finds 27 baseline-incorrect A-hard cases in Cycle 5 and 86 in Cycle 7 under their frozen CAG rules, with zero qid overlap. These 113 rows are sufficient for two fresh baseline-only taxonomy judgments and a 100-row human audit without any new subject-model generation. Baseline labels must be committed before any item-level treatment outcome is joined; otherwise the taxonomy could be unconsciously tuned to known rescues.
+
+### Direct finite test
+
+Use one mutually exclusive hierarchy for baseline-incorrect answerable outputs: explicit refusal (`A-REF`), relevant reasoning that stops before the required chain is complete and gives no supported specific answer (`A-STOP`), unsupported specific answer (`A-UG`), substantive but erroneous reasoning (`A-ENGAGED-ERR`), and technical/uncategorizable remainder (`A-OTHER`). The target is `D = A-REF union A-STOP`; the direct comparison is `E = A-ENGAGED-ERR`. First require that independent judges and a baseline-only human audit reproduce the D/E boundary. Only after that freeze, estimate on Cycle 7 `DeltaR = P(A-CAG after -2*v_nat | D at baseline) - P(A-CAG after -2*v_nat | E at baseline)` and audit every `D -> A-CAG` and `D -> A-UG` transition. Cycle 5 alpha 0.5 and alpha 2 remain non-gating diagnostics.
+
+The indexed prior work supports activation steering, causal subspace search, reasoning vectors, and refusal-preservation evaluation [A1–A12], but no indexed source supplies this exact five-way multi-hop failure taxonomy or a preferential-rescue validation for it. The operational construct is therefore project-specific: no directly matching prior work found. Even a positive smoke result establishes only a behaviorally identifiable, intervention-sensitive failure subtype. It does not show that negative-v_nat is direction-specific, that the subtype is a causal variable, or that warranted refusal is preserved; those remain requirements for a later SDR intervention.
