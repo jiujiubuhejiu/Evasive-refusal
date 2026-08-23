@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/research/cbim/vast/wx139/.local/bin/uv",
+    "run",
+    "python",
+    "scripts/judge_selective_cycle8_smoke_taxonomy.py",
+    "--config",
+    "configs/selective_disengagement_cycle8_smoke.yaml",
+    "--stage",
+    "baseline",
+    "--judge",
+    "primary",
+    "--resume"
+  ],
+  "command_shell": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/judge_selective_cycle8_smoke_taxonomy.py --config configs/selective_disengagement_cycle8_smoke.yaml --stage baseline --judge primary --resume",
+  "cuda_visible_devices": "1,2",
+  "ended_at_utc": "2026-08-23T02:39:32.199229+00:00",
+  "exit_code": 0,
+  "gpu": "1,2",
+  "log": "/common/users/wx139/code/LazyMode/logs/cycle_8_smoke_c8s_base_primary.log",
+  "resume_command": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/judge_selective_cycle8_smoke_taxonomy.py --config configs/selective_disengagement_cycle8_smoke.yaml --stage baseline --judge primary --resume",
+  "runtime_manifest": "/common/users/wx139/code/LazyMode/outputs/selective_disengagement_cycle8_smoke/runtime/c8s_base_primary.json",
+  "schema_version": 1,
+  "session": "c8s_base_primary",
+  "started_at_utc": "2026-08-23T02:14:41.505919+00:00",
+  "status": "COMPLETE",
+  "worker_pid": 1462145,
+  "working_directory": "/common/users/wx139/code/LazyMode"
+}

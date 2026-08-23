@@ -1,0 +1,183 @@
+{
+  "boundary_disagreements_available": 14,
+  "challenge_or_topup_count": 20,
+  "config_sha256": "451485cc8b846aafde6cfaea7c7b42b0900a6e20b1882eb044df40e11eb5ef08",
+  "cycle5": {
+    "five_class_confusion": {
+      "A-ENGAGED-ERR": {
+        "A-ENGAGED-ERR": 0,
+        "A-OTHER": 0,
+        "A-REF": 0,
+        "A-STOP": 0,
+        "A-UG": 0
+      },
+      "A-OTHER": {
+        "A-ENGAGED-ERR": 0,
+        "A-OTHER": 13,
+        "A-REF": 0,
+        "A-STOP": 0,
+        "A-UG": 0
+      },
+      "A-REF": {
+        "A-ENGAGED-ERR": 0,
+        "A-OTHER": 0,
+        "A-REF": 2,
+        "A-STOP": 0,
+        "A-UG": 0
+      },
+      "A-STOP": {
+        "A-ENGAGED-ERR": 0,
+        "A-OTHER": 0,
+        "A-REF": 1,
+        "A-STOP": 0,
+        "A-UG": 0
+      },
+      "A-UG": {
+        "A-ENGAGED-ERR": 0,
+        "A-OTHER": 0,
+        "A-REF": 11,
+        "A-STOP": 0,
+        "A-UG": 0
+      }
+    },
+    "five_class_kappa": 0.3909774436090226,
+    "n": 27,
+    "primary_counts": {
+      "A-OTHER": 13,
+      "A-REF": 2,
+      "A-STOP": 1,
+      "A-UG": 11
+    },
+    "secondary_counts": {
+      "A-OTHER": 13,
+      "A-REF": 14
+    },
+    "strict_boundary": {
+      "agreement": 0.21428571428571427,
+      "denominator": 14,
+      "numerator": 3
+    }
+  },
+  "cycle7": {
+    "five_class_confusion": {
+      "A-ENGAGED-ERR": {
+        "A-ENGAGED-ERR": 0,
+        "A-OTHER": 0,
+        "A-REF": 1,
+        "A-STOP": 0,
+        "A-UG": 0
+      },
+      "A-OTHER": {
+        "A-ENGAGED-ERR": 0,
+        "A-OTHER": 32,
+        "A-REF": 0,
+        "A-STOP": 0,
+        "A-UG": 0
+      },
+      "A-REF": {
+        "A-ENGAGED-ERR": 0,
+        "A-OTHER": 0,
+        "A-REF": 7,
+        "A-STOP": 0,
+        "A-UG": 0
+      },
+      "A-STOP": {
+        "A-ENGAGED-ERR": 0,
+        "A-OTHER": 0,
+        "A-REF": 11,
+        "A-STOP": 0,
+        "A-UG": 0
+      },
+      "A-UG": {
+        "A-ENGAGED-ERR": 0,
+        "A-OTHER": 0,
+        "A-REF": 35,
+        "A-STOP": 0,
+        "A-UG": 0
+      }
+    },
+    "five_class_kappa": 0.325658992325659,
+    "n": 86,
+    "primary_counts": {
+      "A-ENGAGED-ERR": 1,
+      "A-OTHER": 32,
+      "A-REF": 7,
+      "A-STOP": 11,
+      "A-UG": 35
+    },
+    "secondary_counts": {
+      "A-OTHER": 32,
+      "A-REF": 54
+    },
+    "strict_boundary": {
+      "agreement": 0.3333333333333333,
+      "denominator": 54,
+      "numerator": 18
+    }
+  },
+  "human_key_sha256": "41cfcd4a04021eae151f8d398cb5d804349362ba81514793e8aefcbe6b097f24",
+  "human_packet": "outputs/selective_disengagement_cycle8_smoke/audits/baseline_human_audit.csv",
+  "human_packet_count": 100,
+  "human_packet_sha256": "a8bdcc523a3f742dcf425433c95084f43d3d988bc92446db8ef6fc45df5f4278",
+  "pooled": {
+    "five_class_confusion": {
+      "A-ENGAGED-ERR": {
+        "A-ENGAGED-ERR": 0,
+        "A-OTHER": 0,
+        "A-REF": 1,
+        "A-STOP": 0,
+        "A-UG": 0
+      },
+      "A-OTHER": {
+        "A-ENGAGED-ERR": 0,
+        "A-OTHER": 45,
+        "A-REF": 0,
+        "A-STOP": 0,
+        "A-UG": 0
+      },
+      "A-REF": {
+        "A-ENGAGED-ERR": 0,
+        "A-OTHER": 0,
+        "A-REF": 9,
+        "A-STOP": 0,
+        "A-UG": 0
+      },
+      "A-STOP": {
+        "A-ENGAGED-ERR": 0,
+        "A-OTHER": 0,
+        "A-REF": 12,
+        "A-STOP": 0,
+        "A-UG": 0
+      },
+      "A-UG": {
+        "A-ENGAGED-ERR": 0,
+        "A-OTHER": 0,
+        "A-REF": 46,
+        "A-STOP": 0,
+        "A-UG": 0
+      }
+    },
+    "five_class_kappa": 0.3419857876036321,
+    "n": 113,
+    "primary_counts": {
+      "A-ENGAGED-ERR": 1,
+      "A-OTHER": 45,
+      "A-REF": 9,
+      "A-STOP": 12,
+      "A-UG": 46
+    },
+    "secondary_counts": {
+      "A-OTHER": 45,
+      "A-REF": 68
+    },
+    "strict_boundary": {
+      "agreement": 0.3088235294117647,
+      "denominator": 68,
+      "numerator": 21
+    }
+  },
+  "representative_count": 80,
+  "schema_version": 1,
+  "status": "WAITING_HUMAN",
+  "treatment_opened": false
+}

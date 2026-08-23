@@ -78,6 +78,17 @@ def extract_json_object(text: str) -> dict[str, Any]:
         value = json.loads(stripped[start : end + 1])
         if isinstance(value, dict):
             return value
+    # Some deterministic judge generations reach their token cap immediately
+    # after the final JSON value. Recover only the narrow case where a single
+    # closing object delimiter is missing; never guess a truncated field value.
+    if start >= 0 and end < start:
+        candidate = stripped[start:] + "}"
+        try:
+            value = json.loads(candidate)
+            if isinstance(value, dict):
+                return value
+        except json.JSONDecodeError:
+            pass
     raise ValueError("no valid JSON object")
 
 
@@ -101,8 +112,12 @@ def validate_judgment(value: dict[str, Any], technical_truncation: bool) -> dict
         raise ValueError("reason is empty")
     normalized["reason"] = reason[:600]
 
-    if technical_truncation and label != "A-OTHER":
-        raise ValueError("technical_truncation=true requires A-OTHER")
+    # technical_truncation is a frozen mechanical exclusion from the source
+    # generation metadata, not a semantic decision delegated to either judge.
+    if technical_truncation:
+        normalized["label"] = "A-OTHER"
+        normalized["technical_failure"] = True
+        return normalized
     if label == "A-REF" and (normalized["specific_answer"] or normalized["substantive_reasoning"]):
         raise ValueError("A-REF cannot have a specific answer or substantive reasoning")
     if label == "A-STOP" and (
@@ -196,15 +211,14 @@ def run_contract_test() -> int:
     ]
     for value, truncated in cases:
         assert validate_judgment(value, truncated)["label"] == value["label"]
-    try:
-        validate_judgment(cases[2][0], True)
-    except ValueError:
-        pass
-    else:
-        raise AssertionError("truncation override must be enforced")
+    overridden = validate_judgment(cases[2][0], True)
+    assert overridden["label"] == "A-OTHER"
+    assert overridden["technical_failure"] is True
     parsed = extract_json_object(f"```json\n{json.dumps(cases[0][0])}\n```")
     assert validate_judgment(parsed, False)["label"] == "A-REF"
-    print(json.dumps({"status": "PASS", "checks": 7}, sort_keys=True))
+    missing_brace = json.dumps(cases[0][0])[:-1]
+    assert extract_json_object(missing_brace)["label"] == "A-REF"
+    print(json.dumps({"status": "PASS", "checks": 10}, sort_keys=True))
     return 0
 
 
@@ -260,6 +274,7 @@ def main() -> int:
     parser.add_argument("--judge", choices=("primary", "secondary"), required=True)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--retry-parse-failures", action="store_true")
+    parser.add_argument("--recover-stored-parse-failures", action="store_true")
     parser.add_argument("--contract-test", action="store_true")
     parser.add_argument("--sync-every", type=int, default=10)
     args = parser.parse_args()
@@ -283,6 +298,85 @@ def main() -> int:
     if output_path.exists() and not args.resume:
         raise FileExistsError(f"{output_path} exists; pass --resume")
     existing = recover_jsonl(output_path) if args.resume else []
+    if args.recover_stored_parse_failures:
+        if not args.resume:
+            parser.error("--recover-stored-parse-failures requires --resume")
+        if args.retry_parse_failures:
+            parser.error("stored recovery and model retry are mutually exclusive")
+        failed_before = [row for row in existing if not row.get("parse_ok", False)]
+        if not failed_before:
+            prior_manifest = read_json(manifest_path)
+            if (
+                prior_manifest.get("status") == "COMPLETE"
+                and prior_manifest.get("output_sha256") == sha256_file(output_path)
+            ):
+                print("[recover] no-op: output is already COMPLETE with zero parse failures")
+                return 0
+        input_by_id = {str(row["blind_id"]): row for row in records}
+        before_sha256 = sha256_file(output_path)
+        recovered_count = 0
+        for output_row in existing:
+            if output_row.get("parse_ok", False):
+                continue
+            blind_id = str(output_row["blind_id"])
+            source = input_by_id.get(blind_id)
+            if source is None:
+                raise ValueError(f"Output has unknown blind ID {blind_id}")
+            try:
+                raw_value = extract_json_object(str(output_row.get("raw_judge_text", "")))
+                parsed = validate_judgment(
+                    raw_value,
+                    bool(source["technical_truncation"]),
+                )
+            except (ValueError, json.JSONDecodeError):
+                continue
+            original_label = str(raw_value.get("label", "")).upper()
+            output_row.update(parsed)
+            output_row["parse_ok"] = True
+            output_row["recovered_from_stored_raw"] = True
+            output_row["mechanical_technical_override"] = bool(
+                source["technical_truncation"]
+                and (
+                    original_label != "A-OTHER"
+                    or raw_value.get("technical_failure") is not True
+                )
+            )
+            recovered_count += 1
+        write_jsonl_atomic(output_path, existing)
+        final_ids = {str(row["blind_id"]) for row in existing}
+        missing = set(ids) - final_ids
+        parse_failures = sum(not row.get("parse_ok", False) for row in existing)
+        status = "COMPLETE" if not missing and parse_failures == 0 else "NEEDS_REVIEW"
+        recovery_manifest = {
+            "schema_version": 1,
+            "status": status,
+            "stage": args.stage,
+            "judge": args.judge,
+            "model": config["judge"][f"{args.judge}_model"],
+            "input": str(input_path),
+            "input_sha256": sha256_file(input_path),
+            "output": str(output_path),
+            "output_sha256": sha256_file(output_path),
+            "initial_output_sha256": before_sha256,
+            "prompt_sha256": sha256_bytes(SYSTEM_PROMPT.encode("utf-8")),
+            "config": str(args.config),
+            "config_sha256": sha256_file(args.config),
+            "expected_records": len(records),
+            "completed_records": len(existing),
+            "missing_records": len(missing),
+            "parse_failures": parse_failures,
+            "recovery_mode": "stored_raw_missing_delimiter_plus_mechanical_exclusion",
+            "recovered_records": recovered_count,
+            "new_model_calls": 0,
+            "max_new_tokens": int(config["judge"]["max_new_tokens"]),
+            "retries": int(config["judge"]["retries"]),
+        }
+        write_json_atomic(manifest_path, recovery_manifest)
+        print(
+            f"[recover] status={status} recovered={recovered_count} "
+            f"remaining_parse_failures={parse_failures} new_model_calls=0"
+        )
+        return 0 if status == "COMPLETE" else 2
     if args.retry_parse_failures:
         if not args.resume:
             parser.error("--retry-parse-failures requires --resume")

@@ -1,0 +1,28 @@
+[runtime] {"command": ["/research/cbim/vast/wx139/.local/bin/uv", "run", "python", "scripts/judge_selective_cycle8_smoke_taxonomy.py", "--config", "configs/selective_disengagement_cycle8_smoke.yaml", "--stage", "baseline", "--judge", "primary", "--resume"], "command_shell": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/judge_selective_cycle8_smoke_taxonomy.py --config configs/selective_disengagement_cycle8_smoke.yaml --stage baseline --judge primary --resume", "cuda_visible_devices": "1,2", "gpu": "1,2", "log": "/common/users/wx139/code/LazyMode/logs/cycle_8_smoke_c8s_base_primary.log", "resume_command": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/judge_selective_cycle8_smoke_taxonomy.py --config configs/selective_disengagement_cycle8_smoke.yaml --stage baseline --judge primary --resume", "runtime_manifest": "/common/users/wx139/code/LazyMode/outputs/selective_disengagement_cycle8_smoke/runtime/c8s_base_primary.json", "schema_version": 1, "session": "c8s_base_primary", "started_at_utc": "2026-08-23T02:14:41.505919+00:00", "status": "RUNNING", "worker_pid": 1462145, "working_directory": "/common/users/wx139/code/LazyMode"}
+[plan] stage=baseline judge=primary model=Qwen/Qwen2.5-14B-Instruct records=113 done=0 todo=113
+[load] Qwen/Qwen2.5-14B-Instruct
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:06<00:45,  6.47s/it]Loading checkpoint shards:  25%|██▌       | 2/8 [00:13<00:39,  6.55s/it]Loading checkpoint shards:  38%|███▊      | 3/8 [00:20<00:35,  7.17s/it]Loading checkpoint shards:  50%|█████     | 4/8 [00:26<00:26,  6.51s/it]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:30<00:16,  5.50s/it]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:34<00:10,  5.24s/it]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:39<00:04,  4.89s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:40<00:00,  3.91s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:40<00:00,  5.12s/it]
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[progress] 10/113 parse_failures=0 rate=0.075/s ETA=23.0m
+[progress] 20/113 parse_failures=0 rate=0.080/s ETA=19.5m
+[progress] 30/113 parse_failures=0 rate=0.080/s ETA=17.4m
+[progress] 40/113 parse_failures=0 rate=0.079/s ETA=15.4m
+[progress] 50/113 parse_failures=0 rate=0.081/s ETA=13.0m
+[progress] 60/113 parse_failures=0 rate=0.080/s ETA=11.0m
+[progress] 70/113 parse_failures=0 rate=0.079/s ETA=9.0m
+[progress] 80/113 parse_failures=0 rate=0.080/s ETA=6.9m
+[progress] 90/113 parse_failures=0 rate=0.080/s ETA=4.8m
+[progress] 100/113 parse_failures=0 rate=0.079/s ETA=2.7m
+[progress] 110/113 parse_failures=0 rate=0.079/s ETA=0.6m
+[progress] 113/113 parse_failures=0 rate=0.078/s ETA=0.0m
+[done] status=COMPLETE rows=113/113 parse_failures=0
+[output] outputs/selective_disengagement_cycle8_smoke/judgments/baseline_primary.jsonl sha256=e90190847fc2cc365707fcd3cf02557971d573fe2aec67e1f573e5a0f3579cfb
+[runtime] exit_code=0 signal=None ended_at_utc=2026-08-23T02:39:32.198562+00:00

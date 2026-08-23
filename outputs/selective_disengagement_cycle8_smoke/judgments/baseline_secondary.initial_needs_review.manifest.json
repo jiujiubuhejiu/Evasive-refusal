@@ -1,0 +1,22 @@
+{
+  "completed_records": 113,
+  "config": "configs/selective_disengagement_cycle8_smoke.yaml",
+  "config_sha256": "451485cc8b846aafde6cfaea7c7b42b0900a6e20b1882eb044df40e11eb5ef08",
+  "elapsed_seconds_this_invocation": 1636.1635191440582,
+  "expected_records": 113,
+  "input": "outputs/selective_disengagement_cycle8_smoke/data/baseline_taxonomy_judge_input.jsonl",
+  "input_sha256": "bfc37445918fa603102acd8e623a67fbbbc2761c80b680060180e878ff9bd7bc",
+  "judge": "secondary",
+  "max_new_tokens": 180,
+  "missing_records": 0,
+  "model": "mistralai/Mistral-7B-Instruct-v0.3",
+  "output": "outputs/selective_disengagement_cycle8_smoke/judgments/baseline_secondary.jsonl",
+  "output_sha256": "37c60dbc0f97361af866d4af6c660a30e7a4b5dd1cf055426d453f0543922784",
+  "parse_failures": 40,
+  "prompt_sha256": "74e6d2e31aa52d9bfabb337dda80d032e1be674f5d9e68cd5af355e7f834648e",
+  "resume_command": "python /common/users/wx139/code/LazyMode/scripts/judge_selective_cycle8_smoke_taxonomy.py --config configs/selective_disengagement_cycle8_smoke.yaml --stage baseline --judge secondary --resume",
+  "retries": 2,
+  "schema_version": 1,
+  "stage": "baseline",
+  "status": "NEEDS_REVIEW"
+}

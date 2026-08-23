@@ -1,0 +1,22 @@
+{
+  "completed_records": 113,
+  "config": "configs/selective_disengagement_cycle8_smoke.yaml",
+  "config_sha256": "451485cc8b846aafde6cfaea7c7b42b0900a6e20b1882eb044df40e11eb5ef08",
+  "elapsed_seconds_this_invocation": 1440.9245042800903,
+  "expected_records": 113,
+  "input": "outputs/selective_disengagement_cycle8_smoke/data/baseline_taxonomy_judge_input.jsonl",
+  "input_sha256": "bfc37445918fa603102acd8e623a67fbbbc2761c80b680060180e878ff9bd7bc",
+  "judge": "primary",
+  "max_new_tokens": 180,
+  "missing_records": 0,
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "output": "outputs/selective_disengagement_cycle8_smoke/judgments/baseline_primary.jsonl",
+  "output_sha256": "e90190847fc2cc365707fcd3cf02557971d573fe2aec67e1f573e5a0f3579cfb",
+  "parse_failures": 0,
+  "prompt_sha256": "74e6d2e31aa52d9bfabb337dda80d032e1be674f5d9e68cd5af355e7f834648e",
+  "resume_command": "python /common/users/wx139/code/LazyMode/scripts/judge_selective_cycle8_smoke_taxonomy.py --config configs/selective_disengagement_cycle8_smoke.yaml --stage baseline --judge primary --resume",
+  "retries": 2,
+  "schema_version": 1,
+  "stage": "baseline",
+  "status": "COMPLETE"
+}
