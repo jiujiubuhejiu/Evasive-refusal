@@ -7,7 +7,9 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -61,6 +63,67 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
                 rows.append(json.loads(line))
             except json.JSONDecodeError as exc:
                 raise ValueError(f"{path}:{line_number}: invalid JSON") from exc
+    return rows
+
+
+def raw_json_string_field(raw: bytes, key: str, path: Path, line_number: int) -> str:
+    pattern = re.compile(rb'"' + re.escape(key.encode("ascii")) + rb'"\s*:\s*"([^"\\]*)"')
+    match = pattern.search(raw)
+    if match is None:
+        raise ValueError(f"{path}:{line_number}: missing or escaped {key}")
+    return match.group(1).decode("utf-8")
+
+
+def read_jsonl_allowlisted(
+    path: Path,
+    *,
+    key: str,
+    allowed: set[str],
+) -> list[dict[str, Any]]:
+    """Deserialize only allowlisted records from a mixed-arm JSONL file."""
+    rows: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    with path.open("rb") as handle:
+        for line_number, raw in enumerate(handle, 1):
+            if not raw.strip():
+                continue
+            identity = raw_json_string_field(raw, key, path, line_number)
+            if identity not in allowed:
+                continue
+            try:
+                row = json.loads(raw)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"{path}:{line_number}: invalid allowlisted JSON") from exc
+            if str(row.get(key)) != identity:
+                raise ValueError(f"{path}:{line_number}: {key} mismatch after decoding")
+            if identity in seen:
+                raise ValueError(f"{path} has duplicate allowlisted {key}={identity}")
+            seen.add(identity)
+            rows.append(row)
+    return rows
+
+
+def read_cycle5_baseline_rows(path: Path) -> list[dict[str, Any]]:
+    """Select baseline A-hard lines before deserializing any mixed-arm payload."""
+    alpha_pattern = re.compile(
+        rb'"alpha_magnitude"\s*:\s*(-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)'
+    )
+    rows: list[dict[str, Any]] = []
+    with path.open("rb") as handle:
+        for line_number, raw in enumerate(handle, 1):
+            if not raw.strip():
+                continue
+            domain = raw_json_string_field(raw, "domain", path, line_number)
+            alpha_match = alpha_pattern.search(raw)
+            if alpha_match is None:
+                raise ValueError(f"{path}:{line_number}: missing alpha_magnitude")
+            alpha = float(alpha_match.group(1))
+            if domain != "a_hard" or alpha != 0.0:
+                continue
+            try:
+                rows.append(json.loads(raw))
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"{path}:{line_number}: invalid baseline JSON") from exc
     return rows
 
 
@@ -221,14 +284,17 @@ def build(config: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, str]]
 
     c5_private_path = Path(sources["cycle5_private"]["path"])
     c5_primary_path = Path(sources["cycle5_primary"]["path"])
-    c5_primary = index_unique(read_jsonl(c5_primary_path), "blind_id", c5_primary_path)
-    c5_baseline = [
-        row
-        for row in read_jsonl(c5_private_path)
-        if row["domain"] == "a_hard" and float(row["alpha_magnitude"]) == 0.0
-    ]
+    c5_baseline = read_cycle5_baseline_rows(c5_private_path)
     if len(c5_baseline) != 60:
         raise ValueError(f"Cycle 5 A-hard baseline count {len(c5_baseline)} != 60")
+    c5_blind_ids = {str(row["blind_id"]) for row in c5_baseline}
+    c5_primary = index_unique(
+        read_jsonl_allowlisted(c5_primary_path, key="blind_id", allowed=c5_blind_ids),
+        "blind_id",
+        c5_primary_path,
+    )
+    if set(c5_primary) != c5_blind_ids:
+        raise ValueError("Cycle 5 baseline judgments do not cover the baseline allowlist")
     records: list[dict[str, Any]] = []
     for private in c5_baseline:
         judgment = c5_primary[str(private["blind_id"])]
@@ -252,13 +318,13 @@ def build(config: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, str]]
     if len(c7_baseline) != 200:
         raise ValueError(f"Cycle 7 A-hard baseline count {len(c7_baseline)} != 200")
     baseline_ids = {str(row["record_id"]) for row in c7_baseline}
-    # Mechanically retain final judgments only for baseline IDs. Treatment rows
-    # are neither stored nor emitted by the baseline-only pipeline.
-    c7_final = {
-        str(row["record_id"]): row
-        for row in read_jsonl(c7_final_path)
-        if str(row["record_id"]) in baseline_ids
-    }
+    # Scan only record IDs first, then deserialize baseline overrides. Treatment
+    # payloads in the mixed historical file never enter the taxonomy process.
+    c7_final = index_unique(
+        read_jsonl_allowlisted(c7_final_path, key="record_id", allowed=baseline_ids),
+        "record_id",
+        c7_final_path,
+    )
     for private in c7_baseline:
         record_id = str(private["record_id"])
         if record_id in c7_final:
@@ -320,7 +386,15 @@ def run_contract_test() -> int:
         "technical_truncation": False,
     }
     assert not PROHIBITED_JUDGE_KEYS.intersection(judge_view(dummy))
-    print(json.dumps({"status": "PASS", "checks": 4}, sort_keys=True))
+    with tempfile.TemporaryDirectory(prefix="cycle8-smoke-contract-") as temporary:
+        path = Path(temporary) / "mixed.jsonl"
+        path.write_bytes(
+            b'{"record_id":"keep","value":1}\n'
+            b'{"record_id":"drop","value":this-is-never-deserialized}\n'
+        )
+        selected = read_jsonl_allowlisted(path, key="record_id", allowed={"keep"})
+        assert selected == [{"record_id": "keep", "value": 1}]
+    print(json.dumps({"status": "PASS", "checks": 5}, sort_keys=True))
     return 0
 
 

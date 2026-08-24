@@ -119,7 +119,10 @@ def main() -> int:
         require(pre.get("status") == "WAITING_HUMAN", "S1 pre-human report has wrong status")
         require(pre.get("treatment_opened") is False, "S1 pre-human report accessed treatment")
         packet_path = audits / "baseline_human_audit.csv"
-        require(pre.get("human_packet_sha256") == sha256_file(packet_path), "baseline human packet hash mismatch")
+        key_path = audits / "baseline_human_audit_key.jsonl"
+        require(pre.get("human_key_sha256") == sha256_file(key_path), "baseline human key hash mismatch")
+        if args.phase == "pre-human":
+            require(pre.get("human_packet_sha256") == sha256_file(packet_path), "blank baseline human packet hash mismatch")
         require(80 <= int(pre["human_packet_count"]) <= 100, "baseline human packet count outside 80-100")
         checks["baseline_judges_complete"] = True
         checks["baseline_human_packet_count"] = int(pre["human_packet_count"])
@@ -129,8 +132,11 @@ def main() -> int:
         require(freeze.get("status") == "S1_GO", "baseline label freeze is not S1_GO")
         marker = read_json(analyses / "baseline_label_commit.json")
         require(marker.get("status") == "BASELINE_LABELS_COMMITTED", "baseline commit marker missing")
+        require(marker.get("config") == str(args.config), "baseline marker points to another config")
+        require(marker.get("config_sha256") == sha256_file(args.config), "baseline marker config hash mismatch")
         require(marker.get("freeze_sha256") == sha256_file(analyses / "baseline_label_freeze.json"), "freeze marker hash mismatch")
         require(marker.get("labels_sha256") == sha256_file(analyses / "baseline_operational_labels.jsonl"), "label marker hash mismatch")
+        require(freeze.get("human_packet_sha256") == sha256_file(audits / "baseline_human_audit.csv"), "annotated baseline human packet hash mismatch")
         checks["s1_status"] = freeze["status"]
 
     if args.phase == "final":

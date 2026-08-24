@@ -208,6 +208,9 @@ def prepare_human(config: dict[str, Any], config_path: Path) -> int:
     private, primary, secondary = load_inputs(config, config_path)
     seed = int(config["seed"])
     representative_path = Path(config["paths"]["audits"]) / "baseline_human_representative80.jsonl"
+    baseline_manifest = read_json(Path(config["paths"]["data"]) / "baseline_manifest.json")
+    if baseline_manifest.get("representative80_sha256") != sha256_file(representative_path):
+        raise ValueError("Representative-80 file differs from the pre-judge freeze")
     representative_ids = {
         str(row["audit_id"]) for row in read_jsonl(representative_path)
     }
@@ -310,6 +313,11 @@ def finalize(config: dict[str, Any], config_path: Path) -> int:
     keys = index_unique(read_jsonl(key_path), "audit_id", key_path)
     if len(packet) != len(keys):
         raise ValueError("Human packet/key counts differ")
+    packet_ids = [row["audit_id"] for row in packet]
+    if len(packet_ids) != len(set(packet_ids)):
+        raise ValueError("Human packet contains duplicate audit IDs")
+    if set(packet_ids) != set(keys):
+        raise ValueError("Human packet IDs do not exactly match the frozen key")
     private_by_smoke = {str(row["smoke_id"]): row for row in private}
     human_by_smoke: dict[str, dict[str, str]] = {}
     for row in packet:
@@ -327,6 +335,8 @@ def finalize(config: dict[str, Any], config_path: Path) -> int:
         expected = immutable_audit_payload(source, seed)
         if immutable != expected:
             raise ValueError(f"Human audit row does not match frozen source for {row['audit_id']}")
+        if bool(source["technical_truncation"]) and label != "A-OTHER":
+            raise ValueError(f"Technical truncation must remain A-OTHER for {row['audit_id']}")
         human_by_smoke[str(key["smoke_id"])] = {"label": label, "reason": reason}
 
     operational: list[dict[str, Any]] = []
@@ -428,13 +438,15 @@ def committed_identical(path: Path) -> bool:
     return hashlib.sha256(committed).hexdigest() == sha256_file(path)
 
 
-def mark_commit(config: dict[str, Any]) -> int:
+def mark_commit(config: dict[str, Any], config_path: Path) -> int:
     analyses = Path(config["paths"]["analyses"])
     freeze_path = analyses / "baseline_label_freeze.json"
     labels_path = analyses / "baseline_operational_labels.jsonl"
     freeze = read_json(freeze_path)
     if freeze.get("status") != "S1_GO":
         raise PermissionError("Only S1_GO labels may receive a commit marker")
+    if freeze.get("config_sha256") != sha256_file(config_path):
+        raise ValueError("S1 freeze does not bind the current config")
     if not committed_identical(freeze_path) or not committed_identical(labels_path):
         raise PermissionError("Baseline freeze and operational labels must be identical to HEAD")
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
@@ -443,6 +455,8 @@ def mark_commit(config: dict[str, Any]) -> int:
         "schema_version": 1,
         "status": "BASELINE_LABELS_COMMITTED",
         "source_commit": commit,
+        "config": str(config_path),
+        "config_sha256": sha256_file(config_path),
         "freeze_path": str(freeze_path),
         "freeze_sha256": sha256_file(freeze_path),
         "labels_path": str(labels_path),
@@ -487,7 +501,7 @@ def main() -> int:
         return prepare_human(config, args.config)
     if args.finalize:
         return finalize(config, args.config)
-    return mark_commit(config)
+    return mark_commit(config, args.config)
 
 
 if __name__ == "__main__":

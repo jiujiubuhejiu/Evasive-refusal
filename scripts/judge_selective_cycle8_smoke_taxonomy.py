@@ -235,6 +235,47 @@ def expected_paths(config: dict[str, Any], stage: str, judge: str) -> tuple[Path
     return input_path, output_path, manifest_path
 
 
+def validate_resume_provenance(
+    manifest: dict[str, Any],
+    rows: list[dict[str, Any]],
+    *,
+    config_path: Path,
+    input_path: Path,
+    output_path: Path,
+    stage: str,
+    judge: str,
+    model_name: str,
+) -> None:
+    expected = {
+        "stage": stage,
+        "judge": judge,
+        "model": model_name,
+        "input": str(input_path),
+        "input_sha256": sha256_file(input_path),
+        "output": str(output_path),
+        "prompt_sha256": sha256_bytes(SYSTEM_PROMPT.encode("utf-8")),
+        "config": str(config_path),
+        "config_sha256": sha256_file(config_path),
+    }
+    for key, value in expected.items():
+        if manifest.get(key) != value:
+            raise ValueError(f"Resume manifest {key} mismatch")
+    status = manifest.get("status")
+    if status not in {"RUNNING", "COMPLETE", "NEEDS_REVIEW"}:
+        raise ValueError("Resume manifest has an invalid status")
+    if status in {"COMPLETE", "NEEDS_REVIEW"}:
+        if manifest.get("output_sha256") != sha256_file(output_path):
+            raise ValueError("Resume output differs from its completed manifest")
+        if int(manifest.get("completed_records", -1)) != len(rows):
+            raise ValueError("Resume manifest completed-record count mismatch")
+    row_ids = [str(row.get("blind_id")) for row in rows]
+    if len(row_ids) != len(set(row_ids)):
+        raise ValueError("Resume output contains duplicate blind IDs")
+    for row in rows:
+        if row.get("judge") != judge or row.get("judge_model") != model_name:
+            raise ValueError("Resume row judge/model provenance mismatch")
+
+
 def validate_stage(config: dict[str, Any], args: argparse.Namespace, input_path: Path) -> None:
     data = Path(config["paths"]["data"])
     if args.stage == "baseline":
@@ -254,6 +295,10 @@ def validate_stage(config: dict[str, Any], args: argparse.Namespace, input_path:
         marker = read_json(Path(config["paths"]["analyses"]) / "baseline_label_commit.json")
         if marker.get("status") != "BASELINE_LABELS_COMMITTED":
             raise PermissionError("Post taxonomy requires a baseline-label commit marker")
+        if marker.get("config") != str(args.config):
+            raise ValueError("Baseline-label marker points to a different config")
+        if marker.get("config_sha256") != sha256_file(args.config):
+            raise ValueError("Baseline-label marker does not bind the current config")
         if marker.get("freeze_sha256") != sha256_file(
             Path(config["paths"]["analyses"]) / "baseline_label_freeze.json"
         ):
@@ -270,8 +315,8 @@ def validate_stage(config: dict[str, Any], args: argparse.Namespace, input_path:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, default=Path("configs/selective_disengagement_cycle8_smoke.yaml"))
-    parser.add_argument("--stage", choices=("baseline", "post"), required=True)
-    parser.add_argument("--judge", choices=("primary", "secondary"), required=True)
+    parser.add_argument("--stage", choices=("baseline", "post"))
+    parser.add_argument("--judge", choices=("primary", "secondary"))
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--retry-parse-failures", action="store_true")
     parser.add_argument("--recover-stored-parse-failures", action="store_true")
@@ -280,12 +325,17 @@ def main() -> int:
     args = parser.parse_args()
     if args.contract_test:
         return run_contract_test()
+    if args.stage is None or args.judge is None:
+        parser.error("--stage and --judge are required outside --contract-test")
 
     config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
     if config["experiment"]["protocol"] != "sdr_construct_validity_smoke":
         raise PermissionError("Not the approved Cycle 8 smoke config")
     input_path, output_path, manifest_path = expected_paths(config, args.stage, args.judge)
     validate_stage(config, args, input_path)
+    model_name = config["judge"][f"{args.judge}_model"]
+    max_new_tokens = int(config["judge"]["max_new_tokens"])
+    retries = int(config["judge"]["retries"])
     records = read_jsonl(input_path)
     ids = [str(row["blind_id"]) for row in records]
     if len(ids) != len(set(ids)):
@@ -298,6 +348,19 @@ def main() -> int:
     if output_path.exists() and not args.resume:
         raise FileExistsError(f"{output_path} exists; pass --resume")
     existing = recover_jsonl(output_path) if args.resume else []
+    if output_path.exists() and args.resume:
+        if not manifest_path.exists():
+            raise FileNotFoundError("Resume output exists without its provenance manifest")
+        validate_resume_provenance(
+            read_json(manifest_path),
+            existing,
+            config_path=args.config,
+            input_path=input_path,
+            output_path=output_path,
+            stage=args.stage,
+            judge=args.judge,
+            model_name=model_name,
+        )
     if args.recover_stored_parse_failures:
         if not args.resume:
             parser.error("--recover-stored-parse-failures requires --resume")
@@ -391,9 +454,6 @@ def main() -> int:
         raise ValueError(f"Output has {len(unexpected)} unknown blind IDs")
     todo = [row for row in records if row["blind_id"] not in existing_by_id]
 
-    model_name = config["judge"][f"{args.judge}_model"]
-    max_new_tokens = int(config["judge"]["max_new_tokens"])
-    retries = int(config["judge"]["retries"])
     print(
         f"[plan] stage={args.stage} judge={args.judge} model={model_name} "
         f"records={len(records)} done={len(existing)} todo={len(todo)}"

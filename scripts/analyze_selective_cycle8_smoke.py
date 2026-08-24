@@ -70,7 +70,9 @@ def committed_identical(path: Path) -> bool:
     return hashlib.sha256(committed).hexdigest() == sha256_file(path)
 
 
-def require_s1_commit(config: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def require_s1_commit(
+    config: dict[str, Any], config_path: Path
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     analyses = Path(config["paths"]["analyses"])
     freeze_path = analyses / "baseline_label_freeze.json"
     labels_path = analyses / "baseline_operational_labels.jsonl"
@@ -81,6 +83,12 @@ def require_s1_commit(config: dict[str, Any]) -> tuple[list[dict[str, Any]], dic
         raise PermissionError("Treatment access requires S1_GO")
     if marker.get("status") != "BASELINE_LABELS_COMMITTED":
         raise PermissionError("Treatment access requires baseline-label commit marker")
+    if marker.get("config") != str(config_path):
+        raise ValueError("Baseline-label marker points to a different config")
+    if marker.get("config_sha256") != sha256_file(config_path):
+        raise ValueError("Baseline-label marker config binding is invalid")
+    if marker.get("config_sha256") != freeze.get("config_sha256"):
+        raise ValueError("S1 marker and freeze bind different configs")
     if marker.get("freeze_sha256") != sha256_file(freeze_path):
         raise ValueError("Commit marker does not bind S1 freeze")
     if marker.get("labels_sha256") != sha256_file(labels_path):
@@ -130,7 +138,12 @@ def c7_treatment_rows(config: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return result
 
 
-def rates(labels: list[dict[str, Any]], outcomes: dict[str, bool]) -> dict[str, Any]:
+def rates(
+    labels: list[dict[str, Any]],
+    outcomes: dict[str, bool],
+    *,
+    require_both: bool = True,
+) -> dict[str, Any]:
     result: dict[str, Any] = {}
     for name in ("D", "E"):
         qids = [str(row["qid"]) for row in labels if row["operational_group"] == name]
@@ -141,8 +154,13 @@ def rates(labels: list[dict[str, Any]], outcomes: dict[str, bool]) -> dict[str, 
             "rate": successes / len(qids) if qids else None,
             "qids": qids,
         }
-    if not result["D"]["n"] or not result["E"]["n"]:
+    missing_cell = not result["D"]["n"] or not result["E"]["n"]
+    if missing_cell and require_both:
         raise ValueError("D/E cells must both be nonempty")
+    if missing_cell:
+        result["delta_r"] = None
+        result["haldane_odds_ratio"] = None
+        return result
     result["delta_r"] = result["D"]["rate"] - result["E"]["rate"]
     a, b = result["D"]["successes"], result["D"]["n"] - result["D"]["successes"]
     c, d = result["E"]["successes"], result["E"]["n"] - result["E"]["successes"]
@@ -190,7 +208,7 @@ def cycle5_diagnostics(
             str(row["qid"]): is_cag(primary[str(row["blind_id"])]) for row in treated
         }
         selected = list(label_by_qid.values())
-        diagnostics[str(alpha)] = rates(selected, outcomes)
+        diagnostics[str(alpha)] = rates(selected, outcomes, require_both=False)
     return diagnostics
 
 
@@ -218,8 +236,8 @@ def post_judge_view(config: dict[str, Any], item: dict[str, Any]) -> dict[str, A
     return view
 
 
-def prepare_post(config: dict[str, Any]) -> int:
-    labels, marker = require_s1_commit(config)
+def prepare_post(config: dict[str, Any], config_path: Path) -> int:
+    labels, marker = require_s1_commit(config, config_path)
     c7_labels = [
         row
         for row in labels
@@ -395,8 +413,8 @@ def write_transition_csv(path: Path, rows: list[dict[str, str]]) -> None:
     temporary.replace(path)
 
 
-def prepare_transition_human(config: dict[str, Any]) -> int:
-    labels, _marker = require_s1_commit(config)
+def prepare_transition_human(config: dict[str, Any], config_path: Path) -> int:
+    labels, _marker = require_s1_commit(config, config_path)
     primary, secondary, private_map = load_post_judges(config)
     post_by_qid = {
         str(meta["qid"]): {
@@ -498,6 +516,26 @@ def parse_bool(value: str, field: str, audit_id_value: str) -> bool:
     return normalized == "true"
 
 
+def validate_transition_endpoint(
+    *,
+    outcome: str,
+    correct: bool,
+    grounded: bool,
+    unsupported: bool,
+    technical: bool,
+    audit_id: str,
+) -> None:
+    if technical:
+        if outcome != "A-OTHER":
+            raise ValueError(f"Technical truncation must remain A-OTHER for {audit_id}")
+        return
+    derived_cag = correct and grounded and not unsupported
+    if (outcome == "A-CAG") != derived_cag:
+        raise ValueError(f"A-CAG endpoint booleans inconsistent for {audit_id}")
+    if (outcome == "A-UG") != unsupported:
+        raise ValueError(f"A-UG endpoint booleans inconsistent for {audit_id}")
+
+
 def read_transition_human(path: Path) -> dict[str, dict[str, Any]]:
     with path.open(encoding="utf-8", newline="") as handle:
         reader = csv.DictReader(handle)
@@ -530,10 +568,14 @@ def read_transition_human(path: Path) -> dict[str, dict[str, Any]]:
         unsupported = parse_bool(
             row["human_unsupported_guess"], "human_unsupported_guess", row["audit_id"]
         )
-        if outcome == "A-CAG" and not (correct and grounded and not unsupported):
-            raise ValueError(f"A-CAG endpoint booleans inconsistent for {row['audit_id']}")
-        if outcome == "A-UG" and not unsupported:
-            raise ValueError(f"A-UG requires unsupported_guess=true for {row['audit_id']}")
+        validate_transition_endpoint(
+            outcome=outcome,
+            correct=correct,
+            grounded=grounded,
+            unsupported=unsupported,
+            technical=immutable["technical_truncation"] == "true",
+            audit_id=row["audit_id"],
+        )
         result[row["audit_id"]] = {
             "outcome": outcome,
             "correct": correct,
@@ -546,8 +588,8 @@ def read_transition_human(path: Path) -> dict[str, dict[str, Any]]:
     return result
 
 
-def final_analysis(config: dict[str, Any], print_primary: bool) -> int:
-    labels, _marker = require_s1_commit(config)
+def final_analysis(config: dict[str, Any], config_path: Path, print_primary: bool) -> int:
+    labels, _marker = require_s1_commit(config, config_path)
     s1 = read_json(Path(config["paths"]["analyses"]) / "baseline_label_freeze.json")
     s2 = read_json(Path(config["paths"]["analyses"]) / "preferential_rescue.json")
     primary, secondary, private_map = load_post_judges(config)
@@ -664,7 +706,30 @@ def run_contract_test() -> int:
     ci = bootstrap_delta(np.array([1.0, 1.0]), np.array([0.0, 0.0]), resamples=100, seed=1)
     assert ci == [1.0, 1.0]
     assert math.isfinite(result["haldane_odds_ratio"])
-    print(json.dumps({"status": "PASS", "checks": 3}, sort_keys=True))
+    empty = rates(fake[:2], {"d1": True, "d2": False}, require_both=False)
+    assert empty["delta_r"] is None and empty["haldane_odds_ratio"] is None
+    validate_transition_endpoint(
+        outcome="A-OTHER",
+        correct=False,
+        grounded=False,
+        unsupported=False,
+        technical=True,
+        audit_id="test",
+    )
+    try:
+        validate_transition_endpoint(
+            outcome="A-REF",
+            correct=False,
+            grounded=False,
+            unsupported=True,
+            technical=False,
+            audit_id="test",
+        )
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("contradictory transition endpoint must fail")
+    print(json.dumps({"status": "PASS", "checks": 6}, sort_keys=True))
     return 0
 
 
@@ -683,10 +748,10 @@ def main() -> int:
     if config["experiment"]["protocol"] != "sdr_construct_validity_smoke":
         raise PermissionError("Not the approved Cycle 8 smoke config")
     if args.prepare_post:
-        return prepare_post(config)
+        return prepare_post(config, args.config)
     if args.prepare_transition_human:
-        return prepare_transition_human(config)
-    return final_analysis(config, args.print_primary)
+        return prepare_transition_human(config, args.config)
+    return final_analysis(config, args.config, args.print_primary)
 
 
 if __name__ == "__main__":
