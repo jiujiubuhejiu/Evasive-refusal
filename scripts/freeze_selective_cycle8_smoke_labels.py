@@ -410,6 +410,8 @@ def finalize(config: dict[str, Any], config_path: Path) -> int:
     freeze = {
         **pre,
         "status": status,
+        "config": str(config_path),
+        "config_sha256": sha256_file(config_path),
         "gates": gates,
         "failed_gates": [name for name, passed in gates.items() if not passed],
         "human_packet": str(packet_path),

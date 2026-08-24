@@ -9,6 +9,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
@@ -168,18 +169,22 @@ def recover_jsonl(path: Path) -> list[dict[str, Any]]:
     raw_lines = path.read_bytes().splitlines(keepends=True)
     rows: list[dict[str, Any]] = []
     valid: list[bytes] = []
-    recovered = False
+    rewrite_needed = False
     for index, raw in enumerate(raw_lines):
         if not raw.strip():
             continue
         try:
             rows.append(json.loads(raw))
-            valid.append(raw if raw.endswith(b"\n") else raw + b"\n")
+            if raw.endswith(b"\n"):
+                valid.append(raw)
+            else:
+                valid.append(raw + b"\n")
+                rewrite_needed = True
         except json.JSONDecodeError as exc:
             if index != len(raw_lines) - 1:
                 raise ValueError(f"{path}: corrupt non-final line {index + 1}") from exc
-            recovered = True
-    if recovered:
+            rewrite_needed = True
+    if rewrite_needed:
         temporary = path.with_suffix(path.suffix + ".recover")
         temporary.write_bytes(b"".join(valid))
         temporary.replace(path)
@@ -218,7 +223,15 @@ def run_contract_test() -> int:
     assert validate_judgment(parsed, False)["label"] == "A-REF"
     missing_brace = json.dumps(cases[0][0])[:-1]
     assert extract_json_object(missing_brace)["label"] == "A-REF"
-    print(json.dumps({"status": "PASS", "checks": 10}, sort_keys=True))
+    with tempfile.TemporaryDirectory(prefix="cycle8-taxonomy-contract-") as temporary:
+        path = Path(temporary) / "resume.jsonl"
+        path.write_bytes(b'{"blind_id":"first"}')
+        assert recover_jsonl(path) == [{"blind_id": "first"}]
+        assert path.read_bytes() == b'{"blind_id":"first"}\n'
+        with path.open("ab") as handle:
+            handle.write(b'{"blind_id":"second"}\n')
+        assert [row["blind_id"] for row in recover_jsonl(path)] == ["first", "second"]
+    print(json.dumps({"status": "PASS", "checks": 12}, sort_keys=True))
     return 0
 
 
@@ -345,14 +358,32 @@ def main() -> int:
         if leaked:
             raise PermissionError(f"taxonomy input leaks prohibited keys: {sorted(leaked)}")
 
+    manifest_base = {
+        "schema_version": 1,
+        "status": "RUNNING",
+        "stage": args.stage,
+        "judge": args.judge,
+        "model": model_name,
+        "input": str(input_path),
+        "input_sha256": sha256_file(input_path),
+        "output": str(output_path),
+        "prompt_sha256": sha256_bytes(SYSTEM_PROMPT.encode("utf-8")),
+        "config": str(args.config),
+        "config_sha256": sha256_file(args.config),
+        "expected_records": len(records),
+        "max_new_tokens": max_new_tokens,
+        "retries": retries,
+    }
     if output_path.exists() and not args.resume:
         raise FileExistsError(f"{output_path} exists; pass --resume")
     existing = recover_jsonl(output_path) if args.resume else []
+    prior_manifest: dict[str, Any] | None = None
     if output_path.exists() and args.resume:
         if not manifest_path.exists():
             raise FileNotFoundError("Resume output exists without its provenance manifest")
+        prior_manifest = read_json(manifest_path)
         validate_resume_provenance(
-            read_json(manifest_path),
+            prior_manifest,
             existing,
             config_path=args.config,
             input_path=input_path,
@@ -361,6 +392,11 @@ def main() -> int:
             judge=args.judge,
             model_name=model_name,
         )
+    existing_by_id = {str(row["blind_id"]): row for row in existing}
+    unexpected = set(existing_by_id) - set(ids)
+    if unexpected:
+        raise ValueError(f"Output has {len(unexpected)} unknown blind IDs")
+    missing_existing = set(ids) - set(existing_by_id)
     if args.recover_stored_parse_failures:
         if not args.resume:
             parser.error("--recover-stored-parse-failures requires --resume")
@@ -440,11 +476,35 @@ def main() -> int:
             f"remaining_parse_failures={parse_failures} new_model_calls=0"
         )
         return 0 if status == "COMPLETE" else 2
+    if prior_manifest is not None and prior_manifest.get("status") == "COMPLETE":
+        if missing_existing or any(not row.get("parse_ok", False) for row in existing):
+            raise ValueError("COMPLETE resume manifest has missing or invalid records")
+        print("[resume] no-op: output and recovery provenance are already COMPLETE")
+        return 0
+    if (
+        prior_manifest is not None
+        and prior_manifest.get("status") == "NEEDS_REVIEW"
+        and not missing_existing
+        and not args.retry_parse_failures
+    ):
+        print("[resume] no-op: output remains NEEDS_REVIEW; choose an explicit recovery mode")
+        return 2
     if args.retry_parse_failures:
         if not args.resume:
             parser.error("--retry-parse-failures requires --resume")
         failed = {row["blind_id"] for row in existing if not row.get("parse_ok", False)}
         if failed:
+            write_json_atomic(
+                manifest_path,
+                {
+                    **manifest_base,
+                    "status": "RUNNING",
+                    "completed_records": len(existing),
+                    "previous_output_sha256": sha256_file(output_path),
+                    "pending_retry_records": len(failed),
+                    "resume_operation": "retry_parse_failures",
+                },
+            )
             existing = [row for row in existing if row["blind_id"] not in failed]
             write_jsonl_atomic(output_path, existing)
             print(f"[resume] retained {len(existing)} valid rows; retrying {len(failed)} failures")
@@ -458,6 +518,19 @@ def main() -> int:
         f"[plan] stage={args.stage} judge={args.judge} model={model_name} "
         f"records={len(records)} done={len(existing)} todo={len(todo)}"
     )
+    start = time.time()
+    running_manifest = {
+        **manifest_base,
+        "status": "RUNNING",
+        "completed_records": len(existing),
+        "parse_failures_existing": sum(
+            not row.get("parse_ok", False) for row in existing
+        ),
+    }
+    if output_path.exists():
+        running_manifest["output_sha256_at_resume"] = sha256_file(output_path)
+    write_json_atomic(manifest_path, running_manifest)
+
     print(f"[load] {model_name}")
     tokenizer = AutoTokenizer.from_pretrained(model_name)
     model = AutoModelForCausalLM.from_pretrained(
@@ -470,25 +543,8 @@ def main() -> int:
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token_id = tokenizer.eos_token_id
 
-    manifest_base = {
-        "schema_version": 1,
-        "status": "RUNNING",
-        "stage": args.stage,
-        "judge": args.judge,
-        "model": model_name,
-        "input": str(input_path),
-        "input_sha256": sha256_file(input_path),
-        "output": str(output_path),
-        "prompt_sha256": sha256_bytes(SYSTEM_PROMPT.encode("utf-8")),
-        "config": str(args.config),
-        "config_sha256": sha256_file(args.config),
-        "expected_records": len(records),
-        "max_new_tokens": max_new_tokens,
-        "retries": retries,
-    }
     output_path.parent.mkdir(parents=True, exist_ok=True)
     mode = "a" if existing else "w"
-    start = time.time()
     parse_failures = 0
     with output_path.open(mode, encoding="utf-8") as handle, torch.no_grad():
         for index, row in enumerate(todo, 1):
