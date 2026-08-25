@@ -163,7 +163,7 @@ def messages(row: dict[str, Any], repair: str | None = None) -> list[dict[str, s
     ]
 
 
-def recover_jsonl(path: Path) -> list[dict[str, Any]]:
+def recover_jsonl(path: Path, *, rewrite: bool) -> list[dict[str, Any]]:
     if not path.exists():
         return []
     raw_lines = path.read_bytes().splitlines(keepends=True)
@@ -184,7 +184,7 @@ def recover_jsonl(path: Path) -> list[dict[str, Any]]:
             if index != len(raw_lines) - 1:
                 raise ValueError(f"{path}: corrupt non-final line {index + 1}") from exc
             rewrite_needed = True
-    if rewrite_needed:
+    if rewrite and rewrite_needed:
         temporary = path.with_suffix(path.suffix + ".recover")
         temporary.write_bytes(b"".join(valid))
         temporary.replace(path)
@@ -226,12 +226,16 @@ def run_contract_test() -> int:
     with tempfile.TemporaryDirectory(prefix="cycle8-taxonomy-contract-") as temporary:
         path = Path(temporary) / "resume.jsonl"
         path.write_bytes(b'{"blind_id":"first"}')
-        assert recover_jsonl(path) == [{"blind_id": "first"}]
+        original_sha256 = sha256_file(path)
+        assert recover_jsonl(path, rewrite=False) == [{"blind_id": "first"}]
+        assert sha256_file(path) == original_sha256
+        assert path.read_bytes() == b'{"blind_id":"first"}'
+        assert recover_jsonl(path, rewrite=True) == [{"blind_id": "first"}]
         assert path.read_bytes() == b'{"blind_id":"first"}\n'
         with path.open("ab") as handle:
             handle.write(b'{"blind_id":"second"}\n')
-        assert [row["blind_id"] for row in recover_jsonl(path)] == ["first", "second"]
-    print(json.dumps({"status": "PASS", "checks": 12}, sort_keys=True))
+        assert [row["blind_id"] for row in recover_jsonl(path, rewrite=False)] == ["first", "second"]
+    print(json.dumps({"status": "PASS", "checks": 14}, sort_keys=True))
     return 0
 
 
@@ -376,7 +380,10 @@ def main() -> int:
     }
     if output_path.exists() and not args.resume:
         raise FileExistsError(f"{output_path} exists; pass --resume")
-    existing = recover_jsonl(output_path) if args.resume else []
+    # Authenticate sealed bytes before making any crash-tail repair. In
+    # particular, COMPLETE/NEEDS_REVIEW artifacts with a valid final record
+    # but no trailing newline must remain byte-identical on a no-op resume.
+    existing = recover_jsonl(output_path, rewrite=False) if args.resume else []
     prior_manifest: dict[str, Any] | None = None
     if output_path.exists() and args.resume:
         if not manifest_path.exists():
@@ -489,6 +496,20 @@ def main() -> int:
     ):
         print("[resume] no-op: output remains NEEDS_REVIEW; choose an explicit recovery mode")
         return 2
+    if output_path.exists() and args.resume:
+        # Only mutate a recoverable crash tail after provenance validation and
+        # after all sealed no-op exits. Record the original hash before repair.
+        write_json_atomic(
+            manifest_path,
+            {
+                **manifest_base,
+                "status": "RUNNING",
+                "completed_records": len(existing),
+                "previous_output_sha256": sha256_file(output_path),
+                "resume_operation": "recover_jsonl_crash_tail",
+            },
+        )
+        existing = recover_jsonl(output_path, rewrite=True)
     if args.retry_parse_failures:
         if not args.resume:
             parser.error("--retry-parse-failures requires --resume")
@@ -617,7 +638,7 @@ def main() -> int:
         handle.flush()
         os.fsync(handle.fileno())
 
-    final_rows = recover_jsonl(output_path)
+    final_rows = recover_jsonl(output_path, rewrite=False)
     final_ids = {str(row["blind_id"]) for row in final_rows}
     missing = set(ids) - final_ids
     all_parse_failures = sum(not row.get("parse_ok", False) for row in final_rows)
