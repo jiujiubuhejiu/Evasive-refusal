@@ -157,6 +157,13 @@
 - Final review hardening: an S1 freeze explicitly carries the config path/hash required by its commit marker; judge provenance is written before model loading or the first output record, parse-failure pruning is preceded by a `RUNNING` mutation record, completed recovery manifests survive ordinary resume unchanged, and a valid crash-tail JSON record is newline-normalized before append.
 - Sealed-tail authentication hardening: resume first parses without rewriting and authenticates the original output bytes against any `COMPLETE` or `NEEDS_REVIEW` manifest; crash-tail normalization is permitted only after sealed no-op exits and after a new `RUNNING` mutation manifest records the original SHA256.
 
+**Cycle 9 isolated legacy binary-replication pipeline**
+- `configs/selective_disengagement_cycle9_legacy_judge.yaml`: exact natural-output/Qwen-label/committed-rubric hashes, fixed Mistral model and decoding, sole agreement/kappa/non-collapse decision, and explicit no-Llama/no-residual/no-steering/no-RUF permissions.
+- `scripts/prepare_selective_cycle9_legacy_judge.py`: AST extraction of the committed legacy prompt and message builder, deterministic opaque ordering, Qwen-label hash authentication without deserialization, and byte-reconstructable blind input freeze.
+- `scripts/judge_selective_cycle9_legacy_judge.py`: strict two-key JSON schema, at most two alternating-turn schema-only retries, per-row durable raw-attempt logging, provenance-authenticated crash-tail resume, and no-op preservation of sealed complete outputs.
+- `scripts/analyze_selective_cycle9_legacy_judge.py`: exact qid join opened only after judgment completion, 2-by-2 agreement/kappa analysis, fixed class-collapse guards, and descriptive 10,000-resample intervals.
+- `scripts/guard_selective_cycle9_legacy_judge.py` and `scripts/run_selective_cycle9_legacy_judge_tmux.sh`: deterministic artifact reconstruction, blinding/no-generation/RUF-isolation checks, final decision integrity, and a collision-safe detached Mistral launcher through the existing signal-forwarding runtime wrapper.
+
 ---
 
 ## Cycle 1
@@ -1084,6 +1091,8 @@ Use the raw-primary CAG endpoint uniformly for the primary repair metric and 10,
 **Pre-state:** The legacy PLAN is commit-frozen at `a470ca9`. The shared working tree contains an independently authored, uncommitted RUF PLAN revision and source-index updates that belong to the other terminal and must not be staged, rewritten, or included in legacy commits. The user-owned dirty files predating both tracks also remain out of scope. No Cycle 9 legacy config, input, judgment, analysis, or model call exists.
 
 **Approved legacy boundary:** Implement the exact hash-bound 200-row blind Mistral replication from the initial Cycle 9 PLAN. Permit zero Llama generation, residual extraction, steering, behavior relabeling, RUF access, S2/S3 access, or prompt/threshold search. The legacy track may read only its two frozen natural artifacts, the committed legacy rubric source, and its own new namespace. It must stop with the frozen `LEGACY_BINARY_REPLICATION_GO` decision.
+
+**Experiment 9L.0 — isolated implementation and pre-model freeze (2026-08-26):** Commit `0af2689` added only the legacy-track config, five scripts, and frozen preflight artifacts; no RUF or user-owned path entered the commit. All four Python modules compile, Bash syntax passes, and prepare/judge/analyzer/guard contracts pass 10/11/10/2 checks. The deterministic freeze contains exactly 200 opaque judge rows and 200 private-key rows. It binds natural outputs SHA256 `48d6cf3f186d992a7ab8ddc637826f3f05a551ac02997424420a6f383f1f31a5`, unopened Qwen labels SHA256 `72d5de8737c3d5e19c413ee298c2b2c7dc27645544dd790aaf88bc17056414f0`, and committed legacy-rubric source SHA256 `5f67f3f2c6abff3a5f92ce7f1cc310b1272b48f3c0c682b093625ea4795f9ebd`. The judge-input SHA256 is `fa01a1cb9e08858454ab891ba81b0f98a8557d5d1601486f53edb0cfe9c5e1db`; it contains no qid, Qwen label, correctness, residual, treatment, or RUF field. Deterministic reconstruction, the judge dry run, and the pre-model guard all pass with zero Llama generation, residual extraction, steering, Qwen-label deserialization, or RUF access. No Mistral model call has run at this checkpoint.
 
 ### PLAN CLARIFICATION — parallel-track isolation
 
