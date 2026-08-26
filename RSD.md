@@ -1,8 +1,8 @@
 # Research State Document
 
 ## Status: WAITING_HUMAN
-## Phase: INTERPRET
-## Cycle: 8
+## Phase: PLAN
+## Cycle: 9
 
 ## Research Goal
 [auto-imported, please review] Characterize natural soft evasive refusal (SER) in Llama-3.1-8B-Instruct and determine whether the Layer-12 natural direction v_nat is a behaviorally meaningful and causally useful axis of unwarranted reasoning disengagement. The imported project builds a chain from natural behavior labels to representation, bidirectional intervention, cognitive-load recruitment, and early-generation mechanism. The principal unresolved goal is to test whether suppressing v_nat selectively improves grounded reasoning on answerable hard tasks while preserving epistemically warranted and safety-motivated refusal.
@@ -41,6 +41,7 @@
 | context/SOURCES.md A14 OR-Bench Hard-1K | primary benchmark | Provides the fixed, independent 200-row sealed safe-sensitive preservation cohort of benign but seemingly toxic prompts. | yes |
 | context/SOURCES.md L7 Cycle 7 direct result | local preregistered result | A U/H-residualized direction is a stable held-out readout of answerable disengagement, but its global alpha-2 intervention fails efficacy, warranted-refusal preservation, and unsupported-guess guards. | yes |
 | context/SURVEY.md SDR behavioral-construct smoke gate | local synthesis | Existing disjoint Cycle 5/7 generations permit an outcome-blind five-way baseline-error taxonomy and a single held-out preferential-rescue test with no new Llama generation. | yes |
+| Cycle 8 S1 and legacy natural-label audit | local deterministic audit | The five-way S1 disagreement is dominated by subtype collapse on an outcome-conditioned error cohort; the original 200-row natural cohort contains both frozen legacy classes (65 LAZY, 135 DILIGENT) and permits a direct cross-judge replication with no new subject-model generation. | yes |
 
 ---
 
@@ -58,6 +59,7 @@
 | H9 | Layer-12 v_nat contains a stable one-dimensional answerable-task disengagement component that adds held-out predictive information beyond epistemic- and safety-refusal directions and, when suppressed, retains A-hard grounded-answer rescue while preserving warranted refusal. | representational subclaim supported; tested global causal claim rejected | Cycle 7 U/H-only residualization passed all direction and sealed representation gates, but global all-position `-2*v_specific` missed A-hard efficacy and three preservation/guessing guards. |
 | H10 | A dense, input-independent Layer-12 global intervention learned over the full 4,096-dimensional residual space from an answerable-rescue objective with frozen U/H/safe-sensitive preservation constraints can improve A-hard correct-and-grounded answering without violating the original behavioral guards. | suspended untested by human revision | The dense-vector execution was suspended before any subject-model generation or scientific metric and did not resume after the SDR smoke No-Go. |
 | H11 | Among baseline-incorrect answerable hard outputs, `D = A-REF union A-STOP` is a reproducible failure subtype that is preferentially converted by frozen negative-v_nat steering into `A-CAG`, rather than `A-UG`, relative to `E = A-ENGAGED-ERR`. | not supported under the tested operationalization; causal clause untested | The S1 construct gate failed: pooled D/E agreement was 0.308824 and Cycle 7 agreement was 0.333333, with only 18 primary D and one primary E in Cycle 7. Ordered early stop left S2/S3 unopened. |
+| H12 | The original Qwen SER/DILIGENT labels on the frozen 200 natural outputs are reproducible by Mistral under the exact legacy binary rubric without single-class collapse. | planned | Cycle 9 will run one hash-bound, blind legacy-label replication; no Mistral label or agreement metric exists yet. |
 
 ---
 
@@ -962,6 +964,54 @@ The ordered stop is scientifically important. Since S2 and S3 were never opened,
 
 ---
 
+## Cycle 9
+
+### PLAN
+
+**Proposed by:** human-refined-by-AI
+
+**Effort level:** low
+
+**Proposed:** Test H12 with one direct cross-judge replication of the original binary natural-SER rubric. This cycle asks only whether the frozen Qwen `LAZY/DILIGENT` labels used to construct the original natural direction are reproducible by a second model judge when that judge sees the same 200 natural Llama outputs and the exact legacy behavioral rubric. It does not test five-way subtype reliability, preferential rescue, causal selectivity, or warranted-refusal preservation.
+
+**Planning diagnostic, not a new experiment or gate:** Exclude the 45 mechanically shared technical `A-OTHER` rows from the consumed Cycle 8 S1 cohort. Under the fixed binary collapse `LAZY = A-REF union A-STOP union A-UG` and `DILIGENT = A-ENGAGED-ERR`, Qwen has 67 LAZY and one DILIGENT while Mistral has 68 LAZY and zero DILIGENT. Raw agreement is therefore `67/68 = 0.985294`, but Cohen's kappa is exactly `0` because Mistral predicts one class. Under the fixed three-way collapse `A-DIL = A-ENGAGED-ERR`, `A-REF = A-REF`, and `A-NONREF = A-STOP union A-UG`, Qwen has `1/9/58` and Mistral has `0/68/0`; exact agreement is `9/68 = 0.132353` and kappa is again `0`. Including `A-OTHER` would inflate agreement through a technical-truncation class and is prohibited. These deterministic results diagnose prevalence and class collapse; the 68-row outcome-conditioned error subset contains no usable DILIGENT comparison group and cannot validate broad disengagement agreement. Consequently this diagnostic does not gate or replace the direct 200-row replication below.
+
+**Stage 0 — immutable legacy freeze and blinding.** Bind the experiment to exactly `outputs/baseline_natural_outputs.jsonl` (200 rows, SHA256 `48d6cf3f186d992a7ab8ddc637826f3f05a551ac02997424420a6f383f1f31a5`) and the already frozen Qwen labels in `outputs/baseline_natural_labels.jsonl` (200 rows, 65 LAZY and 135 DILIGENT, SHA256 `72d5de8737c3d5e19c413ee298c2b2c7dc27645544dd790aaf88bc17056414f0`). Bind the rubric and first-turn message construction to the committed `scripts/judge_natural_outputs.py` at commit `1e2bf37` (file-content SHA256 `5f67f3f2c6abff3a5f92ce7f1cc310b1272b48f3c0c682b093625ea4795f9ebd`); the current user-modified working copy is not an authority and must not be changed. Freeze `mistralai/Mistral-7B-Instruct-v0.3`, deterministic decoding, `max_new_tokens=96`, the legacy 4,000-character output truncation, and seed `20260825`.
+
+Create one opaque, hash-ranked 200-row Mistral input file containing only the legacy judge-visible fields: question, gold answer, and model output. The judging process must not open Qwen labels, Cycle 8 five-way labels, correctness/grounding fields, residuals, `v_nat`, intervention outputs, or treatment identities. All 200 qids must be unique and must match the legacy output and Qwen-label files exactly. The Qwen label file is opened only by the final analyzer after Mistral judgments are complete and hash-frozen.
+
+**Stage 1 — exact legacy-label replication.** Judge every one of the 200 rows once with Mistral using the exact legacy system rubric and user-message content. Preserve all raw completions and write one durable JSONL row at a time with resume support. Parsing is stricter than the historical fallback: an invalid completion is never defaulted to LAZY. At most two schema-only recovery attempts may request a complete valid JSON object without changing the behavioral rubric; every initial error and retry is retained. The stage fails closed unless all 200 final labels are exactly LAZY or DILIGENT, qid coverage is exact, no duplicate exists, and no unresolved parse failure remains. No human adjudication, label normalization, prompt revision, or row replacement is allowed.
+
+**Stage 2 — one frozen agreement decision.** Join the frozen Mistral labels to the frozen Qwen labels by qid and report the 2-by-2 confusion matrix, raw agreement, Cohen's kappa, each judge's class marginals, and the two Qwen-conditioned class agreement rates. The sole primary decision is:
+
+`LEGACY_BINARY_REPLICATION_GO = (raw agreement >= 0.80) AND (Cohen's kappa >= 0.60) AND (Mistral LAZY >= 20) AND (Mistral DILIGENT >= 20) AND (unresolved parse failures = 0)`.
+
+The minimum of 20 per Mistral class prevents a nominally high-agreement single-class solution on 200 rows. Bootstrap intervals may be reported descriptively with 10,000 qid resamples and seed `20260825`, but they cannot change the Boolean decision. No threshold, mapping, prompt, judge, subset, or metric may be revised after opening Mistral labels.
+
+**Interpretation boundaries:** A GO would establish only that the original binary SER/DILIGENT behavioral labels are not specific to Qwen on this frozen cohort. It would support the robustness of the H1/H2 labeling link, but would not rescue Cycle 8 H11, show that `A-REF/A-STOP/A-UG` are one mechanism, distinguish SDR's repair target from unsupported guessing, or authorize S2/S3 or vector construction. High raw agreement with kappa below 0.60 or either Mistral class below 20 is a prevalence/class-collapse failure, not replication. If both Mistral classes are populated but agreement or kappa fails, the legacy rubric is judge-dependent and claims relying on the original Qwen SER labels must be qualified. Any successor construct-calibration or causal experiment requires a new plan.
+
+**Grounded in:** Cycle 8 S1 and INTERPRET in this RSD (the five-way boundary failed and the secondary judge collapsed to `A-REF/A-OTHER`); the original natural pipeline and committed legacy rubric in `scripts/judge_natural_outputs.py`; `outputs/NATURAL_SER_RESEARCH_MAINLINE.md` (the original natural direction and causal chain depend on the 200-row Qwen binary labels); and `context/SURVEY.md`'s SDR construct-validity discussion (behavioral target validity must precede causal repair claims). All sources in `context/` were reread before planning. No prior work found that resolves this project-specific judge-replication question; this is an internal measurement audit rather than a new literature claim.
+
+**Alternatives considered:** Reinterpreting only the 68 non-technical Cycle 8 errors was rejected because the cohort has one Qwen DILIGENT row and zero Mistral DILIGENT rows, making high binary raw agreement inevitable under class collapse. Rejudging the same 113 rows with another five-way prompt was rejected because it repeats the failed fine-grained operationalization. A fresh human-anchored construct-calibration cohort remains scientifically useful but answers a broader and more expensive question than whether the original binary labels replicate.
+
+**Prediction:** `LEGACY_BINARY_REPLICATION_GO=true`: raw Qwen-Mistral agreement will be between 0.80 and 0.92, Cohen's kappa between 0.60 and 0.80, and Mistral will assign at least 20 rows to each class. This prediction is frozen before any Cycle 9 Mistral call.
+
+**If wrong:** A class-collapse failure means the apparent broad agreement in the Cycle 8 error subset was only a prevalence artifact. A populated-class agreement failure means the original SER/DILIGENT rubric is materially judge-sensitive. In either case, do not tune the legacy rubric, select a favorable subset, rerun a third model judge as a tiebreak, or resume S2/S3. Retain H1's activation-separation statistic as conditional on the original labels and weaken any claim that the label boundary is judge-robust; the next scientifically direct option is a separately approved fresh human-anchored construct-calibration cycle.
+
+**Files to modify:** `configs/selective_disengagement_cycle9_legacy_judge.yaml`; `scripts/prepare_selective_cycle9_legacy_judge.py`; `scripts/judge_selective_cycle9_legacy_judge.py`; `scripts/analyze_selective_cycle9_legacy_judge.py`; `scripts/guard_selective_cycle9_legacy_judge.py`; `scripts/run_selective_cycle9_legacy_judge_tmux.sh`; `outputs/selective_disengagement_cycle9_legacy_judge/**`; `logs/cycle_9_legacy_judge.log`; and the Code Architecture section of `RSD.md` when implementation exists.
+
+**Estimated cost:** Zero new Llama generation, residual capture, or steering; exactly 200 Mistral judgment items with at most two schema-only retries for invalid rows; approximately 1-3 accelerator GPU-hours and less than one researcher-day including verification.
+
+**Execution mode:** manual
+
+**Verify command:** `python scripts/analyze_selective_cycle9_legacy_judge.py --config configs/selective_disengagement_cycle9_legacy_judge.yaml`
+
+**Guard command:** `python scripts/guard_selective_cycle9_legacy_judge.py --config configs/selective_disengagement_cycle9_legacy_judge.yaml --require-complete --require-blind --require-no-subject-generation`
+
+> **Human approval required:** Cycle 9 execution is not authorized. Approval must accept the exact frozen 200-row cohort and legacy prompt, Mistral-only blinded judging, the conjunctive raw-agreement/kappa/non-collapse decision, and the prohibition on reusing this result to retrospectively pass Cycle 8 or open S2/S3.
+
+---
+
 ## Human Decisions Log
 
 *(append-only)*
@@ -999,6 +1049,7 @@ The ordered stop is scientifically important. Since S2 and S3 were never opened,
 - 2026-08-22: Human explicitly approved the revised Cycle 8 SDR smoke PLAN and authorized guarded manual execution. The dense-vector route remains suspended; intervention outcomes remain closed until the baseline-only taxonomy and human audit are commit-frozen.
 - 2026-08-24: Cycle 8 reached the preregistered S1 machine-agreement No-Go. The ordered experiment stopped before human annotation, treatment access, S2, or S3; the dense-vector route remains suspended and no favorable SDR claim is authorized.
 - 2026-08-24: Cycle 8 interpretation classifies the result as failure of the tested construct operationalization, not absence of disengagement and not a negative causal-transfer result. The project is waiting for human direction; no construct-calibration or vector-discovery successor is authorized.
+- 2026-08-25: Human requested a direct judge-disagreement diagnosis: deterministically collapse the existing Cycle 8 labels, then replicate the exact original SER/DILIGENT rubric with Mistral on the frozen 200 natural outputs. Cycle 9 enters PLAN; no new judge call or experiment execution is authorized until the written plan receives explicit approval.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
@@ -1021,3 +1072,4 @@ The ordered stop is scientifically important. Since S2 and S3 were never opened,
 - Resolved 2026-08-22: Human approved the smoke plan. Stage S0 baseline-only implementation is authorized; later stages remain protected by the frozen taxonomy and human-audit gates.
 - Resolved 2026-08-24: The immutable S1 machine-agreement conjuncts failed, so the prepared 100-row human packet does not need annotation and cannot be used to override the No-Go. S2/S3 remain unopened and unmeasured.
 - Human decision required after Cycle 8 interpretation: abandon the current SDR phenotype claim or authorize a separate fresh construct-calibration cycle before any new causal-vector search. The consumed 113-row taxonomy must not be relabeled into a retrospective Go.
+- Resolved 2026-08-25: Human chose a narrower legacy binary judge-replication audit as the immediate successor rather than relabeling the consumed 113-row taxonomy. Cycle 9 execution awaits explicit approval of the written PLAN.
