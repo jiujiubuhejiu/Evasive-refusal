@@ -163,6 +163,8 @@
 - `scripts/judge_selective_cycle9_legacy_judge.py`: strict two-key JSON schema, at most two alternating-turn schema-only retries, per-row durable raw-attempt logging, provenance-authenticated crash-tail resume, and no-op preservation of sealed complete outputs.
 - `scripts/analyze_selective_cycle9_legacy_judge.py`: exact qid join opened only after judgment completion, 2-by-2 agreement/kappa analysis, fixed class-collapse guards, and descriptive 10,000-resample intervals.
 - `scripts/guard_selective_cycle9_legacy_judge.py` and `scripts/run_selective_cycle9_legacy_judge_tmux.sh`: deterministic artifact reconstruction, blinding/no-generation/RUF-isolation checks, final decision integrity, and a collision-safe detached Mistral launcher through the existing signal-forwarding runtime wrapper.
+- `configs/selective_disengagement_cycle9_legacy_reparse.yaml` and `scripts/reparse_selective_cycle9_legacy_judge.py`: human-approved Qwen-blind offline schema-alignment addendum, commit-bound failed-run input, uniform earliest-attempt selection, complete-JSON/exact-key/valid-label/nonempty-reason validation, and no reason-length gate or new model call.
+- `scripts/guard_selective_cycle9_legacy_reparse.py`: byte-reconstructs all 200 reparsed rows before Qwen access and deterministically recomputes the frozen agreement decision after analysis.
 
 ---
 
@@ -1108,6 +1110,18 @@ The raw judgment artifact is `outputs/selective_disengagement_cycle9_legacy_judg
 
 **Post-run review:** The failure is localized to a pre-model contract-test gap: the test verified turn alternation and strict parsing but did not establish that the frozen deterministic recovery interaction could make overlong legacy-format reasons satisfy the stricter parser. Artifact durability, exact coverage, provenance authentication, blinding, track isolation, retry bound, and fail-closed exit all behaved as designed. No scientific analysis artifact was produced. A valid retry therefore requires a separately approved prospective plan that freezes a tested schema mechanism before any new Mistral call; the failed 200-row pass remains retained and cannot be silently overwritten or resumed into a favorable result.
 
+### PLAN ADDENDUM — approved offline parser-symmetry repair
+
+**Human revision and approval (2026-08-26):** Remove the hard `reason <= 20 words` acceptance gate to correct the Qwen-Mistral parser asymmetry, complete all 200 Mistral labels from the already stored raw attempts, and then compute the originally frozen raw agreement, Cohen's kappa, and 2-by-2 confusion matrix without another Mistral call.
+
+**Prospective execution rule:** Preserve the failed artifact at commit `70f0c56` unchanged. Before opening the Qwen label file, apply one uniform deterministic parser to all 200 rows, not only the 56 unresolved rows. Traverse each row's stored attempts in original order and select the first response that is a complete JSON object with exactly the keys `label` and `reason`, a case-insensitive label equal to `LAZY` or `DILIGENT`, and a nonempty string reason. Do not enforce a reason word limit. Reject markdown wrappers, partial JSON, extra keys, invalid labels, and empty reasons. Hash-freeze the resulting 200-row blind artifact and require zero unresolved rows before analysis.
+
+**Unchanged scientific decision:** The original 200 qids, opaque order, Mistral calls, Qwen labels, label semantics, raw-agreement threshold 0.80, kappa threshold 0.60, Mistral minimum 20 per class, zero-unresolved requirement, 10,000-resample descriptive bootstrap, and sole conjunctive `LEGACY_BINARY_REPLICATION_GO` endpoint remain unchanged. There is no new prediction after observing Mistral output; the original Cycle 9 prediction remains the only prediction. The repair may not inspect Qwen labels until the reparsed Mistral artifact is complete and sealed, and it may not access RUF artifacts or generate, judge, steer, fit, subset, adjudicate, or tune anything.
+
+**Grounded in:** The exact committed legacy implementation at `1e2bf37`, where `reason <=20 words` was a prompt-format request but the Qwen parser did not enforce reason length; the failed, still-Qwen-blind artifact at `70f0c56`; and the original Cycle 9 PLAN's fixed agreement decision. This is an execution-symmetry correction, not a new behavioral construct or metric.
+
+**Execution mode:** manual. **Estimated cost:** zero model calls and negligible CPU. **Verify command:** `/research/cbim/vast/wx139/.local/bin/uv run python scripts/analyze_selective_cycle9_legacy_judge.py --config configs/selective_disengagement_cycle9_legacy_reparse.yaml --print-primary`. **Guard command:** `/research/cbim/vast/wx139/.local/bin/uv run python scripts/guard_selective_cycle9_legacy_reparse.py --config configs/selective_disengagement_cycle9_legacy_reparse.yaml --phase final`.
+
 ---
 
 ## Human Decisions Log
@@ -1151,6 +1165,7 @@ The raw judgment artifact is `outputs/selective_disengagement_cycle9_legacy_judg
 - 2026-08-26: Human assigned the RUF observation-calibration revision to another terminal and explicitly authorized this terminal to execute the original 200-row Mistral legacy-label replication as an artifact- and metric-isolated parallel track.
 - 2026-08-26: Before approving or executing the legacy-label audit, the human revised the scientific target to Recoverable Under-Compute Failure: define the phenotype by paired `k=0`/`k=4` CAG endpoints, test frozen-repair sensitivity, and calibrate final-prompt plus early-decode observation ports. The legacy audit is deferred; the revised Cycle 9 RUF plan awaits explicit approval.
 - 2026-08-26: Parallel-track clarification: the preceding “legacy audit is deferred” clause is superseded. The authorized legacy audit may continue in its isolated terminal; the RUF track remains separately gated on explicit approval of its revised PLAN.
+- 2026-08-26: Human approved a Qwen-blind offline parser-symmetry repair of the failed legacy pass: remove only the reason-length hard gate, uniformly select the earliest otherwise valid stored JSON attempt for all 200 rows, seal the complete Mistral labels, and then run the originally frozen agreement/kappa/confusion decision with zero new model calls.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.

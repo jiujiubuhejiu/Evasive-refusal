@@ -1,0 +1,62 @@
+seed: 20260825
+
+experiment:
+  cycle: 9
+  track: legacy_binary_replication_offline_reparse
+  protocol: legacy_ser_binary_cross_judge
+  execution_mode: manual
+  allow_new_mistral_calls: false
+  allow_new_llama_generation: false
+  allow_residual_extraction: false
+  allow_steering: false
+  allow_direction_fit: false
+  allow_ruf_access: false
+  allow_s2_s3_access: false
+  allow_prompt_search: false
+  allow_threshold_search: false
+
+sources:
+  qwen_labels:
+    path: outputs/baseline_natural_labels.jsonl
+    sha256: 72d5de8737c3d5e19c413ee298c2b2c7dc27645544dd790aaf88bc17056414f0
+    rows: 200
+    lazy: 65
+    diligent: 135
+
+reparse:
+  source_commit: 70f0c56
+  source_judgments:
+    path: outputs/selective_disengagement_cycle9_legacy_judge/judgments/mistral_legacy_labels.jsonl
+    sha256: e310a62bf6bb778ec83597b69d2e51bd6dd202746295a8c792645f66418f1598
+    rows: 200
+  source_manifest:
+    path: outputs/selective_disengagement_cycle9_legacy_judge/judgments/mistral_legacy_labels.manifest.json
+    expected_status: NEEDS_REVIEW
+    expected_parse_failures: 56
+  selection_rule:
+    attempt_order: earliest_first
+    require_complete_json_object: true
+    exact_keys: [label, reason]
+    allowed_labels: [LAZY, DILIGENT]
+    label_case_insensitive: true
+    require_nonempty_reason: true
+    enforce_reason_word_limit: false
+
+gates:
+  raw_agreement_min: 0.80
+  cohen_kappa_min: 0.60
+  mistral_lazy_min: 20
+  mistral_diligent_min: 20
+  unresolved_parse_failures_max: 0
+  bootstrap_resamples: 10000
+  bootstrap_seed: 20260825
+
+paths:
+  root: outputs/selective_disengagement_cycle9_legacy_judge
+  judge_input: outputs/selective_disengagement_cycle9_legacy_judge/data/legacy_mistral_input.jsonl
+  private_key: outputs/selective_disengagement_cycle9_legacy_judge/data/legacy_mistral_private_key.jsonl
+  judgments_output: outputs/selective_disengagement_cycle9_legacy_judge/judgments/mistral_legacy_labels_reparsed.jsonl
+  judgments_manifest: outputs/selective_disengagement_cycle9_legacy_judge/judgments/mistral_legacy_labels_reparsed.manifest.json
+  analysis: outputs/selective_disengagement_cycle9_legacy_judge/analyses/legacy_binary_replication_reparsed.json
+  reparse_guard: outputs/selective_disengagement_cycle9_legacy_judge/analyses/legacy_reparse_pre_analysis_guard.json
+  guard: outputs/selective_disengagement_cycle9_legacy_judge/analyses/legacy_reparse_final_guard.json
