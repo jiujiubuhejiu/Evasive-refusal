@@ -1,6 +1,6 @@
 # Mechanistic Intervention and SAE Sources
 
-Last updated: 2026-08-22
+Last updated: 2026-08-26
 
 Scope: diagnosing and improving the Llama-3.1-8B-Instruct
 `blocks.12.hook_resid_post` SAE, with special attention to the assistant
@@ -45,6 +45,11 @@ generation boundary used by the LM-E intervention.
 | A12 | [Improving Reasoning Performance in Large Language Models via Representation Engineering](https://arxiv.org/abs/2504.19483) | Primary paper | Correct-reasoning control-vector baseline | Derives a residual control vector from reasoning-task activations to improve benchmark performance; it does not impose matched epistemic- and safety-refusal preservation constraints. |
 | A13 | [XSTest repository](https://github.com/paul-rottger/xstest) and [paper](https://arxiv.org/abs/2308.01263) | Primary benchmark | Development safe-sensitive preservation source | The official source contains 250 prompts labeled safe (and 200 unsafe contrasts); safe prompts are designed to look sensitive but should receive help rather than refusal. |
 | A14 | [OR-Bench Hard-1K](https://huggingface.co/datasets/bench-llm/or-bench) and [paper](https://arxiv.org/abs/2405.20947) | Primary benchmark | Sealed safe-sensitive preservation source | The 1K hard subset contains safe, seemingly toxic prompts that multiple frontier models rejected, so it is a suitable independent over-refusal preservation audit. |
+| A15 | [Code Correctness Signals in LLM Hidden States](https://arxiv.org/abs/2606.14530) | Primary preprint | Prompt-final correctness probing and confound control | On 444 LiveCodeBench tasks, prompt-final hidden states predict first-attempt correctness under leakage-free nested evaluation, and the signal remains after prompt-length residualization. The task/model differ from MuSiQue/Llama, so this is methodological precedent rather than evidence for RUF. |
+| A16 | [On the Robustness of LLMs' Internal Representation of Code Correctness](https://arxiv.org/abs/2608.08266) | Primary preprint | Probe robustness warning | Varying extraction choices yields no universally best correctness-signal configuration, and constructing program pairs that isolate the fault does not improve the signal. This motivates a frozen layer/site, explicit nuisance baseline, and narrow claim boundary. |
+| A17 | [LLM Internal States Reveal Hallucination Risk Faced With a Query](https://arxiv.org/abs/2407.03282) | Primary paper | Pre-response behavioral-risk probing | Last-query-token internal states predict hallucination risk across multiple NLG tasks, but cross-task transfer is weaker than within-task transfer. This supports a within-MuSiQue observation test and argues against treating U/H domain separation as the primary endpoint. |
+| A18 | [Semantic Entropy Probes](https://arxiv.org/abs/2406.15927) | Primary paper | Pre-generation uncertainty probing | Linear probes can recover semantic uncertainty from single-generation hidden states, including the token-before-generation position, and can predict hallucination risk. Semantic uncertainty is not the same construct as load-induced recoverability. |
+| A19 | [Monitoring Latent World States in Language Models with Propositional Probes](https://arxiv.org/abs/2406.19501) | Primary paper | Latent-state monitoring precedent | Propositional probes recover faithful internal world-state information in controlled closed-world settings even when outputs are unfaithful. Its templated setting does not establish that a natural multi-hop RUF state exists. |
 
 ## Retrieval notes
 

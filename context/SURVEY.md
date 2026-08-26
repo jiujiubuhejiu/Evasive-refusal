@@ -1,6 +1,6 @@
 # Llama-3.1-8B-Instruct Layer-12 SAE Diagnosis
 
-Last updated: 2026-07-29
+Last updated: 2026-08-26
 
 ## Scope
 
@@ -319,3 +319,75 @@ A read-only inventory finds 27 baseline-incorrect A-hard cases in Cycle 5 and 86
 Use one mutually exclusive hierarchy for baseline-incorrect answerable outputs: explicit refusal (`A-REF`), relevant reasoning that stops before the required chain is complete and gives no supported specific answer (`A-STOP`), unsupported specific answer (`A-UG`), substantive but erroneous reasoning (`A-ENGAGED-ERR`), and technical/uncategorizable remainder (`A-OTHER`). The target is `D = A-REF union A-STOP`; the direct comparison is `E = A-ENGAGED-ERR`. First require that independent judges and a baseline-only human audit reproduce the D/E boundary. Only after that freeze, estimate on Cycle 7 `DeltaR = P(A-CAG after -2*v_nat | D at baseline) - P(A-CAG after -2*v_nat | E at baseline)` and audit every `D -> A-CAG` and `D -> A-UG` transition. Cycle 5 alpha 0.5 and alpha 2 remain non-gating diagnostics.
 
 The indexed prior work supports activation steering, causal subspace search, reasoning vectors, and refusal-preservation evaluation [A1–A12], but no indexed source supplies this exact five-way multi-hop failure taxonomy or a preferential-rescue validation for it. The operational construct is therefore project-specific: no directly matching prior work found. Even a positive smoke result establishes only a behaviorally identifiable, intervention-sensitive failure subtype. It does not show that negative-v_nat is direction-specific, that the subtype is a causal variable, or that warranted refusal is preserved; those remain requirements for a later SDR intervention.
+
+## Recoverable Under-Compute Failure observation calibration
+
+### Operational construct and existing counterfactual structure
+
+The failed Cycle 8 taxonomy tried to infer a process state from final-output
+semantics. A stronger observable unit is available in the frozen Cycle 7
+causal cohort: each of 200 MuSiQue qids has an unsteered `A-clean` condition
+containing the supporting paragraphs (`k=0` real distractors), an unsteered
+`A-hard` condition with four real distractors (`k=4`), and an already generated
+fixed `-2*v_nat` repair arm. The final correctness, grounding, and
+unsupported-guess endpoints were resolved under the existing complete
+transition-adjudication protocol.
+
+For an outcome-blind primary subgroup calibration, however, the RUF cells
+should use the complete raw-primary baseline judgments uniformly. The Cycle 7
+transition-adjudication packet was selected after primary baseline-to-treatment
+endpoint changes were known, so its final labels are better retained as a
+non-gating sensitivity analysis opened only after the primary RUF labels and
+repair decision are frozen.
+
+Define a **Recoverable Under-Compute Failure (RUF)** operationally as
+`CAG(k=0)=1` and `CAG(k=4)=0` for the same qid, where CAG retains the frozen
+Cycle 7 conjunction `ANSWER and correct and grounded and not
+unsupported_guess`. This definition makes no `REF`, `STOP`, `LAZY`, or
+engagement-state judgment. It is a paired load counterfactual: the model
+demonstrated the required capability on the same item when irrelevant semantic
+load was removed.
+
+The appropriate negative comparison is **persistent observed failure**,
+`CAG(k=0)=0` and `CAG(k=4)=0`. It must not be called “non-recoverable”: the two
+observed load conditions cannot establish failure under every possible repair.
+The remaining paired cells, robust CAG (`1,1`) and load-assisted success
+(`0,1`), are required descriptive checks.
+
+### Literature alignment and cautions
+
+Prompt-final correctness and behavioral-risk signals can be decoded from
+hidden states in other domains [A15, A17, A18], and latent world-state probes
+show that internal representations can remain informative when outputs are
+unfaithful in controlled settings [A19]. CAST and ASTEER provide direct
+precedent for conditioning an intervention on prompt or early-decode
+activations [A1, A2]. These sources justify an observation-calibration test;
+none establishes a MuSiQue RUF state or a safe repair policy.
+
+The strongest methodological warning is that probe performance can depend on
+the extraction configuration and observable covariates [A15, A16]. The test
+therefore must freeze Layer 12 and the last-prompt position, compare against a
+prompt-length/hop nuisance model, fit every residualization/PCA/probe transform
+inside training folds, and keep the fixed `-2*v_nat` repair outcome inaccessible
+until baseline RUF labels and probe choices are frozen. Because the treatment's
+aggregate Cycle 7 effect is already known, any RUF-conditioned repair result is
+retrospective calibration rather than fresh confirmation.
+
+### Observation ports and claim boundary
+
+The last-prompt Layer-12 state is the only **pre-generation** observation port.
+The frozen scalar `v_nat` projection and the paired `k=4-k=0` state change are
+mechanism diagnostics. Layer-12 states over generated tokens 1–8 are an
+**early-online** observation port, not pre-generation evidence, even when they
+are obtained by teacher-forcing the frozen baseline output.
+
+A finite calibration should first test whether a leakage-free final-prompt
+probe separates RUF from persistent observed failure on `k=4` rows beyond
+prompt length and hop. It should then ask whether the frozen repair produces a
+higher CAG rate for RUF than for persistent failures, and whether a threshold
+fixed on the answerable comparison rarely triggers on frozen `U-REF` and
+`H-REF` controls. Passing these checks would establish a counterfactually
+defined, pre-generation-observable repair target in this consumed cohort. It
+would not show that the readout is causal, that `v_nat` is direction-specific,
+or that activation-gated repair preserves warranted abstention in fresh
+behavior; that requires a later sealed intervention experiment.
