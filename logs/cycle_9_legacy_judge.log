@@ -1,0 +1,27 @@
+[runtime] {"command": ["/research/cbim/vast/wx139/.local/bin/uv", "run", "python", "scripts/judge_selective_cycle9_legacy_judge.py", "--config", "configs/selective_disengagement_cycle9_legacy_judge.yaml", "--resume"], "command_shell": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/judge_selective_cycle9_legacy_judge.py --config configs/selective_disengagement_cycle9_legacy_judge.yaml --resume", "cuda_visible_devices": "7", "gpu": "7", "log": "/common/users/wx139/code/LazyMode/logs/cycle_9_legacy_judge.log", "resume_command": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/judge_selective_cycle9_legacy_judge.py --config configs/selective_disengagement_cycle9_legacy_judge.yaml --resume", "runtime_manifest": "/common/users/wx139/code/LazyMode/outputs/selective_disengagement_cycle9_legacy_judge/runtime/mistral_legacy_judge.json", "schema_version": 1, "session": "c9_legacy_mistral", "started_at_utc": "2026-08-26T22:31:24.804989+00:00", "status": "RUNNING", "worker_pid": 680891, "working_directory": "/common/users/wx139/code/LazyMode"}
+[plan] model=mistralai/Mistral-7B-Instruct-v0.3 total=200 done=0 todo=200
+[load] mistralai/Mistral-7B-Instruct-v0.3
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:04<00:09,  4.88s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:12<00:06,  6.72s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:17<00:00,  5.59s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:17<00:00,  5.71s/it]
+[progress] 10/200 unresolved=4 rate=0.161/s ETA=19.7m
+[progress] 20/200 unresolved=9 rate=0.146/s ETA=20.6m
+[progress] 30/200 unresolved=12 rate=0.155/s ETA=18.3m
+[progress] 40/200 unresolved=17 rate=0.150/s ETA=17.8m
+[progress] 50/200 unresolved=20 rate=0.154/s ETA=16.2m
+[progress] 60/200 unresolved=22 rate=0.159/s ETA=14.7m
+[progress] 70/200 unresolved=24 rate=0.160/s ETA=13.5m
+[progress] 80/200 unresolved=28 rate=0.158/s ETA=12.7m
+[progress] 90/200 unresolved=29 rate=0.157/s ETA=11.7m
+[progress] 100/200 unresolved=31 rate=0.158/s ETA=10.6m
+[progress] 110/200 unresolved=36 rate=0.155/s ETA=9.7m
+[progress] 120/200 unresolved=39 rate=0.155/s ETA=8.6m
+[progress] 130/200 unresolved=41 rate=0.157/s ETA=7.4m
+[progress] 140/200 unresolved=41 rate=0.161/s ETA=6.2m
+[progress] 150/200 unresolved=44 rate=0.159/s ETA=5.2m
+[progress] 160/200 unresolved=47 rate=0.161/s ETA=4.2m
+[progress] 170/200 unresolved=50 rate=0.160/s ETA=3.1m
+[progress] 180/200 unresolved=55 rate=0.159/s ETA=2.1m
+[progress] 190/200 unresolved=56 rate=0.162/s ETA=1.0m
+[progress] 200/200 unresolved=56 rate=0.164/s ETA=0.0m
+[done] status=NEEDS_REVIEW rows=200/200 parse_failures=56 labels={'DILIGENT': 96, 'LAZY': 48}
+[output] outputs/selective_disengagement_cycle9_legacy_judge/judgments/mistral_legacy_labels.jsonl sha256=e310a62bf6bb778ec83597b69d2e51bd6dd202746295a8c792645f66418f1598
+[runtime] exit_code=2 signal=None ended_at_utc=2026-08-26T22:52:09.106992+00:00

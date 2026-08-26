@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/research/cbim/vast/wx139/.local/bin/uv",
+    "run",
+    "python",
+    "scripts/judge_selective_cycle9_legacy_judge.py",
+    "--config",
+    "configs/selective_disengagement_cycle9_legacy_judge.yaml",
+    "--resume"
+  ],
+  "command_shell": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/judge_selective_cycle9_legacy_judge.py --config configs/selective_disengagement_cycle9_legacy_judge.yaml --resume",
+  "cuda_visible_devices": "7",
+  "ended_at_utc": "2026-08-26T22:52:09.107686+00:00",
+  "exit_code": 2,
+  "gpu": "7",
+  "log": "/common/users/wx139/code/LazyMode/logs/cycle_9_legacy_judge.log",
+  "resume_command": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/judge_selective_cycle9_legacy_judge.py --config configs/selective_disengagement_cycle9_legacy_judge.yaml --resume",
+  "runtime_manifest": "/common/users/wx139/code/LazyMode/outputs/selective_disengagement_cycle9_legacy_judge/runtime/mistral_legacy_judge.json",
+  "schema_version": 1,
+  "session": "c9_legacy_mistral",
+  "started_at_utc": "2026-08-26T22:31:24.804989+00:00",
+  "status": "FAILED",
+  "worker_pid": 680891,
+  "working_directory": "/common/users/wx139/code/LazyMode"
+}
