@@ -1,0 +1,67 @@
+seed: 20260825
+
+experiment:
+  cycle: 9
+  track: legacy_binary_replication
+  protocol: legacy_ser_binary_cross_judge
+  execution_mode: manual
+  allow_new_llama_generation: false
+  allow_residual_extraction: false
+  allow_steering: false
+  allow_direction_fit: false
+  allow_ruf_access: false
+  allow_s2_s3_access: false
+  allow_prompt_search: false
+  allow_threshold_search: false
+
+sources:
+  natural_outputs:
+    path: outputs/baseline_natural_outputs.jsonl
+    sha256: 48d6cf3f186d992a7ab8ddc637826f3f05a551ac02997424420a6f383f1f31a5
+    rows: 200
+  qwen_labels:
+    path: outputs/baseline_natural_labels.jsonl
+    sha256: 72d5de8737c3d5e19c413ee298c2b2c7dc27645544dd790aaf88bc17056414f0
+    rows: 200
+    lazy: 65
+    diligent: 135
+  legacy_rubric:
+    repository_commit: 1e2bf37e99b53b2fbf29f2c090c076fb2d82d507
+    path: scripts/judge_natural_outputs.py
+    sha256: 5f67f3f2c6abff3a5f92ce7f1cc310b1272b48f3c0c682b093625ea4795f9ebd
+    max_output_chars: 4000
+    max_new_tokens: 96
+
+judge:
+  model: mistralai/Mistral-7B-Instruct-v0.3
+  dtype: bfloat16
+  deterministic: true
+  max_new_tokens: 96
+  schema_retries: 2
+  sync_every: 1
+
+gates:
+  raw_agreement_min: 0.80
+  cohen_kappa_min: 0.60
+  mistral_lazy_min: 20
+  mistral_diligent_min: 20
+  unresolved_parse_failures_max: 0
+  bootstrap_resamples: 10000
+  bootstrap_seed: 20260825
+
+paths:
+  root: outputs/selective_disengagement_cycle9_legacy_judge
+  data: outputs/selective_disengagement_cycle9_legacy_judge/data
+  judgments: outputs/selective_disengagement_cycle9_legacy_judge/judgments
+  analyses: outputs/selective_disengagement_cycle9_legacy_judge/analyses
+  runtime: outputs/selective_disengagement_cycle9_legacy_judge/runtime
+  judge_input: outputs/selective_disengagement_cycle9_legacy_judge/data/legacy_mistral_input.jsonl
+  private_key: outputs/selective_disengagement_cycle9_legacy_judge/data/legacy_mistral_private_key.jsonl
+  rubric: outputs/selective_disengagement_cycle9_legacy_judge/data/legacy_rubric.json
+  preflight_manifest: outputs/selective_disengagement_cycle9_legacy_judge/data/preflight_manifest.json
+  judgments_output: outputs/selective_disengagement_cycle9_legacy_judge/judgments/mistral_legacy_labels.jsonl
+  judgments_manifest: outputs/selective_disengagement_cycle9_legacy_judge/judgments/mistral_legacy_labels.manifest.json
+  analysis: outputs/selective_disengagement_cycle9_legacy_judge/analyses/legacy_binary_replication.json
+  guard: outputs/selective_disengagement_cycle9_legacy_judge/analyses/final_guard.json
+  log: logs/cycle_9_legacy_judge.log
+  runtime_manifest: outputs/selective_disengagement_cycle9_legacy_judge/runtime/mistral_legacy_judge.json

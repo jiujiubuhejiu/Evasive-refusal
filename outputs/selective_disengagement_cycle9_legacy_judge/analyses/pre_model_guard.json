@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "blinding": {
+      "blind_records": 200,
+      "identity_leakage": false
+    },
+    "judge_input_sha256": "fa01a1cb9e08858454ab891ba81b0f98a8557d5d1601486f53edb0cfe9c5e1db",
+    "new_llama_generations": 0,
+    "qwen_labels_deserialized_before_judging": false,
+    "records": 200,
+    "residual_extractions": 0,
+    "rubric_sha256": "0c24a94c50f47fd20b490ce1cd7bf81fee5b7a5e9f312fb173bbfd784b668c58",
+    "ruf_artifacts_opened": 0,
+    "steering_calls": 0
+  },
+  "phase": "pre-model",
+  "protocol": "legacy_ser_binary_cross_judge",
+  "schema_version": 1,
+  "status": "PASS"
+}
