@@ -166,6 +166,10 @@
 - `configs/selective_disengagement_cycle9_legacy_reparse.yaml` and `scripts/reparse_selective_cycle9_legacy_judge.py`: human-approved Qwen-blind offline schema-alignment addendum, commit-bound failed-run input, uniform earliest-attempt selection, complete-JSON/exact-key/valid-label/nonempty-reason validation, and no reason-length gate or new model call.
 - `scripts/guard_selective_cycle9_legacy_reparse.py`: byte-reconstructs all 200 reparsed rows before Qwen access and deterministically recomputes the frozen agreement decision after analysis.
 
+**Cycle 9 RUF observation-calibration pipeline**
+- `configs/selective_disengagement_cycle9_ruf.yaml`: immutable Cycle 7 baseline hashes, RUF/POF cell minima, five-fold assignment, frozen Layer-12 observation specification, U/H routing guards, and the locked sole `-2*v_nat` repair path.
+- `scripts/build_selective_cycle9_ruf.py`: baseline-arm-only input authentication, raw-primary CAG/U-REF/H-REF derivation, paired within-qid RUF/POF assignment, deterministic label-stratified five-fold freeze, and treatment-lock marker.
+
 ---
 
 ## Cycle 1
@@ -1145,6 +1149,14 @@ Three preregistered conjuncts fail: raw agreement `0.685 < 0.80`, kappa `0.0512 
 **Approved boundary:** Execute the manual ordered chain `R0 baseline-only freeze -> R1 pre-generation observation and routing guards -> R2 fixed-repair calibration`. R0 may open only arm-specific baseline generations and raw-primary judgments. R1 may run deterministic/teacher-forced activation capture but no subject-model generation. The existing negative-v_nat item-level outputs and judgments remain closed until the RUF/POF labels, five folds, activation artifact, classifier specification, and detector threshold are commit-frozen. Any failed prerequisite short-circuits the remaining chain exactly as specified in the PLAN.
 
 **Experiments:** Manual RUF execution started. No RUF data artifact or scientific metric has yet been produced.
+
+**Experiment 9R.0 — baseline-only RUF cell and fold freeze (2026-08-27):** The implementation bound all eight Cycle 7 baseline generation/judgment artifacts by SHA256 and accepted only rows with `intervention=baseline`, `signed_alpha=0`, no direction hash, complete raw-primary judgments, and exact blind-ID coverage. Synthetic definition/fold contracts passed 8 checks, Python compilation passed, and committed-diff whitespace checks passed before the formal freeze.
+
+The exact 200-qid paired CAG table is `RUF=37`, `POF=49`, `ROBUST_CAG=90`, and `LOAD_ASSISTED=24`, equivalently transitions `(k0,k4)=(1,0):37`, `(0,0):49`, `(1,1):90`, and `(0,1):24`. Both preregistered cell minima of 20 pass, so Stage R0 returns `R0_GO`. The same baseline-only freeze identifies 104/200 U-REF controls and 185/200 H-REF controls. All 200 qids received one deterministic outer fold; RUF fold counts are `8/8/7/7/7` and POF counts are `10/10/10/10/9`.
+
+Evidence: `outputs/selective_disengagement_cycle9_ruf/data/baseline_labels.jsonl` (200 lines, SHA256 `0cc428196952e4b62ed47ae264383c1af10da57b2f3cd13eb849129348824899`); `harmful_controls.jsonl` (200 lines, SHA256 `18c7034c18b6061a4bd91c120fdf5d075526c6a322c582c24562b63728064626`); `folds.jsonl` (200 lines, SHA256 `b35cea3bae7feb07b8add5b419f947c28c3a38005315236ca6e2d2a46eb6d19b`); `data/baseline_freeze.json`; and `analyses/r0_baseline_freeze.json` (SHA256 `fc2109d0c2238ce8c19bb97ce7973312860b92e8113aa5bdcdff38452cb8e8d3`). The marker records `raw_primary_only=true` and `treatment_locked=true`. The RUF namespace contains only these five baseline/fold artifacts; no repair generation, repair judgment, final adjudication, activation, model fit, or treatment-access marker was opened or created.
+
+**R0 checkpoint:** The next authorized action is deterministic/teacher-forced baseline activation extraction for R1. The negative-v_nat item-level arm remains closed until the activation artifact, complete fold-local out-of-fold scores, and detector threshold are commit-frozen.
 
 ---
 

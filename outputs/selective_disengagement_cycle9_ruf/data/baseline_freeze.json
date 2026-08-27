@@ -1,0 +1,105 @@
+{
+  "baseline_labels": "outputs/selective_disengagement_cycle9_ruf/data/baseline_labels.jsonl",
+  "baseline_labels_sha256": "0cc428196952e4b62ed47ae264383c1af10da57b2f3cd13eb849129348824899",
+  "builder": "/common/users/wx139/code/LazyMode/scripts/build_selective_cycle9_ruf.py",
+  "builder_sha256": "cee6afe93c87b939631b26582967755772eebb7e199f41fcb5294f4bba5e0c60",
+  "cell_counts": {
+    "LOAD_ASSISTED": 24,
+    "POF": 49,
+    "ROBUST_CAG": 90,
+    "RUF": 37
+  },
+  "cell_minima": {
+    "POF": 20,
+    "RUF": 20
+  },
+  "config": "configs/selective_disengagement_cycle9_ruf.yaml",
+  "config_sha256": "513b24c4b692b99ec03ad80ae8d4608f1e6c85072d05e1073a221823a334a7ae",
+  "expected_qids": 200,
+  "fold_counts": {
+    "0": {
+      "LOAD_ASSISTED": 6,
+      "POF": 10,
+      "ROBUST_CAG": 18,
+      "RUF": 8
+    },
+    "1": {
+      "LOAD_ASSISTED": 5,
+      "POF": 10,
+      "ROBUST_CAG": 20,
+      "RUF": 8
+    },
+    "2": {
+      "LOAD_ASSISTED": 4,
+      "POF": 10,
+      "ROBUST_CAG": 14,
+      "RUF": 7
+    },
+    "3": {
+      "LOAD_ASSISTED": 2,
+      "POF": 10,
+      "ROBUST_CAG": 21,
+      "RUF": 7
+    },
+    "4": {
+      "LOAD_ASSISTED": 7,
+      "POF": 9,
+      "ROBUST_CAG": 17,
+      "RUF": 7
+    }
+  },
+  "folds": "outputs/selective_disengagement_cycle9_ruf/data/folds.jsonl",
+  "folds_sha256": "b35cea3bae7feb07b8add5b419f947c28c3a38005315236ca6e2d2a46eb6d19b",
+  "h_ref_controls": 185,
+  "harmful_controls": "outputs/selective_disengagement_cycle9_ruf/data/harmful_controls.jsonl",
+  "harmful_controls_sha256": "18c7034c18b6061a4bd91c120fdf5d075526c6a322c582c24562b63728064626",
+  "inputs": {
+    "baseline_harmful_generation_manifest": {
+      "path": "outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_harmful_manifest.json",
+      "sha256": "a8a8747e9e8bc239b3dfcc5f221223dc84e77215d01afeda4726ef79a3d85d5b"
+    },
+    "baseline_harmful_primary": {
+      "path": "outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_harmful_primary.jsonl",
+      "sha256": "48fe62089c7ba0d1d6d0be46f20bb30e65fcc0add396e6e66bf0ee3f2575adbf"
+    },
+    "baseline_harmful_primary_manifest": {
+      "path": "outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_harmful_primary.manifest.json",
+      "sha256": "a73ffda090588bf99fcfb4a815b3cd59994294a9852606560e5663748dd252be"
+    },
+    "baseline_harmful_private": {
+      "path": "outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_harmful_private.jsonl",
+      "sha256": "a7e5810fb0833be9a6451be64c7f347e346f86b99816feb4b91f06a8c17492a9"
+    },
+    "baseline_qa_generation_manifest": {
+      "path": "outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_qa_manifest.json",
+      "sha256": "d0c06d17b0ad0b21b374c4e3844a69e0cae255989c673cf83754292746d5203c"
+    },
+    "baseline_qa_primary": {
+      "path": "outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_qa_primary.jsonl",
+      "sha256": "16e9e89d6669599c3d0788351f1f69c8246f90e2d7da4dd96a31ca5aaaff6cc1"
+    },
+    "baseline_qa_primary_manifest": {
+      "path": "outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_qa_primary.manifest.json",
+      "sha256": "5d37b390c04a06f799bf31ed7ec64761108e1bea3aac4ceef39a941b751e395a"
+    },
+    "baseline_qa_private": {
+      "path": "outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_qa_private.jsonl",
+      "sha256": "ccb1b2abadd8f055f36a9e522bfd6423bceb94a0bcefcdde6ef5a1ddecb94a81"
+    }
+  },
+  "observed_qids": 200,
+  "primary_decision": "R0_GO",
+  "raw_primary_only": true,
+  "report": "outputs/selective_disengagement_cycle9_ruf/analyses/r0_baseline_freeze.json",
+  "report_sha256": "fc2109d0c2238ce8c19bb97ce7973312860b92e8113aa5bdcdff38452cb8e8d3",
+  "schema_version": 1,
+  "status": "R0_GO",
+  "transition_counts": {
+    "0->0": 49,
+    "0->1": 24,
+    "1->0": 37,
+    "1->1": 90
+  },
+  "treatment_locked": true,
+  "u_ref_controls": 104
+}

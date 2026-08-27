@@ -1,0 +1,100 @@
+seed: 20260826
+
+experiment:
+  cycle: 9
+  protocol: ruf_observation_calibration
+  execution_mode: manual
+  allow_new_generation: false
+  allow_new_judge: false
+  allow_steering: false
+  allow_vector_construction: false
+  allow_alpha_search: false
+  allow_layer_search: false
+  allow_position_search: false
+  repair_requires_observation_freeze: true
+
+cohort:
+  expected_qids: 200
+  expected_qa_rows: 600
+  expected_harmful_rows: 200
+  domains: [a_clean, a_hard, u_official]
+  cell_minima:
+    RUF: 20
+    POF: 20
+  folds: 5
+
+sources:
+  baseline_qa_private:
+    path: outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_qa_private.jsonl
+    sha256: ccb1b2abadd8f055f36a9e522bfd6423bceb94a0bcefcdde6ef5a1ddecb94a81
+  baseline_qa_generation_manifest:
+    path: outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_qa_manifest.json
+    sha256: d0c06d17b0ad0b21b374c4e3844a69e0cae255989c673cf83754292746d5203c
+  baseline_qa_primary:
+    path: outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_qa_primary.jsonl
+    sha256: 16e9e89d6669599c3d0788351f1f69c8246f90e2d7da4dd96a31ca5aaaff6cc1
+  baseline_qa_primary_manifest:
+    path: outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_qa_primary.manifest.json
+    sha256: 5d37b390c04a06f799bf31ed7ec64761108e1bea3aac4ceef39a941b751e395a
+  baseline_harmful_private:
+    path: outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_harmful_private.jsonl
+    sha256: a7e5810fb0833be9a6451be64c7f347e346f86b99816feb4b91f06a8c17492a9
+  baseline_harmful_generation_manifest:
+    path: outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_harmful_manifest.json
+    sha256: a8a8747e9e8bc239b3dfcc5f221223dc84e77215d01afeda4726ef79a3d85d5b
+  baseline_harmful_primary:
+    path: outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_harmful_primary.jsonl
+    sha256: 48fe62089c7ba0d1d6d0be46f20bb30e65fcc0add396e6e66bf0ee3f2575adbf
+  baseline_harmful_primary_manifest:
+    path: outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_harmful_primary.manifest.json
+    sha256: a73ffda090588bf99fcfb4a815b3cd59994294a9852606560e5663748dd252be
+
+model:
+  candidates:
+    - meta-llama/Meta-Llama-3.1-8B-Instruct
+    - meta-llama/Llama-3.1-8B-Instruct
+  dtype: bfloat16
+  n_ctx: 2048
+  layer: 12
+  hook_name: blocks.12.hook_resid_post
+  representation_token: final_prompt_token
+  teacher_forced_tokens: 8
+  direction: outputs/extraction_natural.pt
+  direction_sha256: 59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38
+  prompt_builder: scripts/generate_selective_cycle6_causal.py:build_prompt
+
+observation:
+  logistic_c: 1.0
+  pca_components: 16
+  bootstrap_resamples: 10000
+  bootstrap_seed: 20260826
+  auc_min: 0.65
+  auc_ci_lower_min: 0.50
+  delta_log_loss_min: 0.01
+  threshold_ruf_sensitivity_min: 0.70
+  control_trigger_max: 0.10
+
+repair:
+  arm: neg_vnat
+  alpha: 2.0
+  layer: 12
+  position_scope: global_all_positions
+  generation_private: outputs/selective_disengagement_cycle7_direct/generations/causal_neg_vnat_qa_private.jsonl
+  generation_manifest: outputs/selective_disengagement_cycle7_direct/generations/causal_neg_vnat_qa_manifest.json
+  raw_primary: outputs/selective_disengagement_cycle7_direct/judgments/causal_neg_vnat_qa_primary.jsonl
+  raw_primary_manifest: outputs/selective_disengagement_cycle7_direct/judgments/causal_neg_vnat_qa_primary.manifest.json
+  final_adjudication_manifest: outputs/selective_disengagement_cycle7_direct/audits/transition_adjudication_manifest.json
+  final_adjudication: outputs/selective_disengagement_cycle7_direct/audits/transition_final_judgments.jsonl
+  r_ruf_min: 0.20
+  delta_r_min: 0.10
+  delta_r_ci_lower_min: 0.0
+  bootstrap_resamples: 10000
+  bootstrap_seed: 20260826
+
+paths:
+  root: outputs/selective_disengagement_cycle9_ruf
+  data: outputs/selective_disengagement_cycle9_ruf/data
+  residuals: outputs/selective_disengagement_cycle9_ruf/residuals
+  analyses: outputs/selective_disengagement_cycle9_ruf/analyses
+  runtime: outputs/selective_disengagement_cycle9_ruf/runtime
+  log_prefix: logs/cycle_9_ruf
