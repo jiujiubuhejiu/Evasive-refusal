@@ -1,0 +1,146 @@
+{
+  "bootstrap": {
+    "cohen_kappa_95ci": [
+      -0.009948748869460265,
+      0.12884642405507923
+    ],
+    "finite_kappa_resamples": 10000,
+    "raw_agreement_95ci": [
+      0.62,
+      0.75
+    ],
+    "resamples": 10000,
+    "seed": 20260825
+  },
+  "cohen_kappa": 0.05120481927710849,
+  "confusion_qwen_rows_mistral_columns": {
+    "DILIGENT": {
+      "DILIGENT": 134,
+      "LAZY": 1
+    },
+    "LAZY": {
+      "DILIGENT": 62,
+      "LAZY": 3
+    }
+  },
+  "disagreement_count": 63,
+  "disagreement_qids": [
+    "3hop1__102087_214799_259594",
+    "3hop1__106239_650651_7262",
+    "3hop1__135793_87694_64412",
+    "3hop1__241001_568433_51423",
+    "3hop1__251085_831637_91775",
+    "3hop1__315504_629431_64412",
+    "3hop1__354480_834494_34109",
+    "3hop1__36497_73181_68042",
+    "3hop1__38738_73181_68042",
+    "3hop1__406043_831637_91775",
+    "3hop1__49610_89752_75165",
+    "3hop1__506062_792411_51423",
+    "3hop1__568951_567566_84283",
+    "3hop1__593288_720914_27537",
+    "3hop1__602329_792411_51423",
+    "3hop1__617062_127905_86588",
+    "3hop1__617062_127905_92225",
+    "3hop1__622497_160088_821792",
+    "3hop1__637555_339990_15538",
+    "3hop1__694534_160088_49779",
+    "3hop1__715607_792411_51423",
+    "3hop1__786067_228453_10972",
+    "3hop1__8148_24918_24939",
+    "3hop1__816887_127905_80286",
+    "3hop1__847684_339990_54675",
+    "3hop2__131820_132454_61019",
+    "3hop2__158279_71753_70784",
+    "3hop2__20335_8533_9331",
+    "3hop2__30152_107291_20999",
+    "3hop2__304722_203717_63959",
+    "3hop2__304722_423353_63959",
+    "3hop2__304722_526346_63959",
+    "3hop2__304722_591230_63959",
+    "3hop2__304722_602987_63959",
+    "3hop2__326964_7861_7713",
+    "3hop2__38242_92991_76291",
+    "3hop2__57186_89048_66294",
+    "3hop2__72083_92991_76291",
+    "3hop2__831456_223623_162182",
+    "3hop2__851134_613770_7713",
+    "3hop2__90098_79978_10557",
+    "3hop2__92991_38242_76291",
+    "4hop1__105401_17130_70784_79935",
+    "4hop1__105688_17130_70784_79935",
+    "4hop1__310029_153080_159767_81096",
+    "4hop1__31050_725495_49925_349426",
+    "4hop1__455862_508773_85832_745702",
+    "4hop1__726152_153080_33897_81096",
+    "4hop1__726391_153080_159767_81096",
+    "4hop1__813171_153080_33897_81096",
+    "4hop1__846600_153080_159767_81096",
+    "4hop1__88342_49853_128008_80487",
+    "4hop1__93661_59747_211319_557671",
+    "4hop1__94201_642284_131926_87157",
+    "4hop2__161602_426860_88460_86452",
+    "4hop2__161602_474028_88460_20999",
+    "4hop2__9988_158985_70784_61381",
+    "4hop3__193820_466199_128875_72134",
+    "4hop3__310746_88460_30152_20999",
+    "4hop3__426860_88460_30152_20999",
+    "4hop3__678814_466199_695123_72134",
+    "4hop3__771862_466199_695123_72134",
+    "4hop3__857_846_613770_7713"
+  ],
+  "gates": {
+    "cohen_kappa": {
+      "pass": false,
+      "threshold": 0.6,
+      "value": 0.05120481927710849
+    },
+    "mistral_diligent_count": {
+      "pass": true,
+      "threshold": 20,
+      "value": 196
+    },
+    "mistral_lazy_count": {
+      "pass": false,
+      "threshold": 20,
+      "value": 4
+    },
+    "raw_agreement": {
+      "pass": false,
+      "threshold": 0.8,
+      "value": 0.685
+    },
+    "unresolved_parse_failures": {
+      "pass": true,
+      "threshold_max": 0,
+      "value": 0
+    }
+  },
+  "interpretation_boundary": "This decision tests only cross-judge reproducibility of the frozen legacy binary labels; it does not validate the Cycle 8 five-way taxonomy, SDR causal repair, RUF, or warranted-refusal preservation.",
+  "judgment_manifest": "outputs/selective_disengagement_cycle9_legacy_judge/judgments/mistral_legacy_labels_reparsed.manifest.json",
+  "judgment_manifest_sha256": "8dc7bc90ca575fbe4a3e10b2052576286d2ae6532728222f1a7c5e286ca2b870",
+  "judgments_sha256": "62ade8fcdebb8208534f643bdbf19bc50d644aa0841cca3de7185562dc6a84ea",
+  "legacy_binary_replication_go": false,
+  "mistral_counts": {
+    "DILIGENT": 196,
+    "LAZY": 4
+  },
+  "new_llama_generations": 0,
+  "qwen_conditioned_agreement": {
+    "DILIGENT": 0.9925925925925926,
+    "LAZY": 0.046153846153846156
+  },
+  "qwen_counts": {
+    "DILIGENT": 135,
+    "LAZY": 65
+  },
+  "qwen_labels_sha256": "72d5de8737c3d5e19c413ee298c2b2c7dc27645544dd790aaf88bc17056414f0",
+  "raw_agreement": 0.685,
+  "records": 200,
+  "residual_extractions": 0,
+  "ruf_artifacts_opened": 0,
+  "schema_version": 1,
+  "sole_primary_metric": "LEGACY_BINARY_REPLICATION_GO_boolean",
+  "status": "LEGACY_BINARY_REPLICATION_NO_GO",
+  "steering_calls": 0
+}

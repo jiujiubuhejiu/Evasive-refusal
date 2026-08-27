@@ -1,0 +1,39 @@
+{
+  "analysis": {
+    "cohen_kappa": 0.05120481927710849,
+    "confusion": {
+      "DILIGENT": {
+        "DILIGENT": 134,
+        "LAZY": 1
+      },
+      "LAZY": {
+        "DILIGENT": 62,
+        "LAZY": 3
+      }
+    },
+    "legacy_binary_replication_go": false,
+    "raw_agreement": 0.685,
+    "status": "LEGACY_BINARY_REPLICATION_NO_GO"
+  },
+  "phase": "final",
+  "protocol": "legacy_ser_binary_cross_judge",
+  "reparse": {
+    "label_counts": {
+      "DILIGENT": 196,
+      "LAZY": 4
+    },
+    "new_model_calls": 0,
+    "output_sha256": "62ade8fcdebb8208534f643bdbf19bc50d644aa0841cca3de7185562dc6a84ea",
+    "parse_failures": 0,
+    "qwen_labels_opened_before_seal": false,
+    "records": 200,
+    "selected_attempt_index_counts": {
+      "0": 200,
+      "1": 0,
+      "2": 0
+    },
+    "selected_reasons_over_20_words": 126
+  },
+  "schema_version": 1,
+  "status": "PASS"
+}
