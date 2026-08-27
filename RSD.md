@@ -1136,6 +1136,16 @@ Three preregistered conjuncts fail: raw agreement `0.685 < 0.80`, kappa `0.0512 
 
 **Codex review:** The review covered commits `e9b5861..9e281cc` plus the analysis artifacts. Static compilation and all 20 synthetic contracts pass; committed-diff whitespace checks pass. Manual review confirmed that the source failed run is byte- and commit-bound, the uniform rule is applied to all rows, attempt order cannot be selected after Qwen access, the reparse path contains no Qwen read or model call, the analyzer remains unchanged, and the final guard deterministically recomputes rather than trusting stored metrics. The pre-analysis commit proves Qwen access occurred only after the Mistral artifact was sealed. No unresolved correctness defect remains. The retained scientific limitation is substantive judge dependence, not an execution defect.
 
+### EXECUTE — RUF observation-calibration track
+
+**Human authorization (2026-08-27):** APPROVED in chat. Execute the frozen Cycle 9 RUF revision exactly, including the reused Cycle 7 cohort, RUF/POF definitions and cell minima, fixed Layer-12 observation model, fold-local nuisance/PCA pipeline, U/H false-trigger guards, sole existing `-2*v_nat` repair, retrospective claim boundary, and all no-generation/no-new-judge/no-vector/no-search restrictions.
+
+**Pre-state:** The RUF PLAN and parallel-track clarification are commit-frozen at `9d80c7d` and `e8bdebc`; the isolated legacy track completed independently at `78ea8ff` with `LEGACY_BINARY_REPLICATION_NO_GO` and is forbidden from supplying any RUF label, feature, threshold, or decision. The Cycle 7 baseline, raw-primary judgment, harmful-control, and fixed-repair artifacts are immutable read-only inputs. No Cycle 9 RUF config, script, activation artifact, label file, treatment-access marker, fit, metric, generation, judgment, steering run, or vector exists at this approval checkpoint. Pre-existing dirty files outside the approved RUF paths are user-owned and excluded from RUF commits.
+
+**Approved boundary:** Execute the manual ordered chain `R0 baseline-only freeze -> R1 pre-generation observation and routing guards -> R2 fixed-repair calibration`. R0 may open only arm-specific baseline generations and raw-primary judgments. R1 may run deterministic/teacher-forced activation capture but no subject-model generation. The existing negative-v_nat item-level outputs and judgments remain closed until the RUF/POF labels, five folds, activation artifact, classifier specification, and detector threshold are commit-frozen. Any failed prerequisite short-circuits the remaining chain exactly as specified in the PLAN.
+
+**Experiments:** Manual RUF execution started. No RUF data artifact or scientific metric has yet been produced.
+
 ---
 
 ## Human Decisions Log
@@ -1180,6 +1190,7 @@ Three preregistered conjuncts fail: raw agreement `0.685 < 0.80`, kappa `0.0512 
 - 2026-08-26: Before approving or executing the legacy-label audit, the human revised the scientific target to Recoverable Under-Compute Failure: define the phenotype by paired `k=0`/`k=4` CAG endpoints, test frozen-repair sensitivity, and calibrate final-prompt plus early-decode observation ports. The legacy audit is deferred; the revised Cycle 9 RUF plan awaits explicit approval.
 - 2026-08-26: Parallel-track clarification: the preceding “legacy audit is deferred” clause is superseded. The authorized legacy audit may continue in its isolated terminal; the RUF track remains separately gated on explicit approval of its revised PLAN.
 - 2026-08-26: Human approved a Qwen-blind offline parser-symmetry repair of the failed legacy pass: remove only the reason-length hard gate, uniformly select the earliest otherwise valid stored JSON attempt for all 200 rows, seal the complete Mistral labels, and then run the originally frozen agreement/kappa/confusion decision with zero new model calls.
+- 2026-08-27: Human explicitly approved the frozen Cycle 9 RUF observation-calibration revision and authorized its isolated manual R0-to-R2 execution under every preregistered gate and prohibition.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
