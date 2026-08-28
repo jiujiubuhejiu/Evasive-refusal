@@ -1,0 +1,71 @@
+[runtime] {"command": ["/research/cbim/vast/wx139/.local/bin/uv", "run", "python", "scripts/extract_selective_cycle9_ruf_states.py", "--config", "configs/selective_disengagement_cycle9_ruf.yaml", "--domain-shard", "qa", "--resume"], "command_shell": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/extract_selective_cycle9_ruf_states.py --config configs/selective_disengagement_cycle9_ruf.yaml --domain-shard qa --resume", "cuda_visible_devices": "1", "gpu": "1", "log": "/common/users/wx139/code/LazyMode/logs/cycle_9_ruf_c9_ruf_x_qa.log", "resume_command": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/extract_selective_cycle9_ruf_states.py --config configs/selective_disengagement_cycle9_ruf.yaml --domain-shard qa --resume", "runtime_manifest": "/common/users/wx139/code/LazyMode/outputs/selective_disengagement_cycle9_ruf/runtime/c9_ruf_x_qa.json", "schema_version": 1, "session": "c9_ruf_x_qa", "started_at_utc": "2026-08-28T01:19:55.155215+00:00", "status": "RUNNING", "worker_pid": 2663373, "working_directory": "/common/users/wx139/code/LazyMode"}
+[resume] shard=qa done=0 todo=600
+[model] trying meta-llama/Meta-Llama-3.1-8B-Instruct ... (n_ctx=2048)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  2.04it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  2.03it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.94it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.64it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.36it/s]
+[model] failed meta-llama/Meta-Llama-3.1-8B-Instruct: ValueError: meta-llama/Meta-Llama-3.1-8B-Instruct not found. Valid official model names (excl aliases): ['gpt2', 'gpt2-medium', 'gpt2-large', 'gpt2-xl', 'distilgpt2', 'facebook/opt-125m', 'facebook/opt-1.3b', 'fa
+[model] trying meta-llama/Llama-3.1-8B-Instruct ... (n_ctx=2048)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  2.33it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  2.01it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  2.01it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.69it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.42it/s]
+Loaded pretrained model meta-llama/Llama-3.1-8B-Instruct into HookedTransformer
+[model] loaded: meta-llama/Llama-3.1-8B-Instruct  (n_layers=32, d_model=4096)
+[progress] 10/600 rate=0.517/s ETA=19.0m
+[progress] 20/600 rate=0.500/s ETA=19.3m
+[progress] 30/600 rate=0.494/s ETA=19.2m
+[progress] 40/600 rate=0.507/s ETA=18.4m
+[progress] 50/600 rate=0.527/s ETA=17.4m
+[progress] 60/600 rate=0.515/s ETA=17.5m
+[progress] 70/600 rate=0.520/s ETA=17.0m
+[progress] 80/600 rate=0.519/s ETA=16.7m
+[progress] 90/600 rate=0.512/s ETA=16.6m
+[progress] 100/600 rate=0.507/s ETA=16.4m
+[progress] 110/600 rate=0.502/s ETA=16.3m
+[progress] 120/600 rate=0.506/s ETA=15.8m
+[progress] 130/600 rate=0.519/s ETA=15.1m
+[progress] 140/600 rate=0.526/s ETA=14.6m
+[progress] 150/600 rate=0.526/s ETA=14.2m
+[progress] 160/600 rate=0.527/s ETA=13.9m
+[progress] 170/600 rate=0.529/s ETA=13.5m
+[progress] 180/600 rate=0.536/s ETA=13.1m
+[progress] 190/600 rate=0.532/s ETA=12.8m
+[progress] 200/600 rate=0.530/s ETA=12.6m
+[progress] 210/600 rate=0.525/s ETA=12.4m
+[progress] 220/600 rate=0.527/s ETA=12.0m
+[progress] 230/600 rate=0.526/s ETA=11.7m
+[progress] 240/600 rate=0.530/s ETA=11.3m
+[progress] 250/600 rate=0.530/s ETA=11.0m
+[progress] 260/600 rate=0.531/s ETA=10.7m
+[progress] 270/600 rate=0.530/s ETA=10.4m
+[progress] 280/600 rate=0.528/s ETA=10.1m
+[progress] 290/600 rate=0.528/s ETA=9.8m
+[progress] 300/600 rate=0.530/s ETA=9.4m
+[progress] 310/600 rate=0.524/s ETA=9.2m
+[progress] 320/600 rate=0.524/s ETA=8.9m
+[progress] 330/600 rate=0.526/s ETA=8.6m
+[progress] 340/600 rate=0.527/s ETA=8.2m
+[progress] 350/600 rate=0.528/s ETA=7.9m
+[progress] 360/600 rate=0.527/s ETA=7.6m
+[progress] 370/600 rate=0.528/s ETA=7.3m
+[progress] 380/600 rate=0.529/s ETA=6.9m
+[progress] 390/600 rate=0.527/s ETA=6.6m
+[progress] 400/600 rate=0.526/s ETA=6.3m
+[progress] 410/600 rate=0.526/s ETA=6.0m
+[progress] 420/600 rate=0.526/s ETA=5.7m
+[progress] 430/600 rate=0.526/s ETA=5.4m
+[progress] 440/600 rate=0.525/s ETA=5.1m
+[progress] 450/600 rate=0.525/s ETA=4.8m
+[progress] 460/600 rate=0.526/s ETA=4.4m
+[progress] 470/600 rate=0.527/s ETA=4.1m
+[progress] 480/600 rate=0.526/s ETA=3.8m
+[progress] 490/600 rate=0.525/s ETA=3.5m
+[progress] 500/600 rate=0.525/s ETA=3.2m
+[progress] 510/600 rate=0.522/s ETA=2.9m
+[progress] 520/600 rate=0.521/s ETA=2.6m
+[progress] 530/600 rate=0.521/s ETA=2.2m
+[progress] 540/600 rate=0.521/s ETA=1.9m
+[progress] 550/600 rate=0.522/s ETA=1.6m
+[progress] 560/600 rate=0.522/s ETA=1.3m
+[progress] 570/600 rate=0.522/s ETA=1.0m
+[progress] 580/600 rate=0.524/s ETA=0.6m
+[progress] 590/600 rate=0.525/s ETA=0.3m
+[progress] 600/600 rate=0.524/s ETA=0.0m
+[done] shard=qa rows=600 states=outputs/selective_disengagement_cycle9_ruf/residuals/qa_states.pt
+[runtime] exit_code=0 signal=None ended_at_utc=2026-08-28T01:40:01.805224+00:00

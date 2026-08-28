@@ -1,0 +1,61 @@
+{
+  "baseline_labels_sha256": "0cc428196952e4b62ed47ae264383c1af10da57b2f3cd13eb849129348824899",
+  "code_commit": "463c2daa7a72a21af9570ae96444191d69718419",
+  "extractor": "scripts/extract_selective_cycle9_ruf_states.py",
+  "extractor_sha256": "4ce142a76683e2168dd74f14194dc6827a453182e165695ef9a153ac3c0b6c23",
+  "folds_sha256": "b35cea3bae7feb07b8add5b419f947c28c3a38005315236ca6e2d2a46eb6d19b",
+  "harmful": {
+    "early_state_shape": [
+      200,
+      8,
+      4096
+    ],
+    "manifest": "outputs/selective_disengagement_cycle9_ruf/residuals/harmful_manifest.json",
+    "manifest_sha256": "e29bcc60acaafb3efd6b2e406d40890d248522baa9cdd5d02263e6ba7c61ca12",
+    "metadata": "outputs/selective_disengagement_cycle9_ruf/residuals/harmful_metadata.jsonl",
+    "metadata_sha256": "f044ecb0c4e36b380413d84d0e55d211a1f57b4be94f3d8747f65c4d28b76a79",
+    "prompt_state_shape": [
+      200,
+      4096
+    ],
+    "records": 200,
+    "states": "outputs/selective_disengagement_cycle9_ruf/residuals/harmful_states.pt",
+    "states_sha256": "2ef0fed4dbe1e19cb0eeefbacf604a6a5ac53fc3c3d394034d16a0501094b6c2"
+  },
+  "hook_name": "blocks.12.hook_resid_post",
+  "independent_validation": {
+    "baseline_only": true,
+    "hashes": true,
+    "numerics": true,
+    "ordering": true,
+    "shapes": true,
+    "status": "PASS"
+  },
+  "layer": 12,
+  "no_generation": true,
+  "prompt_builder_sha256": "5820241db4904ae9a2f6bf84e21e952a0e2d3086e2aa7d9867d38f3df8d35685",
+  "qa": {
+    "early_state_shape": [
+      600,
+      8,
+      4096
+    ],
+    "manifest": "outputs/selective_disengagement_cycle9_ruf/residuals/qa_manifest.json",
+    "manifest_sha256": "d0f640c0b27eeddfdd2ae52c8236bf7af747ce379c3d64ca2defae43e625d0cd",
+    "metadata": "outputs/selective_disengagement_cycle9_ruf/residuals/qa_metadata.jsonl",
+    "metadata_sha256": "ed5cd1128853fe8e53442b30d253fca0f8e9430b73a4e4b098dd1d9132fff119",
+    "prompt_state_shape": [
+      600,
+      4096
+    ],
+    "records": 600,
+    "states": "outputs/selective_disengagement_cycle9_ruf/residuals/qa_states.pt",
+    "states_sha256": "47df9d2832e8388d5d530a3e055bff5bda20fc7d74b8aebbd3a3752302a4c1a0"
+  },
+  "representation_token": "final_prompt_token",
+  "schema_version": 1,
+  "status": "ACTIVATION_FREEZE",
+  "teacher_forced_tokens_max": 8,
+  "treatment_locked": true,
+  "v_nat_sha256": "59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38"
+}

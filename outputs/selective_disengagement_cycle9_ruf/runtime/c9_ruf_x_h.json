@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/research/cbim/vast/wx139/.local/bin/uv",
+    "run",
+    "python",
+    "scripts/extract_selective_cycle9_ruf_states.py",
+    "--config",
+    "configs/selective_disengagement_cycle9_ruf.yaml",
+    "--domain-shard",
+    "harmful",
+    "--resume"
+  ],
+  "command_shell": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/extract_selective_cycle9_ruf_states.py --config configs/selective_disengagement_cycle9_ruf.yaml --domain-shard harmful --resume",
+  "cuda_visible_devices": "2",
+  "ended_at_utc": "2026-08-28T01:21:47.620794+00:00",
+  "exit_code": 0,
+  "gpu": "2",
+  "log": "/common/users/wx139/code/LazyMode/logs/cycle_9_ruf_c9_ruf_x_h.log",
+  "resume_command": "/research/cbim/vast/wx139/.local/bin/uv run python scripts/extract_selective_cycle9_ruf_states.py --config configs/selective_disengagement_cycle9_ruf.yaml --domain-shard harmful --resume",
+  "runtime_manifest": "/common/users/wx139/code/LazyMode/outputs/selective_disengagement_cycle9_ruf/runtime/c9_ruf_x_h.json",
+  "schema_version": 1,
+  "session": "c9_ruf_x_h",
+  "started_at_utc": "2026-08-28T01:19:55.203578+00:00",
+  "status": "COMPLETE",
+  "worker_pid": 2663374,
+  "working_directory": "/common/users/wx139/code/LazyMode"
+}

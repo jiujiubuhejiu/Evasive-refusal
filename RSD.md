@@ -1160,6 +1160,14 @@ Evidence: `outputs/selective_disengagement_cycle9_ruf/data/baseline_labels.jsonl
 
 **R0 checkpoint:** The next authorized action is deterministic/teacher-forced baseline activation extraction for R1. The negative-v_nat item-level arm remains closed until the activation artifact, complete fold-local out-of-fold scores, and detector threshold are commit-frozen.
 
+**Experiment 9R.1a — baseline activation extraction and freeze (2026-08-27):** The commit-frozen extractor at 463c2da authenticated the R0 marker, labels, folds, config, baseline sources, prompt builder, Layer-12 hook, and canonical v_nat before loading the subject model. Two detached shards then reconstructed the original prompts and teacher-forced the already frozen baseline outputs without sampling or generation. QA completed 600/600 records and harmful completed 200/200, both with exit code zero and no missing record.
+
+The consolidated QA tensor contains final-prompt states of shape [600,4096] and early-online states of shape [600,8,4096]; all QA outputs supplied eight retokenized positions. The harmful tensor contains [200,4096] and [200,8,4096]; its retokenized early counts range from seven to eight. An independent read-only validation authenticated source/order coverage, baseline-only intervention metadata, tensor and metadata hashes, prompt-token counts, finite observed states, NaN-only padding, masks, and shapes. It returned PASS.
+
+Frozen evidence: data/activation_freeze.json; residuals/qa_manifest.json (SHA256 d0f640c0b27eeddfdd2ae52c8236bf7af747ce379c3d64ca2defae43e625d0cd), qa_states.pt (SHA256 47df9d2832e8388d5d530a3e055bff5bda20fc7d74b8aebbd3a3752302a4c1a0), and qa_metadata.jsonl (SHA256 ed5cd1128853fe8e53442b30d253fca0f8e9430b73a4e4b098dd1d9132fff119); residuals/harmful_manifest.json (SHA256 e29bcc60acaafb3efd6b2e406d40890d248522baa9cdd5d02263e6ba7c61ca12), harmful_states.pt (SHA256 2ef0fed4dbe1e19cb0eeefbacf604a6a5ac53fc3c3d394034d16a0501094b6c2), and harmful_metadata.jsonl (SHA256 f044ecb0c4e36b380413d84d0e55d211a1f57b4be94f3d8747f65c4d28b76a79). Both manifests record no_generation=true, the exact baseline source hash, blocks.12.hook_resid_post, final-prompt position, at most eight teacher-forced tokens, model width 4096, and v_nat SHA256 59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38.
+
+**Activation checkpoint:** The activation artifacts are frozen while treatment remains locked. The next authorized action is the preregistered fold-local M0/M1 observation analysis and threshold/control evaluation; repair outcomes remain closed until those observation artifacts are commit-frozen.
+
 ---
 
 ## Human Decisions Log
