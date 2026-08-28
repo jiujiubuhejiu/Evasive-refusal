@@ -1169,6 +1169,8 @@ Frozen evidence: data/activation_freeze.json; residuals/qa_manifest.json (SHA256
 
 **Activation checkpoint:** The activation artifacts are frozen while treatment remains locked. The next authorized action is the preregistered fold-local M0/M1 observation analysis and threshold/control evaluation; repair outcomes remain closed until those observation artifacts are commit-frozen.
 
+**R1 pre-fit implementation audit (2026-08-27):** The first commit-bound formal invocation at f5fd72f stopped before fitting, scoring, bootstrap, threshold creation, or any R1 output because its defensive hop-support assertion expected {2,3,4}, while the already frozen 200 labels contain only hops {3,4} (165 and 35 qids respectively). This was an implementation-contract error, not an observed model result. The correction binds the one-hot columns to the exact committed {3,4} support and leaves every planned model, fold, metric, threshold, and gate unchanged. Treatment remained locked throughout.
+
 ---
 
 ## Human Decisions Log

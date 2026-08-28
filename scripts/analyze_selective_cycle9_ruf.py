@@ -31,7 +31,7 @@ from scripts.build_selective_cycle9_ruf import (
 )
 
 
-HOP_LEVELS = (2, 3, 4)
+HOP_LEVELS = (3, 4)
 EPS = 1e-12
 
 
@@ -891,15 +891,15 @@ def contract_test() -> None:
     assert abs(threshold["threshold"] - 0.8) < EPS
     params, features = fit_nuisance(
         np.asarray([10, 20, 30, 40, 50, 60]),
-        np.asarray([2, 3, 4, 2, 3, 4]),
+        np.asarray([3, 4, 3, 4, 3, 4]),
     )
-    assert features.shape == (6, 4)
+    assert features.shape == (6, 3)
     harmful = transform_nuisance(np.asarray([25, 35]), None, params, harmful=True)
     assert np.allclose(harmful[:, 1:], 0.0)
     rng = np.random.default_rng(7)
     n = 50
     labels = np.asarray([0, 1] * 25)
-    hops = np.asarray([2, 3, 4, 2, 3] * 10)
+    hops = np.asarray([3, 4] * 25)
     tokens = np.arange(n, dtype=np.float64) + 100
     states = rng.normal(size=(n, 24))
     early = rng.normal(size=(n, 16))
