@@ -171,6 +171,7 @@
 - `scripts/build_selective_cycle9_ruf.py`: baseline-arm-only input authentication, raw-primary CAG/U-REF/H-REF derivation, paired within-qid RUF/POF assignment, deterministic label-stratified five-fold freeze, and treatment-lock marker.
 - `scripts/extract_selective_cycle9_ruf_states.py`: commit-authenticated R0 lock, arm-specific baseline-only routing, exact Cycle 6 prompt reconstruction, no-generation final-prompt/first-eight-token teacher-forced Layer-12 capture, per-record crash-safe resume, and deterministic consolidated tensors.
 - `scripts/run_selective_cycle9_ruf_tmux.sh`: collision-safe detached QA/harmful activation shards with explicit GPU assignment, durable logs, and signal-forwarding runtime manifests.
+- `scripts/analyze_selective_cycle9_ruf.py`: commit-authenticated treatment lock; fixed five-fold nuisance residualization, standardization, 16-component PCA, and C=1 L2 logistic models; pooled OOF threshold freeze; excluded-qid U scoring; five-model harmful scoring; fixed bootstrap gates; and non-gating v_nat, paired-state, and early-online diagnostics.
 
 ---
 
