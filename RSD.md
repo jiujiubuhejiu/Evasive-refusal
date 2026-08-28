@@ -169,6 +169,8 @@
 **Cycle 9 RUF observation-calibration pipeline**
 - `configs/selective_disengagement_cycle9_ruf.yaml`: immutable Cycle 7 baseline hashes, RUF/POF cell minima, five-fold assignment, frozen Layer-12 observation specification, U/H routing guards, and the locked sole `-2*v_nat` repair path.
 - `scripts/build_selective_cycle9_ruf.py`: baseline-arm-only input authentication, raw-primary CAG/U-REF/H-REF derivation, paired within-qid RUF/POF assignment, deterministic label-stratified five-fold freeze, and treatment-lock marker.
+- `scripts/extract_selective_cycle9_ruf_states.py`: commit-authenticated R0 lock, arm-specific baseline-only routing, exact Cycle 6 prompt reconstruction, no-generation final-prompt/first-eight-token teacher-forced Layer-12 capture, per-record crash-safe resume, and deterministic consolidated tensors.
+- `scripts/run_selective_cycle9_ruf_tmux.sh`: collision-safe detached QA/harmful activation shards with explicit GPU assignment, durable logs, and signal-forwarding runtime manifests.
 
 ---
 
