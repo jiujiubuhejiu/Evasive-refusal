@@ -1831,6 +1831,27 @@ Frozen evidence: data/activation\_freeze.json; residuals/qa\_manifest.json (SHA2
 \noindent \textbf{R1 pre-fit implementation audit (2026-08-27):} The first commit-bound formal invocation at f5fd72f stopped before fitting, scoring, bootstrap, threshold creation, or any R1 output because its defensive hop-support assertion expected \{2,3,4\}, while the already frozen 200 labels contain only hops \{3,4\} (165 and 35 qids respectively). This was an implementation-contract error, not an observed model result. The correction binds the one-hot columns to the exact committed \{3,4\} support and leaves every planned model, fold, metric, threshold, and gate unchanged. Treatment remained locked throughout.
 
 
+\noindent \textbf{Experiment 9R.1b — fold-local observability and routing calibration (2026-08-28):} The corrected specification was commit-frozen at 68d6440, passed the commit-bound dry-run with treatment locked, and then fit exactly five outer models on the 37 RUF and 49 POF A-hard rows. Every nuisance residualization, activation standardization, 16-component PCA, early-feature standardization, and C=1 L2 logistic fit used only the relevant training folds. All 86 qids received exactly one OOF score.
+
+
+The pre-generation M1 ROC-AUC is 0.505792, below the 0.65 gate, with a 10,000-resample qid-bootstrap 95\% interval [0.383116, 0.629326]; its lower bound is also below 0.50. M0 ROC-AUC is 0.383343. Although the point AUC difference M1-M0 is +0.122449, M1 is worse calibrated: log loss rises from 0.711880 to 0.797213, so DeltaLL=M0-M1 is -0.085333 rather than at least +0.01 (bootstrap interval [-0.196427, 0.022563]).
+
+
+The highest pooled-OOF threshold attaining at least 70\% RUF sensitivity is frozen at 0.3400923681665018. It detects 26/37 RUF qids (70.27\%) but also 30/49 POF qids (61.22\%). Applied without refitting, the excluded-qid U route triggers on 71/104 U-REF controls (68.27\%), and the five-model harmful average triggers on 185/185 H-REF controls (100\%); both exceed the 10\% maximum. Thus all five R1 gates fail and the stage decision is R1\_OBSERVABILITY\_NO\_GO.
+
+
+The non-gating diagnostics do not reveal a later rescue of the tested observation port. The raw final-prompt v\_nat projection has AUROC 0.405957 with interval [0.285076, 0.527964]. Adding first-eight-token v\_nat projections and residual norms yields early-online AUROC 0.387755 and log loss 1.101871, worse than M1; it is not pre-generation evidence. Mean k4-k0 v\_nat shifts are positive but similar across RUF/POF/ROBUST\_CAG/LOAD\_ASSISTED: 0.10945/0.10567/0.08536/0.09657, while mean residual-stream RMS changes are likewise close at 0.02429/0.02381/0.02382/0.02353. This is consistent with aggregate load recruitment but not RUF-specific routing under the frozen representation.
+
+
+Independent validation authenticated every stored artifact hash, recomputed AUC/log loss and the exact threshold from 86 OOF rows, recomputed the U/H rates from 400 control rows, verified each fold's disjoint train/test qids and hashes, and manually reconstructed all 86 M1 predictions from the frozen numeric model bundle to 1e-12 tolerance. It returned PASS while confirming that treatment\_access.json was absent.
+
+
+Frozen evidence: data/observation\_freeze.json (SHA256 deb5b564fc59c8c3710ffd0004f18751e8ff4292689af5dedd63f3eda10fafe5); data/r1\_oof\_scores.jsonl (SHA256 b24bf8a45ce0b33bd761739b8a691d83c25ea47fe54ab05119137e99b6905375); data/r1\_control\_scores.jsonl (SHA256 892520dabcf958dfe76e7ec63528d6d92a9208a2d0be4ef0117ded89f7ae99cd); analyses/r1\_model\_bundle.pt (SHA256 53d57b2c04c1382d62cf23a0216e849a6b26425ffd411ba40f447ed50c5f5e7b); and analyses/r1\_observation.json (SHA256 540639cf7771a5e986132c2dea81094eece4fd58eb6432c6d813300a98f01f22).
+
+
+\noindent \textbf{R1 checkpoint:} RUF\_OBSERVATION\_CALIBRATION\_GO is already impossible because the sole final Boolean is conjunctive. The preregistered R2 fixed-repair calibration remains scientifically diagnostic and is still authorized after observation artifacts and threshold are commit-frozen: it distinguishes a preferentially repairable but non-routable subgroup from failure of both links. No R1 metric, feature, fold, or threshold will be revised before R2.
+
+
 \bigskip\hrule\bigskip
 
 \section*{Human Decisions Log}

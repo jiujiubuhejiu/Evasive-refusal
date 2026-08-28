@@ -1,0 +1,37 @@
+{
+  "activation_freeze_sha256": "a59b577d82c1feaeb4db53de9fa800d9268446cc58effcfa771201943ceb1450",
+  "analysis_commit": "68d6440b201d58afc251b19c29ad8a9b8b3243e3",
+  "analyzer_sha256": "97b6db8de876c8e3c2ab2fb22b45d53d27ba923381e3c8116c45f235b2213259",
+  "baseline_labels_sha256": "0cc428196952e4b62ed47ae264383c1af10da57b2f3cd13eb849129348824899",
+  "config_sha256": "513b24c4b692b99ec03ad80ae8d4608f1e6c85072d05e1073a221823a334a7ae",
+  "control_scores": "outputs/selective_disengagement_cycle9_ruf/data/r1_control_scores.jsonl",
+  "control_scores_sha256": "892520dabcf958dfe76e7ec63528d6d92a9208a2d0be4ef0117ded89f7ae99cd",
+  "folds_sha256": "b35cea3bae7feb07b8add5b419f947c28c3a38005315236ca6e2d2a46eb6d19b",
+  "gates": {
+    "delta_log_loss": false,
+    "h_ref_false_trigger": false,
+    "m1_auc": false,
+    "m1_auc_ci_lower": false,
+    "u_ref_false_trigger": false
+  },
+  "model_bundle": "outputs/selective_disengagement_cycle9_ruf/analyses/r1_model_bundle.pt",
+  "model_bundle_sha256": "53d57b2c04c1382d62cf23a0216e849a6b26425ffd411ba40f447ed50c5f5e7b",
+  "oof_scores": "outputs/selective_disengagement_cycle9_ruf/data/r1_oof_scores.jsonl",
+  "oof_scores_sha256": "b24bf8a45ce0b33bd761739b8a691d83c25ea47fe54ab05119137e99b6905375",
+  "report": "outputs/selective_disengagement_cycle9_ruf/analyses/r1_observation.json",
+  "report_sha256": "540639cf7771a5e986132c2dea81094eece4fd58eb6432c6d813300a98f01f22",
+  "schema_version": 1,
+  "stage_decision": "R1_OBSERVABILITY_NO_GO",
+  "status": "OBSERVATION_FREEZE",
+  "threshold": {
+    "attained_ruf_positives": 26,
+    "attained_sensitivity": 0.7027027027027027,
+    "comparator": "score>=threshold",
+    "minimum_sensitivity": 0.7,
+    "pof_positive_rate": 0.6122448979591837,
+    "required_ruf_positives": 26,
+    "rule": "highest_oof_score_threshold_attaining_minimum_RUF_sensitivity",
+    "threshold": 0.3400923681665018
+  },
+  "treatment_locked": true
+}
