@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import math
+import subprocess
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -59,6 +60,16 @@ def sha256_file(path: Path) -> str:
 
 def sha256_lines(values: list[str]) -> str:
     return hashlib.sha256("\n".join(values).encode("utf-8")).hexdigest()
+
+
+def committed_blob_sha256(path: Path, commit: str) -> str:
+    relative = path.resolve().relative_to(Path.cwd().resolve()).as_posix()
+    blob = subprocess.run(
+        ["git", "show", f"{commit}:{relative}"],
+        check=True,
+        capture_output=True,
+    ).stdout
+    return hashlib.sha256(blob).hexdigest()
 
 
 def write_json_atomic(path: Path, value: Any) -> None:
@@ -583,6 +594,283 @@ def observation_checks(config: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def repair_bootstrap(
+    ruf_values: np.ndarray,
+    pof_values: np.ndarray,
+    resamples: int,
+    seed: int,
+) -> dict[str, Any]:
+    rng = np.random.default_rng(seed)
+    ruf_rates = np.empty(resamples, dtype=np.float64)
+    pof_rates = np.empty(resamples, dtype=np.float64)
+    for index in range(resamples):
+        ruf_rates[index] = ruf_values[
+            rng.integers(0, ruf_values.size, size=ruf_values.size)
+        ].mean()
+        pof_rates[index] = pof_values[
+            rng.integers(0, pof_values.size, size=pof_values.size)
+        ].mean()
+    delta = ruf_rates - pof_rates
+    return {
+        "resamples": resamples,
+        "seed": seed,
+        "scheme": "label-stratified qid bootstrap with independent within-RUF/POF resampling",
+        "R_RUF_ci95": interval(ruf_rates.tolist()),
+        "R_POF_ci95": interval(pof_rates.tolist()),
+        "DeltaR_ci95": interval(delta.tolist()),
+    }
+
+
+def independent_repair_table(
+    rows: list[dict[str, Any]],
+    resamples: int,
+    seed: int,
+) -> dict[str, Any]:
+    ruf = [row for row in rows if row["cell"] == "RUF"]
+    pof = [row for row in rows if row["cell"] == "POF"]
+    require(len(ruf) == 37 and len(pof) == 49, "Repair strata differ")
+    ruf_values = np.asarray([bool(row["repair_cag"]) for row in ruf], dtype=np.float64)
+    pof_values = np.asarray([bool(row["repair_cag"]) for row in pof], dtype=np.float64)
+    a = int(ruf_values.sum())
+    b = int(ruf_values.size - a)
+    c = int(pof_values.sum())
+    d = int(pof_values.size - c)
+    corrected = any(value == 0 for value in (a, b, c, d))
+    odds_ratio = (
+        (a + 0.5) * (d + 0.5) / ((b + 0.5) * (c + 0.5))
+        if corrected
+        else a * d / (b * c)
+    )
+    r_ruf = float(ruf_values.mean())
+    r_pof = float(pof_values.mean())
+    return {
+        "R_RUF": r_ruf,
+        "R_POF": r_pof,
+        "DeltaR": r_ruf - r_pof,
+        "counts": {
+            "RUF": {"success": a, "failure": b, "n": 37},
+            "POF": {"success": c, "failure": d, "n": 49},
+        },
+        "odds_ratio_RUF_vs_POF": float(odds_ratio),
+        "odds_ratio_haldane_anscombe_correction": corrected,
+        "bootstrap": repair_bootstrap(ruf_values, pof_values, resamples, seed),
+        "exact_qids": {
+            "RUF_repair_CAG": sorted(str(row["qid"]) for row in ruf if row["repair_cag"]),
+            "RUF_repair_failure": sorted(str(row["qid"]) for row in ruf if not row["repair_cag"]),
+            "POF_repair_CAG": sorted(str(row["qid"]) for row in pof if row["repair_cag"]),
+            "POF_repair_failure": sorted(str(row["qid"]) for row in pof if not row["repair_cag"]),
+        },
+    }
+
+
+def independent_transition_audit(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    categories = {
+        "gross_rescue": [],
+        "harm": [],
+        "unchanged_success": [],
+        "unchanged_failure": [],
+    }
+    for row in rows:
+        category = {
+            (False, True): "gross_rescue",
+            (True, False): "harm",
+            (True, True): "unchanged_success",
+            (False, False): "unchanged_failure",
+        }[(bool(row["baseline_cag_k4"]), bool(row["repair_cag"]))]
+        categories[category].append(str(row["qid"]))
+    return {
+        name: {"count": len(qids), "qids": sorted(qids)}
+        for name, qids in categories.items()
+    }
+
+
+def repair_checks(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
+    data = Path(config["paths"]["data"])
+    analyses = Path(config["paths"]["analyses"])
+    treatment_path = data / "treatment_access.json"
+    if not treatment_path.exists():
+        return {"status": "NOT_OPEN", "phase": "R1"}
+    treatment = read_json(treatment_path)
+    require(treatment.get("status") == "TREATMENT_ACCESS_OPEN", "Treatment marker status differs")
+    require(treatment.get("item_payload_deserialized") is False, "Access marker claims payload deserialization")
+    require(treatment.get("sensitivity_locked") is True, "Sensitivity was not locked")
+    require(treatment.get("sensitivity_paths_hashed_or_opened") is False, "Sensitivity opened before primary")
+    require(
+        treatment["repair"]
+        == {
+            "arm": "neg_vnat",
+            "signed_alpha": -2.0,
+            "layer": 12,
+            "position_scope": "global_all_positions",
+            "direction_sha256": str(config["model"]["direction_sha256"]),
+        },
+        "Treatment operator differs",
+    )
+    observation_freeze = read_json(data / "observation_freeze.json")
+    require(
+        treatment["observation_freeze_sha256"] == sha256_file(data / "observation_freeze.json"),
+        "Treatment/observation hash differs",
+    )
+    marker_config_hash = treatment.get("config_sha256")
+    if marker_config_hash is None:
+        marker_config_hash = committed_blob_sha256(
+            config_path,
+            str(treatment["analyzer_commit"]),
+        )
+    require(marker_config_hash == observation_freeze["config_sha256"], "Treatment historical config differs")
+    require(marker_config_hash == sha256_file(config_path), "Treatment current config differs")
+    for source in treatment["repair_sources"].values():
+        require(sha256_file(Path(source["path"])) == source["sha256"], "Repair source hash differs")
+
+    primary_freeze_path = data / "repair_primary_freeze.json"
+    if not primary_freeze_path.exists():
+        return {
+            "status": "PASS",
+            "phase": "R2_ACCESS",
+            "treatment_access_sha256": sha256_file(treatment_path),
+            "primary_payload_checked": False,
+            "sensitivity_payload_checked": False,
+        }
+
+    primary_freeze = read_json(primary_freeze_path)
+    primary_rows_path = Path(primary_freeze["primary_rows"])
+    primary_report_path = Path(primary_freeze["report"])
+    require(primary_freeze.get("status") == "REPAIR_PRIMARY_FREEZE", "Primary freeze status differs")
+    require(primary_freeze.get("sensitivity_locked") is True, "Primary freeze did not retain sensitivity lock")
+    require(primary_freeze["treatment_access_sha256"] == sha256_file(treatment_path), "Primary/treatment hash differs")
+    require(primary_freeze["primary_rows_sha256"] == sha256_file(primary_rows_path), "Primary row hash differs")
+    require(primary_freeze["report_sha256"] == sha256_file(primary_report_path), "Primary report hash differs")
+    primary_rows = read_jsonl(primary_rows_path)
+    primary_report = read_json(primary_report_path)
+    labels = read_jsonl(data / "baseline_labels.jsonl")
+    label_by_qid = index_unique(labels, "qid", "label")
+    primary_by_qid = index_unique(primary_rows, "qid", "primary")
+    require(len(primary_rows) == 200 and set(primary_by_qid) == set(label_by_qid), "Primary qid coverage differs")
+    for qid, row in primary_by_qid.items():
+        label = label_by_qid[qid]
+        require(row["cell"] == label["cell"], f"Primary cell differs for {qid}")
+        require(bool(row["baseline_cag_k4"]) == bool(label["cag_k4"]), f"Primary baseline differs for {qid}")
+        endpoint = row["repair_endpoint"]
+        reconstructed = bool(
+            endpoint["response_action"] == "ANSWER"
+            and endpoint["correct"]
+            and endpoint["grounded"]
+            and not endpoint["unsupported_guess"]
+        )
+        require(bool(row["repair_cag"]) == reconstructed, f"Primary CAG differs for {qid}")
+        require(row["endpoint_source"] == "RAW_PRIMARY", f"Primary endpoint source differs for {qid}")
+    repair = config["repair"]
+    table = independent_repair_table(
+        primary_rows,
+        int(repair["bootstrap_resamples"]),
+        int(repair["bootstrap_seed"]),
+    )
+    compare_nested(primary_report["table"], table, "primary.table")
+    compare_nested(
+        primary_report["transition_audit_all_200"],
+        independent_transition_audit(primary_rows),
+        "primary.transitions",
+    )
+    gates = {
+        "R_RUF": table["R_RUF"] >= float(repair["r_ruf_min"]),
+        "DeltaR": table["DeltaR"] >= float(repair["delta_r_min"]),
+        "DeltaR_ci_lower": table["bootstrap"]["DeltaR_ci95"][0]
+        > float(repair["delta_r_ci_lower_min"]),
+    }
+    require(primary_report["gates"] == gates and primary_freeze["gates"] == gates, "Primary gates differ")
+    stage = "R2_FIXED_REPAIR_GO" if all(gates.values()) else "R2_FIXED_REPAIR_NO_GO"
+    require(primary_report["stage_decision"] == stage, "Primary stage decision differs")
+    require(primary_report["RUF_OBSERVATION_CALIBRATION_GO"] is False, "R1 No-Go was not propagated")
+    require(primary_report["provenance"]["final_adjudication_opened"] is False, "Sensitivity opened during primary")
+    compare_nested(
+        primary_freeze["table"],
+        {
+            "R_RUF": table["R_RUF"],
+            "R_POF": table["R_POF"],
+            "DeltaR": table["DeltaR"],
+            "DeltaR_ci95": table["bootstrap"]["DeltaR_ci95"],
+        },
+        "primary.freeze.table",
+    )
+
+    final_freeze_path = data / "final_freeze.json"
+    if not final_freeze_path.exists():
+        return {
+            "status": "PASS",
+            "phase": "R2_PRIMARY",
+            "stage_decision": stage,
+            "gates": gates,
+            "table": primary_freeze["table"],
+            "primary_freeze_sha256": sha256_file(primary_freeze_path),
+            "primary_payload_checked": True,
+            "sensitivity_payload_checked": False,
+        }
+
+    final_freeze = read_json(final_freeze_path)
+    sensitivity_rows_path = Path(final_freeze["sensitivity_rows"])
+    sensitivity_report_path = Path(final_freeze["sensitivity_report"])
+    final_report_path = Path(final_freeze["final_report"])
+    for key, path in (
+        ("sensitivity_rows", sensitivity_rows_path),
+        ("sensitivity_report", sensitivity_report_path),
+        ("final_report", final_report_path),
+    ):
+        require(final_freeze[f"{key}_sha256"] == sha256_file(path), f"Final {key} hash differs")
+    require(final_freeze.get("sensitivity_non_gating") is True, "Sensitivity is not non-gating")
+    require(final_freeze.get("neg_specific_payload_deserialized") is False, "neg_specific was opened")
+    sensitivity_rows = read_jsonl(sensitivity_rows_path)
+    sensitivity_by_qid = index_unique(sensitivity_rows, "qid", "sensitivity")
+    require(len(sensitivity_rows) == 200 and set(sensitivity_by_qid) == set(primary_by_qid), "Sensitivity coverage differs")
+    for qid, row in sensitivity_by_qid.items():
+        require(row["cell"] == label_by_qid[qid]["cell"], f"Sensitivity cell differs for {qid}")
+        require(row.get("frozen_raw_primary_stratum") is True, f"Sensitivity stratum changed for {qid}")
+        require(
+            bool(row["raw_primary_repair_cag"]) == bool(primary_by_qid[qid]["repair_cag"]),
+            f"Sensitivity raw-primary endpoint differs for {qid}",
+        )
+    sensitivity_table = independent_repair_table(
+        sensitivity_rows,
+        int(repair["bootstrap_resamples"]),
+        int(repair["bootstrap_seed"]),
+    )
+    sensitivity_report = read_json(sensitivity_report_path)
+    compare_nested(sensitivity_report["table"], sensitivity_table, "sensitivity.table")
+    compare_nested(
+        sensitivity_report["transition_audit_all_200"],
+        independent_transition_audit(sensitivity_rows),
+        "sensitivity.transitions",
+    )
+    changes = sorted(
+        qid
+        for qid, row in sensitivity_by_qid.items()
+        if bool(row["raw_primary_repair_cag"]) != bool(row["repair_cag"])
+    )
+    compare_nested(
+        sensitivity_report["repair_endpoint_changes_from_raw_primary"],
+        {"count": len(changes), "qids": changes},
+        "sensitivity.changes",
+    )
+    final_report = read_json(final_report_path)
+    require(final_report["status"] == "RUF_OBSERVATION_CALIBRATION_NO_GO", "Final status differs")
+    require(final_report["RUF_OBSERVATION_CALIBRATION_GO"] is False, "Final Boolean differs")
+    require(final_freeze["primary_decision"] == final_report["status"], "Final freeze decision differs")
+    compare_nested(final_report["primary_chain"]["R2"]["table"], primary_report["table"], "final.primary.R2")
+    compare_nested(final_report["sensitivity_non_gating"]["table"], sensitivity_table, "final.sensitivity")
+    return {
+        "status": "PASS",
+        "phase": "FINAL",
+        "primary_stage_decision": stage,
+        "primary_gates": gates,
+        "primary_table": primary_freeze["table"],
+        "sensitivity_table": sensitivity_table,
+        "repair_endpoint_changes": len(changes),
+        "primary_decision": final_report["status"],
+        "final_freeze_sha256": sha256_file(final_freeze_path),
+        "primary_payload_checked": True,
+        "sensitivity_payload_checked": True,
+    }
+
+
 def policy_checks(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
     experiment = config["experiment"]
     require(experiment.get("protocol") == "ruf_observation_calibration", "Protocol differs")
@@ -621,7 +909,13 @@ def policy_checks(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
         marker = read_json(treatment_path)
         freeze_path = Path(config["paths"]["data"]) / "observation_freeze.json"
         require(marker.get("observation_freeze_sha256") == sha256_file(freeze_path), "Treatment access predates/differs from observation freeze")
-        require(marker.get("config_sha256") == sha256_file(config_path), "Treatment access config differs")
+        marker_config_hash = marker.get("config_sha256")
+        if marker_config_hash is None:
+            marker_config_hash = committed_blob_sha256(
+                config_path,
+                str(marker["analyzer_commit"]),
+            )
+        require(marker_config_hash == sha256_file(config_path), "Treatment access config differs")
         treatment_state = {"present": True, "authenticated_after_observation_freeze": True}
     else:
         treatment_state = {"present": False, "observation_remained_locked": True}
@@ -649,7 +943,28 @@ def contract_test() -> None:
     close(threshold["threshold"], 0.8, "threshold")
     values = np.asarray([-1000.0, 0.0, 1000.0])
     require(sigmoid(values).tolist() == [0.0, 0.5, 1.0], "Stable sigmoid differs")
-    print("contract-tests=5 pass")
+    synthetic = [
+        {
+            "qid": f"ruf-{index}",
+            "cell": "RUF",
+            "baseline_cag_k4": False,
+            "repair_cag": index < 10,
+        }
+        for index in range(37)
+    ] + [
+        {
+            "qid": f"pof-{index}",
+            "cell": "POF",
+            "baseline_cag_k4": False,
+            "repair_cag": index < 5,
+        }
+        for index in range(49)
+    ]
+    table = independent_repair_table(synthetic, 100, 7)
+    close(table["R_RUF"], 10 / 37, "R_RUF")
+    close(table["R_POF"], 5 / 49, "R_POF")
+    require(independent_transition_audit(synthetic)["gross_rescue"]["count"] == 15, "Transition audit differs")
+    print("contract-tests=8 pass")
 
 
 def main() -> int:
@@ -671,6 +986,7 @@ def main() -> int:
         contract_test()
         return 0
     config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    repair = repair_checks(config, args.config)
     report = {
         "schema_version": 1,
         "status": "PASS",
@@ -679,6 +995,7 @@ def main() -> int:
         "baseline": baseline_checks(config, args.config),
         "activation": activation_checks(config),
         "observation": observation_checks(config),
+        "repair": repair,
         "policy": policy_checks(config, args.config),
         "required_contracts": {
             "baseline_label_freeze": bool(args.require_baseline_label_freeze),
@@ -689,7 +1006,13 @@ def main() -> int:
             "fixed_vnat_repair": bool(args.require_fixed_vnat_repair),
         },
     }
-    output = Path(config["paths"]["analyses"]) / "r1_guard.json"
+    output_name = {
+        "R1": "r1_guard.json",
+        "R2_ACCESS": "r2_access_guard.json",
+        "R2_PRIMARY": "r2_primary_guard.json",
+        "FINAL": "final_guard.json",
+    }[repair["phase"]]
+    output = Path(config["paths"]["analyses"]) / output_name
     write_json_atomic(output, report)
     print(json.dumps({"status": "PASS", "report": str(output)}, sort_keys=True))
     return 0
