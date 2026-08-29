@@ -1205,6 +1205,14 @@ Frozen primary evidence: data/repair_primary_freeze.json (SHA256 a67aef622952664
 
 **R2 primary checkpoint:** Commit these raw-primary artifacts before opening the non-gating adjudicated sensitivity. The sensitivity may change descriptive endpoint counts but cannot change the frozen RUF/POF strata, R2 gates, or sole final Boolean.
 
+**R2 guard-timing erratum (2026-08-29):** The preceding "R2 independent-guard preregistration" entry overstates the guard's timing. Commit `54312e3` was created after the raw-primary result and concurrently with the formal sensitivity invocation; the repository record does not establish that it preceded the sensitivity payload's first read. Its R2 checks are therefore treated only as post-result independent numeric and integrity replay, not as preregistered analysis. The actual R2 analysis, gates, bootstrap, routing rule, and sole conjunction remained frozen in the earlier analyzer commits before their respective outcomes were opened. This correction changes no artifact or metric.
+
+**Experiment 9R.2b — non-gating adjudicated sensitivity and final freeze (2026-08-29):** A zero-payload dry-run at `ecb5e46` authenticated the committed raw-primary freeze and returned `ready_for_non_gating_sensitivity=true` while retaining `sensitivity_payload_opened=false`. The formal invocation then opened only the COMPLETE Cycle 7 transition-adjudication artifact. Its raw-record-ID router constructed the frozen 400-ID baseline/repair allowlist before JSON deserialization, scanned 716 nonempty lines, deserialized 161 allowed rows (86 baseline and 75 repair), and left 555 disallowed rows undeserialized. The `neg_specific` payload remained unopened.
+
+The adjudicated repair endpoint changes zero of 200 raw-primary repair CAG values. Consequently the non-gating sensitivity exactly reproduces R_RUF=24/37=0.648649, R_POF=11/49=0.224490, DeltaR=+0.424159, the 95% stratified-bootstrap interval [0.227248, 0.613900], odds ratio 6.3776, and the 35/24/90/51 rescue/harm/unchanged-success/unchanged-failure transition counts. The frozen primary chain is R0_GO, R1_OBSERVABILITY_NO_GO, and R2_FIXED_REPAIR_GO. Because the sole Boolean is conjunctive, the final decision is `RUF_OBSERVATION_CALIBRATION_NO_GO`; sensitivity cannot revise it.
+
+Final evidence: `data/r2_sensitivity_rows.jsonl` (200 lines, SHA256 `335b99ade315318ea21266ff1d0b2f337dd7632ef9ad5c2e4aa04e1cb606ad94`); `analyses/r2_repair_sensitivity.json` (SHA256 `e365190e863d5c706e150cff98b0bd791cffce8c443020576cab343c7d2c08b7`); `analyses/ruf_observation_calibration_final.json` (SHA256 `c499cba4adc9bc3f5394ceeffcf9b3038cb1987008c7ba1f8607414d0962c800`); and `data/final_freeze.json` (SHA256 `4df1a10024ea1cf570ddff9b0d0746ba251804c41aece2b299e85c945dbe936f`). The first full independent guard replay returned PASS; its post-result review hardening and final evidence seal follow separately.
+
 ---
 
 ## Human Decisions Log

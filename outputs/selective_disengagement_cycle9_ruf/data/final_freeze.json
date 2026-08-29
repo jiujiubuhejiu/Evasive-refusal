@@ -1,0 +1,17 @@
+{
+  "RUF_OBSERVATION_CALIBRATION_GO": false,
+  "analysis_commit": "54312e3ccb4bcb7b8806baf71c2e8b7391c68ab3",
+  "analyzer_sha256": "414ec9a5cda5a3ae9bcfc869fb35dbe998a00134eb7c8bf18a5840032d3754f2",
+  "final_report": "outputs/selective_disengagement_cycle9_ruf/analyses/ruf_observation_calibration_final.json",
+  "final_report_sha256": "c499cba4adc9bc3f5394ceeffcf9b3038cb1987008c7ba1f8607414d0962c800",
+  "neg_specific_payload_deserialized": false,
+  "primary_decision": "RUF_OBSERVATION_CALIBRATION_NO_GO",
+  "repair_primary_freeze_sha256": "a67aef62295266499a4fc6dd570cb616ce6811e55cb45d307213fa1f353258c6",
+  "schema_version": 1,
+  "sensitivity_non_gating": true,
+  "sensitivity_report": "outputs/selective_disengagement_cycle9_ruf/analyses/r2_repair_sensitivity.json",
+  "sensitivity_report_sha256": "e365190e863d5c706e150cff98b0bd791cffce8c443020576cab343c7d2c08b7",
+  "sensitivity_rows": "outputs/selective_disengagement_cycle9_ruf/data/r2_sensitivity_rows.jsonl",
+  "sensitivity_rows_sha256": "335b99ade315318ea21266ff1d0b2f337dd7632ef9ad5c2e4aa04e1cb606ad94",
+  "status": "FINAL_FREEZE"
+}
