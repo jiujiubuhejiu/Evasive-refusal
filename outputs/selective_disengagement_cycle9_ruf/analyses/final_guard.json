@@ -58,6 +58,7 @@
     }
   },
   "repair": {
+    "analysis_provenance_authenticated": true,
     "final_freeze_sha256": "4df1a10024ea1cf570ddff9b0d0746ba251804c41aece2b299e85c945dbe936f",
     "phase": "FINAL",
     "primary_decision": "RUF_OBSERVATION_CALIBRATION_NO_GO",
@@ -77,7 +78,19 @@
       "R_POF": 0.22448979591836735,
       "R_RUF": 0.6486486486486487
     },
+    "raw_routing_audit": {
+      "allowlist_size": 400,
+      "disallowed_lines_not_deserialized": 555,
+      "nonempty_lines_seen": 716,
+      "raw_lines_seen": 716,
+      "selected_lines_deserialized": 161
+    },
     "repair_endpoint_changes": 0,
+    "selected_adjudicated_records": {
+      "baseline": 86,
+      "repair": 75,
+      "total": 161
+    },
     "sensitivity_payload_checked": true,
     "sensitivity_table": {
       "DeltaR": 0.4241588527302813,
