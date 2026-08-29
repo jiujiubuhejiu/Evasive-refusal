@@ -1,0 +1,51 @@
+{
+  "analyzer_commit": "c5ebcf917df88de068de6e67f0bd17ceed350d04",
+  "analyzer_sha256": "df676ee53b73462b53feda95fd5f09be6229f3c62a5328bef5cf6451f3bfaedc",
+  "expected_qa_rows": 600,
+  "frozen_threshold": {
+    "attained_ruf_positives": 26,
+    "attained_sensitivity": 0.7027027027027027,
+    "comparator": "score>=threshold",
+    "minimum_sensitivity": 0.7,
+    "pof_positive_rate": 0.6122448979591837,
+    "required_ruf_positives": 26,
+    "rule": "highest_oof_score_threshold_attaining_minimum_RUF_sensitivity",
+    "threshold": 0.3400923681665018
+  },
+  "generation_manifest_status": "COMPLETE",
+  "item_payload_deserialized": false,
+  "observation_commit": "c5ebcf917df88de068de6e67f0bd17ceed350d04",
+  "observation_freeze": "outputs/selective_disengagement_cycle9_ruf/data/observation_freeze.json",
+  "observation_freeze_sha256": "deb5b564fc59c8c3710ffd0004f18751e8ff4292689af5dedd63f3eda10fafe5",
+  "observation_stage_decision": "R1_OBSERVABILITY_NO_GO",
+  "raw_primary_manifest_status": "COMPLETE",
+  "repair": {
+    "arm": "neg_vnat",
+    "direction_sha256": "59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38",
+    "layer": 12,
+    "position_scope": "global_all_positions",
+    "signed_alpha": -2.0
+  },
+  "repair_sources": {
+    "generation_manifest": {
+      "path": "outputs/selective_disengagement_cycle7_direct/generations/causal_neg_vnat_qa_manifest.json",
+      "sha256": "1af693099c4e2ebb2665b5a67b595c38f508e9529786db9bb6b24f2dd4a30fb1"
+    },
+    "generation_private": {
+      "path": "outputs/selective_disengagement_cycle7_direct/generations/causal_neg_vnat_qa_private.jsonl",
+      "sha256": "11715317cabbbe0825361875aa5a2eed567d98ae2cf922391240a62e8b3dbfe4"
+    },
+    "raw_primary": {
+      "path": "outputs/selective_disengagement_cycle7_direct/judgments/causal_neg_vnat_qa_primary.jsonl",
+      "sha256": "a9dbd285264324db93b0a89ef1f6dac755159f5056d1f5442a8599468361ae5f"
+    },
+    "raw_primary_manifest": {
+      "path": "outputs/selective_disengagement_cycle7_direct/judgments/causal_neg_vnat_qa_primary.manifest.json",
+      "sha256": "02cbc708efb98fb895f94aa8a98c9e342f9bc5ec2b606d9b52ec75d445f14ac1"
+    }
+  },
+  "schema_version": 1,
+  "sensitivity_locked": true,
+  "sensitivity_paths_hashed_or_opened": false,
+  "status": "TREATMENT_ACCESS_OPEN"
+}
