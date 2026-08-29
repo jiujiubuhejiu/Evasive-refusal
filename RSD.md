@@ -172,6 +172,7 @@
 - `scripts/extract_selective_cycle9_ruf_states.py`: commit-authenticated R0 lock, arm-specific baseline-only routing, exact Cycle 6 prompt reconstruction, no-generation final-prompt/first-eight-token teacher-forced Layer-12 capture, per-record crash-safe resume, and deterministic consolidated tensors.
 - `scripts/run_selective_cycle9_ruf_tmux.sh`: collision-safe detached QA/harmful activation shards with explicit GPU assignment, durable logs, and signal-forwarding runtime manifests.
 - `scripts/analyze_selective_cycle9_ruf.py`: commit-authenticated treatment lock; fixed five-fold nuisance residualization, standardization, 16-component PCA, and C=1 L2 logistic models; pooled OOF threshold freeze; excluded-qid U scoring; five-model harmful scoring; fixed bootstrap gates; and non-gating v_nat, paired-state, and early-online diagnostics.
+- R2 extension in `scripts/analyze_selective_cycle9_ruf.py`: observation-commit-authenticated treatment unlock; hash-bound sole neg_vnat/alpha-2 source; raw-primary RUF-versus-POF stratified bootstrap and exact transition audit; commit-gated primary freeze; raw-record-ID allowlist routing before mixed adjudication deserialization; non-gating sensitivity; and immutable conjunctive final decision.
 
 ---
 
@@ -1184,6 +1185,8 @@ Independent validation authenticated every stored artifact hash, recomputed AUC/
 Frozen evidence: data/observation_freeze.json (SHA256 deb5b564fc59c8c3710ffd0004f18751e8ff4292689af5dedd63f3eda10fafe5); data/r1_oof_scores.jsonl (SHA256 b24bf8a45ce0b33bd761739b8a691d83c25ea47fe54ab05119137e99b6905375); data/r1_control_scores.jsonl (SHA256 892520dabcf958dfe76e7ec63528d6d92a9208a2d0be4ef0117ded89f7ae99cd); analyses/r1_model_bundle.pt (SHA256 53d57b2c04c1382d62cf23a0216e849a6b26425ffd411ba40f447ed50c5f5e7b); and analyses/r1_observation.json (SHA256 540639cf7771a5e986132c2dea81094eece4fd58eb6432c6d813300a98f01f22).
 
 **R1 checkpoint:** RUF_OBSERVATION_CALIBRATION_GO is already impossible because the sole final Boolean is conjunctive. The preregistered R2 fixed-repair calibration remains scientifically diagnostic and is still authorized after observation artifacts and threshold are commit-frozen: it distinguishes a preferentially repairable but non-routable subgroup from failure of both links. No R1 metric, feature, fold, or threshold will be revised before R2.
+
+**R1 independent guard freeze (2026-08-28):** After the observation artifacts were commit-frozen at `a525d74`, the preregistered independent guard recomputed all point estimates, the fixed-seed 10,000-resample bootstrap, the pooled sensitivity threshold, and the U/H false-trigger rates from the stored rows. It verified disjoint fold-local train/test identities and hashes, reconstructed train-fold nuisance/residualization statistics, and replayed all 86 M0/M1/M2 OOF predictions plus all 400 U/harmful control scores from the frozen numeric bundle. The maximum replay tolerance was `1e-11`; all checks passed. It also authenticated the baseline and activation freezes, confirmed the no-generation/no-new-judge policy and fixed Layer-12 global alpha-2 negative-v_nat repair declaration, and confirmed that `treatment_access.json` was still absent. Evidence: `analyses/r1_guard.json`, SHA256 `7f450cd55ba984d3ff55e76fcfc6e5cfb68255e3cdc7b8080937b610bc8f9843`.
 
 ---
 

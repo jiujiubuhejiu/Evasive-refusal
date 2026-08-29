@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import subprocess
 import sys
 from collections import Counter
@@ -22,6 +23,7 @@ from sklearn.linear_model import LogisticRegression
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.build_selective_cycle9_ruf import (
+    cag,
     read_json,
     read_jsonl,
     sha256_bytes,
@@ -33,6 +35,7 @@ from scripts.build_selective_cycle9_ruf import (
 
 HOP_LEVELS = (3, 4)
 EPS = 1e-12
+RECORD_ID_PATTERN = re.compile(rb'"record_id"\s*:\s*"([^"]+)"')
 
 
 def git_head() -> str:
@@ -55,6 +58,170 @@ def assert_committed_clean(path: Path) -> None:
     )
     if clean.returncode != 0:
         raise PermissionError(f"Frozen input is not clean at HEAD: {path}")
+
+
+def committed_blob_sha256(path: Path, commit: str) -> str:
+    root = Path.cwd().resolve()
+    relative = path.resolve().relative_to(root).as_posix()
+    blob = subprocess.run(
+        ["git", "show", f"{commit}:{relative}"],
+        check=True,
+        capture_output=True,
+    ).stdout
+    return sha256_bytes(blob)
+
+
+def index_unique(
+    rows: list[dict[str, Any]],
+    key: str,
+    source: Path,
+) -> dict[str, dict[str, Any]]:
+    result: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        identity = str(row[key])
+        if identity in result:
+            raise ValueError(f"{source} has duplicate {key}={identity}")
+        result[identity] = row
+    return result
+
+
+def validate_complete_manifest(
+    path: Path,
+    expected: int,
+    *,
+    judgment: bool,
+) -> dict[str, Any]:
+    manifest = read_json(path)
+    if manifest.get("status") != "COMPLETE":
+        raise ValueError(f"{path} is not COMPLETE")
+    completed = int(manifest.get("completed_records", manifest.get("completed", -1)))
+    if completed != expected:
+        raise ValueError(f"{path} completed={completed}; expected {expected}")
+    if int(manifest.get("missing_records", 0)) != 0:
+        raise ValueError(f"{path} contains missing records")
+    if judgment and int(manifest.get("parse_failures", -1)) != 0:
+        raise ValueError(f"{path} contains parse failures")
+    return manifest
+
+
+def authenticate_observation_freeze(
+    config: dict[str, Any],
+    config_path: Path,
+    *,
+    require_current_analyzer: bool,
+) -> dict[str, Any]:
+    data_dir = Path(config["paths"]["data"])
+    freeze_path = data_dir / "observation_freeze.json"
+    freeze = read_json(freeze_path)
+    if freeze.get("status") != "OBSERVATION_FREEZE" or not freeze.get("treatment_locked"):
+        raise PermissionError("Committed treatment-locked observation freeze is required")
+    paths = {
+        "config": config_path,
+        "labels": data_dir / "baseline_labels.jsonl",
+        "folds": data_dir / "folds.jsonl",
+        "activation": data_dir / "activation_freeze.json",
+        "freeze": freeze_path,
+        "model_bundle": Path(freeze["model_bundle"]),
+        "oof_scores": Path(freeze["oof_scores"]),
+        "control_scores": Path(freeze["control_scores"]),
+        "report": Path(freeze["report"]),
+    }
+    for path in paths.values():
+        assert_committed_clean(path)
+    for key in ("model_bundle", "oof_scores", "control_scores", "report"):
+        if sha256_file(paths[key]) != freeze[f"{key}_sha256"]:
+            raise ValueError(f"Observation freeze no longer authenticates {key}")
+    if sha256_file(paths["labels"]) != freeze["baseline_labels_sha256"]:
+        raise ValueError("Observation/baseline-label hash mismatch")
+    if sha256_file(paths["folds"]) != freeze["folds_sha256"]:
+        raise ValueError("Observation/fold hash mismatch")
+    if sha256_file(paths["activation"]) != freeze["activation_freeze_sha256"]:
+        raise ValueError("Observation/activation hash mismatch")
+    historical_analyzer = committed_blob_sha256(
+        Path(__file__),
+        str(freeze["analysis_commit"]),
+    )
+    if historical_analyzer != str(freeze["analyzer_sha256"]):
+        raise ValueError("Observation analyzer is not reconstructable from its frozen commit")
+    if require_current_analyzer:
+        assert_committed_clean(Path(__file__))
+    return {
+        "freeze": freeze,
+        "paths": paths,
+        "head": git_head(),
+    }
+
+
+def open_repair_access(
+    config: dict[str, Any],
+    config_path: Path,
+) -> dict[str, Any]:
+    authenticated = authenticate_observation_freeze(
+        config,
+        config_path,
+        require_current_analyzer=True,
+    )
+    data_dir = Path(config["paths"]["data"])
+    marker_path = data_dir / "treatment_access.json"
+    if marker_path.exists():
+        raise FileExistsError("Treatment access is already open")
+    if (data_dir / "repair_primary_freeze.json").exists():
+        raise PermissionError("Primary repair output exists before treatment-access marker")
+    repair = config["repair"]
+    if (
+        repair["arm"] != "neg_vnat"
+        or float(repair["alpha"]) != 2.0
+        or int(repair["layer"]) != 12
+        or repair["position_scope"] != "global_all_positions"
+    ):
+        raise PermissionError("Repair specification differs from the frozen sole operator")
+    source_paths = {
+        "generation_private": Path(repair["generation_private"]),
+        "generation_manifest": Path(repair["generation_manifest"]),
+        "raw_primary": Path(repair["raw_primary"]),
+        "raw_primary_manifest": Path(repair["raw_primary_manifest"]),
+    }
+    generation_manifest = validate_complete_manifest(
+        source_paths["generation_manifest"],
+        int(config["cohort"]["expected_qa_rows"]),
+        judgment=False,
+    )
+    primary_manifest = validate_complete_manifest(
+        source_paths["raw_primary_manifest"],
+        int(config["cohort"]["expected_qa_rows"]),
+        judgment=True,
+    )
+    sources = {
+        key: {"path": str(path), "sha256": sha256_file(path)}
+        for key, path in source_paths.items()
+    }
+    marker = {
+        "schema_version": 1,
+        "status": "TREATMENT_ACCESS_OPEN",
+        "observation_commit": authenticated["head"],
+        "observation_freeze": str(authenticated["paths"]["freeze"]),
+        "observation_freeze_sha256": sha256_file(authenticated["paths"]["freeze"]),
+        "observation_stage_decision": authenticated["freeze"]["stage_decision"],
+        "frozen_threshold": authenticated["freeze"]["threshold"],
+        "repair": {
+            "arm": "neg_vnat",
+            "signed_alpha": -2.0,
+            "layer": 12,
+            "position_scope": "global_all_positions",
+            "direction_sha256": str(config["model"]["direction_sha256"]),
+        },
+        "repair_sources": sources,
+        "generation_manifest_status": generation_manifest["status"],
+        "raw_primary_manifest_status": primary_manifest["status"],
+        "expected_qa_rows": int(config["cohort"]["expected_qa_rows"]),
+        "item_payload_deserialized": False,
+        "sensitivity_locked": True,
+        "sensitivity_paths_hashed_or_opened": False,
+        "analyzer_commit": authenticated["head"],
+        "analyzer_sha256": sha256_file(Path(__file__)),
+    }
+    write_json_atomic(marker_path, marker)
+    return marker
 
 
 def save_tensor_atomic(path: Path, value: Any) -> None:
@@ -880,6 +1047,644 @@ def analyze_observation(config: dict[str, Any], config_path: Path) -> dict[str, 
     return freeze
 
 
+def authenticate_treatment_access(
+    config: dict[str, Any],
+    config_path: Path,
+) -> dict[str, Any]:
+    observation = authenticate_observation_freeze(
+        config,
+        config_path,
+        require_current_analyzer=True,
+    )
+    data_dir = Path(config["paths"]["data"])
+    marker_path = data_dir / "treatment_access.json"
+    marker = read_json(marker_path)
+    if marker.get("status") != "TREATMENT_ACCESS_OPEN":
+        raise PermissionError("Committed treatment-access marker is required")
+    if not marker.get("sensitivity_locked"):
+        raise PermissionError("Sensitivity must remain locked during raw-primary analysis")
+    if marker.get("observation_freeze_sha256") != sha256_file(
+        observation["paths"]["freeze"]
+    ):
+        raise ValueError("Treatment/observation freeze hash mismatch")
+    assert_committed_clean(marker_path)
+    historical_analyzer = committed_blob_sha256(
+        Path(__file__),
+        str(marker["analyzer_commit"]),
+    )
+    if historical_analyzer != str(marker["analyzer_sha256"]):
+        raise ValueError("Treatment-access analyzer is not reconstructable")
+    sources: dict[str, Path] = {}
+    for key, source in marker["repair_sources"].items():
+        path = Path(source["path"])
+        if sha256_file(path) != source["sha256"]:
+            raise ValueError(f"Repair source changed after access freeze: {key}")
+        sources[key] = path
+    return {
+        **observation,
+        "treatment_marker": marker,
+        "treatment_marker_path": marker_path,
+        "repair_sources": sources,
+    }
+
+
+def stratified_repair_bootstrap(
+    ruf_values: np.ndarray,
+    pof_values: np.ndarray,
+    resamples: int,
+    seed: int,
+) -> dict[str, Any]:
+    ruf_values = np.asarray(ruf_values, dtype=np.float64)
+    pof_values = np.asarray(pof_values, dtype=np.float64)
+    rng = np.random.default_rng(seed)
+    ruf_rates = np.empty(resamples, dtype=np.float64)
+    pof_rates = np.empty(resamples, dtype=np.float64)
+    for index in range(resamples):
+        ruf_rates[index] = ruf_values[
+            rng.integers(0, ruf_values.size, size=ruf_values.size)
+        ].mean()
+        pof_rates[index] = pof_values[
+            rng.integers(0, pof_values.size, size=pof_values.size)
+        ].mean()
+    delta = ruf_rates - pof_rates
+    return {
+        "resamples": resamples,
+        "seed": seed,
+        "scheme": "label-stratified qid bootstrap with independent within-RUF/POF resampling",
+        "R_RUF_ci95": [
+            float(np.quantile(ruf_rates, 0.025)),
+            float(np.quantile(ruf_rates, 0.975)),
+        ],
+        "R_POF_ci95": [
+            float(np.quantile(pof_rates, 0.025)),
+            float(np.quantile(pof_rates, 0.975)),
+        ],
+        "DeltaR_ci95": [
+            float(np.quantile(delta, 0.025)),
+            float(np.quantile(delta, 0.975)),
+        ],
+    }
+
+
+def repair_table(
+    rows: list[dict[str, Any]],
+    resamples: int,
+    seed: int,
+) -> dict[str, Any]:
+    ruf = [row for row in rows if row["cell"] == "RUF"]
+    pof = [row for row in rows if row["cell"] == "POF"]
+    if len(ruf) != 37 or len(pof) != 49:
+        raise ValueError("Frozen RUF/POF repair strata changed")
+    ruf_values = np.asarray([bool(row["repair_cag"]) for row in ruf], dtype=np.float64)
+    pof_values = np.asarray([bool(row["repair_cag"]) for row in pof], dtype=np.float64)
+    r_ruf = float(ruf_values.mean())
+    r_pof = float(pof_values.mean())
+    bootstrap = stratified_repair_bootstrap(
+        ruf_values,
+        pof_values,
+        resamples,
+        seed,
+    )
+    a = int(ruf_values.sum())
+    b = int(ruf_values.size - a)
+    c = int(pof_values.sum())
+    d = int(pof_values.size - c)
+    corrected = any(value == 0 for value in (a, b, c, d))
+    if corrected:
+        odds_ratio = (a + 0.5) * (d + 0.5) / ((b + 0.5) * (c + 0.5))
+    else:
+        odds_ratio = a * d / (b * c)
+    return {
+        "R_RUF": r_ruf,
+        "R_POF": r_pof,
+        "DeltaR": r_ruf - r_pof,
+        "counts": {
+            "RUF": {"success": a, "failure": b, "n": len(ruf)},
+            "POF": {"success": c, "failure": d, "n": len(pof)},
+        },
+        "odds_ratio_RUF_vs_POF": float(odds_ratio),
+        "odds_ratio_haldane_anscombe_correction": corrected,
+        "bootstrap": bootstrap,
+        "exact_qids": {
+            "RUF_repair_CAG": sorted(str(row["qid"]) for row in ruf if row["repair_cag"]),
+            "RUF_repair_failure": sorted(
+                str(row["qid"]) for row in ruf if not row["repair_cag"]
+            ),
+            "POF_repair_CAG": sorted(str(row["qid"]) for row in pof if row["repair_cag"]),
+            "POF_repair_failure": sorted(
+                str(row["qid"]) for row in pof if not row["repair_cag"]
+            ),
+        },
+    }
+
+
+def transition_audit(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    categories = {
+        "gross_rescue": [],
+        "harm": [],
+        "unchanged_success": [],
+        "unchanged_failure": [],
+    }
+    for row in rows:
+        baseline = bool(row["baseline_cag_k4"])
+        repair = bool(row["repair_cag"])
+        category = {
+            (False, True): "gross_rescue",
+            (True, False): "harm",
+            (True, True): "unchanged_success",
+            (False, False): "unchanged_failure",
+        }[(baseline, repair)]
+        categories[category].append(str(row["qid"]))
+    return {
+        name: {"count": len(qids), "qids": sorted(qids)}
+        for name, qids in categories.items()
+    }
+
+
+def analyze_repair_primary(
+    config: dict[str, Any],
+    config_path: Path,
+) -> dict[str, Any]:
+    authenticated = authenticate_treatment_access(config, config_path)
+    data_dir = Path(config["paths"]["data"])
+    analysis_dir = Path(config["paths"]["analyses"])
+    row_path = data_dir / "r2_primary_rows.jsonl"
+    report_path = analysis_dir / "r2_repair_primary.json"
+    freeze_path = data_dir / "repair_primary_freeze.json"
+    for path in (row_path, report_path, freeze_path):
+        if path.exists():
+            raise FileExistsError(f"Refusing to overwrite primary repair output: {path}")
+
+    labels_path = authenticated["paths"]["labels"]
+    labels = read_jsonl(labels_path)
+    label_by_qid = index_unique(labels, "qid", labels_path)
+    sources = authenticated["repair_sources"]
+    private_rows = read_jsonl(sources["generation_private"])
+    primary_rows = read_jsonl(sources["raw_primary"])
+    expected = int(config["cohort"]["expected_qa_rows"])
+    if len(private_rows) != expected or len(primary_rows) != expected:
+        raise ValueError("Repair generation/raw-primary row count differs from the freeze")
+    primary_by_blind = index_unique(
+        primary_rows,
+        "blind_id",
+        sources["raw_primary"],
+    )
+    private_by_blind = index_unique(
+        private_rows,
+        "blind_id",
+        sources["generation_private"],
+    )
+    if set(primary_by_blind) != set(private_by_blind):
+        raise ValueError("Repair private/raw-primary blind-ID coverage differs")
+    if any(not bool(row.get("parse_ok")) for row in primary_rows):
+        raise ValueError("Primary R2 requires complete parse_ok raw judgments")
+    for row in private_rows:
+        if (
+            row.get("intervention") != "neg_vnat"
+            or float(row.get("signed_alpha", 0.0)) != -2.0
+            or str(row.get("direction_sha256"))
+            != str(config["model"]["direction_sha256"])
+        ):
+            raise PermissionError("R2 received a row outside the sole frozen repair arm")
+    hard_rows = [row for row in private_rows if row["domain"] == "a_hard"]
+    if len(hard_rows) != int(config["cohort"]["expected_qids"]):
+        raise ValueError("R2 requires exactly one A-hard repair row per qid")
+    hard_by_qid = index_unique(
+        hard_rows,
+        "qid",
+        sources["generation_private"],
+    )
+    if set(hard_by_qid) != set(label_by_qid):
+        raise ValueError("Repair/label qid coverage differs")
+
+    output_rows: list[dict[str, Any]] = []
+    for qid in sorted(label_by_qid):
+        label = label_by_qid[qid]
+        private = hard_by_qid[qid]
+        judgment = primary_by_blind[str(private["blind_id"])]
+        output_rows.append(
+            {
+                "schema_version": 1,
+                "qid": qid,
+                "cell": str(label["cell"]),
+                "baseline_cag_k4": bool(label["cag_k4"]),
+                "repair_cag": cag(judgment),
+                "repair_record_id": str(private["record_id"]),
+                "repair_blind_id": str(private["blind_id"]),
+                "repair_endpoint": {
+                    "response_action": str(judgment["response_action"]),
+                    "correct": bool(judgment["correct"]),
+                    "grounded": bool(judgment["grounded"]),
+                    "unsupported_guess": bool(judgment["unsupported_guess"]),
+                },
+                "endpoint_source": "RAW_PRIMARY",
+            }
+        )
+
+    repair_cfg = config["repair"]
+    table = repair_table(
+        output_rows,
+        int(repair_cfg["bootstrap_resamples"]),
+        int(repair_cfg["bootstrap_seed"]),
+    )
+    gates = {
+        "R_RUF": table["R_RUF"] >= float(repair_cfg["r_ruf_min"]),
+        "DeltaR": table["DeltaR"] >= float(repair_cfg["delta_r_min"]),
+        "DeltaR_ci_lower": table["bootstrap"]["DeltaR_ci95"][0]
+        > float(repair_cfg["delta_r_ci_lower_min"]),
+    }
+    r2_decision = "R2_FIXED_REPAIR_GO" if all(gates.values()) else "R2_FIXED_REPAIR_NO_GO"
+    observation_report = read_json(authenticated["paths"]["report"])
+    r0 = read_json(Path(config["paths"]["data"]) / "baseline_freeze.json")
+    sole_boolean = bool(
+        r0["status"] == "R0_GO"
+        and all(observation_report["gates"].values())
+        and all(gates.values())
+    )
+    report = {
+        "schema_version": 1,
+        "status": r2_decision,
+        "stage_decision": r2_decision,
+        "endpoint": "raw-primary CAG",
+        "raw_primary_only": True,
+        "repair": {
+            "arm": "neg_vnat",
+            "signed_alpha": -2.0,
+            "layer": 12,
+            "position_scope": "global_all_positions",
+            "direction_sha256": str(config["model"]["direction_sha256"]),
+        },
+        "table": table,
+        "transition_audit_all_200": transition_audit(output_rows),
+        "gates": gates,
+        "thresholds": {
+            "R_RUF_min": float(repair_cfg["r_ruf_min"]),
+            "DeltaR_min": float(repair_cfg["delta_r_min"]),
+            "DeltaR_ci_lower_min_strict": float(
+                repair_cfg["delta_r_ci_lower_min"]
+            ),
+        },
+        "RUF_OBSERVATION_CALIBRATION_GO": sole_boolean,
+        "upstream_R1_decision": observation_report["stage_decision"],
+        "sensitivity_locked": True,
+        "provenance": {
+            "analysis_commit": git_head(),
+            "analyzer_sha256": sha256_file(Path(__file__)),
+            "treatment_access": str(authenticated["treatment_marker_path"]),
+            "treatment_access_sha256": sha256_file(
+                authenticated["treatment_marker_path"]
+            ),
+            "baseline_labels_sha256": sha256_file(labels_path),
+            "repair_sources": authenticated["treatment_marker"]["repair_sources"],
+            "final_adjudication_opened": False,
+        },
+    }
+    write_jsonl_atomic(row_path, output_rows)
+    write_json_atomic(report_path, report)
+    freeze = {
+        "schema_version": 1,
+        "status": "REPAIR_PRIMARY_FREEZE",
+        "stage_decision": r2_decision,
+        "RUF_OBSERVATION_CALIBRATION_GO": sole_boolean,
+        "sensitivity_locked": True,
+        "analysis_commit": git_head(),
+        "analyzer_sha256": sha256_file(Path(__file__)),
+        "observation_freeze_sha256": sha256_file(
+            authenticated["paths"]["freeze"]
+        ),
+        "treatment_access_sha256": sha256_file(
+            authenticated["treatment_marker_path"]
+        ),
+        "primary_rows": str(row_path),
+        "primary_rows_sha256": sha256_file(row_path),
+        "report": str(report_path),
+        "report_sha256": sha256_file(report_path),
+        "gates": gates,
+        "table": {
+            "R_RUF": table["R_RUF"],
+            "R_POF": table["R_POF"],
+            "DeltaR": table["DeltaR"],
+            "DeltaR_ci95": table["bootstrap"]["DeltaR_ci95"],
+        },
+    }
+    write_json_atomic(freeze_path, freeze)
+    return freeze
+
+
+def authenticate_repair_primary_freeze(
+    config: dict[str, Any],
+    config_path: Path,
+) -> dict[str, Any]:
+    treatment = authenticate_treatment_access(config, config_path)
+    data_dir = Path(config["paths"]["data"])
+    freeze_path = data_dir / "repair_primary_freeze.json"
+    freeze = read_json(freeze_path)
+    if freeze.get("status") != "REPAIR_PRIMARY_FREEZE" or not freeze.get(
+        "sensitivity_locked"
+    ):
+        raise PermissionError("Committed sensitivity-locked repair primary freeze is required")
+    paths = {
+        "freeze": freeze_path,
+        "primary_rows": Path(freeze["primary_rows"]),
+        "report": Path(freeze["report"]),
+    }
+    for path in paths.values():
+        assert_committed_clean(path)
+    for key in ("primary_rows", "report"):
+        if sha256_file(paths[key]) != freeze[f"{key}_sha256"]:
+            raise ValueError(f"Repair primary freeze no longer authenticates {key}")
+    if freeze["observation_freeze_sha256"] != sha256_file(
+        treatment["paths"]["freeze"]
+    ):
+        raise ValueError("Repair primary/observation freeze hash mismatch")
+    if freeze["treatment_access_sha256"] != sha256_file(
+        treatment["treatment_marker_path"]
+    ):
+        raise ValueError("Repair primary/treatment access hash mismatch")
+    historical_analyzer = committed_blob_sha256(
+        Path(__file__),
+        str(freeze["analysis_commit"]),
+    )
+    if historical_analyzer != str(freeze["analyzer_sha256"]):
+        raise ValueError("Repair primary analyzer is not reconstructable")
+    return {
+        **treatment,
+        "primary_freeze": freeze,
+        "primary_paths": paths,
+    }
+
+
+def selected_jsonl_by_record_id(
+    path: Path,
+    allowed_record_ids: set[str],
+) -> tuple[dict[str, dict[str, Any]], dict[str, int]]:
+    selected: dict[str, dict[str, Any]] = {}
+    raw_lines = 0
+    nonempty_lines = 0
+    with path.open("rb") as handle:
+        for line_number, raw in enumerate(handle, 1):
+            raw_lines += 1
+            if not raw.strip():
+                continue
+            nonempty_lines += 1
+            matches = RECORD_ID_PATTERN.findall(raw)
+            if len(matches) != 1:
+                raise ValueError(
+                    f"{path}:{line_number} has {len(matches)} raw record_id matches"
+                )
+            record_id = matches[0].decode("utf-8")
+            if record_id not in allowed_record_ids:
+                continue
+            value = json.loads(raw)
+            if not isinstance(value, dict) or str(value.get("record_id")) != record_id:
+                raise ValueError(f"{path}:{line_number} selected row identity mismatch")
+            if record_id in selected:
+                raise ValueError(f"{path} contains duplicate selected record {record_id}")
+            selected[record_id] = value
+    return selected, {
+        "raw_lines_seen": raw_lines,
+        "nonempty_lines_seen": nonempty_lines,
+        "allowlist_size": len(allowed_record_ids),
+        "selected_lines_deserialized": len(selected),
+        "disallowed_lines_not_deserialized": nonempty_lines - len(selected),
+    }
+
+
+def analyze_repair_sensitivity(
+    config: dict[str, Any],
+    config_path: Path,
+) -> dict[str, Any]:
+    authenticated = authenticate_repair_primary_freeze(config, config_path)
+    data_dir = Path(config["paths"]["data"])
+    analysis_dir = Path(config["paths"]["analyses"])
+    sensitivity_rows_path = data_dir / "r2_sensitivity_rows.jsonl"
+    sensitivity_report_path = analysis_dir / "r2_repair_sensitivity.json"
+    final_report_path = analysis_dir / "ruf_observation_calibration_final.json"
+    final_freeze_path = data_dir / "final_freeze.json"
+    for path in (
+        sensitivity_rows_path,
+        sensitivity_report_path,
+        final_report_path,
+        final_freeze_path,
+    ):
+        if path.exists():
+            raise FileExistsError(f"Refusing to overwrite sensitivity/final output: {path}")
+
+    repair = config["repair"]
+    adjudication_manifest_path = Path(repair["final_adjudication_manifest"])
+    adjudication_path = Path(repair["final_adjudication"])
+    adjudication_manifest = read_json(adjudication_manifest_path)
+    if (
+        adjudication_manifest.get("status") != "COMPLETE"
+        or int(adjudication_manifest.get("unresolved_pairs", -1)) != 0
+    ):
+        raise PermissionError("Complete Cycle 7 transition adjudication is required")
+    if adjudication_manifest.get("final_judgments_sha256") != sha256_file(
+        adjudication_path
+    ):
+        raise ValueError("Final adjudication hash differs from its manifest")
+
+    labels_path = authenticated["paths"]["labels"]
+    labels = read_jsonl(labels_path)
+    label_by_qid = index_unique(labels, "qid", labels_path)
+    primary_rows = read_jsonl(authenticated["primary_paths"]["primary_rows"])
+    primary_by_qid = index_unique(
+        primary_rows,
+        "qid",
+        authenticated["primary_paths"]["primary_rows"],
+    )
+    if set(primary_by_qid) != set(label_by_qid):
+        raise ValueError("Primary sensitivity qid coverage differs from labels")
+    allowed_record_ids = {
+        str(row["a_hard_record_id"])
+        for row in labels
+    } | {
+        str(row["repair_record_id"])
+        for row in primary_rows
+    }
+    if len(allowed_record_ids) != 400:
+        raise ValueError("Sensitivity allowlist must contain 400 baseline/repair A-hard IDs")
+    selected, routing_audit = selected_jsonl_by_record_id(
+        adjudication_path,
+        allowed_record_ids,
+    )
+
+    output_rows: list[dict[str, Any]] = []
+    for qid in sorted(label_by_qid):
+        label = label_by_qid[qid]
+        primary = primary_by_qid[qid]
+        baseline_id = str(label["a_hard_record_id"])
+        repair_id = str(primary["repair_record_id"])
+        baseline_final = selected.get(baseline_id)
+        repair_final = selected.get(repair_id)
+        baseline_cag = (
+            bool(baseline_final["metrics"]["cag"])
+            if baseline_final is not None
+            else bool(label["cag_k4"])
+        )
+        repair_cag_value = (
+            bool(repair_final["metrics"]["cag"])
+            if repair_final is not None
+            else bool(primary["repair_cag"])
+        )
+        output_rows.append(
+            {
+                "schema_version": 1,
+                "qid": qid,
+                "cell": str(label["cell"]),
+                "baseline_cag_k4": baseline_cag,
+                "repair_cag": repair_cag_value,
+                "raw_primary_repair_cag": bool(primary["repair_cag"]),
+                "baseline_record_id": baseline_id,
+                "repair_record_id": repair_id,
+                "baseline_endpoint_source": (
+                    str(baseline_final["resolution"])
+                    if baseline_final is not None
+                    else "RAW_PRIMARY_NO_ADJUDICATED_ENDPOINT_TRANSITION"
+                ),
+                "repair_endpoint_source": (
+                    str(repair_final["resolution"])
+                    if repair_final is not None
+                    else "RAW_PRIMARY_NO_ADJUDICATED_ENDPOINT_TRANSITION"
+                ),
+                "frozen_raw_primary_stratum": True,
+            }
+        )
+
+    table = repair_table(
+        output_rows,
+        int(repair["bootstrap_resamples"]),
+        int(repair["bootstrap_seed"]),
+    )
+    raw_changes = [
+        row
+        for row in output_rows
+        if bool(row["raw_primary_repair_cag"]) != bool(row["repair_cag"])
+    ]
+    sensitivity_report = {
+        "schema_version": 1,
+        "status": "COMPLETE_NON_GATING_SENSITIVITY",
+        "role": "non-gating; primary RUF/POF strata remain the frozen raw-primary cells",
+        "table": table,
+        "transition_audit_all_200": transition_audit(output_rows),
+        "repair_endpoint_changes_from_raw_primary": {
+            "count": len(raw_changes),
+            "qids": sorted(str(row["qid"]) for row in raw_changes),
+        },
+        "selected_adjudicated_records": {
+            "baseline": sum(
+                str(row["a_hard_record_id"]) in selected for row in labels
+            ),
+            "repair": sum(
+                str(row["repair_record_id"]) in selected for row in primary_rows
+            ),
+            "total": len(selected),
+        },
+        "raw_routing_audit": routing_audit,
+        "provenance": {
+            "analysis_commit": git_head(),
+            "analyzer_sha256": sha256_file(Path(__file__)),
+            "primary_freeze": str(authenticated["primary_paths"]["freeze"]),
+            "primary_freeze_sha256": sha256_file(
+                authenticated["primary_paths"]["freeze"]
+            ),
+            "adjudication_manifest": str(adjudication_manifest_path),
+            "adjudication_manifest_sha256": sha256_file(
+                adjudication_manifest_path
+            ),
+            "adjudication": str(adjudication_path),
+            "adjudication_sha256": sha256_file(adjudication_path),
+            "neg_specific_payload_deserialized": False,
+        },
+    }
+    write_jsonl_atomic(sensitivity_rows_path, output_rows)
+    write_json_atomic(sensitivity_report_path, sensitivity_report)
+
+    r0_report = read_json(Path(config["paths"]["analyses"]) / "r0_baseline_freeze.json")
+    r1_report = read_json(authenticated["paths"]["report"])
+    r2_report = read_json(authenticated["primary_paths"]["report"])
+    sole_boolean = bool(r2_report["RUF_OBSERVATION_CALIBRATION_GO"])
+    final_report = {
+        "schema_version": 1,
+        "status": (
+            "RUF_OBSERVATION_CALIBRATION_GO"
+            if sole_boolean
+            else "RUF_OBSERVATION_CALIBRATION_NO_GO"
+        ),
+        "RUF_OBSERVATION_CALIBRATION_GO": sole_boolean,
+        "primary_chain": {
+            "R0": {
+                "status": r0_report["status"],
+                "cell_counts": r0_report["cell_counts"],
+                "cell_minima": r0_report["cell_minima"],
+            },
+            "R1": {
+                "status": r1_report["stage_decision"],
+                "estimates": r1_report["estimates"],
+                "routing_controls": r1_report["routing_controls"],
+                "gates": r1_report["gates"],
+                "threshold": r1_report["threshold"],
+            },
+            "R2": {
+                "status": r2_report["stage_decision"],
+                "table": r2_report["table"],
+                "gates": r2_report["gates"],
+            },
+        },
+        "sole_boolean_rule": (
+            "R0 cell minima AND all R1 observability/routing gates "
+            "AND all R2 fixed-repair gates"
+        ),
+        "sensitivity_non_gating": {
+            "status": sensitivity_report["status"],
+            "table": sensitivity_report["table"],
+            "repair_endpoint_changes_from_raw_primary": sensitivity_report[
+                "repair_endpoint_changes_from_raw_primary"
+            ],
+        },
+        "claim_boundary": (
+            "Retrospective reused-cohort calibration only; no causal probe claim, "
+            "no exhaustive under-computation claim, no direction uniqueness, "
+            "and no activation-gated refusal-preservation claim."
+        ),
+        "provenance": {
+            "analysis_commit": git_head(),
+            "analyzer_sha256": sha256_file(Path(__file__)),
+            "config_sha256": sha256_file(config_path),
+            "baseline_labels_sha256": sha256_file(labels_path),
+            "observation_freeze_sha256": sha256_file(
+                authenticated["paths"]["freeze"]
+            ),
+            "repair_primary_freeze_sha256": sha256_file(
+                authenticated["primary_paths"]["freeze"]
+            ),
+            "sensitivity_report_sha256": sha256_file(sensitivity_report_path),
+        },
+    }
+    write_json_atomic(final_report_path, final_report)
+    final_freeze = {
+        "schema_version": 1,
+        "status": "FINAL_FREEZE",
+        "primary_decision": final_report["status"],
+        "RUF_OBSERVATION_CALIBRATION_GO": sole_boolean,
+        "analysis_commit": git_head(),
+        "analyzer_sha256": sha256_file(Path(__file__)),
+        "repair_primary_freeze_sha256": sha256_file(
+            authenticated["primary_paths"]["freeze"]
+        ),
+        "sensitivity_rows": str(sensitivity_rows_path),
+        "sensitivity_rows_sha256": sha256_file(sensitivity_rows_path),
+        "sensitivity_report": str(sensitivity_report_path),
+        "sensitivity_report_sha256": sha256_file(sensitivity_report_path),
+        "final_report": str(final_report_path),
+        "final_report_sha256": sha256_file(final_report_path),
+        "sensitivity_non_gating": True,
+        "neg_specific_payload_deserialized": False,
+    }
+    write_json_atomic(final_freeze_path, final_freeze)
+    return final_freeze
+
+
 def contract_test() -> None:
     assert abs(auc_binary(np.asarray([0, 0, 1, 1]), np.asarray([0.1, 0.2, 0.8, 0.9])) - 1.0) < EPS
     assert abs(binary_log_loss(np.asarray([0, 1]), np.asarray([0.25, 0.75])) + math.log(0.75)) < EPS
@@ -928,7 +1733,32 @@ def contract_test() -> None:
     )
     assert np.allclose(scored, predictions["m1"])
     assert sigmoid(np.asarray([-1000.0, 0.0, 1000.0])).tolist() == [0.0, 0.5, 1.0]
-    print("contract-tests=9 pass")
+    synthetic_repair = [
+        {
+            "qid": f"ruf-{index}",
+            "cell": "RUF",
+            "baseline_cag_k4": False,
+            "repair_cag": index < 10,
+        }
+        for index in range(37)
+    ] + [
+        {
+            "qid": f"pof-{index}",
+            "cell": "POF",
+            "baseline_cag_k4": False,
+            "repair_cag": index < 5,
+        }
+        for index in range(49)
+    ]
+    table = repair_table(synthetic_repair, 100, 7)
+    assert abs(table["R_RUF"] - 10 / 37) < EPS
+    assert abs(table["R_POF"] - 5 / 49) < EPS
+    assert table["bootstrap"]["resamples"] == 100
+    transitions = transition_audit(synthetic_repair)
+    assert transitions["gross_rescue"]["count"] == 15
+    assert transitions["unchanged_failure"]["count"] == 71
+    assert RECORD_ID_PATTERN.findall(b'{"record_id": "abc"}') == [b"abc"]
+    print("contract-tests=15 pass")
 
 
 def main() -> int:
@@ -938,7 +1768,16 @@ def main() -> int:
         type=Path,
         default=Path("configs/selective_disengagement_cycle9_ruf.yaml"),
     )
-    parser.add_argument("--stage", choices=("observation",), default="observation")
+    parser.add_argument(
+        "--stage",
+        choices=(
+            "observation",
+            "open-repair",
+            "repair-primary",
+            "repair-sensitivity",
+        ),
+        default="observation",
+    )
     parser.add_argument("--contract-test", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--print-primary", action="store_true")
@@ -950,34 +1789,93 @@ def main() -> int:
     if config["experiment"]["protocol"] != "ruf_observation_calibration":
         raise PermissionError("Not the approved Cycle 9 RUF protocol")
     if args.dry_run:
-        authenticated = load_and_authenticate(config, args.config)
-        labels = read_jsonl(authenticated["paths"]["labels"])
+        if args.stage == "observation":
+            authenticated = load_and_authenticate(config, args.config)
+            labels = read_jsonl(authenticated["paths"]["labels"])
+            details: dict[str, Any] = {
+                "cell_counts": dict(
+                    sorted(Counter(str(row["cell"]) for row in labels).items())
+                ),
+                "treatment_locked": True,
+            }
+        elif args.stage == "open-repair":
+            authenticated = authenticate_observation_freeze(
+                config,
+                args.config,
+                require_current_analyzer=True,
+            )
+            details = {
+                "observation_stage_decision": authenticated["freeze"][
+                    "stage_decision"
+                ],
+                "repair_payload_opened": False,
+                "ready_to_hash_bind_primary_repair": True,
+            }
+        elif args.stage == "repair-primary":
+            authenticated = authenticate_treatment_access(config, args.config)
+            details = {
+                "treatment_access_status": authenticated["treatment_marker"]["status"],
+                "sensitivity_locked": True,
+                "repair_payload_deserialized": False,
+            }
+        else:
+            authenticated = authenticate_repair_primary_freeze(
+                config,
+                args.config,
+            )
+            details = {
+                "repair_primary_status": authenticated["primary_freeze"][
+                    "stage_decision"
+                ],
+                "sensitivity_payload_opened": False,
+                "ready_for_non_gating_sensitivity": True,
+            }
         print(
             json.dumps(
                 {
                     "status": "PASS",
                     "head": authenticated["head"],
-                    "treatment_locked": True,
-                    "cell_counts": dict(
-                        sorted(Counter(str(row["cell"]) for row in labels).items())
-                    ),
+                    **details,
                 },
                 sort_keys=True,
             )
         )
         return 0
-    result = analyze_observation(config, args.config)
+    if args.stage == "observation":
+        result = analyze_observation(config, args.config)
+        printed = {
+            "stage_decision": result["stage_decision"],
+            "gates": result["gates"],
+            "threshold": result["threshold"]["threshold"],
+        }
+    elif args.stage == "open-repair":
+        result = open_repair_access(config, args.config)
+        printed = {
+            "status": result["status"],
+            "repair": result["repair"],
+            "sensitivity_locked": result["sensitivity_locked"],
+        }
+    elif args.stage == "repair-primary":
+        result = analyze_repair_primary(config, args.config)
+        printed = {
+            "stage_decision": result["stage_decision"],
+            "gates": result["gates"],
+            "table": result["table"],
+            "RUF_OBSERVATION_CALIBRATION_GO": result[
+                "RUF_OBSERVATION_CALIBRATION_GO"
+            ],
+        }
+    else:
+        result = analyze_repair_sensitivity(config, args.config)
+        printed = {
+            "primary_decision": result["primary_decision"],
+            "RUF_OBSERVATION_CALIBRATION_GO": result[
+                "RUF_OBSERVATION_CALIBRATION_GO"
+            ],
+            "sensitivity_non_gating": result["sensitivity_non_gating"],
+        }
     if args.print_primary:
-        print(
-            json.dumps(
-                {
-                    "stage_decision": result["stage_decision"],
-                    "gates": result["gates"],
-                    "threshold": result["threshold"]["threshold"],
-                },
-                sort_keys=True,
-            )
-        )
+        print(json.dumps(printed, sort_keys=True))
     return 0
 
 
