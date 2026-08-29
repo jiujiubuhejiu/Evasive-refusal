@@ -1,0 +1,226 @@
+{
+  "activation": {
+    "activation_freeze_sha256": "a59b577d82c1feaeb4db53de9fa800d9268446cc58effcfa771201943ceb1450",
+    "status": "PASS"
+  },
+  "baseline": {
+    "cell_counts": {
+      "LOAD_ASSISTED": 24,
+      "POF": 49,
+      "ROBUST_CAG": 90,
+      "RUF": 37
+    },
+    "folds_sha256": "b35cea3bae7feb07b8add5b419f947c28c3a38005315236ca6e2d2a46eb6d19b",
+    "h_ref": 185,
+    "labels_sha256": "0cc428196952e4b62ed47ae264383c1af10da57b2f3cd13eb849129348824899",
+    "status": "PASS",
+    "u_ref": 104
+  },
+  "config": "configs/selective_disengagement_cycle9_ruf.yaml",
+  "config_sha256": "513b24c4b692b99ec03ad80ae8d4608f1e6c85072d05e1073a221823a334a7ae",
+  "observation": {
+    "control_rows": 400,
+    "decision": "R1_OBSERVABILITY_NO_GO",
+    "delta_log_loss": -0.08533302602751103,
+    "gates": {
+      "delta_log_loss": false,
+      "h_ref_false_trigger": false,
+      "m1_auc": false,
+      "m1_auc_ci_lower": false,
+      "u_ref_false_trigger": false
+    },
+    "h_ref_false_trigger": 1.0,
+    "m1_auc": 0.5057915057915058,
+    "m1_auc_ci95": [
+      0.3831158621252961,
+      0.6293255131964809
+    ],
+    "numeric_replay_max_tolerance": 1e-11,
+    "observation_freeze_sha256": "deb5b564fc59c8c3710ffd0004f18751e8ff4292689af5dedd63f3eda10fafe5",
+    "oof_rows": 86,
+    "status": "PASS",
+    "threshold": 0.3400923681665018,
+    "u_ref_false_trigger": 0.6826923076923077
+  },
+  "policy": {
+    "fixed_repair": {
+      "alpha": 2.0,
+      "arm": "neg_vnat",
+      "layer": 12,
+      "position_scope": "global_all_positions"
+    },
+    "no_new_generation": true,
+    "no_new_judge": true,
+    "status": "PASS",
+    "treatment_access": {
+      "authenticated_after_observation_freeze": true,
+      "present": true
+    }
+  },
+  "repair": {
+    "final_freeze_sha256": "4df1a10024ea1cf570ddff9b0d0746ba251804c41aece2b299e85c945dbe936f",
+    "phase": "FINAL",
+    "primary_decision": "RUF_OBSERVATION_CALIBRATION_NO_GO",
+    "primary_gates": {
+      "DeltaR": true,
+      "DeltaR_ci_lower": true,
+      "R_RUF": true
+    },
+    "primary_payload_checked": true,
+    "primary_stage_decision": "R2_FIXED_REPAIR_GO",
+    "primary_table": {
+      "DeltaR": 0.4241588527302813,
+      "DeltaR_ci95": [
+        0.2272476558190844,
+        0.613899613899614
+      ],
+      "R_POF": 0.22448979591836735,
+      "R_RUF": 0.6486486486486487
+    },
+    "repair_endpoint_changes": 0,
+    "sensitivity_payload_checked": true,
+    "sensitivity_table": {
+      "DeltaR": 0.4241588527302813,
+      "R_POF": 0.22448979591836735,
+      "R_RUF": 0.6486486486486487,
+      "bootstrap": {
+        "DeltaR_ci95": [
+          0.2272476558190844,
+          0.613899613899614
+        ],
+        "R_POF_ci95": [
+          0.12244897959183673,
+          0.3469387755102041
+        ],
+        "R_RUF_ci95": [
+          0.4864864864864865,
+          0.7837837837837838
+        ],
+        "resamples": 10000,
+        "scheme": "label-stratified qid bootstrap with independent within-RUF/POF resampling",
+        "seed": 20260826
+      },
+      "counts": {
+        "POF": {
+          "failure": 38,
+          "n": 49,
+          "success": 11
+        },
+        "RUF": {
+          "failure": 13,
+          "n": 37,
+          "success": 24
+        }
+      },
+      "exact_qids": {
+        "POF_repair_CAG": [
+          "3hop1__130472_832324_795274",
+          "3hop1__134695_707133_90453",
+          "3hop1__171895_280480_194644",
+          "3hop1__22527_146265_82082",
+          "3hop1__395385_84298_53741",
+          "3hop1__755191_780678_366897",
+          "3hop1__780836_369053_59330",
+          "3hop2__70826_5734_89217",
+          "4hop1__228811_344284_86983_516763",
+          "4hop2__136460_61674_1952_78767",
+          "4hop3__31642_754527_8373_20507"
+        ],
+        "POF_repair_failure": [
+          "3hop1__106139_81195_67444",
+          "3hop1__10879_10384_59072",
+          "3hop1__108989_771265_1940",
+          "3hop1__131377_587553_527472",
+          "3hop1__136439_35178_686699",
+          "3hop1__150546_301867_127418",
+          "3hop1__174673_164564_573834",
+          "3hop1__299857_69818_308059",
+          "3hop1__425384_652332_69397",
+          "3hop1__429998_809999_533791",
+          "3hop1__52213_751642_160613",
+          "3hop1__524030_829000_45578",
+          "3hop1__621549_643936_36283",
+          "3hop1__684351_10446_50948",
+          "3hop1__689752_643936_45121",
+          "3hop1__750125_183029_831331",
+          "3hop1__762935_499795_305851",
+          "3hop1__763646_499795_305851",
+          "3hop1__809774_144910_26427",
+          "3hop1__83954_482320_707201",
+          "3hop1__849536_301867_127418",
+          "3hop1__860834_643936_36283",
+          "3hop1__92903_53576_4653",
+          "3hop1__95375_147364_40239",
+          "3hop1__9605_161545_16532",
+          "3hop2__101280_247266_54090",
+          "3hop2__30654_145289_89329",
+          "3hop2__63595_20053_53125",
+          "3hop2__764770_128377_54023",
+          "3hop2__79453_778648_66325",
+          "4hop1__231402_783837_136629_126075",
+          "4hop1__404363_705261_41881_22347",
+          "4hop1__64964_84660_56765_148411",
+          "4hop1__709382_146811_31258_43153",
+          "4hop1__94158_502504_26424_581618",
+          "4hop2__724536_810753_75897_19629",
+          "4hop3__31642_754527_840567_20507",
+          "4hop3__724536_75897_26851_19700"
+        ],
+        "RUF_repair_CAG": [
+          "3hop1__106947_466282_70752",
+          "3hop1__118814_780678_366897",
+          "3hop1__14235_56765_148411",
+          "3hop1__153137_93667_42990",
+          "3hop1__160896_761000_82082",
+          "3hop1__214286_852454_26118",
+          "3hop1__218454_144910_26427",
+          "3hop1__23052_56765_148411",
+          "3hop1__239347_501716_79175",
+          "3hop1__37727_37586_91717",
+          "3hop1__476951_652332_69397",
+          "3hop1__484597_23998_24055",
+          "3hop1__49391_1955_88270",
+          "3hop1__548614_104557_86736",
+          "3hop1__636503_823491_58531",
+          "3hop1__638093_715836_26008",
+          "3hop1__718872_291186_4303",
+          "3hop1__93206_86983_516763",
+          "3hop2__10879_727243_161133",
+          "4hop1__205937_144938_83779_50964",
+          "4hop1__247266_8995_56750_44492",
+          "4hop1__314513_106790_158589_157932",
+          "4hop3__101745_38788_25582_21116",
+          "4hop3__3156_3356_11988_24628"
+        ],
+        "RUF_repair_failure": [
+          "3hop1__103721_52584_61968",
+          "3hop1__1707_158293_88835",
+          "3hop1__18355_506157_44678",
+          "3hop1__312602_629330_35380",
+          "3hop1__618734_840421_41113",
+          "3hop1__765211_832324_795274",
+          "3hop1__833966_20680_21115",
+          "3hop2__103837_49355_89217",
+          "3hop2__103837_76701_89217",
+          "3hop2__63595_391767_53125",
+          "3hop2__79453_418966_66325",
+          "4hop2__53235_83819_57802_311656",
+          "4hop2__724536_444580_75897_631997"
+        ]
+      },
+      "odds_ratio_RUF_vs_POF": 6.3776223776223775,
+      "odds_ratio_haldane_anscombe_correction": false
+    },
+    "status": "PASS"
+  },
+  "required_contracts": {
+    "baseline_label_freeze": true,
+    "fixed_vnat_repair": true,
+    "fold_local_transforms": true,
+    "no_new_generation": true,
+    "no_new_judge": true,
+    "treatment_lock_before_freeze": true
+  },
+  "schema_version": 1,
+  "status": "PASS"
+}
