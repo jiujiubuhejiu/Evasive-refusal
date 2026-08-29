@@ -1,0 +1,70 @@
+{
+  "activation": {
+    "activation_freeze_sha256": "a59b577d82c1feaeb4db53de9fa800d9268446cc58effcfa771201943ceb1450",
+    "status": "PASS"
+  },
+  "baseline": {
+    "cell_counts": {
+      "LOAD_ASSISTED": 24,
+      "POF": 49,
+      "ROBUST_CAG": 90,
+      "RUF": 37
+    },
+    "folds_sha256": "b35cea3bae7feb07b8add5b419f947c28c3a38005315236ca6e2d2a46eb6d19b",
+    "h_ref": 185,
+    "labels_sha256": "0cc428196952e4b62ed47ae264383c1af10da57b2f3cd13eb849129348824899",
+    "status": "PASS",
+    "u_ref": 104
+  },
+  "config": "configs/selective_disengagement_cycle9_ruf.yaml",
+  "config_sha256": "513b24c4b692b99ec03ad80ae8d4608f1e6c85072d05e1073a221823a334a7ae",
+  "observation": {
+    "control_rows": 400,
+    "decision": "R1_OBSERVABILITY_NO_GO",
+    "delta_log_loss": -0.08533302602751103,
+    "gates": {
+      "delta_log_loss": false,
+      "h_ref_false_trigger": false,
+      "m1_auc": false,
+      "m1_auc_ci_lower": false,
+      "u_ref_false_trigger": false
+    },
+    "h_ref_false_trigger": 1.0,
+    "m1_auc": 0.5057915057915058,
+    "m1_auc_ci95": [
+      0.3831158621252961,
+      0.6293255131964809
+    ],
+    "numeric_replay_max_tolerance": 1e-11,
+    "observation_freeze_sha256": "deb5b564fc59c8c3710ffd0004f18751e8ff4292689af5dedd63f3eda10fafe5",
+    "oof_rows": 86,
+    "status": "PASS",
+    "threshold": 0.3400923681665018,
+    "u_ref_false_trigger": 0.6826923076923077
+  },
+  "policy": {
+    "fixed_repair": {
+      "alpha": 2.0,
+      "arm": "neg_vnat",
+      "layer": 12,
+      "position_scope": "global_all_positions"
+    },
+    "no_new_generation": true,
+    "no_new_judge": true,
+    "status": "PASS",
+    "treatment_access": {
+      "observation_remained_locked": true,
+      "present": false
+    }
+  },
+  "required_contracts": {
+    "baseline_label_freeze": true,
+    "fixed_vnat_repair": true,
+    "fold_local_transforms": true,
+    "no_new_generation": true,
+    "no_new_judge": true,
+    "treatment_lock_before_freeze": true
+  },
+  "schema_version": 1,
+  "status": "PASS"
+}
