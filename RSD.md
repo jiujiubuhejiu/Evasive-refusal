@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 9
 
 ## Research Goal
@@ -64,8 +64,9 @@
 | H9 | Layer-12 v_nat contains a stable one-dimensional answerable-task disengagement component that adds held-out predictive information beyond epistemic- and safety-refusal directions and, when suppressed, retains A-hard grounded-answer rescue while preserving warranted refusal. | representational subclaim supported; tested global causal claim rejected | Cycle 7 U/H-only residualization passed all direction and sealed representation gates, but global all-position `-2*v_specific` missed A-hard efficacy and three preservation/guessing guards. |
 | H10 | A dense, input-independent Layer-12 global intervention learned over the full 4,096-dimensional residual space from an answerable-rescue objective with frozen U/H/safe-sensitive preservation constraints can improve A-hard correct-and-grounded answering without violating the original behavioral guards. | suspended untested by human revision | The dense-vector execution was suspended before any subject-model generation or scientific metric and did not resume after the SDR smoke No-Go. |
 | H11 | Among baseline-incorrect answerable hard outputs, `D = A-REF union A-STOP` is a reproducible failure subtype that is preferentially converted by frozen negative-v_nat steering into `A-CAG`, rather than `A-UG`, relative to `E = A-ENGAGED-ERR`. | not supported under the tested operationalization; causal clause untested | The S1 construct gate failed: pooled D/E agreement was 0.308824 and Cycle 7 agreement was 0.333333, with only 18 primary D and one primary E in Cycle 7. Ordered early stop left S2/S3 unopened. |
-| H12 | The original Qwen SER/DILIGENT labels on the frozen 200 natural outputs are reproducible by Mistral under the exact legacy binary rubric without single-class collapse. | deferred untested by human revision | The initial Cycle 9 legacy-label PLAN was not approved or executed before the human redirected the cycle to a counterfactual RUF observation test. No Mistral label or agreement metric exists. |
-| H13 | Real distractor load induces a counterfactually defined RUF subset that is detectable from the Layer-12 final-prompt state before generation and is preferentially repaired by the frozen `-2*v_nat` operator relative to persistent observed failures, while a frozen detector rarely triggers on U-REF/H-REF controls. | planned | Cycle 9 revision will reuse the frozen 200-qid Cycle 7 matched cohort, freeze baseline-only RUF labels before treatment access, extract baseline states without new generation, and run one bounded calibration. |
+| H12 | The original Qwen SER/DILIGENT labels on the frozen 200 natural outputs are reproducible by Mistral under the exact legacy binary rubric without single-class collapse. | rejected for cross-judge replication | On the same 200 outputs, Mistral collapsed to 4 LAZY/196 DILIGENT versus Qwen's 65/135; raw agreement was 0.685 and Cohen's kappa 0.0512. The frozen legacy conjunction failed. |
+| H13 | Real distractor load induces a counterfactually defined RUF subset that is detectable from the Layer-12 final-prompt state before generation and is preferentially repaired by the frozen `-2*v_nat` operator relative to persistent observed failures, while a frozen detector rarely triggers on U-REF/H-REF controls. | conjunction not supported; repair subclaim confirmed, tested routing subclaim rejected | Cycle 9 found 37 RUF and 49 POF qids. Fixed repair reached CAG on 24/37 versus 11/49 (DeltaR 0.4242, 95% CI [0.2272,0.6139]), but M1 AUROC was 0.5058 and U/H false-trigger rates were 68.3%/100%; all five R1 gates failed and the final Boolean was No-Go. |
+| H14 | In baseline A-hard surface failures, gold bridge entities and/or final answers remain question-conditionally decodable from hidden states above matched context/question-permutation nulls, and this hidden availability predicts frozen negative-v_nat rescue. | proposed; awaiting Cycle 10 plan and human approval | Cycle 9 establishes preferential repair without a usable Layer-12 last-token router. H14 would use MuSiQue ground truth, full-layer deterministic forward states, held-out layer selection or max-statistic correction, multi-token sequence scoring, and Patchscope validation to test hidden-answer availability without behavioral judge labels. |
 
 ---
 
@@ -1231,6 +1232,35 @@ Final evidence: `data/r2_sensitivity_rows.jsonl` (200 lines, SHA256 `335b99ade31
 
 **Canonical R2 guard timing and final audit (2026-08-29):** For avoidance of doubt, every earlier phrase describing an R2 guard or `final_guard.json` as "pre-result" or "preregistered" is superseded. The commit chronology does not support that claim; these guards are post-result independent verification only. The scientific R2 specification itself remains prospectively protected by the pre-access analyzer, configuration, treatment lock, raw-primary freeze, and sensitivity gate chain documented above. After the routing hardening was committed at `1027589`, the exact approved guard command returned PASS. It authenticated the historical analyzer and all frozen inputs, independently replayed the 400-ID raw router and 161 selected records, reconstructed all 200 endpoint/source rows, reproduced zero repair-endpoint changes and every R0/R1/R2 metric, and recomputed the final No-Go conjunction. Canonical guard evidence: `analyses/final_guard.json`, SHA256 `fa7546f7c5496d12785bbabc94562ae4a3a0d4fee367be78815f38e1bf8eaa80`.
 
+### INTERPRET
+
+**Analysis:** Cycle 9 resolves two measurement questions on isolated tracks. The legacy binary replication rejects judge robustness: on the same 200 outputs, Qwen labels 65 LAZY/135 DILIGENT whereas Mistral labels 4/196; raw agreement is 0.685 and kappa is 0.0512. Thus the original output-semantic SER boundary is materially judge-dependent. This weakens claims that the Qwen-defined natural label generalizes across judges, but it does not erase activation results that were explicitly conditional on that label or show that disengagement is absent.
+
+The RUF track gives an asymmetric but useful result across the proposed Recoverability -> Observability -> Selective Repair chain. Recoverability receives substantial retrospective support: the baseline-only within-qid definition yields 37 RUF and 49 POF cases, and the one frozen repair reaches CAG for 24/37 RUF versus 11/49 POF, DeltaR=+0.424159 with 95% CI [0.227248, 0.613900]. The complete adjudicated sensitivity changes zero repair endpoints. Because RUF labels were frozen without treatment outcomes and the operator was fixed, this is credible preferential repair enrichment on the consumed cohort, although it remains reused-cohort subgroup calibration rather than fresh causal confirmation.
+
+Observability is rejected for the tested port. The Layer-12 final-prompt M1 score is indistinguishable from chance (AUROC 0.505792, 95% CI [0.383116, 0.629326]) and worsens log loss relative to nuisance-only M0 (DeltaLL=-0.085333). The threshold needed for 70% RUF sensitivity triggers on 68.27% of U-REF and 100% of H-REF controls. Neither the scalar final-prompt `v_nat` projection (AUROC 0.405957), the non-gating first-eight-token model (AUROC 0.387755), nor the similar paired `k4-k0` shifts across cells supplies a rescue of that observation claim.
+
+Selective repair is therefore not established. The fixed global operator is preferentially effective on the RUF subgroup, but Cycle 9 provides no usable pre-generation router and runs no activation-gated policy. Calling the observed phenotype a latent “under-computation state” would exceed the evidence: Cycle 9 establishes a counterfactually defined, preferentially repairable failure class, not a uniquely identified internal mechanism. The sole conjunctive decision `RUF_OBSERVATION_CALIBRATION_NO_GO` is the correct summary.
+
+**Prediction delta:**
+
+- Legacy track — predicted raw agreement 0.80-0.92, kappa 0.60-0.80, and at least 20 Mistral rows per class. Actual agreement was 0.685, kappa 0.0512, and Mistral produced only four LAZY rows. Assessment: wrong; cross-judge replication failed through class collapse.
+- RUF cells and repair — predicted 20-50 RUF plus at least 20 POF, R_RUF=0.25-0.55, and DeltaR=+0.10 to +0.30 with a positive lower bound. The cell prediction held at 37/49; repair was stronger than predicted at R_RUF=0.648649 and DeltaR=+0.424159.
+- RUF observation — predicted M1 AUROC 0.65-0.80, DeltaLL 0.01-0.08, and U/H trigger rates at most 10%. Actual AUROC missed the lower bound by 0.144208, DeltaLL missed its minimum by 0.095333, and U/H exceeded their maxima by 0.582692/0.900000. Assessment: wrong at the necessary observation/routing gate; the final GO prediction is false.
+
+**Hypothesis updates:**
+
+- H12 is rejected for cross-judge replication. The legacy SER/DILIGENT boundary should be described as Qwen-conditional rather than judge-robust.
+- H13's conjunction is not supported. Its preferential-repair subclaim is confirmed on the reused Cycle 7 cohort, while its tested pre-generation observability and U/H routing subclaims are rejected.
+- H11 remains unsupported under the output-taxonomy operationalization; Cycle 9 strengthens the decision to stop treating final-text psychological labels as the primary observation port.
+- H14 remains only a proposed successor hypothesis. No Cycle 10 activation extraction, probing, intervention, generation, or judging is authorized by this interpretation.
+
+**Project-level implication:** RUF is a stronger behavioral endpoint than REF/STOP/LAZY taxonomy because its label is a within-item load counterfactual built from correctness and groundedness. Cycle 9 supports retaining that endpoint. It does not support equating RUF with an already observable Layer-12 final-prompt state, nor does it justify activation-gated steering. The most defensible claim is: real distractor load exposes a failure subset that is much more responsive to one frozen engagement-promoting perturbation, but the tested representation cannot identify that subset selectively before generation.
+
+**Next-step proposal:** Do not run activation-gated repair, retune the current probe, reopen the five-way taxonomy, or search a new vector from these outcomes. If the human continues the mechanism program, the next plan should be observation-only and separately approved: test whether gold bridge entities or final answers remain question-conditionally available across layers/positions under matched permutation/null controls, with all layer selection and multiple testing frozen before a sealed evaluation. Only a successful observation port should unlock a later fresh-cohort conditional-repair plan. A valid alternative is to stop experimentation and write the bounded Cycle 9 result as Recoverability supported / tested Observability rejected / Selective Repair not established.
+
+**Open decision:** Accept the Cycle 9 interpretation and either (a) request a separately planned H14 observation-only Cycle 10, or (b) close the experimental mainline and move to paper synthesis. Neither path is authorized until the human chooses it.
+
 ---
 
 ## Human Decisions Log
@@ -1302,3 +1332,5 @@ Final evidence: `data/r2_sensitivity_rows.jsonl` (200 lines, SHA256 `335b99ade31
 - Superseded 2026-08-26: The unexecuted legacy binary audit is deferred by the RUF revision and supplies no authorization or result.
 - Cycle 9 RUF observation-calibration execution awaits explicit human approval of the revised definitions, numeric gates, frozen `-2*v_nat` operator, and retrospective claim boundary.
 - Corrected 2026-08-26: The legacy binary audit is not deferred; it is authorized only in its isolated parallel track. This does not authorize RUF execution, which continues to await explicit approval.
+- Resolved 2026-08-29: Human approved and Cycle 9 completed the isolated RUF observation-calibration execution. R0 and R2 passed, all five R1 observability/routing gates failed, and the sole final Boolean is No-Go.
+- Human decision required after Cycle 9 interpretation: authorize a separately planned observation-only H14 successor or close the experimental mainline for paper synthesis. No activation-gated repair, probe retuning, taxonomy rerun, or vector search is authorized.
