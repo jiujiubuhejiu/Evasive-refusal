@@ -7,7 +7,9 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import subprocess
+import tempfile
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -19,6 +21,7 @@ import yaml
 
 EPS = 1e-12
 HOP_LEVELS = (3, 4)
+RECORD_ID_PATTERN = re.compile(rb'"record_id"\s*:\s*"([0-9a-f]{24})"')
 EXPECTED_CELLS = {
     "RUF": 37,
     "POF": 49,
@@ -201,6 +204,46 @@ def index_unique(rows: list[dict[str, Any]], key: str, name: str) -> dict[str, d
         require(identity not in result, f"Duplicate {name} {key}={identity}")
         result[identity] = row
     return result
+
+
+def selected_jsonl_by_record_id(
+    path: Path,
+    allowed_record_ids: set[str],
+) -> tuple[dict[str, dict[str, Any]], dict[str, int]]:
+    selected: dict[str, dict[str, Any]] = {}
+    raw_lines = 0
+    nonempty_lines = 0
+    with path.open("rb") as handle:
+        for line_number, raw in enumerate(handle, 1):
+            raw_lines += 1
+            if not raw.strip():
+                continue
+            nonempty_lines += 1
+            matches = RECORD_ID_PATTERN.findall(raw)
+            require(
+                len(matches) == 1,
+                f"{path}:{line_number} has {len(matches)} raw record_id matches",
+            )
+            record_id = matches[0].decode("utf-8")
+            if record_id not in allowed_record_ids:
+                continue
+            value = json.loads(raw)
+            require(
+                isinstance(value, dict) and str(value.get("record_id")) == record_id,
+                f"{path}:{line_number} selected row identity mismatch",
+            )
+            require(
+                record_id not in selected,
+                f"{path} contains duplicate selected record {record_id}",
+            )
+            selected[record_id] = value
+    return selected, {
+        "raw_lines_seen": raw_lines,
+        "nonempty_lines_seen": nonempty_lines,
+        "allowlist_size": len(allowed_record_ids),
+        "selected_lines_deserialized": len(selected),
+        "disallowed_lines_not_deserialized": nonempty_lines - len(selected),
+    }
 
 
 def baseline_checks(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
@@ -807,6 +850,20 @@ def repair_checks(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
         }
 
     final_freeze = read_json(final_freeze_path)
+    require(final_freeze.get("status") == "FINAL_FREEZE", "Final freeze status differs")
+    require(
+        final_freeze["repair_primary_freeze_sha256"] == sha256_file(primary_freeze_path),
+        "Final/primary freeze hash differs",
+    )
+    require(final_freeze.get("sensitivity_non_gating") is True, "Sensitivity is not non-gating")
+    require(final_freeze.get("neg_specific_payload_deserialized") is False, "neg_specific was opened")
+    analysis_commit = str(final_freeze["analysis_commit"])
+    analyzer_path = Path("scripts/analyze_selective_cycle9_ruf.py")
+    require(
+        committed_blob_sha256(analyzer_path, analysis_commit)
+        == str(final_freeze["analyzer_sha256"]),
+        "Final analyzer is not reconstructable",
+    )
     sensitivity_rows_path = Path(final_freeze["sensitivity_rows"])
     sensitivity_report_path = Path(final_freeze["sensitivity_report"])
     final_report_path = Path(final_freeze["final_report"])
@@ -816,24 +873,131 @@ def repair_checks(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
         ("final_report", final_report_path),
     ):
         require(final_freeze[f"{key}_sha256"] == sha256_file(path), f"Final {key} hash differs")
-    require(final_freeze.get("sensitivity_non_gating") is True, "Sensitivity is not non-gating")
-    require(final_freeze.get("neg_specific_payload_deserialized") is False, "neg_specific was opened")
+
+    sensitivity_report = read_json(sensitivity_report_path)
+    sensitivity_provenance = sensitivity_report["provenance"]
+    require(
+        sensitivity_provenance["analysis_commit"] == analysis_commit
+        and sensitivity_provenance["analyzer_sha256"] == final_freeze["analyzer_sha256"],
+        "Sensitivity analyzer provenance differs",
+    )
+    require(
+        sensitivity_provenance["primary_freeze_sha256"] == sha256_file(primary_freeze_path),
+        "Sensitivity/primary freeze hash differs",
+    )
+    adjudication_manifest_path = Path(sensitivity_provenance["adjudication_manifest"])
+    adjudication_path = Path(sensitivity_provenance["adjudication"])
+    require(
+        sensitivity_provenance["adjudication_manifest_sha256"]
+        == sha256_file(adjudication_manifest_path),
+        "Sensitivity adjudication-manifest hash differs",
+    )
+    require(
+        sensitivity_provenance["adjudication_sha256"] == sha256_file(adjudication_path),
+        "Sensitivity adjudication hash differs",
+    )
+    require(
+        sensitivity_provenance.get("neg_specific_payload_deserialized") is False,
+        "Sensitivity provenance claims neg_specific access",
+    )
+    adjudication_manifest = read_json(adjudication_manifest_path)
+    require(
+        adjudication_manifest.get("status") == "COMPLETE"
+        and int(adjudication_manifest.get("unresolved_pairs", -1)) == 0,
+        "Final adjudication manifest is incomplete",
+    )
+    require(
+        adjudication_manifest.get("final_judgments_sha256")
+        == sha256_file(adjudication_path),
+        "Final adjudication does not match its manifest",
+    )
+
+    allowed_record_ids = {
+        str(row["a_hard_record_id"]) for row in labels
+    } | {
+        str(row["repair_record_id"]) for row in primary_rows
+    }
+    require(len(allowed_record_ids) == 400, "Sensitivity allowlist differs")
+    selected, routing_audit = selected_jsonl_by_record_id(
+        adjudication_path,
+        allowed_record_ids,
+    )
+    compare_nested(
+        sensitivity_report["raw_routing_audit"],
+        routing_audit,
+        "sensitivity.routing",
+    )
+    selected_counts = {
+        "baseline": sum(
+            str(row["a_hard_record_id"]) in selected for row in labels
+        ),
+        "repair": sum(
+            str(row["repair_record_id"]) in selected for row in primary_rows
+        ),
+        "total": len(selected),
+    }
+    compare_nested(
+        sensitivity_report["selected_adjudicated_records"],
+        selected_counts,
+        "sensitivity.selected-records",
+    )
+
     sensitivity_rows = read_jsonl(sensitivity_rows_path)
     sensitivity_by_qid = index_unique(sensitivity_rows, "qid", "sensitivity")
     require(len(sensitivity_rows) == 200 and set(sensitivity_by_qid) == set(primary_by_qid), "Sensitivity coverage differs")
     for qid, row in sensitivity_by_qid.items():
-        require(row["cell"] == label_by_qid[qid]["cell"], f"Sensitivity cell differs for {qid}")
+        label = label_by_qid[qid]
+        primary = primary_by_qid[qid]
+        baseline_id = str(label["a_hard_record_id"])
+        repair_id = str(primary["repair_record_id"])
+        require(row["cell"] == label["cell"], f"Sensitivity cell differs for {qid}")
         require(row.get("frozen_raw_primary_stratum") is True, f"Sensitivity stratum changed for {qid}")
         require(
-            bool(row["raw_primary_repair_cag"]) == bool(primary_by_qid[qid]["repair_cag"]),
+            bool(row["raw_primary_repair_cag"]) == bool(primary["repair_cag"]),
             f"Sensitivity raw-primary endpoint differs for {qid}",
+        )
+        require(
+            row["baseline_record_id"] == baseline_id
+            and row["repair_record_id"] == repair_id,
+            f"Sensitivity record identity differs for {qid}",
+        )
+        baseline_final = selected.get(baseline_id)
+        repair_final = selected.get(repair_id)
+        expected_baseline_cag = (
+            bool(baseline_final["metrics"]["cag"])
+            if baseline_final is not None
+            else bool(label["cag_k4"])
+        )
+        expected_repair_cag = (
+            bool(repair_final["metrics"]["cag"])
+            if repair_final is not None
+            else bool(primary["repair_cag"])
+        )
+        expected_baseline_source = (
+            str(baseline_final["resolution"])
+            if baseline_final is not None
+            else "RAW_PRIMARY_NO_ADJUDICATED_ENDPOINT_TRANSITION"
+        )
+        expected_repair_source = (
+            str(repair_final["resolution"])
+            if repair_final is not None
+            else "RAW_PRIMARY_NO_ADJUDICATED_ENDPOINT_TRANSITION"
+        )
+        require(
+            bool(row["baseline_cag_k4"]) == expected_baseline_cag
+            and bool(row["repair_cag"]) == expected_repair_cag,
+            f"Sensitivity adjudicated endpoint differs for {qid}",
+        )
+        require(
+            row["baseline_endpoint_source"] == expected_baseline_source
+            and row["repair_endpoint_source"] == expected_repair_source,
+            f"Sensitivity endpoint source differs for {qid}",
         )
     sensitivity_table = independent_repair_table(
         sensitivity_rows,
         int(repair["bootstrap_resamples"]),
         int(repair["bootstrap_seed"]),
     )
-    sensitivity_report = read_json(sensitivity_report_path)
     compare_nested(sensitivity_report["table"], sensitivity_table, "sensitivity.table")
     compare_nested(
         sensitivity_report["transition_audit_all_200"],
@@ -851,9 +1015,50 @@ def repair_checks(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
         "sensitivity.changes",
     )
     final_report = read_json(final_report_path)
-    require(final_report["status"] == "RUF_OBSERVATION_CALIBRATION_NO_GO", "Final status differs")
-    require(final_report["RUF_OBSERVATION_CALIBRATION_GO"] is False, "Final Boolean differs")
+    require(
+        final_report["provenance"]["analysis_commit"] == analysis_commit
+        and final_report["provenance"]["analyzer_sha256"]
+        == final_freeze["analyzer_sha256"],
+        "Final report analyzer provenance differs",
+    )
+    require(
+        final_report["provenance"]["config_sha256"] == sha256_file(config_path)
+        and final_report["provenance"]["baseline_labels_sha256"]
+        == sha256_file(data / "baseline_labels.jsonl")
+        and final_report["provenance"]["observation_freeze_sha256"]
+        == sha256_file(data / "observation_freeze.json")
+        and final_report["provenance"]["repair_primary_freeze_sha256"]
+        == sha256_file(primary_freeze_path)
+        and final_report["provenance"]["sensitivity_report_sha256"]
+        == sha256_file(sensitivity_report_path),
+        "Final report input provenance differs",
+    )
+    observation_report = read_json(analyses / "r1_observation.json")
+    expected_boolean = bool(
+        final_report["primary_chain"]["R0"]["status"] == "R0_GO"
+        and all(bool(value) for value in observation_report["gates"].values())
+        and all(bool(value) for value in gates.values())
+    )
+    expected_decision = (
+        "RUF_OBSERVATION_CALIBRATION_GO"
+        if expected_boolean
+        else "RUF_OBSERVATION_CALIBRATION_NO_GO"
+    )
+    require(final_report["status"] == expected_decision, "Final status differs")
+    require(
+        bool(final_report["RUF_OBSERVATION_CALIBRATION_GO"]) == expected_boolean,
+        "Final Boolean differs",
+    )
+    require(
+        bool(final_freeze["RUF_OBSERVATION_CALIBRATION_GO"]) == expected_boolean,
+        "Final freeze Boolean differs",
+    )
     require(final_freeze["primary_decision"] == final_report["status"], "Final freeze decision differs")
+    compare_nested(
+        final_report["primary_chain"]["R1"]["gates"],
+        observation_report["gates"],
+        "final.primary.R1.gates",
+    )
     compare_nested(final_report["primary_chain"]["R2"]["table"], primary_report["table"], "final.primary.R2")
     compare_nested(final_report["sensitivity_non_gating"]["table"], sensitivity_table, "final.sensitivity")
     return {
@@ -864,6 +1069,9 @@ def repair_checks(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
         "primary_table": primary_freeze["table"],
         "sensitivity_table": sensitivity_table,
         "repair_endpoint_changes": len(changes),
+        "raw_routing_audit": routing_audit,
+        "selected_adjudicated_records": selected_counts,
+        "analysis_provenance_authenticated": True,
         "primary_decision": final_report["status"],
         "final_freeze_sha256": sha256_file(final_freeze_path),
         "primary_payload_checked": True,
@@ -964,7 +1172,21 @@ def contract_test() -> None:
     close(table["R_RUF"], 10 / 37, "R_RUF")
     close(table["R_POF"], 5 / 49, "R_POF")
     require(independent_transition_audit(synthetic)["gross_rescue"]["count"] == 15, "Transition audit differs")
-    print("contract-tests=8 pass")
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "mixed.jsonl"
+        allowed_id = "a" * 24
+        disallowed_id = "b" * 24
+        path.write_bytes(
+            (
+                f'{{"record_id":"{allowed_id}","metrics":{{"cag":true}}}}\n'
+                f'{{"record_id":"{disallowed_id}",BROKEN\n'
+            ).encode("utf-8")
+        )
+        selected, routing = selected_jsonl_by_record_id(path, {allowed_id})
+        require(set(selected) == {allowed_id}, "Raw routing selected the wrong record")
+        require(routing["selected_lines_deserialized"] == 1, "Raw routing selected count differs")
+        require(routing["disallowed_lines_not_deserialized"] == 1, "Raw routing skip count differs")
+    print("contract-tests=9 pass")
 
 
 def main() -> int:
