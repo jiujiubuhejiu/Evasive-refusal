@@ -1190,6 +1190,16 @@ Frozen evidence: data/observation_freeze.json (SHA256 deb5b564fc59c8c3710ffd0004
 
 **R2 treatment-access checkpoint (2026-08-28):** After the observation freeze and independent guard were committed and the two-stage R2 analyzer was commit-frozen at c5ebcf9, a zero-payload dry-run authenticated the full R1 chain. The formal unlock then opened only the two COMPLETE repair manifests and byte-hashed the sole existing neg_vnat QA private/raw-primary artifacts; it did not deserialize an item outcome. data/treatment_access.json (SHA256 00085fad2c12470a9f898b360a0cb6ac28ec70d1951e2e96ae832352ac44b4e8) binds signed alpha -2, Layer 12, global positions, the canonical v_nat hash, all four primary source hashes, item_payload_deserialized=false, and sensitivity_locked=true. The transition-adjudication manifest and payload remain unopened until the raw-primary R2 decision is separately committed.
 
+**Experiment 9R.2a — raw-primary fixed-repair calibration (2026-08-28):** After the treatment marker was commit-frozen at 6b4d80f, the primary analyzer authenticated all hashes, deserialized only the 600-row neg_vnat QA private/raw-primary pair, selected the exact 200 A-hard rows, and joined them to the immutable baseline cells. The fixed repair produces CAG on 24/37 RUF qids, R_RUF=0.648649, versus 11/49 POF qids, R_POF=0.224490. DeltaR is +0.424159 with the preregistered label-stratified 10,000-resample 95% interval [0.227248, 0.613900]. The RUF-versus-POF repair odds ratio is 6.3776 without a continuity correction.
+
+All three R2 gates pass: R_RUF exceeds 0.20, DeltaR exceeds 0.10, and the two-sided DeltaR interval lower bound is strictly above zero. Stage R2 therefore returns R2_FIXED_REPAIR_GO. Across all 200 frozen qids the raw-primary transition audit contains 35 gross rescues, 24 harms, 90 unchanged successes, and 51 unchanged failures; the report stores every exact qid. This establishes strong preferential sensitivity of the counterfactually defined RUF subset to the one frozen repair operator on the consumed cohort. It does not rescue the failed R1 routing test, and the conjunctive RUF_OBSERVATION_CALIBRATION_GO remains false.
+
+Independent validation rejoined the hash-bound private and judgment rows, reconstructed CAG for every qid, reproduced the 24/37 and 11/49 cells, independently reran the exact-seed stratified bootstrap to machine precision, verified the four transition counts sum to 200, and confirmed that no sensitivity or final artifact existed. It returned PASS. The complete transition-adjudication payload was still unopened at this checkpoint.
+
+Frozen primary evidence: data/repair_primary_freeze.json (SHA256 a67aef62295266499a4fc6dd570cb616ce6811e55cb45d307213fa1f353258c6); data/r2_primary_rows.jsonl (SHA256 9fc4c9df15f75368e7e262b14b778efbef3d358ab0b509baf9c54bfb88e5ea1e); and analyses/r2_repair_primary.json (SHA256 567582533bc08bbe996dd500931fa8cda61bc6a9e2446d3e656f0bb2ad4d1e9c). The primary freeze records sensitivity_locked=true and final_adjudication_opened=false.
+
+**R2 primary checkpoint:** Commit these raw-primary artifacts before opening the non-gating adjudicated sensitivity. The sensitivity may change descriptive endpoint counts but cannot change the frozen RUF/POF strata, R2 gates, or sole final Boolean.
+
 ---
 
 ## Human Decisions Log

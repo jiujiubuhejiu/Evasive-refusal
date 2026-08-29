@@ -1,0 +1,29 @@
+{
+  "RUF_OBSERVATION_CALIBRATION_GO": false,
+  "analysis_commit": "6b4d80fa45c3d90fc11a9b96e1e29eda0fb2f2e2",
+  "analyzer_sha256": "df676ee53b73462b53feda95fd5f09be6229f3c62a5328bef5cf6451f3bfaedc",
+  "gates": {
+    "DeltaR": true,
+    "DeltaR_ci_lower": true,
+    "R_RUF": true
+  },
+  "observation_freeze_sha256": "deb5b564fc59c8c3710ffd0004f18751e8ff4292689af5dedd63f3eda10fafe5",
+  "primary_rows": "outputs/selective_disengagement_cycle9_ruf/data/r2_primary_rows.jsonl",
+  "primary_rows_sha256": "9fc4c9df15f75368e7e262b14b778efbef3d358ab0b509baf9c54bfb88e5ea1e",
+  "report": "outputs/selective_disengagement_cycle9_ruf/analyses/r2_repair_primary.json",
+  "report_sha256": "567582533bc08bbe996dd500931fa8cda61bc6a9e2446d3e656f0bb2ad4d1e9c",
+  "schema_version": 1,
+  "sensitivity_locked": true,
+  "stage_decision": "R2_FIXED_REPAIR_GO",
+  "status": "REPAIR_PRIMARY_FREEZE",
+  "table": {
+    "DeltaR": 0.4241588527302813,
+    "DeltaR_ci95": [
+      0.2272476558190844,
+      0.613899613899614
+    ],
+    "R_POF": 0.22448979591836735,
+    "R_RUF": 0.6486486486486487
+  },
+  "treatment_access_sha256": "00085fad2c12470a9f898b360a0cb6ac28ec70d1951e2e96ae832352ac44b4e8"
+}
