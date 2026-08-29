@@ -128,6 +128,8 @@ def authenticate_observation_freeze(
     }
     for path in paths.values():
         assert_committed_clean(path)
+    if sha256_file(paths["config"]) != str(freeze["config_sha256"]):
+        raise ValueError("Observation/config hash mismatch")
     for key in ("model_bundle", "oof_scores", "control_scores", "report"):
         if sha256_file(paths[key]) != freeze[f"{key}_sha256"]:
             raise ValueError(f"Observation freeze no longer authenticates {key}")
@@ -203,6 +205,8 @@ def open_repair_access(
         "observation_freeze_sha256": sha256_file(authenticated["paths"]["freeze"]),
         "observation_stage_decision": authenticated["freeze"]["stage_decision"],
         "frozen_threshold": authenticated["freeze"]["threshold"],
+        "config": str(config_path),
+        "config_sha256": sha256_file(config_path),
         "repair": {
             "arm": "neg_vnat",
             "signed_alpha": -2.0,
@@ -1067,6 +1071,18 @@ def authenticate_treatment_access(
         observation["paths"]["freeze"]
     ):
         raise ValueError("Treatment/observation freeze hash mismatch")
+    if marker.get("config") is not None and marker.get("config") != str(config_path):
+        raise ValueError("Treatment/config path mismatch")
+    marker_config_sha256 = marker.get("config_sha256")
+    if marker_config_sha256 is None:
+        marker_config_sha256 = committed_blob_sha256(
+            config_path,
+            str(marker["analyzer_commit"]),
+        )
+    if marker_config_sha256 != str(observation["freeze"]["config_sha256"]):
+        raise ValueError("Treatment/config history differs from observation freeze")
+    if marker_config_sha256 != sha256_file(config_path):
+        raise ValueError("Treatment/config hash mismatch")
     assert_committed_clean(marker_path)
     historical_analyzer = committed_blob_sha256(
         Path(__file__),
