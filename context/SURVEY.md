@@ -1,6 +1,6 @@
 # Llama-3.1-8B-Instruct Layer-12 SAE Diagnosis
 
-Last updated: 2026-08-26
+Last updated: 2026-08-29
 
 ## Scope
 
@@ -391,3 +391,68 @@ defined, pre-generation-observable repair target in this consumed cohort. It
 would not show that the readout is causal, that `v_nat` is direction-specific,
 or that activation-gated repair preserves warranted abstention in fresh
 behavior; that requires a later sealed intervention experiment.
+
+## Question-conditioned hidden-answer availability
+
+### Local motivation and corrected target
+
+Cycle 9 establishes two facts that must be kept separate [L8]. First, RUF is
+preferentially repairable by the frozen global `-2*v_nat` operator: 24/37 RUF
+versus 11/49 POF qids reach CAG. Second, neither the frozen Layer-12
+last-prompt probe nor scalar v_nat projection identifies RUF: their AUROCs are
+0.5058 and 0.406, and U/H routing false triggers are unacceptable. The next
+mechanism question is therefore not whether a generic SER score predicts RUF,
+but whether the particular gold bridge/final entity remains available in a
+question-conditioned representation when the surface answer fails.
+
+GRACE independently motivates looking at evidence handling: Section 4.2
+reports that at least 97% of errors in its MuSiQue/2WikiMHQA traces involve
+evidence mishandling [A20]. This is a cross-model, step-level taxonomy result,
+not a diagnosis of the local Llama cohort. Its four Grounding categories are
+groundedness violation, contradiction, confusion, and evidence neglect; the
+paper does not validate a retrieval/bridge/integration three-way decomposition
+or imply that evidence was already internally processed correctly.
+
+### Methods landscape
+
+| Method | Paper(s) | Core idea | Strength for H14 | Limitation for H14 |
+|---|---|---|---|---|
+| Shortcut-controlled latent composition | Yang et al. [A21] | Remove head-answer co-occurrence, frequency, and partial-match shortcuts before assessing latent multi-hop composition. | Directly motivates controls for recently read entity strings and question-independent context memory. | Uses parametric factual relations rather than passage-grounded MuSiQue prompts. |
+| Layerwise entity inspection and back-patching | Biran et al. [A22] | Decode bridge entities across layers and patch later representations back to earlier computation. | Shows that bridge and final resolution occur at different depths and that incorrect cases can resolve stages later. | Does not supply a universal layer; its Wikidata-style two-hop queries differ from 3/4-hop evidence contexts. |
+| Tuned Lens | Belrose et al. [A23] | Train one affine translator per layer to align intermediate states with the model's final vocabulary distribution. | Reduces intermediate-layer drift/bias relative to raw logit lens and permits cheap, frozen candidate ranking. | It estimates latent next-token predictions, not general concept presence or multi-token sequence probability. |
+| Patchscopes | Ghandeharioun et al. [A24] | Patch a source representation into a fixed target prompt/model to elicit or score its encoded content. | More expressive for entity interpretation and supports sequence-level checks when vocabulary projection fails. | Target prompt, patch site, and scoring rule add degrees of freedom and must be frozen before target outcomes. |
+
+An exact-model public Tuned Lens now exists [A25], but its empty model card
+does not expose training data, optimization, or validation. It can reduce
+implementation risk and provide an external-control trajectory after hash and
+unembedding compatibility checks. It should not replace a one-run,
+generic-corpus primary lens whose data, objective, precision, and checkpoint
+selection are locally frozen before target scoring.
+
+### Design synthesis and failure boundaries
+
+1. A six-layer scan cannot be compared with `1/n_cand` or followed by an
+   uncorrected best-layer report. Predeclare the layer family and use a joint
+   max-statistic/simultaneous-confidence procedure; logit lens may diagnose the
+   pipeline but may not choose the reported layer.
+2. A genuinely question-conditioned null keeps each context and candidate pool
+   fixed while replacing only the question with a length/hop-matched deranged
+   question. This requires additional deterministic forwards; relabeling
+   candidates on the original state controls chance but does not test question
+   conditioning.
+3. The primary tuned-lens endpoint must be restricted to uniformly tokenized
+   single-token candidate surfaces. Multi-token entities require a frozen
+   sequence-scoring Patchscope or another autoregressive readout and cannot be
+   approximated by summing ranks from one residual vector.
+4. Candidate eligibility and NER/type errors can differ between RUF and POF.
+   Freeze construction before state scoring, report attrition by all four
+   Cycle 9 cells, and fail as infeasible rather than interpret a severely
+   depleted single-token cohort as an H14 rejection.
+5. RUF and POF differ in demonstrated `k=0` ability by definition. A higher
+   RUF hidden score is an association compatible with withholding, but it can
+   also reflect intrinsic item difficulty or lexical composition. The paired
+   RUF `k=0` to `k=4` retention diagnostic helps characterize this confound but
+   does not eliminate it.
+6. A positive decodability result is readout evidence, not causal mediation.
+   Showing that `-v_nat` acts through that information would require a later
+   activation-patching/ablation experiment on a separately approved design.

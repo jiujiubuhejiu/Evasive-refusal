@@ -99,9 +99,9 @@
 \vspace{0.5em}
 
 \section*{Status: \statusbadge{WAITING_HUMAN}}
-\noindent Phase: \statusbadge{INTERPRET}
+\noindent Phase: \statusbadge{PLAN}
 
-\noindent Cycle: \textbf{9}
+\noindent Cycle: \textbf{10}
 
 
 \section*{Research Goal}
@@ -157,6 +157,8 @@ Cycle 8 S1 and legacy natural-label audit & local deterministic audit & The five
 Cycle 7 matched load/repair cohort & local preregistered result & The frozen causal cohort contains 200 identity-disjoint qids with baseline A-clean (\texttt{k=0}), baseline A-hard (\texttt{k=4} real distractors), and fixed global \texttt{-2*v\_nat} A-hard outputs under complete endpoint adjudication. Its aggregate repair effect is known, but no item-level RUF partition or RUF-conditioned repair analysis has been opened. & yes \\
 context/SOURCES.md A15-A19 & primary-paper index & Prompt-final correctness, query-risk, semantic-uncertainty, and latent-world-state probing provide methodological precedent; the robustness audit requires frozen extraction choices and explicit nuisance controls. None validates RUF on MuSiQue. & yes \\
 context/SURVEY.md Recoverable Under-Compute Failure observation calibration & literature/local synthesis & Defines RUF and persistent observed failure, separates pre-generation from early-online observation ports, and recommends a reuse-only leakage-controlled calibration before any new vector or activation-gated intervention. & yes \\
+context/SOURCES.md A20-A25 & primary-paper/artifact index & GRACE verifies an evidence-grounding-heavy error track for MuSiQue/2WikiMHQA; Yang et al., Hopping Too Late, Tuned Lens, and Patchscopes motivate shortcut controls, layer-family correction, calibrated vocabulary readout, and sequence-level validation. An exact-model public Tuned Lens exists but lacks training provenance, so it is an external control rather than the primary readout. & yes \\
+context/SURVEY.md Question-conditioned hidden-answer availability & literature/local synthesis & Converts Cycle 9's preferential-repair/non-routability result into an observation-only test with a same-context question-shuffle null, joint layer/target multiplicity control, single-token scope, coverage guards, and explicit RUF/POF difficulty and causal-mediation boundaries. & yes \\
 \bottomrule
 \end{longtable}
 
@@ -181,7 +183,7 @@ H10 & A dense, input-independent Layer-12 global intervention learned over the f
 H11 & Among baseline-incorrect answerable hard outputs, \texttt{D = A-REF union A-STOP} is a reproducible failure subtype that is preferentially converted by frozen negative-v_nat steering into \texttt{A-CAG}, rather than \texttt{A-UG}, relative to \texttt{E = A-ENGAGED-ERR}. & not supported under the tested operationalization; causal clause untested & The S1 construct gate failed: pooled D/E agreement was 0.308824 and Cycle 7 agreement was 0.333333, with only 18 primary D and one primary E in Cycle 7. Ordered early stop left S2/S3 unopened. \\
 H12 & The original Qwen SER/DILIGENT labels on the frozen 200 natural outputs are reproducible by Mistral under the exact legacy binary rubric without single-class collapse. & rejected for cross-judge replication & On the same 200 outputs, Mistral collapsed to 4 LAZY/196 DILIGENT versus Qwen's 65/135; raw agreement was 0.685 and Cohen's kappa 0.0512. The frozen legacy conjunction failed. \\
 H13 & Real distractor load induces a counterfactually defined RUF subset that is detectable from the Layer-12 final-prompt state before generation and is preferentially repaired by the frozen \texttt{-2*v\_nat} operator relative to persistent observed failures, while a frozen detector rarely triggers on U-REF/H-REF controls. & conjunction not supported; repair subclaim confirmed, tested routing subclaim rejected & Cycle 9 found 37 RUF and 49 POF qids. Fixed repair reached CAG on 24/37 versus 11/49 (DeltaR 0.4242, 95\% CI [0.2272,0.6139]), but M1 AUROC was 0.5058 and U/H false-trigger rates were 68.3\%/100\%; all five R1 gates failed and the final Boolean was No-Go. \\
-H14 & In baseline A-hard surface failures, gold bridge entities and/or final answers remain question-conditionally decodable from hidden states above matched context/question-permutation nulls, and this hidden availability predicts frozen negative-v\_nat rescue. & proposed; awaiting Cycle 10 plan and human approval & Cycle 9 establishes preferential repair without a usable Layer-12 last-token router. H14 would use MuSiQue ground truth, full-layer deterministic forward states, held-out layer selection or max-statistic correction, multi-token sequence scoring, and Patchscope validation to test hidden-answer availability without behavioral judge labels. \\
+H14 & In baseline A-hard surface failures, a gold bridge entity and/or final answer remains question-conditionally decodable from the last-prompt hidden state above a same-context question-shuffle null, and the same target/layer signal is stronger in RUF than POF. & planned; Cycle 10 execution awaiting human approval & Cycle 9 establishes preferential repair without a usable Layer-12 last-token router. The Cycle 10 plan uses MuSiQue ground truth, deterministic full-layer states, joint max-statistic correction over frozen layer/target families, single-token tuned-lens scoring, and Patchscope sequence validation; rescued versus non-rescued RUF is descriptive and cannot determine H14\_GO. \\
 \bottomrule
 \end{longtable}
 
@@ -1963,6 +1965,113 @@ Selective repair is therefore not established. The fixed global operator is pref
 \noindent \textbf{Open decision:} Accept the Cycle 9 interpretation and either (a) request a separately planned H14 observation-only Cycle 10, or (b) close the experimental mainline and move to paper synthesis. Neither path is authorized until the human chooses it.
 
 
+\newpage
+\section{Cycle 10}
+
+\subsection*{PLAN \statusbadge{PLAN}}
+
+\noindent \textbf{Proposed by:} human-refined-by-AI
+
+
+\noindent \textbf{Effort level:} medium
+
+
+\noindent \textbf{Proposed:} Test revised H14 with one reuse-only, question-conditioned decodability experiment on the frozen Cycle 7 matched MuSiQue cohort, stratified by the already frozen Cycle 9 cells RUF=37, POF=49, ROBUST\_CAG=90, and LOAD\_ASSISTED=24. The experiment asks whether a gold bridge entity and/or final answer remains decodable from an unsteered last-prompt hidden state in baseline A-hard failures above a same-context, mismatched-question null, and whether the same target-family/layer signal is stronger in RUF than POF. It performs no new subject-model sampling, behavioral judging, vector construction, steering, probe retuning, or activation-gated intervention. Because the rescued-versus-non-rescued comparison is now explicitly non-gating, H14 is correspondingly narrowed: repair-item prediction is not part of H14\_GO.
+
+
+\noindent \textbf{Confirmed data status and reuse boundary:} outputs/baseline\_natural\_resid.pt contains all 32 last-prompt layers for 200 Cycle 1 examples with shape [32,200,4096]. It may be used only for implementation sanity checks and cannot choose layers, thresholds, candidates, or target families. Cycle 6/7 and Cycle 9 RUF caches contain only Layer 12, while Cycle 5 has no reusable residual tensor. The 200 Cycle 7 qids therefore require deterministic full-layer prompt forwards for both A-clean k=0 and A-hard k=4. No response token is sampled or teacher-forced. The MuSiQue join must select answerable=true before joining qid because answerable and unanswerable twins can share an id. question\_decomposition supplies supporting titles, intermediate answers for all non-final hops, and the final gold answer. Cycle 5's 27 errors remain outside Cycle 10 and are reserved for a separately planned independent replication; they are never pooled with the 86 Cycle 7 A-hard errors.
+
+
+\textbf{Stage 0 — immutable source, ground-truth, candidate, and access freeze.} Hash-bind the Cycle 7 baseline generation and raw-primary judgment sources, the Cycle 9 R0 baseline-label/fold freeze, the canonical v\_nat artifact, the exact Llama/tokenizer/prompt builder, and the answerable MuSiQue snapshot. Join exactly 200 qids to bridge entities, final answers, and supporting titles. Construct each target's candidate pool once from that qid's rendered A-hard context: one canonical gold surface plus 2–7 same-type distractor surfaces, giving 3–8 candidates. Reuse that identical frozen pool when scoring the paired k=0 and k=4 states, so Stage 3 retention cannot change merely because the denominator/candidate set changed. Freeze a version-pinned NER plus DATE/NUMBER/OTHER fallback, alias normalization, leading-space tokenization, exact occurrence count, token length, candidate count, and distance from the final prompt token. Choose one canonical surface for every entity by the same deterministic frequency-then-lexicographic rule; exact score ties count as non-decodable.
+
+
+Primary eligibility requires a canonical gold surface and every compared candidate to be one token under the frozen response-context tokenization. Candidate construction and the 5\% audit sample must be commit-frozen without reading Cycle 9 cell identities. The guarded coverage step may then read only the frozen R0 cell file to report attrition by target family, hop, and all four cells before any hidden-state score is computed. A target family is eligible for the primary H14 decision only if it retains at least 50 pooled A-hard-incorrect qids, including at least 20 RUF and 20 POF qids, with at least three candidates per target. If neither bridge nor final-answer family meets this prerequisite, return H14\_NOT\_EVALUATED\_INSUFFICIENT\_SINGLE\_TOKEN\_COVERAGE rather than H14\_NO\_GO. Freeze a blinded, hash-ranked 5\% candidate audit before scoring; if more than 10\% of audited candidate surfaces have a wrong entity boundary/type or gold identity, stop for human review and do not repair rules after hidden scores are visible. No item-level negative-v\_nat repair record may be read.
+
+
+\textbf{Stage 1 — measurement calibration, fixed layer family, and deterministic extraction.} Train the primary affine Tuned Lens translators only for the preregistered layers \{8,12,16,20,24,28\} with the pinned AlignmentResearch tuned-lens v0.2.0 implementation and its standard KL-to-final-output objective. Use exactly 5,000,000 non-padding model tokens from a hash-ranked Pile validation split for one training pass and 500,000 disjoint tokens from the Pile test split for validation, seed 20260829, float32 translators, the frozen bf16 subject model, no hyperparameter sweep, no early-stop checkpoint selection, and the final checkpoint only. The resolved package defaults, corpus files/hashes, document ranking, optimizer fields, token counts, model revision, and unembedding hash must be written to the config and commit-frozen before any Cycle 7 target state is scored; neither corpus may contain a Cycle 1/7 MuSiQue qid or target prompt.
+
+
+An exact-model public Tuned Lens exists at the pinned kdhole/Llama-3.1-8B-Instruct-tuned-lens commit 86447a2 [A25]. After checking its config, tensor shapes, and local unembedding hash, evaluate it on the same generic validation slice as a non-gating external control. Its undocumented training provenance prevents it from replacing, selecting, or revising the locally trained primary lens. Before target scoring, require every primary translator to be finite and to reduce held-out next-token cross-entropy relative to the raw logit lens at its layer. Failure is a measurement-calibration No-Go and does not count as evidence against H14. Raw logit-lens and public-lens outputs are diagnostic only and cannot select, exclude, or rank primary layers.
+
+
+There is no data-dependent final-layer selection. All six layers remain in the primary family and are protected by one joint max-statistic procedure in Stage 4. Extract all 32 last-prompt residual states once for the 400 original prompts, but allow the primary scorer to read only the six preregistered layers. Build five deterministic deranged-question controls per qid and condition: retain the exact context, paragraph order, candidate pool, and gold target, replace only the question with a different qid's same-hop question matched on token-length bin, and forbid shared gold aliases or obvious entity overlap. Extract their last-prompt states without sampling. This makes the forward inventory 400 original prompts plus 2,000 matched-question-null prompts, not only 400. All qid-condition-question mappings and hashes are frozen before any RUF/POF score is computed.
+
+
+\textbf{Stage 2 — frozen decodability rule and sole null.} For target family T in \{final, bridge\}, layer L in \{8,12,16,20,24,28\}, condition c, and qid q, apply the frozen Tuned Lens and define an eligible target as decodable only when its canonical token has strictly greater score than every candidate token. For final answers, the qid score is this binary value. For bridge entities, first average the eligible bridge-target indicators within qid so every qid retains equal weight. R\_hidden is then the mean qid score, never an entity-count-weighted mean.
+
+
+The sole primary zero hypothesis is the same-context question-shuffle null: for each original qid/condition, average the qid score over its five frozen mismatched-question states while keeping the original context, gold entity, and candidate pool fixed. This directly controls candidate count and context-memory/recency; no 1/n\_cand comparison may pass or fail H14. The paired randomization sign-flips each qid's difference between the original score and the mean of its five mismatches, using a max-T statistic over all six layers and both target families. Candidate-identity shuffling may be reported only as a technical sensitivity and cannot replace the question-conditioned null.
+
+
+The scorer must be structurally unable to read Cycle 9 cell labels and must commit-freeze the complete per-qid score table and all original/null states before the analysis code joins those scores to the already frozen R0 labels. Separately freeze 24 multi-token error qids, hash-ranked and balanced 12 RUF/12 POF where available, before any score is visible. For this fixed sample, run candidate-sequence Patchscope scoring at all six layers under one predeclared target prompt and teacher-forced sequence likelihood, with no free-form sampling. This is an exploratory measurement check, not a primary endpoint. A sign reversal against the tuned-lens RUF/POF or original/null contrast must be reported as MEASUREMENT\_DISAGREEMENT even if H14\_GO is mechanically true.
+
+
+\textbf{Stage 3 — Tier 1 paired RUF retention diagnostic, run first and non-gating.} After the Stage 2 score freeze, open only baseline RUF identities and compare R\_hidden(RUF,k=0) with R\_hidden(RUF,k=4) at every preregistered target/layer cell. Report qid-cluster bootstrap intervals and the retention ratio
+
+
+(R\_hidden(RUF,k4) - R\_null(RUF,k4)) / (R\_hidden(RUF,k0) - R\_null(RUF,k0)).
+
+
+If the denominator is non-positive, report the ratio as undefined rather than clipping it. This diagnostic is mandatory but non-gating because no prior work calibrates a defensible numeric cutoff. A strong collapse toward zero, an undefined ratio, or failure to decode the k=0 positive condition is a mandatory caution flag; it cannot be hidden by a later Stage 4 pass and does not itself stop the ordered pipeline.
+
+
+\textbf{Stage 4 — Tier 1 co-primary baseline-only gates.} Only after Stage 3 is commit-frozen, open the POF identities and pooled A-hard-incorrect membership. With seed 20260829, use 10,000 qid-cluster bootstrap resamples, stratified by RUF/POF and preserving each qid's complete bridge/final/layer vector, to construct one studentized max-T family over all 24 inferential contrasts (12 original-minus-question-null contrasts and 12 RUF-minus-POF contrasts). Use 10,000 paired qid sign-flips for the Gate 4a question-null randomization p-values. Do not permute RUF/POF labels: those classes are definitionally non-exchangeable because only RUF demonstrates k=0 capability. For each target/layer cell define:
+
+
+\begin{itemize}[nosep]
+  \item Gate 4a: pooled baseline A-hard-incorrect R\_hidden is at least 0.30, exceeds its matched question-shuffle null by at least 0.15, and the simultaneous 95\% lower bound for that excess is strictly above zero. The predicted 0.30–0.55 range is not an upper acceptance limit; a value above 0.55 cannot fail an otherwise valid gate.
+  \item Gate 4b: R\_hidden(RUF,k=4) minus R\_hidden(POF,k=4) has a simultaneous 95\% lower bound strictly above zero.
+\end{itemize}
+
+The sole primary metric is the Boolean H14\_GO. It is true only if at least one same target-family/layer cell passes both Gate 4a and Gate 4b under the joint 24-contrast correction. Passing 4a with final answers at one layer and 4b with bridge entities or another layer is insufficient. Report bridge and final components separately, including every simultaneous interval and max-T-adjusted one-sided p-value. Report, without gating, a nuisance-standardized RUF/POF sensitivity controlling for hop, candidate count, canonical-token frequency, and position; the raw co-primary association cannot remove the intrinsic difficulty difference built into RUF versus POF.
+
+
+\textbf{Stage 5 — Tier 2 repair-outcome opening, descriptive only.} Only after Stages 0–4, H14\_GO, and their complete score tables are commit-frozen may the analyzer deserialize the existing Cycle 7 -2*v\_nat item-level outcomes for the 37 RUF qids. Report the same frozen hidden score for rescued RUF (known aggregate n=24) versus non-rescued RUF (n=13), with a qid-bootstrap interval and exact qids for audit. This comparison has no threshold, cannot revise any lens, candidate, layer, target family, null, eligibility decision, or H14\_GO, and cannot be presented as confirmatory mediation evidence. Because aggregate repair counts and asymmetry are already public in Cycle 9, the file lock prevents analysis-driven tuning but is not described as analyst blinding.
+
+
+\noindent \textbf{Interpretation boundaries:} Cycle 9 already shows that generic v\_nat load shifts are similar across RUF/POF/ROBUST\_CAG/LOAD\_ASSISTED (0.109/0.106/0.085/0.097) and that scalar v\_nat projection does not separate RUF from POF (AUROC 0.406 with a confidence interval crossing 0.5). H14 therefore neither requires nor predicts correlation between R\_hidden and v\_nat/v\_specific projection. A clean hidden-score separation alongside a null v\_nat correlation is a dissociation, not a contradiction.
+
+
+RUF and POF also differ by definition in demonstrated k=0 capability. Gate 4b is therefore an association compatible with withholding, not proof that withholding rather than item difficulty caused the difference; Stage 3's within-RUF retention improves interpretation but does not remove this confound. Tuned Lens measures a calibrated latent next-token distribution, not arbitrary concept presence, and the single-token restriction defines the primary claim. A full pass supports question-conditioned hidden chain/answer availability concentrated in a preferentially repairable phenotype. It does not show that -v\_nat causally exposes that signal, produce a safe pre-generation router, validate retrieval/bridge/integration subtypes, or constitute fresh causal confirmation. Those require later, separately approved activation-patching/ablation and fresh-cohort studies.
+
+
+\noindent \textbf{Grounded in:} Cycle 9 R0/R1/R2 in outputs/selective\_disengagement\_cycle9\_ruf/analyses/r0\_baseline\_freeze.json, r1\_observation.json, and r2\_repair\_primary.json [L8]; outputs/NATURAL\_SER\_RESEARCH\_MAINLINE.md Section 6.3; GRACE v2 Section 4.2 [A20], which verifies the 98\%/97\% two-track separation but not a three-way evidence-processing taxonomy; Yang et al. [A21] on co-occurrence/frequency shortcuts; Hopping Too Late [A22] on layer-dependent bridge/final resolution and later stages in incorrect cases; Tuned Lens [A23] on affine vocabulary readout and its next-token scope; Patchscopes [A24] on entity inspection and multi-hop correction; the exact-model but provenance-limited public lens [A25]; and context/SURVEY.md Question-conditioned hidden-answer availability. No indexed work tests this exact same-context question-shuffle, RUF/POF-stratified decodability endpoint on MuSiQue.
+
+
+\noindent \textbf{Alternatives considered:}
+
+
+\begin{itemize}[nosep]
+  \item Select one layer on ROBUST\_CAG and test errors there. Rejected because correct and incorrect multi-hop cases can resolve entities at different depths [A22], so a correct-only layer choice can bias the error test; the chosen plan keeps all six layers and corrects them jointly.
+  \item Make Patchscope sequence scoring primary on every entity. It better covers multi-token entities but multiplies target-prompt and candidate-sequence forwards and adds an unvalidated implementation as the sole measurement. It is retained as a fixed 24-qid, all-layer measurement check; a future plan can elevate it if single-token coverage is infeasible.
+  \item Pool Cycle 5's 27 errors with Cycle 7's 86. Rejected because Cycle 5 has no reusable residual tensor and is not exchangeable with the Cycle 7 paired-load/RUF cohort; it remains a future independent replication.
+\end{itemize}
+
+\noindent \textbf{Prediction:} H14\_GO=true. At one jointly corrected target-family/layer cell, pooled A-hard-incorrect R\_hidden will be 0.30–0.55, at least 0.15 above its same-context question-shuffle null, with a simultaneous lower confidence bound above zero; the same cell's RUF-minus-POF difference will also have a simultaneous lower bound above zero. Stage 3 retention is expected at 0.5–0.9 but is non-gating. Stage 5 is expected to show higher hidden scores in rescued than non-rescued RUF, but this expectation has no threshold and cannot affect H14\_GO.
+
+
+\noindent \textbf{If wrong:} If the eligibility or local Tuned Lens validation prerequisite fails, H14 is not evaluated and the next decision is whether to approve a sequence-level Patchscope primary design. If Gate 4a fails, the hidden-availability account is unsupported at this site/readout on this cohort and subsequent work should turn to separately planned retrieval-focus, bridge-extraction, and evidence-integration probes. If 4a passes but 4b fails in every same target/layer cell, hidden availability may be general but does not explain the RUF concentration of repair. If 3a collapses while the co-primary gates pass, report a bounded and internally tense withholding account. If bridge and final components diverge, report the corrected component results separately and localize the candidate stage without treating one component as if both passed. Patchscope sign disagreement blocks a strong mechanistic narrative even though it cannot retrospectively change the frozen Boolean.
+
+
+\noindent \textbf{Files to modify:} context/SOURCES.md; context/SURVEY.md; configs/selective\_disengagement\_cycle10\_h14.yaml; scripts/build\_selective\_cycle10\_h14\_data.py; scripts/fit\_selective\_cycle10\_tuned\_lens.py; scripts/extract\_selective\_cycle10\_h14\_fulllayer.py; scripts/calibrate\_selective\_cycle10\_layer\_family.py; scripts/score\_selective\_cycle10\_decodability.py; scripts/analyze\_selective\_cycle10\_h14.py; scripts/guard\_selective\_cycle10\_h14.py; scripts/run\_selective\_cycle10\_h14\_tmux.sh; outputs/selective\_disengagement\_cycle10\_h14/\textit{*; logs/cycle\_10\_h14\_}.log; the Code Architecture section after implementation; and append-only Cycle 10 entries in RSD.md.
+
+
+\noindent \textbf{Estimated cost:} Zero new Llama sampling/generation, behavior judgments, steering, or paid API calls. New model computation comprises 2,400 deterministic prompt forwards (400 original plus five same-context question mismatches for each qid/condition), one fixed 5M-token generic-corpus primary Tuned Lens run, a read-only public-lens control, and fixed Patchscope sequence scoring for 24 qids across six layers. Expected 6–12 accelerator GPU-hours and 1–3 researcher-days, with durable tmux/resume output. This is higher than the original 3–6 GPU-hour estimate because a genuine question-conditioned null cannot be obtained from the 400 original states alone.
+
+
+\noindent \textbf{Execution mode:} manual
+
+
+\noindent \textbf{Verify command:} /research/cbim/vast/wx139/.local/bin/uv run python scripts/analyze\_selective\_cycle10\_h14.py --config configs/selective\_disengagement\_cycle10\_h14.yaml --print-primary
+
+
+\noindent \textbf{Guard command:} /research/cbim/vast/wx139/.local/bin/uv run python scripts/guard\_selective\_cycle10\_h14.py --config configs/selective\_disengagement\_cycle10\_h14.yaml --require-answerable-true-filter --require-single-token-primary --require-same-context-question-null --require-joint-maxstat --require-same-target-layer-for-gates --require-repair-lock-before-stage5 --require-no-generation --require-no-new-judge
+
+
+\begin{humandecision}
+\textbf{Human approval required:} Cycle 10 execution is not authorized. Approval must accept the co-primary RUF-versus-POF gate; the requirement that one identical target-family/layer cell pass both gates under one joint 24-contrast max-stat correction; the non-gating RUF k0-to-k4 retention and rescued-versus-non-rescued analyses; five same-context question mismatches and their added forward cost; the fixed 5M-token locally trained primary lens with the provenance-limited public lens kept non-gating; single-token coverage and Tuned Lens feasibility stops; the explicit lack of any required v\_nat correlation; and the difficulty, next-token-readout, causal-mediation, and retrospective-cohort claim boundaries.
+\end{humandecision}
+
 \bigskip\hrule\bigskip
 
 \section*{Human Decisions Log}
@@ -2010,6 +2119,7 @@ Selective repair is therefore not established. The fixed global operator is pref
   \item 2026-08-26: Parallel-track clarification: the preceding “legacy audit is deferred” clause is superseded. The authorized legacy audit may continue in its isolated terminal; the RUF track remains separately gated on explicit approval of its revised PLAN.
   \item 2026-08-26: Human approved a Qwen-blind offline parser-symmetry repair of the failed legacy pass: remove only the reason-length hard gate, uniformly select the earliest otherwise valid stored JSON attempt for all 200 rows, seal the complete Mistral labels, and then run the originally frozen agreement/kappa/confusion decision with zero new model calls.
   \item 2026-08-27: Human explicitly approved the frozen Cycle 9 RUF observation-calibration revision and authorized its isolated manual R0-to-R2 execution under every preregistered gate and prohibition.
+  \item 2026-08-29: Human accepted the Cycle 9 interpretation direction and requested a medium-effort Cycle 10 H14 plan that elevates RUF-versus-POF to a co-primary gate, runs paired RUF k0-to-k4 retention first as non-gating, keeps rescued-versus-non-rescued RUF descriptive, uses a layer-family max-statistic null, and does not require hidden availability to correlate with v\_nat projection. This requests planning only and does not authorize execution.
 \end{itemize}
 
 \section*{Open Questions}
@@ -2040,6 +2150,8 @@ Selective repair is therefore not established. The fixed global operator is pref
   \item Corrected 2026-08-26: The legacy binary audit is not deferred; it is authorized only in its isolated parallel track. This does not authorize RUF execution, which continues to await explicit approval.
   \item Resolved 2026-08-29: Human approved and Cycle 9 completed the isolated RUF observation-calibration execution. R0 and R2 passed, all five R1 observability/routing gates failed, and the sole final Boolean is No-Go.
   \item Human decision required after Cycle 9 interpretation: authorize a separately planned observation-only H14 successor or close the experimental mainline for paper synthesis. No activation-gated repair, probe retuning, taxonomy rerun, or vector search is authorized.
+  \item Resolved 2026-08-29: The human chose the observation-only H14 successor and supplied the Cycle 10 design revision; Cycle 9 is closed.
+  \item Cycle 10 execution awaits explicit approval of the written H14 PLAN. No target-state extraction, generic-corpus Tuned Lens fitting, Patchscope scoring, item-level repair join, generation, judging, steering, or intervention is authorized by plan preparation alone.
 \end{itemize}
 
 
