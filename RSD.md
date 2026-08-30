@@ -178,6 +178,14 @@
 - R2 extension in `scripts/analyze_selective_cycle9_ruf.py`: observation-commit-authenticated treatment unlock; hash-bound sole neg_vnat/alpha-2 source; raw-primary RUF-versus-POF stratified bootstrap and exact transition audit; commit-gated primary freeze; raw-record-ID allowlist routing before mixed adjudication deserialization; non-gating sensitivity; and immutable conjunctive final decision.
 - `scripts/guard_selective_cycle9_ruf.py`: phase-aware independent authentication and numeric replay for the baseline/activation/observation freezes, all fold-local OOF and U/H scores, treatment-access provenance, raw-primary RUF/POF repair table and stratified bootstrap, raw-record allowlist routing with per-qid adjudicated endpoint/source reconstruction, non-gating sensitivity table, and final conjunctive decision.
 
+**Cycle 11 preparation-only question-conditioned bridge-availability scaffold**
+- `configs/selective_disengagement_cycle11_availability.yaml`: explicit preparation-only authorization state, frozen bridge/final-question-recipient/question-null design, proposed standardized equivalence margin, null real-artifact bindings, and unresolved formal-PLAN fields.
+- `scripts/cycle11_availability_contract.py`: shared fail-closed contract validation, synthetic marker, artifact hashing utilities, and an unconditional real-execution lock while the preparation contract is active.
+- `scripts/sanity_check_selective_cycle11_prefix.py`: token-prefix SHA256 and all-layer support-prefix hidden-state equality calculations, with synthetic-only CLI access during preparation.
+- `scripts/extract_selective_cycle11_finalq.py`: tokenizer-offset interface that locates the last content token overlapping the frozen question span; model loading and real extraction remain unreachable and unimplemented until a formal PLAN binds their manifests.
+- `scripts/analyze_selective_cycle11_availability.py`: low-capacity bridge-margin summary and mechanical equivalence/superiority preview utilities; the preparation CLI admits synthetic rows only and can never issue a scientific decision.
+- `scripts/guard_selective_cycle11_preparation.py` and `tests/test_cycle11_availability_preparation.py`: static contract/file/import/dependency guard plus synthetic tests for the real-execution lock, prefix equality, final-question recipient, and statistic direction. This scaffold reads no Cycle 9/10 scientific artifact and does not activate Cycle 11.
+
 ---
 
 ## Cycle 1
@@ -1344,6 +1352,14 @@ RUF and POF also differ by definition in demonstrated k=0 capability. Gate 4b is
 
 **Experiments:** Manual execution started. Stage 0 source binding and candidate construction run first.
 
+**Cycle 11 preparation-only authorization (2026-08-30):** The human authorizes advance implementation of an inert successor scaffold while Cycle 10 remains the sole active scientific cycle. This sidecar may create a fail-closed Cycle 11 configuration, a same-qid support-prefix token-hash/source-state equality checker, a final-question-token activation-extraction interface, a bridge-availability analyzer, a protocol guard, and synthetic fixtures/tests. Static checks and synthetic-only tests are authorized. The scaffold must freeze `bridge` as the primary target family, the final question content token as the primary pre-generation recipient, a same-context mismatched-question null, and the proposed standardized RUF--ROBUST equivalence margin `|d| < 0.25`; any still-unspecified inferential or split field must remain an explicit unresolved fail-closed value rather than being chosen by implementation.
+
+This authorization does **not** create a Cycle 11 PLAN, mark Cycle 11 as active, or authorize reading Cycle 10 scientific scores/results, Cycle 9 cell identities from Cycle 11 code, real-qid Cycle 11 analysis, model loading/forward passes, hidden-state extraction, probe/lens fitting, layer/region selection, bootstrap/TOST output on real data, generation, judging, or intervention. Real execution must require both a completed and human-accepted Cycle 10 interpretation and a separately committed and approved Cycle 11 PLAN. Every real-data entry point must fail closed while `preparation_only: true`; synthetic tests may not resolve any scientific data or result path.
+
+**Cycle 11 preparation-only implementation (2026-08-30):** Implemented the inert configuration, shared contract, prefix-equality sanity checker, final-question-recipient locator/extraction interface, bridge-availability statistics interface, preparation guard, and synthetic unit tests listed in Code Architecture. All real dependency paths and hashes remain null; the formal development/held-out split, layer-localization rule, frozen layer region, bridge-token aggregation, null acceptance margin, simultaneous-inference family, resample count, confidence level, and H15 Boolean remain unresolved. Every CLI checks the preparation contract before any real input path can be constructed or opened, and the extraction interface contains no model import or reachable forward path.
+
+**Preparation verification:** Using the repository `.venv`, Python compilation passed for all five Cycle 11 scripts and the test module; all five synthetic unit tests passed; the standalone prefix checker, final-question recipient locator, and availability analyzer emitted the mandatory `CYCLE11_SYNTHETIC_ONLY_NOT_SCIENTIFIC_EVIDENCE` marker; and the static guard returned `CYCLE11_PREPARATION_GUARD_PASS` with `scientific_execution_authorized=false`. These are software-preparation checks only: no subject model was loaded, no real qid/cell/hidden-state/result artifact was read, and no Cycle 11 scientific output was produced.
+
 ---
 
 ## Human Decisions Log
@@ -1391,6 +1407,7 @@ RUF and POF also differ by definition in demonstrated k=0 capability. Gate 4b is
 - 2026-08-27: Human explicitly approved the frozen Cycle 9 RUF observation-calibration revision and authorized its isolated manual R0-to-R2 execution under every preregistered gate and prohibition.
 - 2026-08-29: Human accepted the Cycle 9 interpretation direction and requested a medium-effort Cycle 10 H14 plan that elevates RUF-versus-POF to a co-primary gate, runs paired RUF k0-to-k4 retention first as non-gating, keeps rescued-versus-non-rescued RUF descriptive, uses a layer-family max-statistic null, and does not require hidden availability to correlate with v_nat projection. This requests planning only and does not authorize execution.
 - 2026-08-30: Human explicitly approved the committed Cycle 10 H14 PLAN and authorized manual execution under every preregistered measurement, access-order, multiplicity, and interpretation boundary.
+- 2026-08-30: Human kept Cycle 10 as the sole active H14 experiment and authorized preparation-only Cycle 11 code before results. The authorization is limited to fail-closed scaffolding and synthetic tests; it permits no real data/model access or scientific output and does not authorize a Cycle 11 PLAN or EXECUTE phase. The successor numbering remains Cycle 11 question-conditioned bridge availability, Cycle 12 bridge-path utilization, and Cycle 13 causal path repair.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.

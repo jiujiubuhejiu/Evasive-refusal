@@ -1,0 +1,102 @@
+seed: 20260830
+
+authorization:
+  mode: preparation_only
+  preparation_only: true
+  real_execution_authorized: false
+  cycle11_plan_commit: null
+  cycle11_plan_approved: false
+  cycle10_interpret_commit: null
+  cycle10_interpret_human_accepted: false
+
+experiment:
+  cycle: 11
+  hypothesis_id: H15_PROVISIONAL
+  protocol: question_conditioned_bridge_availability
+  active_scientific_cycle: 10
+  execution_mode: not_authorized
+  target_family: bridge
+  primary_recipient: final_question_content_token
+  allow_real_qid_access: false
+  allow_cycle10_result_access: false
+  allow_cycle9_cell_access: false
+  allow_model_loading: false
+  allow_model_forward: false
+  allow_hidden_extraction: false
+  allow_probe_or_lens_fit: false
+  allow_layer_or_region_selection: false
+  allow_real_bootstrap_or_tost: false
+  allow_generation: false
+  allow_judging: false
+  allow_intervention: false
+
+frozen_design:
+  model_id: meta-llama/Llama-3.1-8B-Instruct
+  model_revision: 0e9e39f249a16976918f6564b8830bc894c89659
+  dataset: frozen_cycle7_matched_musique_200
+  conditions: [a_clean_k0, a_hard_k4]
+  primary_cells: [RUF, ROBUST_CAG, POF]
+  expected_cell_counts:
+    RUF: 37
+    ROBUST_CAG: 90
+    POF: 49
+    LOAD_ASSISTED: 24
+  target_family: bridge
+  primary_recipient: final_question_content_token
+  optional_recipient: first_answer_token_teacher_forced_non_gating
+  same_context_question_null: true
+  mismatched_questions_per_qid_condition: 5
+  question_match_fields: [hop, question_token_length_bin]
+  equivalence:
+    contrast: RUF_minus_ROBUST_CAG
+    standardized_margin: 0.25
+    rule: entire_bootstrap_ci_inside_open_interval
+  superiority:
+    contrast: RUF_minus_POF
+    direction: greater_than_zero
+  prefix_sanity:
+    require_identical_token_hash: true
+    hidden_max_abs_diff_tolerance: 1.0e-5
+    expected_relation: numerical_precision_only
+
+dependency:
+  cycle10:
+    required_final_phase: INTERPRET
+    require_human_acceptance: true
+    candidate_manifest_path: null
+    candidate_manifest_sha256: null
+    question_null_manifest_path: null
+    question_null_manifest_sha256: null
+    tuned_lens_manifest_path: null
+    tuned_lens_manifest_sha256: null
+  cycle11:
+    real_score_table_path: null
+    real_score_table_sha256: null
+    frozen_region_manifest_path: null
+    frozen_region_manifest_sha256: null
+
+unresolved_until_formal_plan:
+  development_and_heldout_qid_manifest: null
+  layer_localization_rule: null
+  frozen_contiguous_layer_region: null
+  bridge_multi_token_aggregation: null
+  question_null_acceptance_margin: null
+  simultaneous_inference_family: null
+  bootstrap_resamples: null
+  confidence_level: null
+  h15_boolean_definition: null
+
+preparation:
+  authorized_commands:
+    - python_compile
+    - synthetic_unit_tests
+    - preparation_guard
+  forbidden_real_outputs: true
+  synthetic_marker: CYCLE11_SYNTHETIC_ONLY_NOT_SCIENTIFIC_EVIDENCE
+  files:
+    contract: scripts/cycle11_availability_contract.py
+    prefix_sanity: scripts/sanity_check_selective_cycle11_prefix.py
+    extractor: scripts/extract_selective_cycle11_finalq.py
+    analyzer: scripts/analyze_selective_cycle11_availability.py
+    guard: scripts/guard_selective_cycle11_preparation.py
+    tests: tests/test_cycle11_availability_preparation.py
