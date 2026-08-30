@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: PLAN
+## Status: EXECUTING
+## Phase: EXECUTE
 ## Cycle: 10
 
 ## Research Goal
@@ -68,7 +68,7 @@
 | H11 | Among baseline-incorrect answerable hard outputs, `D = A-REF union A-STOP` is a reproducible failure subtype that is preferentially converted by frozen negative-v_nat steering into `A-CAG`, rather than `A-UG`, relative to `E = A-ENGAGED-ERR`. | not supported under the tested operationalization; causal clause untested | The S1 construct gate failed: pooled D/E agreement was 0.308824 and Cycle 7 agreement was 0.333333, with only 18 primary D and one primary E in Cycle 7. Ordered early stop left S2/S3 unopened. |
 | H12 | The original Qwen SER/DILIGENT labels on the frozen 200 natural outputs are reproducible by Mistral under the exact legacy binary rubric without single-class collapse. | rejected for cross-judge replication | On the same 200 outputs, Mistral collapsed to 4 LAZY/196 DILIGENT versus Qwen's 65/135; raw agreement was 0.685 and Cohen's kappa 0.0512. The frozen legacy conjunction failed. |
 | H13 | Real distractor load induces a counterfactually defined RUF subset that is detectable from the Layer-12 final-prompt state before generation and is preferentially repaired by the frozen `-2*v_nat` operator relative to persistent observed failures, while a frozen detector rarely triggers on U-REF/H-REF controls. | conjunction not supported; repair subclaim confirmed, tested routing subclaim rejected | Cycle 9 found 37 RUF and 49 POF qids. Fixed repair reached CAG on 24/37 versus 11/49 (DeltaR 0.4242, 95% CI [0.2272,0.6139]), but M1 AUROC was 0.5058 and U/H false-trigger rates were 68.3%/100%; all five R1 gates failed and the final Boolean was No-Go. |
-| H14 | In baseline A-hard surface failures, a gold bridge entity and/or final answer remains question-conditionally decodable from the last-prompt hidden state above a same-context question-shuffle null, and the same target/layer signal is stronger in RUF than POF. | planned; Cycle 10 execution awaiting human approval | Cycle 9 establishes preferential repair without a usable Layer-12 last-token router. The Cycle 10 plan uses MuSiQue ground truth, deterministic full-layer states, joint max-statistic correction over frozen layer/target families, single-token tuned-lens scoring, and Patchscope sequence validation; rescued versus non-rescued RUF is descriptive and cannot determine H14_GO. |
+| H14 | In baseline A-hard surface failures, a gold bridge entity and/or final answer remains question-conditionally decodable from the last-prompt hidden state above a same-context question-shuffle null, and the same target/layer signal is stronger in RUF than POF. | executing; Cycle 10 approved 2026-08-30 | Cycle 9 establishes preferential repair without a usable Layer-12 last-token router. The Cycle 10 plan uses MuSiQue ground truth, deterministic full-layer states, joint max-statistic correction over frozen layer/target families, single-token tuned-lens scoring, and Patchscope sequence validation; rescued versus non-rescued RUF is descriptive and cannot determine H14_GO. |
 
 ---
 
@@ -1334,6 +1334,16 @@ RUF and POF also differ by definition in demonstrated k=0 capability. Gate 4b is
 
 > **Human approval required:** Cycle 10 execution is not authorized. Approval must accept the co-primary RUF-versus-POF gate; the requirement that one identical target-family/layer cell pass both gates under one joint 24-contrast max-stat correction; the non-gating RUF k0-to-k4 retention and rescued-versus-non-rescued analyses; five same-context question mismatches and their added forward cost; the fixed 5M-token locally trained primary lens with the provenance-limited public lens kept non-gating; single-token coverage and Tuned Lens feasibility stops; the explicit lack of any required v_nat correlation; and the difficulty, next-token-readout, causal-mediation, and retrospective-cohort claim boundaries.
 
+> **Human approval (2026-08-30):** APPROVED in chat. Execute the written Cycle 10 H14 PLAN in manual mode, including both co-primary gates, the joint 24-contrast correction, the fixed question-conditioned null, all measurement-feasibility stops, and every non-gating/causal-interpretation boundary.
+
+### EXECUTE
+
+**Pre-state:** Cycle 10 PLAN and literature freeze are committed at `fe55b90`. The approved inputs are the immutable Cycle 7 matched cohort and generation/judgment artifacts, the Cycle 9 R0 cell/fold freeze and R1/R2 analyses, the canonical subject model/tokenizer/prompt builder and `v_nat`, and the answerable MuSiQue snapshot. Existing worktree changes outside the Cycle 10 paths listed in the PLAN are user-owned and excluded from every Cycle 10 commit. Exact input paths and SHA256 bindings will be written by Stage 0 before any hidden-state score is computed.
+
+**Approved boundary:** Observation-only manual execution. No response sampling, behavioral judging, steering, vector construction, probe/layer/threshold search on Cycle 7 outcomes, or access to item-level repair outcomes before Stage 5. Stage 0 eligibility and Stage 1 measurement calibration are fail-closed; an infeasible measurement returns NOT_EVALUATED rather than evidence against H14.
+
+**Experiments:** Manual execution started. Stage 0 source binding and candidate construction run first.
+
 ---
 
 ## Human Decisions Log
@@ -1380,6 +1390,7 @@ RUF and POF also differ by definition in demonstrated k=0 capability. Gate 4b is
 - 2026-08-26: Human approved a Qwen-blind offline parser-symmetry repair of the failed legacy pass: remove only the reason-length hard gate, uniformly select the earliest otherwise valid stored JSON attempt for all 200 rows, seal the complete Mistral labels, and then run the originally frozen agreement/kappa/confusion decision with zero new model calls.
 - 2026-08-27: Human explicitly approved the frozen Cycle 9 RUF observation-calibration revision and authorized its isolated manual R0-to-R2 execution under every preregistered gate and prohibition.
 - 2026-08-29: Human accepted the Cycle 9 interpretation direction and requested a medium-effort Cycle 10 H14 plan that elevates RUF-versus-POF to a co-primary gate, runs paired RUF k0-to-k4 retention first as non-gating, keeps rescued-versus-non-rescued RUF descriptive, uses a layer-family max-statistic null, and does not require hidden availability to correlate with v_nat projection. This requests planning only and does not authorize execution.
+- 2026-08-30: Human explicitly approved the committed Cycle 10 H14 PLAN and authorized manual execution under every preregistered measurement, access-order, multiplicity, and interpretation boundary.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
@@ -1410,3 +1421,4 @@ RUF and POF also differ by definition in demonstrated k=0 capability. Gate 4b is
 - Human decision required after Cycle 9 interpretation: authorize a separately planned observation-only H14 successor or close the experimental mainline for paper synthesis. No activation-gated repair, probe retuning, taxonomy rerun, or vector search is authorized.
 - Resolved 2026-08-29: The human chose the observation-only H14 successor and supplied the Cycle 10 design revision; Cycle 9 is closed.
 - Cycle 10 execution awaits explicit approval of the written H14 PLAN. No target-state extraction, generic-corpus Tuned Lens fitting, Patchscope scoring, item-level repair join, generation, judging, steering, or intervention is authorized by plan preparation alone.
+- Resolved 2026-08-30: Human approved Cycle 10 manual execution. Stage 0 candidate/coverage feasibility and Stage 1 Tuned Lens calibration remain fail-closed before target scoring; item-level repair outcomes remain sealed until Stage 5.
