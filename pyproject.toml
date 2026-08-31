@@ -19,6 +19,8 @@ dependencies = [
     "protobuf",
     "autoawq>=0.2.9",
     "sae-lens>=6.5.3",
+    "nltk==3.9.4",
+    "tuned-lens==0.2.0",
 ]
 
 [tool.uv]

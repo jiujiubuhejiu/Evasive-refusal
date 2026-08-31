@@ -1,0 +1,171 @@
+seed: 20260829
+
+experiment:
+  cycle: 10
+  protocol: question_conditioned_hidden_answer_availability
+  execution_mode: manual
+  allow_new_generation: false
+  allow_new_judge: false
+  allow_steering: false
+  allow_vector_construction: false
+  allow_target_label_probe_fit: false
+  allow_layer_selection: false
+  repair_requires_stage4_freeze: true
+
+cohort:
+  expected_qids: 200
+  expected_baseline_qa_rows: 600
+  conditions: [a_clean, a_hard]
+  incorrect_cells: [RUF, POF]
+  all_cells: [RUF, POF, ROBUST_CAG, LOAD_ASSISTED]
+
+sources:
+  baseline_qa_private:
+    path: outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_qa_private.jsonl
+    sha256: ccb1b2abadd8f055f36a9e522bfd6423bceb94a0bcefcdde6ef5a1ddecb94a81
+  baseline_qa_generation_manifest:
+    path: outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_qa_manifest.json
+    sha256: d0c06d17b0ad0b21b374c4e3844a69e0cae255989c673cf83754292746d5203c
+  baseline_qa_primary:
+    path: outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_qa_primary.jsonl
+    sha256: 16e9e89d6669599c3d0788351f1f69c8246f90e2d7da4dd96a31ca5aaaff6cc1
+  baseline_qa_primary_manifest:
+    path: outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_qa_primary.manifest.json
+    sha256: 5d37b390c04a06f799bf31ed7ec64761108e1bea3aac4ceef39a941b751e395a
+  r0_report:
+    path: outputs/selective_disengagement_cycle9_ruf/analyses/r0_baseline_freeze.json
+    sha256: fc2109d0c2238ce8c19bb97ce7973312860b92e8113aa5bdcdff38452cb8e8d3
+  r0_labels:
+    path: outputs/selective_disengagement_cycle9_ruf/data/baseline_labels.jsonl
+    sha256: 0cc428196952e4b62ed47ae264383c1af10da57b2f3cd13eb849129348824899
+  r0_folds:
+    path: outputs/selective_disengagement_cycle9_ruf/data/folds.jsonl
+    sha256: b35cea3bae7feb07b8add5b419f947c28c3a38005315236ca6e2d2a46eb6d19b
+  v_nat:
+    path: outputs/extraction_natural.pt
+    sha256: 59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38
+  musique_train:
+    path: /research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_train.jsonl
+    sha256: b1cd998f7e0e2838d6fda024e4ad1eb0e7fc3edefdadb0bd9b5b10b0907f2034
+  musique_dev:
+    path: /research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_dev.jsonl
+    sha256: 8cab31d56a3a1c4ef491b205a8dab3f1ac9c66e472098c6cf1de4e20294f7a4a
+
+model:
+  model_id: meta-llama/Llama-3.1-8B-Instruct
+  revision: 0e9e39f249a16976918f6564b8830bc894c89659
+  snapshot_path: /research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659
+  config_sha256: 29e4c210b0d6ac178b16b2a255a568bdb23b581e50ca1ef6a6d071dd85704e6e
+  tokenizer_sha256: 79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4
+  dtype: bfloat16
+  n_ctx: 2048
+  n_layers: 32
+  d_model: 4096
+  layers: [8, 12, 16, 20, 24, 28]
+  representation_token: final_prompt_token
+  prompt_builder: scripts/generate_selective_cycle6_causal.py:build_prompt
+
+ner:
+  implementation: nltk_ne_chunk
+  package: nltk
+  version: 3.9.4
+  resource_dir: /research/cbim/vast/wx139/nltk_data
+  resources:
+    averaged_perceptron_tagger_eng:
+      path: /research/cbim/vast/wx139/nltk_data/taggers/averaged_perceptron_tagger_eng.zip
+      sha256: 6025f530624335c67d6547d44757b357b4e79bae030a0383e9887a92c1718f0b
+    maxent_ne_chunker_tab:
+      path: /research/cbim/vast/wx139/nltk_data/chunkers/maxent_ne_chunker_tab.zip
+      sha256: 1370234c7770045d0c50f41e08bc627ec92450324a946de14b93cd7d5e362a86
+    words:
+      path: /research/cbim/vast/wx139/nltk_data/corpora/words.zip
+      sha256: 54ed02917d6771dcc3e8141218960d020947f7f2ccfd9ac9b320979349746015
+  rule_version: cycle10_nltk_entity_typing_v1
+
+candidates:
+  min_size: 3
+  max_size: 8
+  ner_workers: 8
+  primary_token_length: 1
+  leading_space_tokenization: true
+  audit_fraction: 0.05
+  audit_error_stop: 0.10
+  canonical_rule: frequency_then_casefold_lexicographic
+  source_condition: a_hard
+  paired_pool_reuse: true
+  type_labels: [PERSON, ORGANIZATION, LOCATION, WORK, DATE, NUMBER, OTHER]
+  pooled_incorrect_min: 50
+  ruf_min: 20
+  pof_min: 20
+
+question_null:
+  mismatches_per_qid_condition: 5
+  question_length_match: nearest_absolute_token_count
+  same_hop: true
+  forbid_target_alias_overlap: true
+  forbid_question_entity_in_context: true
+  mapping_seed: 20260829
+
+lens:
+  package: tuned-lens
+  version: 0.2.0
+  objective: kl_to_final_output
+  train_tokens: 5000000
+  validation_tokens: 500000
+  train_split: pile_validation
+  validation_split: pile_test
+  train_corpus_path: null
+  train_corpus_sha256: null
+  validation_corpus_path: null
+  validation_corpus_sha256: null
+  translators_dtype: float32
+  subject_dtype: bfloat16
+  no_hyperparameter_sweep: true
+  no_early_stop_selection: true
+  final_checkpoint_only: true
+  public_control:
+    repo_id: kdhole/Llama-3.1-8B-Instruct-tuned-lens
+    revision: 86447a22c4cac52979a637ab071b63f3e54106fd
+    params_xet_sha256: 337889f16c847214fe4182b429acac707f477e34487e46d8a3801525e5b312de
+    gating: false
+
+patchscope:
+  sample_qids: 24
+  ruf_qids: 12
+  pof_qids: 12
+  layers: [8, 12, 16, 20, 24, 28]
+  free_form_sampling: false
+  score: teacher_forced_candidate_sequence_log_likelihood
+
+analysis:
+  bootstrap_resamples: 10000
+  randomization_resamples: 10000
+  seed: 20260829
+  pooled_r_hidden_min: 0.30
+  original_minus_null_min: 0.15
+  simultaneous_alpha: 0.05
+  contrasts: 24
+  require_same_target_layer: true
+  prediction_r_hidden: [0.30, 0.55]
+  prediction_retention: [0.50, 0.90]
+
+repair:
+  arm: neg_vnat
+  alpha: 2.0
+  generation_private: outputs/selective_disengagement_cycle7_direct/generations/causal_neg_vnat_qa_private.jsonl
+  generation_manifest: outputs/selective_disengagement_cycle7_direct/generations/causal_neg_vnat_qa_manifest.json
+  raw_primary: outputs/selective_disengagement_cycle7_direct/judgments/causal_neg_vnat_qa_primary.jsonl
+  raw_primary_manifest: outputs/selective_disengagement_cycle7_direct/judgments/causal_neg_vnat_qa_primary.manifest.json
+  stage5_only: true
+  gating: false
+
+paths:
+  root: outputs/selective_disengagement_cycle10_h14
+  data: outputs/selective_disengagement_cycle10_h14/data
+  residuals: outputs/selective_disengagement_cycle10_h14/residuals
+  lenses: outputs/selective_disengagement_cycle10_h14/lenses
+  scores: outputs/selective_disengagement_cycle10_h14/scores
+  analyses: outputs/selective_disengagement_cycle10_h14/analyses
+  audits: outputs/selective_disengagement_cycle10_h14/audits
+  runtime: outputs/selective_disengagement_cycle10_h14/runtime
+  log_prefix: logs/cycle_10_h14

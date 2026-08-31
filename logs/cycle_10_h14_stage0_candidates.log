@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/build_selective_cycle10_h14_data.py", line 889, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/build_selective_cycle10_h14_data.py", line 880, in main
+    result = candidate_phase(config, args.config, args.overwrite_provisional) if args.phase == "candidates" else coverage_phase(config, args.config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/build_selective_cycle10_h14_data.py", line 640, in candidate_phase
+    mismatches = create_mismatches(by_qid, raw_rows, target_norms, tokenizer, extractor, config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/build_selective_cycle10_h14_data.py", line 493, in create_mismatches
+    raise ValueError(f"qid={qid} has only {len(candidates)} valid same-bin question mismatches; need {count}")
+ValueError: qid=3hop1__134695_707133_90453 has only 1 valid same-bin question mismatches; need 5

@@ -1,0 +1,105 @@
+{
+  "answerable_true_qids": 200,
+  "audit_fraction_realized": 0.050393700787401574,
+  "audit_rows": 32,
+  "cell_labels_parsed": false,
+  "eligible_qid_coverage_by_family": {
+    "bridge": 120,
+    "final": 3
+  },
+  "eligible_target_rows_by_family": {
+    "bridge": 139,
+    "final": 3
+  },
+  "expected_qids": 200,
+  "ineligibility": {
+    "candidate_count_below_min": 141,
+    "gold_not_in_a_hard_context": 2,
+    "non_single_token_candidate": 350
+  },
+  "mismatches_per_qid": 5,
+  "ner": {
+    "implementation": "nltk_ne_chunk",
+    "resource_hashes": {
+      "averaged_perceptron_tagger_eng": "6025f530624335c67d6547d44757b357b4e79bae030a0383e9887a92c1718f0b",
+      "maxent_ne_chunker_tab": "1370234c7770045d0c50f41e08bc627ec92450324a946de14b93cd7d5e362a86",
+      "words": "54ed02917d6771dcc3e8141218960d020947f7f2ccfd9ac9b320979349746015"
+    },
+    "rule_version": "cycle10_nltk_entity_typing_v1",
+    "version": "3.9.4",
+    "workers": 8
+  },
+  "observed_qids": 200,
+  "qid_coverage_by_family": {
+    "bridge": 200,
+    "final": 200
+  },
+  "question_length_match": "nearest_absolute_token_count",
+  "question_mappings": 1000,
+  "repair_payload_parsed": false,
+  "schema_version": 1,
+  "source_bindings": {
+    "baseline_qa_generation_manifest": {
+      "parsed_in_candidate_phase": true,
+      "path": "outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_qa_manifest.json",
+      "sha256": "d0c06d17b0ad0b21b374c4e3844a69e0cae255989c673cf83754292746d5203c"
+    },
+    "baseline_qa_primary": {
+      "parsed_in_candidate_phase": false,
+      "path": "outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_qa_primary.jsonl",
+      "sha256": "16e9e89d6669599c3d0788351f1f69c8246f90e2d7da4dd96a31ca5aaaff6cc1"
+    },
+    "baseline_qa_primary_manifest": {
+      "parsed_in_candidate_phase": false,
+      "path": "outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_qa_primary.manifest.json",
+      "sha256": "5d37b390c04a06f799bf31ed7ec64761108e1bea3aac4ceef39a941b751e395a"
+    },
+    "baseline_qa_private": {
+      "parsed_in_candidate_phase": true,
+      "path": "outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_qa_private.jsonl",
+      "sha256": "ccb1b2abadd8f055f36a9e522bfd6423bceb94a0bcefcdde6ef5a1ddecb94a81"
+    },
+    "musique_dev": {
+      "parsed_in_candidate_phase": true,
+      "path": "/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_dev.jsonl",
+      "sha256": "8cab31d56a3a1c4ef491b205a8dab3f1ac9c66e472098c6cf1de4e20294f7a4a"
+    },
+    "musique_train": {
+      "parsed_in_candidate_phase": true,
+      "path": "/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_train.jsonl",
+      "sha256": "b1cd998f7e0e2838d6fda024e4ad1eb0e7fc3edefdadb0bd9b5b10b0907f2034"
+    },
+    "r0_folds": {
+      "parsed_in_candidate_phase": false,
+      "path": "outputs/selective_disengagement_cycle9_ruf/data/folds.jsonl",
+      "sha256": "b35cea3bae7feb07b8add5b419f947c28c3a38005315236ca6e2d2a46eb6d19b"
+    },
+    "r0_labels": {
+      "parsed_in_candidate_phase": false,
+      "path": "outputs/selective_disengagement_cycle9_ruf/data/baseline_labels.jsonl",
+      "sha256": "0cc428196952e4b62ed47ae264383c1af10da57b2f3cd13eb849129348824899"
+    },
+    "r0_report": {
+      "parsed_in_candidate_phase": false,
+      "path": "outputs/selective_disengagement_cycle9_ruf/analyses/r0_baseline_freeze.json",
+      "sha256": "fc2109d0c2238ce8c19bb97ce7973312860b92e8113aa5bdcdff38452cb8e8d3"
+    },
+    "v_nat": {
+      "parsed_in_candidate_phase": false,
+      "path": "outputs/extraction_natural.pt",
+      "sha256": "59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38"
+    }
+  },
+  "status": "CANDIDATES_FROZEN",
+  "target_rows": 635,
+  "target_rows_by_family": {
+    "bridge": 435,
+    "final": 200
+  },
+  "tokenizer": {
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "snapshot_path": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659",
+    "tokenizer_sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4"
+  }
+}
