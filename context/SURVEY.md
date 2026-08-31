@@ -521,3 +521,36 @@ This evidence changes the preferred model according to the scientific question:
 No paper validates any of these models on the exact LAZY/DILIGENT rubric. A
 model swap still requires a prospective plan revision, a new pinned revision
 and pre-run prediction, and the same blind sealing and no-model-shopping rules.
+
+### Gemma-4-31B resource feasibility for Track 10J
+
+The exact official revision now selected prospectively for Track 10J is
+`842da3794eaa0b77d5f08bae87a17459d91ff475` [A34]. Its weight index reports
+32,682,372,656 parameters and 62,546,177,752 bytes (58.25 GiB) of BF16 weights.
+The official vLLM guide sizes the 31B BF16 model at one 80 GB NVIDIA GPU and
+documents multi-GPU execution [A35]. It does not establish that four older
+24 GB cards without NVLink will load or meet a useful throughput target.
+
+An outcome-blind local snapshot on 2026-08-31 found eight Quadro RTX 6000 GPUs
+(23,040 MiB each, compute capability 7.5). GPU 0 was occupied by an unrelated
+21,824 MiB vLLM process; GPUs 1--7 each had 22,498 MiB free. GPUs 4--7 form the
+preferred same-NUMA four-card set, although communication is PCIe (`PIX`/`NODE`)
+rather than NVLink. Four such cards provide 87.88 GiB currently free, whereas
+three provide only 65.91 GiB, leaving 7.66 GiB above the weight bytes for all
+runtime state and KV cache. Three cards are therefore rejected prospectively;
+four cards pass the static capacity calculation.
+
+Host memory and storage are not limiting: 336 GiB RAM was available, the
+research filesystem had 9.1 TiB free, and the model was not already cached.
+Software is not turnkey. The project environment has PyTorch 2.4.1+cu121,
+Transformers 4.49.0, Accelerate 1.13.0, and neither vLLM nor SGLang; Gemma 4
+requires Transformers 5.5 or newer. The host driver is 560.35.05 and reports
+CUDA 12.5, while current prebuilt vLLM guidance targets newer CUDA binaries.
+The least invasive route is therefore a separate, hash-locked Transformers
+5.9.0 environment using the already compatible CUDA 12.1 PyTorch line [A36].
+The model remains BF16 and unquantized. PyTorch reports BF16 dtype support on
+the local GPU, but compute capability 7.5 is not evidence of native Ampere-class
+BF16 throughput. Consequently the planning conclusion is
+`STATIC_CAPACITY_PASS_LOAD_PENDING`: exactly four GPUs are sufficient on paper,
+but execution must first pass a frozen no-offload load/peak-memory/throughput
+gate before any of the 200 blind items are opened.
