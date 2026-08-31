@@ -1375,6 +1375,8 @@ This authorization does **not** create a Cycle 11 PLAN, mark Cycle 11 as active,
 
 **Access/order verification and execution state:** Coverage was not run, the R0 label file was not parsed, item-level repair records remain sealed, hidden scores were not computed, and GPU/model forward count is zero. H14 is therefore NOT EVALUATED, not H14_NO_GO. Cycle 10 remains in EXECUTE but enters WAITING_HUMAN at the PLAN-mandated Stage 0 stop. The human must choose whether to (a) authorize and freeze a pre-score candidate-boundary/type revision plus rerun Stage 0, including ratification or replacement of nearest-length question matching, or (b) terminate Cycle 10 as measurement-infeasible under the current single-token NLTK candidate construction. No Stage 1–5 work is authorized while this decision is open.
 
+**Committed stop-guard verification:** After the Stage 0 checkpoint commit `0c41588`, invoking the coverage entry point returned the expected nonzero failure `PermissionError: A committed passing manual candidate audit is required`. It created neither `data/coverage_freeze.json` nor `analyses/stage0_coverage.json`. The durable guard log is `logs/cycle_10_h14_stage0_audit_guard.log` (SHA256 `3f415a151f701ee077cb6484dc793265c7d028b575d2213590dde09146538408`). This verifies the committed artifact graph stops before deserializing R0 cell labels.
+
 ---
 
 ## Human Decisions Log

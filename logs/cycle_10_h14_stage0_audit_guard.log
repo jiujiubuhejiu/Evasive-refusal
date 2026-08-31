@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/build_selective_cycle10_h14_data.py", line 944, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/build_selective_cycle10_h14_data.py", line 935, in main
+    result = candidate_phase(config, args.config, args.overwrite_provisional) if args.phase == "candidates" else coverage_phase(config, args.config)
+                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/build_selective_cycle10_h14_data.py", line 823, in coverage_phase
+    raise PermissionError("A committed passing manual candidate audit is required")
+PermissionError: A committed passing manual candidate audit is required
