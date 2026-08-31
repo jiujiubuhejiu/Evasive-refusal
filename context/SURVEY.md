@@ -456,3 +456,29 @@ selection are locally frozen before target scoring.
 6. A positive decodability result is readout evidence, not causal mediation.
    Showing that `-v_nat` acts through that information would require a later
    activation-patching/ablation experiment on a separately approved design.
+
+## Size-matched legacy judge replication
+
+### Local motivation
+
+Cycle 9 found that the exact frozen binary rubric was not robust across the
+original Qwen2.5-14B judge and Mistral-7B: Qwen labeled the 200 natural outputs
+65 LAZY/135 DILIGENT, while Mistral labeled them 4/196, with raw agreement
+0.685 and Cohen's kappa 0.0512. This establishes judge dependence but does not
+identify whether model scale, model family, alignment, or rubric interpretation
+caused it.
+
+### Model artifact and design implication
+
+| Candidate | Source | Relevant property | Limitation |
+|---|---|---|---|
+| `microsoft/phi-4` | Microsoft model card at revision `2db69c1c3e91a05d2c64a3185acfbaf36f744e25` [A26] | Nominal 14B dense chat model from a different family than Qwen and Mistral; permits an approximately size-matched third-judge audit. | The artifact has no validation for this project's behavioral rubric, and replacing Mistral-7B with Phi-4 changes both scale and model family. |
+
+The clean internal audit keeps the original 200 outputs, Qwen reference labels,
+legacy rubric, decoding, blinding, and agreement thresholds fixed; only the
+independent judge changes. The prior Mistral artifact remains immutable. A
+Phi-4 pass would show that at least one different-family 14B judge reproduces
+the Qwen boundary; it would be consistent with, but would not causally isolate,
+a scale explanation. A failure would show that matching nominal parameter
+scale is insufficient. No indexed source directly answers this project-specific
+cross-judge replication question.

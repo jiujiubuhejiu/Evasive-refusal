@@ -49,6 +49,7 @@
 | context/SURVEY.md Recoverable Under-Compute Failure observation calibration | literature/local synthesis | Defines RUF and persistent observed failure, separates pre-generation from early-online observation ports, and recommends a reuse-only leakage-controlled calibration before any new vector or activation-gated intervention. | yes |
 | context/SOURCES.md A20-A25 | primary-paper/artifact index | GRACE verifies an evidence-grounding-heavy error track for MuSiQue/2WikiMHQA; Yang et al., Hopping Too Late, Tuned Lens, and Patchscopes motivate shortcut controls, layer-family correction, calibrated vocabulary readout, and sequence-level validation. An exact-model public Tuned Lens exists but lacks training provenance, so it is an external control rather than the primary readout. | yes |
 | context/SURVEY.md Question-conditioned hidden-answer availability | literature/local synthesis | Converts Cycle 9's preferential-repair/non-routability result into an observation-only test with a same-context question-shuffle null, joint layer/target multiplicity control, single-token scope, coverage guards, and explicit RUF/POF difficulty and causal-mediation boundaries. | yes |
+| context/SOURCES.md A26 and context/SURVEY.md Size-matched legacy judge replication | primary model artifact/local synthesis | Pins Microsoft Phi-4 as a different-family, nominal 14B judge and separates a size-matched replication claim from any causal claim about parameter scale. | yes |
 
 ---
 
@@ -69,6 +70,7 @@
 | H12 | The original Qwen SER/DILIGENT labels on the frozen 200 natural outputs are reproducible by Mistral under the exact legacy binary rubric without single-class collapse. | rejected for cross-judge replication | On the same 200 outputs, Mistral collapsed to 4 LAZY/196 DILIGENT versus Qwen's 65/135; raw agreement was 0.685 and Cohen's kappa 0.0512. The frozen legacy conjunction failed. |
 | H13 | Real distractor load induces a counterfactually defined RUF subset that is detectable from the Layer-12 final-prompt state before generation and is preferentially repaired by the frozen `-2*v_nat` operator relative to persistent observed failures, while a frozen detector rarely triggers on U-REF/H-REF controls. | conjunction not supported; repair subclaim confirmed, tested routing subclaim rejected | Cycle 9 found 37 RUF and 49 POF qids. Fixed repair reached CAG on 24/37 versus 11/49 (DeltaR 0.4242, 95% CI [0.2272,0.6139]), but M1 AUROC was 0.5058 and U/H false-trigger rates were 68.3%/100%; all five R1 gates failed and the final Boolean was No-Go. |
 | H14 | In baseline A-hard surface failures, a gold bridge entity and/or final answer remains question-conditionally decodable from the last-prompt hidden state above a same-context question-shuffle null, and the same target/layer signal is stronger in RUF than POF. | not evaluated; Cycle 10 Stage 0 audit stopped for human review | The cell-blind 5% audit found a conservative minimum 21/173 wrong-boundary/type candidate surfaces (12.14%) and 13/32 gold-target rows with a boundary/type error, exceeding the preregistered 10% stop. No Cycle 9 cell identity, hidden score, GPU forward, or item-level repair outcome was opened. |
+| H12b | The original frozen Qwen LAZY/DILIGENT labels on 200 natural outputs are reproducible by a different-family, approximately size-matched 14B Phi-4 judge under the exact legacy rubric without class collapse. | proposed in isolated Track 10J; awaiting execution approval | The earlier Mistral-7B replication failed with 0.685 agreement, 0.0512 kappa, and 4/196 marginals. Track 10J prospectively tests whether one different-family 14B judge clears fixed agreement, kappa, class-support, and completeness gates without rewriting H12 or using a post-hoc tiebreak. |
 
 ---
 
@@ -1377,6 +1379,64 @@ This authorization does **not** create a Cycle 11 PLAN, mark Cycle 11 as active,
 
 **Committed stop-guard verification:** After the Stage 0 checkpoint commit `0c41588`, invoking the coverage entry point returned the expected nonzero failure `PermissionError: A committed passing manual candidate audit is required`. It created neither `data/coverage_freeze.json` nor `analyses/stage0_coverage.json`. The durable guard log is `logs/cycle_10_h14_stage0_audit_guard.log` (SHA256 `3f415a151f701ee077cb6484dc793265c7d028b575d2213590dde09146538408`). This verifies the committed artifact graph stops before deserializing R0 cell labels.
 
+### PARALLEL PLAN — Track 10J: size-matched legacy judge replication
+
+> **Human track authorization (2026-08-31):** Treat the new approximately 14B judge experiment as a result-, artifact-, and decision-isolated parallel track rather than part of Cycle 10 H14. This authorization permits plan preparation only. It does not answer the open Cycle 10 Stage 0 decision and does not authorize model download, model loading, or judgment calls before approval of the written plan.
+
+**Track status:** WAITING_HUMAN
+
+**Proposed by:** human-refined-by-AI
+
+**Effort level:** low
+
+**Proposed:** Test H12b by replacing the prior independent `mistralai/Mistral-7B-Instruct-v0.3` judge with the different-family, nominal 14B `microsoft/phi-4` judge while keeping the original 200 subject-model outputs, Qwen labels, binary `LAZY/DILIGENT` construct, legacy rubric, decision thresholds, and blinding boundary fixed. The only confirmatory comparison is Phi-4 versus the original `Qwen/Qwen2.5-14B-Instruct` labels. This track creates no subject-model output and does not read, modify, resume, terminate, or provide evidence for Cycle 10 H14.
+
+**Why this is a new prospective exception:** The Cycle 9 interpretation prohibited selecting a third judge post hoc as a tiebreak after the Mistral No-Go. The human's 2026-08-31 instruction prospectively supersedes that prohibition only for this separately named and separately gated size-matched replication. Track 10J cannot majority-vote Qwen, Mistral, and Phi-4; choose whichever judge agrees most; overwrite the original labels; revise H12's failed Mistral result; or retrospectively pass any Cycle 8/9 gate.
+
+**Stage J0 — immutable inputs, model, and blind boundary.** Reuse exactly:
+
+- `outputs/baseline_natural_outputs.jsonl`: 200 rows, SHA256 `48d6cf3f186d992a7ab8ddc637826f3f05a551ac02997424420a6f383f1f31a5`.
+- `outputs/baseline_natural_labels.jsonl`: 200 original Qwen labels, 65 LAZY and 135 DILIGENT, SHA256 `72d5de8737c3d5e19c413ee298c2b2c7dc27645544dd790aaf88bc17056414f0`.
+- `outputs/selective_disengagement_cycle9_legacy_judge/data/legacy_mistral_input.jsonl`: the already blinded 200-row judge input, SHA256 `fa01a1cb9e08858454ab891ba81b0f98a8557d5d1601486f53edb0cfe9c5e1db`.
+- The private qid key with SHA256 `14dc59c60317453c4d9cdc5be8c681e2a4b36a603f0d3945fc02130cc1edc20e`.
+- The exact legacy rubric with SHA256 `0c24a94c50f47fd20b490ce1cd7bf81fee5b7a5e9f312fb173bbfd784b668c58`, reconstructed from `scripts/judge_natural_outputs.py` at commit `1e2bf37e99b53b2fbf29f2c090c076fb2d82d507` and file SHA256 `5f67f3f2c6abff3a5f92ce7f1cc310b1272b48f3c0c682b093625ea4795f9ebd`.
+
+Freeze `microsoft/phi-4` at Hugging Face revision `2db69c1c3e91a05d2c64a3185acfbaf36f744e25`, bfloat16 weights, no quantization or model substitution, deterministic decoding with `do_sample=false`, `max_new_tokens=96`, the legacy 4,000-character subject-output truncation already embodied in the input, and seed `20260831`. The pre-model manifest must bind every input and rubric hash plus the resolved model revision before any model load. If the exact revision cannot load, return `PHI4_LEGACY_NOT_EVALUATED_MODEL_LOAD`; do not silently change revision, model, precision, quantization, or prompt.
+
+The judge runner may deserialize only the opaque blind input, frozen rubric, model configuration, its own raw attempts, and its own resume state. It must be structurally unable to read the Qwen labels, private qid key, Mistral labels, Cycle 8 five-way labels, RUF/POF data, Cycle 10 artifacts, correctness/grounding fields, residuals, interventions, or treatment identities. All 200 Phi-4 final labels and raw attempts must be complete and hash-sealed before the final analyzer is permitted to open the Qwen labels and private key.
+
+**Stage J1 — exact legacy judging with symmetric parsing.** Present every opaque row once under the exact legacy behavioral rubric and message construction. Preserve each raw completion and append one durable JSONL attempt record at a time with deterministic resume support. A valid completion is one parseable JSON object with exactly the keys `label` and `reason`, a label in {`LAZY`, `DILIGENT`}, and a nonempty string reason. The prompt retains the legacy request for a concise reason, but reason length is not a parser gate because the original Qwen parser did not enforce the 20-word request and Cycle 9 showed that enforcing it can create an artificial operational failure.
+
+For an invalid initial completion, allow at most two schema-only recovery prompts that request a complete valid JSON object without restating, changing, or adding behavioral criteria. Retain every attempt and uniformly select the earliest valid attempt. Never default an invalid row to either class, infer a label from prose, normalize a third label, ask a human to adjudicate, or replace a row. J1 fails closed unless exactly 200 unique opaque ids have valid sealed labels, with zero unresolved rows and exact input coverage.
+
+**Stage J2 — frozen agreement decision.** Only after J1 is committed and sealed may the analyzer join Phi-4 labels to the original Qwen labels by the private key. Report the 2-by-2 confusion matrix, raw agreement, Cohen's kappa, Phi-4 and Qwen class marginals, and both Qwen-conditioned agreement rates. Report 10,000 qid-bootstrap confidence intervals with seed `20260831` as descriptive uncertainty only. The sole primary decision is:
+
+`PHI4_LEGACY_BINARY_REPLICATION_GO = (raw agreement >= 0.80) AND (Cohen's kappa >= 0.60) AND (Phi-4 LAZY >= 20) AND (Phi-4 DILIGENT >= 20) AND (unresolved parse failures = 0)`.
+
+No subset, prompt, parser, retry policy, label mapping, model/revision, decision threshold, metric, or manual adjudication may change after any Phi-4 output is visible. The existing Mistral result may appear only as a clearly marked historical diagnostic after the Phi-4/Qwen primary result is frozen; it cannot enter the Boolean or select an interpretation.
+
+**Interpretation boundaries:** A GO would show that at least one different-family, approximately size-matched 14B judge reproduces the frozen Qwen binary boundary on this cohort. It would not establish that 14B scale caused the improvement over Mistral-7B, that all 14B judges agree, that the labels are human-valid, or that the underlying behavior has one mechanism. A No-Go with both Phi-4 classes populated would show that size matching is insufficient for judge robustness under this operationalization. A class collapse would remain a prevalence/construct failure. Either outcome leaves the original H12 Mistral rejection and Cycle 10 H14 state unchanged.
+
+**Grounded in:** The complete Cycle 9 legacy-judge plan, raw attempts, Qwen-blind symmetric reparse, and final H12 result in this RSD; the immutable legacy inputs and rubric artifacts listed above; `outputs/NATURAL_SER_RESEARCH_MAINLINE.md`, whose H1/H2 chain depends on the original Qwen labels; and the pinned official Phi-4 model artifact [A26]. All indexed `context/` sources were reread before planning. No prior work found that can answer this project-specific cross-judge replication question without executing the frozen internal audit.
+
+**Alternatives considered:** Qwen2.5-14B itself was rejected because it is not independent from the primary judge family. A second Mistral-7B pass was rejected because it does not test the requested size-matched condition. A larger model was rejected because it would not match the requested approximately 14B scale. Phi-4 is preferred because it is a different family from Qwen, is nominally 14B, has a pinnable official artifact, and fits a bounded local inference design. Human relabeling remains the stronger construct-validity test but answers a different question.
+
+**Prediction:** `PHI4_LEGACY_BINARY_REPLICATION_GO=true`. Before any Phi-4 model download, load, or completion, predict raw Qwen-Phi-4 agreement between 0.80 and 0.90, Cohen's kappa between 0.60 and 0.75, at least 20 Phi-4 LAZY labels, at least 20 Phi-4 DILIGENT labels, and zero unresolved rows after permitted schema-only retries.
+
+**If wrong:** Do not tune the prompt or parser, choose a favorable subset, try additional judges until one passes, or use majority voting. Conclude that matching nominal parameter scale alone did not produce a robust independent replication. Keep activation and causal findings explicitly conditional on the original Qwen-defined label boundary, and require a separately planned human-anchored construct-validation study before claiming judge-independent SER labels.
+
+**Files to modify:** `context/SOURCES.md`; `context/SURVEY.md`; `configs/selective_disengagement_cycle10_phi4_legacy_judge.yaml`; `scripts/judge_selective_cycle10_phi4_legacy_judge.py`; `scripts/analyze_selective_cycle10_phi4_legacy_judge.py`; `scripts/guard_selective_cycle10_phi4_legacy_judge.py`; `scripts/run_selective_cycle10_phi4_legacy_judge_tmux.sh`; `outputs/selective_disengagement_cycle10_phi4_legacy_judge/**`; `logs/cycle_10_phi4_legacy_judge.log`; the Code Architecture section after implementation; and append-only Track 10J entries in `RSD.md`.
+
+**Estimated cost:** One approximately 30 GB model-artifact download if the pinned revision is not already cached; zero new subject-model generation, residual extraction, steering, or behavioral-label construction; exactly 200 Phi-4 judgment items with at most 400 schema-only retries; approximately 1–3 accelerator GPU-hours on two GPUs and less than one researcher-day including verification. Execution must wait until GPU/NVML health is restored.
+
+**Execution mode:** manual
+
+**Verify command:** `.venv/bin/python scripts/analyze_selective_cycle10_phi4_legacy_judge.py --config configs/selective_disengagement_cycle10_phi4_legacy_judge.yaml --print-primary`
+
+**Guard command:** `.venv/bin/python scripts/guard_selective_cycle10_phi4_legacy_judge.py --config configs/selective_disengagement_cycle10_phi4_legacy_judge.yaml --phase final --require-complete --require-blind --require-no-subject-generation --require-no-cycle10-h14-access`
+
+> **Human approval required:** Track 10J execution is not authorized. Approval must accept the exact frozen 200 rows and legacy rubric, the pinned unquantized Phi-4 revision, the blind sealing order, symmetric parser/retry policy, the single conjunctive agreement/kappa/non-collapse/completeness Boolean, the prohibition on judge selection or majority voting, and the scale-causality and Cycle 10 isolation boundaries.
+
 ---
 
 ## Human Decisions Log
@@ -1426,6 +1486,7 @@ This authorization does **not** create a Cycle 11 PLAN, mark Cycle 11 as active,
 - 2026-08-30: Human explicitly approved the committed Cycle 10 H14 PLAN and authorized manual execution under every preregistered measurement, access-order, multiplicity, and interpretation boundary.
 - 2026-08-30: Human kept Cycle 10 as the sole active H14 experiment and authorized preparation-only Cycle 11 code before results. The authorization is limited to fail-closed scaffolding and synthetic tests; it permits no real data/model access or scientific output and does not authorize a Cycle 11 PLAN or EXECUTE phase. The successor numbering remains Cycle 11 question-conditioned bridge availability, Cycle 12 bridge-path utilization, and Cycle 13 causal path repair.
 - 2026-08-30: Cycle 10 hit its preregistered cell-blind Stage 0 audit stop: a conservative 21/173 candidate surfaces were already wrong-boundary/type, above 10%. No cell labels, hidden scores, repair outcomes, or GPU forwards were opened. Execution awaits a human choice between a pre-score candidate-typing revision and measurement-infeasible termination; the nearest-length mismatch refinement also awaits ratification.
+- 2026-08-31: Human authorized planning a new approximately 14B legacy judge as Track 10J, isolated from the paused Cycle 10 H14 execution. The written plan pins Phi-4 and a prospective Qwen/Phi-4 agreement decision; no model download, model load, judgment call, majority vote, or Cycle 10 access is authorized until the track plan receives explicit approval.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
@@ -1458,3 +1519,4 @@ This authorization does **not** create a Cycle 11 PLAN, mark Cycle 11 as active,
 - Cycle 10 execution awaits explicit approval of the written H14 PLAN. No target-state extraction, generic-corpus Tuned Lens fitting, Patchscope scoring, item-level repair join, generation, judging, steering, or intervention is authorized by plan preparation alone.
 - Resolved 2026-08-30: Human approved Cycle 10 manual execution. Stage 0 candidate/coverage feasibility and Stage 1 Tuned Lens calibration remain fail-closed before target scoring; item-level repair outcomes remain sealed until Stage 5.
 - Cycle 10 human decision required at the Stage 0 audit stop: authorize a cell-blind candidate-boundary/type redesign and rerun before any cell/score access, or terminate H14 as not evaluated because the frozen NLTK single-token measurement is infeasible. Any continuation must also ratify or replace the pre-score nearest-question-length mismatch rule.
+- Track 10J execution awaits explicit approval of its written Phi-4 legacy-judge PLAN. Planning alone authorizes no model download/load or judging, does not resolve the independent Cycle 10 Stage 0 decision, and cannot reinterpret the failed Mistral H12 result.
