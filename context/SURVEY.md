@@ -482,3 +482,42 @@ the Qwen boundary; it would be consistent with, but would not causally isolate,
 a scale explanation. A failure would show that matching nominal parameter
 scale is insufficient. No indexed source directly answers this project-specific
 cross-judge replication question.
+
+### Post-plan evidence review: paper precedent versus judge fitness
+
+The Phi-4 technical report [A27] supports calling Phi-4 a strong public 14B
+general-reasoning model: it reports better results than Qwen2.5-14B-Instruct on
+9 of 12 benchmarks, including GPQA and MATH. That evidence is first-party and
+does not include HotpotQA or MuSiQue. More importantly for a deterministic JSON
+judge, Phi-4 trails Qwen2.5-14B on DROP and IFEval, and Microsoft explicitly
+identifies strict instruction following as a real weakness. Phi-4 is therefore
+credible, but not directly validated for this judging role.
+
+The closest multi-hop precedents separate into three roles:
+
+| Role in the paper | Paper and models | Implication for Track 10J |
+|---|---|---|
+| Multi-hop subject model | SOCRATES [A21] evaluates Mistral Nemo 12B, Mistral Small 22B, Mistral Large 123B, Qwen2.5 7/14/32/72B, and many other families; ICLR 2025 [A28] evaluates Mistral-Nemo-12B and Gemma-2-9B on HotpotQA/2Wiki/Bamboogle. | These papers establish task use, not judge reliability. SOCRATES also finds that within-family scaling improves latent composability only marginally, so parameter count alone is not a sufficient explanation. |
+| Multi-hop trace generator/source | GRACE [A20] includes Ministral-3-14B, Qwen 7--35B, Llama-3.1-8B, and Gemma-4-31B on MuSiQue/2WikiMHQA and logical datasets. | Ministral-3-14B is an exact public 14B paper-used candidate [A30], but its generated traces have a 42.6% unfaithful-step rate. This is a caution, not a judge endorsement. |
+| Multi-hop evaluator/judge | PathFinder [A29] uses Qwen2.5-72B-Instruct as its LLM judge and trace generator for 2WikiMultiHopQA, MuSiQue, HotpotQA, and WebQuestions. GRACE evaluates detector quality and reports Gemma-4-31B at 77.46 average step F1 versus Qwen3-14B at 56.60. | The closest role-matched evidence favors a substantially larger judge. Qwen2.5-72B is not family-independent from the primary judge; Gemma-4-31B is independent but not size-matched. |
+
+This evidence changes the preferred model according to the scientific question:
+
+1. If the primary goal is a **credible independent robustness audit**, prefer
+   `google/gemma-4-31B-it` [A33], subject to a separate hardware/load check. It
+   is different-family and has the strongest directly relevant open-weight
+   detector evidence, although it changes scale and cannot isolate a 14B effect.
+2. If **exactly 14B** is a hard design constraint, prefer
+   `mistralai/Ministral-3-14B-Instruct-2512-BF16` [A30] over Phi-4 because it is
+   public, Apache-2.0, and explicitly included in a recent multi-hop
+   faithfulness study. The claim must remain a size-matched replication, not a
+   high-confidence judge validation; its GRACE trace result is weak.
+3. If the goal is to test whether the failed Mistral-7B result was mainly a
+   **within-family capacity effect**, Mistral-Nemo-12B [A31] or Mistral Small
+   22B [A32] is more interpretable than Phi-4 because the family is held closer
+   to fixed. Nemo is Apache-2.0 but only 12B; Small is 22B, requires about 44 GB
+   in BF16, and uses the Mistral Research License.
+
+No paper validates any of these models on the exact LAZY/DILIGENT rubric. A
+model swap still requires a prospective plan revision, a new pinned revision
+and pre-run prediction, and the same blind sealing and no-model-shopping rules.
