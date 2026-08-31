@@ -1494,6 +1494,12 @@ No resource metric, subset, prompt, parser, retry policy, class mapping, model/r
 
 > **Human approval required:** Track 10J execution is not authorized. Approval must accept the exact Gemma revision and unquantized BF16/four-GPU contract, isolated runtime, J0 resource/load stop, frozen 200 rows and rubric, blind sealing order, symmetric retry/parser policy, 12-hour compute cap, single agreement Boolean, no-model-shopping rule, and non-size-matched/Cycle 10 isolation boundaries.
 
+**Execution approval (2026-08-31):** The human explicitly approved execution of the revised Track 10J plan in chat. Track 10J enters manual EXECUTE under the exact Gemma revision, four-GPU BF16/no-offload contract, J0 resource stop, blind-access order, parser/retry policy, compute cap, and frozen primary Boolean above. This approval does not alter or answer the separate Cycle 10 H14 Stage 0 decision.
+
+### EXECUTE — Track 10J
+
+**Pre-state:** Revised plan commit `cba4748eefc9549d131c30f3b040d6c8e1f324ce`; Track 10J status `EXECUTING`; execution mode `manual`. At approval, GPUs 4--7 each had 22,498 MiB free and zero utilization; GPU 0 remained occupied by an unrelated 21,824 MiB vLLM process. No Gemma artifact, isolated environment, J0 output, blind-input access, or judge output existed. The first authorized experiment is J0 implementation plus the frozen no-input load/resource gate. J1 remains closed until a committed J0 pass.
+
 ---
 
 ## Human Decisions Log
@@ -1545,6 +1551,7 @@ No resource metric, subset, prompt, parser, retry policy, class mapping, model/r
 - 2026-08-30: Cycle 10 hit its preregistered cell-blind Stage 0 audit stop: a conservative 21/173 candidate surfaces were already wrong-boundary/type, above 10%. No cell labels, hidden scores, repair outcomes, or GPU forwards were opened. Execution awaits a human choice between a pre-score candidate-typing revision and measurement-infeasible termination; the nearest-length mismatch refinement also awaits ratification.
 - 2026-08-31: Human authorized planning a new approximately 14B legacy judge as Track 10J, isolated from the paused Cycle 10 H14 execution. The written plan pins Phi-4 and a prospective Qwen/Phi-4 agreement decision; no model download, model load, judgment call, majority vote, or Cycle 10 access is authorized until the track plan receives explicit approval.
 - 2026-08-31: Human replaced the unexecuted Track 10J Phi-4 proposal with `google/gemma-4-31B-it` and requested a compute-resource check. Phi-4 was superseded before any download, load, or output. Static four-GPU/RAM/disk capacity passes, but the revised Gemma plan remains WAITING_HUMAN and requires a post-approval J0 load/throughput gate before the blind 200-row run.
+- 2026-08-31: Human explicitly approved execution of the revised Track 10J Gemma-4-31B-it plan. Manual EXECUTE begins at plan commit `cba4748`; J0 may prepare the isolated runtime and load the exact model on GPUs 4--7, while the 200-row blind input and Qwen labels remain closed until their respective committed gates.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
