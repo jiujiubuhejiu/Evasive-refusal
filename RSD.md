@@ -1602,6 +1602,10 @@ Qwen proposes exact-context candidate strings and an answer-slot subtype for all
 
 **Revised guard:** `.venv/bin/python scripts/guard_selective_cycle10_h14_llm_stage0.py --config configs/selective_disengagement_cycle10_h14_llm_stage0.yaml --phase packet --require-no-legacy-ner --require-no-cell-access --require-zero-critical-audit`.
 
+**Stage 0a cell-blind prepare (2026-08-31):** Commit-frozen code/config at `8ae22a4` prepared exactly 200 opaque qid batches and 435 bridge targets (330 from three-hop and 105 from four-hop qids; hop-index counts 200/200/35). Every dataset intermediate-answer string had a case-insensitive, whitespace-normalized exact occurrence in its frozen A-hard context; no boundary was reconstructed. Anonymous-hash-only matching marked 24 targets as possible members of the failed legacy audit so they can be excluded from the independent 40-row sample. `prepare_manifest.json` SHA256 is `2e0ae12c17b3f49ac43aadb115b1ee2fb28ca103ed544e452c759719b67463b9`; the prepared guard log SHA256 is `88d9e55f59d3b522cbef2dfe336c683986e0fb24ff8090794641cfed8cef243e`.
+
+The independent prepared-phase guard passed. It verified all source hashes; exactly 200 public batches/435 private targets; no forbidden qid, cell, subject-output, correctness, grounding, activation, or repair field in Qwen inputs; no automatic NER import or old candidate-builder dependency; legacy audit access limited to `target_id_hash`; and zero behavioral-judge calls, subject-model forwards, cell parses, repair parses, or hidden scores. Stage 0a creates no scientific H14 metric. The next authorized operation is the frozen 200-batch Qwen semantic annotation pass.
+
 ---
 
 ## Human Decisions Log
