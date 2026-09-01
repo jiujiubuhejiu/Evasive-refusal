@@ -167,7 +167,9 @@ def annotate(config_path: Path) -> dict[str, Any]:
                             "content": (
                                 "Schema-only correction: the previous response failed the frozen JSON "
                                 f"contract with: {error}. Return the same semantic decisions as one bare "
-                                "JSON object using exactly the required keys, target IDs, order, and enums."
+                                "JSON object using exactly the required keys, target IDs, order, and enums. "
+                                "The schema_version value must be the exact string "
+                                "cycle10_h14_candidate_annotation_v1."
                             ),
                         },
                     ]
@@ -232,4 +234,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

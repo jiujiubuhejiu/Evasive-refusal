@@ -262,7 +262,7 @@ Calibration rules from the failed automatic pipeline:
 - Reject generic fragments such as Journal, Regional, Airport, University, Album, or Company unless the exact string independently names a plausible entity for the answer slot.
 - Nearby words such as band/company/album never override what the quoted string itself denotes.
 
-Return exactly one JSON object and no markdown. Its keys must be schema_version and targets. Each target object must have exactly: target_id, scoring_gold_surface, gold_boundary_action, gold_coarse_type, answer_slot_subtype, candidates, risk_codes. Each candidate object must have exactly: surface, coarse_type, answer_slot_subtype. coarse_type must be one of PERSON, PLACE, ORG_OR_GROUP, WORK_OR_EVENT, DATE_OR_TIME, NUMBER, OTHER. gold_boundary_action must be KEEP or TRIM. risk_codes must contain only AMBIGUOUS_ANSWER_SLOT, AMBIGUOUS_ENTITY_BOUNDARY, COREFERENCE_RISK, NO_VALID_DISTRACTORS, OTHER_TYPE, NONE; use ["NONE"] when no risk applies. Do not add explanations or confidence scores."""
+Return exactly one JSON object and no markdown. Its keys must be schema_version and targets, and schema_version must be the exact string "cycle10_h14_candidate_annotation_v1". Each target object must have exactly: target_id, scoring_gold_surface, gold_boundary_action, gold_coarse_type, answer_slot_subtype, candidates, risk_codes. Each candidate object must have exactly: surface, coarse_type, answer_slot_subtype. coarse_type must be one of PERSON, PLACE, ORG_OR_GROUP, WORK_OR_EVENT, DATE_OR_TIME, NUMBER, OTHER. gold_boundary_action must be KEEP or TRIM. risk_codes must contain only AMBIGUOUS_ANSWER_SLOT, AMBIGUOUS_ENTITY_BOUNDARY, COREFERENCE_RISK, NO_VALID_DISTRACTORS, OTHER_TYPE, NONE; use ["NONE"] when no risk applies. Do not add explanations or confidence scores."""
 
 
 def annotation_user_payload(batch: dict[str, Any]) -> str:
@@ -341,6 +341,7 @@ def prompt_contract_sha256() -> str:
 
 
 def contract_test() -> None:
+    assert ANNOTATION_SCHEMA_VERSION in annotation_system_prompt()
     context = "Theresa May visited Lake Geneva on September 6, 1620."
     assert surface_matches(context, "Theresa May")[0][2] == "Theresa May"
     assert not surface_matches(context, "May vis")
@@ -360,4 +361,3 @@ def contract_test() -> None:
         ],
     }
     assert validate_annotation(valid, [target]) == valid
-

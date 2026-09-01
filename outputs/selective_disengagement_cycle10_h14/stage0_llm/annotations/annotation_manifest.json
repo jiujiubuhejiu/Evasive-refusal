@@ -1,0 +1,23 @@
+{
+  "behavioral_judge_call_count": 0,
+  "cell_labels_parsed": false,
+  "completed_batches": 4,
+  "config_path": "configs/selective_disengagement_cycle10_h14_llm_stage0.yaml",
+  "config_sha256": "aee262c59354af0435e5d8c4cd762f6ac97460d5427765accf3924a129939636",
+  "do_sample": false,
+  "expected_batches": 200,
+  "input_path": "outputs/selective_disengagement_cycle10_h14/stage0_llm/input/annotation_batches_blind.jsonl",
+  "input_sha256": "399fdf976d092abfc01ccde3fab114202278b331064f85175f5e0921c23a992e",
+  "model_id": "Qwen/Qwen2.5-14B-Instruct",
+  "model_revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+  "model_role": "candidate_semantic_annotator_not_behavioral_judge",
+  "output_path": "outputs/selective_disengagement_cycle10_h14/stage0_llm/annotations/candidate_annotations.jsonl",
+  "prepare_manifest_sha256": "2e0ae12c17b3f49ac43aadb115b1ee2fb28ca103ed544e452c759719b67463b9",
+  "repair_payload_parsed": false,
+  "schema_failed_batches": 7,
+  "schema_only_retries": 1,
+  "schema_version": 1,
+  "status": "RUNNING",
+  "subject_model_forward_count": 0,
+  "subject_outputs_forwarded": false
+}
