@@ -2440,6 +2440,9 @@ The pre-model manifest is \texttt{outputs/selective\_disengagement\_cycle10\_gem
   \item The separate Cycle 10 H14 Stage 0 human packet gate remains unresolved and was neither opened nor informed by Track 10J.
 \end{itemize}
 
+\noindent \textbf{Human disposition and resource release (2026-09-01):} The human provisionally accepts the Track 10J NO-GO interpretation and directs release of its GPU resources. This closes Track 10J compute and authorizes no additional judge/model search, rubric tuning, majority vote, or human-construct experiment. A read-only release audit found both \texttt{c10j\_gemma4\_j0} and \texttt{c10j\_gemma4\_j1} tmux sessions absent, zero matching Track 10J workers, and GPUs 4--7 each at 4 MiB and 0\% utilization; no termination or GPU reset was required, and out-of-scope compute processes were untouched. The 49-line audit is \texttt{outputs/selective\_disengagement\_cycle10\_gemma4\_legacy\_judge/runtime/resource\_release\_audit.json} with SHA256 \texttt{23228e2e9fa32785e71620f0fe01ec306e76200ffc592e6a1c92a39bd25f3f9d}. This acceptance is scoped to Track 10J: the global Cycle 10 state remains \texttt{WAITING\_HUMAN/INTERPRET} because the independent H14 Stage 0 packet gate is unresolved, and no Cycle 11 PLAN is authorized by this decision.
+
+
 \subsection*{EXECUTE REVISION — NER-free LLM semantic candidate Stage 0}
 
 \begin{humandecision}
@@ -2468,6 +2471,12 @@ Qwen proposes exact-context candidate strings and an answer-slot subtype for all
 
 
 \noindent \textbf{Revised guard:} \texttt{.venv/bin/python scripts/guard\_selective\_cycle10\_h14\_llm\_stage0.py --config configs/selective\_disengagement\_cycle10\_h14\_llm\_stage0.yaml --phase packet --require-no-legacy-ner --require-no-cell-access --require-zero-critical-audit}.
+
+
+\noindent \textbf{Stage 0a cell-blind prepare (2026-08-31):} Commit-frozen code/config at \texttt{8ae22a4} prepared exactly 200 opaque qid batches and 435 bridge targets (330 from three-hop and 105 from four-hop qids; hop-index counts 200/200/35). Every dataset intermediate-answer string had a case-insensitive, whitespace-normalized exact occurrence in its frozen A-hard context; no boundary was reconstructed. Anonymous-hash-only matching marked 24 targets as possible members of the failed legacy audit so they can be excluded from the independent 40-row sample. \texttt{prepare\_manifest.json} SHA256 is \texttt{2e0ae12c17b3f49ac43aadb115b1ee2fb28ca103ed544e452c759719b67463b9}; the prepared guard log SHA256 is \texttt{88d9e55f59d3b522cbef2dfe336c683986e0fb24ff8090794641cfed8cef243e}.
+
+
+The independent prepared-phase guard passed. It verified all source hashes; exactly 200 public batches/435 private targets; no forbidden qid, cell, subject-output, correctness, grounding, activation, or repair field in Qwen inputs; no automatic NER import or old candidate-builder dependency; legacy audit access limited to \texttt{target\_id\_hash}; and zero behavioral-judge calls, subject-model forwards, cell parses, repair parses, or hidden scores. Stage 0a creates no scientific H14 metric. The next authorized operation is the frozen 200-batch Qwen semantic annotation pass.
 
 
 \bigskip\hrule\bigskip
@@ -2526,6 +2535,7 @@ Qwen proposes exact-context candidate strings and an answer-slot subtype for all
   \item 2026-08-31: Human explicitly approved execution of the revised Track 10J Gemma-4-31B-it plan. Manual EXECUTE begins at plan commit \texttt{cba4748}; J0 may prepare the isolated runtime and load the exact model on GPUs 4--7, while the 200-row blind input and Qwen labels remain closed until their respective committed gates.
   \item 2026-08-31: Human rejected the failed NLTK candidate semantics, approved and authorized the revised Cycle 10 H14 Stage 0 using one independent qid-batched Qwen semantic pass, mechanical exact-span/token guards, all-risk human review, an independent 40-row zero-critical-error audit, and a 25-pair null audit; nearest-question-length matching is ratified. Execution must stop at the human packet gate before opening R0 cells.
   \item 2026-09-01: Track 10J completed its approved Gemma-4-31B-it execution and entered INTERPRET. The frozen decision is NO-GO because agreement 0.815 passed while kappa 0.539801 failed; H12c is rejected under the tested conjunction, no fallback judge was run, and the H14 packet gate remains independent.
+  \item 2026-09-01: Human provisionally accepted the Track 10J NO-GO interpretation and directed release of its GPU resources. GPUs 4--7 were already free, so no process termination or reset was needed; this closes Track 10J compute without authorizing another judge or advancing the independent H14/Cycle 11 state.
 \end{itemize}
 
 \section*{Open Questions}
@@ -2566,6 +2576,7 @@ Qwen proposes exact-context candidate strings and an answer-slot subtype for all
   \item Track 10J execution awaits explicit approval of the revised Gemma-4-31B-it PLAN. Static capacity passes only for the frozen four-GPU design; no model download/load, J0 fixture, or 200-row judging is authorized yet, and the separate Cycle 10 Stage 0 decision remains open.
   \item Resolved 2026-09-01: the human approved and Track 10J completed the exact Gemma plan. The final guard passed, but the sole agreement conjunction returned NO-GO because kappa missed 0.60; no further judge search is authorized by that approval.
   \item Human decision required after Track 10J interpretation: accept the judge-dependence boundary and keep legacy natural labels explicitly Qwen-operational, or authorize a separately planned human-anchored construct-validation study. This decision does not resolve the independent H14 Stage 0 review packets.
+  \item Resolved provisionally 2026-09-01: the human accepted the Track 10J judge-dependence interpretation and closed its compute allocation. Human-anchored construct validation remains unplanned and unauthorized; the remaining active human decision is the separate H14 Stage 0 review packet gate.
 \end{itemize}
 
 
