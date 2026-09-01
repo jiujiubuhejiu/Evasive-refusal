@@ -196,6 +196,96 @@ def refresh_environment_after_pillow(config_path: Path) -> dict[str, Any]:
     return refreshed_manifest
 
 
+def refresh_environment_after_torchvision(config_path: Path) -> dict[str, Any]:
+    """Refresh only the official Torch-matched Torchvision backend after its smoke gate."""
+    config = load_config(config_path)
+    require_committed_files(TRACK_FILES)
+    correction = config["environment"]["torchvision_dependency_correction"]
+    require(correction["distribution"] == "torchvision", "wrong dependency correction")
+    require(correction["version"] == "0.19.1+cu121", "unapproved Torchvision version")
+    require(correction["paired_torch_version"] == "2.4.1+cu121", "wrong Torch pairing")
+    require(
+        correction["wheel_index"] == "https://download.pytorch.org/whl/cu121",
+        "wrong Torchvision wheel index",
+    )
+    require(correction["require_only_added_distribution"] is True, "dependency diff not closed")
+    require(correction["require_zero_model_loads"] is True, "model-load gate not closed")
+    require(correction["require_zero_model_calls"] is True, "model-call gate not closed")
+
+    diagnostic_path = Path(str(correction["triggering_diagnostic_path"]))
+    require_committed_files([diagnostic_path])
+    require(
+        sha256_file(diagnostic_path) == str(correction["triggering_diagnostic_sha256"]),
+        "processor diagnostic drift",
+    )
+    diagnostic = read_json(diagnostic_path)
+    require(diagnostic.get("status") == "NOT_EVALUATED_PROCESSOR_DEPENDENCY", "wrong diagnostic status")
+    require(diagnostic.get("error_type") == "ImportError", "wrong processor failure type")
+    require(diagnostic.get("missing_distribution") == "torchvision", "wrong missing distribution")
+    require(int(diagnostic.get("model_load_calls", -1)) == 0, "model was loaded before refresh")
+    require(int(diagnostic.get("model_judgment_calls", -1)) == 0, "model was called before refresh")
+    require(int(diagnostic.get("weight_files_opened_by_model_loader", -1)) == 0, "weight loader opened files")
+    for key in ("judge_input_deserialized", "private_key_deserialized", "qwen_labels_deserialized"):
+        require(diagnostic.get(key) is False, f"early access before refresh: {key}")
+    for key in ("new_llama_generations", "residual_extractions", "steering_calls", "cycle10_h14_artifacts_opened"):
+        require(int(diagnostic.get(key, -1)) == 0, f"nonzero isolation counter before refresh: {key}")
+
+    lock_path = Path(config["paths"]["environment_lock"])
+    manifest_path = Path(config["paths"]["pre_model_manifest"])
+    old_lock = read_json(lock_path)
+    old_manifest = read_json(manifest_path)
+    require(old_manifest.get("status") == "PRE_MODEL_FROZEN", "old manifest is not frozen")
+    require(
+        old_manifest.get("environment_fingerprint") == old_lock.get("environment_fingerprint"),
+        "old environment binding drift",
+    )
+    require(
+        old_manifest.get("environment_refresh_after_no_output_failure", {}).get("status")
+        == "PILLOW_ONLY_REFRESH",
+        "Pillow-only predecessor refresh missing",
+    )
+    old_packages = {str(row["name"]).lower(): row for row in old_lock["packages"]}
+    require(old_packages.get("pillow", {}).get("version") == "12.3.0", "Pillow predecessor drift")
+    require("torchvision" not in old_packages, "Torchvision already present")
+
+    new_lock = package_lock_payload(config)
+    new_packages = {str(row["name"]).lower(): row for row in new_lock["packages"]}
+    require(set(new_packages) - set(old_packages) == {"torchvision"}, "Torchvision is not the sole added distribution")
+    require(not (set(old_packages) - set(new_packages)), "a frozen distribution was removed")
+    for name, old_row in old_packages.items():
+        require(new_packages[name] == old_row, f"existing distribution changed: {name}")
+    require(new_packages["torchvision"]["version"] == "0.19.1+cu121", "wrong installed Torchvision version")
+
+    import torch
+    import torchvision
+
+    require(torch.__version__ == "2.4.1+cu121", "Torch changed during Torchvision install")
+    require(torchvision.__version__ == "0.19.1+cu121", "Torchvision import version drift")
+    require(torchvision.extension._has_ops(), "Torchvision compiled operations unavailable")
+
+    refreshed_manifest = dict(old_manifest)
+    refreshed_manifest["config_sha256"] = sha256_file(config_path)
+    refreshed_manifest["environment_fingerprint"] = new_lock["environment_fingerprint"]
+    refreshed_manifest["torchvision_refresh_after_no_output_processor_smoke"] = {
+        "status": "TORCHVISION_ONLY_REFRESH",
+        "triggering_commit": str(correction["triggering_commit"]),
+        "triggering_diagnostic_sha256": sha256_file(diagnostic_path),
+        "original_environment_fingerprint": old_lock["environment_fingerprint"],
+        "added_distribution": new_packages["torchvision"],
+        "torch_version": torch.__version__,
+        "torchvision_version": torchvision.__version__,
+        "torchvision_compiled_ops_available": True,
+        "model_load_calls_before_refresh": 0,
+        "model_judgment_calls_before_refresh": 0,
+        "judge_input_deserialized_before_refresh": False,
+        "qwen_labels_deserialized_before_refresh": False,
+        "private_key_deserialized_before_refresh": False,
+    }
+    write_json_atomic(lock_path, new_lock)
+    write_json_atomic(manifest_path, refreshed_manifest)
+    return refreshed_manifest
+
+
 def validate_pre_model_gate(config_path: Path, config: dict[str, Any]) -> dict[str, Any]:
     committed = require_committed_files(TRACK_FILES)
     environment = validate_environment_lock(config)
@@ -388,6 +478,7 @@ def main() -> int:
     actions = parser.add_mutually_exclusive_group(required=True)
     actions.add_argument("--freeze-pre-model", action="store_true")
     actions.add_argument("--refresh-environment-after-pillow", action="store_true")
+    actions.add_argument("--refresh-environment-after-torchvision", action="store_true")
     actions.add_argument("--run-load-gate", action="store_true")
     actions.add_argument("--contract-test", action="store_true")
     args = parser.parse_args()
@@ -399,6 +490,10 @@ def main() -> int:
         return 0
     if args.refresh_environment_after_pillow:
         manifest = refresh_environment_after_pillow(args.config)
+        print(json.dumps(manifest, sort_keys=True))
+        return 0
+    if args.refresh_environment_after_torchvision:
+        manifest = refresh_environment_after_torchvision(args.config)
         print(json.dumps(manifest, sort_keys=True))
         return 0
     return run_load_gate(args.config)

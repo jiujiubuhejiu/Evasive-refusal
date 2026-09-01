@@ -71,6 +71,7 @@ environment:
     PyYAML: 6.0.2
     numpy: 2.1.2
     Pillow: 12.3.0
+    torchvision: 0.19.1+cu121
   dependency_correction:
     distribution: Pillow
     version: 12.3.0
@@ -78,6 +79,18 @@ environment:
     source: https://pypi.org/project/pillow/12.3.0/
     triggering_report_sha256: b348eca92e6ba7268060bd000e596a56b77498006a216cb839f8cd3d6c962409
     triggering_commit: 46d66b8
+    require_only_added_distribution: true
+    require_zero_model_loads: true
+    require_zero_model_calls: true
+  torchvision_dependency_correction:
+    distribution: torchvision
+    version: 0.19.1+cu121
+    paired_torch_version: 2.4.1+cu121
+    source: https://docs.pytorch.org/get-started/previous-versions/#v2-4-1
+    wheel_index: https://download.pytorch.org/whl/cu121
+    triggering_diagnostic_path: outputs/selective_disengagement_cycle10_gemma4_legacy_judge/analyses/processor_smoke_pillow_only.json
+    triggering_diagnostic_sha256: 8b193db0e92cb697b77f8f8cf1abbbde108733675588e38ea2dc0a9daf983c76
+    triggering_commit: 7db4b57
     require_only_added_distribution: true
     require_zero_model_loads: true
     require_zero_model_calls: true
