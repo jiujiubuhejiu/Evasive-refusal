@@ -1,0 +1,96 @@
+{
+  "config_sha256": "b110c7feb148c4f9493206ff9a688c2d2777472386908bdff75228c1d4382506",
+  "cuda_visible_devices": "4,5,6,7",
+  "cycle10_h14_artifacts_opened": 0,
+  "elapsed_seconds": 137.4034562408924,
+  "environment_fingerprint": "cd95f4973bd5cc8a4fb416646e7ab950d61dafe020f65358d4b785d1e5df3d7d",
+  "environment_lock_sha256": "1309a404ab9b5024eac62a3e69dbac0dfa51f9d84e787d0c8b1a6267f9825a46",
+  "error": "weight bytes 62546338248 != 62546177752",
+  "error_type": "PermissionError",
+  "failed_stage": "exact_snapshot_download",
+  "failure_kind": "J0_RESOURCE_OR_LOAD_FAIL",
+  "judge_input_deserialized": false,
+  "model_repository": "google/gemma-4-31B-it",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "new_llama_generations": 0,
+  "pre_model_manifest_sha256": "7be476ffd4cfe1ab903f0693f675c829de17d1fd7d4908c9c818ac7f9f881d29",
+  "preload_resources": {
+    "available_ram_gib": 336.0243110656738,
+    "cache_free_gib": 9218.798461914062,
+    "gpus": [
+      {
+        "bf16_supported": true,
+        "capability": [
+          7,
+          5
+        ],
+        "free_mib": 22336.0,
+        "name": "Quadro RTX 6000",
+        "total_mib": 22501.875,
+        "visible_index": 0
+      },
+      {
+        "bf16_supported": true,
+        "capability": [
+          7,
+          5
+        ],
+        "free_mib": 22336.0,
+        "name": "Quadro RTX 6000",
+        "total_mib": 22501.875,
+        "visible_index": 1
+      },
+      {
+        "bf16_supported": true,
+        "capability": [
+          7,
+          5
+        ],
+        "free_mib": 22336.0,
+        "name": "Quadro RTX 6000",
+        "total_mib": 22501.875,
+        "visible_index": 2
+      },
+      {
+        "bf16_supported": true,
+        "capability": [
+          7,
+          5
+        ],
+        "free_mib": 22336.0,
+        "name": "Quadro RTX 6000",
+        "total_mib": 22501.875,
+        "visible_index": 3
+      }
+    ]
+  },
+  "private_key_deserialized": false,
+  "protocol": "gemma4_legacy_ser_binary_cross_judge",
+  "qwen_labels_deserialized": false,
+  "required_packages": {
+    "PyYAML": "6.0.2",
+    "accelerate": "1.13.0",
+    "numpy": "2.1.2",
+    "torch": "2.4.1+cu121",
+    "transformers": "5.9.0"
+  },
+  "residual_extractions": 0,
+  "schema_version": 1,
+  "status": "GEMMA4_LEGACY_NOT_EVALUATED_RESOURCE",
+  "steering_calls": 0,
+  "traceback_tail": [
+    "Traceback (most recent call last):",
+    "  File \"/common/users/wx139/code/LazyMode/scripts/prepare_selective_cycle10_gemma4_legacy_judge.py\", line 205, in run_load_gate",
+    "    snapshot = download_exact_snapshot(config)",
+    "               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"/common/users/wx139/code/LazyMode/scripts/cycle10_gemma4_legacy_common.py\", line 462, in download_exact_snapshot",
+    "    return validate_exact_snapshot(config, snapshot)",
+    "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"/common/users/wx139/code/LazyMode/scripts/cycle10_gemma4_legacy_common.py\", line 444, in validate_exact_snapshot",
+    "    require(",
+    "  File \"/common/users/wx139/code/LazyMode/scripts/cycle10_gemma4_legacy_common.py\", line 122, in require",
+    "    raise PermissionError(message)",
+    "PermissionError: weight bytes 62546338248 != 62546177752"
+  ],
+  "track": "gemma4_legacy_binary_replication"
+}

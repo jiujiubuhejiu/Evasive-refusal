@@ -1,0 +1,30 @@
+{
+  "classification": "IMPLEMENTATION_ACCOUNTING_DEFECT_BEFORE_MODEL_LOAD",
+  "config_expected_tensor_payload_bytes": 62546177752,
+  "difference_physical_minus_payload_bytes": 160496,
+  "index_metadata": {
+    "total_parameters": 32682372656,
+    "total_size": 62546177752
+  },
+  "index_sha256": "d4aff3b976d69c123a29d1c085d7ba4de1ac3f4ca1726a7f81e1b11462a64ea2",
+  "model_repository": "google/gemma-4-31B-it",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "physical_file_bytes": 62546338248,
+  "schema_version": 1,
+  "shards": [
+    {
+      "filename": "model-00001-of-00002.safetensors",
+      "header_bytes_including_length_prefix": 136904,
+      "physical_file_bytes": 49784788364,
+      "tensor_payload_bytes": 49784651460
+    },
+    {
+      "filename": "model-00002-of-00002.safetensors",
+      "header_bytes_including_length_prefix": 23592,
+      "physical_file_bytes": 12761549884,
+      "tensor_payload_bytes": 12761526292
+    }
+  ],
+  "status": "DIAGNOSED",
+  "tensor_payload_bytes": 62546177752
+}
