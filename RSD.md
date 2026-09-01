@@ -1614,6 +1614,8 @@ The stopped candidate file, running manifest, and log are preserved at SHA256 `2
 
 **Prospective v2 technical repair:** Before any further Qwen call, freeze a new config/output namespace and change only two schema instructions: state the exact top-level `schema_version` literal in the original prompt and repeat that literal in the already authorized schema-only retry. Model/revision, inputs, qid batching, semantic rubric, candidate rules, temperature-independent greedy decoding, risk policy, audit policy, seed, and downstream gates remain identical. All 200 batches rerun from scratch; v1 semantic payloads are prohibited inputs. Predict zero v2 unresolved schema batches after at most one retry. This bounded format repair uses the existing manual execution authorization because it neither changes a scientific endpoint nor opens an outcome; any further systematic schema failure stops for a new human decision.
 
+**Stage 0b v2 input refreeze:** Config/code and the v1 failure were committed at `0ee0a48`. The v2 preparation reproduced byte-identical blind batches (`399fdf976d092abfc01ccde3fab114202278b331064f85175f5e0921c23a992e`) and private target/key files while changing only the prompt/config/output bindings. The new prompt SHA256 is `675876200888967a17dc28fbb420b59860032930125f71b8578fc8ea1b0a33e7`; v2 prepare-manifest and guard-log SHA256 values are `28909e4a0c81fb48e074cd109ec8ee5dc5ef9521c70a2ea3ad76e9d5fa2839df` and `d68845b040b5b81a5e11b7b88be73955105669e62dfa4f69b5e1485580a0f1c0`. The prepared guard passed again with no forbidden access. No v2 Qwen call occurred before this refreeze.
+
 ---
 
 ## Human Decisions Log
