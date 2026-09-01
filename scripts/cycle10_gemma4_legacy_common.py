@@ -602,15 +602,11 @@ def load_exact_model(config: dict[str, Any], snapshot: Path) -> tuple[Any, Any, 
     from transformers import AutoModelForMultimodalLM, AutoProcessor
 
     required = config["environment"]["required_packages"]
-    require(importlib.metadata.version("torch") == str(required["torch"]), "torch drift")
-    require(
-        importlib.metadata.version("transformers") == str(required["transformers"]),
-        "transformers drift",
-    )
-    require(
-        importlib.metadata.version("accelerate") == str(required["accelerate"]),
-        "accelerate drift",
-    )
+    for distribution_name, expected_version in required.items():
+        require(
+            importlib.metadata.version(str(distribution_name)) == str(expected_version),
+            f"{distribution_name} drift",
+        )
     validate_preload_resources(config, torch)
     for index in range(torch.cuda.device_count()):
         torch.cuda.reset_peak_memory_stats(index)

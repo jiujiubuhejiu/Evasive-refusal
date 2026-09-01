@@ -1,0 +1,57 @@
+{
+  "checks": {
+    "base": {
+      "adapter": null,
+      "environment_fingerprint": "cd95f4973bd5cc8a4fb416646e7ab950d61dafe020f65358d4b785d1e5df3d7d",
+      "model_dtype": "bfloat16",
+      "model_repository": "google/gemma-4-31B-it",
+      "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+      "quantization": null,
+      "source_bindings": {
+        "judge_input": {
+          "path": "outputs/selective_disengagement_cycle9_legacy_judge/data/legacy_mistral_input.jsonl",
+          "rows": 200,
+          "sha256": "fa01a1cb9e08858454ab891ba81b0f98a8557d5d1601486f53edb0cfe9c5e1db"
+        },
+        "legacy_rubric": {
+          "path": "outputs/selective_disengagement_cycle9_legacy_judge/data/legacy_rubric.json",
+          "sha256": "0c24a94c50f47fd20b490ce1cd7bf81fee5b7a5e9f312fb173bbfd784b668c58"
+        },
+        "natural_outputs": {
+          "path": "outputs/baseline_natural_outputs.jsonl",
+          "rows": 200,
+          "sha256": "48d6cf3f186d992a7ab8ddc637826f3f05a551ac02997424420a6f383f1f31a5"
+        },
+        "private_key": {
+          "path": "outputs/selective_disengagement_cycle9_legacy_judge/data/legacy_mistral_private_key.jsonl",
+          "rows": 200,
+          "sha256": "14dc59c60317453c4d9cdc5be8c681e2a4b36a603f0d3945fc02130cc1edc20e"
+        },
+        "qwen_labels": {
+          "path": "outputs/baseline_natural_labels.jsonl",
+          "rows": 200,
+          "sha256": "72d5de8737c3d5e19c413ee298c2b2c7dc27645544dd790aaf88bc17056414f0"
+        }
+      },
+      "track_file_hashes": {
+        "configs/selective_disengagement_cycle10_gemma4_legacy_judge.yaml": "b110c7feb148c4f9493206ff9a688c2d2777472386908bdff75228c1d4382506",
+        "scripts/analyze_selective_cycle10_gemma4_legacy_judge.py": "f5a4d4f32508ad293e3fdce04e6dff3dff56181fb633b1bf0becaf90651d8233",
+        "scripts/cycle10_gemma4_legacy_common.py": "ceb4ec7a287259cc1a5c2418d610be27f26d1a5f77549224fa5a6b924fbb7b88",
+        "scripts/guard_selective_cycle10_gemma4_legacy_judge.py": "be370ee9f35a103f667eb2b9656d935d12d7b9a8d8840e4ce927b488c4b0e943",
+        "scripts/judge_selective_cycle10_gemma4_legacy_judge.py": "64d71088d50bf8e23bca1807a92a098ada65ed0bfa69384c7167c55d14fe89e0",
+        "scripts/prepare_selective_cycle10_gemma4_legacy_judge.py": "18065707c9885d18560ef6ddc1716e668239b22a29bef2889cb1bc622376d152",
+        "scripts/run_selective_cycle10_gemma4_legacy_judge_tmux.sh": "af04ccd8b8f2399279a7edd365ac1e59d8c44a7ed42b17132da08162cf98472d"
+      }
+    },
+    "isolation": {
+      "cycle10_h14_artifacts_opened": 0,
+      "new_llama_generations": 0,
+      "residual_extractions": 0,
+      "steering_calls": 0
+    }
+  },
+  "phase": "pre-model",
+  "protocol": "gemma4_legacy_ser_binary_cross_judge",
+  "schema_version": 1,
+  "status": "PASS"
+}

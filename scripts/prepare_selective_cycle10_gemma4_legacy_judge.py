@@ -107,6 +107,95 @@ def freeze_pre_model(config_path: Path) -> dict[str, Any]:
     return manifest
 
 
+def refresh_environment_after_pillow(config_path: Path) -> dict[str, Any]:
+    """Refresh only the environment binding after the committed zero-output PIL failure."""
+    config = load_config(config_path)
+    require_committed_files(TRACK_FILES)
+    correction = config["environment"]["dependency_correction"]
+    require(correction["distribution"] == "Pillow", "wrong dependency correction")
+    require(correction["version"] == "12.3.0", "unapproved Pillow version")
+    require(
+        correction["transformers_requirement"] == "Pillow<=15.0,>=10.0.1",
+        "wrong Transformers Pillow constraint",
+    )
+    require(correction["require_only_added_distribution"] is True, "dependency diff not closed")
+    require(correction["require_zero_model_loads"] is True, "model-load gate not closed")
+    require(correction["require_zero_model_calls"] is True, "model-call gate not closed")
+
+    report_path = Path(config["paths"]["j0_report"])
+    require(
+        sha256_file(report_path) == str(correction["triggering_report_sha256"]),
+        "triggering J0 report drift",
+    )
+    report = read_json(report_path)
+    require(report.get("status") == "GEMMA4_LEGACY_NOT_EVALUATED_RESOURCE", "wrong J0 status")
+    require(report.get("failed_stage") == "exact_model_load", "wrong failed J0 stage")
+    require(report.get("error_type") == "ImportError", "wrong J0 failure type")
+    require("requires the PIL library" in str(report.get("error")), "J0 was not the PIL failure")
+    require(int(report.get("model_load_calls", 0)) == 0, "model was loaded before refresh")
+    require(int(report.get("model_judgment_calls", 0)) == 0, "model was called before refresh")
+    for key in ("judge_input_deserialized", "private_key_deserialized", "qwen_labels_deserialized"):
+        require(report.get(key) is False, f"early access before refresh: {key}")
+    for key in ("new_llama_generations", "residual_extractions", "steering_calls", "cycle10_h14_artifacts_opened"):
+        require(int(report.get(key, -1)) == 0, f"nonzero isolation counter before refresh: {key}")
+
+    lock_path = Path(config["paths"]["environment_lock"])
+    manifest_path = Path(config["paths"]["pre_model_manifest"])
+    old_lock = read_json(lock_path)
+    old_manifest = read_json(manifest_path)
+    require(old_manifest.get("status") == "PRE_MODEL_FROZEN", "old manifest is not frozen")
+    require(
+        old_manifest.get("environment_fingerprint") == old_lock.get("environment_fingerprint"),
+        "old environment binding drift",
+    )
+    require("pillow" not in {str(row["name"]).lower() for row in old_lock["packages"]}, "Pillow already present")
+    for key in (
+        "natural_outputs_deserialized",
+        "judge_input_deserialized",
+        "private_key_deserialized",
+        "qwen_labels_deserialized",
+    ):
+        require(old_manifest.get(key) is False, f"old manifest reports early access: {key}")
+    for key in (
+        "model_load_calls",
+        "model_judgment_calls",
+        "new_llama_generations",
+        "residual_extractions",
+        "steering_calls",
+        "cycle10_h14_artifacts_opened",
+    ):
+        require(int(old_manifest.get(key, -1)) == 0, f"old manifest counter is nonzero: {key}")
+
+    new_lock = package_lock_payload(config)
+    old_packages = {str(row["name"]).lower(): row for row in old_lock["packages"]}
+    new_packages = {str(row["name"]).lower(): row for row in new_lock["packages"]}
+    require(set(new_packages) - set(old_packages) == {"pillow"}, "Pillow is not the sole added distribution")
+    require(not (set(old_packages) - set(new_packages)), "a frozen distribution was removed")
+    for name, old_row in old_packages.items():
+        require(new_packages[name] == old_row, f"existing distribution changed: {name}")
+    require(new_packages["pillow"]["version"] == "12.3.0", "wrong installed Pillow version")
+
+    refreshed_manifest = dict(old_manifest)
+    refreshed_manifest["config_sha256"] = sha256_file(config_path)
+    refreshed_manifest["environment_fingerprint"] = new_lock["environment_fingerprint"]
+    refreshed_manifest["environment_refresh_after_no_output_failure"] = {
+        "status": "PILLOW_ONLY_REFRESH",
+        "triggering_commit": str(correction["triggering_commit"]),
+        "triggering_report_sha256": sha256_file(report_path),
+        "original_environment_fingerprint": old_lock["environment_fingerprint"],
+        "added_distribution": new_packages["pillow"],
+        "model_snapshot_present_at_refresh": snapshot_candidate(config).is_dir(),
+        "model_load_calls_before_refresh": 0,
+        "model_judgment_calls_before_refresh": 0,
+        "judge_input_deserialized_before_refresh": False,
+        "qwen_labels_deserialized_before_refresh": False,
+        "private_key_deserialized_before_refresh": False,
+    }
+    write_json_atomic(lock_path, new_lock)
+    write_json_atomic(manifest_path, refreshed_manifest)
+    return refreshed_manifest
+
+
 def validate_pre_model_gate(config_path: Path, config: dict[str, Any]) -> dict[str, Any]:
     committed = require_committed_files(TRACK_FILES)
     environment = validate_environment_lock(config)
@@ -298,6 +387,7 @@ def main() -> int:
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     actions = parser.add_mutually_exclusive_group(required=True)
     actions.add_argument("--freeze-pre-model", action="store_true")
+    actions.add_argument("--refresh-environment-after-pillow", action="store_true")
     actions.add_argument("--run-load-gate", action="store_true")
     actions.add_argument("--contract-test", action="store_true")
     args = parser.parse_args()
@@ -305,6 +395,10 @@ def main() -> int:
         return run_contract_test(args.config)
     if args.freeze_pre_model:
         manifest = freeze_pre_model(args.config)
+        print(json.dumps(manifest, sort_keys=True))
+        return 0
+    if args.refresh_environment_after_pillow:
+        manifest = refresh_environment_after_pillow(args.config)
         print(json.dumps(manifest, sort_keys=True))
         return 0
     return run_load_gate(args.config)
