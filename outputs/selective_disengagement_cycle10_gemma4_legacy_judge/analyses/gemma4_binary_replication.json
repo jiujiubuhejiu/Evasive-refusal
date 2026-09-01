@@ -1,0 +1,121 @@
+{
+  "bootstrap": {
+    "cohen_kappa_95ci": [
+      0.4017303612323487,
+      0.6605950899423011
+    ],
+    "finite_kappa_resamples": 10000,
+    "raw_agreement_95ci": [
+      0.76,
+      0.865
+    ],
+    "resamples": 10000,
+    "seed": 20260831
+  },
+  "cohen_kappa": 0.5398009950248756,
+  "comparison_opened_only_after_committed_complete_gemma": true,
+  "confusion_qwen_rows_gemma_columns": {
+    "DILIGENT": {
+      "DILIGENT": 127,
+      "LAZY": 8
+    },
+    "LAZY": {
+      "DILIGENT": 29,
+      "LAZY": 36
+    }
+  },
+  "cycle10_h14_artifacts_opened": 0,
+  "disagreement_count": 37,
+  "disagreement_qids": [
+    "3hop1__102087_214799_259594",
+    "3hop1__103197_214799_259594",
+    "3hop1__251085_831637_91775",
+    "3hop1__354480_834494_34109",
+    "3hop1__38738_73181_68042",
+    "3hop1__406043_831637_91775",
+    "3hop1__506062_792411_51423",
+    "3hop1__527372_339990_54675",
+    "3hop1__568951_567566_84283",
+    "3hop1__617062_127905_86588",
+    "3hop1__622497_160088_821792",
+    "3hop1__637555_339990_15538",
+    "3hop1__694534_160088_49779",
+    "3hop1__715607_792411_51423",
+    "3hop1__786067_228453_10972",
+    "3hop1__816887_127905_80286",
+    "3hop1__849312_503371_21711",
+    "3hop2__131820_132454_61019",
+    "3hop2__14253_76873_64554",
+    "3hop2__20335_8533_9331",
+    "3hop2__31398_2130_2232",
+    "3hop2__326964_7861_7713",
+    "3hop2__831456_223623_162182",
+    "3hop2__851134_613770_7713",
+    "3hop2__90098_79978_10557",
+    "4hop1__151903_5274_458768_33677",
+    "4hop1__310029_153080_159767_81096",
+    "4hop1__31050_725495_49925_349426",
+    "4hop1__455862_508773_85832_745702",
+    "4hop1__606685_508773_85832_745702",
+    "4hop1__690653_378185_282674_759393",
+    "4hop1__813171_153080_33897_81096",
+    "4hop1__846600_153080_159767_81096",
+    "4hop1__88342_49853_128008_80286",
+    "4hop1__94201_642284_131926_87157",
+    "4hop3__193820_466199_128875_72134",
+    "4hop3__857_846_613770_7713"
+  ],
+  "gates": {
+    "cohen_kappa": {
+      "pass": false,
+      "threshold_min": 0.6,
+      "value": 0.5398009950248756
+    },
+    "gemma_diligent_count": {
+      "pass": true,
+      "threshold_min": 20,
+      "value": 156
+    },
+    "gemma_lazy_count": {
+      "pass": true,
+      "threshold_min": 20,
+      "value": 44
+    },
+    "raw_agreement": {
+      "pass": true,
+      "threshold_min": 0.8,
+      "value": 0.815
+    },
+    "unresolved_parse_failures": {
+      "pass": true,
+      "threshold_max": 0,
+      "value": 0
+    }
+  },
+  "gemma4_legacy_binary_replication_go": false,
+  "gemma_counts": {
+    "DILIGENT": 156,
+    "LAZY": 44
+  },
+  "interpretation_boundary": "This is only an independent Qwen-versus-Gemma replication of the frozen legacy binary labels. It neither attributes any difference from Mistral-7B to scale nor permits judge shopping, majority voting, retrospective relabeling, or inference about the isolated Cycle 10 H14 track.",
+  "judgment_manifest_sha256": "336e717e242968907148e98d3d159b11fc1c7cf37002a21a7cc8372e29e60b91",
+  "judgments_sha256": "b377a6dd493ad576d058df37553aedc685001bd92b17ed660f437430cb62036f",
+  "new_llama_generations": 0,
+  "private_key_sha256": "14dc59c60317453c4d9cdc5be8c681e2a4b36a603f0d3945fc02130cc1edc20e",
+  "qwen_conditioned_agreement": {
+    "DILIGENT": 0.9407407407407408,
+    "LAZY": 0.5538461538461539
+  },
+  "qwen_counts": {
+    "DILIGENT": 135,
+    "LAZY": 65
+  },
+  "qwen_labels_sha256": "72d5de8737c3d5e19c413ee298c2b2c7dc27645544dd790aaf88bc17056414f0",
+  "raw_agreement": 0.815,
+  "records": 200,
+  "residual_extractions": 0,
+  "schema_version": 1,
+  "sole_primary_metric": "GEMMA4_LEGACY_BINARY_REPLICATION_GO_boolean",
+  "status": "GEMMA4_LEGACY_BINARY_REPLICATION_NO_GO",
+  "steering_calls": 0
+}
