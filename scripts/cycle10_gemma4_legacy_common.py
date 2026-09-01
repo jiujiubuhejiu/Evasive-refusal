@@ -10,6 +10,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import types
 from pathlib import Path
 from typing import Any
@@ -434,17 +435,113 @@ def validate_preload_resources(config: dict[str, Any], torch_module: Any) -> dic
     return {"gpus": gpu_rows, "available_ram_gib": ram, "cache_free_gib": disk}
 
 
-def validate_exact_snapshot(config: dict[str, Any], snapshot: Path) -> Path:
+def exact_snapshot_inventory(config: dict[str, Any], snapshot: Path) -> dict[str, Any]:
     model = config["model"]
     require(snapshot.is_dir(), f"missing exact local snapshot: {snapshot}")
     require(snapshot.name == str(model["revision"]), "resolved snapshot revision mismatch")
-    weight_files = sorted(snapshot.glob("*.safetensors"))
-    actual_weight_bytes = sum(path.stat().st_size for path in weight_files)
-    require(weight_files, "snapshot contains no safetensors")
+
+    index_path = snapshot / "model.safetensors.index.json"
+    index = read_json(index_path)
+    metadata = index.get("metadata")
+    weight_map = index.get("weight_map")
+    require(isinstance(metadata, dict), "snapshot index has no metadata object")
+    require(isinstance(weight_map, dict) and weight_map, "snapshot index has no weight map")
     require(
-        actual_weight_bytes == int(model["weight_bytes"]),
-        f"weight bytes {actual_weight_bytes} != {model['weight_bytes']}",
+        int(metadata.get("total_size", -1)) == int(model["weight_bytes"]),
+        "snapshot index tensor-byte total drift",
     )
+    require(
+        int(metadata.get("total_parameters", -1)) == int(model["total_parameters"]),
+        "snapshot index parameter total drift",
+    )
+
+    mapped_shards = sorted({str(value) for value in weight_map.values()})
+    require(
+        all(Path(name).name == name for name in mapped_shards),
+        "snapshot index contains a non-local shard path",
+    )
+    physical_shards = sorted(path.name for path in snapshot.glob("*.safetensors"))
+    require(mapped_shards == physical_shards, "snapshot shard set differs from index")
+
+    shard_rows: list[dict[str, Any]] = []
+    total_payload_bytes = 0
+    total_physical_bytes = 0
+    for shard_name in mapped_shards:
+        shard_path = snapshot / shard_name
+        physical_bytes = shard_path.stat().st_size
+        with shard_path.open("rb") as handle:
+            length_prefix = handle.read(8)
+            require(len(length_prefix) == 8, f"truncated SafeTensors prefix: {shard_name}")
+            header_bytes = int.from_bytes(length_prefix, byteorder="little", signed=False)
+            require(
+                0 < header_bytes <= physical_bytes - 8,
+                f"invalid SafeTensors header length: {shard_name}",
+            )
+            raw_header = handle.read(header_bytes)
+        try:
+            header = json.loads(raw_header.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise PermissionError(f"invalid SafeTensors header: {shard_name}") from exc
+        require(isinstance(header, dict), f"non-object SafeTensors header: {shard_name}")
+
+        expected_tensors = {
+            str(tensor_name)
+            for tensor_name, mapped_shard in weight_map.items()
+            if str(mapped_shard) == shard_name
+        }
+        actual_tensors = {str(name) for name in header if name != "__metadata__"}
+        require(
+            actual_tensors == expected_tensors,
+            f"SafeTensors/index tensor mapping drift: {shard_name}",
+        )
+        offsets: list[tuple[int, int]] = []
+        for tensor_name in sorted(actual_tensors):
+            tensor_entry = header[tensor_name]
+            require(isinstance(tensor_entry, dict), f"invalid tensor entry: {tensor_name}")
+            data_offsets = tensor_entry.get("data_offsets")
+            require(
+                isinstance(data_offsets, list) and len(data_offsets) == 2,
+                f"invalid tensor offsets: {tensor_name}",
+            )
+            start, end = (int(data_offsets[0]), int(data_offsets[1]))
+            require(0 <= start <= end, f"invalid tensor offset order: {tensor_name}")
+            offsets.append((start, end))
+
+        payload_bytes = physical_bytes - 8 - header_bytes
+        cursor = 0
+        for start, end in sorted(offsets):
+            require(start == cursor, f"non-contiguous SafeTensors payload: {shard_name}")
+            cursor = end
+        require(cursor == payload_bytes, f"SafeTensors payload length drift: {shard_name}")
+        total_payload_bytes += payload_bytes
+        total_physical_bytes += physical_bytes
+        shard_rows.append(
+            {
+                "filename": shard_name,
+                "physical_file_bytes": physical_bytes,
+                "header_bytes_including_length_prefix": 8 + header_bytes,
+                "tensor_payload_bytes": payload_bytes,
+                "tensor_count": len(actual_tensors),
+            }
+        )
+
+    require(
+        total_payload_bytes == int(model["weight_bytes"]),
+        f"tensor payload bytes {total_payload_bytes} != {model['weight_bytes']}",
+    )
+    return {
+        "index_sha256": sha256_file(index_path),
+        "index_total_parameters": int(metadata["total_parameters"]),
+        "index_tensor_payload_bytes": int(metadata["total_size"]),
+        "physical_file_bytes": total_physical_bytes,
+        "tensor_payload_bytes": total_payload_bytes,
+        "header_bytes_including_prefixes": total_physical_bytes - total_payload_bytes,
+        "shards": shard_rows,
+    }
+
+
+def validate_exact_snapshot(config: dict[str, Any], snapshot: Path) -> Path:
+    exact_snapshot_inventory(config, snapshot)
     return snapshot
 
 
@@ -639,7 +736,40 @@ def run_contract_test() -> int:
         [{"raw_text": "bad", "parse_error": "invalid JSON"}],
     )
     assert [message["role"] for message in messages] == ["system", "user", "assistant", "user"]
-    print(json.dumps({"status": "PASS", "checks": 8}, sort_keys=True))
+    with tempfile.TemporaryDirectory() as temporary_directory:
+        snapshot = Path(temporary_directory) / "test-revision"
+        snapshot.mkdir()
+        header = json.dumps(
+            {"tensor": {"dtype": "U8", "shape": [4], "data_offsets": [0, 4]}},
+            separators=(",", ":"),
+        ).encode("utf-8")
+        header += b" " * (-len(header) % 8)
+        shard_name = "model-00001-of-00001.safetensors"
+        (snapshot / shard_name).write_bytes(
+            len(header).to_bytes(8, byteorder="little") + header + b"data"
+        )
+        (snapshot / "model.safetensors.index.json").write_text(
+            json.dumps(
+                {
+                    "metadata": {"total_parameters": 4, "total_size": 4},
+                    "weight_map": {"tensor": shard_name},
+                }
+            ),
+            encoding="utf-8",
+        )
+        inventory = exact_snapshot_inventory(
+            {
+                "model": {
+                    "revision": "test-revision",
+                    "total_parameters": 4,
+                    "weight_bytes": 4,
+                }
+            },
+            snapshot,
+        )
+        assert inventory["tensor_payload_bytes"] == 4
+        assert inventory["physical_file_bytes"] > inventory["tensor_payload_bytes"]
+    print(json.dumps({"status": "PASS", "checks": 10}, sort_keys=True))
     return 0
 
 

@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.cycle10_gemma4_legacy_common import (  # noqa: E402
     DEFAULT_CONFIG,
     download_exact_snapshot,
+    exact_snapshot_inventory,
     generate_text,
     load_config,
     load_exact_model,
@@ -206,6 +207,7 @@ def run_load_gate(config_path: Path) -> int:
         report["snapshot_download_seconds"] = time.monotonic() - download_started
         report["snapshot"] = str(snapshot)
         report["snapshot_revision"] = snapshot.name
+        report["snapshot_inventory"] = exact_snapshot_inventory(config, snapshot)
         report["model_download_calls"] = 1
 
         stage = "exact_model_load"
