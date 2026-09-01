@@ -2,7 +2,7 @@
   "checks": {
     "base": {
       "adapter": null,
-      "environment_fingerprint": "cd95f4973bd5cc8a4fb416646e7ab950d61dafe020f65358d4b785d1e5df3d7d",
+      "environment_fingerprint": "673cc2b788f995ffb7f6c6c6277f279f580ce4dd2c946d65f6fc89984a57c8e9",
       "model_dtype": "bfloat16",
       "model_repository": "google/gemma-4-31B-it",
       "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
@@ -34,12 +34,12 @@
         }
       },
       "track_file_hashes": {
-        "configs/selective_disengagement_cycle10_gemma4_legacy_judge.yaml": "b110c7feb148c4f9493206ff9a688c2d2777472386908bdff75228c1d4382506",
+        "configs/selective_disengagement_cycle10_gemma4_legacy_judge.yaml": "a821ebe07a33bc60f3400d60ef57a18a9a6a6c9dbf850a3ca874b414443dd284",
         "scripts/analyze_selective_cycle10_gemma4_legacy_judge.py": "f5a4d4f32508ad293e3fdce04e6dff3dff56181fb633b1bf0becaf90651d8233",
-        "scripts/cycle10_gemma4_legacy_common.py": "ceb4ec7a287259cc1a5c2418d610be27f26d1a5f77549224fa5a6b924fbb7b88",
+        "scripts/cycle10_gemma4_legacy_common.py": "bf79002907bb6a670feb270a4115a8d96cf839cad37f4da0f010ea658a041055",
         "scripts/guard_selective_cycle10_gemma4_legacy_judge.py": "be370ee9f35a103f667eb2b9656d935d12d7b9a8d8840e4ce927b488c4b0e943",
         "scripts/judge_selective_cycle10_gemma4_legacy_judge.py": "64d71088d50bf8e23bca1807a92a098ada65ed0bfa69384c7167c55d14fe89e0",
-        "scripts/prepare_selective_cycle10_gemma4_legacy_judge.py": "18065707c9885d18560ef6ddc1716e668239b22a29bef2889cb1bc622376d152",
+        "scripts/prepare_selective_cycle10_gemma4_legacy_judge.py": "3688f18ac58f09213c6a5f8222ac2ec6581d9b27ac85d71003f97d7b82cb04e5",
         "scripts/run_selective_cycle10_gemma4_legacy_judge_tmux.sh": "af04ccd8b8f2399279a7edd365ac1e59d8c44a7ed42b17132da08162cf98472d"
       }
     },
