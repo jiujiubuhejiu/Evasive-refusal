@@ -1,5 +1,5 @@
 {
-  "environment_fingerprint": "9e6a5a61fabbb40bb777f9e3a642f0213940478e49ec574cd4c0ef6cb2af156a",
+  "environment_fingerprint": "673cc2b788f995ffb7f6c6c6277f279f580ce4dd2c946d65f6fc89984a57c8e9",
   "executable": "/common/users/wx139/code/LazyMode/.venv-gemma4-judge/bin/python",
   "packages": [
     {
@@ -371,6 +371,14 @@
       "version": "2.4.1+cu121"
     },
     {
+      "installed_bytes": 22544576,
+      "installed_content_fingerprint": "88c513d30174b605dbdd8e9f7bd890fc5d88997b2e25edf3791ced7f77ad94db",
+      "installed_file_count": 384,
+      "metadata_sha256": "2628c9885227f526257ad54695f9feb69c244b101ba30fbc9eb4f1a822270150",
+      "name": "torchvision",
+      "version": "0.19.1+cu121"
+    },
+    {
       "installed_bytes": 234042,
       "installed_content_fingerprint": "1ebb499e3b9f3efff2560942b162e2b0e563d80947c3e58468cfabc8271cbc47",
       "installed_file_count": 42,
@@ -418,6 +426,7 @@
     "accelerate": "1.13.0",
     "numpy": "2.1.2",
     "torch": "2.4.1+cu121",
+    "torchvision": "0.19.1+cu121",
     "transformers": "5.9.0"
   },
   "schema_version": 1,

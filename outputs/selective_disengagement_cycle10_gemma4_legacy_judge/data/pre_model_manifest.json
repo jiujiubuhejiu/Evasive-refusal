@@ -1,8 +1,8 @@
 {
   "config": "configs/selective_disengagement_cycle10_gemma4_legacy_judge.yaml",
-  "config_sha256": "5be37c4cad184b123532725ca2f33f9047ba1544ed2c9a08ad6148a277017664",
+  "config_sha256": "a821ebe07a33bc60f3400d60ef57a18a9a6a6c9dbf850a3ca874b414443dd284",
   "cycle10_h14_artifacts_opened": 0,
-  "environment_fingerprint": "9e6a5a61fabbb40bb777f9e3a642f0213940478e49ec574cd4c0ef6cb2af156a",
+  "environment_fingerprint": "673cc2b788f995ffb7f6c6c6277f279f580ce4dd2c946d65f6fc89984a57c8e9",
   "environment_refresh_after_no_output_failure": {
     "added_distribution": {
       "installed_bytes": 21057017,
@@ -67,5 +67,27 @@
   },
   "status": "PRE_MODEL_FROZEN",
   "steering_calls": 0,
+  "torchvision_refresh_after_no_output_processor_smoke": {
+    "added_distribution": {
+      "installed_bytes": 22544576,
+      "installed_content_fingerprint": "88c513d30174b605dbdd8e9f7bd890fc5d88997b2e25edf3791ced7f77ad94db",
+      "installed_file_count": 384,
+      "metadata_sha256": "2628c9885227f526257ad54695f9feb69c244b101ba30fbc9eb4f1a822270150",
+      "name": "torchvision",
+      "version": "0.19.1+cu121"
+    },
+    "judge_input_deserialized_before_refresh": false,
+    "model_judgment_calls_before_refresh": 0,
+    "model_load_calls_before_refresh": 0,
+    "original_environment_fingerprint": "9e6a5a61fabbb40bb777f9e3a642f0213940478e49ec574cd4c0ef6cb2af156a",
+    "private_key_deserialized_before_refresh": false,
+    "qwen_labels_deserialized_before_refresh": false,
+    "status": "TORCHVISION_ONLY_REFRESH",
+    "torch_version": "2.4.1+cu121",
+    "torchvision_compiled_ops_available": true,
+    "torchvision_version": "0.19.1+cu121",
+    "triggering_commit": "7db4b57",
+    "triggering_diagnostic_sha256": "8b193db0e92cb697b77f8f8cf1abbbde108733675588e38ea2dc0a9daf983c76"
+  },
   "track": "gemma4_legacy_binary_replication"
 }
