@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 10
 
 ## Research Goal
@@ -72,6 +72,7 @@
 | H13 | Real distractor load induces a counterfactually defined RUF subset that is detectable from the Layer-12 final-prompt state before generation and is preferentially repaired by the frozen `-2*v_nat` operator relative to persistent observed failures, while a frozen detector rarely triggers on U-REF/H-REF controls. | conjunction not supported; repair subclaim confirmed, tested routing subclaim rejected | Cycle 9 found 37 RUF and 49 POF qids. Fixed repair reached CAG on 24/37 versus 11/49 (DeltaR 0.4242, 95% CI [0.2272,0.6139]), but M1 AUROC was 0.5058 and U/H false-trigger rates were 68.3%/100%; all five R1 gates failed and the final Boolean was No-Go. |
 | H14 | In baseline A-hard surface failures, a gold bridge entity and/or final answer remains question-conditionally decodable from the last-prompt hidden state above a same-context question-shuffle null, and the same target/layer signal is stronger in RUF than POF. | not evaluated; Cycle 10 Stage 0 audit stopped for human review | The cell-blind 5% audit found a conservative minimum 21/173 wrong-boundary/type candidate surfaces (12.14%) and 13/32 gold-target rows with a boundary/type error, exceeding the preregistered 10% stop. No Cycle 9 cell identity, hidden score, GPU forward, or item-level repair outcome was opened. |
 | H12b | The original frozen Qwen LAZY/DILIGENT labels on 200 natural outputs are reproducible by a different-family, approximately size-matched 14B Phi-4 judge under the exact legacy rubric without class collapse. | proposed in isolated Track 10J; awaiting execution approval | The earlier Mistral-7B replication failed with 0.685 agreement, 0.0512 kappa, and 4/196 marginals. Track 10J prospectively tests whether one different-family 14B judge clears fixed agreement, kappa, class-support, and completeness gates without rewriting H12 or using a post-hoc tiebreak. |
+| H12c | The original frozen Qwen LAZY/DILIGENT labels on 200 natural outputs are reproducible by a different-family, stronger Gemma-4-31B-it judge under the exact legacy rubric without class collapse. | rejected under the frozen conjunction | Gemma populated both classes (44 LAZY/156 DILIGENT) and raw agreement passed at 0.815, but Cohen's kappa was 0.539801 below the fixed 0.60 gate; final guard `9ec4be8` independently replayed the NO-GO. |
 
 ---
 
@@ -1559,6 +1560,28 @@ The pre-model manifest is `outputs/selective_disengagement_cycle10_gemma4_legacy
 
 **Codex review:** No dedicated code-review tool was exposed, so post-execute review used full manual/static inspection of the Track 10J diff plus executable checks. The common, preparation, judge, analyzer, and guard contract entrypoints pass their declared 12/12/8/10/2 checks; all five Python modules compile; Bash syntax and committed-range whitespace checks pass outside the immutable raw tqdm log; and the final guard byte-authenticates the committed J1 files and independently recomputes J2. Manual review confirmed exact source/model/environment binding, committed-J0-only blind input opening, committed-complete-J1-only Qwen/private-key opening, strict symmetric parsing and recovery, per-row fsync/resume provenance, correct confusion/kappa/gate arithmetic, deterministic bootstrap, and zero H14 access. No Critical, High, or Medium finding affects the reported result. One retained Low operational limitation is that the 12-hour check occurs between rows, so a single already-started generation is not interrupted at the exact boundary; this run completed in 2,075.384 seconds versus the 43,200-second cap and is unaffected. No post-result implementation change or rerun was made.
 
+### INTERPRET — Track 10J
+
+**Analysis:** H12c is not supported under the frozen conjunctive criterion. This is a populated-class construct-replication failure, not model collapse or resource failure: Gemma called 44 rows `LAZY` and 156 `DILIGENT`, and overall agreement narrowly cleared its gate, but the chance-corrected boundary did not. The asymmetry is concentrated in the Qwen `LAZY` class: Gemma agreed on 36/65 (0.553846) versus 127/135 (0.940741) for Qwen `DILIGENT`, with 29 Qwen-LAZY/Gemma-DILIGENT disagreements and only 8 in the reverse direction. Thus a stronger, literature-motivated different-family judge still does not robustly reproduce the Qwen binary operational boundary. This limits judge-independent interpretation of the legacy SER labels but does not erase results explicitly defined and analyzed under the frozen Qwen operational label.
+
+**Prediction delta:**
+- Predicted primary decision: `GEMMA4_LEGACY_BINARY_REPLICATION_GO=true`; actual: `false`. The scientific prediction was wrong.
+- Predicted raw agreement [0.82, 0.92]; actual 0.815, 0.005 below the predicted lower bound but above the 0.80 decision gate.
+- Predicted kappa [0.62, 0.80]; actual 0.539801, 0.080199 below the predicted lower bound and the sole failed primary gate.
+- Predicted at least 20 rows in each Gemma class and zero unresolved rows; actual 44/156 with zero unresolved, so the completeness/non-collapse predictions were accurate.
+- Predicted J0 pass at at most 21 GiB peak per card and 2--6 hours for J1; J0 passed with maximum reserved memory 16,672 MiB, while J1 completed in 0.576 hours, 1.424 hours faster than the predicted lower bound. Feasibility was predicted correctly; throughput was substantially underestimated.
+
+**Hypothesis updates:**
+- H12c: rejected under the tested legacy rubric and preregistered conjunction. A stronger 31B independent judge did not clear the frozen kappa requirement despite adequate class support.
+- H12b: remains superseded and unexecuted; Phi-4 supplied no result. H12's failed Mistral replication remains unchanged and cannot be rehabilitated by the higher Gemma agreement.
+
+**Next step proposal:** Do not run additional judges, retune the rubric, or majority-vote these labels. If a judge-independent SER construct is needed, the next experiment should be separately planned human-anchored validation with a frozen annotation protocol, multiple independent annotators, and prespecified treatment of the Qwen-LAZY/Gemma-DILIGENT boundary. Until then, describe the existing natural-label findings as Qwen-operational rather than model-invariant.
+
+**Open questions:**
+- Does the intended human construct agree with Qwen, Gemma, neither, or a finer-grained taxonomy on the 29 Qwen-LAZY/Gemma-DILIGENT cases?
+- Should the paper retain the binary legacy labels only as an explicitly Qwen-defined measurement, or invest in human-anchored construct validation before making broader SER claims?
+- The separate Cycle 10 H14 Stage 0 human packet gate remains unresolved and was neither opened nor informed by Track 10J.
+
 ### EXECUTE REVISION — NER-free LLM semantic candidate Stage 0
 
 > **Human revision and execution authorization (2026-08-31):** The human rejected reuse of the failed automatic NER/type pipeline, selected the bridge-first, single-pass independent-LLM, qid-batched, structure-guarded design with all risk rows reviewed and a 40-row zero-critical-error audit, and instructed the project to audit and execute this revised Stage 0. This explicitly ratifies deterministic nearest-absolute-question-token-length matching within hop in place of the infeasible fixed bin. It supersedes only the old Stage 0 NER/candidate/audit construction; all H14 downstream access locks, coverage minima, co-primary gates, multiplicity correction, and interpretation boundaries remain unchanged.
@@ -1632,6 +1655,7 @@ Qwen proposes exact-context candidate strings and an answer-slot subtype for all
 - 2026-08-31: Human replaced the unexecuted Track 10J Phi-4 proposal with `google/gemma-4-31B-it` and requested a compute-resource check. Phi-4 was superseded before any download, load, or output. Static four-GPU/RAM/disk capacity passes, but the revised Gemma plan remains WAITING_HUMAN and requires a post-approval J0 load/throughput gate before the blind 200-row run.
 - 2026-08-31: Human explicitly approved execution of the revised Track 10J Gemma-4-31B-it plan. Manual EXECUTE begins at plan commit `cba4748`; J0 may prepare the isolated runtime and load the exact model on GPUs 4--7, while the 200-row blind input and Qwen labels remain closed until their respective committed gates.
 - 2026-08-31: Human rejected the failed NLTK candidate semantics, approved and authorized the revised Cycle 10 H14 Stage 0 using one independent qid-batched Qwen semantic pass, mechanical exact-span/token guards, all-risk human review, an independent 40-row zero-critical-error audit, and a 25-pair null audit; nearest-question-length matching is ratified. Execution must stop at the human packet gate before opening R0 cells.
+- 2026-09-01: Track 10J completed its approved Gemma-4-31B-it execution and entered INTERPRET. The frozen decision is NO-GO because agreement 0.815 passed while kappa 0.539801 failed; H12c is rejected under the tested conjunction, no fallback judge was run, and the H14 packet gate remains independent.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
@@ -1668,3 +1692,5 @@ Qwen proposes exact-context candidate strings and an answer-slot subtype for all
 - Track 10J execution awaits explicit approval of its written Phi-4 legacy-judge PLAN. Planning alone authorizes no model download/load or judging, does not resolve the independent Cycle 10 Stage 0 decision, and cannot reinterpret the failed Mistral H12 result.
 - Superseded 2026-08-31: the unexecuted Phi-4 Track 10J open question above no longer describes the selected model and cannot authorize execution.
 - Track 10J execution awaits explicit approval of the revised Gemma-4-31B-it PLAN. Static capacity passes only for the frozen four-GPU design; no model download/load, J0 fixture, or 200-row judging is authorized yet, and the separate Cycle 10 Stage 0 decision remains open.
+- Resolved 2026-09-01: the human approved and Track 10J completed the exact Gemma plan. The final guard passed, but the sole agreement conjunction returned NO-GO because kappa missed 0.60; no further judge search is authorized by that approval.
+- Human decision required after Track 10J interpretation: accept the judge-dependence boundary and keep legacy natural labels explicitly Qwen-operational, or authorize a separately planned human-anchored construct-validation study. This decision does not resolve the independent H14 Stage 0 review packets.
