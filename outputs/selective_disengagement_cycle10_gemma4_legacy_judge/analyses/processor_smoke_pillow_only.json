@@ -1,0 +1,27 @@
+{
+  "config_sha256": "5be37c4cad184b123532725ca2f33f9047ba1544ed2c9a08ad6148a277017664",
+  "cycle10_h14_artifacts_opened": 0,
+  "environment_fingerprint": "9e6a5a61fabbb40bb777f9e3a642f0213940478e49ec574cd4c0ef6cb2af156a",
+  "environment_lock_sha256": "7feea45c151e324e88da2dbb5fcc6d1bc2503a4db4436d37ad2fe6352a0b74a8",
+  "error": "Gemma4VideoProcessor requires the Torchvision library but it was not found in the isolated environment.",
+  "error_type": "ImportError",
+  "judge_input_deserialized": false,
+  "missing_distribution": "torchvision",
+  "model_judgment_calls": 0,
+  "model_load_calls": 0,
+  "model_repository": "google/gemma-4-31B-it",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "new_llama_generations": 0,
+  "pillow": {
+    "installed_content_fingerprint": "ce64f18679f198994430cad1d2fd1846eb541dbcd8779ee5e95d5e46984534cf",
+    "version": "12.3.0"
+  },
+  "private_key_deserialized": false,
+  "processor_instantiation_calls": 1,
+  "qwen_labels_deserialized": false,
+  "residual_extractions": 0,
+  "schema_version": 1,
+  "status": "NOT_EVALUATED_PROCESSOR_DEPENDENCY",
+  "steering_calls": 0,
+  "weight_files_opened_by_model_loader": 0
+}

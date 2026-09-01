@@ -1,5 +1,5 @@
 {
-  "environment_fingerprint": "cd95f4973bd5cc8a4fb416646e7ab950d61dafe020f65358d4b785d1e5df3d7d",
+  "environment_fingerprint": "9e6a5a61fabbb40bb777f9e3a642f0213940478e49ec574cd4c0ef6cb2af156a",
   "executable": "/common/users/wx139/code/LazyMode/.venv-gemma4-judge/bin/python",
   "packages": [
     {
@@ -267,6 +267,14 @@
       "version": "26.3"
     },
     {
+      "installed_bytes": 21057017,
+      "installed_content_fingerprint": "ce64f18679f198994430cad1d2fd1846eb541dbcd8779ee5e95d5e46984534cf",
+      "installed_file_count": 239,
+      "metadata_sha256": "8fc07146cab33ef7582361dab6eac596d340b03ec648f18217da7894f73838c8",
+      "name": "pillow",
+      "version": "12.3.0"
+    },
+    {
       "installed_bytes": 5665975,
       "installed_content_fingerprint": "c85245fcce43c34d52064d50092159ad7d68fc012ca104da72faa47048854f1d",
       "installed_file_count": 481,
@@ -405,6 +413,7 @@
   ],
   "python": "3.12.3 (main, Jun 19 2026, 12:46:00) [GCC 13.3.0]",
   "required_packages": {
+    "Pillow": "12.3.0",
     "PyYAML": "6.0.2",
     "accelerate": "1.13.0",
     "numpy": "2.1.2",

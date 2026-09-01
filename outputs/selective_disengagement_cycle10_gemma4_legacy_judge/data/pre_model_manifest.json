@@ -1,8 +1,28 @@
 {
   "config": "configs/selective_disengagement_cycle10_gemma4_legacy_judge.yaml",
-  "config_sha256": "b110c7feb148c4f9493206ff9a688c2d2777472386908bdff75228c1d4382506",
+  "config_sha256": "5be37c4cad184b123532725ca2f33f9047ba1544ed2c9a08ad6148a277017664",
   "cycle10_h14_artifacts_opened": 0,
-  "environment_fingerprint": "cd95f4973bd5cc8a4fb416646e7ab950d61dafe020f65358d4b785d1e5df3d7d",
+  "environment_fingerprint": "9e6a5a61fabbb40bb777f9e3a642f0213940478e49ec574cd4c0ef6cb2af156a",
+  "environment_refresh_after_no_output_failure": {
+    "added_distribution": {
+      "installed_bytes": 21057017,
+      "installed_content_fingerprint": "ce64f18679f198994430cad1d2fd1846eb541dbcd8779ee5e95d5e46984534cf",
+      "installed_file_count": 239,
+      "metadata_sha256": "8fc07146cab33ef7582361dab6eac596d340b03ec648f18217da7894f73838c8",
+      "name": "pillow",
+      "version": "12.3.0"
+    },
+    "judge_input_deserialized_before_refresh": false,
+    "model_judgment_calls_before_refresh": 0,
+    "model_load_calls_before_refresh": 0,
+    "model_snapshot_present_at_refresh": true,
+    "original_environment_fingerprint": "cd95f4973bd5cc8a4fb416646e7ab950d61dafe020f65358d4b785d1e5df3d7d",
+    "private_key_deserialized_before_refresh": false,
+    "qwen_labels_deserialized_before_refresh": false,
+    "status": "PILLOW_ONLY_REFRESH",
+    "triggering_commit": "46d66b8",
+    "triggering_report_sha256": "b348eca92e6ba7268060bd000e596a56b77498006a216cb839f8cd3d6c962409"
+  },
   "execution_approval_commit": "c27f1f8",
   "judge_input_deserialized": false,
   "model_download_calls": 0,

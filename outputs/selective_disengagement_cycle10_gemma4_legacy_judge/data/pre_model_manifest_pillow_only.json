@@ -1,0 +1,71 @@
+{
+  "config": "configs/selective_disengagement_cycle10_gemma4_legacy_judge.yaml",
+  "config_sha256": "5be37c4cad184b123532725ca2f33f9047ba1544ed2c9a08ad6148a277017664",
+  "cycle10_h14_artifacts_opened": 0,
+  "environment_fingerprint": "9e6a5a61fabbb40bb777f9e3a642f0213940478e49ec574cd4c0ef6cb2af156a",
+  "environment_refresh_after_no_output_failure": {
+    "added_distribution": {
+      "installed_bytes": 21057017,
+      "installed_content_fingerprint": "ce64f18679f198994430cad1d2fd1846eb541dbcd8779ee5e95d5e46984534cf",
+      "installed_file_count": 239,
+      "metadata_sha256": "8fc07146cab33ef7582361dab6eac596d340b03ec648f18217da7894f73838c8",
+      "name": "pillow",
+      "version": "12.3.0"
+    },
+    "judge_input_deserialized_before_refresh": false,
+    "model_judgment_calls_before_refresh": 0,
+    "model_load_calls_before_refresh": 0,
+    "model_snapshot_present_at_refresh": true,
+    "original_environment_fingerprint": "cd95f4973bd5cc8a4fb416646e7ab950d61dafe020f65358d4b785d1e5df3d7d",
+    "private_key_deserialized_before_refresh": false,
+    "qwen_labels_deserialized_before_refresh": false,
+    "status": "PILLOW_ONLY_REFRESH",
+    "triggering_commit": "46d66b8",
+    "triggering_report_sha256": "b348eca92e6ba7268060bd000e596a56b77498006a216cb839f8cd3d6c962409"
+  },
+  "execution_approval_commit": "c27f1f8",
+  "judge_input_deserialized": false,
+  "model_download_calls": 0,
+  "model_judgment_calls": 0,
+  "model_load_calls": 0,
+  "model_repository": "google/gemma-4-31B-it",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "model_snapshot_present_before_gate": false,
+  "natural_outputs_deserialized": false,
+  "new_llama_generations": 0,
+  "plan_revision_commit": "cba4748eefc9549d131c30f3b040d6c8e1f324ce",
+  "private_key_deserialized": false,
+  "protocol": "gemma4_legacy_ser_binary_cross_judge",
+  "qwen_labels_deserialized": false,
+  "residual_extractions": 0,
+  "schema_version": 1,
+  "source_bindings": {
+    "judge_input": {
+      "path": "outputs/selective_disengagement_cycle9_legacy_judge/data/legacy_mistral_input.jsonl",
+      "rows": 200,
+      "sha256": "fa01a1cb9e08858454ab891ba81b0f98a8557d5d1601486f53edb0cfe9c5e1db"
+    },
+    "legacy_rubric": {
+      "path": "outputs/selective_disengagement_cycle9_legacy_judge/data/legacy_rubric.json",
+      "sha256": "0c24a94c50f47fd20b490ce1cd7bf81fee5b7a5e9f312fb173bbfd784b668c58"
+    },
+    "natural_outputs": {
+      "path": "outputs/baseline_natural_outputs.jsonl",
+      "rows": 200,
+      "sha256": "48d6cf3f186d992a7ab8ddc637826f3f05a551ac02997424420a6f383f1f31a5"
+    },
+    "private_key": {
+      "path": "outputs/selective_disengagement_cycle9_legacy_judge/data/legacy_mistral_private_key.jsonl",
+      "rows": 200,
+      "sha256": "14dc59c60317453c4d9cdc5be8c681e2a4b36a603f0d3945fc02130cc1edc20e"
+    },
+    "qwen_labels": {
+      "path": "outputs/baseline_natural_labels.jsonl",
+      "rows": 200,
+      "sha256": "72d5de8737c3d5e19c413ee298c2b2c7dc27645544dd790aaf88bc17056414f0"
+    }
+  },
+  "status": "PRE_MODEL_FROZEN",
+  "steering_calls": 0,
+  "track": "gemma4_legacy_binary_replication"
+}
