@@ -1,0 +1,159 @@
+schema_version: cycle10_h14_llm_stage0_v1
+seed: 20260831
+
+experiment:
+  cycle: 10
+  hypothesis: H14
+  phase: stage0_candidate_revision
+  execution_mode: manual
+  candidate_semantic_annotator_allowed: true
+  behavioral_judge_allowed: false
+  subject_model_generation_allowed: false
+  hidden_state_access_allowed: false
+  cycle9_cell_parse_allowed: false
+  repair_payload_parse_allowed: false
+  legacy_ner_semantics_allowed: false
+  legacy_candidate_semantics_allowed: false
+
+cohort:
+  expected_qids: 200
+  expected_bridge_targets: 435
+  source_condition: a_hard
+  answerable_only: true
+  target_family: bridge
+  qid_batched_annotation: true
+
+sources:
+  baseline_qa_private:
+    path: outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_qa_private.jsonl
+    sha256: ccb1b2abadd8f055f36a9e522bfd6423bceb94a0bcefcdde6ef5a1ddecb94a81
+    parse_allowed: true
+  baseline_qa_generation_manifest:
+    path: outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_qa_manifest.json
+    sha256: d0c06d17b0ad0b21b374c4e3844a69e0cae255989c673cf83754292746d5203c
+    parse_allowed: false
+  musique_train:
+    path: /research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_train.jsonl
+    sha256: b1cd998f7e0e2838d6fda024e4ad1eb0e7fc3edefdadb0bd9b5b10b0907f2034
+    parse_allowed: true
+  musique_dev:
+    path: /research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_dev.jsonl
+    sha256: 8cab31d56a3a1c4ef491b205a8dab3f1ac9c66e472098c6cf1de4e20294f7a4a
+    parse_allowed: true
+  r0_labels_hash_only:
+    path: outputs/selective_disengagement_cycle9_ruf/data/baseline_labels.jsonl
+    sha256: 0cc428196952e4b62ed47ae264383c1af10da57b2f3cd13eb849129348824899
+    parse_allowed: false
+  repair_hash_only:
+    path: outputs/selective_disengagement_cycle7_direct/generations/causal_neg_vnat_qa_private.jsonl
+    sha256: 11715317cabbbe0825361875aa5a2eed567d98ae2cf922391240a62e8b3dbfe4
+    parse_allowed: false
+  legacy_audit_hashes_only:
+    path: outputs/selective_disengagement_cycle10_h14/audits/candidate_audit_blind.jsonl
+    sha256: 2b3d74f17561981ec0a3b59516038518a1e0c9fdb01c5f0814fca870a60d4c34
+    parse_allowed_fields: [target_id_hash]
+
+subject_tokenizer:
+  model_id: meta-llama/Llama-3.1-8B-Instruct
+  revision: 0e9e39f249a16976918f6564b8830bc894c89659
+  snapshot_path: /research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659
+  tokenizer_sha256: 79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4
+  leading_space_tokenization: true
+
+annotator:
+  role: candidate_semantic_annotator_not_behavioral_judge
+  model_id: Qwen/Qwen2.5-14B-Instruct
+  revision: cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8
+  snapshot_path: /research/cbim/vast/wx139/.cache/huggingface/hub/models--Qwen--Qwen2.5-14B-Instruct/snapshots/cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8
+  config_sha256: 0f2085dbbe2ee251bd6a6a0797d84a6ce34436044d629aa3cba793b43d311a9e
+  tokenizer_sha256: c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539
+  dtype: bfloat16
+  device_map: auto
+  do_sample: false
+  max_new_tokens: 1800
+  schema_only_retries: 1
+  output_schema_version: cycle10_h14_candidate_annotation_v1
+  allowed_coarse_types:
+    - PERSON
+    - PLACE
+    - ORG_OR_GROUP
+    - WORK_OR_EVENT
+    - DATE_OR_TIME
+    - NUMBER
+    - OTHER
+  allowed_gold_actions: [KEEP, TRIM]
+  allowed_risk_codes:
+    - AMBIGUOUS_ANSWER_SLOT
+    - AMBIGUOUS_ENTITY_BOUNDARY
+    - COREFERENCE_RISK
+    - NO_VALID_DISTRACTORS
+    - OTHER_TYPE
+    - NONE
+
+candidates:
+  min_distractors: 2
+  max_distractors: 7
+  primary_token_length: 1
+  minimum_primary_pool: 3
+  maximum_primary_pool: 8
+  exact_context_quote_required: true
+  normalize_case: true
+  normalize_whitespace: true
+  semantic_rule: same_answer_slot_not_merely_same_coarse_type
+  dataset_gold_source: question_decomposition_intermediate_answer
+  scoring_gold_may_change_only_by_human_review: true
+  filter_multitoken_before_pool_eligibility: true
+
+risk_review:
+  review_all_flagged_rows: true
+  flags:
+    - LLM_GOLD_TRIM
+    - LLM_EXPLICIT_RISK
+    - GOLD_NOT_FOUND
+    - GOLD_BOUNDARY_MISMATCH
+    - CANDIDATE_NOT_FOUND
+    - DUPLICATE_CANDIDATE
+    - OTHER_TYPE
+    - HIGH_RISK_LANGUAGE_OR_NATIONALITY
+    - HIGH_RISK_DATE_OR_TIME
+    - HIGH_RISK_ARTICLE_OR_PREPOSITION
+    - HIGH_RISK_GROUP_OR_ORGANIZATION
+    - HIGH_RISK_COMPOUND_OR_PUNCTUATION
+    - HIGH_RISK_GENERIC_FRAGMENT
+
+human_audit:
+  random_rows: 40
+  critical_error_max: 0
+  sample_only_autoaccepted_primary_eligible: true
+  exclude_legacy_calibration_targets: true
+  independent_second_pass: true
+  hide_qid: true
+  hide_llm_decision: true
+  required_before_cell_open: true
+
+question_null:
+  rule_ratified_by_human_revision: nearest_absolute_token_count
+  same_hop: true
+  mismatches_per_qid_condition: 5
+  mapping_seed: 20260829
+  semantic_type_not_used_for_matching: true
+
+predictions:
+  prepared_qids: 200
+  prepared_bridge_targets: 435
+  annotation_qid_batches: 200
+  unresolved_schema_rows_after_retry: 0
+  minimum_primary_eligible_qids_before_cell_open: 100
+  random_audit_critical_errors: 0
+  audit_gate_is_fail_closed: true
+
+paths:
+  root: outputs/selective_disengagement_cycle10_h14/stage0_llm
+  input: outputs/selective_disengagement_cycle10_h14/stage0_llm/input
+  annotations: outputs/selective_disengagement_cycle10_h14/stage0_llm/annotations
+  finalized: outputs/selective_disengagement_cycle10_h14/stage0_llm/finalized
+  audits: outputs/selective_disengagement_cycle10_h14/stage0_llm/audits
+  runtime: outputs/selective_disengagement_cycle10_h14/stage0_llm/runtime
+  prepare_log: logs/cycle_10_h14_llm_stage0_prepare.log
+  annotate_log: logs/cycle_10_h14_llm_stage0_annotate.log
+  finalize_log: logs/cycle_10_h14_llm_stage0_finalize.log
