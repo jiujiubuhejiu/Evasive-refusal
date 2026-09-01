@@ -1,0 +1,234 @@
+{
+  "completed_records": 200,
+  "config": "configs/selective_disengagement_cycle10_gemma4_legacy_judge.yaml",
+  "config_sha256": "a821ebe07a33bc60f3400d60ef57a18a9a6a6c9dbf850a3ca874b414443dd284",
+  "cuda_visible_devices": "4,5,6,7",
+  "cumulative_wall_seconds": 2075.3837748188525,
+  "cycle10_h14_artifacts_opened": 0,
+  "duplicate_records": 0,
+  "environment_fingerprint": "673cc2b788f995ffb7f6c6c6277f279f580ce4dd2c946d65f6fc89984a57c8e9",
+  "expected_records": 200,
+  "gpu_hours": 2.3059819727908404,
+  "initial_parse_failures": 2,
+  "input": "outputs/selective_disengagement_cycle9_legacy_judge/data/legacy_mistral_input.jsonl",
+  "input_sha256": "fa01a1cb9e08858454ab891ba81b0f98a8557d5d1601486f53edb0cfe9c5e1db",
+  "j0_attempts_sha256": "cb2ddd77a571bd2b8422d2fe50293af60715537a2b30e3a6a5d79e790ab26b59",
+  "j0_report_sha256": "d46cf21d06dff01af68a8e0714b748a4b647aeb8eda666c68dbff4d7ed4b7595",
+  "judge_input_opened_after_committed_j0": true,
+  "label_counts": {
+    "DILIGENT": 156,
+    "LAZY": 44
+  },
+  "load_metadata": {
+    "compatibility": {
+      "active": true,
+      "canonical_class_module": "torch.distributed.device_mesh",
+      "canonical_import": "torch.distributed.device_mesh.DeviceMesh",
+      "scope": "import_only",
+      "stale_import": "torch.distributed.tensor.device_mesh.DeviceMesh",
+      "upstream_merge_commit": "c3b7df0",
+      "upstream_pr": "https://github.com/huggingface/transformers/pull/46205"
+    },
+    "device_map": {
+      "lm_head": 0,
+      "model.embed_vision": 3,
+      "model.language_model.embed_tokens": 0,
+      "model.language_model.layers.0": 0,
+      "model.language_model.layers.1": 0,
+      "model.language_model.layers.10": 0,
+      "model.language_model.layers.11": 0,
+      "model.language_model.layers.12": 1,
+      "model.language_model.layers.13": 1,
+      "model.language_model.layers.14": 1,
+      "model.language_model.layers.15": 1,
+      "model.language_model.layers.16": 1,
+      "model.language_model.layers.17": 1,
+      "model.language_model.layers.18": 1,
+      "model.language_model.layers.19": 1,
+      "model.language_model.layers.2": 0,
+      "model.language_model.layers.20": 1,
+      "model.language_model.layers.21": 1,
+      "model.language_model.layers.22": 1,
+      "model.language_model.layers.23": 1,
+      "model.language_model.layers.24": 1,
+      "model.language_model.layers.25": 1,
+      "model.language_model.layers.26": 1,
+      "model.language_model.layers.27": 1,
+      "model.language_model.layers.28": 1,
+      "model.language_model.layers.29": 2,
+      "model.language_model.layers.3": 0,
+      "model.language_model.layers.30": 2,
+      "model.language_model.layers.31": 2,
+      "model.language_model.layers.32": 2,
+      "model.language_model.layers.33": 2,
+      "model.language_model.layers.34": 2,
+      "model.language_model.layers.35": 2,
+      "model.language_model.layers.36": 2,
+      "model.language_model.layers.37": 2,
+      "model.language_model.layers.38": 2,
+      "model.language_model.layers.39": 2,
+      "model.language_model.layers.4": 0,
+      "model.language_model.layers.40": 2,
+      "model.language_model.layers.41": 2,
+      "model.language_model.layers.42": 2,
+      "model.language_model.layers.43": 2,
+      "model.language_model.layers.44": 2,
+      "model.language_model.layers.45": 2,
+      "model.language_model.layers.46": 3,
+      "model.language_model.layers.47": 3,
+      "model.language_model.layers.48": 3,
+      "model.language_model.layers.49": 3,
+      "model.language_model.layers.5": 0,
+      "model.language_model.layers.50": 3,
+      "model.language_model.layers.51": 3,
+      "model.language_model.layers.52": 3,
+      "model.language_model.layers.53": 3,
+      "model.language_model.layers.54": 3,
+      "model.language_model.layers.55": 3,
+      "model.language_model.layers.56": 3,
+      "model.language_model.layers.57": 3,
+      "model.language_model.layers.58": 3,
+      "model.language_model.layers.59": 3,
+      "model.language_model.layers.6": 0,
+      "model.language_model.layers.7": 0,
+      "model.language_model.layers.8": 0,
+      "model.language_model.layers.9": 0,
+      "model.language_model.norm": 3,
+      "model.language_model.rotary_emb": 3,
+      "model.vision_tower": 0
+    },
+    "max_memory": {
+      "0": 22548578304,
+      "1": 22548578304,
+      "2": 22548578304,
+      "3": 22548578304
+    }
+  },
+  "loaded_model": {
+    "conceptual_parameter_count_with_tied_aliases": 32682372656,
+    "floating_parameter_dtypes": [
+      "torch.bfloat16"
+    ],
+    "parameter_count": 32682372656,
+    "tie_word_embeddings": true,
+    "tied_embedding_numel": 1409286144,
+    "tied_parameter_alias_names": [
+      "lm_head.weight",
+      "model.language_model.embed_tokens.weight"
+    ],
+    "unique_in_memory_parameter_count": 31273086512,
+    "visible_cuda_devices_used": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "max_new_tokens": 96,
+  "max_wall_seconds": 43200,
+  "missing_records": 0,
+  "model_dtype": "bfloat16",
+  "model_load_seconds": 26.48566293530166,
+  "model_repository": "google/gemma-4-31B-it",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "new_gemma_judgment_items": 200,
+  "new_gemma_model_calls": 202,
+  "new_llama_generations": 0,
+  "output": "outputs/selective_disengagement_cycle10_gemma4_legacy_judge/judgments/gemma4_legacy_labels.jsonl",
+  "output_sha256": "b377a6dd493ad576d058df37553aedc685001bd92b17ed660f437430cb62036f",
+  "parse_failures": 0,
+  "peak_memory_limit_mib": 22000.0,
+  "peak_memory_mib": [
+    {
+      "allocated_mib": 15359.8095703125,
+      "reserved_mib": 15740.0,
+      "visible_index": 0
+    },
+    {
+      "allocated_mib": 16167.55810546875,
+      "reserved_mib": 16528.0,
+      "visible_index": 1
+    },
+    {
+      "allocated_mib": 16263.9443359375,
+      "reserved_mib": 16672.0,
+      "visible_index": 2
+    },
+    {
+      "allocated_mib": 13539.6982421875,
+      "reserved_mib": 13978.0,
+      "visible_index": 3
+    }
+  ],
+  "physical_gpu_ids": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "preload_resources": {
+    "available_ram_gib": 335.2086944580078,
+    "cache_free_gib": 9160.066528320312,
+    "gpus": [
+      {
+        "bf16_supported": true,
+        "capability": [
+          7,
+          5
+        ],
+        "free_mib": 22336.0,
+        "name": "Quadro RTX 6000",
+        "total_mib": 22501.875,
+        "visible_index": 0
+      },
+      {
+        "bf16_supported": true,
+        "capability": [
+          7,
+          5
+        ],
+        "free_mib": 22336.0,
+        "name": "Quadro RTX 6000",
+        "total_mib": 22501.875,
+        "visible_index": 1
+      },
+      {
+        "bf16_supported": true,
+        "capability": [
+          7,
+          5
+        ],
+        "free_mib": 22336.0,
+        "name": "Quadro RTX 6000",
+        "total_mib": 22501.875,
+        "visible_index": 2
+      },
+      {
+        "bf16_supported": true,
+        "capability": [
+          7,
+          5
+        ],
+        "free_mib": 22336.0,
+        "name": "Quadro RTX 6000",
+        "total_mib": 22501.875,
+        "visible_index": 3
+      }
+    ]
+  },
+  "private_key_opened": 0,
+  "protocol": "gemma4_legacy_ser_binary_cross_judge",
+  "qwen_labels_opened": 0,
+  "residual_extractions": 0,
+  "resource_limit_hit": false,
+  "resume_command": "/common/users/wx139/code/LazyMode/.venv-gemma4-judge/bin/python /common/users/wx139/code/LazyMode/scripts/judge_selective_cycle10_gemma4_legacy_judge.py --config configs/selective_disengagement_cycle10_gemma4_legacy_judge.yaml --resume",
+  "schema_recovery_calls": 2,
+  "schema_retries": 2,
+  "schema_version": 1,
+  "snapshot": "/research/cbim/vast/wx139/.cache/huggingface/models--google--gemma-4-31B-it/snapshots/842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "status": "COMPLETE",
+  "steering_calls": 0,
+  "time_limit_hit": false,
+  "track": "gemma4_legacy_binary_replication",
+  "unexpected_records": 0
+}

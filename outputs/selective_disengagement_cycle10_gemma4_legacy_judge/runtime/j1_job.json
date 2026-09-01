@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/common/users/wx139/code/LazyMode/.venv-gemma4-judge/bin/python",
+    "scripts/judge_selective_cycle10_gemma4_legacy_judge.py",
+    "--config",
+    "configs/selective_disengagement_cycle10_gemma4_legacy_judge.yaml",
+    "--resume"
+  ],
+  "command_shell": "/common/users/wx139/code/LazyMode/.venv-gemma4-judge/bin/python scripts/judge_selective_cycle10_gemma4_legacy_judge.py --config configs/selective_disengagement_cycle10_gemma4_legacy_judge.yaml --resume",
+  "cuda_visible_devices": "4,5,6,7",
+  "ended_at_utc": "2026-09-01T07:04:17.894426+00:00",
+  "exit_code": 0,
+  "gpu": "4,5,6,7",
+  "log": "/common/users/wx139/code/LazyMode/logs/cycle_10_gemma4_legacy_judge.log",
+  "resume_command": "/common/users/wx139/code/LazyMode/.venv-gemma4-judge/bin/python scripts/judge_selective_cycle10_gemma4_legacy_judge.py --config configs/selective_disengagement_cycle10_gemma4_legacy_judge.yaml --resume",
+  "runtime_manifest": "/common/users/wx139/code/LazyMode/outputs/selective_disengagement_cycle10_gemma4_legacy_judge/runtime/j1_job.json",
+  "schema_version": 1,
+  "session": "c10j_gemma4_j1",
+  "started_at_utc": "2026-09-01T06:29:20.058565+00:00",
+  "status": "COMPLETE",
+  "worker_pid": 2444280,
+  "working_directory": "/common/users/wx139/code/LazyMode"
+}
