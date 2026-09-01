@@ -640,12 +640,48 @@ def load_exact_model(config: dict[str, Any], snapshot: Path) -> tuple[Any, Any, 
     }
 
 
-def validate_loaded_model(config: dict[str, Any], model: Any, torch_module: Any) -> dict[str, Any]:
-    parameter_count = sum(parameter.numel() for parameter in model.parameters())
-    require(
-        parameter_count == int(config["model"]["total_parameters"]),
-        f"parameter count {parameter_count} != {config['model']['total_parameters']}",
+def validate_tied_parameter_accounting(config: dict[str, Any], model: Any) -> dict[str, Any]:
+    unique_parameter_count = sum(parameter.numel() for parameter in model.parameters())
+    named_parameters_with_aliases = list(model.named_parameters(remove_duplicate=False))
+    conceptual_parameter_count = sum(
+        parameter.numel() for _, parameter in named_parameters_with_aliases
     )
+    input_weight = model.get_input_embeddings().weight
+    output_weight = model.get_output_embeddings().weight
+    require(input_weight is output_weight, "input/output embeddings are not tied")
+    require(bool(model.config.tie_word_embeddings) is True, "tie_word_embeddings is false")
+    tied_alias_names = sorted(
+        name for name, parameter in named_parameters_with_aliases if parameter is input_weight
+    )
+    require(
+        any(name.endswith("embed_tokens.weight") for name in tied_alias_names),
+        "tied input-embedding alias is missing",
+    )
+    require(
+        any(name.endswith("lm_head.weight") for name in tied_alias_names),
+        "tied LM-head alias is missing",
+    )
+    tied_embedding_numel = input_weight.numel()
+    require(
+        conceptual_parameter_count - unique_parameter_count == tied_embedding_numel,
+        "unexpected tied-parameter accounting delta",
+    )
+    require(
+        conceptual_parameter_count == int(config["model"]["total_parameters"]),
+        f"conceptual parameter count {conceptual_parameter_count} != {config['model']['total_parameters']}",
+    )
+    return {
+        "parameter_count": conceptual_parameter_count,
+        "conceptual_parameter_count_with_tied_aliases": conceptual_parameter_count,
+        "unique_in_memory_parameter_count": unique_parameter_count,
+        "tied_embedding_numel": tied_embedding_numel,
+        "tied_parameter_alias_names": tied_alias_names,
+        "tie_word_embeddings": True,
+    }
+
+
+def validate_loaded_model(config: dict[str, Any], model: Any, torch_module: Any) -> dict[str, Any]:
+    parameter_accounting = validate_tied_parameter_accounting(config, model)
     floating_dtypes = sorted(
         {
             str(parameter.dtype)
@@ -664,7 +700,7 @@ def validate_loaded_model(config: dict[str, Any], model: Any, torch_module: Any)
     )
     require(visible_cuda_devices == [0, 1, 2, 3], f"not all four GPUs used: {visible_cuda_devices}")
     return {
-        "parameter_count": parameter_count,
+        **parameter_accounting,
         "floating_parameter_dtypes": floating_dtypes,
         "visible_cuda_devices_used": visible_cuda_devices,
     }
@@ -765,7 +801,47 @@ def run_contract_test() -> int:
         )
         assert inventory["tensor_payload_bytes"] == 4
         assert inventory["physical_file_bytes"] > inventory["tensor_payload_bytes"]
-    print(json.dumps({"status": "PASS", "checks": 10}, sort_keys=True))
+
+    class FakeParameter:
+        def __init__(self, size: int) -> None:
+            self.size = size
+
+        def numel(self) -> int:
+            return self.size
+
+    class FakeEmbedding:
+        def __init__(self, weight: FakeParameter) -> None:
+            self.weight = weight
+
+    class FakeTiedModel:
+        def __init__(self) -> None:
+            self.shared = FakeParameter(12)
+            self.body = FakeParameter(7)
+            self.config = type("FakeConfig", (), {"tie_word_embeddings": True})()
+
+        def parameters(self) -> list[FakeParameter]:
+            return [self.shared, self.body]
+
+        def named_parameters(self, remove_duplicate: bool = True) -> list[tuple[str, FakeParameter]]:
+            assert remove_duplicate is False
+            return [
+                ("model.language_model.embed_tokens.weight", self.shared),
+                ("body.weight", self.body),
+                ("lm_head.weight", self.shared),
+            ]
+
+        def get_input_embeddings(self) -> FakeEmbedding:
+            return FakeEmbedding(self.shared)
+
+        def get_output_embeddings(self) -> FakeEmbedding:
+            return FakeEmbedding(self.shared)
+
+    parameter_accounting = validate_tied_parameter_accounting(
+        {"model": {"total_parameters": 31}}, FakeTiedModel()
+    )
+    assert parameter_accounting["parameter_count"] == 31
+    assert parameter_accounting["unique_in_memory_parameter_count"] == 19
+    print(json.dumps({"status": "PASS", "checks": 12}, sort_keys=True))
     return 0
 
 
