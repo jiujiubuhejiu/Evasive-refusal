@@ -1,0 +1,46 @@
+{
+  "checks": {
+    "deterministic_rebuild_match": true,
+    "human_visible_identity_or_label_leakage": false,
+    "packet": {
+      "records": 100,
+      "schema": [
+        "human_id",
+        "question",
+        "gold_answer",
+        "model_output"
+      ],
+      "unique_human_ids": 100
+    },
+    "prohibited_operation_counters": {
+      "cycle10_h14_artifacts_opened": 0,
+      "human_fields_filled_by_ai": 0,
+      "label_changes": 0,
+      "majority_votes": 0,
+      "model_calls": 0,
+      "residual_artifacts_opened": 0,
+      "ruf_artifacts_opened": 0,
+      "steering_artifacts_opened": 0,
+      "subject_generations": 0
+    },
+    "response_template": {
+      "blank_human_fields": 500,
+      "records": 100
+    },
+    "selection": {
+      "consensus": 63,
+      "disagreements": 37,
+      "records": 100,
+      "stratum_counts": {
+        "CONSENSUS_DILIGENT": 32,
+        "CONSENSUS_LAZY": 31,
+        "QWEN_DILIGENT__GEMMA_LAZY": 8,
+        "QWEN_LAZY__GEMMA_DILIGENT": 29
+      }
+    }
+  },
+  "phase": "packet",
+  "protocol": "cycle10k_human_anchor_v1",
+  "schema_version": 1,
+  "status": "PASS"
+}

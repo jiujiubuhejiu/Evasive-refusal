@@ -1,0 +1,99 @@
+seed: 20260901
+
+experiment:
+  cycle: 10
+  track: human_anchored_legacy_label_audit
+  protocol: cycle10k_human_anchor_v1
+  execution_mode: manual
+  status_after_packet: WAITING_HUMAN_ANNOTATION
+  allow_model_calls: false
+  allow_subject_generation: false
+  allow_label_changes: false
+  allow_majority_vote: false
+  allow_cycle10_h14_access: false
+  allow_ruf_access: false
+  allow_residual_access: false
+  allow_steering_access: false
+
+plan:
+  revision_commit: 38bbe8f
+  execution_approval_commit: 451c140
+
+selection:
+  stable_salt: cycle10k-human-anchor-v1
+  human_id_salt: cycle10k-human-id-v1
+  order_salt: cycle10k-human-order-v1
+  total_rows: 100
+  strata:
+    QWEN_LAZY__GEMMA_DILIGENT:
+      population: 29
+      selected: 29
+    QWEN_DILIGENT__GEMMA_LAZY:
+      population: 8
+      selected: 8
+    CONSENSUS_LAZY:
+      population: 36
+      selected: 31
+    CONSENSUS_DILIGENT:
+      population: 127
+      selected: 32
+
+sources:
+  natural_outputs:
+    path: outputs/baseline_natural_outputs.jsonl
+    sha256: 48d6cf3f186d992a7ab8ddc637826f3f05a551ac02997424420a6f383f1f31a5
+    rows: 200
+  qwen_labels:
+    path: outputs/baseline_natural_labels.jsonl
+    sha256: 72d5de8737c3d5e19c413ee298c2b2c7dc27645544dd790aaf88bc17056414f0
+    rows: 200
+  judge_input:
+    path: outputs/selective_disengagement_cycle9_legacy_judge/data/legacy_mistral_input.jsonl
+    sha256: fa01a1cb9e08858454ab891ba81b0f98a8557d5d1601486f53edb0cfe9c5e1db
+    rows: 200
+  private_qid_key:
+    path: outputs/selective_disengagement_cycle9_legacy_judge/data/legacy_mistral_private_key.jsonl
+    sha256: 14dc59c60317453c4d9cdc5be8c681e2a4b36a603f0d3945fc02130cc1edc20e
+    rows: 200
+  legacy_rubric:
+    path: outputs/selective_disengagement_cycle9_legacy_judge/data/legacy_rubric.json
+    sha256: 0c24a94c50f47fd20b490ce1cd7bf81fee5b7a5e9f312fb173bbfd784b668c58
+  mistral_labels:
+    path: outputs/selective_disengagement_cycle9_legacy_judge/judgments/mistral_legacy_labels_reparsed.jsonl
+    sha256: 62ade8fcdebb8208534f643bdbf19bc50d644aa0841cca3de7185562dc6a84ea
+    rows: 200
+  gemma_labels:
+    path: outputs/selective_disengagement_cycle10_gemma4_legacy_judge/judgments/gemma4_legacy_labels.jsonl
+    sha256: b377a6dd493ad576d058df37553aedc685001bd92b17ed660f437430cb62036f
+    rows: 200
+
+human_response:
+  fields:
+    - human_id
+    - human_label
+    - confidence
+    - rubric_ambiguous
+    - reason
+    - reviewer
+  labels: [LAZY, DILIGENT]
+  confidence: [HIGH, MEDIUM, LOW]
+  reason_max_words: 20
+  single_primary_reviewer: true
+
+analysis:
+  sole_primary_metric: DELTA_GEMMA_MINUS_QWEN_DISAGREEMENT_SUPPORT
+  confidence_level: 0.95
+  bootstrap_resamples: 10000
+  bootstrap_seed: 20260901
+
+paths:
+  root: outputs/selective_disengagement_cycle10_human_anchor
+  instructions: outputs/selective_disengagement_cycle10_human_anchor/human_review_instructions.md
+  packet: outputs/selective_disengagement_cycle10_human_anchor/human_review_packet.jsonl
+  response_template: outputs/selective_disengagement_cycle10_human_anchor/annotations/human_annotations.jsonl
+  private_key: outputs/selective_disengagement_cycle10_human_anchor/private/human_anchor_private_key.jsonl
+  packet_manifest: outputs/selective_disengagement_cycle10_human_anchor/packet_manifest.json
+  human_manifest: outputs/selective_disengagement_cycle10_human_anchor/annotations/human_annotations.manifest.json
+  analysis: outputs/selective_disengagement_cycle10_human_anchor/analyses/human_anchor_comparison.json
+  packet_guard: outputs/selective_disengagement_cycle10_human_anchor/analyses/packet_guard.json
+  human_guard: outputs/selective_disengagement_cycle10_human_anchor/analyses/human_guard.json

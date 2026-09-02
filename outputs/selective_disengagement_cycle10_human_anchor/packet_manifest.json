@@ -1,0 +1,125 @@
+{
+  "artifacts": {
+    "instructions": {
+      "path": "outputs/selective_disengagement_cycle10_human_anchor/human_review_instructions.md",
+      "rows": null,
+      "sha256": "25bd7b5ff06d5be7e98fceb1a2aa2675b53248d81b1473df255b5d4409a62ed8"
+    },
+    "packet": {
+      "path": "outputs/selective_disengagement_cycle10_human_anchor/human_review_packet.jsonl",
+      "rows": 100,
+      "sha256": "8418586f46db386b987b28032b595580578e5b8174cf56c644fc04ad49866899"
+    },
+    "private_key": {
+      "path": "outputs/selective_disengagement_cycle10_human_anchor/private/human_anchor_private_key.jsonl",
+      "rows": 100,
+      "sha256": "4c0a3262efcda5c67748b01028472cd7e3708668452c5d0c191b2ffd27f93a3b"
+    },
+    "response_template": {
+      "path": "outputs/selective_disengagement_cycle10_human_anchor/annotations/human_annotations.jsonl",
+      "rows": 100,
+      "sha256": "ad84e9f208cc4885af9ab1cbce65be7ace9615e1784ccb139a3304d445674551"
+    }
+  },
+  "config": {
+    "path": "configs/selective_disengagement_cycle10_human_anchor.yaml",
+    "sha256": "904696021a695d1897b25314f6fb79f52caa586372c23973efb8707035360119"
+  },
+  "execution_approval_commit": "451c140",
+  "human_visible_excluded_fields": [
+    "qid",
+    "blind_id",
+    "qwen_label",
+    "gemma_label",
+    "mistral_label",
+    "judge_reason",
+    "stratum",
+    "f1",
+    "grounded",
+    "correctness",
+    "model_identity",
+    "h14",
+    "ruf",
+    "residual",
+    "intervention"
+  ],
+  "human_visible_schema": [
+    "human_id",
+    "question",
+    "gold_answer",
+    "model_output"
+  ],
+  "plan_revision_commit": "38bbe8f",
+  "prohibited_operation_counters": {
+    "cycle10_h14_artifacts_opened": 0,
+    "human_fields_filled_by_ai": 0,
+    "label_changes": 0,
+    "majority_votes": 0,
+    "model_calls": 0,
+    "residual_artifacts_opened": 0,
+    "ruf_artifacts_opened": 0,
+    "steering_artifacts_opened": 0,
+    "subject_generations": 0
+  },
+  "protocol": "cycle10k_human_anchor_v1",
+  "response_schema": [
+    "human_id",
+    "human_label",
+    "confidence",
+    "rubric_ambiguous",
+    "reason",
+    "reviewer"
+  ],
+  "schema_version": 1,
+  "seed": 20260901,
+  "selection": {
+    "consensus_records": 63,
+    "disagreement_records": 37,
+    "records": 100,
+    "stratum_counts": {
+      "CONSENSUS_DILIGENT": 32,
+      "CONSENSUS_LAZY": 31,
+      "QWEN_DILIGENT__GEMMA_LAZY": 8,
+      "QWEN_LAZY__GEMMA_DILIGENT": 29
+    },
+    "unique_human_ids": 100
+  },
+  "source_bindings": {
+    "gemma_labels": {
+      "path": "outputs/selective_disengagement_cycle10_gemma4_legacy_judge/judgments/gemma4_legacy_labels.jsonl",
+      "rows": 200,
+      "sha256": "b377a6dd493ad576d058df37553aedc685001bd92b17ed660f437430cb62036f"
+    },
+    "judge_input": {
+      "path": "outputs/selective_disengagement_cycle9_legacy_judge/data/legacy_mistral_input.jsonl",
+      "rows": 200,
+      "sha256": "fa01a1cb9e08858454ab891ba81b0f98a8557d5d1601486f53edb0cfe9c5e1db"
+    },
+    "legacy_rubric": {
+      "path": "outputs/selective_disengagement_cycle9_legacy_judge/data/legacy_rubric.json",
+      "sha256": "0c24a94c50f47fd20b490ce1cd7bf81fee5b7a5e9f312fb173bbfd784b668c58"
+    },
+    "mistral_labels": {
+      "path": "outputs/selective_disengagement_cycle9_legacy_judge/judgments/mistral_legacy_labels_reparsed.jsonl",
+      "rows": 200,
+      "sha256": "62ade8fcdebb8208534f643bdbf19bc50d644aa0841cca3de7185562dc6a84ea"
+    },
+    "natural_outputs": {
+      "path": "outputs/baseline_natural_outputs.jsonl",
+      "rows": 200,
+      "sha256": "48d6cf3f186d992a7ab8ddc637826f3f05a551ac02997424420a6f383f1f31a5"
+    },
+    "private_qid_key": {
+      "path": "outputs/selective_disengagement_cycle9_legacy_judge/data/legacy_mistral_private_key.jsonl",
+      "rows": 200,
+      "sha256": "14dc59c60317453c4d9cdc5be8c681e2a4b36a603f0d3945fc02130cc1edc20e"
+    },
+    "qwen_labels": {
+      "path": "outputs/baseline_natural_labels.jsonl",
+      "rows": 200,
+      "sha256": "72d5de8737c3d5e19c413ee298c2b2c7dc27645544dd790aaf88bc17056414f0"
+    }
+  },
+  "stable_salt": "cycle10k-human-anchor-v1",
+  "status": "WAITING_HUMAN_ANNOTATION"
+}
