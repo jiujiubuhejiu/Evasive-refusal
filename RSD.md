@@ -1663,6 +1663,12 @@ Prespecified secondary reports are: raw agreement, Cohen's kappa, 2-by-2 confusi
 
 > **Human approval required:** Track 10K execution is not yet authorized. Approval must accept the 100-row composition (all 37 disagreements plus 31 common-LAZY and 32 common-DILIGENT controls), seed and stable-hash selection, one-reviewer forced-binary-plus-ambiguity schema, private-key access order, primary 37-row Gemma-versus-Qwen support metric, inverse-probability-weighted secondary estimates, no-majority-vote/no-relabeling boundary, and complete isolation from H14. After approval, K0 may generate and commit the directly fillable blind packet, then execution must stop at `WAITING_HUMAN_ANNOTATION` for the user to fill it.
 
+**Execution approval (2026-09-01):** The human explicitly approved Track 10K in chat. Track 10K enters manual EXECUTE under the exact 100-row cohort, seed/hash selection, one-reviewer schema, private access order, primary and secondary metrics, and interpretation boundaries above. This approval authorizes K0 implementation, deterministic packet generation, guard, and commit only; K1 remains a genuine human-only action, and K2 remains closed until a complete human file is committed and hash-sealed.
+
+### EXECUTE — Track 10K
+
+**Pre-state:** The prediction and complete Track 10K plan are frozen at commit `38bbe8f`. The immutable source files contain 200 rows, with the known Qwen--Gemma joint counts 29 Qwen-LAZY/Gemma-DILIGENT, 8 Qwen-DILIGENT/Gemma-LAZY, 36 common-LAZY, and 127 common-DILIGENT. No Track 10K config, script, output directory, packet, response template, private selection key, or human label exists. The first and only currently authorized experiment is K0 packet freeze; no model call, H14 access, human-field completion, or K2 judge comparison is authorized.
+
 ---
 
 ## Human Decisions Log
@@ -1719,6 +1725,7 @@ Prespecified secondary reports are: raw agreement, Cohen's kappa, 2-by-2 confusi
 - 2026-09-01: Track 10J completed its approved Gemma-4-31B-it execution and entered INTERPRET. The frozen decision is NO-GO because agreement 0.815 passed while kappa 0.539801 failed; H12c is rejected under the tested conjunction, no fallback judge was run, and the H14 packet gate remains independent.
 - 2026-09-01: Human provisionally accepted the Track 10J NO-GO interpretation and directed release of its GPU resources. GPUs 4--7 were already free, so no process termination or reset was needed; this closes Track 10J compute without authorizing another judge or advancing the independent H14/Cycle 11 state.
 - 2026-09-01: Human requested an isolated human-anchored successor using all 37 Qwen--Gemma disagreements plus prespecified agreement controls and a directly fillable blind packet. Track 10K planning is authorized; packet construction and human-label analysis remain gated on approval of the written plan.
+- 2026-09-01: Human explicitly approved the written Track 10K plan. K0 deterministic blind-packet construction is authorized; K1 must be completed by the human, and K2 remains sealed until the complete human annotation is committed.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
