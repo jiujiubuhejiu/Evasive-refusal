@@ -377,8 +377,15 @@ def finalize(config_path: Path) -> dict[str, Any]:
         raise PermissionError("Prepare freeze missing")
     annotations, annotation_manifest, recovered_risks, annotation_manifest_path = load_annotations(config, config_path)
     batches = read_jsonl(input_dir / "annotation_batch_key_private.jsonl")
+    blind_batches = read_jsonl(input_dir / "annotation_batches_blind.jsonl")
     targets = read_jsonl(input_dir / "bridge_targets_private.jsonl")
     batch_by_id = {str(row["batch_id"]): row for row in batches}
+    expected_targets_by_batch = {
+        str(row["batch_id"]): list(row["targets"])
+        for row in blind_batches
+    }
+    if set(expected_targets_by_batch) != set(batch_by_id):
+        raise ValueError("Private and blind annotation batch sets differ")
     target_by_batch: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for target in targets:
         target_by_batch[str(target["batch_id"])].append(target)
@@ -399,10 +406,11 @@ def finalize(config_path: Path) -> dict[str, Any]:
         prompt = make_prompt(tokenizer, batch)
         offsets, prompt_tokens = prompt_offsets(tokenizer, prompt)
         batch_annotation = annotations[batch_id]
+        expected_targets = expected_targets_by_batch[batch_id]
         if recovered_risks[batch_id]:
             batch_annotation = validate_annotation(
                 batch_annotation,
-                list(batch["targets"]),
+                expected_targets,
                 max_candidates=None,
             )
             observed_overflow = {
@@ -413,7 +421,7 @@ def finalize(config_path: Path) -> dict[str, Any]:
             if observed_overflow != recovered_risks[batch_id]:
                 raise ValueError(f"Recovered overflow target mismatch for batch={batch_id}")
         else:
-            batch_annotation = validate_annotation(batch_annotation, list(batch["targets"]))
+            batch_annotation = validate_annotation(batch_annotation, expected_targets)
         annotation_rows = batch_annotation["targets"]
         target_rows = target_by_batch[batch_id]
         if [row["target_id"] for row in annotation_rows] != [row["target_id"] for row in target_rows]:

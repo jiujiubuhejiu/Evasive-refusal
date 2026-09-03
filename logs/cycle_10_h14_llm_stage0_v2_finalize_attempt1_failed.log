@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/finalize_selective_cycle10_h14_llm_stage0.py", line 654, in <module>
+    main()
+  File "/common/users/wx139/code/LazyMode/scripts/finalize_selective_cycle10_h14_llm_stage0.py", line 650, in main
+    finalize(args.config)
+  File "/common/users/wx139/code/LazyMode/scripts/finalize_selective_cycle10_h14_llm_stage0.py", line 416, in finalize
+    batch_annotation = validate_annotation(batch_annotation, list(batch["targets"]))
+                                                                  ~~~~~^^^^^^^^^^^
+KeyError: 'targets'
