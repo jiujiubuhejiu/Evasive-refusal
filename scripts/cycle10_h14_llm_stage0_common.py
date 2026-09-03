@@ -274,7 +274,12 @@ def annotation_user_payload(batch: dict[str, Any]) -> str:
     return canonical_json(payload)
 
 
-def validate_annotation(value: Any, expected_targets: list[dict[str, Any]]) -> dict[str, Any]:
+def validate_annotation(
+    value: Any,
+    expected_targets: list[dict[str, Any]],
+    *,
+    max_candidates: int | None = 7,
+) -> dict[str, Any]:
     if not isinstance(value, dict) or set(value) != {"schema_version", "targets"}:
         raise ValueError("Top-level annotation must have exactly schema_version and targets")
     if value["schema_version"] != ANNOTATION_SCHEMA_VERSION:
@@ -308,7 +313,9 @@ def validate_annotation(value: Any, expected_targets: list[dict[str, Any]]) -> d
         if not isinstance(row["answer_slot_subtype"], str) or not row["answer_slot_subtype"].strip():
             raise ValueError(f"Empty answer-slot subtype for {target_id}")
         candidates = row["candidates"]
-        if not isinstance(candidates, list) or len(candidates) > 7:
+        if not isinstance(candidates, list) or (
+            max_candidates is not None and len(candidates) > max_candidates
+        ):
             raise ValueError(f"Invalid candidate list for {target_id}")
         for candidate in candidates:
             if not isinstance(candidate, dict) or set(candidate) != candidate_keys:

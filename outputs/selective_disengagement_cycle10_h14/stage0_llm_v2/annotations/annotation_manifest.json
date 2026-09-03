@@ -1,0 +1,32 @@
+{
+  "behavioral_judge_call_count": 0,
+  "candidate_annotator_call_count": 209,
+  "cell_labels_parsed": false,
+  "completed_batches": 200,
+  "config_path": "configs/selective_disengagement_cycle10_h14_llm_stage0_v2.yaml",
+  "config_sha256": "26371f43ec02bdfbbd50e2edb9711e062ad5f9a2ad3adc4ef088b6fbf4124437",
+  "do_sample": false,
+  "expected_batches": 200,
+  "input_path": "outputs/selective_disengagement_cycle10_h14/stage0_llm_v2/input/annotation_batches_blind.jsonl",
+  "input_sha256": "399fdf976d092abfc01ccde3fab114202278b331064f85175f5e0921c23a992e",
+  "model_id": "Qwen/Qwen2.5-14B-Instruct",
+  "model_revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+  "model_role": "candidate_semantic_annotator_not_behavioral_judge",
+  "output_path": "outputs/selective_disengagement_cycle10_h14/stage0_llm_v2/annotations/candidate_annotations.jsonl",
+  "output_sha256": "6f19385f428c1f4cc3df4f437a273de8006aedef96521e456c53ef5a01f16884",
+  "prepare_manifest_sha256": "28909e4a0c81fb48e074cd109ec8ee5dc5ef9521c70a2ea3ad76e9d5fa2839df",
+  "repair_payload_parsed": false,
+  "schema_failed_batch_ids": [
+    "fe6a50b3b02c92b4f60efe77",
+    "879c017aef7dc102b35a00b3",
+    "1f217dadbf1f3a996d555485",
+    "5493a60d2a8b8b2558378bdb",
+    "d1fbee66307e2489c32f9395"
+  ],
+  "schema_failed_batches": 5,
+  "schema_only_retries": 1,
+  "schema_version": 1,
+  "status": "ANNOTATIONS_NEED_SCHEMA_REVIEW",
+  "subject_model_forward_count": 0,
+  "subject_outputs_forwarded": false
+}

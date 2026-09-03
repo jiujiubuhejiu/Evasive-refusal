@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import json
 from pathlib import Path
 from typing import Any
 
@@ -15,6 +16,7 @@ from cycle10_h14_llm_stage0_common import (
     read_json,
     read_jsonl,
     sha256_file,
+    validate_annotation,
     validate_source_hashes,
 )
 
@@ -23,6 +25,7 @@ SCRIPT_PATHS = (
     Path("scripts/cycle10_h14_llm_stage0_common.py"),
     Path("scripts/prepare_selective_cycle10_h14_llm_stage0.py"),
     Path("scripts/annotate_selective_cycle10_h14_candidates.py"),
+    Path("scripts/recover_selective_cycle10_h14_llm_stage0.py"),
     Path("scripts/finalize_selective_cycle10_h14_llm_stage0.py"),
 )
 
@@ -87,12 +90,59 @@ def guard_prepared(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
     }
 
 
-def guard_annotated(config: dict[str, Any]) -> dict[str, Any]:
+def guard_annotated(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
     annotation_dir = Path(config["paths"]["annotations"])
-    manifest_path = annotation_dir / "annotation_manifest.json"
-    manifest = read_json(manifest_path)
-    if manifest.get("status") != "ANNOTATIONS_COMPLETE":
-        raise AssertionError("Annotation run is not schema-complete")
+    input_dir = Path(config["paths"]["input"])
+    batches = read_jsonl(input_dir / "annotation_batches_blind.jsonl")
+    expected_by_batch = {
+        str(batch["batch_id"]): list(batch["targets"])
+        for batch in batches
+    }
+    recovery_path = annotation_dir / "annotation_recovery_manifest.json"
+    if recovery_path.exists():
+        manifest_path = recovery_path
+        manifest = read_json(manifest_path)
+        if manifest.get("status") != "ANNOTATIONS_COMPLETE_WITH_RISK_RECOVERY":
+            raise AssertionError("Risk-recovery manifest is not complete")
+        if manifest.get("config_sha256") != sha256_file(config_path):
+            raise AssertionError("Risk-recovery/config hash mismatch")
+        if manifest.get("candidate_lists_truncated") or manifest.get("candidate_lists_reordered") or manifest.get("candidate_semantics_changed"):
+            raise AssertionError("Risk recovery modified candidate content")
+        if int(manifest.get("additional_model_call_count", -1)) != 0:
+            raise AssertionError("Risk recovery made an additional model call")
+        if not bool(manifest.get("human_review_required_for_recovered_targets")):
+            raise AssertionError("Recovered targets are not human-gated")
+        original = read_json(annotation_dir / "annotation_manifest.json")
+        if original.get("status") != "ANNOTATIONS_NEED_SCHEMA_REVIEW":
+            raise AssertionError("Risk recovery lacks the original fail-closed manifest")
+        original_manifest_path = annotation_dir / "annotation_manifest.json"
+        original_output_path = annotation_dir / "candidate_annotations.jsonl"
+        if manifest.get("original_manifest_sha256") != sha256_file(original_manifest_path):
+            raise AssertionError("Original annotation manifest changed after recovery")
+        if manifest.get("original_output_sha256") != sha256_file(original_output_path):
+            raise AssertionError("Original annotation output changed after recovery")
+        if original.get("output_sha256") != sha256_file(original_output_path):
+            raise AssertionError("Original fail-closed output hash mismatch")
+        if int(manifest.get("risk_recovered_batches", -1)) != int(original.get("schema_failed_batches", -2)):
+            raise AssertionError("Risk recovery count differs from original failures")
+        if int(manifest.get("candidate_annotator_call_count", -1)) != int(original.get("candidate_annotator_call_count", -2)):
+            raise AssertionError("Recovery changed the frozen annotator-call count")
+        output_path = Path(manifest["output_path"])
+        allowed_statuses = {"SCHEMA_VALID", "SCHEMA_VALID_RISK_RECOVERED"}
+        original_by_batch = {
+            str(row["batch_id"]): row
+            for row in read_jsonl(original_output_path)
+        }
+    else:
+        manifest_path = annotation_dir / "annotation_manifest.json"
+        manifest = read_json(manifest_path)
+        if manifest.get("status") != "ANNOTATIONS_COMPLETE":
+            raise AssertionError("Annotation run is not schema-complete")
+        if manifest.get("config_sha256") != sha256_file(config_path):
+            raise AssertionError("Annotation/config hash mismatch")
+        output_path = annotation_dir / "candidate_annotations.jsonl"
+        allowed_statuses = {"SCHEMA_VALID"}
+        original_by_batch = {}
     if int(manifest.get("completed_batches", -1)) != int(config["cohort"]["expected_qids"]):
         raise AssertionError("Annotation batch count mismatch")
     if int(manifest.get("schema_failed_batches", -1)) != 0:
@@ -101,14 +151,66 @@ def guard_annotated(config: dict[str, Any]) -> dict[str, Any]:
         raise AssertionError("Behavioral judge call was recorded")
     if int(manifest.get("subject_model_forward_count", -1)) != 0:
         raise AssertionError("Subject-model forward was recorded")
-    output_path = annotation_dir / "candidate_annotations.jsonl"
     if sha256_file(output_path) != manifest.get("output_sha256"):
         raise AssertionError("Annotation output hash mismatch")
     rows = read_jsonl(output_path)
     if len(rows) != int(config["cohort"]["expected_qids"]):
         raise AssertionError("Annotation output row count mismatch")
-    if any(row.get("status") != "SCHEMA_VALID" for row in rows):
+    if any(row.get("status") not in allowed_statuses for row in rows):
         raise AssertionError("Schema-invalid row in sealed annotations")
+    observed_recovered_batches: list[str] = []
+    observed_recovered_targets: dict[str, int] = {}
+    max_candidates = int(config["candidates"]["max_distractors"])
+    for row in rows:
+        batch_id = str(row["batch_id"])
+        if batch_id not in expected_by_batch:
+            raise AssertionError(f"Unknown annotation batch={batch_id}")
+        expected = expected_by_batch[batch_id]
+        if row["status"] == "SCHEMA_VALID":
+            validated = validate_annotation(row["annotation"], expected)
+            if original_by_batch:
+                original_row = original_by_batch.get(batch_id)
+                if original_row is None or original_row.get("status") != "SCHEMA_VALID":
+                    raise AssertionError(f"Strict row changed provenance for batch={batch_id}")
+                if validated != original_row.get("annotation"):
+                    raise AssertionError(f"Strict annotation changed during recovery for batch={batch_id}")
+            continue
+        validated = validate_annotation(row["annotation"], expected, max_candidates=None)
+        overflow = {
+            str(target["target_id"]): len(target["candidates"])
+            for target in validated["targets"]
+            if len(target["candidates"]) > max_candidates
+        }
+        if not overflow:
+            raise AssertionError(f"Recovered row has no candidate overflow for batch={batch_id}")
+        if sorted(overflow) != sorted(str(value) for value in row.get("recovery_risk_target_ids") or []):
+            raise AssertionError(f"Recovered risk-target list mismatch for batch={batch_id}")
+        try:
+            validate_annotation(row["annotation"], expected)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"Recovered row unexpectedly passes strict schema for batch={batch_id}")
+        original_row = original_by_batch.get(batch_id)
+        if original_row is None or original_row.get("status") != "SCHEMA_FAILED":
+            raise AssertionError(f"Recovered row lacks failed provenance for batch={batch_id}")
+        source_attempt = int(row.get("source_attempt", -1))
+        attempts = list(original_row.get("attempts") or [])
+        if source_attempt < 0 or source_attempt >= len(attempts):
+            raise AssertionError(f"Recovered source attempt is invalid for batch={batch_id}")
+        raw_value = json.loads(str(attempts[source_attempt].get("raw", "")).strip())
+        if validate_annotation(raw_value, expected, max_candidates=None) != validated:
+            raise AssertionError(f"Recovered annotation differs from raw attempt for batch={batch_id}")
+        observed_recovered_batches.append(batch_id)
+        observed_recovered_targets.update(overflow)
+    if recovery_path.exists():
+        if observed_recovered_batches != list(manifest.get("risk_recovered_batch_ids") or []):
+            raise AssertionError("Recovered batch list differs from manifest")
+        if observed_recovered_targets != {
+            str(key): int(value)
+            for key, value in dict(manifest.get("risk_recovered_targets") or {}).items()
+        }:
+            raise AssertionError("Recovered target counts differ from manifest")
     return {
         "annotation_manifest_sha256": sha256_file(manifest_path),
         "annotation_output_sha256": sha256_file(output_path),
@@ -213,7 +315,7 @@ def main() -> None:
     config = load_config(args.config)
     result: dict[str, Any] = {"prepared": guard_prepared(config, args.config)}
     if args.phase in {"annotated", "packet"}:
-        result["annotated"] = guard_annotated(config)
+        result["annotated"] = guard_annotated(config, args.config)
     if args.phase == "packet":
         result["packet"] = guard_packet(config)
     print(canonical_json({"status": "CYCLE10_H14_LLM_STAGE0_GUARD_PASS", "phase": args.phase, **result}))
@@ -221,4 +323,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

@@ -1,0 +1,215 @@
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:00<00:06,  1.05it/s]Loading checkpoint shards:  25%|██▌       | 2/8 [00:02<00:06,  1.06s/it]Loading checkpoint shards:  38%|███▊      | 3/8 [00:03<00:05,  1.10s/it]Loading checkpoint shards:  50%|█████     | 4/8 [00:04<00:04,  1.11s/it]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:05<00:03,  1.12s/it]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:06<00:02,  1.16s/it]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:07<00:01,  1.17s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:08<00:00,  1.01s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:08<00:00,  1.07s/it]
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:629: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+annotation 1/200 SCHEMA_VALID attempts=1 elapsed_s=43.2
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:629: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+annotation 2/200 SCHEMA_VALID attempts=1 elapsed_s=84.2
+annotation 3/200 SCHEMA_VALID attempts=1 elapsed_s=124.4
+annotation 4/200 SCHEMA_VALID attempts=1 elapsed_s=164.4
+annotation 5/200 SCHEMA_VALID attempts=1 elapsed_s=200.2
+annotation 6/200 SCHEMA_VALID attempts=1 elapsed_s=242.7
+annotation 7/200 SCHEMA_VALID attempts=1 elapsed_s=273.4
+annotation 8/200 SCHEMA_VALID attempts=1 elapsed_s=305.1
+annotation 9/200 SCHEMA_VALID attempts=1 elapsed_s=341.1
+annotation 10/200 SCHEMA_VALID attempts=1 elapsed_s=394.2
+annotation 11/200 SCHEMA_VALID attempts=2 elapsed_s=480.9
+annotation 12/200 SCHEMA_VALID attempts=1 elapsed_s=526.6
+annotation 13/200 SCHEMA_VALID attempts=1 elapsed_s=565.7
+annotation 14/200 SCHEMA_VALID attempts=1 elapsed_s=602.8
+annotation 15/200 SCHEMA_VALID attempts=1 elapsed_s=638.4
+annotation 16/200 SCHEMA_VALID attempts=1 elapsed_s=664.8
+annotation 17/200 SCHEMA_VALID attempts=1 elapsed_s=704.9
+annotation 18/200 SCHEMA_VALID attempts=1 elapsed_s=739.2
+annotation 19/200 SCHEMA_VALID attempts=1 elapsed_s=774.1
+annotation 20/200 SCHEMA_VALID attempts=1 elapsed_s=807.7
+annotation 21/200 SCHEMA_VALID attempts=1 elapsed_s=855.5
+annotation 22/200 SCHEMA_VALID attempts=1 elapsed_s=916.3
+annotation 23/200 SCHEMA_FAILED attempts=2 elapsed_s=1041.2
+annotation 24/200 SCHEMA_VALID attempts=1 elapsed_s=1072.5
+annotation 25/200 SCHEMA_VALID attempts=1 elapsed_s=1108.5
+annotation 26/200 SCHEMA_VALID attempts=1 elapsed_s=1145.6
+annotation 27/200 SCHEMA_VALID attempts=1 elapsed_s=1174.0
+annotation 28/200 SCHEMA_VALID attempts=1 elapsed_s=1206.1
+annotation 29/200 SCHEMA_VALID attempts=1 elapsed_s=1237.6
+annotation 30/200 SCHEMA_VALID attempts=1 elapsed_s=1275.8
+annotation 31/200 SCHEMA_VALID attempts=1 elapsed_s=1337.1
+annotation 32/200 SCHEMA_VALID attempts=1 elapsed_s=1368.1
+annotation 33/200 SCHEMA_VALID attempts=1 elapsed_s=1403.8
+annotation 34/200 SCHEMA_VALID attempts=1 elapsed_s=1458.7
+annotation 35/200 SCHEMA_VALID attempts=1 elapsed_s=1513.9
+annotation 36/200 SCHEMA_VALID attempts=1 elapsed_s=1565.5
+annotation 37/200 SCHEMA_VALID attempts=1 elapsed_s=1603.3
+annotation 38/200 SCHEMA_VALID attempts=1 elapsed_s=1635.0
+annotation 39/200 SCHEMA_VALID attempts=1 elapsed_s=1668.1
+annotation 40/200 SCHEMA_VALID attempts=1 elapsed_s=1701.6
+annotation 41/200 SCHEMA_VALID attempts=1 elapsed_s=1745.0
+annotation 42/200 SCHEMA_VALID attempts=1 elapsed_s=1780.4
+annotation 43/200 SCHEMA_VALID attempts=1 elapsed_s=1816.2
+annotation 44/200 SCHEMA_VALID attempts=1 elapsed_s=1848.9
+annotation 45/200 SCHEMA_VALID attempts=1 elapsed_s=1881.0
+annotation 46/200 SCHEMA_VALID attempts=1 elapsed_s=1912.7
+annotation 47/200 SCHEMA_VALID attempts=1 elapsed_s=1944.2
+annotation 48/200 SCHEMA_VALID attempts=1 elapsed_s=1972.7
+annotation 49/200 SCHEMA_VALID attempts=1 elapsed_s=2003.9
+annotation 50/200 SCHEMA_VALID attempts=1 elapsed_s=2036.4
+annotation 51/200 SCHEMA_VALID attempts=1 elapsed_s=2072.3
+annotation 52/200 SCHEMA_VALID attempts=1 elapsed_s=2111.8
+annotation 53/200 SCHEMA_VALID attempts=1 elapsed_s=2148.2
+annotation 54/200 SCHEMA_VALID attempts=1 elapsed_s=2199.1
+annotation 55/200 SCHEMA_VALID attempts=1 elapsed_s=2239.6
+annotation 56/200 SCHEMA_VALID attempts=1 elapsed_s=2273.4
+annotation 57/200 SCHEMA_VALID attempts=1 elapsed_s=2302.5
+annotation 58/200 SCHEMA_VALID attempts=1 elapsed_s=2336.2
+annotation 59/200 SCHEMA_VALID attempts=1 elapsed_s=2374.1
+annotation 60/200 SCHEMA_VALID attempts=1 elapsed_s=2402.9
+annotation 61/200 SCHEMA_VALID attempts=1 elapsed_s=2434.6
+annotation 62/200 SCHEMA_VALID attempts=1 elapsed_s=2464.8
+annotation 63/200 SCHEMA_VALID attempts=1 elapsed_s=2496.4
+annotation 64/200 SCHEMA_VALID attempts=1 elapsed_s=2528.7
+annotation 65/200 SCHEMA_VALID attempts=1 elapsed_s=2570.5
+annotation 66/200 SCHEMA_VALID attempts=1 elapsed_s=2606.9
+annotation 67/200 SCHEMA_VALID attempts=1 elapsed_s=2644.6
+annotation 68/200 SCHEMA_VALID attempts=1 elapsed_s=2678.6
+annotation 69/200 SCHEMA_VALID attempts=1 elapsed_s=2717.1
+annotation 70/200 SCHEMA_VALID attempts=1 elapsed_s=2752.3
+annotation 71/200 SCHEMA_VALID attempts=1 elapsed_s=2788.4
+annotation 72/200 SCHEMA_VALID attempts=1 elapsed_s=2821.5
+annotation 73/200 SCHEMA_VALID attempts=1 elapsed_s=2861.6
+annotation 74/200 SCHEMA_FAILED attempts=2 elapsed_s=2973.0
+annotation 75/200 SCHEMA_VALID attempts=1 elapsed_s=3005.1
+annotation 76/200 SCHEMA_VALID attempts=1 elapsed_s=3045.8
+annotation 77/200 SCHEMA_VALID attempts=1 elapsed_s=3087.6
+annotation 78/200 SCHEMA_VALID attempts=1 elapsed_s=3120.6
+annotation 79/200 SCHEMA_VALID attempts=1 elapsed_s=3156.4
+annotation 80/200 SCHEMA_VALID attempts=1 elapsed_s=3198.8
+annotation 81/200 SCHEMA_VALID attempts=1 elapsed_s=3230.0
+annotation 82/200 SCHEMA_VALID attempts=1 elapsed_s=3266.3
+annotation 83/200 SCHEMA_VALID attempts=1 elapsed_s=3294.6
+annotation 84/200 SCHEMA_VALID attempts=1 elapsed_s=3330.3
+annotation 85/200 SCHEMA_VALID attempts=1 elapsed_s=3365.0
+annotation 86/200 SCHEMA_VALID attempts=1 elapsed_s=3403.9
+annotation 87/200 SCHEMA_VALID attempts=1 elapsed_s=3438.6
+annotation 88/200 SCHEMA_FAILED attempts=2 elapsed_s=3556.9
+annotation 89/200 SCHEMA_VALID attempts=1 elapsed_s=3592.3
+annotation 90/200 SCHEMA_VALID attempts=1 elapsed_s=3629.2
+annotation 91/200 SCHEMA_VALID attempts=1 elapsed_s=3665.3
+annotation 92/200 SCHEMA_VALID attempts=1 elapsed_s=3702.8
+annotation 93/200 SCHEMA_VALID attempts=1 elapsed_s=3746.1
+annotation 94/200 SCHEMA_VALID attempts=1 elapsed_s=3791.8
+annotation 95/200 SCHEMA_VALID attempts=1 elapsed_s=3828.4
+annotation 96/200 SCHEMA_VALID attempts=1 elapsed_s=3859.7
+annotation 97/200 SCHEMA_VALID attempts=1 elapsed_s=3897.3
+annotation 98/200 SCHEMA_VALID attempts=1 elapsed_s=3929.5
+annotation 99/200 SCHEMA_VALID attempts=1 elapsed_s=3961.7
+annotation 100/200 SCHEMA_VALID attempts=1 elapsed_s=4001.5
+annotation 101/200 SCHEMA_VALID attempts=1 elapsed_s=4054.0
+annotation 102/200 SCHEMA_VALID attempts=1 elapsed_s=4088.2
+annotation 103/200 SCHEMA_VALID attempts=1 elapsed_s=4121.0
+annotation 104/200 SCHEMA_VALID attempts=1 elapsed_s=4163.4
+annotation 105/200 SCHEMA_VALID attempts=1 elapsed_s=4217.9
+annotation 106/200 SCHEMA_VALID attempts=1 elapsed_s=4251.8
+annotation 107/200 SCHEMA_VALID attempts=1 elapsed_s=4300.6
+annotation 108/200 SCHEMA_VALID attempts=1 elapsed_s=4334.2
+annotation 109/200 SCHEMA_VALID attempts=1 elapsed_s=4366.0
+annotation 110/200 SCHEMA_VALID attempts=1 elapsed_s=4396.7
+annotation 111/200 SCHEMA_VALID attempts=1 elapsed_s=4432.8
+annotation 112/200 SCHEMA_VALID attempts=1 elapsed_s=4466.5
+annotation 113/200 SCHEMA_VALID attempts=1 elapsed_s=4505.1
+annotation 114/200 SCHEMA_VALID attempts=1 elapsed_s=4538.9
+annotation 115/200 SCHEMA_VALID attempts=1 elapsed_s=4569.3
+annotation 116/200 SCHEMA_VALID attempts=1 elapsed_s=4609.7
+annotation 117/200 SCHEMA_VALID attempts=1 elapsed_s=4639.8
+annotation 118/200 SCHEMA_VALID attempts=1 elapsed_s=4691.6
+annotation 119/200 SCHEMA_VALID attempts=1 elapsed_s=4733.0
+annotation 120/200 SCHEMA_VALID attempts=1 elapsed_s=4763.5
+annotation 121/200 SCHEMA_VALID attempts=1 elapsed_s=4800.4
+annotation 122/200 SCHEMA_VALID attempts=1 elapsed_s=4829.7
+annotation 123/200 SCHEMA_VALID attempts=1 elapsed_s=4864.4
+annotation 124/200 SCHEMA_VALID attempts=1 elapsed_s=4899.0
+annotation 125/200 SCHEMA_VALID attempts=1 elapsed_s=4944.9
+annotation 126/200 SCHEMA_VALID attempts=1 elapsed_s=4988.1
+annotation 127/200 SCHEMA_VALID attempts=1 elapsed_s=5024.7
+annotation 128/200 SCHEMA_VALID attempts=1 elapsed_s=5057.5
+annotation 129/200 SCHEMA_VALID attempts=1 elapsed_s=5095.7
+annotation 130/200 SCHEMA_VALID attempts=1 elapsed_s=5132.1
+annotation 131/200 SCHEMA_VALID attempts=1 elapsed_s=5167.2
+annotation 132/200 SCHEMA_VALID attempts=1 elapsed_s=5200.5
+annotation 133/200 SCHEMA_VALID attempts=1 elapsed_s=5235.6
+annotation 134/200 SCHEMA_VALID attempts=1 elapsed_s=5273.6
+annotation 135/200 SCHEMA_VALID attempts=1 elapsed_s=5319.2
+annotation 136/200 SCHEMA_VALID attempts=1 elapsed_s=5353.7
+annotation 137/200 SCHEMA_VALID attempts=1 elapsed_s=5386.6
+annotation 138/200 SCHEMA_VALID attempts=1 elapsed_s=5420.1
+annotation 139/200 SCHEMA_VALID attempts=1 elapsed_s=5457.6
+annotation 140/200 SCHEMA_VALID attempts=1 elapsed_s=5511.7
+annotation 141/200 SCHEMA_VALID attempts=1 elapsed_s=5545.5
+annotation 142/200 SCHEMA_VALID attempts=1 elapsed_s=5584.1
+annotation 143/200 SCHEMA_VALID attempts=1 elapsed_s=5630.8
+annotation 144/200 SCHEMA_VALID attempts=1 elapsed_s=5687.8
+annotation 145/200 SCHEMA_VALID attempts=1 elapsed_s=5723.6
+annotation 146/200 SCHEMA_VALID attempts=1 elapsed_s=5771.5
+annotation 147/200 SCHEMA_VALID attempts=1 elapsed_s=5804.1
+annotation 148/200 SCHEMA_FAILED attempts=2 elapsed_s=5924.3
+annotation 149/200 SCHEMA_VALID attempts=1 elapsed_s=5981.2
+annotation 150/200 SCHEMA_VALID attempts=1 elapsed_s=6013.3
+annotation 151/200 SCHEMA_VALID attempts=1 elapsed_s=6047.4
+annotation 152/200 SCHEMA_VALID attempts=1 elapsed_s=6085.3
+annotation 153/200 SCHEMA_VALID attempts=1 elapsed_s=6120.8
+annotation 154/200 SCHEMA_VALID attempts=1 elapsed_s=6158.8
+annotation 155/200 SCHEMA_VALID attempts=1 elapsed_s=6195.6
+annotation 156/200 SCHEMA_VALID attempts=1 elapsed_s=6233.5
+annotation 157/200 SCHEMA_VALID attempts=1 elapsed_s=6280.7
+annotation 158/200 SCHEMA_VALID attempts=1 elapsed_s=6321.3
+annotation 159/200 SCHEMA_VALID attempts=1 elapsed_s=6356.4
+annotation 160/200 SCHEMA_VALID attempts=1 elapsed_s=6387.2
+annotation 161/200 SCHEMA_VALID attempts=2 elapsed_s=6484.6
+annotation 162/200 SCHEMA_VALID attempts=1 elapsed_s=6518.0
+annotation 163/200 SCHEMA_VALID attempts=1 elapsed_s=6550.2
+annotation 164/200 SCHEMA_VALID attempts=1 elapsed_s=6581.9
+annotation 165/200 SCHEMA_VALID attempts=2 elapsed_s=6667.6
+annotation 166/200 SCHEMA_VALID attempts=1 elapsed_s=6718.4
+annotation 167/200 SCHEMA_VALID attempts=1 elapsed_s=6773.3
+annotation 168/200 SCHEMA_VALID attempts=1 elapsed_s=6843.7
+annotation 169/200 SCHEMA_VALID attempts=1 elapsed_s=6886.7
+annotation 170/200 SCHEMA_VALID attempts=1 elapsed_s=6928.2
+annotation 171/200 SCHEMA_VALID attempts=1 elapsed_s=6987.8
+annotation 172/200 SCHEMA_VALID attempts=1 elapsed_s=7034.2
+annotation 173/200 SCHEMA_VALID attempts=1 elapsed_s=7076.8
+annotation 174/200 SCHEMA_VALID attempts=1 elapsed_s=7127.7
+annotation 175/200 SCHEMA_VALID attempts=1 elapsed_s=7174.3
+annotation 176/200 SCHEMA_VALID attempts=1 elapsed_s=7217.5
+annotation 177/200 SCHEMA_VALID attempts=1 elapsed_s=7263.0
+annotation 178/200 SCHEMA_VALID attempts=1 elapsed_s=7334.5
+annotation 179/200 SCHEMA_FAILED attempts=2 elapsed_s=7493.9
+annotation 180/200 SCHEMA_VALID attempts=1 elapsed_s=7545.5
+annotation 181/200 SCHEMA_VALID attempts=1 elapsed_s=7600.1
+annotation 182/200 SCHEMA_VALID attempts=1 elapsed_s=7654.0
+annotation 183/200 SCHEMA_VALID attempts=1 elapsed_s=7714.7
+annotation 184/200 SCHEMA_VALID attempts=2 elapsed_s=7851.6
+annotation 185/200 SCHEMA_VALID attempts=1 elapsed_s=7895.2
+annotation 186/200 SCHEMA_VALID attempts=1 elapsed_s=7939.7
+annotation 187/200 SCHEMA_VALID attempts=1 elapsed_s=7989.2
+annotation 188/200 SCHEMA_VALID attempts=1 elapsed_s=8031.9
+annotation 189/200 SCHEMA_VALID attempts=1 elapsed_s=8080.7
+annotation 190/200 SCHEMA_VALID attempts=1 elapsed_s=8120.7
+annotation 191/200 SCHEMA_VALID attempts=1 elapsed_s=8176.9
+annotation 192/200 SCHEMA_VALID attempts=1 elapsed_s=8254.7
+annotation 193/200 SCHEMA_VALID attempts=1 elapsed_s=8317.8
+annotation 194/200 SCHEMA_VALID attempts=1 elapsed_s=8368.5
+annotation 195/200 SCHEMA_VALID attempts=1 elapsed_s=8418.6
+annotation 196/200 SCHEMA_VALID attempts=1 elapsed_s=8466.2
+annotation 197/200 SCHEMA_VALID attempts=1 elapsed_s=8511.3
+annotation 198/200 SCHEMA_VALID attempts=1 elapsed_s=8556.5
+annotation 199/200 SCHEMA_VALID attempts=1 elapsed_s=8601.9
+annotation 200/200 SCHEMA_VALID attempts=1 elapsed_s=8641.1
+{"behavioral_judge_call_count":0,"candidate_annotator_call_count":209,"cell_labels_parsed":false,"completed_batches":200,"config_path":"configs/selective_disengagement_cycle10_h14_llm_stage0_v2.yaml","config_sha256":"26371f43ec02bdfbbd50e2edb9711e062ad5f9a2ad3adc4ef088b6fbf4124437","do_sample":false,"expected_batches":200,"input_path":"outputs/selective_disengagement_cycle10_h14/stage0_llm_v2/input/annotation_batches_blind.jsonl","input_sha256":"399fdf976d092abfc01ccde3fab114202278b331064f85175f5e0921c23a992e","model_id":"Qwen/Qwen2.5-14B-Instruct","model_revision":"cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8","model_role":"candidate_semantic_annotator_not_behavioral_judge","output_path":"outputs/selective_disengagement_cycle10_h14/stage0_llm_v2/annotations/candidate_annotations.jsonl","output_sha256":"6f19385f428c1f4cc3df4f437a273de8006aedef96521e456c53ef5a01f16884","prepare_manifest_sha256":"28909e4a0c81fb48e074cd109ec8ee5dc5ef9521c70a2ea3ad76e9d5fa2839df","repair_payload_parsed":false,"schema_failed_batch_ids":["fe6a50b3b02c92b4f60efe77","879c017aef7dc102b35a00b3","1f217dadbf1f3a996d555485","5493a60d2a8b8b2558378bdb","d1fbee66307e2489c32f9395"],"schema_failed_batches":5,"schema_only_retries":1,"schema_version":1,"status":"ANNOTATIONS_NEED_SCHEMA_REVIEW","subject_model_forward_count":0,"subject_outputs_forwarded":false}

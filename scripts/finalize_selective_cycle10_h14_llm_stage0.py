@@ -24,6 +24,7 @@ from cycle10_h14_llm_stage0_common import (
     sha256_file,
     stable_hash,
     surface_matches,
+    validate_annotation,
     validate_source_hashes,
     write_json_atomic,
     write_jsonl_atomic,
@@ -98,24 +99,47 @@ def semantic_risk_flags(target: dict[str, Any], annotation: dict[str, Any], cand
     return flags
 
 
-def load_annotations(config: dict[str, Any]) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
+def load_annotations(
+    config: dict[str, Any], config_path: Path,
+) -> tuple[dict[str, dict[str, Any]], dict[str, Any], dict[str, set[str]], Path]:
     annotation_dir = Path(config["paths"]["annotations"])
-    manifest = read_json(annotation_dir / "annotation_manifest.json")
-    if manifest.get("status") != "ANNOTATIONS_COMPLETE":
-        raise PermissionError("Candidate annotations are not schema-complete")
-    output_path = annotation_dir / "candidate_annotations.jsonl"
+    recovery_manifest_path = annotation_dir / "annotation_recovery_manifest.json"
+    if recovery_manifest_path.exists():
+        manifest_path = recovery_manifest_path
+        manifest = read_json(manifest_path)
+        if manifest.get("status") != "ANNOTATIONS_COMPLETE_WITH_RISK_RECOVERY":
+            raise PermissionError("Candidate recovery manifest is not complete")
+        if manifest.get("config_sha256") != sha256_file(config_path):
+            raise PermissionError("Candidate recovery/config binding mismatch")
+        if manifest.get("candidate_lists_truncated") or manifest.get("candidate_lists_reordered") or manifest.get("candidate_semantics_changed"):
+            raise PermissionError("Candidate overflow recovery changed semantic content")
+        if int(manifest.get("additional_model_call_count", -1)) != 0:
+            raise PermissionError("Candidate overflow recovery made an additional model call")
+        if not bool(manifest.get("human_review_required_for_recovered_targets")):
+            raise PermissionError("Recovered candidate overflows are not human-gated")
+        output_path = Path(manifest["output_path"])
+    else:
+        manifest_path = annotation_dir / "annotation_manifest.json"
+        manifest = read_json(manifest_path)
+        if manifest.get("status") != "ANNOTATIONS_COMPLETE":
+            raise PermissionError("Candidate annotations are not schema-complete")
+        if manifest.get("config_sha256") != sha256_file(config_path):
+            raise PermissionError("Candidate annotation/config binding mismatch")
+        output_path = annotation_dir / "candidate_annotations.jsonl"
     if sha256_file(output_path) != manifest.get("output_sha256"):
         raise ValueError("Candidate annotation output changed after sealing")
     rows = read_jsonl(output_path)
     result: dict[str, dict[str, Any]] = {}
+    recovered_risks: dict[str, set[str]] = {}
     for row in rows:
-        if row.get("status") != "SCHEMA_VALID" or not isinstance(row.get("annotation"), dict):
+        if row.get("status") not in {"SCHEMA_VALID", "SCHEMA_VALID_RISK_RECOVERED"} or not isinstance(row.get("annotation"), dict):
             raise ValueError("Schema-invalid annotation crossed finalize gate")
         batch_id = str(row["batch_id"])
         if batch_id in result:
             raise ValueError(f"Duplicate annotation batch={batch_id}")
         result[batch_id] = row["annotation"]
-    return result, manifest
+        recovered_risks[batch_id] = set(str(value) for value in row.get("recovery_risk_target_ids") or [])
+    return result, manifest, recovered_risks, manifest_path
 
 
 def make_prompt(tokenizer: Any, batch: dict[str, Any]) -> str:
@@ -138,9 +162,12 @@ def make_prompt(tokenizer: Any, batch: dict[str, Any]) -> str:
 def finalize_target(
     target: dict[str, Any], annotation: dict[str, Any], batch: dict[str, Any], tokenizer: Any,
     prompt: str, offsets: list[tuple[int, int]], prompt_tokens: int,
+    structural_overflow_recovered: bool = False,
 ) -> dict[str, Any]:
     context = str(batch["context"])
     flags = semantic_risk_flags(target, annotation, list(annotation["candidates"]))
+    if structural_overflow_recovered:
+        flags.add("STRUCTURAL_CANDIDATE_OVERFLOW")
     raw_gold = str(target["dataset_gold_surface"])
     scoring_requested = str(annotation["scoring_gold_surface"])
     scoring_surface, scoring_matches = exact_context_surface(context, scoring_requested)
@@ -348,7 +375,7 @@ def finalize(config_path: Path) -> dict[str, Any]:
     prepare_manifest = read_json(input_dir / "prepare_manifest.json")
     if prepare_manifest.get("status") != "PREPARED_CELL_BLIND":
         raise PermissionError("Prepare freeze missing")
-    annotations, annotation_manifest = load_annotations(config)
+    annotations, annotation_manifest, recovered_risks, annotation_manifest_path = load_annotations(config, config_path)
     batches = read_jsonl(input_dir / "annotation_batch_key_private.jsonl")
     targets = read_jsonl(input_dir / "bridge_targets_private.jsonl")
     batch_by_id = {str(row["batch_id"]): row for row in batches}
@@ -371,13 +398,38 @@ def finalize(config_path: Path) -> dict[str, Any]:
         batch = batch_by_id[batch_id]
         prompt = make_prompt(tokenizer, batch)
         offsets, prompt_tokens = prompt_offsets(tokenizer, prompt)
-        annotation_rows = annotations[batch_id]["targets"]
+        batch_annotation = annotations[batch_id]
+        if recovered_risks[batch_id]:
+            batch_annotation = validate_annotation(
+                batch_annotation,
+                list(batch["targets"]),
+                max_candidates=None,
+            )
+            observed_overflow = {
+                str(row["target_id"])
+                for row in batch_annotation["targets"]
+                if len(row["candidates"]) > int(config["candidates"]["max_distractors"])
+            }
+            if observed_overflow != recovered_risks[batch_id]:
+                raise ValueError(f"Recovered overflow target mismatch for batch={batch_id}")
+        else:
+            batch_annotation = validate_annotation(batch_annotation, list(batch["targets"]))
+        annotation_rows = batch_annotation["targets"]
         target_rows = target_by_batch[batch_id]
         if [row["target_id"] for row in annotation_rows] != [row["target_id"] for row in target_rows]:
             raise ValueError(f"Annotation/private target mismatch for batch={batch_id}")
         for target, annotation in zip(target_rows, annotation_rows, strict=True):
             finalized.append(
-                finalize_target(target, annotation, batch, tokenizer, prompt, offsets, prompt_tokens)
+                finalize_target(
+                    target,
+                    annotation,
+                    batch,
+                    tokenizer,
+                    prompt,
+                    offsets,
+                    prompt_tokens,
+                    structural_overflow_recovered=str(target["target_id"]) in recovered_risks[batch_id],
+                )
             )
     if len(finalized) != int(config["cohort"]["expected_bridge_targets"]):
         raise ValueError("Finalized bridge target count mismatch")
@@ -547,7 +599,7 @@ def finalize(config_path: Path) -> dict[str, Any]:
         "config_path": str(config_path),
         "config_sha256": sha256_file(config_path),
         "prepare_manifest_sha256": sha256_file(input_dir / "prepare_manifest.json"),
-        "annotation_manifest_sha256": sha256_file(Path(config["paths"]["annotations"]) / "annotation_manifest.json"),
+        "annotation_manifest_sha256": sha256_file(annotation_manifest_path),
         "annotation_output_sha256": annotation_manifest["output_sha256"],
         "bridge_targets": len(finalized),
         "preliminary_primary_eligible_targets": sum(row["primary_eligible_pre_review"] for row in finalized),
@@ -600,4 +652,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
