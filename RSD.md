@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: INTERPRET
+## Status: EXECUTING
+## Phase: EXECUTE
 ## Cycle: 10
 
 ## Research Goal
@@ -1644,6 +1644,24 @@ The pre-call prediction of at least 100 preliminary eligible qids was missed (`6
 
 **Mandatory H14 human stop:** A human must now complete all 259 rows in `risk_review_response_template.jsonl`, all 40 rows in `random40_audit_response_template.jsonl`, and all 25 rows in `question_null_audit25_response_template.jsonl` by consulting their corresponding blind packets. AI execution may not populate or infer these fields. Coverage, Cycle 9 cell access, hidden-state extraction, Tuned Lens/Patchscope work, and repair-outcome access remain prohibited until the completed reviews are validated, hash-sealed, committed, and the frozen Stage 0 gates pass. The human authorization to use GPUs 3--7 therefore remains dormant at this stop.
 
+### EXECUTE REVISION — H14 Stage 0 risk-review rubric and validator
+
+> **Human revision and execution authorization (2026-09-03):** Before any of the 259 risk rows is reviewed, the human directed completion of the missing frozen decision vocabulary, row-level review manual, and corresponding validator. This authorizes audit-infrastructure implementation and template validation only. It does not authorize AI completion of a human field, opening Cycle 9 cells, computing coverage, extracting hidden states, fitting/scoring a lens, opening repair outcomes, or using GPUs.
+
+**Pre-state and immutable bindings:** Stage 0 packets are frozen at commit `94cc3ec`. The parent v2 config, Stage 0 manifest, risk packet, and blank response template SHA256 values are respectively `26371f43ec02bdfbbd50e2edb9711e062ad5f9a2ad3adc4ef088b6fbf4124437`, `9eb8f24f025a8dadb30a6d46a2632e74300f9f329417e5d0d09ffe469fc18566`, `c3445d927c6c0f2678f4fdef903df1728e64f8df2eab7be30e7cbd71c5d5b9a4`, and `de6483956f7ec7ff8b5780fe0399200d1a2a541148a95d1823f70eb37208c6e4`. Those files and all 259 review IDs remain unchanged.
+
+**Frozen decision vocabulary:** `ACCEPT_AS_IS` attests that the proposed scoring-gold surface, gold coarse type, answer-slot subtype, and complete proposed distractor list already satisfy the manual; all four `final_*` fields remain null and notes are optional. `EDIT` attests a human correction and requires complete replacement values for all four `final_*` fields plus a nonempty note; the final distractor list may use any exact-context surface found by the human, not only Qwen proposals. `EXCLUDE` means the gold identity/boundary cannot be established or no valid pool of at least two same-slot distractors can be constructed; all four `final_*` fields remain null and a nonempty exclusion reason is required. Every decision requires a nonempty reviewer identifier.
+
+**Manual semantic checklist:** The reviewer checks only measurement validity: (1) the gold denotes the answer to the displayed decomposition subquestion; (2) its surface is a complete, minimal, context-attested span at the requested granularity; (3) every distractor is a complete context-attested entity/value that can fill the same semantic answer slot; (4) no distractor is a fragment, duplicate, alias, or coreference of the gold or another candidate; and (5) the final pool contains two to seven distractors. The reviewer does not assess the subject model's final answer, reasoning-chain quality, retrieval, RUF/POF membership, hidden knowledge, or repair.
+
+**Validator boundary:** The validator may enforce exact artifact hashes, exact 259-ID completeness, allowed enums, decision-specific null/non-null fields, context occurrence, normalized uniqueness, exclusion of the gold string from distractors, and the two-to-seven pool size. It cannot infer identity, boundary optimality, same-slot semantics, aliasing, or coreference; those remain explicit human attestations. A completed response may be hash-sealed only after it is committed unchanged. The seal records zero model calls and zero protected-data access and does not open coverage.
+
+**Pre-execution predictions:** The frozen guide/config/validator will preserve the four input hashes above; the untouched template check will pass with exactly 259 rows and 1,813 blank human fields; synthetic contracts will accept one valid example of each decision and reject malformed enum, missing reviewer/reason, inconsistent final fields, absent-context surfaces, duplicates, gold-as-distractor, undersized/oversized pools, and ID-set mismatch. Running the human phase on the untouched blank template must fail closed and create no human seal.
+
+**Files to add:** `configs/selective_disengagement_cycle10_h14_risk_review.yaml`; `scripts/validate_selective_cycle10_h14_risk_review.py`; `outputs/selective_disengagement_cycle10_h14/stage0_llm_v2/audits/HUMAN_RISK_REVIEW_GUIDE.md`; `logs/cycle_10_h14_risk_review_*.log`; append-only evidence and Code Architecture updates in `RSD.md`. Existing packets/templates are immutable.
+
+**Execution mode:** manual. **Verify command:** `.venv/bin/python scripts/validate_selective_cycle10_h14_risk_review.py --config configs/selective_disengagement_cycle10_h14_risk_review.yaml --phase template --require-exact-259 --require-frozen-inputs --require-blank-human-fields --require-no-protected-access`. **Guard command:** `.venv/bin/python scripts/validate_selective_cycle10_h14_risk_review.py --contract-test`.
+
 ### PARALLEL PLAN — Track 10K: human-anchored legacy-label audit
 
 > **Human track request (2026-09-01):** Design an independent human-anchored track using all 37 frozen Qwen--Gemma disagreements plus a prespecified sample of Qwen--Gemma agreements, then generate a directly fillable blind packet. Under the research protocol, this request authorizes plan preparation only: packet generation begins only after the exact written cohort, fields, metrics, prediction, and access order below receive explicit human approval. Track 10K is result-, artifact-, access-, and decision-isolated from Cycle 10 H14 and the completed Track 10J.
@@ -1800,3 +1818,4 @@ Prespecified secondary reports are: raw agreement, Cohen's kappa, 2-by-2 confusi
 - Resolved provisionally 2026-09-01: the human accepted the Track 10J judge-dependence interpretation and closed its compute allocation. Human-anchored construct validation remains unplanned and unauthorized; the remaining active human decision is the separate H14 Stage 0 review packet gate.
 - Superseding Track 10K status (2026-09-01): human-anchored construct validation is now formally planned as an isolated 100-row blind audit, but execution awaits approval of its exact cohort, annotation schema, access order, metrics, and interpretation limits. No Track 10K packet or human label exists yet.
 - 2026-09-02: Human authorized subsequent GPU-requiring H14 work to use GPUs 3--7. This is a resource allocation, not a waiver of the Stage 0 human gate or any later commit gate; availability must be rechecked immediately before launch and unrelated jobs must not be preempted.
+- 2026-09-03: Human explicitly authorized completion of the missing H14 Stage 0 risk-review decision vocabulary, row-level manual, and validator before the 259-row review begins. This authorizes only audit tooling and validation; human judgments and all downstream H14 access remain gated.
