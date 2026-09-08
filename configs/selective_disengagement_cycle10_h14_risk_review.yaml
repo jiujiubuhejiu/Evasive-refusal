@@ -1,0 +1,87 @@
+schema_version: cycle10_h14_risk_review_v1
+
+experiment:
+  cycle: 10
+  hypothesis: H14
+  stage: stage0_human_risk_review
+  execution_mode: manual
+  human_semantic_judgment_required: true
+  ai_may_fill_human_fields: false
+  model_calls_allowed: false
+  gpu_use_allowed: false
+  cell_labels_allowed: false
+  coverage_allowed: false
+  hidden_states_allowed: false
+  repair_payload_allowed: false
+
+freeze:
+  packet_commit: 94cc3eca3a08722ddb1a1dc668352f494ee94b16
+  parent_config:
+    path: configs/selective_disengagement_cycle10_h14_llm_stage0_v2.yaml
+    sha256: 26371f43ec02bdfbbd50e2edb9711e062ad5f9a2ad3adc4ef088b6fbf4124437
+  stage0_manifest:
+    path: outputs/selective_disengagement_cycle10_h14/stage0_llm_v2/finalized/stage0_llm_manifest.json
+    sha256: 9eb8f24f025a8dadb30a6d46a2632e74300f9f329417e5d0d09ffe469fc18566
+  risk_packet:
+    path: outputs/selective_disengagement_cycle10_h14/stage0_llm_v2/audits/risk_review_packet.jsonl
+    sha256: c3445d927c6c0f2678f4fdef903df1728e64f8df2eab7be30e7cbd71c5d5b9a4
+  blank_response_template:
+    path: outputs/selective_disengagement_cycle10_h14/stage0_llm_v2/audits/risk_review_response_template.jsonl
+    sha256: de6483956f7ec7ff8b5780fe0399200d1a2a541148a95d1823f70eb37208c6e4
+  review_guide:
+    path: outputs/selective_disengagement_cycle10_h14/stage0_llm_v2/audits/HUMAN_RISK_REVIEW_GUIDE.md
+    sha256: 58786bb5f031f736de6b5a1779fa21a05b6a79059d20ad7c329ba5241d9fbfcb
+
+response:
+  expected_rows: 259
+  required_fields:
+    - review_id
+    - decision
+    - final_scoring_gold_surface
+    - final_gold_coarse_type
+    - final_answer_slot_subtype
+    - final_candidate_surfaces
+    - reviewer
+    - notes
+  decisions:
+    - ACCEPT_AS_IS
+    - EDIT
+    - EXCLUDE
+  coarse_types:
+    - PERSON
+    - PLACE
+    - ORG_OR_GROUP
+    - WORK_OR_EVENT
+    - DATE_OR_TIME
+    - NUMBER
+    - OTHER
+  min_distractors: 2
+  max_distractors: 7
+  normalized_unique: true
+  exact_context_surface_required: true
+  reviewer_required: true
+  notes_required_for:
+    - EDIT
+    - EXCLUDE
+  accept_as_is_final_fields_must_be_null: true
+  edit_final_fields_must_be_complete: true
+  exclude_final_fields_must_be_null: true
+
+semantic_attestation:
+  human_only:
+    - gold_answers_decomposition_question
+    - gold_identity_correct_in_context
+    - gold_boundary_complete_minimal
+    - gold_granularity_matches_question
+    - every_candidate_same_semantic_answer_slot
+    - no_candidate_is_fragment
+    - no_candidate_alias_or_coreference_of_gold
+    - no_candidates_alias_or_corefer_each_other
+  validator_must_not_infer_semantics: true
+
+paths:
+  human_response: outputs/selective_disengagement_cycle10_h14/stage0_llm_v2/audits/risk_review_response_template.jsonl
+  human_seal: outputs/selective_disengagement_cycle10_h14/stage0_llm_v2/audits/risk_review_human_seal.json
+  template_guard_log: logs/cycle_10_h14_risk_review_template_guard.log
+  contract_test_log: logs/cycle_10_h14_risk_review_contract_test.log
+  human_guard_log: logs/cycle_10_h14_risk_review_human_guard.log
