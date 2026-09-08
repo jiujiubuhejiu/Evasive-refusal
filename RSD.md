@@ -1730,6 +1730,14 @@ Prespecified secondary reports are: raw agreement, Cohen's kappa, 2-by-2 confusi
 
 **K0 guard and stop:** The exact approved packet guard passed deterministic rebuild equality, 100/100 unique opaque ids, all 37 disagreements, the 31/32 consensus quotas, four-field human blindness, 500 blank human fields, and every zero-operation counter; guard SHA256 is f394ecfbb9512e54b742abae8f88722a89d04532d4ef4ad3ab89c49ca87cf429. All three script contract tests and Python compilation passed. The K2 analyzer refused to run and wrote no analysis because no complete committed and hash-sealed human file exists. Track 10K therefore stops at WAITING_HUMAN_ANNOTATION. K1 is a genuine human-only action: the reviewer may read only human_review_instructions.md and human_review_packet.jsonl and fill annotations/human_annotations.jsonl. The private directory and prior labels must remain unopened until the complete human file is committed and sealed; K2 remains unauthorized.
 
+### EXECUTE REVISION — Track 10K interactive human annotation interface
+
+> **Human workflow revision and authorization (2026-09-08):** Before entering any Track 10K label, the human requested a local interactive program that presents exactly one frozen blind-packet row at a time, collects human_label, confidence, rubric_ambiguous, reason, and reviewer, shows a confirmation summary, atomically writes the matching human_id row only after confirmation, and then advances to the next incomplete row. This explicitly authorizes implementation and synthetic/offline validation of the annotation interface; it does not authorize AI-generated labels, private-key/model-label access, K1 sealing, or K2 comparison.
+
+**Frozen scientific boundary:** The 100-row packet, row order, human ids, rubric, response schema, single-reviewer requirement, K2 metrics, predictions, and every K0 artifact remain unchanged. The interface may read only the human-visible packet and annotation JSONL. It must authenticate the frozen packet hash, require exact id/order/schema equality, reject partially populated rows, preserve all prior confirmed rows, validate every enum/Boolean/nonempty reason/reviewer field, require one consistent reviewer, save by same-directory atomic replacement after each explicit confirmation, and support clean quit/interrupt plus deterministic resume at the first incomplete row. It may not deserialize the config, packet manifest, private directory, prior judge labels/reasons, strata, or analysis output.
+
+**Operational verification:** Add scripts/annotate_selective_cycle10_human_anchor.py with a no-write validation mode and a synthetic contract test that exercises confirmation, one-row durable save, quit-before-next-save, and resume without touching the real annotation file. No scientific prediction is added because this interface produces no experimental result; the frozen H12d predictions remain unchanged.
+
 ---
 
 ## Human Decisions Log
@@ -1787,6 +1795,7 @@ Prespecified secondary reports are: raw agreement, Cohen's kappa, 2-by-2 confusi
 - 2026-09-01: Human provisionally accepted the Track 10J NO-GO interpretation and directed release of its GPU resources. GPUs 4--7 were already free, so no process termination or reset was needed; this closes Track 10J compute without authorizing another judge or advancing the independent H14/Cycle 11 state.
 - 2026-09-01: Human requested an isolated human-anchored successor using all 37 Qwen--Gemma disagreements plus prespecified agreement controls and a directly fillable blind packet. Track 10K planning is authorized; packet construction and human-label analysis remain gated on approval of the written plan.
 - 2026-09-01: Human explicitly approved the written Track 10K plan. K0 deterministic blind-packet construction is authorized; K1 must be completed by the human, and K2 remains sealed until the complete human annotation is committed.
+- 2026-09-08: Before entering Track 10K labels, the human authorized an interactive one-row-at-a-time annotation interface with explicit confirmation, atomic per-row persistence, and resume. The interface remains human-only and blind: it may read only the frozen packet and annotation file, and cannot open the private key, model labels, strata, or K2 output.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
