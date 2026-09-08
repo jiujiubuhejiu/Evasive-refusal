@@ -1,6 +1,6 @@
 # Research State Document
 
-## Status: EXECUTING
+## Status: WAITING_HUMAN
 ## Phase: EXECUTE
 ## Cycle: 10
 
@@ -1663,6 +1663,14 @@ The pre-call prediction of at least 100 preliminary eligible qids was missed (`6
 **Files to add:** `configs/selective_disengagement_cycle10_h14_risk_review.yaml`; `scripts/validate_selective_cycle10_h14_risk_review.py`; `outputs/selective_disengagement_cycle10_h14/stage0_llm_v2/audits/HUMAN_RISK_REVIEW_GUIDE.md`; `logs/cycle_10_h14_risk_review_*.log`; append-only evidence and Code Architecture updates in `RSD.md`. Existing packets/templates are immutable.
 
 **Execution mode:** manual. **Verify command:** `.venv/bin/python scripts/validate_selective_cycle10_h14_risk_review.py --config configs/selective_disengagement_cycle10_h14_risk_review.yaml --phase template --require-exact-259 --require-frozen-inputs --require-blank-human-fields --require-no-protected-access`. **Guard command:** `.venv/bin/python scripts/validate_selective_cycle10_h14_risk_review.py --contract-test`.
+
+**Implementation and review (commit `f99fca2`):** Added the frozen manual, machine-readable contract, and fail-closed validator. The implementation hard-codes the approved experiment identity, all permission switches, the packet commit, all five artifact path/hash bindings (including the new guide), the exact eight response fields, three decision values, seven coarse types, eight human-only semantic attestations, pool bounds, and output paths, so editing the YAML cannot silently weaken the validator. Static review found no Torch/Transformers/model/GPU import or protected-result reader; syntax compilation and staged whitespace checks passed. The validator deliberately cannot infer gold identity, minimal boundary, answer-slot equivalence, aliasing, or coreference.
+
+**Frozen artifacts:** config SHA256 `51e171aa73f43fe4f1617b571f34365405f03babe9fb15bd108642d045a6e8c1`; validator SHA256 `bb2dc1e8616f09977392ecf350a2644320d3da8d510211a8a3e25ec48c3b20ba`; review-guide SHA256 `58786bb5f031f736de6b5a1779fa21a05b6a79059d20ad7c329ba5241d9fbfcb`. The risk packet and blank response template remain byte-identical at `c3445d927c6c0f2678f4fdef903df1728e64f8df2eab7be30e7cbd71c5d5b9a4` and `de6483956f7ec7ff8b5780fe0399200d1a2a541148a95d1823f70eb37208c6e4`.
+
+**Guard results:** The synthetic contract passed all 13 prespecified checks: valid `ACCEPT_AS_IS`, `EDIT`, and `EXCLUDE` rows were accepted, while all ten malformed cases were rejected. The real template guard passed with exactly 259 packet rows, 259 unique opaque IDs, 259 response rows, and 1,813 null human fields. Every protected-access counter was zero. As the required negative control, running the human phase on the untouched template returned `H14_RISK_REVIEW_INVALID_OR_INCOMPLETE`, reported 259 missing decisions, exited 2, and created no human seal. Log SHA256 values are `5fb18ce5090fcb8e87a208d2b5707fa79d968c0f80bca105e689096197c00b69` (contract), `6a2edd1f6fe5b74e70b1b7cd0801e8711971b5043165b6b9c4f88b908f262ce7` (template guard), and `e8184feec56feec7e2d1fbf2d56cd3a5de660a26084bbf03885515d27b67d316` (blank-human fail-closed).
+
+**Prediction check and stop:** Every pre-execution prediction was met. This completes only the risk-review tooling, not the 259 semantic judgments. H14 remains at `WAITING_HUMAN`: the human must still complete and seal the 259-row risk review, 40-row independent candidate audit, and 25-row question-null audit before coverage, cell labels, hidden states, repair data, model forward passes, or GPUs may be opened.
 
 ### PARALLEL PLAN — Track 10K: human-anchored legacy-label audit
 
