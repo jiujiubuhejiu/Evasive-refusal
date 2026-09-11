@@ -167,7 +167,7 @@ def qa_spec(
         answerability=condition["answerability"],
         prompt_kind=prompt_kind,
         hop=int(row["hop"]),
-        source_record_sha256=row["record_sha256"],
+        source_record_sha256=row.get("record_sha256", row.get("raw_row_sha256", "")),
     )
 
 

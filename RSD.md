@@ -1816,6 +1816,8 @@ The sole primary estimand is `DeltaCAG = mean(CAG_neg_v_nat - CAG_baseline)` ove
 
 **L1 preflight stop (2026-09-10):** The generation contract failed closed before model loading. The L0 manifest reports `eligible_count=18,929`, while the committed `data/eligible_fullcohort.jsonl` contains 18,893 records; the resulting enumerator produces 72,599 rather than the frozen 72,707 records. No subject-model load, generation, judgment, GPU forward, or outcome access occurred. L1 is paused pending repair and re-freeze of the provenance artifact; no result-driven change is permitted.
 
+**L0 provenance repair and re-freeze (2026-09-10):** The discrepancy was a stale copied alias: the deterministic builder writes `eligible.jsonl`, while the L1 adapter consumed the older `eligible_fullcohort.jsonl`. Replaced the alias from the freshly rebuilt deterministic file, yielding 18,929 rows and SHA256 `6e7f117ba5b091a61e8fa1ad95fc9eafba78ad396f0c3469f6772ba23210be6c`. The independent guard again passed with eligible=18,929, random subset=796, power(N=796)=0.8005136055, and all model/generation/judgment/GPU counters zero. The L1 dry-run now enumerates exactly 72,707 records (56,787 primary plus 15,920 random-control). No model was loaded and no outcome was accessed.
+
 ### EXECUTE — Track 10L L0
 
 **Pre-state:** The approved plan is frozen at `69d5b9f`. The global RSD remains `WAITING_HUMAN` for Cycle 10 H14; this local track is the only state entering `EXECUTING_L0`. No Track 10L config, script, output, direction, manifest, or log existed before this run. Existing Cycle 10 H14, Track 10K, and unrelated dirty worktree files are immutable and out of scope.
