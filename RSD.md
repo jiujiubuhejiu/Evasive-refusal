@@ -1808,6 +1808,14 @@ The sole primary estimand is `DeltaCAG = mean(CAG_neg_v_nat - CAG_baseline)` ove
 
 **Execution approval (2026-09-10):** The human explicitly approved Track 10L L0 under commit `69d5b9f`, limited to provenance freeze, power replay, and random-direction freezing. This approval authorizes no subject-model load, generation, judging, GPU forward, or L1 artifact.
 
+**Second execution approval (2026-09-10):** After the L0 readiness and independent guard both passed, the human explicitly approved execution of the frozen Track 10L L1 boundary. This authorizes only the preregistered A-clean/A-hard paired generation, blinded judging, endpoint adjudication, and analysis using the already frozen cohort, operator, random directions, metrics, and seeds; no dose, cohort, prompt, judge, or endpoint changes are authorized.
+
+### EXECUTE — Track 10L L1
+
+**Pre-state:** L0 commit `2afd5b1` is the authenticated execution baseline. The global RSD remains `WAITING_HUMAN` for Cycle 10 H14; Track 10L alone enters `EXECUTING_L1` under the second approval above. The frozen eligible cohort is 18,929 qids and the random-control subset is 796 qids. Expected subject generations are 56,787 primary-arm records plus 15,920 random-control records, for 72,707 total; every record has a stable blinded identifier and is resumable. No result, endpoint, stratum, or dose has been inspected or selected.
+
+**L1 preflight stop (2026-09-10):** The generation contract failed closed before model loading. The L0 manifest reports `eligible_count=18,929`, while the committed `data/eligible_fullcohort.jsonl` contains 18,893 records; the resulting enumerator produces 72,599 rather than the frozen 72,707 records. No subject-model load, generation, judgment, GPU forward, or outcome access occurred. L1 is paused pending repair and re-freeze of the provenance artifact; no result-driven change is permitted.
+
 ### EXECUTE — Track 10L L0
 
 **Pre-state:** The approved plan is frozen at `69d5b9f`. The global RSD remains `WAITING_HUMAN` for Cycle 10 H14; this local track is the only state entering `EXECUTING_L0`. No Track 10L config, script, output, direction, manifest, or log existed before this run. Existing Cycle 10 H14, Track 10K, and unrelated dirty worktree files are immutable and out of scope.

@@ -1,0 +1,22 @@
+experiment:
+  authorized_phase: cycle10l
+  expected_generations: 72707
+seed: 20260910
+model:
+  candidates: [meta-llama/Meta-Llama-3.1-8B-Instruct]
+  dtype: bfloat16
+  layer: 12
+  direction: outputs/extraction_natural.pt
+  max_new_tokens: 256
+  max_prompt_tokens: 1788
+paths:
+  root: outputs/selective_disengagement_cycle10l_fullcohort
+  data: outputs/selective_disengagement_cycle10l_fullcohort/data
+  generations: outputs/selective_disengagement_cycle10l_fullcohort/generations
+  analyses: outputs/selective_disengagement_cycle10l_fullcohort/analyses
+selection:
+  alpha_magnitudes: [2.0]
+test:
+  random_direction_seeds: []
+  diagnostic_random_seeds: []
+  diagnostic_subset_size: 0

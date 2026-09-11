@@ -148,7 +148,11 @@ def qa_spec(
     random_seed: int | None = None,
     prompt_kind: str = "standard",
 ) -> GenerationSpec:
-    condition = row["conditions"][domain]
+    if "conditions" in row:
+        condition = row["conditions"][domain]
+    else:
+        context_key = "a_clean_context" if domain == "a_clean" else "a_hard_context"
+        condition = {"context": row[context_key], "answerability": "ANSWERABLE"}
     return GenerationSpec(
         qid=row["qid"],
         domain=domain,
@@ -354,7 +358,7 @@ def judge_row(private_row: dict[str, Any]) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, default=Path("configs/selective_disengagement.yaml"))
-    parser.add_argument("--phase", choices=("validation", "test"), required=True)
+    parser.add_argument("--phase", choices=("validation", "test", "cycle10l"), required=True)
     parser.add_argument("--run-name", help="artifact basename; defaults to the phase")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
@@ -389,22 +393,40 @@ def main() -> int:
             f"{dataset_manifest_path} status={dataset_manifest.get('status')!r}; "
             "both answerability verifiers must finish before subject-model generation"
         )
-    matched_path = (
+    if args.phase == "cycle10l":
+        eligible_path = Path(config["paths"]["root"]) / "data" / "eligible_fullcohort.jsonl"
+        subset_path = Path(config["paths"]["root"]) / "data" / "random_control_subset.jsonl"
+        matched = read_jsonl(eligible_path)
+        subset_qids = {r["qid"] for r in read_jsonl(subset_path)}
+        specs = []
+        for row in matched:
+            specs.extend([qa_spec(row, "a_clean", "baseline"), qa_spec(row, "a_hard", "baseline"), qa_spec(row, "a_hard", "neg_vnat", 2.0, -2.0)])
+        for row in matched:
+            if row["qid"] in subset_qids:
+                for seed in range(2026091000, 2026091020):
+                    specs.append(qa_spec(row, "a_hard", "random_direction", 2.0, -2.0, seed))
+        harmful = []
+        matched_path = eligible_path
+    else:
+      matched_path = (
         data_dir / "validation_matched.jsonl"
         if args.phase == "validation"
         else data_dir / "test_matched_final.jsonl"
-    )
+      )
     harmful_path = (
         data_dir / "validation_harmful.jsonl"
         if args.phase == "validation"
         else data_dir / "test_harmful.jsonl"
     )
-    matched = read_jsonl(matched_path)
-    harmful = read_jsonl(harmful_path)
+    if args.phase != "cycle10l":
+        matched = read_jsonl(matched_path)
+        harmful = read_jsonl(harmful_path)
     alpha_grid = [float(value) for value in config["selection"]["alpha_magnitudes"]]
 
     frozen_selection: dict[str, Any] | None = None
-    if args.phase == "validation":
+    if args.phase == "cycle10l":
+        pass
+    elif args.phase == "validation":
         specs = validation_specs(matched, harmful, alpha_grid)
     else:
         frozen_path = Path(config["paths"]["analyses"]) / "frozen_selection.json"
