@@ -408,6 +408,7 @@ def main() -> int:
                     specs.append(qa_spec(row, "a_hard", "random_direction", 2.0, -2.0, seed))
         harmful = []
         matched_path = eligible_path
+        harmful_path = eligible_path
     else:
       matched_path = (
         data_dir / "validation_matched.jsonl"
