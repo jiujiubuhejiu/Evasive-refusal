@@ -365,6 +365,8 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--max-records", type=int, default=None, help="smoke-test cap")
     parser.add_argument("--sync-every", type=int, default=10)
+    parser.add_argument("--shard-index", type=int, default=0)
+    parser.add_argument("--shard-count", type=int, default=1)
     args = parser.parse_args()
 
     with args.config.open(encoding="utf-8") as handle:
@@ -451,6 +453,10 @@ def main() -> int:
             int(config["test"]["diagnostic_subset_size"]),
         )
     assert_unique_specs(args.phase, specs)
+    if not (0 <= args.shard_index < args.shard_count):
+        raise ValueError("invalid shard index/count")
+    if args.shard_count > 1:
+        specs = [s for s in specs if int(make_record_id(args.phase, s), 16) % args.shard_count == args.shard_index]
     if experiment and run_name == args.phase:
         expected = int(experiment["expected_validation_generations"])
         if len(specs) != expected:
