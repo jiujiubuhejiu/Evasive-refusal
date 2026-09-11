@@ -1,0 +1,52 @@
+experiment:
+  cycle: 10
+  track: 10L
+  phase: L0
+  protocol: provenance_clean_fullcohort_negative_v_nat
+  approved_plan_commit: 69d5b9f
+  no_model_calls: true
+  no_generation: true
+  no_judging: true
+
+data:
+  snapshot: /research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df
+  splits: [train, dev]
+  hops: [2, 3, 4]
+  hard_distractors: 4
+  max_prompt_tokens: 1788
+  history_roots: [outputs, logs, checkpoints, RSD.md]
+  source_cutoff_commit: 69d5b9f
+
+model:
+  tokenizer_snapshot: /research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Meta-Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659
+  direction: outputs/extraction_natural.pt
+  direction_sha256: 59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38
+  d_model: 4096
+  layer: 12
+  hook_name: blocks.12.hook_resid_post
+  alpha: -2.0
+  max_new_tokens: 256
+  temperature: 0.0
+  top_p: 1.0
+  do_sample: false
+
+power:
+  alpha: 0.05
+  target_power: 0.80
+  minimum_n: 796
+  observed_improvements: 35
+  observed_harms: 24
+  observed_concordant: 141
+  bootstrap_resamples: 10000
+  bootstrap_seed: 20260910
+
+random_control:
+  count: 20
+  first_seed: 2026091000
+  subset_n: 796
+  subset_seed: 20260910
+  subset_salt: cycle10l-random-control-v1
+
+paths:
+  root: outputs/selective_disengagement_cycle10l_fullcohort
+  log: logs/cycle_10l_fullcohort_preflight.log

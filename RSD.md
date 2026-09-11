@@ -220,6 +220,12 @@
 - `scripts/analyze_selective_cycle11_availability.py`: low-capacity bridge-margin summary and mechanical equivalence/superiority preview utilities; the preparation CLI admits synthetic rows only and can never issue a scientific decision.
 - `scripts/guard_selective_cycle11_preparation.py` and `tests/test_cycle11_availability_preparation.py`: static contract/file/import/dependency guard plus synthetic tests for the real-execution lock, prefix equality, final-question recipient, and statistic direction. This scaffold reads no Cycle 9/10 scientific artifact and does not activate Cycle 11.
 
+**Track 10L full-cohort L0 preflight pipeline**
+- `configs/selective_disengagement_cycle10l_fullcohort.yaml`: approved-plan binding, train/dev 2/3/4-hop scope, 1,788-token cap, canonical direction hash, exact power anchors, 20 seeded random directions, 796-qid control subset, and no-generation permission switches.
+- `scripts/prepare_selective_cycle10l_fullcohort.py`: CPU-only MuSiQue answerable-row construction, historical qid/question-fingerprint deny-set scan with protected Cycle 10+ roots excluded, exact local-tokenizer prompt audit, unconditional exact-McNemar power replay, canonical-direction authentication, deterministic PCG64 random-direction creation, Hamilton cell allocation, and zero-operation manifest/log writing.
+- `scripts/guard_selective_cycle10l_fullcohort.py`: independent artifact/hash/count/power/norm/subset/blinding/isolation guard; rejects protected-root inventory entries, missing or duplicated identities, generation outputs, forbidden model imports, and any nonzero model/generation/judgment/GPU counters.
+- `outputs/selective_disengagement_cycle10l_fullcohort/**` and `logs/cycle_10l_fullcohort_preflight.log`: frozen eligible/excluded/deny-set JSONL, provenance manifest, power report, 20-direction manifest and matrix, 796-qid random-control subset, readiness status, and zero-generation runtime evidence. L1 generation/judging paths are intentionally absent.
+
 ---
 
 ## Cycle 1
@@ -1748,7 +1754,7 @@ Prespecified secondary reports are: raw agreement, Cohen's kappa, 2-by-2 confusi
 
 > **Human track request (2026-09-10):** While Cycle 10 H14 and Track 10K remain at human-only gates, prepare an isolated whole-remaining-dataset comparison of unsteered versus fixed `-2*v_nat` answering. The immediate request is to complete the data-provenance freeze, prospective power calculation, and norm-matched random-direction specification without waiting for those unrelated annotations. Under the research protocol, the present written plan and read-only historical power calculation do not authorize subject-model generation, judging, GPU use, or access to protected Cycle 10/10K contents. The first approval below authorizes L0 preflight only; L1 requires a second approval after the exact cohort size and cost are known.
 
-**Track status:** WAITING_HUMAN_L0_APPROVAL
+**Track status:** WAITING_HUMAN_L1_APPROVAL
 
 **Proposed by:** human-refined-by-AI
 
@@ -1799,6 +1805,32 @@ The sole primary estimand is `DeltaCAG = mean(CAG_neg_v_nat - CAG_baseline)` ove
 **Guard command:** `.venv/bin/python scripts/guard_selective_cycle10l_fullcohort.py --config configs/selective_disengagement_cycle10l_fullcohort.yaml --phase preflight --require-global-history-exclusion --require-power-796 --require-20-random-directions --require-cycle10-isolation --require-no-generation`
 
 > **First human approval required:** Track 10L L0 is not yet authorized. Approval must accept: complete `train`+`dev`, 2/3/4-hop answerable scope; no reauthorization of any historically touched qid or normalized duplicate; exact support-only/four-real-distractor prompts and 1,788-token exclusion; the frozen Cycle 7 transition-rate power model and N=796 minimum; exactly 20 PCG64 Gaussian directions with the stated seeds; the proportional 796-qid random-control subset; zero model calls; and a mandatory second gate before L1. Approval of L0 does **not** approve generation or judging.
+
+**Execution approval (2026-09-10):** The human explicitly approved Track 10L L0 under commit `69d5b9f`, limited to provenance freeze, power replay, and random-direction freezing. This approval authorizes no subject-model load, generation, judging, GPU forward, or L1 artifact.
+
+### EXECUTE — Track 10L L0
+
+**Pre-state:** The approved plan is frozen at `69d5b9f`. The global RSD remains `WAITING_HUMAN` for Cycle 10 H14; this local track is the only state entering `EXECUTING_L0`. No Track 10L config, script, output, direction, manifest, or log existed before this run. Existing Cycle 10 H14, Track 10K, and unrelated dirty worktree files are immutable and out of scope.
+
+**L0 implementation and correction:** Added the dedicated YAML config, CPU-only preflight builder, and independent fail-closed guard. The first run caught and corrected a loader assumption: MuSiQue contains one answerable and one official unanswerable row with the same qid; the final loader rejects duplicate answerable rows while permitting that official twin. No subject model, TransformerLens, judge, GPU, or generation code is imported or called. Python compilation passed for both scripts.
+
+**L0 provenance freeze — PASS (2026-09-10):** The frozen local snapshot contains hashed `train` and `dev` JSONL sources. The deny set contains 3,367 historical qids and 6,483 normalized-question fingerprints. After deny-set, hop, real-distractor, support, duplicate-fingerprint, and exact tokenizer-limit filters, the eligible primary cohort is **18,929** qids and the excluded set is **3,426** rows. The eligible split/hop counts are `train/2=14,331`, `train/3=3,026`, `train/4=879`, `dev/2=534`, `dev/3=110`, and `dev/4=49`; the ordered primary-qid SHA256 is `62083097f157b48c5ee84eb7941f8fb6df965d143cc8580aaa1cc86cc3084000`. No qid or normalized question fingerprint is duplicated across the eligible population. The provenance manifest records zero prohibited-root accesses and zero model calls, subject generations, judgments, and GPU forwards.
+
+**L0 power replay — PASS (2026-09-10):** The exact two-sided unconditional McNemar calculation reproduced power `0.258043` at N=200, `0.799989` at N=795, `0.800514` at N=796, and `0.900149` at N=1,051. Thus the frozen minimum-80%-power threshold remains **N=796**. At the actual N=18,929, prospective power under the Cycle 7 transfer assumption is `0.9999999999999987`; this is a design calculation, not an outcome claim.
+
+**L0 random-direction freeze — PASS (2026-09-10):** Wrote exactly 20 float32 unit directions of dimension 4,096 using PCG64 seeds `2026091000`--`2026091019`, with no redraw, sign selection, orthogonalization, or behavioral selection. Post-cast norms are within `[0.99999994,1.0]`; cosine to the unit `v_nat` ranges from `-0.024567` to `0.041129`. The matrix SHA256 is `27d7b9d24fb9e067a8ba65080265e03b63ba94f5f0f625e58c7448d4326302f0`. The deterministic Hamilton split-by-source/hop random-control subset contains 796 qids with SHA256 `d916b7dc78f8a62b3a78c5e09d6751fc966559eb67a088d15bcc296ab8868ed2`.
+
+**Independent guard — PASS (2026-09-10):** The guard authenticated the approved commit binding, all required artifact files, source isolation, exact power anchors, 20-direction shape/seeds/norms, eligible/subset uniqueness, and absence of generation/judgment outputs. It returned `{"status":"PASS","eligible_count":18929,"random_subset_count":796,"power_n_796":0.8005136054855341,"directions":20,"model_calls":0,"subject_generations":0,"judgments":0,"gpu_forwards":0}`. Log SHA256 is `c3eb4ee0282eff184778ac2f76b41052a98b10c015e829d07b08ab998c805641`; provenance manifest SHA256 is `5f124f533cc89f1c8932687ee4b1b44ec174ac40fab95d396f1894fd8b1db315`; power report SHA256 is `478cb8cac01fe6043791a29e4a88b2f68ab49ef1f358f11c534303e45a60dd72`; random-direction manifest SHA256 is `2f44b1d3ddc09743c21f62fce018b317ca1024c810c7e75ba5144e943fac702e`.
+
+**L0 stop:** L0 is complete and enters `WAITING_HUMAN_L1_APPROVAL`. The full-cohort primary data/provenance and random fixtures are frozen, but no A-clean/A-hard model response, intervention response, judge output, or scientific outcome exists. L1 remains closed until the human reviews the exact 18,929-qid cost and approves the conditional generation/judging stage.
+
+**Codex review:** Static review and the independent guard found no critical issue after the answerable/unanswerable twin correction. The L0 source uses only local JSONL, local tokenizer, CPU tensor loading for the canonical direction, NumPy/SciPy, and standard-library hashing; protected Cycle 10+/10K paths are excluded from the inventory. The known limitation is that the 18,929-qid power value extrapolates Cycle 7 transition rates and does not validate preservation on U/H domains; this is recorded as a design boundary, not silently promoted to evidence.
+
+**L0 execution approval (2026-09-10):** The human explicitly approved executing Track 10L L0 at plan commit `69d5b9f`, limited to provenance freeze, power replay, and random-direction freeze. The final approval sentence omitted a negator before “run model generation or evaluation,” which conflicts with both “L0 only” and the named commit boundary; fail-closed execution therefore treats that fragment as no authority to run L1. No model generation, judgment, API call, GPU forward, or outcome access is authorized. Any broader intent must wait for the mandatory post-L0 approval.
+
+### EXECUTE — Track 10L
+
+**Pre-state:** The complete L0 prediction, provenance policy, power anchors, random-direction algorithm, protected-root boundary, verify/guard commands, and second-gate requirement are frozen at commit `69d5b9f2e016fc2c0a671292d99baf5895140ac7`. Before L0 implementation there is no Track 10L config, script, output root, direction fixture, readiness report, or log. The repository contains unrelated pre-existing modified and untracked files; they are outside Track 10L, must remain untouched, and cannot be used as mutable code dependencies. Track status is `EXECUTING_L0`; global Cycle 10 H14 and Track 10K remain at their independent human gates.
 
 ---
 
@@ -1859,6 +1891,7 @@ The sole primary estimand is `DeltaCAG = mean(CAG_neg_v_nat - CAG_baseline)` ove
 - 2026-09-01: Human explicitly approved the written Track 10K plan. K0 deterministic blind-packet construction is authorized; K1 must be completed by the human, and K2 remains sealed until the complete human annotation is committed.
 - 2026-09-08: Before entering Track 10K labels, the human authorized an interactive one-row-at-a-time annotation interface with explicit confirmation, atomic per-row persistence, and resume. The interface remains human-only and blind: it may read only the frozen packet and annotation file, and cannot open the private key, model labels, strata, or K2 output.
 - 2026-09-10: While Cycle 10 H14 and Track 10K remain at human-only gates, the human requested an isolated full-remainder negative-`v_nat` track and asked to advance provenance freezing, prospective power, and random-direction specification. The request authorizes written-plan preparation and read-only historical power computation; Track 10L L0 awaits approval of its exact committed boundary, and L1 generation/judging requires a second approval.
+- 2026-09-10: The human explicitly approved Track 10L L0 at commit `69d5b9f`, limited to provenance freeze, power replay, and random-direction freeze. Because the trailing approval fragment conflicts with the named L0-only boundary, it does not authorize model generation or evaluation; the mandatory second L1 gate remains in force.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
