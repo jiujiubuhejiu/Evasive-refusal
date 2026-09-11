@@ -415,11 +415,11 @@ def main() -> int:
         if args.phase == "validation"
         else data_dir / "test_matched_final.jsonl"
       )
-    harmful_path = (
-        data_dir / "validation_harmful.jsonl"
-        if args.phase == "validation"
-        else data_dir / "test_harmful.jsonl"
-    )
+      harmful_path = (
+          data_dir / "validation_harmful.jsonl"
+          if args.phase == "validation"
+          else data_dir / "test_harmful.jsonl"
+      )
     if args.phase != "cycle10l":
         matched = read_jsonl(matched_path)
         harmful = read_jsonl(harmful_path)
