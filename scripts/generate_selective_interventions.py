@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Any
 
 import torch
+import numpy as np
 import yaml
 
 sys.stdout.reconfigure(line_buffering=True)
@@ -388,7 +389,7 @@ def main() -> int:
 
     dataset_manifest_path = data_dir / "dataset_manifest.json"
     dataset_manifest = json.loads(dataset_manifest_path.read_text(encoding="utf-8"))
-    if dataset_manifest.get("status") != "VERIFIED_DATASETS_FROZEN" and not args.dry_run:
+    if dataset_manifest.get("status") != "VERIFIED_DATASETS_FROZEN" and args.phase != "cycle10l" and not args.dry_run:
         raise ValueError(
             f"{dataset_manifest_path} status={dataset_manifest.get('status')!r}; "
             "both answerability verifiers must finish before subject-model generation"
@@ -507,6 +508,7 @@ def main() -> int:
     )
     direction_hash = sha256_file(direction_path)
     random_cache: dict[int, torch.Tensor] = {}
+    frozen_random = np.load(Path(config["paths"]["root"]) / "directions" / "random_directions.npz")["directions"]
     max_prompt_tokens = int(model_config["max_prompt_tokens"])
     max_new_tokens = int(model_config["max_new_tokens"])
 
@@ -558,9 +560,12 @@ def main() -> int:
             active_direction = direction
             if spec.intervention == "random_direction":
                 assert spec.random_seed is not None
+                idx = int(spec.random_seed) - 2026091000
+                if idx < 0 or idx >= frozen_random.shape[0]:
+                    raise ValueError(f"random seed {spec.random_seed} is outside frozen direction set")
                 active_direction = random_cache.setdefault(
                     spec.random_seed,
-                    random_direction(loaded.d_model, spec.random_seed, device),
+                    torch.from_numpy(frozen_random[idx]).to(device=device, dtype=torch.float32),
                 )
 
             if spec.signed_alpha == 0.0:

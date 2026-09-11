@@ -1818,6 +1818,8 @@ The sole primary estimand is `DeltaCAG = mean(CAG_neg_v_nat - CAG_baseline)` ove
 
 **L0 provenance repair and re-freeze (2026-09-10):** The discrepancy was a stale copied alias: the deterministic builder writes `eligible.jsonl`, while the L1 adapter consumed the older `eligible_fullcohort.jsonl`. Replaced the alias from the freshly rebuilt deterministic file, yielding 18,929 rows and SHA256 `6e7f117ba5b091a61e8fa1ad95fc9eafba78ad396f0c3469f6772ba23210be6c`. The independent guard again passed with eligible=18,929, random subset=796, power(N=796)=0.8005136055, and all model/generation/judgment/GPU counters zero. The L1 dry-run now enumerates exactly 72,707 records (56,787 primary plus 15,920 random-control). No model was loaded and no outcome was accessed.
 
+**L1 model-load stop (2026-09-11):** The frozen local HF checkpoint loaded, but the existing TransformerLens adapter rejected the model identifier `meta-llama/Meta-Llama-3.1-8B-Instruct` during `from_pretrained_no_processing` (reported as an unsupported/not-found official name). Generation stopped before the first record; no subject output, judgment, endpoint, or GPU-forward result was produced. The operator remains frozen; continuation requires an implementation-only model-identifier/adapter repair and a fresh preflight, with no model substitution.
+
 ### EXECUTE — Track 10L L0
 
 **Pre-state:** The approved plan is frozen at `69d5b9f`. The global RSD remains `WAITING_HUMAN` for Cycle 10 H14; this local track is the only state entering `EXECUTING_L0`. No Track 10L config, script, output, direction, manifest, or log existed before this run. Existing Cycle 10 H14, Track 10K, and unrelated dirty worktree files are immutable and out of scope.
