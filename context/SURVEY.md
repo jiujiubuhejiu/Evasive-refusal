@@ -554,3 +554,224 @@ BF16 throughput. Consequently the planning conclusion is
 `STATIC_CAPACITY_PASS_LOAD_PENDING`: exactly four GPUs are sufficient on paper,
 but execution must first pass a frozen no-offload load/peak-memory/throughput
 gate before any of the 200 blind items are opened.
+
+## SER/RUF and evidence-routing foundations
+
+*Updated 2026-09-11 from the seven primary papers indexed as A10, A14, A22,
+A37--A40.*
+
+### Overview
+
+These seven papers form three distinct lines of precedent. Arditi et al. and
+OR-Bench establish that refusal and unwarranted refusal are causally
+controllable and behaviorally important, but remain safety-domain precedents
+for SER rather than evidence for a reasoning-load mechanism. Lost in the
+Middle and GSM-DC establish that extra or badly positioned context can impair
+use of available information. Yang et al. (ACL 2024), Hopping Too Late, and
+Zhang et al. (ACL 2026) most directly motivate separating evidence recall or
+recognition from downstream utilization and testing an oracle repair before
+learning a transferable intervention.
+
+### Methods landscape
+
+| Method | Paper(s) | Core idea | Strength | Limitation for SER/RUF | Best result |
+|---|---|---|---|---|---|
+| Residual refusal direction | Arditi et al. [A10] | Select a per-model harmful-minus-harmless residual direction, then add or directionally ablate it. | Strong causal necessity/sufficiency-style intervention over 13 chat models. | Safety-triggered refusal is not answerable multi-hop failure; the direction is heuristically selected separately for each model and its semantics are unresolved. | One direction per model suppresses harmful refusal or induces harmless refusal across models up to 72B; general benchmark changes are usually small, but TruthfulQA consistently declines after orthogonalization. |
+| Large-scale over-refusal benchmark | Cui et al. [A14] | Rewrite toxic seeds into benign borderline prompts, ensemble-moderate them, and retain hard safe prompts plus toxic controls. | Establishes unwarranted refusal as a large, measurable safety--helpfulness problem and provides preservation controls. | No hidden-state or reasoning-load mechanism; generated prompts and LLM moderation introduce benchmark-specific bias. | 80K safe prompts, about 1K hard prompts, 600 toxic controls, 32 models from 8 families; safe- and toxic-prompt rejection rates have Spearman rho = 0.89. |
+| Controlled context position/load | Liu et al. [A37] | Hold the question and relevant document fixed while varying document count and relevant-document position. | Cleanly demonstrates that information presence and nominal context capacity do not ensure stable use. | Mainly one-hop NaturalQuestions retrieval and synthetic key-value lookup; no bridge/path mechanism or within-item recoverability phenotype. | U-shaped position curves; GPT-3.5-Turbo can fall below its 56.1% closed-book accuracy when the answer document is in the middle. |
+| Bridge recall versus utilization | Yang et al. [A38] | Decode bridge recall with ENTREC, then patch the state along the ENTREC gradient and test one-hop/two-hop distribution consistency. | Explicitly factorizes first-hop recall from causal influence on the second hop. | Parametric Wikidata completion rather than passage-grounded QA; first-token logit lens and single-layer local gradient are approximate. | Across 45,595 prompt pairs, first-hop evidence appears in about 70% of comparisons, second-hop consistency rises in about 60%, and both coincide in about 40%; some relation types exceed 80%. |
+| Layerwise localization and back-patching | Biran et al. [A22] | Use Patchscopes to locate bridge/final entity resolution, then patch a later-layer state back to an earlier layer of the same prompt. | Direct precedent for a capability-present-but-computation-too-late failure and oracle repair. | The reported repair rate maximizes over source/target layer pairs per item; it is an oracle ceiling, not a fixed deployable patch, and uses Wikidata-style two-hop prompts. | An oracle source/target pair repairs 32--66% of previously incorrect cases; for LLaMA-3 8B the rates are 38.81% at the first-hop token and 47.16% at the final token. |
+| Symbolically controlled distractors | Minglai Yang et al. [A39] | Fix a DAG gold path and inject off-path nodes/edges, separately scoring path selection and arithmetic execution. | Strong control over semantic distractor intensity and process-level error location. | Templated arithmetic rather than natural MuSiQue evidence chains; all training comparisons use LLaMA-3.2-1B. | Hard-distractor training is the strongest tested regime; PRM-guided search improves OOD step accuracy by up to 6.29 points. |
+| Oracle document-recognition instruction | Zhang et al. [A40] | In an 18-document factorial design, name the two gold document indices with MFAI and compare matched, unmatched, and no-instruction conditions. | Closest direct precedent: includes MuSiQue and Llama-3.1-8B and links behavioral rescue to increased attention on gold documents. | MFAI exposes gold locations and reduces the search space, so the authors call it an upper bound on recognition failure; it is prompt-level and does not intervene on an internal causal path. | Matched MFAI raises low-visibility MuSiQue accuracy by 4.83--11.49 points; Llama-3.1-8B falls from 40.45% gold-only to 23.28% average full-context accuracy. |
+
+### Key findings
+
+- A low-dimensional causal direction can control a high-level refusal behavior
+  [A10], but this is an existence proof in the safety domain, not evidence that
+  RUF has a single shared direction. Its harmless-refusal induction and
+  TruthfulQA degradation make preservation a mandatory endpoint.
+- Across context retrieval, latent factual composition, and controlled
+  distractor studies, `information present` is repeatedly weaker than
+  `information used` [A37--A39]. Yang et al. [A38] supplies the clearest formal
+  recall/utilization split, while Biran et al. [A22] shows that rerunning a
+  representation through earlier computation can repair some failures.
+- Zhang et al. [A40] is the closest subject-model/task precedent: it includes
+  MuSiQue and Llama-3.1-8B, and an oracle evidence-location cue both shifts
+  attention and improves accuracy. However, its own diagnostic-scope statement
+  prevents treating the gain as a precise estimate of pure recognition: naming
+  two gold documents also shrinks the search space and can ease synthesis.
+- None of the seven papers defines an observed same-item potential-outcome
+  stratum like `CAG(k0)=1, CAG(k4)=0`, measures the causal contribution of an
+  unchanged support prefix to post-question computation, and then requires
+  RUF-over-POF rescue plus ROBUST-CAG preservation. That joint test remains the
+  project-specific contribution.
+
+### What works
+
+- Hold task content fixed and manipulate only context position or distractor
+  structure [A37, A39, A40].
+- Separate recall/recognition from downstream use with an intervention, rather
+  than infer mechanism from final accuracy alone [A38, A22].
+- Use oracle interventions to establish repairability before attempting a
+  shared or deployable policy [A22, A40].
+- Evaluate a desired behavioral change together with controls on benign,
+  toxic, or already-correct behavior [A10, A14].
+
+### What does not establish the target mechanism
+
+- A harmful-versus-harmless mean direction does not establish a generic RUF
+  direction [A10].
+- A U-shaped accuracy curve or distractor-induced decline does not distinguish
+  evidence recognition, routing, synthesis, and arithmetic execution without
+  additional interventions [A37, A39].
+- Raw attention redistribution is not by itself causal mediation. Zhang et
+  al.'s behavioral MFAI intervention is informative, but its attention analysis
+  is performed on 100 priority-sampled successful/rescued examples [A40].
+- Maximizing repair over a layer-pair grid is an oracle potential estimate, not
+  held-out efficacy or preservation of one frozen intervention [A22].
+- A bridge readout based on the first entity token does not establish that a
+  complete multi-token entity or passage-grounded chain is available [A38].
+
+### Open gap and implication for the RUF experiment
+
+The missing experiment starts from an observed within-item capability--
+performance gap, verifies that the support prefix and its source states are
+unchanged, and measures whether real distractors reduce the causal
+gold-support-to-question/answer contribution relative to `k0` and
+length-matched neutral filler. A routing-only oracle restoration must then beat
+matched-distractor and sham paths on RUF, outperform the same repair on POF,
+and preserve ROBUST-CAG. Only after this fixed-path conjunction succeeds is it
+scientifically justified to learn a cross-item routing direction. This design
+combines the controlled-load logic of [A37, A39], the recall/use distinction of
+[A38], the oracle-repair logic of [A22, A40], and the selectivity warning of
+[A10, A14].
+
+### Per-paper notes
+
+#### Refusal in Language Models Is Mediated by a Single Direction (Arditi et al., 2024) [A10]
+
+- **Methodology:** Harmful and harmless instruction sets contain 128 training
+  and 32 validation examples each. Difference-in-means candidates span layer
+  and post-instruction position; a validation procedure selects one candidate
+  per model. Addition is performed at one selected layer over all positions,
+  while directional ablation removes the component at all layers and positions.
+- **Key result:** One per-model direction controls refusal across 13 open chat
+  models from 1.8B to 72B. Rank-one orthogonalization usually leaves MMLU, ARC,
+  and GSM8K close to baseline, but TruthfulQA consistently falls.
+- **Strength:** Demonstrates a bidirectional causal intervention rather than a
+  passive representational correlation.
+- **Limitation:** The direction is heuristically selected and may encode harm or
+  danger rather than refusal itself; safety refusal is distributionally and
+  functionally different from RUF.
+- **Relevance:** Direct mechanistic precedent for SER and a warning that a
+  generic behavioral axis requires strong off-target preservation tests.
+
+#### OR-Bench: An Over-Refusal Benchmark for Large Language Models (Cui et al., 2025) [A14]
+
+- **Methodology:** Mixtral rewrites toxic seeds into benign borderline prompts;
+  GPT-4-Turbo, Llama-3-70B, and Gemini-1.5-Pro ensemble moderation filters them.
+  Hard-1K is sampled from safe prompts rejected by at least three strong model
+  families, with toxic controls retained.
+- **Key result:** The benchmark contains 80K safe prompts over ten categories,
+  about 1K hard prompts, and 600 toxic controls. Across 32 models in eight
+  families, safe and toxic rejection correlate at Spearman rho = 0.89.
+- **Strength:** Makes the helpfulness--safety preservation trade-off measurable
+  at scale.
+- **Limitation:** It is a safety-boundary benchmark built with model-generated
+  and model-moderated data, not a reasoning mechanism study.
+- **Relevance:** Supports SER's importance and the need to retain U/H or toxic
+  controls whenever a learned intervention might alter refusal broadly.
+
+#### Lost in the Middle: How Language Models Use Long Contexts (Liu et al., 2024) [A37]
+
+- **Methodology:** For 2,655 NaturalQuestions queries, one answer-containing
+  paragraph and `k-1` retrieved distractors are reordered across 10, 20, or 30
+  document contexts; a synthetic key-value task isolates retrieval.
+- **Key result:** Most tested decoder-only models show primacy/recency effects
+  and a middle-position trough. Adding retrieved documents beyond 20 gives only
+  about 1--1.5 points of reader improvement despite rising retriever recall.
+- **Strength:** Provides a clean same-question context-position manipulation.
+- **Limitation:** It does not distinguish internal recognition from synthesis
+  and is not a multi-hop bridge-routing experiment.
+- **Relevance:** Establishes the macro premise that included evidence and a long
+  context window do not imply reliable evidence use.
+
+#### Do Large Language Models Latently Perform Multi-Hop Reasoning? (Sohee Yang et al., 2024) [A38]
+
+- **Methodology:** TWOHOPFACT contains 45,595 Wikidata-derived prompt pairs over
+  52 relation compositions. ENTREC projects the hidden state at the last token
+  of the bridge description through the unembedding and scores the first bridge
+  token. A gradient-aligned activation patch increases ENTREC; symmetric
+  cross-entropy between one-hop and two-hop output distributions measures
+  downstream consistency.
+- **Key result:** Aggregate first-hop recall evidence is about 70%, a recall
+  increase improves second-hop consistency about 60% of the time, and both
+  effects coincide about 40% of the time versus a 25% random reference. Strong
+  above-80% pathways occur only for subsets of relation types; recall scales
+  with model size but utilization does not clearly scale.
+- **Strength:** Directly operationalizes `knowing the bridge` separately from
+  `using the bridge` and adds an intervention between the two.
+- **Limitation:** The logit-lens readout uses only the first entity token, the
+  intervention is local to one layer, and the task uses parametric facts rather
+  than supplied MuSiQue passages.
+- **Relevance:** The clearest conceptual antecedent for availability versus
+  utilization, but not direct evidence that the local RUF cohort has this gap.
+
+#### Hopping Too Late (Biran et al., 2024) [A22]
+
+- **Methodology:** The authors construct 82,020 Wikidata two-hop queries, filter
+  shortcuts, and retain failure cases where both component hops are answered
+  correctly in isolation. Patchscopes locates bridge and final entities;
+  back-patching writes a later-layer state into an earlier layer at the same
+  token and continues greedy decoding.
+- **Key result:** Bridge entities usually resolve in early layers and final
+  entities later; incorrect cases often resolve stages later. Searching all
+  source/target layer pairs finds a rescuing patch for 32--66% of failures.
+- **Strength:** Closely matches the idea that the required capacity exists but
+  computation is completed too late to be used downstream.
+- **Limitation:** The rescue statistic is an item-wise oracle over layer pairs;
+  the method is explicitly not yet a practical fixed inference procedure.
+- **Relevance:** Supports an oracle-repair phase, but also requires us to freeze
+  layer/position independently before claiming held-out causal repair.
+
+#### How Is LLM Reasoning Distracted by Irrelevant Context? (Minglai Yang et al., 2025) [A39]
+
+- **Methodology:** GSM-DC builds a symbolic dependency DAG, freezes one gold
+  solution path, injects controllable off-path nodes/edges, and separately
+  evaluates path accuracy and arithmetic execution. It also tests clean versus
+  distractor continued pretraining and PRM-guided tree search.
+- **Key result:** More distractors degrade accuracy with a depth-dependent
+  power-law trend and harm both path choice and arithmetic. Hard-IC training is
+  strongest among tested regimes; PRM search adds up to 6.29 OOD step-accuracy
+  points.
+- **Strength:** Provides unusually precise control over distractor intensity and
+  gold reasoning structure.
+- **Limitation:** Natural-language realization remains templated, and all
+  training interventions are evaluated only on LLaMA-3.2-1B.
+- **Relevance:** Direct manipulation precedent for `k0 -> k4`, while RUF adds
+  the stricter same-item demonstrated-capability phenotype and natural MuSiQue
+  evidence.
+
+#### Failure Modes in Multi-Hop QA (Zhang et al., 2026) [A40]
+
+- **Methodology:** The core factorial design uses 18 documents in three
+  positional buckets, two gold documents, 1,246 two-hop MuSiQue and 402 NeoQA
+  items, and five model configurations including Llama-3.1-8B. Matched MFAI
+  explicitly names both gold document indices; unmatched MFAI points to
+  mirrored non-gold locations.
+- **Key result:** Performance is governed more by absolute evidence bucket than
+  within-bucket distance, producing a weakest-link pattern. Matched MFAI raises
+  low-visibility MuSiQue accuracy by 4.83--11.49 points and shifts attention
+  toward gold documents; full context reduces Llama-3.1-8B MuSiQue accuracy
+  from 40.45% gold-only to 23.28% on average.
+- **Strength:** The closest external precedent in dataset, model, distractor
+  setting, and oracle evidence-routing rescue.
+- **Limitation:** Gold indices are given in the prompt, reducing an 18-document
+  search to two documents and potentially easing synthesis. The paper therefore
+  calls MFAI an upper-bound diagnostic, reports no log-probability/path-level
+  mechanistic intervention, and fixes rather than semantically matches
+  distractor order.
+- **Relevance:** Strongly motivates official-gold-span oracle controls, but
+  leaves the exact RUF question open: whether real load reduces an unchanged
+  support pathway's causal contribution and whether internal routing-only
+  restoration preferentially rescues the observed RUF stratum.
