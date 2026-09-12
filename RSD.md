@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: PLAN
+## Status: EXECUTING
+## Phase: EXECUTE
 ## Cycle: 11
 
 ## Research Goal
@@ -1960,6 +1960,14 @@ Freeze exactly 20 layerwise PCG64 same-norm random-direction bundles per fold wi
 
 > **Human approval required:** Cycle 11 execution is not authorized by PLAN preparation. Approval must accept the frozen 200-qid retrospective scope; official full-support spans and final-question recipient; exact k0/k4R/k4F and k1D controls; the ROBUST-only development layer localization and held-out positive control; all numeric utilization, oracle, CAG, preferential-rescue, preservation, and unsupported-guess gates; automatic Qwen CAG judging without a manual fallback; the single primary Steps 1--4 conjunction; the Step 5-only-after-GO transfer boundary and its possible conditional cost; and the claim limitations above.
 
+> **Human approval (2026-09-12):** APPROVED in chat at exact PLAN commit `2d34c38f849746d14bcaaf90683d1f25a92cb8d3`. This authorizes the ordered manual Cycle 11 execution, including implementation, real-cohort model forwards, machine-gated path ablation and patching, conditional generation/judging, and Step 5 only after a committed primary GO. It does not authorize changing any frozen cohort, endpoint, span, recipient, control, split, layer-selection rule, threshold, or interpretation boundary.
+
+### EXECUTE
+
+**Pre-state:** The approved execution baseline is commit `2d34c38f849746d14bcaaf90683d1f25a92cb8d3`. Cycle 10 H14 is frozen as `NOT_EVALUATED_MEASUREMENT_INFEASIBLE`; its 259/40/25 unfilled human-review archive is immutable and prohibited as Cycle 11 input. The frozen scientific inputs are the exact Cycle 7/9 200-qid baseline cohort and outputs, Cycle 9 raw-primary cell/fold freeze (RUF=37, POF=49, ROBUST-CAG=90, LOAD-ASSISTED=24), answerable MuSiQue annotations, the canonical Llama-3.1-8B-Instruct checkpoint/tokenizer/prompt renderer, and the existing automatic CAG pipeline. The preparation-only Cycle 11 availability scaffold is historical and may not be imported. Track 10K and Track 10L retain their independent stops and cannot read or write Cycle 11 artifacts.
+
+**Approved boundary and first action:** Execution mode is manual with commit-frozen machine gates. The first experiment is implementation plus Step 1 official-span/control construction, exact runtime replay, prefix/source-state equality, attention-contribution reconstruction, and self-patch validation. RUF/POF utilization effects, oracle outcomes, new intervention generations, judgments, and cross-item directions remain closed until their predecessor PASS markers are committed. Existing unrelated modified and untracked worktree files are user-owned, excluded from Cycle 11 commits, and cannot be mutable dependencies.
+
 ---
 
 ## Human Decisions Log
@@ -2021,6 +2029,7 @@ Freeze exactly 20 layerwise PCG64 same-norm random-direction bundles per fold wi
 - 2026-09-10: While Cycle 10 H14 and Track 10K remain at human-only gates, the human requested an isolated full-remainder negative-`v_nat` track and asked to advance provenance freezing, prospective power, and random-direction specification. The request authorizes written-plan preparation and read-only historical power computation; Track 10L L0 awaits approval of its exact committed boundary, and L1 generation/judging requires a second approval.
 - 2026-09-10: The human explicitly approved Track 10L L0 at commit `69d5b9f`, limited to provenance freeze, power replay, and random-direction freeze. Because the trailing approval fragment conflicts with the named L0-only boundary, it does not authorize model generation or evaluation; the mandatory second L1 gate remains in force.
 - 2026-09-12: Human approved temporarily freezing the Cycle 10 H14 mainline as `NOT_EVALUATED_MEASUREMENT_INFEASIBLE`, preserving the complete 259-row risk, 40-row random-audit, and 25-pair null-audit review archive for later manual review, and advancing to a separately gated Cycle 11 PLAN for an official-annotation-driven, machine-gated five-step causal-path experiment. This authorizes planning and prediction freeze only, not Cycle 11 execution.
+- 2026-09-12: Human explicitly approved exact Cycle 11 PLAN commit `2d34c38`. Manual execution may proceed continuously through its ordered machine gates; Step 5 remains mechanically conditional on a committed `H16_ROUTING_CAUSAL_GO`, and no frozen design field may change.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
@@ -2066,3 +2075,4 @@ Freeze exactly 20 layerwise PCG64 same-norm random-direction bundles per fold wi
 - Track 10L L0 awaits explicit approval of the complete train+dev 2/3/4-hop scope, deny-all-history provenance policy, exact McNemar power model and N=796 minimum, 20 seeded norm-matched Gaussian directions, 796-qid random-control subset, protected-root isolation, and zero-generation boundary. Even after L0 passes, L1 subject generation and judging remain unauthorized until the human reviews the exact cohort, power, and cost report and gives a second approval.
 - Resolved 2026-09-12: Cycle 10 H14 is frozen as `NOT_EVALUATED_MEASUREMENT_INFEASIBLE`; its unfilled review packets remain preserved for an optional later supplemental audit and are no longer a prerequisite for the mainline. Cycle 11 plan preparation is authorized, but every real-data/model/path-intervention action remains closed until the written Cycle 11 PLAN receives explicit approval.
 - Cycle 11 execution awaits explicit human approval of the committed official-annotation-driven five-step PLAN. Planning alone authorizes no Llama load/forward, prompt replay, official-span extraction on the real cohort, path ablation/patch, new generation, automated judgment, or cross-item direction fit.
+- Resolved 2026-09-12: commit `2d34c38` is approved. Cycle 11 enters EXECUTE at Step 1; later steps remain closed solely by their frozen machine gates rather than additional human packet review.
