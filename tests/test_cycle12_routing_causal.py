@@ -6,11 +6,13 @@ from pathlib import Path
 
 import torch
 from transformers import AutoTokenizer
+from transformer_lens import HookedTransformer, HookedTransformerConfig
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.cycle12_routing_common import (
     assert_prefix_identity,
+    capture_recipient_paths,
     condition_record,
     construct_neutral_paragraphs,
     direction_same_norm,
@@ -66,6 +68,33 @@ class Cycle12RoutingTests(unittest.TestCase):
         self.assertTrue(torch.equal(direction_same_norm(zero, direction), zero))
         with self.assertRaisesRegex(ValueError, "degenerate"):
             direction_same_norm(direction, zero)
+
+    def test_tiny_gqa_model_accepts_cycle12_capture_hooks(self) -> None:
+        cfg = HookedTransformerConfig(
+            n_layers=2,
+            d_model=8,
+            n_ctx=16,
+            d_head=4,
+            n_heads=2,
+            n_key_value_heads=1,
+            d_mlp=16,
+            d_vocab=32,
+            act_fn="relu",
+            normalization_type="RMS",
+            positional_embedding_type="rotary",
+            rotary_dim=4,
+            device="cpu",
+        )
+        model = HookedTransformer(cfg)
+        captured = capture_recipient_paths(
+            model,
+            [1, 2, 3, 4],
+            3,
+            {"support": [0, 1]},
+            {"support": [0, 1]},
+        )
+        self.assertEqual(tuple(captured["contributions"]["support"].shape), (2, 8))
+        self.assertEqual(tuple(captured["states"]["support"].shape), (2, 2, 8))
 
     def test_mean_answer_log_likelihood_indexes_prompt_boundary(self) -> None:
         logits = torch.zeros(1, 5, 7)

@@ -632,22 +632,22 @@ def capture_recipient_paths(
     hooks: list[tuple[str, Any]] = []
 
     for layer in range(n_layers):
-        def capture_v(value: torch.Tensor, _hook: Any, layer: int = layer) -> torch.Tensor:
+        def capture_v(value: torch.Tensor, hook: Any, layer: int = layer) -> torch.Tensor:
             scratch[layer]["v"] = value[0, : recipient + 1].detach()
             return value
 
         def capture_pattern(
-            pattern: torch.Tensor, _hook: Any, layer: int = layer
+            pattern: torch.Tensor, hook: Any, layer: int = layer
         ) -> torch.Tensor:
             scratch[layer]["pattern"] = pattern[0, :, recipient, : recipient + 1].detach()
             return pattern
 
-        def capture_z(value: torch.Tensor, _hook: Any, layer: int = layer) -> torch.Tensor:
+        def capture_z(value: torch.Tensor, hook: Any, layer: int = layer) -> torch.Tensor:
             scratch[layer]["z"] = value[0, recipient].detach()
             return value
 
         def capture_attn_out(
-            attn_out: torch.Tensor, _hook: Any, layer: int = layer
+            attn_out: torch.Tensor, hook: Any, layer: int = layer
         ) -> torch.Tensor:
             cache = scratch[layer]
             if set(cache) != {"v", "pattern", "z"}:
@@ -700,7 +700,7 @@ def capture_recipient_paths(
         for name, indices in (state_masks or {}).items():
             def capture_state(
                 residual: torch.Tensor,
-                _hook: Any,
+                hook: Any,
                 layer: int = layer,
                 name: str = name,
                 indices: Sequence[int] = tuple(indices),
@@ -737,7 +737,7 @@ def self_patch_max_logit_diff(
     hooks: list[tuple[str, Any]] = []
     for layer in range(int(model.cfg.n_layers)):
         def zero_patch(
-            attn_out: torch.Tensor, _hook: Any, recipient: int = recipient
+            attn_out: torch.Tensor, hook: Any, recipient: int = recipient
         ) -> torch.Tensor:
             attn_out[:, recipient, :] = attn_out[:, recipient, :] + torch.zeros_like(
                 attn_out[:, recipient, :]

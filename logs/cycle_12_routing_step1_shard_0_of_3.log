@@ -1,0 +1,60 @@
+[runtime] {"command": [".venv/bin/python", "scripts/extract_selective_cycle12_path_contributions.py", "--config", "configs/selective_disengagement_cycle12_routing_causal_v2.yaml", "--mode", "shard", "--shard-index", "0", "--num-shards", "3", "--device", "cuda", "--resume"], "command_shell": ".venv/bin/python scripts/extract_selective_cycle12_path_contributions.py --config configs/selective_disengagement_cycle12_routing_causal_v2.yaml --mode shard --shard-index 0 --num-shards 3 --device cuda --resume", "cuda_visible_devices": "5", "gpu": "5", "log": "/common/users/wx139/code/LazyMode/logs/cycle_12_routing_step1_shard_0_of_3.log", "resume_command": ".venv/bin/python scripts/extract_selective_cycle12_path_contributions.py --config configs/selective_disengagement_cycle12_routing_causal_v2.yaml --mode shard --shard-index 0 --num-shards 3 --device cuda --resume", "runtime_manifest": "/common/users/wx139/code/LazyMode/outputs/selective_disengagement_cycle12_routing/runtime/step1_shard_0_of_3.json", "schema_version": 1, "session": "c12_s1_0_of_3", "started_at_utc": "2026-09-13T20:03:10.006355+00:00", "status": "RUNNING", "worker_pid": 1984519, "working_directory": "/common/users/wx139/code/LazyMode"}
+[shard] 0/3 done=0 todo=67 device=cuda
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  4.66it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  4.64it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  4.67it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  4.71it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  4.69it/s]
+Loaded pretrained model meta-llama/Llama-3.1-8B-Instruct into HookedTransformer
+[model] loaded=meta-llama/Meta-Llama-3.1-8B-Instruct revision=0e9e39f249a16976918f6564b8830bc894c89659 device=cuda
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/extract_selective_cycle12_path_contributions.py", line 663, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/extract_selective_cycle12_path_contributions.py", line 659, in main
+    return run_shard(args, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/extract_selective_cycle12_path_contributions.py", line 428, in run_shard
+    result = process_record(
+             ^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/extract_selective_cycle12_path_contributions.py", line 251, in process_record
+    captures["k0"] = capture_condition(
+                     ^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/extract_selective_cycle12_path_contributions.py", line 201, in capture_condition
+    return capture_recipient_paths(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/cycle12_routing_common.py", line 714, in capture_recipient_paths
+    model.run_with_hooks(tokens, return_type=None, fwd_hooks=hooks)
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformer_lens/hook_points.py", line 456, in run_with_hooks
+    return hooked_model.forward(*model_args, **model_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformer_lens/HookedTransformer.py", line 612, in forward
+    residual = block(
+               ^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformer_lens/components/transformer_block.py", line 160, in forward
+    self.attn(
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformer_lens/components/abstract_attention.py", line 196, in forward
+    q, k, v = self.calculate_qkv_matrices(query_input, key_input, value_input)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformer_lens/components/grouped_query_attention.py", line 135, in calculate_qkv_matrices
+    v = self.hook_v(
+        ^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1616, in _call_impl
+    hook_result = hook(self, args, result)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformer_lens/hook_points.py", line 109, in full_hook
+    return hook(module_output, hook=self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: capture_recipient_paths.<locals>.capture_v() got an unexpected keyword argument 'hook'
+[runtime] exit_code=1 signal=None ended_at_utc=2026-09-13T20:04:43.140149+00:00
