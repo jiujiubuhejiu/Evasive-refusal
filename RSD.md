@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 11
 
 ## Research Goal
@@ -1989,6 +1989,31 @@ Freeze exactly 20 layerwise PCG64 same-norm random-direction bundles per fold wi
 
 **Codex review:** No dedicated code-review tool was exposed, so post-execute review used manual/static inspection of `2d34c38..bd02d33` plus executable replay. All five changed Python files compile; the five focused Cycle 11 tests pass; the planned verify command exactly reproduces the 69/200 non-evaluated result; the independent guard authenticates eight source files and the config, reproduces 131 valid plus 69 failed qids, and finds zero downstream files; and the staged diff passed the whitespace check. Review confirmed fail-closed access ordering, exact checkpoint/prompt/annotation binding, deterministic control construction, atomic manifests, no model fallback, and no use of Cycle 10 review responses, SER/LAZY labels, candidate pools, or post-result parameter search. No Critical, High, or Medium implementation finding affects the recorded feasibility stop. The substantive limitation is the prospectively frozen equal-token control itself: for 34.5% of the cohort it demands more non-support tokens than k4R contains, so the planned causal measurement is infeasible without a separately approved redesign.
 
+### INTERPRET — Cycle 11 H16 causal-routing measurement (2026-09-12)
+
+**Analysis:** Cycle 11 successfully replaced the intended human candidate-quality gate with official annotations and a deterministic machine gate, but the gate exposed a different design error before scientific measurement. The frozen control required a without-replacement official-distractor token set as large as the complete official-support token set. Four k4R distractors do not supply that many rendered content tokens for 69/200 qids. This is a cohort-wide control-construction impossibility, not a model result and not evidence that gold evidence is unavailable, under-utilized, or causally irrelevant.
+
+The early stop protected the causal claim. Running only the 131 feasible qids would violate the full-cohort estimand and introduce a length/content selection because infeasibility is not confined to one outcome cell: it removes 12/37 RUF, 12/49 POF, 35/90 ROBUST-CAG, and 10/24 LOAD-ASSISTED qids. Likewise, changing to replacement sampling, truncation, or scaling after seeing the audit would substitute a new intervention. The frozen guard correctly prevented all such repairs and verified that no hidden state, utilization score, oracle result, response, judgment, or direction was created.
+
+**Prediction delta:**
+
+- Predicted: the official full-support and equal-token official-distractor masks would be constructible for all 200 qids, after which exact prefix/runtime checks would open the utilization experiment.
+- Actual: the official join and prompt construction passed for 200/200, but only 131/200 admitted the equal-token distractor control; 69/200 failed before model load and Step 1 scientific checks.
+- Delta: the first causal-effect prediction was never reached. The miss is in measurement feasibility, specifically the unverified assumption that four non-support paragraphs always contain at least as many rendered content tokens as the complete support set.
+- Assessment: the PLAN's machine-gated philosophy was effective, but its token-count control was infeasible. Every predicted H16 effect size, behavioral transition, and transfer result remains unobserved.
+
+**Hypothesis updates:**
+
+- H16 is `NOT_EVALUATED_CONTROL_CONSTRUCTION_FAILED`: neither confirmed nor rejected.
+- Cycle 9's RUF phenotype and preferential fixed-repair evidence remain unchanged; Cycle 11 adds no evidence for or against the proposed evidence-routing explanation.
+- The official-annotation/no-human-review strategy remains viable. What must change, if the program continues, is the control estimand rather than the evidence source, RUF definition, or CAG endpoint.
+
+**Project-level implication:** This stop demonstrates the value of putting a deterministic feasibility gate before expensive causal tracing: a structural mismatch was found with zero GPU/model cost and without contaminating downstream outcomes. It also sharpens the design requirement. A support-path manipulation should be controlled at the recipient-space contribution or conserved routing-mass level, where an exact same-norm or mass-matched sham can be defined for every qid, rather than by requiring equal raw token counts from unequal document sets.
+
+**Next-step proposal:** Do not resume Cycle 11, analyze the 131-qid subset, or fill in the planned later scripts. If the human wishes to continue H16, open a separately approved Cycle 12 measurement-redesign PLAN. Before predictions are frozen, it should prove full-200 feasibility using only annotations, tokenization, and deterministic shape metadata; then prospectively replace raw equal-token matching with one label-blind, all-qid-defined contribution/routing-mass control, while retaining the complete official support span, final-question recipient, k0/k4R/k4F comparisons, RUF-over-POF preferential repair, ROBUST preservation, and no-human-review boundary. No model forward or outcome access is authorized by this proposal.
+
+**Open decision:** Accept the Cycle 11 non-evaluated interpretation and either (a) authorize a Cycle 12 planning phase for the prospectively feasible control redesign, or (b) close the causal-routing branch. H16 cannot be reported as a positive, null, or negative mechanism result under the present execution.
+
 ---
 
 ## Human Decisions Log
@@ -2051,6 +2076,7 @@ Freeze exactly 20 layerwise PCG64 same-norm random-direction bundles per fold wi
 - 2026-09-10: The human explicitly approved Track 10L L0 at commit `69d5b9f`, limited to provenance freeze, power replay, and random-direction freeze. Because the trailing approval fragment conflicts with the named L0-only boundary, it does not authorize model generation or evaluation; the mandatory second L1 gate remains in force.
 - 2026-09-12: Human approved temporarily freezing the Cycle 10 H14 mainline as `NOT_EVALUATED_MEASUREMENT_INFEASIBLE`, preserving the complete 259-row risk, 40-row random-audit, and 25-pair null-audit review archive for later manual review, and advancing to a separately gated Cycle 11 PLAN for an official-annotation-driven, machine-gated five-step causal-path experiment. This authorizes planning and prediction freeze only, not Cycle 11 execution.
 - 2026-09-12: Human explicitly approved exact Cycle 11 PLAN commit `2d34c38`. Manual execution may proceed continuously through its ordered machine gates; Step 5 remains mechanically conditional on a committed `H16_ROUTING_CAUSAL_GO`, and no frozen design field may change.
+- 2026-09-12: Cycle 11 reached its preregistered full-cohort Stage A stop because 69/200 qids cannot supply a without-replacement official-distractor mask equal in token count to the complete support mask. The machine decision is `H16_NOT_EVALUATED_CONTROL_CONSTRUCTION_FAILED`; Steps 1--5 remained unopened, and interpretation awaits a human choice between a separately planned control redesign and closing this branch.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
@@ -2097,3 +2123,5 @@ Freeze exactly 20 layerwise PCG64 same-norm random-direction bundles per fold wi
 - Resolved 2026-09-12: Cycle 10 H14 is frozen as `NOT_EVALUATED_MEASUREMENT_INFEASIBLE`; its unfilled review packets remain preserved for an optional later supplemental audit and are no longer a prerequisite for the mainline. Cycle 11 plan preparation is authorized, but every real-data/model/path-intervention action remains closed until the written Cycle 11 PLAN receives explicit approval.
 - Cycle 11 execution awaits explicit human approval of the committed official-annotation-driven five-step PLAN. Planning alone authorizes no Llama load/forward, prompt replay, official-span extraction on the real cohort, path ablation/patch, new generation, automated judgment, or cross-item direction fit.
 - Resolved 2026-09-12: commit `2d34c38` is approved. Cycle 11 enters EXECUTE at Step 1; later steps remain closed solely by their frozen machine gates rather than additional human packet review.
+- Resolved 2026-09-12: Cycle 11 stopped before model load with `H16_NOT_EVALUATED_CONTROL_CONSTRUCTION_FAILED`; the frozen full-cohort equal-token control is feasible for 131/200 qids and infeasible for 69/200. H16 remains scientifically unevaluated.
+- Human decision required after Cycle 11 interpretation: authorize only a separately planned, full-200-feasible control redesign for Cycle 12, or close the H16 causal-routing branch. The 131-qid subset and all unrun Cycle 11 downstream stages remain unauthorized.
