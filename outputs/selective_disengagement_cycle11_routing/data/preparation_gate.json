@@ -1,0 +1,12 @@
+{
+  "config_sha256": "0dfc58979f0dbab5f3900a5352c8e267f39e69a5f4f1db099b135829a467955f",
+  "failed_qids": 69,
+  "message": "Full-cohort preparation failed for 69/200 qids; decision_counts={'H16_NOT_EVALUATED_CONTROL_CONSTRUCTION_FAILED': 69}",
+  "next_stage": null,
+  "preparation_failures": "outputs/selective_disengagement_cycle11_routing/data/preparation_failures.jsonl",
+  "preparation_failures_sha256": "33375bc6bd6c389a19fcef06a11661438d483071ec24058b8354ed08a6d32572",
+  "preparation_manifest": "outputs/selective_disengagement_cycle11_routing/data/preparation_manifest.json",
+  "preparation_manifest_sha256": "3d90331553f066fe3cc6761ae057c584e28cb07ab4030bf0b47f9b0b3a844d2f",
+  "schema_version": 1,
+  "status": "H16_NOT_EVALUATED_CONTROL_CONSTRUCTION_FAILED"
+}

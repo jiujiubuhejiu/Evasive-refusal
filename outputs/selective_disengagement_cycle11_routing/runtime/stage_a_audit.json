@@ -1,0 +1,23 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "scripts/prepare_selective_cycle11_official_paths.py",
+    "--config",
+    "configs/selective_disengagement_cycle11_routing_causal.yaml",
+    "--resume"
+  ],
+  "command_shell": ".venv/bin/python scripts/prepare_selective_cycle11_official_paths.py --config configs/selective_disengagement_cycle11_routing_causal.yaml --resume",
+  "cuda_visible_devices": null,
+  "ended_at_utc": "2026-09-13T02:16:06.053399+00:00",
+  "exit_code": 2,
+  "gpu": "cpu",
+  "log": "logs/cycle_11_routing_prepare.log",
+  "resume_command": ".venv/bin/python scripts/prepare_selective_cycle11_official_paths.py --config configs/selective_disengagement_cycle11_routing_causal.yaml --resume",
+  "runtime_manifest": "outputs/selective_disengagement_cycle11_routing/runtime/stage_a_audit.json",
+  "schema_version": 1,
+  "session": "c11_stage_a_audit",
+  "started_at_utc": "2026-09-13T02:15:37.650685+00:00",
+  "status": "FAILED",
+  "worker_pid": 613632,
+  "working_directory": "/common/users/wx139/code/LazyMode"
+}

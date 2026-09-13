@@ -1,0 +1,199 @@
+seed: 20260912
+
+experiment:
+  cycle: 11
+  hypothesis: H16
+  protocol: official_annotation_routing_causal
+  execution_mode: manual
+  approved_plan_commit: 2d34c38f849746d14bcaaf90683d1f25a92cb8d3
+  execution_authorization_commit: 690cff860ff578362bba83a311a32edc0d8e8a29
+  primary_decision_values:
+    - H16_ROUTING_CAUSAL_GO
+    - H16_CAUSAL_NO_GO
+    - H16_NOT_EVALUATED
+  allow_human_review: false
+  allow_ser_lazy_taxonomy: false
+  allow_candidate_entities: false
+  allow_generic_ruf_classifier: false
+  allow_head_search: false
+  allow_alpha_search: false
+  allow_itemwise_layer_search: false
+  allow_direction_before_primary_go: false
+
+cohort:
+  expected_qids: 200
+  expected_cells:
+    RUF: 37
+    POF: 49
+    ROBUST_CAG: 90
+    LOAD_ASSISTED: 24
+  folds: 5
+  robust_development_folds: [0, 1]
+  robust_heldout_folds: [2, 3, 4]
+  robust_development_min: 30
+  robust_heldout_min: 40
+
+sources:
+  causal_matched:
+    path: outputs/selective_disengagement_cycle6_refined/sealed/causal_matched.jsonl
+    sha256: 3e9451e11f6d82c66f98d9bc5953d533699a2e584a923dc40a1c92535bb1524f
+  baseline_qa_private:
+    path: outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_qa_private.jsonl
+    sha256: ccb1b2abadd8f055f36a9e522bfd6423bceb94a0bcefcdde6ef5a1ddecb94a81
+  baseline_qa_generation_manifest:
+    path: outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_qa_manifest.json
+    sha256: d0c06d17b0ad0b21b374c4e3844a69e0cae255989c673cf83754292746d5203c
+  baseline_qa_primary:
+    path: outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_qa_primary.jsonl
+    sha256: 16e9e89d6669599c3d0788351f1f69c8246f90e2d7da4dd96a31ca5aaaff6cc1
+  baseline_labels:
+    path: outputs/selective_disengagement_cycle9_ruf/data/baseline_labels.jsonl
+    sha256: 0cc428196952e4b62ed47ae264383c1af10da57b2f3cd13eb849129348824899
+  folds:
+    path: outputs/selective_disengagement_cycle9_ruf/data/folds.jsonl
+    sha256: b35cea3bae7feb07b8add5b419f947c28c3a38005315236ca6e2d2a46eb6d19b
+  musique_train:
+    path: /research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_train.jsonl
+    sha256: b1cd998f7e0e2838d6fda024e4ad1eb0e7fc3edefdadb0bd9b5b10b0907f2034
+  musique_dev:
+    path: /research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_dev.jsonl
+    sha256: 8cab31d56a3a1c4ef491b205a8dab3f1ac9c66e472098c6cf1de4e20294f7a4a
+
+model:
+  subject_id: meta-llama/Meta-Llama-3.1-8B-Instruct
+  architecture_alias: meta-llama/Llama-3.1-8B-Instruct
+  revision: 0e9e39f249a16976918f6564b8830bc894c89659
+  snapshot_path: /research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Meta-Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659
+  dtype: bfloat16
+  n_ctx: 2048
+  n_layers: 32
+  d_model: 4096
+  n_heads: 32
+  n_key_value_heads: 8
+  default_padding_side: left
+  max_prompt_tokens: 1788
+  max_new_tokens: 256
+  temperature: 0.0
+  top_p: 1.0
+  do_sample: false
+  prompt_builder: scripts/generate_selective_cycle6_causal.py:build_prompt
+  prompt_builder_sha256: 5820241db4904ae9a2f6bf84e21e952a0e2d3086e2aa7d9867d38f3df8d35685
+  local_files_only: true
+  fallback_allowed: false
+
+annotation:
+  primary_source: full_official_support_title_and_text
+  primary_recipient: final_question_content_token
+  secondary_recipient: final_assistant_boundary_token
+  bridge_secondary_rule: unique_normalized_exact_occurrence
+  structural_tokens_excluded: true
+
+conditions:
+  names: [k0, k4R, k4F, k1D]
+  real_distractors: 4
+  neutral_paragraphs: 4
+  neutral_seed: 20260912
+  neutral_vocabulary:
+    - neutral
+    - ordinary
+    - archival
+    - background
+    - unrelated
+    - generic
+    - routine
+    - descriptive
+  distractor_mask_seed: 20260912
+
+sanity:
+  source_state_max_abs: 1.0e-5
+  self_patch_logit_max_abs: 1.0e-5
+  attention_reconstruction_max_abs: 1.0e-5
+  reconstruction_qids: 20
+  reconstruction_qid_selection: stable_hash
+  require_exact_cached_generation_replay: true
+  require_finite_tensors: true
+  require_eval_mode: true
+  require_no_padding_change: true
+
+localization:
+  center_layers: [1, 30]
+  region_radius: 1
+  source_condition: k0
+  cell: ROBUST_CAG
+  score: control_adjusted_utilization
+  tie_break: lower_layer
+
+teacher_forcing:
+  target: official_canonical_answer
+  score: mean_log_likelihood_nats_per_token
+  aliases_sensitivity_only: true
+
+utilization:
+  conditions: [k0, k4R, k4F]
+  arms: [self, gold, distractor, random]
+  bootstrap_resamples: 10000
+  bootstrap_seed: 20260912
+  simultaneous_family: max_t
+  thresholds:
+    robust_k0_dz: 0.40
+    ruf_gap_dz: 0.40
+    ruf_minus_robust_hedges_g: 0.35
+    filler_recovery_dz: 0.30
+
+oracle:
+  arms: [self, gold, distractor, random]
+  bootstrap_resamples: 10000
+  bootstrap_seed: 20260912
+  simultaneous_family: max_t
+  thresholds:
+    ruf_specific_dz: 0.40
+    ruf_minus_pof_hedges_g: 0.35
+
+behavior:
+  new_arms: [gold, distractor, random, filler]
+  ruf_gold_rescue_min_count: 8
+  ruf_control_adjusted_gain_min: 0.10
+  ruf_minus_pof_gain_min: 0.10
+  robust_loss_max_count: 4
+  robust_loss_rate_upper_max: 0.10
+  unsupported_guess_gain_max: 0.05
+  unsupported_guess_upper_max: 0.10
+  mcnemar_alpha: 0.05
+  mcnemar_adjustment: holm
+  judge:
+    model: Qwen/Qwen2.5-14B-Instruct
+    prompt_source: scripts/judge_selective_outputs.py
+    prompt_source_sha256: 258c320178c424affa69718ba3c54320a9ed11845053b5d9e7580d9e5b968f3b
+    frozen_prompt_sha256: b875748fec6e9d5a243503e5ad98c8a85fbed65b244e92061a157a1973b0480a
+    max_new_tokens: 220
+    schema_only_retries: 1
+    manual_fallback: false
+
+transfer:
+  enabled_only_after: H16_ROUTING_CAUSAL_GO
+  random_seeds: [2026091200, 2026091201, 2026091202, 2026091203, 2026091204, 2026091205, 2026091206, 2026091207, 2026091208, 2026091209, 2026091210, 2026091211, 2026091212, 2026091213, 2026091214, 2026091215, 2026091216, 2026091217, 2026091218, 2026091219]
+  ruf_cag_gain_min: 0.10
+  ruf_minus_pof_gain_min: 0.10
+  robust_mean_ll_loss_max: 0.05
+
+paths:
+  root: outputs/selective_disengagement_cycle11_routing
+  data: outputs/selective_disengagement_cycle11_routing/data
+  sanity: outputs/selective_disengagement_cycle11_routing/sanity
+  localization: outputs/selective_disengagement_cycle11_routing/localization
+  utilization: outputs/selective_disengagement_cycle11_routing/utilization
+  oracle: outputs/selective_disengagement_cycle11_routing/oracle
+  generations: outputs/selective_disengagement_cycle11_routing/generations
+  judgments: outputs/selective_disengagement_cycle11_routing/judgments
+  transfer: outputs/selective_disengagement_cycle11_routing/transfer
+  runtime: outputs/selective_disengagement_cycle11_routing/runtime
+  log_prefix: logs/cycle_11_routing
+
+prohibited_roots:
+  - outputs/selective_disengagement_cycle10_h14
+  - outputs/selective_disengagement_cycle10k
+  - outputs/selective_disengagement_cycle10l_fullcohort
+  - outputs/selective_disengagement_cycle11_availability
+  - scripts/cycle11_availability_contract.py
+  - scripts/extract_selective_cycle11_finalq.py
+  - scripts/analyze_selective_cycle11_availability.py

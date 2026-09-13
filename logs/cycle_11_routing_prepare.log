@@ -1,0 +1,65 @@
+[runtime] {"command": [".venv/bin/python", "scripts/prepare_selective_cycle11_official_paths.py", "--config", "configs/selective_disengagement_cycle11_routing_causal.yaml", "--resume"], "command_shell": ".venv/bin/python scripts/prepare_selective_cycle11_official_paths.py --config configs/selective_disengagement_cycle11_routing_causal.yaml --resume", "cuda_visible_devices": null, "gpu": "cpu", "log": "logs/cycle_11_routing_prepare.log", "resume_command": ".venv/bin/python scripts/prepare_selective_cycle11_official_paths.py --config configs/selective_disengagement_cycle11_routing_causal.yaml --resume", "runtime_manifest": "outputs/selective_disengagement_cycle11_routing/runtime/stage_a_prepare.json", "schema_version": 1, "session": "c11_stage_a_prepare", "started_at_utc": "2026-09-13T01:58:45.044539+00:00", "status": "RUNNING", "worker_pid": 591134, "working_directory": "/common/users/wx139/code/LazyMode"}
+[official] scan split=train targets=200 path=/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_train.jsonl
+[official] scan split=dev targets=0 path=/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_dev.jsonl
+[stop] H16_NOT_EVALUATED_CONTROL_CONSTRUCTION_FAILED: Distractor content has fewer than 870 tokens for 3hop1__11697_35341_84668
+[runtime] exit_code=2 signal=None ended_at_utc=2026-09-13T01:58:55.159891+00:00
+[runtime] {"command": [".venv/bin/python", "scripts/prepare_selective_cycle11_official_paths.py", "--config", "configs/selective_disengagement_cycle11_routing_causal.yaml", "--resume"], "command_shell": ".venv/bin/python scripts/prepare_selective_cycle11_official_paths.py --config configs/selective_disengagement_cycle11_routing_causal.yaml --resume", "cuda_visible_devices": null, "gpu": "cpu", "log": "logs/cycle_11_routing_prepare.log", "resume_command": ".venv/bin/python scripts/prepare_selective_cycle11_official_paths.py --config configs/selective_disengagement_cycle11_routing_causal.yaml --resume", "runtime_manifest": "outputs/selective_disengagement_cycle11_routing/runtime/stage_a_audit.json", "schema_version": 1, "session": "c11_stage_a_audit", "started_at_utc": "2026-09-13T02:15:37.650685+00:00", "status": "RUNNING", "worker_pid": 613632, "working_directory": "/common/users/wx139/code/LazyMode"}
+[official] scan split=train targets=200 path=/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_train.jsonl
+[official] scan split=dev targets=0 path=/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_dev.jsonl
+[prepare] 20/200 valid=15 failures=5
+[prepare] 40/200 valid=27 failures=13
+[prepare] 60/200 valid=38 failures=22
+[prepare] 80/200 valid=56 failures=24
+[prepare] 100/200 valid=71 failures=29
+[prepare] 120/200 valid=83 failures=37
+[prepare] 140/200 valid=97 failures=43
+[prepare] 160/200 valid=107 failures=53
+[prepare] 180/200 valid=120 failures=60
+[prepare] 200/200 valid=131 failures=69
+[stop] H16_NOT_EVALUATED_CONTROL_CONSTRUCTION_FAILED: Full-cohort preparation failed for 69/200 qids; decision_counts={'H16_NOT_EVALUATED_CONTROL_CONSTRUCTION_FAILED': 69}
+[runtime] exit_code=2 signal=None ended_at_utc=2026-09-13T02:16:06.052674+00:00
+[runtime] {"command": [".venv/bin/python", "scripts/prepare_selective_cycle11_official_paths.py", "--config", "configs/selective_disengagement_cycle11_routing_causal.yaml", "--resume"], "command_shell": ".venv/bin/python scripts/prepare_selective_cycle11_official_paths.py --config configs/selective_disengagement_cycle11_routing_causal.yaml --resume", "cuda_visible_devices": null, "gpu": "cpu", "log": "logs/cycle_11_routing_prepare.log", "resume_command": ".venv/bin/python scripts/prepare_selective_cycle11_official_paths.py --config configs/selective_disengagement_cycle11_routing_causal.yaml --resume", "runtime_manifest": "outputs/selective_disengagement_cycle11_routing/runtime/stage_a_freeze.json", "schema_version": 1, "session": "c11_stage_a_freeze", "started_at_utc": "2026-09-13T02:18:58.581052+00:00", "status": "RUNNING", "worker_pid": 618363, "working_directory": "/common/users/wx139/code/LazyMode"}
+[official] scan split=train targets=200 path=/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_train.jsonl
+[official] scan split=dev targets=0 path=/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_dev.jsonl
+[prepare] 20/200 valid=15 failures=5
+[prepare] 40/200 valid=27 failures=13
+[prepare] 60/200 valid=38 failures=22
+[prepare] 80/200 valid=56 failures=24
+[prepare] 100/200 valid=71 failures=29
+[prepare] 120/200 valid=83 failures=37
+[prepare] 140/200 valid=97 failures=43
+[prepare] 160/200 valid=107 failures=53
+[prepare] 180/200 valid=120 failures=60
+[prepare] 200/200 valid=131 failures=69
+[stop] H16_NOT_EVALUATED_CONTROL_CONSTRUCTION_FAILED: Full-cohort preparation failed for 69/200 qids; decision_counts={'H16_NOT_EVALUATED_CONTROL_CONSTRUCTION_FAILED': 69}
+[runtime] exit_code=2 signal=None ended_at_utc=2026-09-13T02:19:25.737979+00:00
+[runtime] {"command": [".venv/bin/python", "scripts/prepare_selective_cycle11_official_paths.py", "--config", "configs/selective_disengagement_cycle11_routing_causal.yaml", "--resume"], "command_shell": ".venv/bin/python scripts/prepare_selective_cycle11_official_paths.py --config configs/selective_disengagement_cycle11_routing_causal.yaml --resume", "cuda_visible_devices": null, "gpu": "cpu", "log": "logs/cycle_11_routing_prepare.log", "resume_command": ".venv/bin/python scripts/prepare_selective_cycle11_official_paths.py --config configs/selective_disengagement_cycle11_routing_causal.yaml --resume", "runtime_manifest": "outputs/selective_disengagement_cycle11_routing/runtime/stage_a_final.json", "schema_version": 1, "session": "c11_stage_a_final", "started_at_utc": "2026-09-13T02:32:13.880836+00:00", "status": "RUNNING", "worker_pid": 635740, "working_directory": "/common/users/wx139/code/LazyMode"}
+[official] scan split=train targets=200 path=/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_train.jsonl
+[official] scan split=dev targets=0 path=/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_dev.jsonl
+[prepare] 20/200 valid=15 failures=5
+[prepare] 40/200 valid=27 failures=13
+[prepare] 60/200 valid=38 failures=22
+[prepare] 80/200 valid=56 failures=24
+[prepare] 100/200 valid=71 failures=29
+[prepare] 120/200 valid=83 failures=37
+[prepare] 140/200 valid=97 failures=43
+[prepare] 160/200 valid=107 failures=53
+[prepare] 180/200 valid=120 failures=60
+[prepare] 200/200 valid=131 failures=69
+[stop] H16_NOT_EVALUATED_CONTROL_CONSTRUCTION_FAILED: Full-cohort preparation failed for 69/200 qids; decision_counts={'H16_NOT_EVALUATED_CONTROL_CONSTRUCTION_FAILED': 69}
+[runtime] exit_code=2 signal=None ended_at_utc=2026-09-13T02:32:41.638635+00:00
+[runtime] {"command": [".venv/bin/python", "scripts/prepare_selective_cycle11_official_paths.py", "--config", "configs/selective_disengagement_cycle11_routing_causal.yaml", "--resume"], "command_shell": ".venv/bin/python scripts/prepare_selective_cycle11_official_paths.py --config configs/selective_disengagement_cycle11_routing_causal.yaml --resume", "cuda_visible_devices": null, "gpu": "cpu", "log": "logs/cycle_11_routing_prepare.log", "resume_command": ".venv/bin/python scripts/prepare_selective_cycle11_official_paths.py --config configs/selective_disengagement_cycle11_routing_causal.yaml --resume", "runtime_manifest": "outputs/selective_disengagement_cycle11_routing/runtime/stage_a_commitfreeze.json", "schema_version": 1, "session": "c11_stage_a_commitfreeze", "started_at_utc": "2026-09-13T02:40:58.074958+00:00", "status": "RUNNING", "worker_pid": 647471, "working_directory": "/common/users/wx139/code/LazyMode"}
+[official] scan split=train targets=200 path=/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_train.jsonl
+[official] scan split=dev targets=0 path=/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_dev.jsonl
+[prepare] 20/200 valid=15 failures=5
+[prepare] 40/200 valid=27 failures=13
+[prepare] 60/200 valid=38 failures=22
+[prepare] 80/200 valid=56 failures=24
+[prepare] 100/200 valid=71 failures=29
+[prepare] 120/200 valid=83 failures=37
+[prepare] 140/200 valid=97 failures=43
+[prepare] 160/200 valid=107 failures=53
+[prepare] 180/200 valid=120 failures=60
+[prepare] 200/200 valid=131 failures=69
+[stop] H16_NOT_EVALUATED_CONTROL_CONSTRUCTION_FAILED: Full-cohort preparation failed for 69/200 qids; decision_counts={'H16_NOT_EVALUATED_CONTROL_CONSTRUCTION_FAILED': 69}
+[runtime] exit_code=2 signal=None ended_at_utc=2026-09-13T02:41:26.153861+00:00
