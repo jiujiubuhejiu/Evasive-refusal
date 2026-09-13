@@ -36,6 +36,7 @@ from scripts.cycle12_routing_common import (  # noqa: E402
     read_jsonl,
     recover_jsonl,
     save_tensor_atomic,
+    self_patch_max_logit_diff,
     sha256_bytes,
     sha256_file,
     sha256_text,

@@ -21,6 +21,7 @@ from scripts.cycle12_routing_common import (
     random_same_norm,
     source_head_z,
     project_head_z,
+    self_patch_max_logit_diff,
     source_contribution,
 )
 
@@ -95,6 +96,7 @@ class Cycle12RoutingTests(unittest.TestCase):
         )
         self.assertEqual(tuple(captured["contributions"]["support"].shape), (2, 8))
         self.assertEqual(tuple(captured["states"]["support"].shape), (2, 2, 8))
+        self.assertEqual(self_patch_max_logit_diff(model, [1, 2, 3, 4], 3), 0.0)
 
     def test_mean_answer_log_likelihood_indexes_prompt_boundary(self) -> None:
         logits = torch.zeros(1, 5, 7)

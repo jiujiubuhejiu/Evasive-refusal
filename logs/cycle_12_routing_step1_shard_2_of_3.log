@@ -58,3 +58,23 @@ Traceback (most recent call last):
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TypeError: capture_recipient_paths.<locals>.capture_v() got an unexpected keyword argument 'hook'
 [runtime] exit_code=1 signal=None ended_at_utc=2026-09-13T20:04:36.612248+00:00
+[runtime] {"command": [".venv/bin/python", "scripts/extract_selective_cycle12_path_contributions.py", "--config", "configs/selective_disengagement_cycle12_routing_causal_v2.yaml", "--mode", "shard", "--shard-index", "2", "--num-shards", "3", "--device", "cuda", "--resume"], "command_shell": ".venv/bin/python scripts/extract_selective_cycle12_path_contributions.py --config configs/selective_disengagement_cycle12_routing_causal_v2.yaml --mode shard --shard-index 2 --num-shards 3 --device cuda --resume", "cuda_visible_devices": "7", "gpu": "7", "log": "/common/users/wx139/code/LazyMode/logs/cycle_12_routing_step1_shard_2_of_3.log", "resume_command": ".venv/bin/python scripts/extract_selective_cycle12_path_contributions.py --config configs/selective_disengagement_cycle12_routing_causal_v2.yaml --mode shard --shard-index 2 --num-shards 3 --device cuda --resume", "runtime_manifest": "/common/users/wx139/code/LazyMode/outputs/selective_disengagement_cycle12_routing/runtime/step1_shard_2_of_3.json", "schema_version": 1, "session": "c12_s1_2_of_3", "started_at_utc": "2026-09-13T20:07:25.640689+00:00", "status": "RUNNING", "worker_pid": 1991956, "working_directory": "/common/users/wx139/code/LazyMode"}
+[shard] 2/3 done=0 todo=66 device=cuda
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  4.61it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  4.88it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  5.00it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  5.03it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  4.97it/s]
+Loaded pretrained model meta-llama/Llama-3.1-8B-Instruct into HookedTransformer
+[model] loaded=meta-llama/Meta-Llama-3.1-8B-Instruct revision=0e9e39f249a16976918f6564b8830bc894c89659 device=cuda
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/extract_selective_cycle12_path_contributions.py", line 663, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/extract_selective_cycle12_path_contributions.py", line 659, in main
+    return run_shard(args, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/extract_selective_cycle12_path_contributions.py", line 428, in run_shard
+    result = process_record(
+             ^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/extract_selective_cycle12_path_contributions.py", line 321, in process_record
+    self_patch_diff = self_patch_max_logit_diff(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+NameError: name 'self_patch_max_logit_diff' is not defined
+[runtime] exit_code=1 signal=None ended_at_utc=2026-09-13T20:08:26.641399+00:00

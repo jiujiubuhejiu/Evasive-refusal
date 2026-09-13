@@ -2125,6 +2125,8 @@ Compare against exactly 20 same-norm layerwise PCG64 random bundles per fold wit
 
 **Step 1 implementation correction before the first qid artifact:** The first three detached workers loaded the exact subject model and reached the path-capture forward, then consistently exited because TransformerLens supplies the callback as keyword `hook=` while the new nested callbacks named that argument `_hook`. The failure occurred before any per-qid progress or contribution tensor was written and is not a Step 1 scientific decision. The callback signatures were corrected without changing an estimand, threshold, cohort, condition, or intervention; a new sixth focused test now executes the complete capture stack on a tiny two-layer grouped-query HookedTransformer and passes. The failed runtime manifests/logs are retained, and the resumable shards may restart from zero after this correction is committed.
 
+**Second pre-artifact implementation correction:** After the hook fix, all three first-qid jobs completed cached generation replay and the four all-layer capture passes, then exited before self-patch execution because the shard module had not imported the already implemented `self_patch_max_logit_diff` helper. The per-qid tensor write follows that call, so the verified progress and record directories again remained empty. The import was added, and the tiny HookedTransformer test now also executes the exact all-layer zero patch and verifies zero maximum logit difference. This changes no scientific specification and is committed before the next restart.
+
 ---
 
 ## Human Decisions Log
