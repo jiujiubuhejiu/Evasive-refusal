@@ -1,0 +1,663 @@
+#!/usr/bin/env python3
+"""Cycle 12 Step 1: exact replay, prefix equality, and path-control sanity.
+
+The model-bearing shard mode is resumable and writes one immutable tensor blob
+per qid.  The CPU-only finalize mode opens no cell-wise outcome statistic; it
+only evaluates the preregistered Step 1 runtime and numerical prerequisites.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+from typing import Any, Sequence
+
+import torch
+
+sys.stdout.reconfigure(line_buffering=True)
+sys.stderr.reconfigure(line_buffering=True)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.cycle12_routing_common import (  # noqa: E402
+    CONFIG_DEFAULT,
+    Cycle12Error,
+    capture_recipient_paths,
+    direction_same_norm,
+    greedy_continuation,
+    hash_ints,
+    load_config,
+    load_subject,
+    random_same_norm,
+    read_json,
+    read_jsonl,
+    recover_jsonl,
+    save_tensor_atomic,
+    sha256_bytes,
+    sha256_file,
+    sha256_text,
+    stable_hash_qids,
+    write_json_atomic,
+    write_jsonl_atomic,
+)
+
+
+def append_jsonl(path: Path, value: dict[str, Any], *, sync: bool) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(value, ensure_ascii=False, sort_keys=True) + "\n")
+        handle.flush()
+        if sync:
+            os.fsync(handle.fileno())
+
+
+def require_preparation(
+    config: dict[str, Any], config_path: Path
+) -> tuple[list[dict[str, Any]], dict[str, Any], Path]:
+    data_dir = Path(config["paths"]["data"])
+    gate_path = data_dir / "preparation_gate.json"
+    gate = read_json(gate_path)
+    if gate.get("status") != "CYCLE12_PREPARATION_PASS":
+        raise PermissionError("A complete Cycle 12 preparation PASS is required")
+    if gate.get("config_sha256") != sha256_file(config_path):
+        raise PermissionError("Preparation gate/config hash mismatch")
+    records_path = Path(str(gate["official_paths"]))
+    if sha256_file(records_path) != gate["official_paths_sha256"]:
+        raise PermissionError("Prepared official-path artifact changed")
+    records = read_jsonl(records_path)
+    if len(records) != int(config["cohort"]["expected_qids"]):
+        raise ValueError("Prepared official-path cohort is incomplete")
+    qids = [str(row["qid"]) for row in records]
+    if len(qids) != len(set(qids)):
+        raise ValueError("Prepared official-path cohort contains duplicate qids")
+    return records, gate, gate_path
+
+
+def tensor_digest(value: torch.Tensor) -> str:
+    array = value.detach().contiguous().cpu().numpy()
+    return sha256_bytes(array.tobytes())
+
+
+def norm_error(reference: torch.Tensor, control: torch.Tensor) -> float:
+    return abs(float(reference.float().norm()) - float(control.float().norm()))
+
+
+def validate_controls(
+    config: dict[str, Any],
+    qid: str,
+    contributions: dict[str, torch.Tensor],
+) -> dict[str, Any]:
+    epsilon = float(config["controls"]["epsilon"])
+    seed = int(config["controls"]["random_seed"])
+    utilization_salt = str(config["controls"]["utilization_random_salt"])
+    oracle_salt = str(config["controls"]["oracle_random_salt"])
+    n_layers = int(config["model"]["n_layers"])
+    max_norm_error = 0.0
+    max_random_reuse_error = 0.0
+    zero_utilization = 0
+    zero_oracle = 0
+    hashes: list[str] = []
+
+    for layer in range(n_layers):
+        positive_units: list[torch.Tensor] = []
+        for condition in ("k0", "k4R", "k4F"):
+            reference = contributions[f"{condition}_support"][layer]
+            random = random_same_norm(
+                reference,
+                seed,
+                utilization_salt,
+                qid,
+                layer,
+                epsilon=epsilon,
+            )
+            max_norm_error = max(max_norm_error, norm_error(reference, random))
+            reference_norm = float(reference.norm())
+            if reference_norm <= epsilon:
+                zero_utilization += 1
+                if torch.count_nonzero(random):
+                    raise AssertionError("Zero utilization reference produced nonzero random control")
+            else:
+                positive_units.append(random / random.norm())
+            hashes.append(tensor_digest(random))
+
+        if len(positive_units) > 1:
+            anchor = positive_units[0]
+            max_random_reuse_error = max(
+                max_random_reuse_error,
+                max(float((unit - anchor).abs().max()) for unit in positive_units[1:]),
+            )
+
+        support = contributions["k4R_support"][layer]
+        try:
+            distractor_nm = direction_same_norm(
+                support, contributions["k4R_d4"][layer], epsilon=epsilon
+            )
+        except ValueError as exc:
+            raise Cycle12Error(
+                "H16_NOT_EVALUATED_NUMERICAL_CONTROL_DEGENERACY",
+                f"{qid}/layer={layer} utilization D4 control: {exc}",
+            ) from exc
+        max_norm_error = max(max_norm_error, norm_error(support, distractor_nm))
+        hashes.append(tensor_digest(distractor_nm))
+
+        oracle_gold = (
+            contributions["k0_support"][layer]
+            - contributions["k4R_support"][layer]
+        )
+        oracle_raw = (
+            contributions["k1D_d1"][layer]
+            - contributions["k4R_d1"][layer]
+        )
+        try:
+            oracle_distractor = direction_same_norm(
+                oracle_gold, oracle_raw, epsilon=epsilon
+            )
+            oracle_random = random_same_norm(
+                oracle_gold,
+                seed,
+                oracle_salt,
+                qid,
+                layer,
+                epsilon=epsilon,
+            )
+        except ValueError as exc:
+            raise Cycle12Error(
+                "H16_NOT_EVALUATED_NUMERICAL_CONTROL_DEGENERACY",
+                f"{qid}/layer={layer} oracle control: {exc}",
+            ) from exc
+        max_norm_error = max(
+            max_norm_error,
+            norm_error(oracle_gold, oracle_distractor),
+            norm_error(oracle_gold, oracle_random),
+        )
+        if float(oracle_gold.norm()) <= epsilon:
+            zero_oracle += 1
+        hashes.extend([tensor_digest(oracle_distractor), tensor_digest(oracle_random)])
+
+    if not torch.isfinite(torch.tensor([max_norm_error, max_random_reuse_error])).all():
+        raise Cycle12Error(
+            "H16_NOT_EVALUATED_NUMERICAL_CONTROL_DEGENERACY",
+            f"{qid} has non-finite control diagnostics",
+        )
+    return {
+        "max_norm_error": max_norm_error,
+        "max_random_condition_reuse_error": max_random_reuse_error,
+        "zero_utilization_reference_count": zero_utilization,
+        "zero_oracle_reference_count": zero_oracle,
+        "control_bundle_sha256": sha256_text("\n".join(hashes)),
+    }
+
+
+def capture_condition(
+    model: Any,
+    condition: dict[str, Any],
+    *,
+    source_masks: dict[str, Sequence[int]],
+    state_masks: dict[str, Sequence[int]],
+) -> dict[str, Any]:
+    return capture_recipient_paths(
+        model,
+        condition["prompt_token_ids"],
+        int(condition["recipient"]),
+        source_masks,
+        state_masks,
+    )
+
+
+def process_record(
+    model: Any,
+    tokenizer: Any,
+    config: dict[str, Any],
+    row: dict[str, Any],
+    record_path: Path,
+) -> dict[str, Any]:
+    qid = str(row["qid"])
+    conditions = row["conditions"]
+    replay: dict[str, dict[str, Any]] = {}
+    for condition_name in ("k0", "k4R"):
+        condition = conditions[condition_name]
+        observed_text, generated_ids = greedy_continuation(
+            model,
+            tokenizer,
+            condition["prompt_token_ids"],
+            max_new_tokens=int(config["model"]["max_new_tokens"]),
+        )
+        cached = row["cached_baselines"][condition_name]
+        retokenized = [
+            int(value)
+            for value in tokenizer(observed_text, add_special_tokens=False).input_ids
+        ]
+        exact = (
+            observed_text == str(cached["model_output"])
+            and len(generated_ids) == int(cached["reported_output_tokens"])
+            and retokenized == list(cached["retokenized_output_token_ids"])
+        )
+        if not exact:
+            raise Cycle12Error(
+                "H16_NOT_EVALUATED_RUNTIME_NONREPRODUCIBLE",
+                f"Exact cached generation replay failed for {qid}/{condition_name}",
+            )
+        replay[condition_name] = {
+            "exact": True,
+            "generated_token_count": len(generated_ids),
+            "generated_token_ids_sha256": hash_ints(generated_ids),
+            "decoded_sha256": sha256_text(observed_text),
+        }
+
+    captures: dict[str, dict[str, Any]] = {}
+    captures["k0"] = capture_condition(
+        model,
+        conditions["k0"],
+        source_masks={"support": conditions["k0"]["support_token_indices"]},
+        state_masks={"support": conditions["k0"]["support_token_indices"]},
+    )
+    captures["k4F"] = capture_condition(
+        model,
+        conditions["k4F"],
+        source_masks={"support": conditions["k4F"]["support_token_indices"]},
+        state_masks={"support": conditions["k4F"]["support_token_indices"]},
+    )
+    captures["k1D"] = capture_condition(
+        model,
+        conditions["k1D"],
+        source_masks={"d1": conditions["k1D"]["distractor_token_indices"]},
+        state_masks={"d1": conditions["k1D"]["distractor_token_indices"]},
+    )
+    captures["k4R"] = capture_condition(
+        model,
+        conditions["k4R"],
+        source_masks={
+            "support": conditions["k4R"]["support_token_indices"],
+            "d4": conditions["k4R"]["distractor_token_indices"],
+            "d1": conditions["k4R"]["first_distractor_token_indices"],
+        },
+        state_masks={
+            "support": conditions["k4R"]["support_token_indices"],
+            "d1": conditions["k4R"]["first_distractor_token_indices"],
+        },
+    )
+
+    source_state_max = max(
+        float(
+            (
+                captures["k0"]["states"]["support"].float()
+                - captures[condition]["states"]["support"].float()
+            )
+            .abs()
+            .max()
+        )
+        for condition in ("k4R", "k4F")
+    )
+    d1_state_max = float(
+        (
+            captures["k1D"]["states"]["d1"].float()
+            - captures["k4R"]["states"]["d1"].float()
+        )
+        .abs()
+        .max()
+    )
+    contribution_map = {
+        "k0_support": captures["k0"]["contributions"]["support"],
+        "k4F_support": captures["k4F"]["contributions"]["support"],
+        "k1D_d1": captures["k1D"]["contributions"]["d1"],
+        "k4R_support": captures["k4R"]["contributions"]["support"],
+        "k4R_d4": captures["k4R"]["contributions"]["d4"],
+        "k4R_d1": captures["k4R"]["contributions"]["d1"],
+    }
+    if any(not torch.isfinite(value).all() for value in contribution_map.values()):
+        raise Cycle12Error(
+            "H16_NOT_EVALUATED_NUMERICAL_CONTROL_DEGENERACY",
+            f"{qid} has non-finite source contribution",
+        )
+    control_audit = validate_controls(config, qid, contribution_map)
+
+    answer_input = [
+        *conditions["k4R"]["prompt_token_ids"],
+        *conditions["k4R"]["answer_token_ids"],
+    ]
+    self_patch_diff = self_patch_max_logit_diff(
+        model, answer_input, int(conditions["k4R"]["recipient"])
+    )
+    if not torch.isfinite(torch.tensor(self_patch_diff)):
+        raise Cycle12Error(
+            "H16_NOT_EVALUATED_RUNTIME_NONREPRODUCIBLE",
+            f"{qid} self-patch logits are non-finite",
+        )
+
+    save_tensor_atomic(
+        record_path,
+        {
+            "schema_version": 1,
+            "qid": qid,
+            "config_sha256": sha256_file(CONFIG_DEFAULT),
+            "contributions": contribution_map,
+        },
+    )
+    return {
+        "schema_version": 1,
+        "qid": qid,
+        "replay": replay,
+        "source_state_max_abs": source_state_max,
+        "d1_state_max_abs": d1_state_max,
+        "self_patch_logit_max_abs": self_patch_diff,
+        "linear_reconstruction_max_abs": max(
+            float(capture["linear_reconstruction_error"].max())
+            for capture in captures.values()
+        ),
+        "native_output_reconstruction_max_abs": max(
+            float(capture["native_output_reconstruction_error"].max())
+            for capture in captures.values()
+        ),
+        "control_audit": control_audit,
+        "contribution_path": str(record_path),
+        "contribution_sha256": sha256_file(record_path),
+    }
+
+
+def run_shard(args: argparse.Namespace, config: dict[str, Any]) -> int:
+    records, preparation, preparation_path = require_preparation(config, args.config)
+    if args.num_shards <= 0 or not 0 <= args.shard_index < args.num_shards:
+        raise ValueError("Invalid shard index/count")
+    selected = [
+        row
+        for index, row in enumerate(records)
+        if index % args.num_shards == args.shard_index
+    ]
+    sanity_dir = Path(config["paths"]["sanity"])
+    progress_path = (
+        sanity_dir
+        / "shards"
+        / f"shard_{args.shard_index:02d}_of_{args.num_shards:02d}.jsonl"
+    )
+    manifest_path = progress_path.with_suffix(".manifest.json")
+    failure_path = progress_path.with_suffix(".failure.json")
+    existing = recover_jsonl(progress_path) if args.resume else []
+    if (progress_path.exists() or manifest_path.exists()) and not args.resume:
+        raise FileExistsError(f"{progress_path} exists; pass --resume")
+    existing_by_qid = {str(row["qid"]): row for row in existing}
+    if len(existing_by_qid) != len(existing):
+        raise ValueError("Shard progress contains duplicate qids")
+    expected_qids = {str(row["qid"]) for row in selected}
+    if set(existing_by_qid).difference(expected_qids):
+        raise ValueError("Shard progress contains unexpected qids")
+    for previous in existing:
+        path = Path(str(previous["contribution_path"]))
+        if not path.is_file() or sha256_file(path) != previous["contribution_sha256"]:
+            raise PermissionError(f"Changed contribution blob for {previous['qid']}")
+
+    manifest_base = {
+        "schema_version": 1,
+        "status": "RUNNING",
+        "config": str(args.config),
+        "config_sha256": sha256_file(args.config),
+        "script_sha256": sha256_file(Path(__file__)),
+        "common_sha256": sha256_file(Path("scripts/cycle12_routing_common.py")),
+        "preparation_gate": str(preparation_path),
+        "preparation_gate_sha256": sha256_file(preparation_path),
+        "official_paths_sha256": preparation["official_paths_sha256"],
+        "device": args.device,
+        "shard_index": args.shard_index,
+        "num_shards": args.num_shards,
+        "expected_qids": len(selected),
+        "progress": str(progress_path),
+        "no_cellwise_statistics": True,
+        "no_new_judgment": True,
+    }
+    write_json_atomic(
+        manifest_path, {**manifest_base, "completed_qids": len(existing)}
+    )
+    todo = [row for row in selected if str(row["qid"]) not in existing_by_qid]
+    print(
+        f"[shard] {args.shard_index}/{args.num_shards} "
+        f"done={len(existing)} todo={len(todo)} device={args.device}"
+    )
+    loaded = load_subject(config, device=args.device)
+    print(
+        f"[model] loaded={loaded.subject_id} revision={loaded.revision} "
+        f"device={loaded.device}"
+    )
+    record_dir = sanity_dir / "records"
+    record_dir.mkdir(parents=True, exist_ok=True)
+    started = time.time()
+    try:
+        for index, row in enumerate(todo, 1):
+            qid = str(row["qid"])
+            result = process_record(
+                loaded.model,
+                loaded.tokenizer,
+                config,
+                row,
+                record_dir / f"{qid}.pt",
+            )
+            append_jsonl(
+                progress_path,
+                result,
+                sync=index % max(args.sync_every, 1) == 0,
+            )
+            existing_by_qid[qid] = result
+            complete = len(existing) + index
+            write_json_atomic(
+                manifest_path,
+                {**manifest_base, "completed_qids": complete},
+            )
+            elapsed = time.time() - started
+            rate = index / max(elapsed, 1.0)
+            print(
+                f"[progress] shard={args.shard_index} {complete}/{len(selected)} "
+                f"qid={qid} rate={rate:.4f}/s"
+            )
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+    except Cycle12Error as exc:
+        failure = {
+            **manifest_base,
+            "status": exc.decision,
+            "message": str(exc),
+            "completed_qids": len(existing_by_qid),
+            "failed_qid": str(row["qid"]),
+            "elapsed_seconds_this_invocation": time.time() - started,
+        }
+        write_json_atomic(failure_path, failure)
+        write_json_atomic(manifest_path, failure)
+        print(f"[stop] {exc.decision}: {exc}", file=sys.stderr)
+        return 2
+
+    final = recover_jsonl(progress_path)
+    final_by_qid = {str(row["qid"]): row for row in final}
+    if set(final_by_qid) != expected_qids or len(final) != len(selected):
+        raise RuntimeError("Completed shard does not match its expected qids")
+    write_jsonl_atomic(progress_path, [final_by_qid[str(row["qid"])] for row in selected])
+    final_manifest = {
+        **manifest_base,
+        "status": "COMPLETE",
+        "completed_qids": len(final),
+        "progress_sha256": sha256_file(progress_path),
+        "subject_model": loaded.subject_id,
+        "subject_revision": loaded.revision,
+        "elapsed_seconds_this_invocation": time.time() - started,
+    }
+    write_json_atomic(manifest_path, final_manifest)
+    print(f"[done] shard={args.shard_index} qids={len(final)}")
+    return 0
+
+
+def finalize(args: argparse.Namespace, config: dict[str, Any]) -> int:
+    records, preparation, preparation_path = require_preparation(config, args.config)
+    sanity_dir = Path(config["paths"]["sanity"])
+    manifests: list[dict[str, Any]] = []
+    rows: list[dict[str, Any]] = []
+    for shard in range(args.num_shards):
+        progress_path = (
+            sanity_dir / "shards" / f"shard_{shard:02d}_of_{args.num_shards:02d}.jsonl"
+        )
+        manifest_path = progress_path.with_suffix(".manifest.json")
+        if not manifest_path.is_file():
+            raise FileNotFoundError(f"Missing Step 1 shard manifest {manifest_path}")
+        manifest = read_json(manifest_path)
+        manifests.append(manifest)
+        status = str(manifest.get("status"))
+        if status.startswith("H16_NOT_EVALUATED"):
+            gate = {
+                "schema_version": 1,
+                "status": status,
+                "message": manifest.get("message"),
+                "failed_qid": manifest.get("failed_qid"),
+                "config_sha256": sha256_file(args.config),
+                "next_stage": None,
+            }
+            write_json_atomic(sanity_dir / "step1_gate.json", gate)
+            print(json.dumps(gate, sort_keys=True))
+            return 2
+        if status != "COMPLETE":
+            raise RuntimeError(f"Step 1 shard {shard} is not complete: {status}")
+        if manifest.get("config_sha256") != sha256_file(args.config):
+            raise PermissionError("Step 1 shard/config mismatch")
+        if sha256_file(progress_path) != manifest["progress_sha256"]:
+            raise PermissionError("Step 1 shard progress changed")
+        rows.extend(read_jsonl(progress_path))
+
+    expected_qids = [str(row["qid"]) for row in records]
+    by_qid = {str(row["qid"]): row for row in rows}
+    if len(rows) != len(by_qid) or set(by_qid) != set(expected_qids):
+        raise ValueError("Step 1 shard union does not equal the frozen 200 qids")
+    ordered = [by_qid[qid] for qid in expected_qids]
+    stable_qids = set(
+        stable_hash_qids(
+            expected_qids,
+            int(config["seed"]),
+            "attention-reconstruction",
+            int(config["sanity"]["reconstruction_qids"]),
+        )
+    )
+    maxima = {
+        "source_state_max_abs": max(float(row["source_state_max_abs"]) for row in ordered),
+        "d1_state_max_abs": max(float(row["d1_state_max_abs"]) for row in ordered),
+        "self_patch_logit_max_abs": max(
+            float(row["self_patch_logit_max_abs"]) for row in ordered
+        ),
+        "attention_reconstruction_max_abs": max(
+            float(row["linear_reconstruction_max_abs"])
+            for row in ordered
+            if str(row["qid"]) in stable_qids
+        ),
+        "native_output_reconstruction_max_abs_diagnostic": max(
+            float(row["native_output_reconstruction_max_abs"]) for row in ordered
+        ),
+        "control_norm_max_abs_error": max(
+            float(row["control_audit"]["max_norm_error"]) for row in ordered
+        ),
+        "random_condition_reuse_max_abs_error": max(
+            float(row["control_audit"]["max_random_condition_reuse_error"])
+            for row in ordered
+        ),
+    }
+    tolerances = config["sanity"]
+    failures: list[str] = []
+    if maxima["source_state_max_abs"] > float(tolerances["source_state_max_abs"]):
+        failures.append("support_source_state")
+    if maxima["d1_state_max_abs"] > float(tolerances["source_state_max_abs"]):
+        failures.append("d1_source_state")
+    if maxima["self_patch_logit_max_abs"] > float(
+        tolerances["self_patch_logit_max_abs"]
+    ):
+        failures.append("self_patch_logits")
+    if maxima["attention_reconstruction_max_abs"] > float(
+        tolerances["attention_reconstruction_max_abs"]
+    ):
+        failures.append("attention_reconstruction")
+    if maxima["control_norm_max_abs_error"] > 1.0e-5:
+        failures.append("control_norm")
+    if maxima["random_condition_reuse_max_abs_error"] > 1.0e-6:
+        failures.append("random_condition_reuse")
+    if any(
+        not row["replay"]["k0"]["exact"] or not row["replay"]["k4R"]["exact"]
+        for row in ordered
+    ):
+        failures.append("cached_generation_replay")
+
+    status = (
+        "CYCLE12_STEP1_PASS"
+        if not failures
+        else "H16_NOT_EVALUATED_RUNTIME_NONREPRODUCIBLE"
+    )
+    report_path = sanity_dir / "step1_report.json"
+    rows_path = sanity_dir / "step1_qid_audit.jsonl"
+    write_jsonl_atomic(rows_path, ordered)
+    report = {
+        "schema_version": 1,
+        "status": status,
+        "completed_qids": len(ordered),
+        "config_sha256": sha256_file(args.config),
+        "preparation_gate": str(preparation_path),
+        "preparation_gate_sha256": sha256_file(preparation_path),
+        "official_paths_sha256": preparation["official_paths_sha256"],
+        "reconstruction_qids": sorted(stable_qids),
+        "maxima": maxima,
+        "failed_checks": failures,
+        "qid_audit": str(rows_path),
+        "qid_audit_sha256": sha256_file(rows_path),
+        "shard_manifest_sha256": [
+            sha256_file(
+                sanity_dir
+                / "shards"
+                / f"shard_{shard:02d}_of_{args.num_shards:02d}.manifest.json"
+            )
+            for shard in range(args.num_shards)
+        ],
+        "no_cellwise_statistics": True,
+        "no_new_generation_artifact": True,
+        "no_judgment": True,
+    }
+    write_json_atomic(report_path, report)
+    gate = {
+        "schema_version": 1,
+        "status": status,
+        "config_sha256": sha256_file(args.config),
+        "step1_report": str(report_path),
+        "step1_report_sha256": sha256_file(report_path),
+        "qid_audit_sha256": sha256_file(rows_path),
+        "completed_qids": len(ordered),
+        "next_stage": "LAYER_LOCALIZATION" if not failures else None,
+    }
+    write_json_atomic(sanity_dir / "step1_gate.json", gate)
+    print(json.dumps(gate, ensure_ascii=False, sort_keys=True, indent=2))
+    return 0 if not failures else 2
+
+
+def contract_test() -> None:
+    reference = torch.arange(1, 9, dtype=torch.float32)
+    direction = torch.arange(8, 0, -1, dtype=torch.float32)
+    control = direction_same_norm(reference, direction)
+    assert abs(float(control.norm()) - float(reference.norm())) < 1.0e-5
+    assert direction_same_norm(torch.zeros_like(reference), direction).count_nonzero() == 0
+    assert hash_ints([1, 2, 3]) == hash_ints([1, 2, 3])
+    print("contract-tests=3 pass")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", type=Path, default=CONFIG_DEFAULT)
+    parser.add_argument("--mode", choices=("shard", "finalize"))
+    parser.add_argument("--shard-index", type=int, default=0)
+    parser.add_argument("--num-shards", type=int, default=3)
+    parser.add_argument("--device", default="cuda")
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--sync-every", type=int, default=1)
+    parser.add_argument("--contract-test", action="store_true")
+    args = parser.parse_args()
+    if args.contract_test:
+        contract_test()
+        return 0
+    if args.mode is None:
+        parser.error("--mode is required outside --contract-test")
+    config = load_config(args.config)
+    if args.mode == "finalize":
+        return finalize(args, config)
+    return run_shard(args, config)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
