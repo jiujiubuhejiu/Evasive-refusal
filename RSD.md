@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: PLAN
+## Status: EXECUTING
+## Phase: EXECUTE
 ## Cycle: 12
 
 ## Research Goal
@@ -2100,6 +2100,14 @@ Compare against exactly 20 same-norm layerwise PCG64 random bundles per fold wit
 
 > **Human approval required:** Cycle 12 execution is not authorized by entry into PLAN. Approval must accept the full 200-qid retrospective scope; recipient-space same-norm random and official-distractor controls in place of raw token matching; official full-support spans and final-question recipient; frozen layer localization and all numeric Step 2--4 gates; automatic CAG judging without manual fallback; the sole Steps 1--4 Boolean; conditional Step 5 cost; and every interpretation boundary above.
 
+> **Human approval (2026-09-13):** APPROVED in chat at exact PLAN commit `07a84935a2916b00140e4c1cffc132f112fb9da3`. This authorizes continuous ordered manual Cycle 12 execution through the committed machine gates, including implementation, real-cohort Llama forwards, teacher-forced path interventions, conditional generation and automatic judging, and Step 5 only after a committed primary GO. It does not authorize changing a frozen cohort, endpoint, span, recipient, control construction, split, layer-selection rule, threshold, or interpretation boundary.
+
+### EXECUTE
+
+**Pre-state:** The approved execution baseline is commit `07a84935a2916b00140e4c1cffc132f112fb9da3`. Cycle 11 remains frozen at `H16_NOT_EVALUATED_CONTROL_CONSTRUCTION_FAILED`; its 131-qid subset and equal-token control are prohibited. The scientific inputs are the immutable Cycle 7/9 200-qid cohort and raw-primary cells, official answerable MuSiQue annotations, exact subject checkpoint/tokenizer/prompt renderer, and frozen automatic CAG pipeline. Cycle 10 human-review artifacts and the independent Tracks 10K/10L are out of scope. Existing unrelated modified and untracked worktree files are user-owned and excluded from Cycle 12 commits.
+
+**Approved boundary and first action:** Execution mode is manual with commit-frozen machine gates. First implement the new Cycle 12 namespace and run Stage A/Step 1: authenticate sources, reconstruct all 200 official spans and controls, reproduce cached baselines, verify causal prefix/source equality, validate attention-contribution reconstruction and exact self patches, and freeze every recipient-space norm-matched control. Cell-wise utilization effects, layer localization, oracle outcomes, new generations/judgments, and cross-item directions remain closed until their predecessor PASS markers are committed.
+
 ---
 
 ## Human Decisions Log
@@ -2164,6 +2172,7 @@ Compare against exactly 20 same-norm layerwise PCG64 random bundles per fold wit
 - 2026-09-12: Human explicitly approved exact Cycle 11 PLAN commit `2d34c38`. Manual execution may proceed continuously through its ordered machine gates; Step 5 remains mechanically conditional on a committed `H16_ROUTING_CAUSAL_GO`, and no frozen design field may change.
 - 2026-09-12: Cycle 11 reached its preregistered full-cohort Stage A stop because 69/200 qids cannot supply a without-replacement official-distractor mask equal in token count to the complete support mask. The machine decision is `H16_NOT_EVALUATED_CONTROL_CONSTRUCTION_FAILED`; Steps 1--5 remained unopened, and interpretation awaits a human choice between a separately planned control redesign and closing this branch.
 - 2026-09-12: Human accepted the Cycle 11 non-evaluated interpretation and authorized entry into Cycle 12 PLAN. The revised plan preserves all 200 qids and replaces only raw-token matching with recipient-space same-norm controls; Cycle 12 execution remains separately gated.
+- 2026-09-13: Human explicitly approved exact Cycle 12 PLAN commit `07a8493`. Manual execution may proceed through the ordered machine gates; Step 5 remains conditional on a committed `H16_ROUTING_CAUSAL_GO_V2`, and no frozen design field may change.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
@@ -2212,4 +2221,4 @@ Compare against exactly 20 same-norm layerwise PCG64 random bundles per fold wit
 - Resolved 2026-09-12: commit `2d34c38` is approved. Cycle 11 enters EXECUTE at Step 1; later steps remain closed solely by their frozen machine gates rather than additional human packet review.
 - Resolved 2026-09-12: Cycle 11 stopped before model load with `H16_NOT_EVALUATED_CONTROL_CONSTRUCTION_FAILED`; the frozen full-cohort equal-token control is feasible for 131/200 qids and infeasible for 69/200. H16 remains scientifically unevaluated.
 - Resolved 2026-09-12: Human chose a separately planned, full-200-feasible Cycle 12 control redesign; the 131-qid subset and unrun Cycle 11 stages remain closed.
-- Cycle 12 execution awaits explicit approval of the committed PLAN. Planning alone authorizes no implementation, model load/forward, path ablation or patch, generation, automatic judgment, or routing-direction fit.
+- Resolved 2026-09-13: Human approved Cycle 12 execution at commit `07a8493`; Stage A/Step 1 is the first authorized action and every later stage remains machine-gated.
