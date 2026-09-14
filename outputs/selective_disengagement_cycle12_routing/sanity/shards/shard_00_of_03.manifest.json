@@ -1,0 +1,23 @@
+{
+  "common_sha256": "7345e4d3073d809107433959777e5eb4478c6706182ba443f0809d57a09b195e",
+  "completed_qids": 67,
+  "config": "configs/selective_disengagement_cycle12_routing_causal_v2.yaml",
+  "config_sha256": "ab6fe8475199309b2346924f9e35f4c3ca49cae0490cd96318b593de79ac19d6",
+  "device": "cuda",
+  "elapsed_seconds_this_invocation": 2705.604338169098,
+  "expected_qids": 67,
+  "no_cellwise_statistics": true,
+  "no_new_judgment": true,
+  "num_shards": 3,
+  "official_paths_sha256": "b82209cb2d40f57475f2442e096300e4e79faf99be9ed2dbdea601e78435fba6",
+  "preparation_gate": "outputs/selective_disengagement_cycle12_routing/data/preparation_gate.json",
+  "preparation_gate_sha256": "2e162fdaccd49c3768e38864436112caa7b4198f8c68daf53ae65d697c280c8b",
+  "progress": "outputs/selective_disengagement_cycle12_routing/sanity/shards/shard_00_of_03.jsonl",
+  "progress_sha256": "cc5d5b0fc7c49d43cf97d0bc265e91331161fc27654869e6600c604b83851b44",
+  "schema_version": 1,
+  "script_sha256": "3e53d87bcb21f6eefa61d9e407524756a74a52ec2157e8572e4a3e6a36842fa3",
+  "shard_index": 0,
+  "status": "COMPLETE",
+  "subject_model": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+  "subject_revision": "0e9e39f249a16976918f6564b8830bc894c89659"
+}

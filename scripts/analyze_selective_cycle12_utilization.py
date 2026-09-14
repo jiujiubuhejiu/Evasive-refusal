@@ -37,16 +37,51 @@ def main() -> int:
             "reason": str(gate.get("message", "")),
         }
     else:
-        utilization_gate = Path(config["paths"]["utilization"]) / "step2_gate.json"
-        if not utilization_gate.exists():
+        step1_gate_path = Path(config["paths"]["sanity"]) / "step1_gate.json"
+        if not step1_gate_path.exists():
             result = {
                 "cycle": 12,
                 "hypothesis": "H16",
-                "primary_decision": "PENDING_STEP1_OR_STEP2",
+                "primary_decision": "PENDING_STEP1",
                 "evaluated": False,
             }
         else:
-            result = read_json(utilization_gate)
+            step1_gate = read_json(step1_gate_path)
+            if step1_gate.get("config_sha256") != sha256_file(args.config):
+                raise PermissionError("Step 1 gate/config hash mismatch")
+            report_path = Path(str(step1_gate["step1_report"]))
+            if step1_gate.get("step1_report_sha256") != sha256_file(report_path):
+                raise PermissionError("Step 1 gate/report hash mismatch")
+            report = read_json(report_path)
+            step1_status = str(step1_gate["status"])
+            if report.get("status") != step1_status:
+                raise PermissionError("Step 1 gate/report status mismatch")
+            if step1_status.startswith("H16_NOT_EVALUATED"):
+                result = {
+                    "cycle": 12,
+                    "hypothesis": "H16",
+                    "primary_decision": step1_status,
+                    "evaluated": False,
+                    "completed_qids": int(report["completed_qids"]),
+                    "failed_checks": list(report["failed_checks"]),
+                    "maxima": dict(report["maxima"]),
+                    "next_stage": None,
+                }
+            elif step1_status != "CYCLE12_STEP1_PASS":
+                raise ValueError(f"Unexpected Step 1 status {step1_status}")
+            else:
+                utilization_gate = (
+                    Path(config["paths"]["utilization"]) / "step2_gate.json"
+                )
+                if not utilization_gate.exists():
+                    result = {
+                        "cycle": 12,
+                        "hypothesis": "H16",
+                        "primary_decision": "PENDING_LAYER_LOCALIZATION_OR_STEP2",
+                        "evaluated": False,
+                    }
+                else:
+                    result = read_json(utilization_gate)
     print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
     return 0
 

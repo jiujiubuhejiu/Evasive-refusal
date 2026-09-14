@@ -175,6 +175,89 @@ def main() -> int:
         ):
             raise ValueError("A Cycle 12 recipient-space control source is empty")
 
+        step1_gate_path = Path(config["paths"]["sanity"]) / "step1_gate.json"
+        if step1_gate_path.is_file():
+            step1_gate = read_json(step1_gate_path)
+            step1_status = str(step1_gate.get("status"))
+            valid_step1_statuses = {
+                "CYCLE12_STEP1_PASS",
+                "H16_NOT_EVALUATED_RUNTIME_NONREPRODUCIBLE",
+                "H16_NOT_EVALUATED_NUMERICAL_CONTROL_DEGENERACY",
+            }
+            if step1_status not in valid_step1_statuses:
+                raise ValueError(f"Unexpected Cycle 12 Step 1 status {step1_status}")
+            if step1_gate.get("config_sha256") != sha256_file(args.config):
+                raise PermissionError("Step 1 gate/config hash mismatch")
+            report_path = Path(str(step1_gate["step1_report"]))
+            if step1_gate.get("step1_report_sha256") != sha256_file(report_path):
+                raise PermissionError("Step 1 gate/report hash mismatch")
+            report = read_json(report_path)
+            if report.get("status") != step1_status:
+                raise PermissionError("Step 1 gate/report status mismatch")
+            if report.get("config_sha256") != sha256_file(args.config):
+                raise PermissionError("Step 1 report/config hash mismatch")
+            audit_path = Path(str(report["qid_audit"]))
+            if report.get("qid_audit_sha256") != sha256_file(audit_path):
+                raise PermissionError("Step 1 report/qid-audit hash mismatch")
+            audit = read_jsonl(audit_path)
+            prepared_qids = {str(row["qid"]) for row in records}
+            audited_qids = {str(row["qid"]) for row in audit}
+            if len(audit) != len(audited_qids) or audited_qids != prepared_qids:
+                raise ValueError("Step 1 audit does not equal the frozen cohort")
+            if int(report["completed_qids"]) != len(records):
+                raise ValueError("Step 1 report has incomplete qid coverage")
+
+            manifest_paths = sorted(
+                (Path(config["paths"]["sanity"]) / "shards").glob(
+                    "shard_*_of_*.manifest.json"
+                )
+            )
+            manifest_hashes = [sha256_file(path) for path in manifest_paths]
+            if manifest_hashes != list(report["shard_manifest_sha256"]):
+                raise PermissionError("Step 1 shard-manifest hashes changed")
+            extraction_hash = sha256_file(
+                Path("scripts/extract_selective_cycle12_path_contributions.py")
+            )
+            common_hash = sha256_file(Path("scripts/cycle12_routing_common.py"))
+            for shard_manifest_path in manifest_paths:
+                shard_manifest = read_json(shard_manifest_path)
+                if shard_manifest.get("status") != "COMPLETE":
+                    raise ValueError("Step 1 includes an incomplete shard")
+                if shard_manifest.get("script_sha256") != extraction_hash:
+                    raise PermissionError("Step 1 extraction script changed")
+                if shard_manifest.get("common_sha256") != common_hash:
+                    raise PermissionError("Step 1 common module changed")
+
+            expected_next = (
+                "LAYER_LOCALIZATION" if step1_status == "CYCLE12_STEP1_PASS" else None
+            )
+            if step1_gate.get("next_stage") != expected_next:
+                raise PermissionError("Step 1 gate opens an invalid successor")
+            if step1_status.startswith("H16_NOT_EVALUATED"):
+                downstream_files = {}
+                for key in (
+                    "localization",
+                    "utilization",
+                    "oracle",
+                    "generations",
+                    "judgments",
+                    "transfer",
+                ):
+                    found = files_below(Path(config["paths"][key]))
+                    if found:
+                        downstream_files[key] = [str(path) for path in found]
+                if downstream_files:
+                    raise PermissionError(
+                        "Failed Step 1 has prohibited downstream artifacts: "
+                        f"{downstream_files}"
+                    )
+            details = {
+                "preparation_status": status,
+                "step1_status": step1_status,
+                "step1_completed_qids": len(audit),
+            }
+            status = step1_status
+
     result = {
         "status": "CYCLE12_ROUTING_GUARD_PASS",
         "gate_status": status,

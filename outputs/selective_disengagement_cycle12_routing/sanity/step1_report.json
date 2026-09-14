@@ -1,0 +1,54 @@
+{
+  "completed_qids": 200,
+  "config_sha256": "ab6fe8475199309b2346924f9e35f4c3ca49cae0490cd96318b593de79ac19d6",
+  "failed_checks": [
+    "support_source_state",
+    "d1_source_state"
+  ],
+  "maxima": {
+    "attention_reconstruction_max_abs": 9.5367431640625e-07,
+    "control_norm_max_abs_error": 1.9073486328125e-06,
+    "d1_state_max_abs": 9.5,
+    "native_output_reconstruction_max_abs_diagnostic": 0.03125,
+    "random_condition_reuse_max_abs_error": 2.9802322387695312e-08,
+    "self_patch_logit_max_abs": 0.0,
+    "source_state_max_abs": 14.0
+  },
+  "no_cellwise_statistics": true,
+  "no_judgment": true,
+  "no_new_generation_artifact": true,
+  "official_paths_sha256": "b82209cb2d40f57475f2442e096300e4e79faf99be9ed2dbdea601e78435fba6",
+  "preparation_gate": "outputs/selective_disengagement_cycle12_routing/data/preparation_gate.json",
+  "preparation_gate_sha256": "2e162fdaccd49c3768e38864436112caa7b4198f8c68daf53ae65d697c280c8b",
+  "qid_audit": "outputs/selective_disengagement_cycle12_routing/sanity/step1_qid_audit.jsonl",
+  "qid_audit_sha256": "557952bfebba3a01d1a79a3a9f5dfb7d116f7593ebed551a2008c3ed4fcdbd43",
+  "reconstruction_qids": [
+    "3hop1__10879_10384_59072",
+    "3hop1__136817_686928_84236",
+    "3hop1__159224_51602_635085",
+    "3hop1__1707_158293_88835",
+    "3hop1__234534_50519_27211",
+    "3hop1__238983_403313_22725",
+    "3hop1__257997_104557_161232",
+    "3hop1__299857_69818_308059",
+    "3hop1__428944_194186_611260",
+    "3hop1__51280_6975_63427",
+    "3hop1__638093_715836_26008",
+    "3hop1__698_669_669358",
+    "3hop1__750125_183029_831331",
+    "3hop1__762935_499795_305851",
+    "3hop1__765211_832324_795274",
+    "3hop1__835614_424025_58046",
+    "3hop2__103837_49355_89217",
+    "3hop2__79453_418966_66325",
+    "4hop1__64964_84660_56765_148411",
+    "4hop2__53235_83819_57802_311656"
+  ],
+  "schema_version": 1,
+  "shard_manifest_sha256": [
+    "7afc0ab9fe97c8708eee2420843f8e38d28173cfc6e92c03bbf0c58faa184a2c",
+    "f7882a3c97bd088eb84d41d844d9ddcc504e2ff80c96079ef4397dae2d8881f6",
+    "2d8e244f6f51ecdc0e2e932bc265f964eeaa033893226c312468093db3fc8e17"
+  ],
+  "status": "H16_NOT_EVALUATED_RUNTIME_NONREPRODUCIBLE"
+}
