@@ -99,9 +99,9 @@
 \vspace{0.5em}
 
 \section*{Status: \statusbadge{WAITING_HUMAN}}
-\noindent Phase: \statusbadge{INTERPRET}
+\noindent Phase: \statusbadge{PLAN}
 
-\noindent Cycle: \textbf{12}
+\noindent Cycle: \textbf{13}
 
 
 \section*{Research Goal}
@@ -3448,6 +3448,946 @@ The three shard-manifest SHA-256 values are \texttt{889f93b16156853b35c939974a3d
   \item Resolved 2026-09-14: Human approved the dual-view Step 1 revision. The canonical-prefix audit and native monolithic measurement views replaced only the infeasible shared-cache coupling; every scientific endpoint, cohort, recipient, control, and Step 2--4 gate remained frozen.
   \item Cycle 12 human decision required: accept the Step 2 scientific NO-GO and close the tested final-question attention-route mechanism, or authorize planning of a new identity-disjoint downstream-port cycle. Cycle 12 Steps 3--5, post-hoc layer/head/recipient search on the consumed cohort, oracle patching, new generation/judging, and cross-item direction learning remain closed.
 \end{itemize}
+
+\newpage
+\section{Cycle 13 — PLAN}
+
+\noindent \textbf{Title:} Recognition/Routing Diagnostic for RUF Before Causal Path Repair
+
+
+\noindent \textbf{Status:} WAITING\_HUMAN
+
+
+\subsection*{Goal}
+
+Determine whether the preferential repairability of Cycle 9 RUF cases is associated with a load-induced loss of attention allocation to official gold evidence.
+
+
+The purpose is to decide whether RUF belongs to a recognition/routing bottleneck class before performing any new causal path intervention or cross-item routing-direction fitting.
+
+
+The central question is:
+
+
+\[ \text\{Does cognitive load reduce access to task-relevant evidence through an attention-allocation/routing bottleneck?\} \]
+
+
+\subsection*{Operational hypothesis}
+
+For the same qid:
+
+
+\[ \text\{RUF\}: CAG(k=0)=1,\quad CAG(k=4)=0. \]
+
+
+The primary prediction is:
+
+
+\[ A\_\{\mathrm\{gold\}\}(\mathrm\{RUF\},k4) < A\_\{\mathrm\{gold\}\}(\mathrm\{RUF\},k0), \]
+
+
+where \(A\_\{\mathrm\{gold\}\}\) is the attention mass assigned to official gold supporting evidence.
+
+
+A secondary prediction is that RUF cases successfully repaired by fixed \texttt{-2*v\_nat} will exhibit a deeper and more cross-head-consistent redistribution of attention toward official gold evidence than unrepaired RUF cases.
+
+
+\subsection*{Literature grounding}
+
+This plan is grounded in:
+
+
+\begin{itemize}[nosep]
+  \item Zhang et al., ACL 2026 [A40], which uses matched Multi-Focus Attention Instruction as a recognition
+\end{itemize}
+oracle and reports attention redistribution toward gold documents;
+
+\begin{itemize}[nosep]
+  \item Cycle 9 frozen preferential repair [L8], where fixed \texttt{-2*v\_nat} repaired 24/37 RUF cases versus 11/49
+\end{itemize}
+POF cases;
+
+\begin{itemize}[nosep]
+  \item Lost in the Middle [A37], showing that evidence presence does not guarantee robust evidence use;
+  \item Controlled distractor-load work [A39], showing that irrelevant context can disrupt reasoning-path
+\end{itemize}
+selection;
+
+\begin{itemize}[nosep]
+  \item Latent multi-hop reasoning work [A38], distinguishing bridge recall from downstream utilization;
+  \item Hopping Too Late [A22], showing that multi-hop computation can fail because a later computational stage
+\end{itemize}
+is delayed or incomplete.
+
+
+Zhang et al. is treated as a behavioral and attention-allocation precedent. It does not establish that MFAI is equivalent to an activation-space direction, nor that attention redistribution exhausts the causal mechanism.
+
+
+\subsection*{Scope and frozen data}
+
+\begin{itemize}[nosep]
+  \item Model: Llama-3.1-8B-Instruct.
+  \item Decoding: greedy decoding.
+  \item Task: original MuSiQue prompt rendering.
+  \item Cohort: identity-disjoint full 200-qid matched cohort.
+  \item Primary cells:
+  \item RUF: 37 qids;
+  \item POF: 49 qids;
+  \item ROBUST-CAG: 90 qids;
+  \item LOAD-ASSISTED: 24 qids.
+  \item RUF definition remains:
+\end{itemize}
+
+\[ CAG(k=0)=1,\quad CAG(k=4)=0. \]
+
+
+\begin{itemize}[nosep]
+  \item Official supporting paragraphs, supporting facts, bridge spans where available, and official distractor
+\end{itemize}
+spans are used.
+
+\begin{itemize}[nosep]
+  \item Evidence spans must be selected from official MuSiQue annotations and cannot be selected using model
+\end{itemize}
+outputs, repair outcomes, attention results, or RUF/POF separation.
+
+\begin{itemize}[nosep]
+  \item Cycle 12 artifacts and consumed qids remain immutable provenance. They cannot be used for layer, head,
+\end{itemize}
+recipient, threshold, or intervention selection.
+
+\begin{itemize}[nosep]
+  \item No generic RUF classifier is constructed.
+\end{itemize}
+
+\subsection*{Ordered machine-gated steps}
+
+
+For each qid, compare native \texttt{k=0}, native \texttt{k=4}, and fixed \texttt{-2*v\_nat} repair.
+
+
+Measure:
+
+
+\begin{itemize}[nosep]
+  \item attention mass assigned to official gold supporting spans;
+  \item attention mass assigned to official bridge spans where available;
+  \item gold-bridge versus distractor attention ratio;
+  \item layer-wise attention redistribution;
+  \item head-wise attention redistribution;
+  \item repair-success versus repair-failure differences among RUF cases;
+  \item deeper-layer and cross-head consistency of any gold-directed redistribution.
+\end{itemize}
+
+Required controls:
+
+
+\begin{itemize}[nosep]
+  \item matched-question null: keep the complete context fixed but replace the question with a length/hop-
+\end{itemize}
+matched question;
+
+\begin{itemize}[nosep]
+  \item official-distractor control;
+  \item same-norm random control;
+  \item fixed prompt, span, token, and control hashes.
+\end{itemize}
+
+Step 1 is diagnostic only. Attention share is not treated as sufficient causal evidence.
+
+
+
+Step 2 opens only if Step 1 demonstrates a prespecified RUF gold-attention or routing deficit.
+
+
+The existing same-qid path-utilization ablation is then interpreted conditionally:
+
+
+\begin{itemize}[nosep]
+  \item If gold attention decreases and path contribution also decreases, this supports a recognition-to-
+\end{itemize}
+utilization account.
+
+\begin{itemize}[nosep]
+  \item If gold attention remains stable but path contribution decreases, this supports evidence-preserved but
+\end{itemize}
+downstream-utilization-deficient reasoning.
+
+\begin{itemize}[nosep]
+  \item If neither changes, the tested route does not explain RUF.
+\end{itemize}
+
+No new layer, head, span, recipient, or intervention search is allowed after seeing Step 1 results.
+
+
+
+Step 3 opens only after a valid Step 1 routing deficit.
+
+
+The intervention must restore only the gold routing contribution:
+
+
+\[ \text\{restore routing to official gold support\}. \]
+
+
+It must not:
+
+
+\begin{itemize}[nosep]
+  \item copy the complete \texttt{k=0} source residual;
+  \item copy the full attention output;
+  \item copy the question residual;
+  \item copy the MLP state;
+  \item copy the complete residual sequence;
+  \item patch the answer-token state;
+  \item modify model parameters;
+  \item use the gold answer trajectory.
+\end{itemize}
+
+The purpose is to test whether restoring routing, rather than copying general low-load computation, repairs the downstream pathway.
+
+
+
+Generate and automatically judge the following arms:
+
+
+\begin{itemize}[nosep]
+  \item unpatched self;
+  \item gold-routing patch;
+  \item official-distractor patch;
+  \item same-norm random patch.
+\end{itemize}
+
+Primary behavioral comparisons:
+
+
+\[ \Delta CAG\textasciicircum{}\{gold\}\_\{RUF\}
+
+\begin{humandecision}
+
+\end{humandecision}
+\Delta CAG\textasciicircum{}\{distractor\}\_\{RUF\}, \]
+
+
+\[ \Delta CAG\textasciicircum{}\{gold\}\_\{RUF\}
+
+\begin{humandecision}
+
+\end{humandecision}
+\Delta CAG\textasciicircum{}\{random\}\_\{RUF\}, \]
+
+
+and:
+
+
+\[ \Delta CAG\textasciicircum{}\{gold\}\_\{RUF\}
+
+\begin{humandecision}
+
+\end{humandecision}
+\Delta CAG\textasciicircum{}\{gold\}\_\{POF\}. \]
+
+
+The ROBUST-CAG preservation requirement is:
+
+
+\[ P(CAG\_\{\mathrm\{patched\}\}\mid ROBUST) \]
+
+
+must not decrease beyond the prespecified preservation bound.
+
+
+Unsupported-guess increases must also remain within the frozen safety bound.
+
+
+
+Step 5 opens only if Steps 1–4 all pass.
+
+
+Use identity-disjoint folds:
+
+
+\begin{itemize}[nosep]
+  \item learn the routing direction only from training-fold RUF oracle deltas;
+  \item apply it only to held-out qids;
+  \item do not read held-out k0 states, answers, support masks, repair outcomes, or cell labels during fitting;
+  \item compare against seeded same-norm random bundles;
+  \item require transfer to RUF and preservation on ROBUST-CAG.
+\end{itemize}
+
+Failure of Step 5 does not invalidate a positive within-item routing result. It only means that a shared cross-item direction was not established.
+
+
+\subsection*{Primary metric}
+
+The single primary metric is the RUF paired change in official gold-support attention share:
+
+
+\[ \Delta A\_\{\mathrm\{gold\}\} = A\_\{\mathrm\{gold\}\}(k4)-A\_\{\mathrm\{gold\}\}(k0). \]
+
+
+Step 1 passes only if:
+
+
+1. the one-sided qid-bootstrap 95\% upper bound for \(\Delta A\_\{\mathrm\{gold\}\}\) is below zero; 2. the RUF effect is larger than the ROBUST comparison effect under the frozen contrast; 3. the matched-question null does not show the same magnitude of change; 4. all qid rows, attention tensors, official-span hashes, and control rows are complete and finite.
+
+
+Attention share alone cannot be interpreted as causal proof.
+
+
+\subsection*{Decision gates}
+
+\begin{itemize}[nosep]
+  \item Step 1 failure yields:
+\end{itemize}
+
+``\texttt{text C13\_RECOGNITION\_DIAGNOSTIC\_NO\_GO }``
+
+
+and closes Steps 2–5.
+
+
+\begin{itemize}[nosep]
+  \item Step 2 requires:
+  \item valid positive-control behavior;
+  \item a prespecified RUF utilization contrast;
+  \item no numerical-control degeneracy;
+  \item fixed layer and recipient definitions.
+\end{itemize}
+
+\begin{itemize}[nosep]
+  \item Step 3 requires:
+  \item gold-path specificity;
+  \item superiority over official-distractor and random controls;
+  \item no source-state copying;
+  \item complete intervention records.
+\end{itemize}
+
+\begin{itemize}[nosep]
+  \item Step 4 requires:
+  \item preferential RUF CAG rescue;
+  \item superiority over distractor/random controls;
+  \item RUF-over-POF preference;
+  \item ROBUST-CAG preservation;
+  \item unsupported-guess control.
+\end{itemize}
+
+\begin{itemize}[nosep]
+  \item Step 5 is conditional and cannot be opened unless Steps 1–4 are all passed.
+\end{itemize}
+
+\subsection*{Interpretation boundaries}
+
+A positive Step 1 result supports a recognition/routing signature but does not prove that attention redistribution is the complete causal mechanism.
+
+
+A positive Step 2 result supports a contribution loss through the tested path but does not show that all evidence pathways are unavailable.
+
+
+A positive Step 3 result supports causal involvement of the tested routing path but does not establish a universal RUF mechanism.
+
+
+A positive Step 4 result supports preferential behavioral rescue for this model, task, official evidence definition, recipient, and layer region.
+
+
+A positive Step 5 result supports cross-item transfer only on the prespecified held-out folds. It does not establish deployment safety, cross-model generalization, or universal RUF repair.
+
+
+No result authorizes post-hoc layer, head, span, recipient, threshold, alpha, direction, or subset search.
+
+
+\subsection*{Execution mode}
+
+Manual, ordered, machine-gated execution.
+
+
+No model loading, forward pass, generation, judging, path patching, or cross-item direction fitting is authorized until this PLAN receives explicit human approval.
+
+
+\subsection*{Verification command}
+
+.venv/bin/python scripts/verify\_cycle13\_recognition\_routing.py \ --config configs/cycle13\_recognition\_routing.yaml
+
+
+\subsection*{Guard command}
+
+.venv/bin/python scripts/guard\_cycle13\_recognition\_routing.py \ --config configs/cycle13\_recognition\_routing.yaml \ --require-identity-disjoint \ --require-official-spans \ --require-matched-question-null \ --require-random-control \ --require-no-posthoc-search \ --require-ordered-gates \ --require-no-human-review
+
+
+\subsection*{Planned artifacts}
+
+configs/cycle13\_recognition\_routing.yaml scripts/cycle13\_recognition\_routing.py scripts/verify\_cycle13\_recognition\_routing.py scripts/guard\_cycle13\_recognition\_routing.py outputs/cycle13\_recognition\_routing/ logs/cycle\_13\_*.log
+
+
+\subsection*{Estimated cost}
+
+\begin{itemize}[nosep]
+  \item Step 1: approximately 20–40 accelerator GPU-hours.
+  \item Conditional Steps 2–4: approximately 60–120 additional GPU-hours.
+  \item Conditional Step 5: approximately 40–80 additional GPU-hours.
+  \item No paid APIs.
+  \item No manual row-by-row judgments.
+\end{itemize}
+
+\subsection*{Alternatives considered}
+
+Directly resuming Cycle 12 was rejected because its final-question attention route and layer region were consumed and closed by a preregistered NO-GO.
+
+
+Post-hoc layer/head/recipient search on the Cycle 12 cohort was rejected because it would violate the frozen experimental boundary.
+
+
+A generic RUF classifier was rejected because the scientific objective is mechanism diagnosis, not behavioral classification.
+
+
+\newpage
+\section{Cycle 13 — PLAN REVISION 1 (supersedes the unexecuted prior plan)}
+
+\noindent \textbf{Status:} WAITING\_HUMAN
+
+
+\noindent \textbf{Revision rule:} The original Cycle 13 PLAN remains preserved above as historical
+
+provenance. It is superseded before execution by this revision. No model loading, forward pass, generation, judging, path patching, or cross-item direction fitting is authorized until this revised PLAN receives explicit human approval.
+
+
+\subsection*{Title}
+
+Recognition, RUF-axis convergence, and mechanism selection before conditional causal path repair
+
+
+\subsection*{Goal}
+
+Determine whether the Cycle 9 RUF load-shift, the natural direction (v\_\{\mathrm\{nat\}\}), and recognition/routing failure belong to the same mechanism axis before investing in the original Cycle 13 causal path intervention.
+
+
+The revised protocol has the ordered structure:
+
+
+\[ \text\{cheap diagnostics\} \rightarrow \text\{mechanism selection\} \rightarrow \text\{conditional causal test\}. \]
+
+
+The central question is:
+
+
+\[ \text\{Does \}v\_\{\mathrm\{nat\}\}\text\{ repair a RUF-specific load-induced computation or only increase generic answer commitment?\} \]
+
+
+A secondary mechanism question is:
+
+
+\[ \text\{Is the RUF deficit a recognition/routing failure, or is evidence preserved but downstream utilization impaired?\} \]
+
+
+\subsection*{Scientific motivation and grounding}
+
+Cycle 9 established preferential behavioral repair:
+
+
+\[ v\_\{\mathrm\{nat\}\} \Rightarrow \text\{preferential RUF repair\}, \]
+
+
+but R1 did not establish a reliable pre-generation RUF router: last-prompt RUF/POF routing was near chance and (v\_\{\mathrm\{nat\}\}) projection alone was below chance ([L8], Cycle 9 frozen RUF result).
+
+
+This revision therefore separates two possibilities:
+
+
+\begin{itemize}[nosep]
+  \item a generic hedge/commitment axis that can make outputs more decisive; and
+  \item a RUF-specific load-induced axis that reflects recovery from a high-load failure state.
+\end{itemize}
+
+The direction-convergence diagnostic is grounded in the Cycle 9 RUF result [L8]. The specificity comparison preserves the frozen R1 test. The attention diagnostic is grounded in Zhang et al., ACL 2026 [A40], which treats Multi-Focus Attention Instruction as a recognition oracle and reports redistribution toward gold documents. The interpretation is additionally bounded by Lost in the Middle [A37], controlled distractor-load work [A39], and bridge-recall versus downstream-utilization work [A38]. These sources motivate diagnostic signatures only; none establishes that (v\_\{\mathrm\{RUF\}\}), (v\_\{\mathrm\{nat\}\}), MFAI, or attention redistribution is a complete causal mechanism.
+
+
+\subsection*{Scope and frozen data}
+
+\begin{itemize}[nosep]
+  \item Model: Llama-3.1-8B-Instruct.
+  \item Layer: 12, fixed.
+  \item Position: prompt-final residual position, fixed.
+  \item Decoding: no new decoding during Steps 0–4.
+  \item Task: original MuSiQue prompt rendering.
+  \item Cohort: the identity-disjoint Cycle 9 200-qid matched cohort, frozen.
+  \item RUF definition remains:
+\end{itemize}
+
+\[ CAG(k=0)=1,\quad CAG(k=4)=0. \]
+
+
+\begin{itemize}[nosep]
+  \item RUF, POF, U-REF, and H-REF cell labels remain frozen.
+  \item The existing 24 repair-success RUF cases are used descriptively in Step 2; no
+\end{itemize}
+repair-success sample is reselected.
+
+\begin{itemize}[nosep]
+  \item POF, U-REF, and H-REF are external specificity controls and are not used to
+\end{itemize}
+construct (v\_\{\mathrm\{RUF\}\}).
+
+\begin{itemize}[nosep]
+  \item All new directions are cross-fit. No qid may be used both to construct and
+\end{itemize}
+evaluate the same (v\_\{\mathrm\{RUF\}\}).
+
+\begin{itemize}[nosep]
+  \item Cycle 12 artifacts and consumed qids remain immutable provenance.
+  \item No post-hoc layer, position, threshold, normalization, alpha, direction, subset,
+\end{itemize}
+or recipient search is permitted.
+
+
+\subsection*{Step 0 — Freeze cohort and cross-fit split}
+
+Keep the Cycle 9 200-qid matched cohort unchanged and create one fixed identity-disjoint two-fold split within the RUF cohort:
+
+
+\begin{itemize}[nosep]
+  \item RUF train half A and RUF held-out half B;
+  \item RUF train half B and RUF held-out half A.
+\end{itemize}
+
+The split must be frozen before any (v\_\{\mathrm\{RUF\}\}) construction or held-out evaluation and recorded with a split hash.
+
+
+Use the roles below:
+
+
+\begin{itemize}[nosep]
+  \item RUF train half: construct (v\_\{\mathrm\{RUF\}\});
+  \item RUF held-out half: evaluate direction similarity and projection separation;
+  \item POF, U-REF, and H-REF: external specificity evaluation only.
+\end{itemize}
+
+The two folds are not interchangeable after results are observed. No same-qid construction/evaluation is allowed.
+
+
+\subsection*{Step 1 — Construct (v\_\{\mathrm\{RUF\}\}) and test direction convergence}
+
+At Layer 12 and the fixed prompt-final residual position, construct the direction on each training fold:
+
+
+\[ v\_\{\mathrm\{RUF\}\}\textasciicircum{}\{(A)\} = \operatorname\{normalize\} \left[ \frac\{1\}\{|RUF\_\{\mathrm\{train\}\}\textasciicircum{}\{(A)\}|\} \sum\_\{i\in RUF\_\{\mathrm\{train\}\}\textasciicircum{}\{(A)\}\} \left( h\_i\textasciicircum{}\{k=0\}-h\_i\textasciicircum{}\{k=4\} \right) \right], \]
+
+
+\[ v\_\{\mathrm\{RUF\}\}\textasciicircum{}\{(B)\} = \operatorname\{normalize\} \left[ \frac\{1\}\{|RUF\_\{\mathrm\{train\}\}\textasciicircum{}\{(B)\}|\} \sum\_\{i\in RUF\_\{\mathrm\{train\}\}\textasciicircum{}\{(B)\}\} \left( h\_i\textasciicircum{}\{k=0\}-h\_i\textasciicircum{}\{k=4\} \right) \right]. \]
+
+
+The direction means:
+
+
+\begin{humandecision}
+the average representational displacement from the high-load failure state
+back toward the low-load successful state.
+\end{humandecision}
+
+Compute, without new generation:
+
+
+\begin{itemize}[nosep]
+  \item (\cos(v\_\{\mathrm\{RUF\}\}\textasciicircum{}\{(A)\},v\_\{\mathrm\{RUF\}\}\textasciicircum{}\{(B)\}));
+  \item (\cos(v\_\{\mathrm\{RUF\}\}\textasciicircum{}\{(A)\},v\_\{\mathrm\{nat\}\}));
+  \item (\cos(v\_\{\mathrm\{RUF\}\}\textasciicircum{}\{(B)\},v\_\{\mathrm\{nat\}\}));
+  \item same-norm seeded random-direction nulls;
+  \item held-out RUF projection separation under each fold-trained direction.
+\end{itemize}
+
+Interpretation:
+
+
+\begin{itemize}[nosep]
+  \item high cross-fold convergence and high (v\_\{\mathrm\{nat\}\}) cosine support a shared
+\end{itemize}
+load-shift axis;
+
+\begin{itemize}[nosep]
+  \item high cross-fold convergence but low (v\_\{\mathrm\{nat\}\}) cosine supports a
+\end{itemize}
+RUF-specific load-induced axis;
+
+\begin{itemize}[nosep]
+  \item low cross-fold convergence suggests that RUF is heterogeneous or does not form a
+\end{itemize}
+single observable direction;
+
+\begin{itemize}[nosep]
+  \item a single train-half cosine is never sufficient for a final mechanism claim.
+\end{itemize}
+
+Step 1 uses forward activations only. It does not generate new answers, select new interventions, or authorize causal path testing.
+
+
+\subsection*{Step 2 — Decompose what fixed (-2v\_\{\mathrm\{nat\}\}) changes}
+
+Use the already frozen 24 repair-success RUF cases. This is descriptive analysis only; the cases, dose, direction, and repair outcomes cannot be changed.
+
+
+
+Compare native (k=4) with fixed (-2v\_\{\mathrm\{nat\}\}) repair for:
+
+
+\[ \text\{is\\_answerable\}\_\{k4\}=0 \rightarrow \text\{is\\_answerable\}\_\{repair\}, \]
+
+
+and separately report:
+
+
+\begin{itemize}[nosep]
+  \item correctness;
+  \item groundedness;
+  \item correct-and-grounded status;
+  \item unsupported-guess rate.
+\end{itemize}
+
+Report:
+
+
+\[ P(\text\{answerability flip\}\mid \text\{repair success\}), \]
+
+
+together with the corresponding correctness and groundedness changes.
+
+
+
+Using a frozen marker list and the same blinded judging convention, quantify whether repair changes markers such as:
+
+
+\begin{itemize}[nosep]
+  \item “I’m not sure”;
+  \item “cannot determine”;
+  \item “it is unclear”;
+  \item no-conclusion or excessively qualified expressions.
+\end{itemize}
+
+Report:
+
+
+\[ P(\text\{hedge disappearance\}\mid \text\{repair success\}). \]
+
+
+The marker list, normalization, and matching rule must be frozen before inspection of the repair outputs. Hedge disappearance is a behavioral endpoint, not direct evidence of an internal mechanism.
+
+
+
+\begin{itemize}[nosep]
+  \item answerability improves together with correctness and groundedness: consistent with
+\end{itemize}
+content recovery;
+
+\begin{itemize}[nosep]
+  \item only hedge markers disappear while correctness does not improve: consistent with
+\end{itemize}
+generic commitment forcing;
+
+\begin{itemize}[nosep]
+  \item correctness and groundedness improve without substantial hedge change: consistent
+\end{itemize}
+with reasoning-computation repair rather than surface confidence increase;
+
+\begin{itemize}[nosep]
+  \item both content recovery and hedge disappearance occur: attention/path diagnostics
+\end{itemize}
+remain necessary to distinguish mechanisms.
+
+
+Step 2 cannot by itself establish an internal causal mechanism.
+
+
+\subsection*{Step 3 — Replicate the frozen R1 specificity test with (v\_\{\mathrm\{RUF\}\})}
+
+Replicate the continuous projection/routing analysis from R1, replacing only:
+
+
+\[ v\_\{\mathrm\{nat\}\} \rightarrow v\_\{\mathrm\{RUF\}\}. \]
+
+
+All R1 analysis choices remain frozen:
+
+
+\begin{itemize}[nosep]
+  \item Layer 12;
+  \item prompt-final residual position;
+  \item original normalization;
+  \item original routing threshold;
+  \item original scoring rule;
+  \item held-out RUF evaluation;
+  \item independent U-REF and H-REF specificity controls.
+\end{itemize}
+
+Do not re-search threshold, layer, position, alpha, normalization, or scoring rule.
+
+
+Report:
+
+
+\begin{itemize}[nosep]
+  \item RUF versus POF AUROC;
+  \item held-out (\Delta LL);
+  \item U-REF false-trigger rate;
+  \item H-REF false-trigger rate;
+  \item projection distributions;
+  \item same-scale comparison against (v\_\{\mathrm\{nat\}\});
+  \item seeded same-norm random-direction nulls.
+\end{itemize}
+
+Interpretation:
+
+
+\begin{itemize}[nosep]
+  \item (v\_\{\mathrm\{RUF\}\}) AUROC higher than (v\_\{\mathrm\{nat\}\}) with lower false-trigger
+\end{itemize}
+rates supports a more specific RUF axis;
+
+\begin{itemize}[nosep]
+  \item AUROC near 0.5 with high cosine suggests similarity to the RUF shift without
+\end{itemize}
+reliable pre-generation classification;
+
+\begin{itemize}[nosep]
+  \item AUROC near 0.5 with low cosine suggests that the RUF shift is heterogeneous or
+\end{itemize}
+lacks a single observable axis;
+
+\begin{itemize}[nosep]
+  \item U-REF/H-REF false-trigger rates comparable to R1 indicate a generic
+\end{itemize}
+answer-commitment control rather than a selective RUF router.
+
+
+This step is a replication, not a new optimization problem.
+
+
+\subsection*{Step 4 — Zhang-style recognition/routing attention diagnostic}
+
+Without causal patching, compare the following under native (k=0), native (k=4), and fixed (-2v\_\{\mathrm\{nat\}\}) repair:
+
+
+\begin{itemize}[nosep]
+  \item RUF gold-support attention share;
+  \item gold-bridge versus official-distractor attention ratio;
+  \item repair-success versus repair-failure RUF cases;
+  \item pre/post-repair attention redistribution;
+  \item deep-layer consistency;
+  \item cross-head consistency;
+  \item matched-question null.
+\end{itemize}
+
+Use official MuSiQue supporting paragraphs, supporting facts, and bridge spans where available. Span selection must be annotation-based and frozen independently of model outputs, repair outcomes, attention values, and RUF/POF separation.
+
+
+The matched-question null keeps the complete context fixed and replaces the question with a length/hop-matched question. Also retain official-distractor, same-norm random, and fixed prompt/span/token/control hashes.
+
+
+Zhang et al. [A40] supports the diagnostic signature that a recognition bottleneck should show redistribution toward gold documents after a successful recognition intervention. MFAI is a natural-language oracle, not an activation vector; this diagnostic does not equate MFAI with (v\_\{\mathrm\{nat\}\}) or (v\_\{\mathrm\{RUF\}\}).
+
+
+Attention share is not causal proof. Stable gold attention with reduced path contribution would instead support an evidence-preserved downstream-utilization failure, while reduced gold attention would support a recognition/routing signature.
+
+
+\subsection*{Step 5 — Conditional opening of the original causal path test}
+
+Only if all four diagnostic stages above are complete and pass their predeclared quality gates may the original Cycle 13 causal stages open.
+
+
+The opening conditions are:
+
+
+1. the relationship between (v\_\{\mathrm\{RUF\}\}) and (v\_\{\mathrm\{nat\}\}) is reported using both cross-fold and held-out analyses; 2. the fixed (-2v\_\{\mathrm\{nat\}\}) behavioral effect is not classified as hedge disappearance alone; 3. RUF exhibits a prespecified gold-directed attention or routing deficit; 4. RUF, POF, U-REF, and H-REF specificity boundaries are quantitatively reported; 5. all Step 0–4 controls, hashes, rows, tensors, and held-out assignments are complete and finite.
+
+
+If and only if these conditions pass, run the original causal sequence:
+
+
+\[ \text\{path-utilization ablation\} \rightarrow \text\{routing-only oracle patch\} \rightarrow \text\{CAG rescue/preservation\} \rightarrow \text\{cross-item direction\}. \]
+
+
+The original causal stages retain their prior prohibitions:
+
+
+\begin{itemize}[nosep]
+  \item no copying of complete (k=0) residuals;
+  \item no full attention-output or question-residual copying;
+  \item no MLP-state or complete-sequence copying;
+  \item no answer-token patching;
+  \item no parameter modification;
+  \item no gold-answer trajectory use;
+  \item no post-hoc layer/head/span/recipient/threshold/alpha/direction/subset search.
+\end{itemize}
+
+If any opening condition fails, record a machine-gated no-go for the corresponding causal route and do not continue to a more expensive stage.
+
+
+\subsection*{Primary diagnostic metric and predictions}
+
+The primary diagnostic metric is the two-fold cross-fit convergence and held-out specificity profile of (v\_\{\mathrm\{RUF\}\}), anchored by:
+
+
+\[ \cos(v\_\{\mathrm\{RUF\}\}\textasciicircum{}\{(A)\},v\_\{\mathrm\{RUF\}\}\textasciicircum{}\{(B)\}) \]
+
+
+and the two held-out RUF projection distributions. The fold-wise cosines to (v\_\{\mathrm\{nat\}\}), random-direction nulls, and R1 AUROC/false-trigger results are prespecified secondary contrasts.
+
+
+Primary prediction:
+
+
+\begin{humandecision}
+If RUF is a coherent load-induced axis, the two train-fold directions will
+converge above the same-norm random null and produce held-out RUF separation. The
+relationship to (v\_\{\mathrm\{nat\}\}) will determine whether the axis is shared or
+RUF-specific; it will not be inferred from one in-sample cosine.
+\end{humandecision}
+
+Mechanism-selection predictions:
+
+
+\begin{itemize}[nosep]
+  \item content recovery with correctness and groundedness improvement is evidence against
+\end{itemize}
+a pure hedge-only explanation;
+
+\begin{itemize}[nosep]
+  \item a gold-directed attention deficit supports recognition/routing selection;
+  \item stable gold attention with a utilization deficit supports downstream-utilization
+\end{itemize}
+selection;
+
+\begin{itemize}[nosep]
+  \item failure of cross-fold convergence or held-out separation closes the shared-axis
+\end{itemize}
+interpretation without invalidating Cycle 9 preferential repair.
+
+
+\subsection*{Decision gates and no-go labels}
+
+\begin{itemize}[nosep]
+  \item Step 0 fails if the identity-disjoint split, split hash, or role assignments are
+\end{itemize}
+incomplete.
+
+\begin{itemize}[nosep]
+  \item Step 1 fails if activations, fold assignments, nulls, or held-out projections are
+\end{itemize}
+incomplete/non-finite, or if no cross-fold analysis can be computed.
+
+\begin{itemize}[nosep]
+  \item Step 2 is descriptive and must report both content and hedge endpoints. A
+\end{itemize}
+hedge-only pattern cannot open causal path testing.
+
+\begin{itemize}[nosep]
+  \item Step 3 fails if any R1 parameter is re-searched, held-out separation is unavailable,
+\end{itemize}
+or independent U-REF/H-REF controls are missing.
+
+\begin{itemize}[nosep]
+  \item Step 4 fails if official spans, attention tensors, matched-question nulls, or
+\end{itemize}
+control hashes are incomplete.
+
+\begin{itemize}[nosep]
+  \item Step 5 opens only when all four earlier stages pass. Otherwise record:
+\end{itemize}
+
+``\texttt{text C13\_REV1\_DIAGNOSTIC\_NO\_GO }``
+
+
+and close the original causal path stages for this revision.
+
+
+A failed shared-axis test does not invalidate the Cycle 9 within-item repair result. It only prevents the stronger claim that a coherent cross-item (v\_\{\mathrm\{RUF\}\}) or recognition/routing causal path has been established.
+
+
+\subsection*{Execution mode}
+
+Manual, ordered, machine-gated execution.
+
+
+Steps 0–4 are the cheap diagnostic stage and must be completed before any conditional causal stage. No experiment is authorized until explicit human approval is recorded.
+
+
+\subsection*{Verification command}
+
+.venv/bin/python scripts/verify\_cycle13\_plan\_revision1.py \ --config configs/cycle13\_plan\_revision1.yaml
+
+
+\subsection*{Guard command}
+
+.venv/bin/python scripts/guard\_cycle13\_plan\_revision1.py \ --config configs/cycle13\_plan\_revision1.yaml \ --require-identity-disjoint-two-fold \ --require-heldout-ruf-evaluation \ --require-frozen-r1-settings \ --require-behavioral-decomposition \ --require-zhang-attention-diagnostic \ --require-matched-question-null \ --require-no-posthoc-search \ --require-conditional-causal-gate \ --require-no-human-review
+
+
+\subsection*{Planned artifacts}
+
+configs/cycle13\_plan\_revision1.yaml scripts/cycle13\_plan\_revision1.py scripts/verify\_cycle13\_plan\_revision1.py scripts/guard\_cycle13\_plan\_revision1.py outputs/cycle13\_plan\_revision1/ logs/cycle\_13\_revision1\_*.log
+
+
+\subsection*{Estimated cost}
+
+\begin{itemize}[nosep]
+  \item Steps 0–4: approximately 20–50 accelerator GPU-hours, with no new answer
+\end{itemize}
+generation and no paid APIs.
+
+\begin{itemize}[nosep]
+  \item Conditional original causal path stages: retain the original Cycle 13 estimate
+\end{itemize}
+of approximately 60–120 additional accelerator GPU-hours, plus the separately gated cross-item direction cost.
+
+\begin{itemize}[nosep]
+  \item No manual row-by-row judgments are authorized.
+\end{itemize}
+
+The cheap diagnostic stage is intentionally bounded before any conditional causal spend. Exact batch and memory settings must be frozen in the config before approval.
+
+
+\subsection*{Alternatives considered}
+
+\begin{itemize}[nosep]
+  \item Directly entering the original Cycle 13 causal path test was rejected because it
+\end{itemize}
+assumes recognition/routing failure before testing whether (v\_\{\mathrm\{nat\}\}) is shared with the RUF load shift.
+
+\begin{itemize}[nosep]
+  \item Constructing and evaluating (v\_\{\mathrm\{RUF\}\}) on the same RUF qids was rejected
+\end{itemize}
+because it would invalidate held-out direction and projection claims.
+
+\begin{itemize}[nosep]
+  \item Treating hedge disappearance as proof of reasoning recovery was rejected because
+\end{itemize}
+answerability, correctness, groundedness, and unsupported-guess behavior must be separated.
+
+\begin{itemize}[nosep]
+  \item Re-searching R1 layer, threshold, alpha, normalization, or scoring settings was
+\end{itemize}
+rejected because it would make (v\_\{\mathrm\{RUF\}\}) incomparable with (v\_\{\mathrm\{nat\}\}).
+
+\begin{itemize}[nosep]
+  \item Equating Zhang et al. MFAI with an activation-space direction was rejected because
+\end{itemize}
+MFAI is used only as a recognition/routing diagnostic oracle.
+
+\begin{itemize}[nosep]
+  \item Building a generic RUF classifier was rejected because the scientific objective is
+\end{itemize}
+mechanism selection and causal diagnosis, not behavioral classification.
+
+
+\subsection*{Human approval gate}
+
+The document remains:
+
+
+\section*{Status: \statusbadge{WAITING_HUMAN}}
+\noindent Phase: \statusbadge{PLAN}
+
+\noindent Cycle: \textbf{13}
+
+
+Human approval is required before any Step 0–4 diagnostic or conditional causal stage begins.
+
 
 
 \end{document}

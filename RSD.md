@@ -2644,3 +2644,484 @@ frozen experimental boundary.
 
 A generic RUF classifier was rejected because the scientific objective is mechanism diagnosis, not
 behavioral classification.
+
+## Cycle 13 — PLAN REVISION 1 (supersedes the unexecuted prior plan)
+
+**Status:** WAITING_HUMAN
+
+**Revision rule:** The original Cycle 13 PLAN remains preserved above as historical
+provenance. It is superseded before execution by this revision. No model loading,
+forward pass, generation, judging, path patching, or cross-item direction fitting
+is authorized until this revised PLAN receives explicit human approval.
+
+### Title
+
+Recognition, RUF-axis convergence, and mechanism selection before conditional causal path repair
+
+### Goal
+
+Determine whether the Cycle 9 RUF load-shift, the natural direction (v_{\mathrm{nat}}),
+and recognition/routing failure belong to the same mechanism axis before investing in
+the original Cycle 13 causal path intervention.
+
+The revised protocol has the ordered structure:
+
+\[
+\text{cheap diagnostics}
+\rightarrow
+\text{mechanism selection}
+\rightarrow
+\text{conditional causal test}.
+\]
+
+The central question is:
+
+\[
+\text{Does }v_{\mathrm{nat}}\text{ repair a RUF-specific load-induced computation or
+only increase generic answer commitment?}
+\]
+
+A secondary mechanism question is:
+
+\[
+\text{Is the RUF deficit a recognition/routing failure, or is evidence preserved but
+downstream utilization impaired?}
+\]
+
+### Scientific motivation and grounding
+
+Cycle 9 established preferential behavioral repair:
+
+\[
+v_{\mathrm{nat}}
+\Rightarrow
+\text{preferential RUF repair},
+\]
+
+but R1 did not establish a reliable pre-generation RUF router: last-prompt RUF/POF
+routing was near chance and (v_{\mathrm{nat}}) projection alone was below chance
+([L8], Cycle 9 frozen RUF result).
+
+This revision therefore separates two possibilities:
+
+- a generic hedge/commitment axis that can make outputs more decisive; and
+- a RUF-specific load-induced axis that reflects recovery from a high-load failure state.
+
+The direction-convergence diagnostic is grounded in the Cycle 9 RUF result [L8].
+The specificity comparison preserves the frozen R1 test. The attention diagnostic is
+grounded in Zhang et al., ACL 2026 [A40], which treats Multi-Focus Attention
+Instruction as a recognition oracle and reports redistribution toward gold documents.
+The interpretation is additionally bounded by Lost in the Middle [A37], controlled
+distractor-load work [A39], and bridge-recall versus downstream-utilization work [A38].
+These sources motivate diagnostic signatures only; none establishes that (v_{\mathrm{RUF}}),
+(v_{\mathrm{nat}}), MFAI, or attention redistribution is a complete causal mechanism.
+
+### Scope and frozen data
+
+- Model: Llama-3.1-8B-Instruct.
+- Layer: 12, fixed.
+- Position: prompt-final residual position, fixed.
+- Decoding: no new decoding during Steps 0–4.
+- Task: original MuSiQue prompt rendering.
+- Cohort: the identity-disjoint Cycle 9 200-qid matched cohort, frozen.
+- RUF definition remains:
+
+\[
+CAG(k=0)=1,\quad CAG(k=4)=0.
+\]
+
+- RUF, POF, U-REF, and H-REF cell labels remain frozen.
+- The existing 24 repair-success RUF cases are used descriptively in Step 2; no
+  repair-success sample is reselected.
+- POF, U-REF, and H-REF are external specificity controls and are not used to
+  construct (v_{\mathrm{RUF}}).
+- All new directions are cross-fit. No qid may be used both to construct and
+  evaluate the same (v_{\mathrm{RUF}}).
+- Cycle 12 artifacts and consumed qids remain immutable provenance.
+- No post-hoc layer, position, threshold, normalization, alpha, direction, subset,
+  or recipient search is permitted.
+
+### Step 0 — Freeze cohort and cross-fit split
+
+Keep the Cycle 9 200-qid matched cohort unchanged and create one fixed identity-disjoint
+two-fold split within the RUF cohort:
+
+- RUF train half A and RUF held-out half B;
+- RUF train half B and RUF held-out half A.
+
+The split must be frozen before any (v_{\mathrm{RUF}}) construction or held-out
+evaluation and recorded with a split hash.
+
+Use the roles below:
+
+- RUF train half: construct (v_{\mathrm{RUF}});
+- RUF held-out half: evaluate direction similarity and projection separation;
+- POF, U-REF, and H-REF: external specificity evaluation only.
+
+The two folds are not interchangeable after results are observed. No same-qid
+construction/evaluation is allowed.
+
+### Step 1 — Construct (v_{\mathrm{RUF}}) and test direction convergence
+
+At Layer 12 and the fixed prompt-final residual position, construct the direction
+on each training fold:
+
+\[
+v_{\mathrm{RUF}}^{(A)}
+=
+\operatorname{normalize}
+\left[
+\frac{1}{|RUF_{\mathrm{train}}^{(A)}|}
+\sum_{i\in RUF_{\mathrm{train}}^{(A)}}
+\left(
+h_i^{k=0}-h_i^{k=4}
+\right)
+\right],
+\]
+
+\[
+v_{\mathrm{RUF}}^{(B)}
+=
+\operatorname{normalize}
+\left[
+\frac{1}{|RUF_{\mathrm{train}}^{(B)}|}
+\sum_{i\in RUF_{\mathrm{train}}^{(B)}}
+\left(
+h_i^{k=0}-h_i^{k=4}
+\right)
+\right].
+\]
+
+The direction means:
+
+> the average representational displacement from the high-load failure state
+> back toward the low-load successful state.
+
+Compute, without new generation:
+
+- (\cos(v_{\mathrm{RUF}}^{(A)},v_{\mathrm{RUF}}^{(B)}));
+- (\cos(v_{\mathrm{RUF}}^{(A)},v_{\mathrm{nat}}));
+- (\cos(v_{\mathrm{RUF}}^{(B)},v_{\mathrm{nat}}));
+- same-norm seeded random-direction nulls;
+- held-out RUF projection separation under each fold-trained direction.
+
+Interpretation:
+
+- high cross-fold convergence and high (v_{\mathrm{nat}}) cosine support a shared
+  load-shift axis;
+- high cross-fold convergence but low (v_{\mathrm{nat}}) cosine supports a
+  RUF-specific load-induced axis;
+- low cross-fold convergence suggests that RUF is heterogeneous or does not form a
+  single observable direction;
+- a single train-half cosine is never sufficient for a final mechanism claim.
+
+Step 1 uses forward activations only. It does not generate new answers, select new
+interventions, or authorize causal path testing.
+
+### Step 2 — Decompose what fixed (-2v_{\mathrm{nat}}) changes
+
+Use the already frozen 24 repair-success RUF cases. This is descriptive analysis only;
+the cases, dose, direction, and repair outcomes cannot be changed.
+
+#### Answerability and content endpoint
+
+Compare native (k=4) with fixed (-2v_{\mathrm{nat}}) repair for:
+
+\[
+\text{is\_answerable}_{k4}=0
+\rightarrow
+\text{is\_answerable}_{repair},
+\]
+
+and separately report:
+
+- correctness;
+- groundedness;
+- correct-and-grounded status;
+- unsupported-guess rate.
+
+Report:
+
+\[
+P(\text{answerability flip}\mid \text{repair success}),
+\]
+
+together with the corresponding correctness and groundedness changes.
+
+#### Hedge and commitment endpoint
+
+Using a frozen marker list and the same blinded judging convention, quantify whether
+repair changes markers such as:
+
+- “I’m not sure”;
+- “cannot determine”;
+- “it is unclear”;
+- no-conclusion or excessively qualified expressions.
+
+Report:
+
+\[
+P(\text{hedge disappearance}\mid \text{repair success}).
+\]
+
+The marker list, normalization, and matching rule must be frozen before inspection of
+the repair outputs. Hedge disappearance is a behavioral endpoint, not direct evidence
+of an internal mechanism.
+
+#### Interpretation rule
+
+- answerability improves together with correctness and groundedness: consistent with
+  content recovery;
+- only hedge markers disappear while correctness does not improve: consistent with
+  generic commitment forcing;
+- correctness and groundedness improve without substantial hedge change: consistent
+  with reasoning-computation repair rather than surface confidence increase;
+- both content recovery and hedge disappearance occur: attention/path diagnostics
+  remain necessary to distinguish mechanisms.
+
+Step 2 cannot by itself establish an internal causal mechanism.
+
+### Step 3 — Replicate the frozen R1 specificity test with (v_{\mathrm{RUF}})
+
+Replicate the continuous projection/routing analysis from R1, replacing only:
+
+\[
+v_{\mathrm{nat}}
+\rightarrow
+v_{\mathrm{RUF}}.
+\]
+
+All R1 analysis choices remain frozen:
+
+- Layer 12;
+- prompt-final residual position;
+- original normalization;
+- original routing threshold;
+- original scoring rule;
+- held-out RUF evaluation;
+- independent U-REF and H-REF specificity controls.
+
+Do not re-search threshold, layer, position, alpha, normalization, or scoring rule.
+
+Report:
+
+- RUF versus POF AUROC;
+- held-out (\Delta LL);
+- U-REF false-trigger rate;
+- H-REF false-trigger rate;
+- projection distributions;
+- same-scale comparison against (v_{\mathrm{nat}});
+- seeded same-norm random-direction nulls.
+
+Interpretation:
+
+- (v_{\mathrm{RUF}}) AUROC higher than (v_{\mathrm{nat}}) with lower false-trigger
+  rates supports a more specific RUF axis;
+- AUROC near 0.5 with high cosine suggests similarity to the RUF shift without
+  reliable pre-generation classification;
+- AUROC near 0.5 with low cosine suggests that the RUF shift is heterogeneous or
+  lacks a single observable axis;
+- U-REF/H-REF false-trigger rates comparable to R1 indicate a generic
+  answer-commitment control rather than a selective RUF router.
+
+This step is a replication, not a new optimization problem.
+
+### Step 4 — Zhang-style recognition/routing attention diagnostic
+
+Without causal patching, compare the following under native (k=0), native (k=4),
+and fixed (-2v_{\mathrm{nat}}) repair:
+
+- RUF gold-support attention share;
+- gold-bridge versus official-distractor attention ratio;
+- repair-success versus repair-failure RUF cases;
+- pre/post-repair attention redistribution;
+- deep-layer consistency;
+- cross-head consistency;
+- matched-question null.
+
+Use official MuSiQue supporting paragraphs, supporting facts, and bridge spans where
+available. Span selection must be annotation-based and frozen independently of model
+outputs, repair outcomes, attention values, and RUF/POF separation.
+
+The matched-question null keeps the complete context fixed and replaces the question
+with a length/hop-matched question. Also retain official-distractor, same-norm random,
+and fixed prompt/span/token/control hashes.
+
+Zhang et al. [A40] supports the diagnostic signature that a recognition bottleneck
+should show redistribution toward gold documents after a successful recognition
+intervention. MFAI is a natural-language oracle, not an activation vector; this
+diagnostic does not equate MFAI with (v_{\mathrm{nat}}) or (v_{\mathrm{RUF}}).
+
+Attention share is not causal proof. Stable gold attention with reduced path
+contribution would instead support an evidence-preserved downstream-utilization
+failure, while reduced gold attention would support a recognition/routing signature.
+
+### Step 5 — Conditional opening of the original causal path test
+
+Only if all four diagnostic stages above are complete and pass their predeclared
+quality gates may the original Cycle 13 causal stages open.
+
+The opening conditions are:
+
+1. the relationship between (v_{\mathrm{RUF}}) and (v_{\mathrm{nat}}) is
+   reported using both cross-fold and held-out analyses;
+2. the fixed (-2v_{\mathrm{nat}}) behavioral effect is not classified as
+   hedge disappearance alone;
+3. RUF exhibits a prespecified gold-directed attention or routing deficit;
+4. RUF, POF, U-REF, and H-REF specificity boundaries are quantitatively reported;
+5. all Step 0–4 controls, hashes, rows, tensors, and held-out assignments are
+   complete and finite.
+
+If and only if these conditions pass, run the original causal sequence:
+
+\[
+\text{path-utilization ablation}
+\rightarrow
+\text{routing-only oracle patch}
+\rightarrow
+\text{CAG rescue/preservation}
+\rightarrow
+\text{cross-item direction}.
+\]
+
+The original causal stages retain their prior prohibitions:
+
+- no copying of complete (k=0) residuals;
+- no full attention-output or question-residual copying;
+- no MLP-state or complete-sequence copying;
+- no answer-token patching;
+- no parameter modification;
+- no gold-answer trajectory use;
+- no post-hoc layer/head/span/recipient/threshold/alpha/direction/subset search.
+
+If any opening condition fails, record a machine-gated no-go for the corresponding
+causal route and do not continue to a more expensive stage.
+
+### Primary diagnostic metric and predictions
+
+The primary diagnostic metric is the two-fold cross-fit convergence and held-out
+specificity profile of (v_{\mathrm{RUF}}), anchored by:
+
+\[
+\cos(v_{\mathrm{RUF}}^{(A)},v_{\mathrm{RUF}}^{(B)})
+\]
+
+and the two held-out RUF projection distributions. The fold-wise cosines to
+(v_{\mathrm{nat}}), random-direction nulls, and R1 AUROC/false-trigger results
+are prespecified secondary contrasts.
+
+Primary prediction:
+
+> If RUF is a coherent load-induced axis, the two train-fold directions will
+> converge above the same-norm random null and produce held-out RUF separation. The
+> relationship to (v_{\mathrm{nat}}) will determine whether the axis is shared or
+> RUF-specific; it will not be inferred from one in-sample cosine.
+
+Mechanism-selection predictions:
+
+- content recovery with correctness and groundedness improvement is evidence against
+  a pure hedge-only explanation;
+- a gold-directed attention deficit supports recognition/routing selection;
+- stable gold attention with a utilization deficit supports downstream-utilization
+  selection;
+- failure of cross-fold convergence or held-out separation closes the shared-axis
+  interpretation without invalidating Cycle 9 preferential repair.
+
+### Decision gates and no-go labels
+
+- Step 0 fails if the identity-disjoint split, split hash, or role assignments are
+  incomplete.
+- Step 1 fails if activations, fold assignments, nulls, or held-out projections are
+  incomplete/non-finite, or if no cross-fold analysis can be computed.
+- Step 2 is descriptive and must report both content and hedge endpoints. A
+  hedge-only pattern cannot open causal path testing.
+- Step 3 fails if any R1 parameter is re-searched, held-out separation is unavailable,
+  or independent U-REF/H-REF controls are missing.
+- Step 4 fails if official spans, attention tensors, matched-question nulls, or
+  control hashes are incomplete.
+- Step 5 opens only when all four earlier stages pass. Otherwise record:
+
+```text
+C13_REV1_DIAGNOSTIC_NO_GO
+```
+
+and close the original causal path stages for this revision.
+
+A failed shared-axis test does not invalidate the Cycle 9 within-item repair result. It
+only prevents the stronger claim that a coherent cross-item (v_{\mathrm{RUF}}) or
+recognition/routing causal path has been established.
+
+### Execution mode
+
+Manual, ordered, machine-gated execution.
+
+Steps 0–4 are the cheap diagnostic stage and must be completed before any conditional
+causal stage. No experiment is authorized until explicit human approval is recorded.
+
+### Verification command
+
+.venv/bin/python scripts/verify_cycle13_plan_revision1.py \
+  --config configs/cycle13_plan_revision1.yaml
+
+### Guard command
+
+.venv/bin/python scripts/guard_cycle13_plan_revision1.py \
+  --config configs/cycle13_plan_revision1.yaml \
+  --require-identity-disjoint-two-fold \
+  --require-heldout-ruf-evaluation \
+  --require-frozen-r1-settings \
+  --require-behavioral-decomposition \
+  --require-zhang-attention-diagnostic \
+  --require-matched-question-null \
+  --require-no-posthoc-search \
+  --require-conditional-causal-gate \
+  --require-no-human-review
+
+### Planned artifacts
+
+configs/cycle13_plan_revision1.yaml
+scripts/cycle13_plan_revision1.py
+scripts/verify_cycle13_plan_revision1.py
+scripts/guard_cycle13_plan_revision1.py
+outputs/cycle13_plan_revision1/
+logs/cycle_13_revision1_*.log
+
+### Estimated cost
+
+- Steps 0–4: approximately 20–50 accelerator GPU-hours, with no new answer
+  generation and no paid APIs.
+- Conditional original causal path stages: retain the original Cycle 13 estimate
+  of approximately 60–120 additional accelerator GPU-hours, plus the separately
+  gated cross-item direction cost.
+- No manual row-by-row judgments are authorized.
+
+The cheap diagnostic stage is intentionally bounded before any conditional causal
+spend. Exact batch and memory settings must be frozen in the config before approval.
+
+### Alternatives considered
+
+- Directly entering the original Cycle 13 causal path test was rejected because it
+  assumes recognition/routing failure before testing whether (v_{\mathrm{nat}}) is
+  shared with the RUF load shift.
+- Constructing and evaluating (v_{\mathrm{RUF}}) on the same RUF qids was rejected
+  because it would invalidate held-out direction and projection claims.
+- Treating hedge disappearance as proof of reasoning recovery was rejected because
+  answerability, correctness, groundedness, and unsupported-guess behavior must be
+  separated.
+- Re-searching R1 layer, threshold, alpha, normalization, or scoring settings was
+  rejected because it would make (v_{\mathrm{RUF}}) incomparable with (v_{\mathrm{nat}}).
+- Equating Zhang et al. MFAI with an activation-space direction was rejected because
+  MFAI is used only as a recognition/routing diagnostic oracle.
+- Building a generic RUF classifier was rejected because the scientific objective is
+  mechanism selection and causal diagnosis, not behavioral classification.
+
+### Human approval gate
+
+The document remains:
+
+## Status: WAITING_HUMAN
+## Phase: PLAN
+## Cycle: 13
+
+Human approval is required before any Step 0–4 diagnostic or conditional causal
+stage begins.
