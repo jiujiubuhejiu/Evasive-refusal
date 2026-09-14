@@ -1,0 +1,45 @@
+{
+  "candidate_layers": [
+    1,
+    30
+  ],
+  "config_sha256": "c88bf4295436a59eb7e068c0b108821e762313418820a0fbd0b43feb8f8a59ba",
+  "development_qids": 38,
+  "heldout_qids_unopened": 52,
+  "layer_scores": "outputs/selective_disengagement_cycle12_routing_dual_view_v3/localization/layer_scores.jsonl",
+  "layer_scores_sha256": "4133179b64e3ffd77c8f6cca9ad81c6f7f773b26d10c52089d4176f27df7c85c",
+  "localization_input_manifest": "outputs/selective_disengagement_cycle12_routing_dual_view_v3/localization/localization_input_manifest.json",
+  "localization_input_manifest_sha256": "5d697a1467214add4f4e79bec8ee5872ae37cf800449f601a6c7d22997e213bb",
+  "localization_inputs_sha256": "a31a05e136d56fe8587a9775abdd929f5c08dc96c3e407fefd7c8ec22f993b21",
+  "max_norm_error": 9.5367431640625e-07,
+  "no_k4_effect": true,
+  "no_ruf_pof_load_assisted_effect": true,
+  "peak_mean_utilization": 0.02009029137460809,
+  "predecessor_commit": "364521f68fcf91e2a6340f7f6c8bbeda92f2e36b",
+  "qid_audit": "outputs/selective_disengagement_cycle12_routing_dual_view_v3/localization/localization_qid_audit.jsonl",
+  "qid_audit_sha256": "1015b5e035a1c4c220ffefd622a2252e27db86ff1d321b92d8223ac7cb4bc394",
+  "schema_version": 1,
+  "selected_center_layer": 9,
+  "selected_region": [
+    8,
+    9,
+    10
+  ],
+  "selection_cell": "ROBUST_CAG",
+  "selection_folds": [
+    0,
+    1
+  ],
+  "shard_manifest_sha256": [
+    "bd86a0fa466e333a43fc58512090096c0f12b34d6aa62f80f3bc5e513ce59ab3",
+    "a0693fe5019bedb23670db99f66f8d4d6f6f7b5716a3e55c51d7dae39d5b3ed7",
+    "efa5902fae7d68b657d49daca9b08ee209c44e6bd7e74b246f06cb86bf404603"
+  ],
+  "source_condition": "k0",
+  "status": "CYCLE12_LAYER_LOCALIZATION_PASS",
+  "step1_commit": "87a10d46e77e3c1d2db6948fb38527769bdeddea",
+  "step1_gate": "outputs/selective_disengagement_cycle12_routing_dual_view_v3/sanity/step1_gate.json",
+  "step1_gate_sha256": "b07614aae1202e039f69c4f4f9c6d50fa975e5fd0ac02315ebddcf8d438bf21c",
+  "tie_break": "lower_layer",
+  "zero_support_units": 0
+}

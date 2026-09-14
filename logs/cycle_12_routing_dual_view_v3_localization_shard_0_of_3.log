@@ -1,0 +1,19 @@
+[runtime] {"command": [".venv/bin/python", "scripts/localize_selective_cycle12_layers.py", "--config", "configs/selective_disengagement_cycle12_routing_causal_v2.yaml", "--mode", "shard", "--shard-index", "0", "--num-shards", "3", "--device", "cuda", "--resume"], "command_shell": ".venv/bin/python scripts/localize_selective_cycle12_layers.py --config configs/selective_disengagement_cycle12_routing_causal_v2.yaml --mode shard --shard-index 0 --num-shards 3 --device cuda --resume", "cuda_visible_devices": "5", "gpu": "5", "log": "/common/users/wx139/code/LazyMode/logs/cycle_12_routing_dual_view_v3_localization_shard_0_of_3.log", "resume_command": ".venv/bin/python scripts/localize_selective_cycle12_layers.py --config configs/selective_disengagement_cycle12_routing_causal_v2.yaml --mode shard --shard-index 0 --num-shards 3 --device cuda --resume", "runtime_manifest": "/common/users/wx139/code/LazyMode/outputs/selective_disengagement_cycle12_routing_dual_view_v3/runtime/localization_shard_0_of_3.json", "schema_version": 1, "session": "c12_dv3_loc_0_of_3", "started_at_utc": "2026-09-14T06:53:08.198648+00:00", "status": "RUNNING", "worker_pid": 2800626, "working_directory": "/common/users/wx139/code/LazyMode"}
+[localization-shard] 0/3 done=0 todo=13 device=cuda
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  5.79it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  5.94it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  5.89it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  5.73it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  5.78it/s]
+Loaded pretrained model meta-llama/Llama-3.1-8B-Instruct into HookedTransformer
+[progress] shard=0 1/13 qid=3hop1__105044_42691_217606
+[progress] shard=0 2/13 qid=3hop1__130780_517267_451901
+[progress] shard=0 3/13 qid=3hop1__160794_11248_11179
+[progress] shard=0 4/13 qid=3hop1__16577_27378_160063
+[progress] shard=0 5/13 qid=3hop1__190377_490280_41330
+[progress] shard=0 6/13 qid=3hop1__257997_104557_161232
+[progress] shard=0 7/13 qid=3hop1__386632_291186_50964
+[progress] shard=0 8/13 qid=3hop1__494531_266275_159492
+[progress] shard=0 9/13 qid=3hop1__520721_132413_16023
+[progress] shard=0 10/13 qid=3hop1__698_669_669358
+[progress] shard=0 11/13 qid=3hop2__21987_105242_831253
+[progress] shard=0 12/13 qid=4hop1__709382_146811_31223_24603
+[progress] shard=0 13/13 qid=4hop3__493923_300471_583182_62462
+[done] localization shard=0 qids=13
+[runtime] exit_code=0 signal=None ended_at_utc=2026-09-14T07:09:58.227339+00:00

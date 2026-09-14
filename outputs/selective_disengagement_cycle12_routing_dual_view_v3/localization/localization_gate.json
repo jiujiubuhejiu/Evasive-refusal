@@ -1,0 +1,18 @@
+{
+  "config_sha256": "c88bf4295436a59eb7e068c0b108821e762313418820a0fbd0b43feb8f8a59ba",
+  "development_qids": 38,
+  "heldout_qids_unopened": 52,
+  "localization_input_manifest_sha256": "5d697a1467214add4f4e79bec8ee5872ae37cf800449f601a6c7d22997e213bb",
+  "localization_report": "outputs/selective_disengagement_cycle12_routing_dual_view_v3/localization/localization_report.json",
+  "localization_report_sha256": "774a7b488645dc9225dd0d565a7a1689d6d15446db52b84f19891a908dc498f9",
+  "next_stage": "STEP2_UTILIZATION",
+  "schema_version": 1,
+  "selected_center_layer": 9,
+  "selected_region": [
+    8,
+    9,
+    10
+  ],
+  "status": "CYCLE12_LAYER_LOCALIZATION_PASS",
+  "step1_gate_sha256": "b07614aae1202e039f69c4f4f9c6d50fa975e5fd0ac02315ebddcf8d438bf21c"
+}
