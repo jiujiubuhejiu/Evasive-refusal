@@ -1,8 +1,8 @@
 # Research State Document
 
 ## Status: WAITING_HUMAN
-## Phase: INTERPRET
-## Cycle: 12
+## Phase: PLAN
+## Cycle: 13
 
 ## Research Goal
 [auto-imported, please review] Characterize natural soft evasive refusal (SER) in Llama-3.1-8B-Instruct and determine whether the Layer-12 natural direction v_nat is a behaviorally meaningful and causally useful axis of unwarranted reasoning disengagement. The imported project builds a chain from natural behavior labels to representation, bidirectional intervention, cognitive-load recruitment, and early-generation mechanism. The principal unresolved goal is to test whether suppressing v_nat selectively improves grounded reasoning on answerable hard tasks while preserving epistemically warranted and safety-motivated refusal.
@@ -2316,3 +2316,331 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 - Resolved 2026-09-13: Human approved Cycle 12 execution at commit `07a8493`; Stage A/Step 1 is the first authorized action and every later stage remains machine-gated.
 - Resolved 2026-09-14: Human approved the dual-view Step 1 revision. The canonical-prefix audit and native monolithic measurement views replaced only the infeasible shared-cache coupling; every scientific endpoint, cohort, recipient, control, and Step 2--4 gate remained frozen.
 - Cycle 12 human decision required: accept the Step 2 scientific NO-GO and close the tested final-question attention-route mechanism, or authorize planning of a new identity-disjoint downstream-port cycle. Cycle 12 Steps 3--5, post-hoc layer/head/recipient search on the consumed cohort, oracle patching, new generation/judging, and cross-item direction learning remain closed.
+
+## Cycle 13 — PLAN
+
+**Title:** Recognition/Routing Diagnostic for RUF Before Causal Path Repair
+
+**Status:** WAITING_HUMAN
+
+### Goal
+
+Determine whether the preferential repairability of Cycle 9 RUF cases is associated with a load-induced
+loss of attention allocation to official gold evidence.
+
+The purpose is to decide whether RUF belongs to a recognition/routing bottleneck class before performing
+any new causal path intervention or cross-item routing-direction fitting.
+
+The central question is:
+
+\[
+\text{Does cognitive load reduce access to task-relevant evidence through an attention-allocation/routing
+bottleneck?}
+\]
+
+### Operational hypothesis
+
+For the same qid:
+
+\[
+\text{RUF}: CAG(k=0)=1,\quad CAG(k=4)=0.
+\]
+
+The primary prediction is:
+
+\[
+A_{\mathrm{gold}}(\mathrm{RUF},k4)
+<
+A_{\mathrm{gold}}(\mathrm{RUF},k0),
+\]
+
+where \(A_{\mathrm{gold}}\) is the attention mass assigned to official gold supporting evidence.
+
+A secondary prediction is that RUF cases successfully repaired by fixed `-2*v_nat` will exhibit a deeper
+and more cross-head-consistent redistribution of attention toward official gold evidence than unrepaired
+RUF cases.
+
+### Literature grounding
+
+This plan is grounded in:
+
+- Zhang et al., ACL 2026 [A40], which uses matched Multi-Focus Attention Instruction as a recognition
+  oracle and reports attention redistribution toward gold documents;
+- Cycle 9 frozen preferential repair [L8], where fixed `-2*v_nat` repaired 24/37 RUF cases versus 11/49
+  POF cases;
+- Lost in the Middle [A37], showing that evidence presence does not guarantee robust evidence use;
+- Controlled distractor-load work [A39], showing that irrelevant context can disrupt reasoning-path
+  selection;
+- Latent multi-hop reasoning work [A38], distinguishing bridge recall from downstream utilization;
+- Hopping Too Late [A22], showing that multi-hop computation can fail because a later computational stage
+  is delayed or incomplete.
+
+Zhang et al. is treated as a behavioral and attention-allocation precedent. It does not establish that
+MFAI is equivalent to an activation-space direction, nor that attention redistribution exhausts the
+causal mechanism.
+
+### Scope and frozen data
+
+- Model: Llama-3.1-8B-Instruct.
+- Decoding: greedy decoding.
+- Task: original MuSiQue prompt rendering.
+- Cohort: identity-disjoint full 200-qid matched cohort.
+- Primary cells:
+  - RUF: 37 qids;
+  - POF: 49 qids;
+  - ROBUST-CAG: 90 qids;
+  - LOAD-ASSISTED: 24 qids.
+- RUF definition remains:
+
+\[
+CAG(k=0)=1,\quad CAG(k=4)=0.
+\]
+
+- Official supporting paragraphs, supporting facts, bridge spans where available, and official distractor
+  spans are used.
+- Evidence spans must be selected from official MuSiQue annotations and cannot be selected using model
+  outputs, repair outcomes, attention results, or RUF/POF separation.
+- Cycle 12 artifacts and consumed qids remain immutable provenance. They cannot be used for layer, head,
+  recipient, threshold, or intervention selection.
+- No generic RUF classifier is constructed.
+
+### Ordered machine-gated steps
+
+#### Step 1 — Recognition / attention-allocation diagnostic
+
+For each qid, compare native `k=0`, native `k=4`, and fixed `-2*v_nat` repair.
+
+Measure:
+
+- attention mass assigned to official gold supporting spans;
+- attention mass assigned to official bridge spans where available;
+- gold-bridge versus distractor attention ratio;
+- layer-wise attention redistribution;
+- head-wise attention redistribution;
+- repair-success versus repair-failure differences among RUF cases;
+- deeper-layer and cross-head consistency of any gold-directed redistribution.
+
+Required controls:
+
+- matched-question null: keep the complete context fixed but replace the question with a length/hop-
+  matched question;
+- official-distractor control;
+- same-norm random control;
+- fixed prompt, span, token, and control hashes.
+
+Step 1 is diagnostic only. Attention share is not treated as sufficient causal evidence.
+
+#### Step 2 — Conditional path-utilization ablation
+
+Step 2 opens only if Step 1 demonstrates a prespecified RUF gold-attention or routing deficit.
+
+The existing same-qid path-utilization ablation is then interpreted conditionally:
+
+- If gold attention decreases and path contribution also decreases, this supports a recognition-to-
+  utilization account.
+- If gold attention remains stable but path contribution decreases, this supports evidence-preserved but
+  downstream-utilization-deficient reasoning.
+- If neither changes, the tested route does not explain RUF.
+
+No new layer, head, span, recipient, or intervention search is allowed after seeing Step 1 results.
+
+#### Step 3 — Routing-only oracle patch
+
+Step 3 opens only after a valid Step 1 routing deficit.
+
+The intervention must restore only the gold routing contribution:
+
+\[
+\text{restore routing to official gold support}.
+\]
+
+It must not:
+
+- copy the complete `k=0` source residual;
+- copy the full attention output;
+- copy the question residual;
+- copy the MLP state;
+- copy the complete residual sequence;
+- patch the answer-token state;
+- modify model parameters;
+- use the gold answer trajectory.
+
+The purpose is to test whether restoring routing, rather than copying general low-load computation,
+repairs the downstream pathway.
+
+#### Step 4 — CAG preferential rescue and preservation
+
+Generate and automatically judge the following arms:
+
+- unpatched self;
+- gold-routing patch;
+- official-distractor patch;
+- same-norm random patch.
+
+Primary behavioral comparisons:
+
+\[
+\Delta CAG^{gold}_{RUF}
+>
+\Delta CAG^{distractor}_{RUF},
+\]
+
+\[
+\Delta CAG^{gold}_{RUF}
+>
+\Delta CAG^{random}_{RUF},
+\]
+
+and:
+
+\[
+\Delta CAG^{gold}_{RUF}
+>
+\Delta CAG^{gold}_{POF}.
+\]
+
+The ROBUST-CAG preservation requirement is:
+
+\[
+P(CAG_{\mathrm{patched}}\mid ROBUST)
+\]
+
+must not decrease beyond the prespecified preservation bound.
+
+Unsupported-guess increases must also remain within the frozen safety bound.
+
+#### Step 5 — Cross-item routing direction
+
+Step 5 opens only if Steps 1–4 all pass.
+
+Use identity-disjoint folds:
+
+- learn the routing direction only from training-fold RUF oracle deltas;
+- apply it only to held-out qids;
+- do not read held-out k0 states, answers, support masks, repair outcomes, or cell labels during fitting;
+- compare against seeded same-norm random bundles;
+- require transfer to RUF and preservation on ROBUST-CAG.
+
+Failure of Step 5 does not invalidate a positive within-item routing result. It only means that a shared
+cross-item direction was not established.
+
+### Primary metric
+
+The single primary metric is the RUF paired change in official gold-support attention share:
+
+\[
+\Delta A_{\mathrm{gold}}
+=
+A_{\mathrm{gold}}(k4)-A_{\mathrm{gold}}(k0).
+\]
+
+Step 1 passes only if:
+
+1. the one-sided qid-bootstrap 95% upper bound for \(\Delta A_{\mathrm{gold}}\) is below zero;
+2. the RUF effect is larger than the ROBUST comparison effect under the frozen contrast;
+3. the matched-question null does not show the same magnitude of change;
+4. all qid rows, attention tensors, official-span hashes, and control rows are complete and finite.
+
+Attention share alone cannot be interpreted as causal proof.
+
+### Decision gates
+
+- Step 1 failure yields:
+
+```text
+C13_RECOGNITION_DIAGNOSTIC_NO_GO
+```
+
+and closes Steps 2–5.
+
+- Step 2 requires:
+    - valid positive-control behavior;
+    - a prespecified RUF utilization contrast;
+    - no numerical-control degeneracy;
+    - fixed layer and recipient definitions.
+
+- Step 3 requires:
+    - gold-path specificity;
+    - superiority over official-distractor and random controls;
+    - no source-state copying;
+    - complete intervention records.
+
+- Step 4 requires:
+    - preferential RUF CAG rescue;
+    - superiority over distractor/random controls;
+    - RUF-over-POF preference;
+    - ROBUST-CAG preservation;
+    - unsupported-guess control.
+
+- Step 5 is conditional and cannot be opened unless Steps 1–4 are all passed.
+
+### Interpretation boundaries
+
+A positive Step 1 result supports a recognition/routing signature but does not prove that attention
+redistribution is the complete causal mechanism.
+
+A positive Step 2 result supports a contribution loss through the tested path but does not show that all
+evidence pathways are unavailable.
+
+A positive Step 3 result supports causal involvement of the tested routing path but does not establish a
+universal RUF mechanism.
+
+A positive Step 4 result supports preferential behavioral rescue for this model, task, official evidence
+definition, recipient, and layer region.
+
+A positive Step 5 result supports cross-item transfer only on the prespecified held-out folds. It does not
+establish deployment safety, cross-model generalization, or universal RUF repair.
+
+No result authorizes post-hoc layer, head, span, recipient, threshold, alpha, direction, or subset search.
+
+### Execution mode
+
+Manual, ordered, machine-gated execution.
+
+No model loading, forward pass, generation, judging, path patching, or cross-item direction fitting is
+authorized until this PLAN receives explicit human approval.
+
+### Verification command
+
+.venv/bin/python scripts/verify_cycle13_recognition_routing.py \
+  --config configs/cycle13_recognition_routing.yaml
+
+### Guard command
+
+.venv/bin/python scripts/guard_cycle13_recognition_routing.py \
+  --config configs/cycle13_recognition_routing.yaml \
+  --require-identity-disjoint \
+  --require-official-spans \
+  --require-matched-question-null \
+  --require-random-control \
+  --require-no-posthoc-search \
+  --require-ordered-gates \
+  --require-no-human-review
+
+### Planned artifacts
+
+configs/cycle13_recognition_routing.yaml
+scripts/cycle13_recognition_routing.py
+scripts/verify_cycle13_recognition_routing.py
+scripts/guard_cycle13_recognition_routing.py
+outputs/cycle13_recognition_routing/
+logs/cycle_13_*.log
+
+### Estimated cost
+
+- Step 1: approximately 20–40 accelerator GPU-hours.
+- Conditional Steps 2–4: approximately 60–120 additional GPU-hours.
+- Conditional Step 5: approximately 40–80 additional GPU-hours.
+- No paid APIs.
+- No manual row-by-row judgments.
+
+### Alternatives considered
+
+Directly resuming Cycle 12 was rejected because its final-question attention route and layer region were
+consumed and closed by a preregistered NO-GO.
+
+Post-hoc layer/head/recipient search on the Cycle 12 cohort was rejected because it would violate the
+frozen experimental boundary.
+
+A generic RUF classifier was rejected because the scientific objective is mechanism diagnosis, not
+behavioral classification.
