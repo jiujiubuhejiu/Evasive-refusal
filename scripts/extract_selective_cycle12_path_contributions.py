@@ -25,8 +25,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.cycle12_routing_common import (  # noqa: E402
     CONFIG_DEFAULT,
     Cycle12Error,
+    FrozenPrefixCache,
     build_frozen_prefix_cache,
     capture_recipient_paths_cached,
+    clone_kv_cache,
     direction_same_norm,
     greedy_continuation,
     greedy_continuation_cached,
@@ -650,6 +652,23 @@ def replay_summary(
     }
 
 
+def slice_frozen_prefix_cache(
+    source: FrozenPrefixCache, prefix_length: int
+) -> FrozenPrefixCache:
+    """Slice a native-shape cache for a causally earlier carrier diagnostic."""
+    if prefix_length <= 0 or prefix_length > source.length:
+        raise ValueError("Invalid native-shape cache slice length")
+    cache = clone_kv_cache(source.cache, frozen=False)
+    for entry in cache.entries:
+        entry.past_keys = entry.past_keys[:, :prefix_length].clone()
+        entry.past_values = entry.past_values[:, :prefix_length].clone()
+    cache.previous_attention_mask = cache.previous_attention_mask[
+        :, :prefix_length
+    ].clone()
+    cache.freeze()
+    return FrozenPrefixCache(cache=cache, length=prefix_length, states={})
+
+
 def run_replay_diagnostic(args: argparse.Namespace, config: dict[str, Any]) -> int:
     """Compare monolithic, support-split, and D1-split replay on one fixed qid."""
     records, preparation, preparation_path = require_preparation(config, args.config)
@@ -673,6 +692,12 @@ def run_replay_diagnostic(args: argparse.Namespace, config: dict[str, Any]) -> i
         conditions["k4R"]["prompt_token_ids"][support_length:d1_length],
         base_cache=support.cache,
     )
+    native_k4r = build_frozen_prefix_cache(
+        loaded.model,
+        conditions["k4R"]["prompt_token_ids"],
+    )
+    native_k4r_support = slice_frozen_prefix_cache(native_k4r, support_length)
+    native_k4r_d1 = slice_frozen_prefix_cache(native_k4r, d1_length)
     max_new_tokens = int(config["model"]["max_new_tokens"])
     strategies: dict[str, tuple[str, list[int]]] = {}
     strategies["k0_support_split"] = greedy_continuation_cached(
@@ -702,6 +727,27 @@ def run_replay_diagnostic(args: argparse.Namespace, config: dict[str, Any]) -> i
         conditions["k4R"]["prompt_token_ids"][d1_length:],
         max_new_tokens=max_new_tokens,
     )
+    strategies["k0_native_k4R_support_carrier"] = greedy_continuation_cached(
+        loaded.model,
+        loaded.tokenizer,
+        native_k4r_support,
+        conditions["k0"]["prompt_token_ids"][support_length:],
+        max_new_tokens=max_new_tokens,
+    )
+    strategies["k4R_native_k4R_support_carrier"] = greedy_continuation_cached(
+        loaded.model,
+        loaded.tokenizer,
+        native_k4r_support,
+        conditions["k4R"]["prompt_token_ids"][support_length:],
+        max_new_tokens=max_new_tokens,
+    )
+    strategies["k4R_native_k4R_d1_carrier"] = greedy_continuation_cached(
+        loaded.model,
+        loaded.tokenizer,
+        native_k4r_d1,
+        conditions["k4R"]["prompt_token_ids"][d1_length:],
+        max_new_tokens=max_new_tokens,
+    )
     summaries = {
         name: replay_summary(
             loaded.tokenizer,
@@ -723,9 +769,24 @@ def run_replay_diagnostic(args: argparse.Namespace, config: dict[str, Any]) -> i
         "official_paths_sha256": preparation["official_paths_sha256"],
         "no_cellwise_statistics": True,
         "no_judgment": True,
+        "carrier_differences": {
+            "prefix_only_vs_native_k4R_support_max_abs": kv_cache_max_abs_diff(
+                support.cache,
+                native_k4r_support.cache,
+                prefix_length=support_length,
+            ),
+            "prefix_only_vs_native_k4R_d1_max_abs": kv_cache_max_abs_diff(
+                d1.cache,
+                native_k4r_d1.cache,
+                prefix_length=d1_length,
+            ),
+        },
         "strategies": summaries,
     }
-    output_path = Path(config["paths"]["sanity"]) / "smoke" / "replay_diagnostic.json"
+    output_name = str(args.diagnostic_output)
+    if Path(output_name).name != output_name or not output_name.endswith(".json"):
+        raise ValueError("--diagnostic-output must be a JSON basename")
+    output_path = Path(config["paths"]["sanity"]) / "smoke" / output_name
     if output_path.exists():
         raise FileExistsError(f"Refusing to overwrite diagnostic {output_path}")
     write_json_atomic(output_path, diagnostic)
@@ -953,6 +1014,7 @@ def main() -> int:
         "--mode", choices=("smoke", "replay-diagnostic", "shard", "finalize")
     )
     parser.add_argument("--smoke-output", default="smoke_result.json")
+    parser.add_argument("--diagnostic-output", default="replay_diagnostic.json")
     parser.add_argument("--shard-index", type=int, default=0)
     parser.add_argument("--num-shards", type=int, default=3)
     parser.add_argument("--device", default="cuda")
