@@ -38,6 +38,19 @@ from scripts.localize_selective_cycle12_layers import (
     LOCALIZATION_INPUT_FIELDS,
     localization_inputs,
 )
+from scripts.measure_selective_cycle12_utilization import (
+    CONDITIONS as UTILIZATION_CONDITIONS,
+    TOP_LEVEL_FIELDS as UTILIZATION_TOP_LEVEL_FIELDS,
+    project_utilization_inputs,
+)
+from scripts.analyze_selective_cycle12_utilization import (
+    CONTRAST_ORDER,
+    compute_step2_statistics,
+)
+from scripts.guard_selective_cycle12_routing import (
+    guard_project_utilization_row,
+    guard_step2_statistics,
+)
 
 
 class Cycle12RoutingTests(unittest.TestCase):
@@ -268,6 +281,85 @@ class Cycle12RoutingTests(unittest.TestCase):
         self.assertTrue(
             all(set(row) == set(LOCALIZATION_INPUT_FIELDS) for row in development)
         )
+
+    def test_utilization_projection_is_exact_three_condition_cohort(self) -> None:
+        preparation = read_json(
+            Path(self.config["paths"]["data"]) / "preparation_gate.json"
+        )
+        records = read_jsonl(Path(preparation["official_paths"]))
+        projected = project_utilization_inputs(self.config, records)
+        independently_projected = [
+            guard_project_utilization_row(row) for row in records
+        ]
+        self.assertEqual(projected, independently_projected)
+        self.assertEqual(len(projected), 200)
+        self.assertTrue(
+            all(set(row) == set(UTILIZATION_TOP_LEVEL_FIELDS) for row in projected)
+        )
+        self.assertTrue(
+            all(
+                set(row["conditions"]) == set(UTILIZATION_CONDITIONS)
+                for row in projected
+            )
+        )
+        self.assertTrue(
+            all(
+                "distractor_token_indices" in row["conditions"]["k4R"]
+                and "distractor_token_indices" not in row["conditions"]["k0"]
+                and "distractor_token_indices" not in row["conditions"]["k4F"]
+                for row in projected
+            )
+        )
+
+    def test_step2_max_t_family_is_deterministic_and_conjunctive(self) -> None:
+        rows = []
+        for index in range(52):
+            variation = (index % 7 - 3) * 0.01
+            rows.append(
+                {
+                    "qid": f"robust-{index}",
+                    "cell": "ROBUST_CAG",
+                    "fold": 2 + index % 3,
+                    "conditions": {
+                        "k0": {
+                            "delta_support": 0.8 + variation,
+                            "utilization": 0.6 + variation,
+                        },
+                        "k4R": {"semantic_specific": 0.5 + variation},
+                    },
+                    "gap_k0_minus_k4R": 0.1 + variation,
+                    "filler_recovery_k4F_minus_k4R": 0.0,
+                }
+            )
+        for index in range(37):
+            variation = (index % 5 - 2) * 0.01
+            rows.append(
+                {
+                    "qid": f"ruf-{index}",
+                    "cell": "RUF",
+                    "fold": index % 5,
+                    "conditions": {
+                        "k0": {"delta_support": 0.0, "utilization": 0.0},
+                        "k4R": {"semantic_specific": 0.0},
+                    },
+                    "gap_k0_minus_k4R": 0.7 + variation,
+                    "filler_recovery_k4F_minus_k4R": 0.55 + variation,
+                }
+            )
+        first = compute_step2_statistics(rows, self.config)
+        second = compute_step2_statistics(rows, self.config)
+        independent = guard_step2_statistics(rows, self.config)
+        self.assertEqual(first, second)
+        self.assertEqual(first, independent)
+        self.assertEqual(first["contrast_order"], list(CONTRAST_ORDER))
+        self.assertTrue(first["all_pass"])
+        broken = [dict(row) for row in rows]
+        for row in broken:
+            if row["cell"] == "RUF":
+                row["filler_recovery_k4F_minus_k4R"] = -0.2
+        failed = compute_step2_statistics(broken, self.config)
+        self.assertFalse(failed["all_pass"])
+        self.assertFalse(failed["contrasts"]["ruf_filler_recovery"]["pass"])
 
     def test_real_tokenizer_prefix_and_neutral_position_contract(self) -> None:
         support = [

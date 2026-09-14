@@ -5,16 +5,21 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import statistics
 import sys
 from pathlib import Path
+
+import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.cycle12_routing_common import (  # noqa: E402
     CONFIG_DEFAULT,
     authenticated_sources,
+    hedges_g_independent,
     load_config,
+    paired_dz,
     read_json,
     read_jsonl,
     sha256_file,
@@ -44,9 +49,308 @@ LOCALIZATION_INPUT_FIELDS = {
     "support_token_indices",
 }
 
+STEP2_CONTRAST_ORDER = (
+    "robust_k0_delta_support",
+    "robust_k0_utilization",
+    "robust_k4_semantic_specific",
+    "ruf_gap_k0_minus_k4R",
+    "ruf_minus_robust_gap",
+    "ruf_filler_recovery",
+)
+UTILIZATION_TOP_LEVEL_FIELDS = {"cell", "conditions", "fold", "qid"}
+UTILIZATION_CONDITIONS = {"k0", "k4R", "k4F"}
+
 
 def files_below(path: Path) -> list[Path]:
     return sorted(candidate for candidate in path.rglob("*") if candidate.is_file()) if path.exists() else []
+
+
+def guard_mean_and_se(values: np.ndarray) -> tuple[float, float]:
+    if values.ndim != 1 or values.size < 2 or not np.isfinite(values).all():
+        raise ValueError("Guard received an invalid contrast vector")
+    return float(values.mean()), float(values.std(ddof=1) / math.sqrt(values.size))
+
+
+def guard_step2_arrays(
+    rows: list[dict[str, object]], config: dict[str, object]
+) -> tuple[np.ndarray, np.ndarray]:
+    cohort = config["cohort"]
+    if not isinstance(cohort, dict):
+        raise TypeError("Cycle 12 cohort config is invalid")
+    heldout_folds = {int(value) for value in cohort["robust_heldout_folds"]}
+    robust_rows = [
+        row
+        for row in rows
+        if row["cell"] == "ROBUST_CAG" and int(row["fold"]) in heldout_folds
+    ]
+    ruf_rows = [row for row in rows if row["cell"] == "RUF"]
+    if len(robust_rows) != 52 or len(ruf_rows) != 37:
+        raise PermissionError("Step 2 inference split changed")
+    robust = np.asarray(
+        [
+            [
+                float(row["conditions"]["k0"]["delta_support"]),
+                float(row["conditions"]["k0"]["utilization"]),
+                float(row["conditions"]["k4R"]["semantic_specific"]),
+                float(row["gap_k0_minus_k4R"]),
+            ]
+            for row in robust_rows
+        ],
+        dtype=np.float64,
+    )
+    ruf = np.asarray(
+        [
+            [
+                float(row["gap_k0_minus_k4R"]),
+                float(row["filler_recovery_k4F_minus_k4R"]),
+            ]
+            for row in ruf_rows
+        ],
+        dtype=np.float64,
+    )
+    if not np.isfinite(robust).all() or not np.isfinite(ruf).all():
+        raise PermissionError("Step 2 inference values are non-finite")
+    return robust, ruf
+
+
+def guard_step2_statistics(
+    rows: list[dict[str, object]], config: dict[str, object]
+) -> dict[str, object]:
+    robust, ruf = guard_step2_arrays(rows, config)
+    estimates = np.empty(len(STEP2_CONTRAST_ORDER), dtype=np.float64)
+    standard_errors = np.empty_like(estimates)
+    for index, values in enumerate(
+        (robust[:, 0], robust[:, 1], robust[:, 2], ruf[:, 0])
+    ):
+        estimates[index], standard_errors[index] = guard_mean_and_se(values)
+    ruf_gap_mean, ruf_gap_se = guard_mean_and_se(ruf[:, 0])
+    robust_gap_mean, robust_gap_se = guard_mean_and_se(robust[:, 3])
+    estimates[4] = ruf_gap_mean - robust_gap_mean
+    standard_errors[4] = math.sqrt(ruf_gap_se**2 + robust_gap_se**2)
+    estimates[5], standard_errors[5] = guard_mean_and_se(ruf[:, 1])
+
+    utilization = config["utilization"]
+    if not isinstance(utilization, dict):
+        raise TypeError("Cycle 12 utilization config is invalid")
+    resamples = int(utilization["bootstrap_resamples"])
+    seed = int(utilization["bootstrap_seed"])
+    rng = np.random.Generator(np.random.PCG64(seed))
+    robust_indices = rng.integers(
+        0, robust.shape[0], size=(resamples, robust.shape[0])
+    )
+    ruf_indices = rng.integers(0, ruf.shape[0], size=(resamples, ruf.shape[0]))
+    robust_boot = robust[robust_indices]
+    ruf_boot = ruf[ruf_indices]
+    robust_means = robust_boot.mean(axis=1)
+    ruf_means = ruf_boot.mean(axis=1)
+    robust_ses = robust_boot.std(axis=1, ddof=1) / math.sqrt(robust.shape[0])
+    ruf_ses = ruf_boot.std(axis=1, ddof=1) / math.sqrt(ruf.shape[0])
+    bootstrap_estimates = np.empty(
+        (resamples, len(STEP2_CONTRAST_ORDER)), dtype=np.float64
+    )
+    bootstrap_ses = np.empty_like(bootstrap_estimates)
+    bootstrap_estimates[:, :3] = robust_means[:, :3]
+    bootstrap_ses[:, :3] = robust_ses[:, :3]
+    bootstrap_estimates[:, 3] = ruf_means[:, 0]
+    bootstrap_ses[:, 3] = ruf_ses[:, 0]
+    bootstrap_estimates[:, 4] = ruf_means[:, 0] - robust_means[:, 3]
+    bootstrap_ses[:, 4] = np.sqrt(
+        ruf_ses[:, 0] ** 2 + robust_ses[:, 3] ** 2
+    )
+    bootstrap_estimates[:, 5] = ruf_means[:, 1]
+    bootstrap_ses[:, 5] = ruf_ses[:, 1]
+    numerator = bootstrap_estimates - estimates[None, :]
+    t_values = np.zeros_like(numerator)
+    positive = bootstrap_ses > 0
+    t_values[positive] = numerator[positive] / bootstrap_ses[positive]
+    degenerate = ~positive
+    t_values[degenerate & (numerator > 0)] = np.inf
+    t_values[degenerate & (numerator < 0)] = -np.inf
+    critical = float(np.quantile(t_values.max(axis=1), 0.95, method="higher"))
+    lower = estimates - critical * standard_errors
+    if not math.isfinite(critical) or not np.isfinite(lower).all():
+        raise PermissionError("Step 2 max-t replay is non-finite")
+
+    thresholds = utilization["thresholds"]
+    effect_values: dict[str, float | None] = {
+        "robust_k0_delta_support": None,
+        "robust_k0_utilization": float(paired_dz(robust[:, 1].tolist())),
+        "robust_k4_semantic_specific": float(paired_dz(robust[:, 2].tolist())),
+        "ruf_gap_k0_minus_k4R": float(paired_dz(ruf[:, 0].tolist())),
+        "ruf_minus_robust_gap": float(
+            hedges_g_independent(ruf[:, 0].tolist(), robust[:, 3].tolist())
+        ),
+        "ruf_filler_recovery": float(paired_dz(ruf[:, 1].tolist())),
+    }
+    effect_names = {
+        "robust_k0_delta_support": None,
+        "robust_k0_utilization": "paired_dz",
+        "robust_k4_semantic_specific": "paired_dz",
+        "ruf_gap_k0_minus_k4R": "paired_dz",
+        "ruf_minus_robust_gap": "hedges_g_independent",
+        "ruf_filler_recovery": "paired_dz",
+    }
+    effect_minima: dict[str, float | None] = {
+        "robust_k0_delta_support": None,
+        "robust_k0_utilization": float(thresholds["robust_k0_dz"]),
+        "robust_k4_semantic_specific": float(
+            thresholds["robust_k4_semantic_dz"]
+        ),
+        "ruf_gap_k0_minus_k4R": float(thresholds["ruf_gap_dz"]),
+        "ruf_minus_robust_gap": float(
+            thresholds["ruf_minus_robust_hedges_g"]
+        ),
+        "ruf_filler_recovery": float(thresholds["filler_recovery_dz"]),
+    }
+    contrasts: dict[str, dict[str, object]] = {}
+    for index, name in enumerate(STEP2_CONTRAST_ORDER):
+        effect_value = effect_values[name]
+        effect_minimum = effect_minima[name]
+        effect_pass = (
+            True
+            if effect_minimum is None
+            else bool(effect_value is not None and effect_value >= effect_minimum)
+        )
+        lower_positive = bool(float(lower[index]) > 0.0)
+        contrasts[name] = {
+            "estimate": float(estimates[index]),
+            "standard_error": float(standard_errors[index]),
+            "simultaneous_lower_95": float(lower[index]),
+            "lower_positive": lower_positive,
+            "effect_size": effect_names[name],
+            "effect_value": effect_value,
+            "effect_minimum": effect_minimum,
+            "effect_pass": effect_pass,
+            "pass": bool(lower_positive and effect_pass),
+        }
+    all_pass = all(contrasts[name]["pass"] for name in STEP2_CONTRAST_ORDER)
+    return {
+        "schema_version": 1,
+        "family": "six_contrast_one_sided_studentized_max_t",
+        "resampling": "independent within-RUF and heldout-ROBUST qid resamples; shared indices preserve within-cell contrast dependence",
+        "resamples": resamples,
+        "seed": seed,
+        "quantile": "0.95 higher",
+        "critical_value": critical,
+        "contrast_order": list(STEP2_CONTRAST_ORDER),
+        "ruf_qids": int(ruf.shape[0]),
+        "robust_heldout_qids": int(robust.shape[0]),
+        "contrasts": contrasts,
+        "all_pass": all_pass,
+    }
+
+
+def guard_validate_step2_row(row: dict[str, object], region: list[int]) -> float:
+    if (
+        row.get("schema_version") != 1
+        or [int(value) for value in row.get("selected_region", [])] != region
+        or set(row.get("conditions", {})) != UTILIZATION_CONDITIONS
+        or row.get("no_oracle_generation_judgment_or_transfer") is not True
+    ):
+        raise PermissionError("Step 2 qid-row contract changed")
+    max_norm_error = 0.0
+    for condition_name in UTILIZATION_CONDITIONS:
+        condition = row["conditions"][condition_name]
+        expected_arms = {"self", "gold", "random"}
+        if condition_name == "k4R":
+            expected_arms.add("distractor")
+        if set(condition["arms"]) != expected_arms:
+            raise PermissionError("Step 2 arm set changed")
+        values = {
+            arm: float(arm_row["mean_log_likelihood"])
+            for arm, arm_row in condition["arms"].items()
+        }
+        for arm, arm_row in condition["arms"].items():
+            interventions = arm_row["interventions"]
+            if arm == "self":
+                if interventions != []:
+                    raise PermissionError("Step 2 self arm is not an exact no-op")
+            elif (
+                [int(value["layer"]) for value in interventions] != region
+                or any(float(value["norm_error"]) > 1.0e-5 for value in interventions)
+            ):
+                raise PermissionError("Step 2 intervention region/norm changed")
+            max_norm_error = max(
+                max_norm_error,
+                max(
+                    (float(value["norm_error"]) for value in interventions),
+                    default=0.0,
+                ),
+            )
+        delta_support = values["self"] - values["gold"]
+        delta_random = values["self"] - values["random"]
+        utilization = delta_support - delta_random
+        if not (
+            math.isclose(
+                delta_support, float(condition["delta_support"]), abs_tol=1.0e-12
+            )
+            and math.isclose(
+                delta_random, float(condition["delta_random"]), abs_tol=1.0e-12
+            )
+            and math.isclose(
+                utilization, float(condition["utilization"]), abs_tol=1.0e-12
+            )
+        ):
+            raise PermissionError("Step 2 qid arithmetic changed")
+        if condition_name == "k4R" and not math.isclose(
+            values["distractor"] - values["gold"],
+            float(condition["semantic_specific"]),
+            abs_tol=1.0e-12,
+        ):
+            raise PermissionError("Step 2 semantic contrast changed")
+        if not math.isclose(
+            float(condition["max_norm_error"]), max(
+                (
+                    float(value["norm_error"])
+                    for arm, arm_row in condition["arms"].items()
+                    if arm != "self"
+                    for value in arm_row["interventions"]
+                ),
+                default=0.0,
+            ), abs_tol=1.0e-12
+        ):
+            raise PermissionError("Step 2 condition norm audit changed")
+    gap = float(row["conditions"]["k0"]["utilization"]) - float(
+        row["conditions"]["k4R"]["utilization"]
+    )
+    filler = float(row["conditions"]["k4F"]["utilization"]) - float(
+        row["conditions"]["k4R"]["utilization"]
+    )
+    if not math.isclose(
+        gap, float(row["gap_k0_minus_k4R"]), abs_tol=1.0e-12
+    ) or not math.isclose(
+        filler,
+        float(row["filler_recovery_k4F_minus_k4R"]),
+        abs_tol=1.0e-12,
+    ):
+        raise PermissionError("Step 2 within-qid contrast changed")
+    return max_norm_error
+
+
+def guard_project_utilization_row(row: dict[str, object]) -> dict[str, object]:
+    """Independently reconstruct the leakage-minimal Step 2 input row."""
+    conditions: dict[str, object] = {}
+    for condition_name in ("k0", "k4R", "k4F"):
+        source = row["conditions"][condition_name]
+        condition: dict[str, object] = {
+            "prompt_token_ids": [int(value) for value in source["prompt_token_ids"]],
+            "answer_token_ids": [int(value) for value in source["answer_token_ids"]],
+            "recipient": int(source["recipient"]),
+            "support_token_indices": [
+                int(value) for value in source["support_token_indices"]
+            ],
+        }
+        if condition_name == "k4R":
+            condition["distractor_token_indices"] = [
+                int(value) for value in source["distractor_token_indices"]
+            ]
+        conditions[condition_name] = condition
+    return {
+        "qid": str(row["qid"]),
+        "cell": str(row["cell"]),
+        "fold": int(row["fold"]),
+        "conditions": conditions,
+    }
 
 
 def main() -> int:
@@ -666,6 +970,330 @@ def main() -> int:
                 details["selected_center_layer"] = center
                 details["selected_region"] = region
                 status = str(localization_gate["status"])
+
+                utilization_dir = Path(config["paths"]["utilization"])
+                utilization_input_manifest_path = (
+                    utilization_dir / "utilization_input_manifest.json"
+                )
+                utilization_input_manifest = None
+                utilization_inputs: list[dict[str, object]] | None = None
+                if utilization_input_manifest_path.is_file():
+                    utilization_input_manifest = read_json(
+                        utilization_input_manifest_path
+                    )
+                    utilization_input_path = Path(
+                        str(utilization_input_manifest["utilization_inputs"])
+                    )
+                    expected_cell_counts = {
+                        str(key): int(value)
+                        for key, value in config["cohort"][
+                            "expected_cells"
+                        ].items()
+                    }
+                    if (
+                        utilization_input_manifest.get("schema_version") != 1
+                        or utilization_input_manifest.get("status")
+                        != "CYCLE12_UTILIZATION_INPUT_PASS"
+                        or utilization_input_manifest.get("config_sha256")
+                        != sha256_file(args.config)
+                        or utilization_input_manifest.get("script_sha256")
+                        != sha256_file(
+                            Path(
+                                "scripts/measure_selective_cycle12_utilization.py"
+                            )
+                        )
+                        or utilization_input_manifest.get("intervention_sha256")
+                        != intervention_hash
+                        or utilization_input_manifest.get(
+                            "localization_gate_sha256"
+                        )
+                        != sha256_file(localization_gate_path)
+                        or utilization_input_manifest.get(
+                            "localization_report_sha256"
+                        )
+                        != localization_gate["localization_report_sha256"]
+                        or int(
+                            utilization_input_manifest[
+                                "selected_center_layer"
+                            ]
+                        )
+                        != center
+                        or [
+                            int(value)
+                            for value in utilization_input_manifest[
+                                "selected_region"
+                            ]
+                        ]
+                        != region
+                        or set(
+                            utilization_input_manifest["top_level_fields"]
+                        )
+                        != UTILIZATION_TOP_LEVEL_FIELDS
+                        or set(utilization_input_manifest["conditions"])
+                        != UTILIZATION_CONDITIONS
+                        or utilization_input_manifest.get("arms")
+                        != config["utilization"]["arms"]
+                        or int(utilization_input_manifest["qids"])
+                        != int(config["cohort"]["expected_qids"])
+                        or utilization_input_manifest.get("cell_counts")
+                        != expected_cell_counts
+                        or utilization_input_manifest.get("model_forward")
+                        is not False
+                        or utilization_input_manifest.get(
+                            "no_oracle_generation_judgment_or_transfer"
+                        )
+                        is not True
+                        or utilization_input_manifest.get(
+                            "official_paths_sha256"
+                        )
+                        != sha256_file(records_path)
+                        or utilization_input_manifest.get(
+                            "utilization_inputs_sha256"
+                        )
+                        != sha256_file(utilization_input_path)
+                    ):
+                        raise PermissionError(
+                            "Utilization input manifest or lineage changed"
+                        )
+                    utilization_inputs = read_jsonl(utilization_input_path)
+                    expected_utilization_inputs = [
+                        guard_project_utilization_row(row) for row in records
+                    ]
+                    if utilization_inputs != expected_utilization_inputs:
+                        raise PermissionError(
+                            "Utilization projection differs from official records"
+                        )
+                    if any(
+                        set(row) != UTILIZATION_TOP_LEVEL_FIELDS
+                        or set(row["conditions"]) != UTILIZATION_CONDITIONS
+                        for row in utilization_inputs
+                    ):
+                        raise PermissionError(
+                            "Utilization input retained prohibited fields"
+                        )
+                    details["utilization_input_status"] = (
+                        utilization_input_manifest["status"]
+                    )
+
+                step2_gate_path = utilization_dir / "step2_gate.json"
+                if step2_gate_path.is_file():
+                    if (
+                        utilization_input_manifest is None
+                        or utilization_inputs is None
+                    ):
+                        raise PermissionError(
+                            "Step 2 exists without frozen utilization input"
+                        )
+                    step2_gate = read_json(step2_gate_path)
+                    step2_status = str(step2_gate.get("status"))
+                    if step2_status not in {
+                        "CYCLE12_STEP2_PASS",
+                        "H16_CAUSAL_NO_GO_UTILIZATION",
+                    }:
+                        raise PermissionError("Step 2 gate status changed")
+                    step2_report_path = Path(
+                        str(step2_gate["step2_report"])
+                    )
+                    if (
+                        step2_gate.get("schema_version") != 1
+                        or step2_gate.get("config_sha256")
+                        != sha256_file(args.config)
+                        or step2_gate.get("localization_gate_sha256")
+                        != sha256_file(localization_gate_path)
+                        or [
+                            int(value)
+                            for value in step2_gate["selected_region"]
+                        ]
+                        != region
+                        or step2_gate.get("step2_report_sha256")
+                        != sha256_file(step2_report_path)
+                    ):
+                        raise PermissionError("Step 2 gate lineage changed")
+                    step2_report = read_json(step2_report_path)
+                    step2_audit_path = Path(str(step2_report["qid_audit"]))
+                    measure_script_hash = sha256_file(
+                        Path("scripts/measure_selective_cycle12_utilization.py")
+                    )
+                    analysis_script_hash = sha256_file(
+                        Path("scripts/analyze_selective_cycle12_utilization.py")
+                    )
+                    if (
+                        step2_report.get("schema_version") != 1
+                        or step2_report.get("status") != step2_status
+                        or step2_report.get("config_sha256")
+                        != sha256_file(args.config)
+                        or step2_report.get("localization_gate_sha256")
+                        != sha256_file(localization_gate_path)
+                        or [
+                            int(value)
+                            for value in step2_report["selected_region"]
+                        ]
+                        != region
+                        or step2_report.get(
+                            "utilization_input_manifest_sha256"
+                        )
+                        != sha256_file(utilization_input_manifest_path)
+                        or step2_report.get("measure_script_sha256")
+                        != measure_script_hash
+                        or step2_report.get("analysis_script_sha256")
+                        != analysis_script_hash
+                        or int(step2_report["qids"])
+                        != int(config["cohort"]["expected_qids"])
+                        or step2_report.get("cell_counts")
+                        != expected_cell_counts
+                        or step2_report.get("qid_audit_sha256")
+                        != sha256_file(step2_audit_path)
+                        or step2_report.get(
+                            "no_oracle_generation_judgment_or_transfer"
+                        )
+                        is not True
+                    ):
+                        raise PermissionError("Step 2 report lineage changed")
+                    step2_rows = read_jsonl(step2_audit_path)
+                    input_by_qid = {
+                        str(row["qid"]): row for row in utilization_inputs
+                    }
+                    if (
+                        len(step2_rows)
+                        != int(config["cohort"]["expected_qids"])
+                        or len({str(row["qid"]) for row in step2_rows})
+                        != len(step2_rows)
+                        or {str(row["qid"]) for row in step2_rows}
+                        != set(input_by_qid)
+                    ):
+                        raise PermissionError("Step 2 qid audit changed")
+                    replayed_max_norm_error = 0.0
+                    for row in step2_rows:
+                        source = input_by_qid[str(row["qid"])]
+                        if (
+                            row.get("cell") != source["cell"]
+                            or int(row["fold"]) != int(source["fold"])
+                        ):
+                            raise PermissionError(
+                                "Step 2 qid cell/fold assignment changed"
+                            )
+                        replayed_max_norm_error = max(
+                            replayed_max_norm_error,
+                            guard_validate_step2_row(row, region),
+                        )
+                    if not math.isclose(
+                        replayed_max_norm_error,
+                        float(step2_report["max_norm_error"]),
+                        abs_tol=1.0e-12,
+                    ):
+                        raise PermissionError("Step 2 norm audit changed")
+                    replayed_statistics = guard_step2_statistics(
+                        step2_rows, config
+                    )
+                    if replayed_statistics != step2_report["statistics"]:
+                        raise PermissionError(
+                            "Step 2 statistics failed independent replay"
+                        )
+
+                    utilization_manifest_paths = sorted(
+                        (utilization_dir / "shards").glob(
+                            "shard_*_of_*.manifest.json"
+                        )
+                    )
+                    if [
+                        sha256_file(path)
+                        for path in utilization_manifest_paths
+                    ] != list(step2_report["shard_manifest_sha256"]):
+                        raise PermissionError(
+                            "Step 2 shard manifest set changed"
+                        )
+                    shard_rows: list[dict[str, object]] = []
+                    for manifest_path in utilization_manifest_paths:
+                        shard_manifest = read_json(manifest_path)
+                        shard_progress_path = Path(
+                            str(shard_manifest["progress"])
+                        )
+                        if (
+                            shard_manifest.get("status") != "COMPLETE"
+                            or shard_manifest.get("config_sha256")
+                            != sha256_file(args.config)
+                            or shard_manifest.get("script_sha256")
+                            != measure_script_hash
+                            or shard_manifest.get("intervention_sha256")
+                            != intervention_hash
+                            or shard_manifest.get(
+                                "localization_gate_sha256"
+                            )
+                            != sha256_file(localization_gate_path)
+                            or shard_manifest.get(
+                                "utilization_input_manifest_sha256"
+                            )
+                            != sha256_file(utilization_input_manifest_path)
+                            or [
+                                int(value)
+                                for value in shard_manifest["selected_region"]
+                            ]
+                            != region
+                            or shard_manifest.get("progress_sha256")
+                            != sha256_file(shard_progress_path)
+                            or shard_manifest.get(
+                                "no_oracle_generation_judgment_or_transfer"
+                            )
+                            is not True
+                        ):
+                            raise PermissionError(
+                                "Step 2 shard lineage or boundary changed"
+                            )
+                        shard_rows.extend(read_jsonl(shard_progress_path))
+                    shard_by_qid = {
+                        str(row["qid"]): row for row in shard_rows
+                    }
+                    if (
+                        len(shard_rows) != len(shard_by_qid)
+                        or set(shard_by_qid) != set(input_by_qid)
+                        or step2_rows
+                        != [
+                            shard_by_qid[str(row["qid"])]
+                            for row in utilization_inputs
+                        ]
+                    ):
+                        raise PermissionError(
+                            "Step 2 audit differs from shard union"
+                        )
+
+                    all_pass = bool(step2_report["statistics"]["all_pass"])
+                    expected_pass = step2_status == "CYCLE12_STEP2_PASS"
+                    if (
+                        all_pass != expected_pass
+                        or bool(step2_gate["all_six_contrasts_pass"])
+                        != expected_pass
+                        or step2_report.get("next_stage")
+                        != ("STEP3_ORACLE" if expected_pass else None)
+                        or step2_gate.get("next_stage")
+                        != ("STEP3_ORACLE" if expected_pass else None)
+                        or step2_gate.get("primary_decision")
+                        != (
+                            "PENDING_STEP3"
+                            if expected_pass
+                            else "H16_CAUSAL_NO_GO_UTILIZATION"
+                        )
+                        or bool(step2_gate["evaluated"]) == expected_pass
+                    ):
+                        raise PermissionError("Step 2 decision rule changed")
+                    if not expected_pass:
+                        prohibited_downstream = {
+                            key: [str(path) for path in files_below(Path(config["paths"][key]))]
+                            for key in (
+                                "oracle",
+                                "generations",
+                                "judgments",
+                                "transfer",
+                            )
+                            if files_below(Path(config["paths"][key]))
+                        }
+                        if prohibited_downstream:
+                            raise PermissionError(
+                                "Failed Step 2 opened downstream artifacts: "
+                                f"{prohibited_downstream}"
+                            )
+                    details["step2_status"] = step2_status
+                    details["step2_all_six_contrasts_pass"] = expected_pass
+                    status = step2_status
         elif smoke is not None:
             details = {
                 "preparation_status": status,

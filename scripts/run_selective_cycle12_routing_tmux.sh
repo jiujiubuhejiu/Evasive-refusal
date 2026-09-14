@@ -30,8 +30,8 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-if [[ "$STAGE" != "step1" && "$STAGE" != "localization" ]] || [[ -z "$GPU_GROUPS" ]]; then
-  echo "usage: $0 --stage step1|localization --gpu-groups 'GPU0;GPU1;...' [--config PATH]" >&2
+if [[ "$STAGE" != "step1" && "$STAGE" != "localization" && "$STAGE" != "utilization" ]] || [[ -z "$GPU_GROUPS" ]]; then
+  echo "usage: $0 --stage step1|localization|utilization --gpu-groups 'GPU0;GPU1;...' [--config PATH]" >&2
   exit 2
 fi
 IFS=';' read -r -a GPU_LIST <<< "$GPU_GROUPS"
@@ -53,11 +53,16 @@ launch() {
     log="$ROOT/logs/cycle_12_routing_dual_view_v3_step1_shard_${shard}_of_${nshards}.log"
     runtime="$ROOT/outputs/selective_disengagement_cycle12_routing_dual_view_v3/runtime/step1_shard_${shard}_of_${nshards}.json"
     worker="scripts/extract_selective_cycle12_path_contributions.py"
-  else
+  elif [[ "$STAGE" == "localization" ]]; then
     session="c12_dv3_loc_${shard}_of_${nshards}"
     log="$ROOT/logs/cycle_12_routing_dual_view_v3_localization_shard_${shard}_of_${nshards}.log"
     runtime="$ROOT/outputs/selective_disengagement_cycle12_routing_dual_view_v3/runtime/localization_shard_${shard}_of_${nshards}.json"
     worker="scripts/localize_selective_cycle12_layers.py"
+  else
+    session="c12_dv3_u2_${shard}_of_${nshards}"
+    log="$ROOT/logs/cycle_12_routing_dual_view_v3_utilization_shard_${shard}_of_${nshards}.log"
+    runtime="$ROOT/outputs/selective_disengagement_cycle12_routing_dual_view_v3/runtime/utilization_shard_${shard}_of_${nshards}.json"
+    worker="scripts/measure_selective_cycle12_utilization.py"
   fi
   if tmux has-session -t "$session" 2>/dev/null; then
     echo "refusing duplicate live session: $session" >&2
