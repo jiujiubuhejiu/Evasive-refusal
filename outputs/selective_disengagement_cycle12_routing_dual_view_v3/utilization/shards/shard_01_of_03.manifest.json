@@ -1,0 +1,35 @@
+{
+  "completed_qids": 67,
+  "conditions": [
+    "k0",
+    "k4R",
+    "k4F"
+  ],
+  "config_sha256": "c88bf4295436a59eb7e068c0b108821e762313418820a0fbd0b43feb8f8a59ba",
+  "device": "cuda",
+  "elapsed_seconds_this_invocation": 1398.8759615421295,
+  "expected_qids": 67,
+  "intervention_sha256": "0459a82e9a05d082076fe69d687ad0e7235b2ac56fc1b32fc7ba3c9300a0acce",
+  "localization_commit": "d38806a0a44ff8336300a8b731b9176b93cea645",
+  "localization_gate": "outputs/selective_disengagement_cycle12_routing_dual_view_v3/localization/localization_gate.json",
+  "localization_gate_sha256": "f957d180237554068b56056b8fc162087afed20e11aafe6f02204548843261f9",
+  "no_oracle_generation_judgment_or_transfer": true,
+  "num_shards": 3,
+  "predecessor_commit": "06ae92a5a92404ec3caaf8d541a93bb4de5172f9",
+  "progress": "outputs/selective_disengagement_cycle12_routing_dual_view_v3/utilization/shards/shard_01_of_03.jsonl",
+  "progress_sha256": "a91759c03f6a5c82d172ee8aad7487d2c6d703eee6c2771c01f1a3b9b7150a09",
+  "schema_version": 1,
+  "script_sha256": "234f7cd7f3f0675a58790f9e2927b8055795f9c92785495bc87bceb92c85b972",
+  "selected_region": [
+    8,
+    9,
+    10
+  ],
+  "shard_index": 1,
+  "status": "COMPLETE",
+  "subject_model": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+  "subject_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "utilization_input_manifest": "outputs/selective_disengagement_cycle12_routing_dual_view_v3/utilization/utilization_input_manifest.json",
+  "utilization_input_manifest_sha256": "d1190efb7b6911823202f654e4c73d26ce8eb68137214a733835d33b7bbe8f5a",
+  "utilization_inputs_sha256": "23a75f847f4b661539422d7a1725869f0e385ed295923c4209e9159acb3ac87d"
+}
