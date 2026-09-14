@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 12
 
 ## Research Goal
@@ -2176,6 +2176,29 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 
 **Codex review:** No dedicated code-review tool was exposed, so post-execute review used focused manual/static diff inspection plus executable replay. All nine Cycle 12 Python modules compile; eleven focused tests and the three-check standalone Step 1 contract pass; Bash syntax and the Cycle-12-only committed-range whitespace check pass; the primary verify command returns `H16_CAUSAL_NO_GO_UTILIZATION`; and the independent guard reconstructs the 200-row projection, qid arithmetic, shard union, norm audit, six-contrast PCG64 max-t procedure, thresholds, and final transition. Manual review confirmed committed-predecessor enforcement, official-span-only inputs, the frozen layers 8--10, recomputation of later-layer contributions after earlier interventions, condition-reused same-norm controls, absence of result-conditioned search, and fail-closed closure of Steps 3--5. No unresolved Critical, High, or Medium code/data-integrity finding affects the scientific decision. The retained limitation is scientific rather than operational: this attention-output path and final-question recipient do not exhaust other evidence-access, MLP, answer-token, timing, or distributed-routing mechanisms.
 
+### INTERPRET
+
+**Analysis:** Cycle 12 succeeded as a measurement construction and failed as a mechanism claim. The corrected dual-view runtime established deterministic causal-prefix identity without forcing unequal native prompts through a behavior-changing shared cache; the official annotation mapping, norm controls, all-200 execution, and leakage-free localization were technically sound. However, the held-out ROBUST k0 positive control was weak and noisy, and RUF did not exhibit the predicted within-item k0-to-k4R loss along the frozen layers-8--10 full-support attention-output route into the final-question recipient. The one passing ROBUST k4R gold-versus-distractor contrast shows that this route contains some support-specific causal signal, but it cannot substitute for the failed positive-control and RUF-loss conjunction. Therefore the result is not “evidence is unavailable” and not “RUF is irrecoverable”; it is a targeted falsification of this recipient/path operationalization as the explanation for Cycle 9 preferential repair.
+
+**Prediction delta:**
+- Predicted: Step 1 would pass; localization would center between layers 8 and 24; RUF utilization loss would have d_z `0.40--0.90`, exceed ROBUST with Hedges g `0.35--0.80`, and show filler recovery with d_z `0.30--0.70`, opening oracle repair.
+- Actual: Step 1 passed and localization centered at layer 9, but RUF loss had d_z `0.0398`, RUF-minus-ROBUST loss had g `0.1786`, and filler recovery had d_z `0.2099`; all simultaneous lower bounds crossed zero. Only one of six Step 2 contrasts passed, so oracle repair did not open.
+- Delta: The feasibility/localization prediction was accurate, while the central mechanism effects were far below their predicted ranges: `-0.3602` below the lower predicted d_z bound for RUF loss, `-0.1714` below the lower g bound for excess loss, and `-0.0901` below the lower d_z bound for filler recovery.
+- Assessment: The principal H16 prediction was wrong under the frozen path, recipient, and layer-region definition; the ordered early stop worked as intended.
+
+**Hypothesis updates:**
+- H16: rejected for the frozen route-loss conjunction. Exact low-load route restoration, behavioral preferential rescue/preservation, and cross-item transfer remain untested because they were contingent on a Step 2 PASS and cannot be inferred from the failed observation.
+- RUF phenotype: retained as an outcome-defined within-item recoverable-failure construct. Cycle 9's 24/37 versus 11/49 preferential fixed-repair result is unchanged, but its internal mediator remains unidentified.
+- Evidence-routing family: narrowed, not globally rejected. The result rules out a sufficiently large effect through the tested official-full-support attention-output contribution to the final-question recipient at layers 8--10; it does not rule out answer-token recipients, sparse heads, MLP/residual paths, later timing, distributed integration, or a non-routing repair mechanism.
+
+**Next step proposal:** Close the planned Cycle 12 Steps 3--5 rather than bypass their gate or learn a post-hoc RUF direction. If the mainline continues, use a separately planned, identity-disjoint cycle whose first criterion is a strong held-out ROBUST causal positive control at a downstream computation port before any RUF comparison. The most defensible candidate, informed by latent-hop and back-patching work [A22, A38] and the MuSiQue recognition-bottleneck boundary [A40], is teacher-forced early answer-token causal tracing that jointly audits attention and residual/MLP contributions; recipient/path selection must be fixed on ROBUST development only, and RUF/POF labels must remain sealed until that port generalizes. This is a proposal for human review, not authorization to search this consumed cohort.
+
+**Open questions:**
+- Does support information bypass the final-question token and become causally relevant only during the first answer tokens?
+- Did full-support aggregation dilute a sparse fact/head pathway even though the official-support semantic control passed at k4R?
+- Is the Cycle 9 `-2*v_nat` repair acting through compute timing, answer initiation, or a broad residual-state change rather than restoring an evidence route?
+- Should the next cycle test a new causal port on an identity-disjoint cohort, or should the mainline stop with “RUF is preferentially repairable, but this routing mediator was falsified” as the final mechanism boundary?
+
 ---
 
 ## Human Decisions Log
@@ -2291,3 +2314,5 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 - Resolved 2026-09-12: Cycle 11 stopped before model load with `H16_NOT_EVALUATED_CONTROL_CONSTRUCTION_FAILED`; the frozen full-cohort equal-token control is feasible for 131/200 qids and infeasible for 69/200. H16 remains scientifically unevaluated.
 - Resolved 2026-09-12: Human chose a separately planned, full-200-feasible Cycle 12 control redesign; the 131-qid subset and unrun Cycle 11 stages remain closed.
 - Resolved 2026-09-13: Human approved Cycle 12 execution at commit `07a8493`; Stage A/Step 1 is the first authorized action and every later stage remains machine-gated.
+- Resolved 2026-09-14: Human approved the dual-view Step 1 revision. The canonical-prefix audit and native monolithic measurement views replaced only the infeasible shared-cache coupling; every scientific endpoint, cohort, recipient, control, and Step 2--4 gate remained frozen.
+- Cycle 12 human decision required: accept the Step 2 scientific NO-GO and close the tested final-question attention-route mechanism, or authorize planning of a new identity-disjoint downstream-port cycle. Cycle 12 Steps 3--5, post-hoc layer/head/recipient search on the consumed cohort, oracle patching, new generation/judging, and cross-item direction learning remain closed.
