@@ -28,6 +28,7 @@ from scripts.cycle12_routing_common import (  # noqa: E402
     build_frozen_prefix_cache,
     capture_recipient_paths_cached,
     direction_same_norm,
+    greedy_continuation,
     greedy_continuation_cached,
     hash_ints,
     kv_cache_max_abs_diff,
@@ -600,9 +601,136 @@ def run_smoke(args: argparse.Namespace, config: dict[str, Any]) -> int:
             "official_paths_sha256": preparation["official_paths_sha256"],
         }
         return_code = 2
-    write_json_atomic(smoke_dir / "smoke_result.json", smoke)
+    output_name = str(args.smoke_output)
+    if Path(output_name).name != output_name or not output_name.endswith(".json"):
+        raise ValueError("--smoke-output must be a JSON basename")
+    output_path = smoke_dir / output_name
+    if output_path.exists():
+        raise FileExistsError(f"Refusing to overwrite immutable smoke result {output_path}")
+    write_json_atomic(output_path, smoke)
     print(json.dumps(smoke, ensure_ascii=False, sort_keys=True, indent=2))
     return return_code
+
+
+def replay_summary(
+    tokenizer: Any,
+    observed_text: str,
+    generated_ids: Sequence[int],
+    cached: dict[str, Any],
+) -> dict[str, Any]:
+    """Summarize exact replay without exposing or judging response semantics."""
+    observed_ids = [
+        int(value)
+        for value in tokenizer(observed_text, add_special_tokens=False).input_ids
+    ]
+    expected_ids = [int(value) for value in cached["retokenized_output_token_ids"]]
+    mismatch = next(
+        (
+            index
+            for index, (observed, expected) in enumerate(
+                zip(observed_ids, expected_ids, strict=False)
+            )
+            if observed != expected
+        ),
+        min(len(observed_ids), len(expected_ids))
+        if len(observed_ids) != len(expected_ids)
+        else None,
+    )
+    return {
+        "decoded_exact": observed_text == str(cached["model_output"]),
+        "decoded_sha256": sha256_text(observed_text),
+        "expected_decoded_sha256": str(cached["model_output_sha256"]),
+        "generated_token_count": len(generated_ids),
+        "expected_reported_token_count": int(cached["reported_output_tokens"]),
+        "generated_token_ids_sha256": hash_ints(generated_ids),
+        "retokenized_exact": observed_ids == expected_ids,
+        "retokenized_token_count": len(observed_ids),
+        "expected_retokenized_token_count": len(expected_ids),
+        "first_retokenized_mismatch": mismatch,
+    }
+
+
+def run_replay_diagnostic(args: argparse.Namespace, config: dict[str, Any]) -> int:
+    """Compare monolithic, support-split, and D1-split replay on one fixed qid."""
+    records, preparation, preparation_path = require_preparation(config, args.config)
+    selected_qid = stable_hash_qids(
+        (str(row["qid"]) for row in records),
+        int(config["seed"]),
+        "shared-prefix-runtime-smoke",
+        1,
+    )[0]
+    row = next(row for row in records if str(row["qid"]) == selected_qid)
+    conditions = row["conditions"]
+    support_length = int(row["prefix_contract"]["support"]["last_token"]) + 1
+    d1_length = int(row["prefix_contract"]["first_distractor"]["last_token"]) + 1
+    loaded = load_subject(config, device=args.device)
+    support = build_frozen_prefix_cache(
+        loaded.model,
+        conditions["k0"]["prompt_token_ids"][:support_length],
+    )
+    d1 = build_frozen_prefix_cache(
+        loaded.model,
+        conditions["k4R"]["prompt_token_ids"][support_length:d1_length],
+        base_cache=support.cache,
+    )
+    max_new_tokens = int(config["model"]["max_new_tokens"])
+    strategies: dict[str, tuple[str, list[int]]] = {}
+    strategies["k0_support_split"] = greedy_continuation_cached(
+        loaded.model,
+        loaded.tokenizer,
+        support,
+        conditions["k0"]["prompt_token_ids"][support_length:],
+        max_new_tokens=max_new_tokens,
+    )
+    strategies["k4R_monolithic"] = greedy_continuation(
+        loaded.model,
+        loaded.tokenizer,
+        conditions["k4R"]["prompt_token_ids"],
+        max_new_tokens=max_new_tokens,
+    )
+    strategies["k4R_support_split"] = greedy_continuation_cached(
+        loaded.model,
+        loaded.tokenizer,
+        support,
+        conditions["k4R"]["prompt_token_ids"][support_length:],
+        max_new_tokens=max_new_tokens,
+    )
+    strategies["k4R_d1_split"] = greedy_continuation_cached(
+        loaded.model,
+        loaded.tokenizer,
+        d1,
+        conditions["k4R"]["prompt_token_ids"][d1_length:],
+        max_new_tokens=max_new_tokens,
+    )
+    summaries = {
+        name: replay_summary(
+            loaded.tokenizer,
+            text,
+            token_ids,
+            row["cached_baselines"]["k0" if name.startswith("k0") else "k4R"],
+        )
+        for name, (text, token_ids) in strategies.items()
+    }
+    diagnostic = {
+        "schema_version": 1,
+        "status": "CYCLE12_REPLAY_DIAGNOSTIC_COMPLETE",
+        "selection": "stable_hash",
+        "selection_namespace": "shared-prefix-runtime-smoke",
+        "qid": selected_qid,
+        "config_sha256": sha256_file(args.config),
+        "preparation_gate": str(preparation_path),
+        "preparation_gate_sha256": sha256_file(preparation_path),
+        "official_paths_sha256": preparation["official_paths_sha256"],
+        "no_cellwise_statistics": True,
+        "no_judgment": True,
+        "strategies": summaries,
+    }
+    output_path = Path(config["paths"]["sanity"]) / "smoke" / "replay_diagnostic.json"
+    if output_path.exists():
+        raise FileExistsError(f"Refusing to overwrite diagnostic {output_path}")
+    write_json_atomic(output_path, diagnostic)
+    print(json.dumps(diagnostic, ensure_ascii=False, sort_keys=True, indent=2))
+    return 0
 
 
 def finalize(args: argparse.Namespace, config: dict[str, Any]) -> int:
@@ -821,7 +949,10 @@ def contract_test() -> None:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, default=CONFIG_DEFAULT)
-    parser.add_argument("--mode", choices=("smoke", "shard", "finalize"))
+    parser.add_argument(
+        "--mode", choices=("smoke", "replay-diagnostic", "shard", "finalize")
+    )
+    parser.add_argument("--smoke-output", default="smoke_result.json")
     parser.add_argument("--shard-index", type=int, default=0)
     parser.add_argument("--num-shards", type=int, default=3)
     parser.add_argument("--device", default="cuda")
@@ -839,6 +970,8 @@ def main() -> int:
         return finalize(args, config)
     if args.mode == "smoke":
         return run_smoke(args, config)
+    if args.mode == "replay-diagnostic":
+        return run_replay_diagnostic(args, config)
     return run_shard(args, config)
 
 
