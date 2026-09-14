@@ -12,15 +12,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.cycle12_routing_common import (
     assert_prefix_identity,
+    build_frozen_prefix_cache,
     capture_recipient_paths,
+    capture_recipient_paths_cached,
     condition_record,
     construct_neutral_paragraphs,
     direction_same_norm,
+    greedy_continuation_cached,
+    kv_cache_max_abs_diff,
     load_config,
     mean_answer_log_likelihood,
     random_same_norm,
     source_head_z,
     project_head_z,
+    self_patch_max_logit_diff_cached,
     self_patch_max_logit_diff,
     source_contribution,
 )
@@ -97,6 +102,71 @@ class Cycle12RoutingTests(unittest.TestCase):
         self.assertEqual(tuple(captured["contributions"]["support"].shape), (2, 8))
         self.assertEqual(tuple(captured["states"]["support"].shape), (2, 2, 8))
         self.assertEqual(self_patch_max_logit_diff(model, [1, 2, 3, 4], 3), 0.0)
+
+        first = build_frozen_prefix_cache(
+            model, [1, 2], state_masks={"support": [0, 1]}
+        )
+        repeated = build_frozen_prefix_cache(
+            model, [1, 2], state_masks={"support": [0, 1]}
+        )
+        self.assertEqual(
+            kv_cache_max_abs_diff(first.cache, repeated.cache, prefix_length=2),
+            0.0,
+        )
+        self.assertTrue(torch.equal(first.states["support"], repeated.states["support"]))
+        d1 = build_frozen_prefix_cache(
+            model,
+            [3],
+            base_cache=first.cache,
+            state_masks={"d1": [2]},
+        )
+        self.assertEqual(
+            kv_cache_max_abs_diff(first.cache, d1.cache, prefix_length=2),
+            0.0,
+        )
+        branched = capture_recipient_paths_cached(
+            model,
+            d1,
+            [4],
+            3,
+            {"support": [0, 1], "d1": [2]},
+        )
+        self.assertEqual(tuple(branched["contributions"]["support"].shape), (2, 8))
+        self.assertEqual(branched["cache_immutability_error"], 0.0)
+        self.assertEqual(
+            self_patch_max_logit_diff_cached(model, d1, [4, 5, 6], 3),
+            0.0,
+        )
+
+        class TinyTokenizer:
+            bos_token_id = 1
+            pad_token_id = 0
+            eos_token_id = None
+            padding_side = "left"
+
+            @staticmethod
+            def decode(token_ids, skip_special_tokens=True):
+                return " ".join(str(token_id) for token_id in token_ids)
+
+        tiny_tokenizer = TinyTokenizer()
+        model.tokenizer = tiny_tokenizer
+        original = model.generate(
+            torch.tensor([[1, 2, 3, 4]]),
+            max_new_tokens=2,
+            stop_at_eos=False,
+            temperature=0.0,
+            top_p=1.0,
+            do_sample=False,
+            verbose=False,
+        )[0, 4:].tolist()
+        _, cached = greedy_continuation_cached(
+            model,
+            tiny_tokenizer,
+            first,
+            [3, 4],
+            max_new_tokens=2,
+        )
+        self.assertEqual(cached, original)
 
     def test_mean_answer_log_likelihood_indexes_prompt_boundary(self) -> None:
         logits = torch.zeros(1, 5, 7)

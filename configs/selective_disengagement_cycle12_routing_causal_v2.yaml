@@ -22,6 +22,17 @@ experiment:
   allow_itemwise_layer_search: false
   allow_direction_before_primary_go: false
 
+runtime_revision:
+  id: step1_shared_prefix_v2
+  mode: shared_prefix_kv_branching
+  authorization: human_chat_2026-09-13
+  predecessor_status: H16_NOT_EVALUATED_RUNTIME_NONREPRODUCIBLE
+  preserve_predecessor_artifacts: true
+  require_repeated_prefix_state_identity: true
+  require_cache_carrier_identity: true
+  require_frozen_cache_immutability: true
+  require_exact_cached_generation_replay: true
+
 cohort:
   expected_qids: 200
   expected_cells:
@@ -69,6 +80,15 @@ sources:
   cycle11_preparation_failures:
     path: outputs/selective_disengagement_cycle11_routing/data/preparation_failures.jsonl
     sha256: 33375bc6bd6c389a19fcef06a11661438d483071ec24058b8354ed08a6d32572
+  cycle12_initial_step1_gate:
+    path: outputs/selective_disengagement_cycle12_routing/sanity/step1_gate.json
+    sha256: 9b5f290666a8a915d14d9657b768e69c4bf3361754d5bee256746537a6a0c4e1
+  cycle12_initial_step1_report:
+    path: outputs/selective_disengagement_cycle12_routing/sanity/step1_report.json
+    sha256: 1c82058c10da0613ed74c11f10456869f9370f6fc9af012b59ea5c9083fef351
+  cycle12_initial_step1_qid_audit:
+    path: outputs/selective_disengagement_cycle12_routing/sanity/step1_qid_audit.jsonl
+    sha256: 557952bfebba3a01d1a79a3a9f5dfb7d116f7593ebed551a2008c3ed4fcdbd43
 
 model:
   subject_id: meta-llama/Meta-Llama-3.1-8B-Instruct
@@ -202,17 +222,17 @@ transfer:
   robust_mean_ll_loss_max: 0.05
 
 paths:
-  root: outputs/selective_disengagement_cycle12_routing
-  data: outputs/selective_disengagement_cycle12_routing/data
-  sanity: outputs/selective_disengagement_cycle12_routing/sanity
-  localization: outputs/selective_disengagement_cycle12_routing/localization
-  utilization: outputs/selective_disengagement_cycle12_routing/utilization
-  oracle: outputs/selective_disengagement_cycle12_routing/oracle
-  generations: outputs/selective_disengagement_cycle12_routing/generations
-  judgments: outputs/selective_disengagement_cycle12_routing/judgments
-  transfer: outputs/selective_disengagement_cycle12_routing/transfer
-  runtime: outputs/selective_disengagement_cycle12_routing/runtime
-  log_prefix: logs/cycle_12_routing
+  root: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2
+  data: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/data
+  sanity: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/sanity
+  localization: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/localization
+  utilization: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/utilization
+  oracle: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/oracle
+  generations: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/generations
+  judgments: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/judgments
+  transfer: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/transfer
+  runtime: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/runtime
+  log_prefix: logs/cycle_12_routing_shared_prefix_v2
 
 prohibited_roots:
   - outputs/selective_disengagement_cycle10_h14

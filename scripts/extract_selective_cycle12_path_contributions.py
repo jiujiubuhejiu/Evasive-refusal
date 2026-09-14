@@ -25,10 +25,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.cycle12_routing_common import (  # noqa: E402
     CONFIG_DEFAULT,
     Cycle12Error,
-    capture_recipient_paths,
+    build_frozen_prefix_cache,
+    capture_recipient_paths_cached,
     direction_same_norm,
-    greedy_continuation,
+    greedy_continuation_cached,
     hash_ints,
+    kv_cache_max_abs_diff,
     load_config,
     load_subject,
     random_same_norm,
@@ -36,7 +38,7 @@ from scripts.cycle12_routing_common import (  # noqa: E402
     read_jsonl,
     recover_jsonl,
     save_tensor_atomic,
-    self_patch_max_logit_diff,
+    self_patch_max_logit_diff_cached,
     sha256_bytes,
     sha256_file,
     sha256_text,
@@ -192,22 +194,6 @@ def validate_controls(
     }
 
 
-def capture_condition(
-    model: Any,
-    condition: dict[str, Any],
-    *,
-    source_masks: dict[str, Sequence[int]],
-    state_masks: dict[str, Sequence[int]],
-) -> dict[str, Any]:
-    return capture_recipient_paths(
-        model,
-        condition["prompt_token_ids"],
-        int(condition["recipient"]),
-        source_masks,
-        state_masks,
-    )
-
-
 def process_record(
     model: Any,
     tokenizer: Any,
@@ -217,13 +203,101 @@ def process_record(
 ) -> dict[str, Any]:
     qid = str(row["qid"])
     conditions = row["conditions"]
+    runtime = config.get("runtime_revision", {})
+    if runtime.get("mode") != "shared_prefix_kv_branching":
+        raise PermissionError("Cycle 12 retry requires shared-prefix KV branching")
+
+    support_length = int(row["prefix_contract"]["support"]["last_token"]) + 1
+    d1_length = int(row["prefix_contract"]["first_distractor"]["last_token"]) + 1
+    support_ids = conditions["k0"]["prompt_token_ids"][:support_length]
+    for condition_name in ("k4R", "k4F", "k1D"):
+        if conditions[condition_name]["prompt_token_ids"][:support_length] != support_ids:
+            raise Cycle12Error(
+                "H16_NOT_EVALUATED_RUNTIME_NONREPRODUCIBLE",
+                f"Shared support prefix changed for {qid}/{condition_name}",
+            )
+    d1_ids = conditions["k4R"]["prompt_token_ids"][:d1_length]
+    if conditions["k1D"]["prompt_token_ids"][:d1_length] != d1_ids:
+        raise Cycle12Error(
+            "H16_NOT_EVALUATED_RUNTIME_NONREPRODUCIBLE",
+            f"Shared D1 prefix changed for {qid}",
+        )
+
+    support_first = build_frozen_prefix_cache(
+        model,
+        support_ids,
+        state_masks={"support": conditions["k0"]["support_token_indices"]},
+    )
+    support_repeat = build_frozen_prefix_cache(
+        model,
+        support_ids,
+        state_masks={"support": conditions["k0"]["support_token_indices"]},
+    )
+    source_state_max = float(
+        (
+            support_first.states["support"].float()
+            - support_repeat.states["support"].float()
+        )
+        .abs()
+        .max()
+    )
+    support_cache_repeat_max = kv_cache_max_abs_diff(
+        support_first.cache,
+        support_repeat.cache,
+        prefix_length=support_length,
+    )
+
+    d1_extension = d1_ids[support_length:d1_length]
+    d1_first = build_frozen_prefix_cache(
+        model,
+        d1_extension,
+        base_cache=support_first.cache,
+        state_masks={"d1": conditions["k4R"]["first_distractor_token_indices"]},
+    )
+    d1_repeat = build_frozen_prefix_cache(
+        model,
+        d1_extension,
+        base_cache=support_repeat.cache,
+        state_masks={"d1": conditions["k4R"]["first_distractor_token_indices"]},
+    )
+    d1_state_max = float(
+        (
+            d1_first.states["d1"].float()
+            - d1_repeat.states["d1"].float()
+        )
+        .abs()
+        .max()
+    )
+    d1_cache_repeat_max = kv_cache_max_abs_diff(
+        d1_first.cache,
+        d1_repeat.cache,
+        prefix_length=d1_length,
+    )
+    carrier_reuse_max = max(
+        kv_cache_max_abs_diff(
+            support_first.cache,
+            d1_first.cache,
+            prefix_length=support_length,
+        ),
+        kv_cache_max_abs_diff(
+            support_repeat.cache,
+            d1_repeat.cache,
+            prefix_length=support_length,
+        ),
+    )
+
     replay: dict[str, dict[str, Any]] = {}
-    for condition_name in ("k0", "k4R"):
+    replay_specs = {
+        "k0": (support_first, support_length),
+        "k4R": (d1_first, d1_length),
+    }
+    for condition_name, (prefix, prefix_length) in replay_specs.items():
         condition = conditions[condition_name]
-        observed_text, generated_ids = greedy_continuation(
+        observed_text, generated_ids = greedy_continuation_cached(
             model,
             tokenizer,
-            condition["prompt_token_ids"],
+            prefix,
+            condition["prompt_token_ids"][prefix_length:],
             max_new_tokens=int(config["model"]["max_new_tokens"]),
         )
         cached = row["cached_baselines"][condition_name]
@@ -249,56 +323,37 @@ def process_record(
         }
 
     captures: dict[str, dict[str, Any]] = {}
-    captures["k0"] = capture_condition(
+    captures["k0"] = capture_recipient_paths_cached(
         model,
-        conditions["k0"],
-        source_masks={"support": conditions["k0"]["support_token_indices"]},
-        state_masks={"support": conditions["k0"]["support_token_indices"]},
+        support_first,
+        conditions["k0"]["prompt_token_ids"][support_length:],
+        int(conditions["k0"]["recipient"]),
+        {"support": conditions["k0"]["support_token_indices"]},
     )
-    captures["k4F"] = capture_condition(
+    captures["k4F"] = capture_recipient_paths_cached(
         model,
-        conditions["k4F"],
-        source_masks={"support": conditions["k4F"]["support_token_indices"]},
-        state_masks={"support": conditions["k4F"]["support_token_indices"]},
+        support_first,
+        conditions["k4F"]["prompt_token_ids"][support_length:],
+        int(conditions["k4F"]["recipient"]),
+        {"support": conditions["k4F"]["support_token_indices"]},
     )
-    captures["k1D"] = capture_condition(
+    captures["k1D"] = capture_recipient_paths_cached(
         model,
-        conditions["k1D"],
-        source_masks={"d1": conditions["k1D"]["distractor_token_indices"]},
-        state_masks={"d1": conditions["k1D"]["distractor_token_indices"]},
+        d1_first,
+        conditions["k1D"]["prompt_token_ids"][d1_length:],
+        int(conditions["k1D"]["recipient"]),
+        {"d1": conditions["k1D"]["distractor_token_indices"]},
     )
-    captures["k4R"] = capture_condition(
+    captures["k4R"] = capture_recipient_paths_cached(
         model,
-        conditions["k4R"],
-        source_masks={
+        d1_first,
+        conditions["k4R"]["prompt_token_ids"][d1_length:],
+        int(conditions["k4R"]["recipient"]),
+        {
             "support": conditions["k4R"]["support_token_indices"],
             "d4": conditions["k4R"]["distractor_token_indices"],
             "d1": conditions["k4R"]["first_distractor_token_indices"],
         },
-        state_masks={
-            "support": conditions["k4R"]["support_token_indices"],
-            "d1": conditions["k4R"]["first_distractor_token_indices"],
-        },
-    )
-
-    source_state_max = max(
-        float(
-            (
-                captures["k0"]["states"]["support"].float()
-                - captures[condition]["states"]["support"].float()
-            )
-            .abs()
-            .max()
-        )
-        for condition in ("k4R", "k4F")
-    )
-    d1_state_max = float(
-        (
-            captures["k1D"]["states"]["d1"].float()
-            - captures["k4R"]["states"]["d1"].float()
-        )
-        .abs()
-        .max()
     )
     contribution_map = {
         "k0_support": captures["k0"]["contributions"]["support"],
@@ -315,12 +370,15 @@ def process_record(
         )
     control_audit = validate_controls(config, qid, contribution_map)
 
-    answer_input = [
-        *conditions["k4R"]["prompt_token_ids"],
+    answer_suffix = [
+        *conditions["k4R"]["prompt_token_ids"][d1_length:],
         *conditions["k4R"]["answer_token_ids"],
     ]
-    self_patch_diff = self_patch_max_logit_diff(
-        model, answer_input, int(conditions["k4R"]["recipient"])
+    self_patch_diff = self_patch_max_logit_diff_cached(
+        model,
+        d1_first,
+        answer_suffix,
+        int(conditions["k4R"]["recipient"]),
     )
     if not torch.isfinite(torch.tensor(self_patch_diff)):
         raise Cycle12Error(
@@ -341,8 +399,16 @@ def process_record(
         "schema_version": 1,
         "qid": qid,
         "replay": replay,
+        "runtime_mode": str(runtime["mode"]),
         "source_state_max_abs": source_state_max,
         "d1_state_max_abs": d1_state_max,
+        "support_cache_repeat_max_abs": support_cache_repeat_max,
+        "d1_cache_repeat_max_abs": d1_cache_repeat_max,
+        "carrier_reuse_max_abs": carrier_reuse_max,
+        "cache_immutability_max_abs": max(
+            float(capture["cache_immutability_error"])
+            for capture in captures.values()
+        ),
         "self_patch_logit_max_abs": self_patch_diff,
         "linear_reconstruction_max_abs": max(
             float(capture["linear_reconstruction_error"].max())
@@ -406,6 +472,7 @@ def run_shard(args: argparse.Namespace, config: dict[str, Any]) -> int:
         "progress": str(progress_path),
         "no_cellwise_statistics": True,
         "no_new_judgment": True,
+        "runtime_mode": str(config["runtime_revision"]["mode"]),
     }
     write_json_atomic(
         manifest_path, {**manifest_base, "completed_qids": len(existing)}
@@ -485,6 +552,59 @@ def run_shard(args: argparse.Namespace, config: dict[str, Any]) -> int:
     return 0
 
 
+def run_smoke(args: argparse.Namespace, config: dict[str, Any]) -> int:
+    """Run one outcome-blind stable-hash qid through the complete retry runtime."""
+    records, preparation, preparation_path = require_preparation(config, args.config)
+    selected_qid = stable_hash_qids(
+        (str(row["qid"]) for row in records),
+        int(config["seed"]),
+        "shared-prefix-runtime-smoke",
+        1,
+    )[0]
+    row = next(row for row in records if str(row["qid"]) == selected_qid)
+    smoke_dir = Path(config["paths"]["sanity"]) / "smoke"
+    smoke_dir.mkdir(parents=True, exist_ok=True)
+    loaded = load_subject(config, device=args.device)
+    try:
+        result = process_record(
+            loaded.model,
+            loaded.tokenizer,
+            config,
+            row,
+            smoke_dir / f"{selected_qid}.pt",
+        )
+        smoke = {
+            "schema_version": 1,
+            "status": "CYCLE12_SHARED_PREFIX_SMOKE_PASS",
+            "selection": "stable_hash",
+            "selection_namespace": "shared-prefix-runtime-smoke",
+            "qid": selected_qid,
+            "config_sha256": sha256_file(args.config),
+            "preparation_gate": str(preparation_path),
+            "preparation_gate_sha256": sha256_file(preparation_path),
+            "official_paths_sha256": preparation["official_paths_sha256"],
+            "result": result,
+        }
+        return_code = 0
+    except Cycle12Error as exc:
+        smoke = {
+            "schema_version": 1,
+            "status": exc.decision,
+            "message": str(exc),
+            "selection": "stable_hash",
+            "selection_namespace": "shared-prefix-runtime-smoke",
+            "qid": selected_qid,
+            "config_sha256": sha256_file(args.config),
+            "preparation_gate": str(preparation_path),
+            "preparation_gate_sha256": sha256_file(preparation_path),
+            "official_paths_sha256": preparation["official_paths_sha256"],
+        }
+        return_code = 2
+    write_json_atomic(smoke_dir / "smoke_result.json", smoke)
+    print(json.dumps(smoke, ensure_ascii=False, sort_keys=True, indent=2))
+    return return_code
+
+
 def finalize(args: argparse.Namespace, config: dict[str, Any]) -> int:
     records, preparation, preparation_path = require_preparation(config, args.config)
     sanity_dir = Path(config["paths"]["sanity"])
@@ -501,13 +621,51 @@ def finalize(args: argparse.Namespace, config: dict[str, Any]) -> int:
         manifests.append(manifest)
         status = str(manifest.get("status"))
         if status.startswith("H16_NOT_EVALUATED"):
+            if progress_path.is_file():
+                rows.extend(recover_jsonl(progress_path))
+            rows_path = sanity_dir / "step1_qid_audit.jsonl"
+            report_path = sanity_dir / "step1_report.json"
+            write_jsonl_atomic(rows_path, rows)
+            report = {
+                "schema_version": 1,
+                "status": status,
+                "message": manifest.get("message"),
+                "failed_qid": manifest.get("failed_qid"),
+                "completed_qids": len(rows),
+                "config_sha256": sha256_file(args.config),
+                "preparation_gate": str(preparation_path),
+                "preparation_gate_sha256": sha256_file(preparation_path),
+                "official_paths_sha256": preparation["official_paths_sha256"],
+                "maxima": {},
+                "failed_checks": ["shard_runtime"],
+                "qid_audit": str(rows_path),
+                "qid_audit_sha256": sha256_file(rows_path),
+                "shard_manifest_sha256": [
+                    sha256_file(
+                        sanity_dir
+                        / "shards"
+                        / f"shard_{seen_shard:02d}_of_{args.num_shards:02d}.manifest.json"
+                    )
+                    for seen_shard in range(args.num_shards)
+                ],
+                "no_cellwise_statistics": True,
+                "no_new_generation_artifact": True,
+                "no_judgment": True,
+                "runtime_mode": str(config["runtime_revision"]["mode"]),
+            }
+            write_json_atomic(report_path, report)
             gate = {
                 "schema_version": 1,
                 "status": status,
                 "message": manifest.get("message"),
                 "failed_qid": manifest.get("failed_qid"),
                 "config_sha256": sha256_file(args.config),
+                "step1_report": str(report_path),
+                "step1_report_sha256": sha256_file(report_path),
+                "qid_audit_sha256": sha256_file(rows_path),
+                "completed_qids": len(rows),
                 "next_stage": None,
+                "runtime_mode": str(config["runtime_revision"]["mode"]),
             }
             write_json_atomic(sanity_dir / "step1_gate.json", gate)
             print(json.dumps(gate, sort_keys=True))
@@ -536,6 +694,18 @@ def finalize(args: argparse.Namespace, config: dict[str, Any]) -> int:
     maxima = {
         "source_state_max_abs": max(float(row["source_state_max_abs"]) for row in ordered),
         "d1_state_max_abs": max(float(row["d1_state_max_abs"]) for row in ordered),
+        "support_cache_repeat_max_abs": max(
+            float(row["support_cache_repeat_max_abs"]) for row in ordered
+        ),
+        "d1_cache_repeat_max_abs": max(
+            float(row["d1_cache_repeat_max_abs"]) for row in ordered
+        ),
+        "carrier_reuse_max_abs": max(
+            float(row["carrier_reuse_max_abs"]) for row in ordered
+        ),
+        "cache_immutability_max_abs": max(
+            float(row["cache_immutability_max_abs"]) for row in ordered
+        ),
         "self_patch_logit_max_abs": max(
             float(row["self_patch_logit_max_abs"]) for row in ordered
         ),
@@ -561,6 +731,14 @@ def finalize(args: argparse.Namespace, config: dict[str, Any]) -> int:
         failures.append("support_source_state")
     if maxima["d1_state_max_abs"] > float(tolerances["source_state_max_abs"]):
         failures.append("d1_source_state")
+    for name in (
+        "support_cache_repeat_max_abs",
+        "d1_cache_repeat_max_abs",
+        "carrier_reuse_max_abs",
+        "cache_immutability_max_abs",
+    ):
+        if maxima[name] > float(tolerances["source_state_max_abs"]):
+            failures.append(name.removesuffix("_max_abs"))
     if maxima["self_patch_logit_max_abs"] > float(
         tolerances["self_patch_logit_max_abs"]
     ):
@@ -611,6 +789,7 @@ def finalize(args: argparse.Namespace, config: dict[str, Any]) -> int:
         "no_cellwise_statistics": True,
         "no_new_generation_artifact": True,
         "no_judgment": True,
+        "runtime_mode": str(config["runtime_revision"]["mode"]),
     }
     write_json_atomic(report_path, report)
     gate = {
@@ -622,6 +801,7 @@ def finalize(args: argparse.Namespace, config: dict[str, Any]) -> int:
         "qid_audit_sha256": sha256_file(rows_path),
         "completed_qids": len(ordered),
         "next_stage": "LAYER_LOCALIZATION" if not failures else None,
+        "runtime_mode": str(config["runtime_revision"]["mode"]),
     }
     write_json_atomic(sanity_dir / "step1_gate.json", gate)
     print(json.dumps(gate, ensure_ascii=False, sort_keys=True, indent=2))
@@ -641,7 +821,7 @@ def contract_test() -> None:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, default=CONFIG_DEFAULT)
-    parser.add_argument("--mode", choices=("shard", "finalize"))
+    parser.add_argument("--mode", choices=("smoke", "shard", "finalize"))
     parser.add_argument("--shard-index", type=int, default=0)
     parser.add_argument("--num-shards", type=int, default=3)
     parser.add_argument("--device", default="cuda")
@@ -657,6 +837,8 @@ def main() -> int:
     config = load_config(args.config)
     if args.mode == "finalize":
         return finalize(args, config)
+    if args.mode == "smoke":
+        return run_smoke(args, config)
     return run_shard(args, config)
 
 

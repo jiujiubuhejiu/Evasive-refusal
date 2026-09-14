@@ -54,6 +54,15 @@ class LoadedSubject:
     device: str
 
 
+@dataclass(frozen=True)
+class FrozenPrefixCache:
+    """A frozen TransformerLens KV cache and states from one causal prefix."""
+
+    cache: Any
+    length: int
+    states: dict[str, torch.Tensor]
+
+
 def canonical_json(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
@@ -188,6 +197,20 @@ def load_config(path: Path = CONFIG_DEFAULT) -> dict[str, Any]:
         raise PermissionError("Cycle 12 subject-model fallback is prohibited")
     if tuple(config["conditions"]["names"]) != CONDITIONS:
         raise ValueError("Cycle 12 condition order differs from the frozen PLAN")
+    runtime = config.get("runtime_revision", {})
+    if runtime.get("mode") != "shared_prefix_kv_branching":
+        raise PermissionError("Cycle 12 runtime revision is not shared-prefix branching")
+    if not all(
+        bool(runtime.get(key))
+        for key in (
+            "preserve_predecessor_artifacts",
+            "require_repeated_prefix_state_identity",
+            "require_cache_carrier_identity",
+            "require_frozen_cache_immutability",
+            "require_exact_cached_generation_replay",
+        )
+    ):
+        raise PermissionError("Cycle 12 shared-prefix runtime contract is incomplete")
     return config
 
 
@@ -751,6 +774,338 @@ def self_patch_max_logit_diff(
         difference = float((baseline - patched).abs().max().detach().cpu())
     del baseline, patched
     return difference
+
+
+def kv_cache_length(cache: Any) -> int:
+    """Validate a TransformerLens cache and return its shared token length."""
+    lengths = {
+        int(entry.past_keys.shape[1])
+        for entry in cache.entries
+    } | {
+        int(entry.past_values.shape[1])
+        for entry in cache.entries
+    }
+    lengths.add(int(cache.previous_attention_mask.shape[1]))
+    if len(lengths) != 1:
+        raise ValueError(f"Inconsistent KV-cache lengths: {sorted(lengths)}")
+    return lengths.pop()
+
+
+def clone_kv_cache(cache: Any, *, frozen: bool) -> Any:
+    """Clone a TransformerLens cache without sharing mutable tensor storage."""
+    from transformer_lens.past_key_value_caching import (
+        HookedTransformerKeyValueCache,
+        HookedTransformerKeyValueCacheEntry,
+    )
+
+    entries = [
+        HookedTransformerKeyValueCacheEntry(
+            past_keys=entry.past_keys.clone(),
+            past_values=entry.past_values.clone(),
+            frozen=bool(frozen),
+        )
+        for entry in cache.entries
+    ]
+    cloned = HookedTransformerKeyValueCache(
+        entries=entries,
+        previous_attention_mask=cache.previous_attention_mask.clone(),
+        frozen=bool(frozen),
+    )
+    if kv_cache_length(cloned) != kv_cache_length(cache):
+        raise AssertionError("Cloned KV cache changed length")
+    return cloned
+
+
+def kv_cache_max_abs_diff(left: Any, right: Any, *, prefix_length: int) -> float:
+    """Return the largest float32 difference within a common cache prefix."""
+    if len(left.entries) != len(right.entries):
+        raise ValueError("KV caches have different layer counts")
+    if prefix_length < 0:
+        raise ValueError("prefix_length must be nonnegative")
+    maximum = 0.0
+    for left_entry, right_entry in zip(left.entries, right.entries, strict=True):
+        for left_tensor, right_tensor in (
+            (left_entry.past_keys, right_entry.past_keys),
+            (left_entry.past_values, right_entry.past_values),
+        ):
+            if min(int(left_tensor.shape[1]), int(right_tensor.shape[1])) < prefix_length:
+                raise ValueError("KV cache is shorter than the requested prefix")
+            difference = (
+                left_tensor[:, :prefix_length].float()
+                - right_tensor[:, :prefix_length].float()
+            )
+            maximum = max(maximum, float(difference.abs().max().detach().cpu()))
+    mask_difference = (
+        left.previous_attention_mask[:, :prefix_length].float()
+        - right.previous_attention_mask[:, :prefix_length].float()
+    )
+    return max(maximum, float(mask_difference.abs().max().detach().cpu()))
+
+
+def build_frozen_prefix_cache(
+    model: Any,
+    token_ids: Sequence[int],
+    *,
+    base_cache: Any | None = None,
+    state_masks: dict[str, Sequence[int]] | None = None,
+) -> FrozenPrefixCache:
+    """Evaluate one prefix extension once, then freeze its exact K/V carrier."""
+    from transformer_lens.past_key_value_caching import HookedTransformerKeyValueCache
+
+    if not token_ids:
+        raise ValueError("A prefix extension must contain at least one token")
+    device = next(model.parameters()).device
+    if base_cache is None:
+        cache = HookedTransformerKeyValueCache.init_cache(
+            model.cfg, device, batch_size=1
+        )
+    else:
+        cache = clone_kv_cache(base_cache, frozen=False)
+    offset = kv_cache_length(cache)
+    stop = offset + len(token_ids)
+    states: dict[str, list[torch.Tensor]] = {
+        name: [torch.empty(0)] * int(model.cfg.n_layers)
+        for name in (state_masks or {})
+    }
+    hooks: list[tuple[str, Any]] = []
+    for name, indices in (state_masks or {}).items():
+        if not indices or min(indices) < offset or max(indices) >= stop:
+            raise ValueError(f"State mask {name} lies outside the prefix extension")
+        local_indices = tuple(int(index) - offset for index in indices)
+        for layer in range(int(model.cfg.n_layers)):
+            def capture_state(
+                residual: torch.Tensor,
+                hook: Any,
+                layer: int = layer,
+                name: str = name,
+                indices: Sequence[int] = local_indices,
+            ) -> torch.Tensor:
+                states[name][layer] = residual[0, list(indices)].detach().cpu()
+                return residual
+
+            hooks.append((f"blocks.{layer}.hook_resid_post", capture_state))
+
+    tokens = torch.tensor(token_ids, dtype=torch.long, device=device).unsqueeze(0)
+    with torch.no_grad():
+        model.run_with_hooks(
+            tokens,
+            return_type=None,
+            past_kv_cache=cache,
+            fwd_hooks=hooks,
+        )
+    if kv_cache_length(cache) != stop:
+        raise RuntimeError("Prefix evaluation produced the wrong KV-cache length")
+    cache.freeze()
+    stacked_states = {
+        name: torch.stack(layer_states, dim=0)
+        for name, layer_states in states.items()
+    }
+    return FrozenPrefixCache(cache=cache, length=stop, states=stacked_states)
+
+
+def capture_recipient_paths_cached(
+    model: Any,
+    prefix: FrozenPrefixCache,
+    suffix_token_ids: Sequence[int],
+    recipient: int,
+    source_masks: dict[str, Sequence[int]],
+) -> dict[str, Any]:
+    """Capture source paths while reusing an immutable causal-prefix carrier."""
+    if not suffix_token_ids:
+        raise ValueError("A cached branch must contain a nonempty suffix")
+    if kv_cache_length(prefix.cache) != prefix.length or not prefix.cache.frozen:
+        raise ValueError("Branch prefix cache is not frozen at its declared length")
+    local_recipient = int(recipient) - int(prefix.length)
+    if local_recipient < 0 or local_recipient >= len(suffix_token_ids):
+        raise ValueError("Recipient does not lie inside the cached branch suffix")
+    for name, indices in source_masks.items():
+        if not indices or min(indices) < 0 or max(indices) > recipient:
+            raise ValueError(f"Invalid causal source mask {name}")
+
+    device = next(model.parameters()).device
+    tokens = torch.tensor(
+        suffix_token_ids, dtype=torch.long, device=device
+    ).unsqueeze(0)
+    n_layers = int(model.cfg.n_layers)
+    d_model = int(model.cfg.d_model)
+    contributions = {
+        name: torch.empty((n_layers, d_model), dtype=torch.float32)
+        for name in source_masks
+    }
+    linear_reconstruction = torch.empty(n_layers, dtype=torch.float64)
+    native_output_reconstruction = torch.empty(n_layers, dtype=torch.float64)
+    scratch: dict[int, dict[str, torch.Tensor]] = {layer: {} for layer in range(n_layers)}
+    cache_before = clone_kv_cache(prefix.cache, frozen=True)
+    hooks: list[tuple[str, Any]] = []
+
+    for layer in range(n_layers):
+        def capture_v(value: torch.Tensor, hook: Any, layer: int = layer) -> torch.Tensor:
+            scratch[layer]["v"] = value[0].detach()
+            return value
+
+        def capture_pattern(
+            pattern: torch.Tensor, hook: Any, layer: int = layer
+        ) -> torch.Tensor:
+            scratch[layer]["pattern"] = pattern[
+                0, :, local_recipient, : recipient + 1
+            ].detach()
+            return pattern
+
+        def capture_z(value: torch.Tensor, hook: Any, layer: int = layer) -> torch.Tensor:
+            scratch[layer]["z"] = value[0, local_recipient].detach()
+            return value
+
+        def capture_attn_out(
+            attn_out: torch.Tensor, hook: Any, layer: int = layer
+        ) -> torch.Tensor:
+            cache = scratch[layer]
+            if set(cache) != {"v", "pattern", "z"}:
+                raise RuntimeError(
+                    f"Incomplete cached attention scratch at layer {layer}: {set(cache)}"
+                )
+            value = torch.cat(
+                [prefix.cache[layer].past_values[0], cache["v"]], dim=0
+            )
+            pattern_row = cache["pattern"]
+            w_o_native = model.blocks[layer].attn.W_O
+            w_o = w_o_native.float()
+            for name, indices in source_masks.items():
+                contributions[name][layer] = (
+                    project_head_z(source_head_z(pattern_row, value, indices), w_o)
+                    .detach()
+                    .cpu()
+                )
+
+            even = list(range(0, recipient + 1, 2))
+            odd = list(range(1, recipient + 1, 2))
+            all_z = source_head_z(pattern_row, value, list(range(recipient + 1)))
+            split_z = source_head_z(pattern_row, value, even)
+            if odd:
+                split_z = split_z + source_head_z(pattern_row, value, odd)
+            linear_reconstruction[layer] = float(
+                (
+                    project_head_z(all_z, w_o)
+                    - project_head_z(split_z, w_o)
+                )
+                .abs()
+                .max()
+                .detach()
+                .cpu()
+            )
+
+            native_w = w_o_native.permute(2, 0, 1).reshape(d_model, -1)
+            native = F.linear(
+                cache["z"].reshape(1, -1),
+                native_w,
+                model.blocks[layer].attn.b_O,
+            )[0]
+            native_output_reconstruction[layer] = float(
+                (native - attn_out[0, local_recipient]).abs().max().detach().cpu()
+            )
+            cache.clear()
+            return attn_out
+
+        hooks.extend(
+            [
+                (f"blocks.{layer}.attn.hook_v", capture_v),
+                (f"blocks.{layer}.attn.hook_pattern", capture_pattern),
+                (f"blocks.{layer}.attn.hook_z", capture_z),
+                (f"blocks.{layer}.hook_attn_out", capture_attn_out),
+            ]
+        )
+
+    with torch.no_grad():
+        model.run_with_hooks(
+            tokens,
+            return_type=None,
+            past_kv_cache=prefix.cache,
+            fwd_hooks=hooks,
+        )
+    if any(scratch[layer] for layer in range(n_layers)):
+        raise RuntimeError("Cached attention capture scratch was not cleared")
+    immutability_error = kv_cache_max_abs_diff(
+        cache_before, prefix.cache, prefix_length=prefix.length
+    )
+    return {
+        "contributions": contributions,
+        "linear_reconstruction_error": linear_reconstruction,
+        "native_output_reconstruction_error": native_output_reconstruction,
+        "cache_immutability_error": immutability_error,
+    }
+
+
+def self_patch_max_logit_diff_cached(
+    model: Any,
+    prefix: FrozenPrefixCache,
+    suffix_token_ids: Sequence[int],
+    recipient: int,
+) -> float:
+    """Compare cached-branch logits under an exact all-layer zero patch."""
+    local_recipient = int(recipient) - int(prefix.length)
+    if local_recipient < 0 or local_recipient >= len(suffix_token_ids):
+        raise ValueError("Recipient does not lie inside the cached branch suffix")
+    device = next(model.parameters()).device
+    tokens = torch.tensor(
+        suffix_token_ids, dtype=torch.long, device=device
+    ).unsqueeze(0)
+    hooks: list[tuple[str, Any]] = []
+    for layer in range(int(model.cfg.n_layers)):
+        def zero_patch(
+            attn_out: torch.Tensor,
+            hook: Any,
+            recipient: int = local_recipient,
+        ) -> torch.Tensor:
+            attn_out[:, recipient, :] = attn_out[:, recipient, :] + torch.zeros_like(
+                attn_out[:, recipient, :]
+            )
+            return attn_out
+
+        hooks.append((f"blocks.{layer}.hook_attn_out", zero_patch))
+    with torch.no_grad():
+        baseline = model(
+            tokens, return_type="logits", past_kv_cache=prefix.cache
+        )
+        patched = model.run_with_hooks(
+            tokens,
+            return_type="logits",
+            past_kv_cache=prefix.cache,
+            fwd_hooks=hooks,
+        )
+    difference = float((baseline - patched).abs().max().detach().cpu())
+    del baseline, patched
+    return difference
+
+
+def greedy_continuation_cached(
+    model: Any,
+    tokenizer: Any,
+    prefix: FrozenPrefixCache,
+    suffix_token_ids: Sequence[int],
+    *,
+    max_new_tokens: int,
+) -> tuple[str, list[int]]:
+    """Greedy decode from a cloned shared-prefix cache without recomputing it."""
+    if not suffix_token_ids:
+        raise ValueError("A cached generation branch needs a nonempty suffix")
+    cache = clone_kv_cache(prefix.cache, frozen=False)
+    device = next(model.parameters()).device
+    tokens = torch.tensor(
+        suffix_token_ids, dtype=torch.long, device=device
+    ).unsqueeze(0)
+    generated: list[int] = []
+    eos_token_id = tokenizer.eos_token_id
+    with torch.no_grad():
+        logits = model(tokens, return_type="logits", past_kv_cache=cache)
+        for _ in range(int(max_new_tokens)):
+            token_id = int(logits[0, -1].argmax().detach().cpu())
+            generated.append(token_id)
+            if eos_token_id is not None and token_id == int(eos_token_id):
+                break
+            next_token = torch.tensor([[token_id]], dtype=torch.long, device=device)
+            logits = model(
+                next_token, return_type="logits", past_kv_cache=cache
+            )
+    return tokenizer.decode(generated, skip_special_tokens=True), generated
 
 
 def greedy_continuation(

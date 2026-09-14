@@ -44,9 +44,9 @@ launch() {
   local shard="$1"
   local gpu="$2"
   local nshards="${#GPU_LIST[@]}"
-  local session="c12_s1_${shard}_of_${nshards}"
-  local log="$ROOT/logs/cycle_12_routing_step1_shard_${shard}_of_${nshards}.log"
-  local runtime="$ROOT/outputs/selective_disengagement_cycle12_routing/runtime/step1_shard_${shard}_of_${nshards}.json"
+  local session="c12_sp2_s1_${shard}_of_${nshards}"
+  local log="$ROOT/logs/cycle_12_routing_shared_prefix_v2_step1_shard_${shard}_of_${nshards}.log"
+  local runtime="$ROOT/outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/runtime/step1_shard_${shard}_of_${nshards}.json"
   if tmux has-session -t "$session" 2>/dev/null; then
     echo "refusing duplicate live session: $session" >&2
     return 1

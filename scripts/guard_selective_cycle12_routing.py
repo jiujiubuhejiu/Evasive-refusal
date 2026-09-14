@@ -86,6 +86,23 @@ def main() -> int:
     assert int(config["behavior"]["robust_loss_max_count"]) == 4
     assert config["behavior"]["judge"]["manual_fallback"] is False
     assert config["transfer"]["enabled_only_after"] == "H16_ROUTING_CAUSAL_GO_V2"
+    runtime = config["runtime_revision"]
+    assert runtime["mode"] == "shared_prefix_kv_branching"
+    assert runtime["predecessor_status"] == "H16_NOT_EVALUATED_RUNTIME_NONREPRODUCIBLE"
+    assert runtime["preserve_predecessor_artifacts"] is True
+    assert runtime["require_repeated_prefix_state_identity"] is True
+    assert runtime["require_cache_carrier_identity"] is True
+    assert runtime["require_frozen_cache_immutability"] is True
+    assert runtime["require_exact_cached_generation_replay"] is True
+    predecessor_gate = read_json(sources["cycle12_initial_step1_gate"])
+    predecessor_report = read_json(sources["cycle12_initial_step1_report"])
+    predecessor_audit = read_jsonl(sources["cycle12_initial_step1_qid_audit"])
+    if predecessor_gate.get("status") != runtime["predecessor_status"]:
+        raise PermissionError("Shared-prefix retry predecessor gate changed")
+    if predecessor_report.get("status") != runtime["predecessor_status"]:
+        raise PermissionError("Shared-prefix retry predecessor report changed")
+    if len(predecessor_audit) != int(config["cohort"]["expected_qids"]):
+        raise PermissionError("Shared-prefix retry predecessor audit is incomplete")
 
     data_dir = Path(config["paths"]["data"])
     gate_path = data_dir / "preparation_gate.json"
@@ -202,10 +219,14 @@ def main() -> int:
             audit = read_jsonl(audit_path)
             prepared_qids = {str(row["qid"]) for row in records}
             audited_qids = {str(row["qid"]) for row in audit}
-            if len(audit) != len(audited_qids) or audited_qids != prepared_qids:
-                raise ValueError("Step 1 audit does not equal the frozen cohort")
-            if int(report["completed_qids"]) != len(records):
-                raise ValueError("Step 1 report has incomplete qid coverage")
+            if len(audit) != len(audited_qids):
+                raise ValueError("Step 1 audit contains duplicate qids")
+            if not audited_qids.issubset(prepared_qids):
+                raise ValueError("Step 1 audit contains qids outside the frozen cohort")
+            if int(report["completed_qids"]) != len(audit):
+                raise ValueError("Step 1 report/audit completion mismatch")
+            if step1_status == "CYCLE12_STEP1_PASS" and audited_qids != prepared_qids:
+                raise ValueError("Passing Step 1 audit does not equal the frozen cohort")
 
             manifest_paths = sorted(
                 (Path(config["paths"]["sanity"]) / "shards").glob(
@@ -221,8 +242,12 @@ def main() -> int:
             common_hash = sha256_file(Path("scripts/cycle12_routing_common.py"))
             for shard_manifest_path in manifest_paths:
                 shard_manifest = read_json(shard_manifest_path)
-                if shard_manifest.get("status") != "COMPLETE":
-                    raise ValueError("Step 1 includes an incomplete shard")
+                shard_status = str(shard_manifest.get("status"))
+                allowed_shard_statuses = {"COMPLETE"}
+                if step1_status.startswith("H16_NOT_EVALUATED"):
+                    allowed_shard_statuses.add(step1_status)
+                if shard_status not in allowed_shard_statuses:
+                    raise ValueError("Step 1 includes an unauthenticated shard status")
                 if shard_manifest.get("script_sha256") != extraction_hash:
                     raise PermissionError("Step 1 extraction script changed")
                 if shard_manifest.get("common_sha256") != common_hash:
