@@ -1,6 +1,6 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
+## Status: EXECUTING
 ## Phase: EXECUTE
 ## Cycle: 12
 
@@ -2147,6 +2147,8 @@ Compare against exactly 20 same-norm layerwise PCG64 random bundles per fold wit
 
 **Proposed dual-view Step 1 execution revision (approval required):** Preserve both failed roots and replace only the infeasible shared-cache coupling with two explicitly separated runtime views in a new `outputs/selective_disengagement_cycle12_routing_dual_view_v3/**` namespace. The *canonical-prefix audit view* evaluates the exact official support prefix twice at one fixed shape, extends the exact D1 prefix twice at one fixed shape, and retains the same `1e-5` state/cache repeat and immutability gates plus all symbolic token/position/mask/span hashes; it operationalizes deterministic causal-prefix identity but is not used as the behavioral branch. The *native-path measurement view* runs k0, k4R, k4F, and k1D as unsegmented monolithic prompts, requires exact frozen k0/k4R generation replay, and performs recipient-path reconstruction, zero self-patching, same-norm control construction, and later utilization/oracle measurements on the actual baseline-compatible computation. It will continue to report native cross-condition source-state differences as a non-gating numerical diagnostic, not silently discard them. A new stable-hash one-qid smoke must pass both views before any 200-qid shard starts. All qids, cells, folds, prompt tokens, official spans, final-question recipient, model/dtype, controls, reconstruction/self-patch thresholds, Step 2--4 statistics, outcome gates, and interpretation boundaries remain frozen. This revision changes one Step 1 conjunct—from numerically comparing native full-prompt source residuals across unequal sequence shapes to checking deterministic same-shape canonical-prefix repeats—so execution must remain stopped until the human explicitly approves or rejects it.
 
+> **Human approval of dual-view Step 1 revision (2026-09-14):** APPROVED in chat with the exact instruction “批准 dual-view Step 1 修订.” Cycle 12 returns to `EXECUTING`. This authorizes implementation, one stable-hash real-model smoke, and—only after that smoke passes—an isolated all-200 dual-view Step 1 run. It does not authorize changing any scientific condition, endpoint, cohort, fold, source span, recipient, control, threshold, Step 2--4 test, or interpretation boundary, and it does not itself open localization or a cell-wise statistic.
+
 ---
 
 ## Human Decisions Log
@@ -2212,6 +2214,7 @@ Compare against exactly 20 same-norm layerwise PCG64 random bundles per fold wit
 - 2026-09-12: Cycle 11 reached its preregistered full-cohort Stage A stop because 69/200 qids cannot supply a without-replacement official-distractor mask equal in token count to the complete support mask. The machine decision is `H16_NOT_EVALUATED_CONTROL_CONSTRUCTION_FAILED`; Steps 1--5 remained unopened, and interpretation awaits a human choice between a separately planned control redesign and closing this branch.
 - 2026-09-12: Human accepted the Cycle 11 non-evaluated interpretation and authorized entry into Cycle 12 PLAN. The revised plan preserves all 200 qids and replaces only raw-token matching with recipient-space same-norm controls; Cycle 12 execution remains separately gated.
 - 2026-09-13: Human explicitly approved exact Cycle 12 PLAN commit `07a8493`. Manual execution may proceed through the ordered machine gates; Step 5 remains conditional on a committed `H16_ROUTING_CAUSAL_GO_V2`, and no frozen design field may change.
+- 2026-09-14: Human explicitly approved the Cycle 12 dual-view Step 1 execution revision after the shared-carrier smoke proved incompatible with exact native k4R replay. Canonical same-shape prefix determinism and native monolithic behavioral/path measurement may now be implemented in an isolated v3 root; the full 200-qid run remains gated by a passing one-qid smoke.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
