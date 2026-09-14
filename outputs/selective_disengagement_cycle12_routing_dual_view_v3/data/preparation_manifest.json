@@ -1,0 +1,124 @@
+{
+  "bridge_targets_eligible": 224,
+  "bridge_targets_total": 435,
+  "cell_counts": {
+    "LOAD_ASSISTED": 24,
+    "POF": 49,
+    "ROBUST_CAG": 90,
+    "RUF": 37
+  },
+  "common_sha256": "d3da27cb706919d22736b71e186ba29f016917ee545c7097015ffd558ffc4a0e",
+  "completed_qids": 200,
+  "condition_prompt_token_ranges": {
+    "k0": [
+      253,
+      1115
+    ],
+    "k1D": [
+      329,
+      1243
+    ],
+    "k4F": [
+      499,
+      1717
+    ],
+    "k4R": [
+      499,
+      1717
+    ]
+  },
+  "config": "configs/selective_disengagement_cycle12_routing_causal_v2.yaml",
+  "config_sha256": "c88bf4295436a59eb7e068c0b108821e762313418820a0fbd0b43feb8f8a59ba",
+  "distractor_token_count_range": [
+    218,
+    1047
+  ],
+  "elapsed_seconds": 20.212738513946533,
+  "inputs": {
+    "baseline_labels": {
+      "path": "outputs/selective_disengagement_cycle9_ruf/data/baseline_labels.jsonl",
+      "sha256": "0cc428196952e4b62ed47ae264383c1af10da57b2f3cd13eb849129348824899"
+    },
+    "baseline_qa_generation_manifest": {
+      "path": "outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_qa_manifest.json",
+      "sha256": "d0c06d17b0ad0b21b374c4e3844a69e0cae255989c673cf83754292746d5203c"
+    },
+    "baseline_qa_primary": {
+      "path": "outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_qa_primary.jsonl",
+      "sha256": "16e9e89d6669599c3d0788351f1f69c8246f90e2d7da4dd96a31ca5aaaff6cc1"
+    },
+    "baseline_qa_private": {
+      "path": "outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_qa_private.jsonl",
+      "sha256": "ccb1b2abadd8f055f36a9e522bfd6423bceb94a0bcefcdde6ef5a1ddecb94a81"
+    },
+    "causal_matched": {
+      "path": "outputs/selective_disengagement_cycle6_refined/sealed/causal_matched.jsonl",
+      "sha256": "3e9451e11f6d82c66f98d9bc5953d533699a2e584a923dc40a1c92535bb1524f"
+    },
+    "cycle11_preparation_failures": {
+      "path": "outputs/selective_disengagement_cycle11_routing/data/preparation_failures.jsonl",
+      "sha256": "33375bc6bd6c389a19fcef06a11661438d483071ec24058b8354ed08a6d32572"
+    },
+    "cycle11_preparation_gate": {
+      "path": "outputs/selective_disengagement_cycle11_routing/data/preparation_gate.json",
+      "sha256": "b64da4949dc1e3590ef27d57f3a8ffe272032dd5dadd78f02cea5830079397fa"
+    },
+    "cycle11_preparation_manifest": {
+      "path": "outputs/selective_disengagement_cycle11_routing/data/preparation_manifest.json",
+      "sha256": "3d90331553f066fe3cc6761ae057c584e28cb07ab4030bf0b47f9b0b3a844d2f"
+    },
+    "cycle12_initial_step1_gate": {
+      "path": "outputs/selective_disengagement_cycle12_routing/sanity/step1_gate.json",
+      "sha256": "9b5f290666a8a915d14d9657b768e69c4bf3361754d5bee256746537a6a0c4e1"
+    },
+    "cycle12_initial_step1_qid_audit": {
+      "path": "outputs/selective_disengagement_cycle12_routing/sanity/step1_qid_audit.jsonl",
+      "sha256": "557952bfebba3a01d1a79a3a9f5dfb7d116f7593ebed551a2008c3ed4fcdbd43"
+    },
+    "cycle12_initial_step1_report": {
+      "path": "outputs/selective_disengagement_cycle12_routing/sanity/step1_report.json",
+      "sha256": "1c82058c10da0613ed74c11f10456869f9370f6fc9af012b59ea5c9083fef351"
+    },
+    "cycle12_shared_prefix_native_carrier_diagnostic": {
+      "path": "outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/sanity/smoke/replay_diagnostic_native_carrier.json",
+      "sha256": "398109a465380930cf6be22c9b850f4e2a6b31f0e0f8aa42fa6de1dc95d66da9"
+    },
+    "cycle12_shared_prefix_replay_diagnostic": {
+      "path": "outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/sanity/smoke/replay_diagnostic.json",
+      "sha256": "4f7deb10dfd08325455e521a6485f3c4fb3777cde86f87a6bc802b6ac676ba0f"
+    },
+    "cycle12_shared_prefix_smoke_failure": {
+      "path": "outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/sanity/smoke/smoke_result.json",
+      "sha256": "b8d0782f4366c555c1b1c38feecd904f0745f07d8645b206cb0f6c7c420c08a8"
+    },
+    "folds": {
+      "path": "outputs/selective_disengagement_cycle9_ruf/data/folds.jsonl",
+      "sha256": "b35cea3bae7feb07b8add5b419f947c28c3a38005315236ca6e2d2a46eb6d19b"
+    },
+    "musique_dev": {
+      "path": "/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_dev.jsonl",
+      "sha256": "8cab31d56a3a1c4ef491b205a8dab3f1ac9c66e472098c6cf1de4e20294f7a4a"
+    },
+    "musique_train": {
+      "path": "/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_train.jsonl",
+      "sha256": "b1cd998f7e0e2838d6fda024e4ad1eb0e7fc3edefdadb0bd9b5b10b0907f2034"
+    }
+  },
+  "no_generation": true,
+  "no_human_review": true,
+  "no_model_forward": true,
+  "official_paragraph_count_patterns": {
+    "support=3,distractor=4": 165,
+    "support=4,distractor=4": 35
+  },
+  "official_paths": "outputs/selective_disengagement_cycle12_routing_dual_view_v3/data/official_paths.jsonl",
+  "official_paths_sha256": "b82209cb2d40f57475f2442e096300e4e79faf99be9ed2dbdea601e78435fba6",
+  "prompt_builder_sha256": "5820241db4904ae9a2f6bf84e21e952a0e2d3086e2aa7d9867d38f3df8d35685",
+  "qid_order_sha256": "39ed2e0ab02ad33b31b28fd454397fc19d863de4d7e16ae088bedeb2246ffc5a",
+  "schema_version": 1,
+  "script_sha256": "1163804fb2fff4f28964a7fa123fd4f995e536b30dcd999f556d690f5192382b",
+  "split_counts": {
+    "train": 200
+  },
+  "status": "COMPLETE"
+}

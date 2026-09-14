@@ -1,0 +1,20 @@
+{
+  "cell_counts": {
+    "LOAD_ASSISTED": 24,
+    "POF": 49,
+    "ROBUST_CAG": 90,
+    "RUF": 37
+  },
+  "completed_qids": 200,
+  "config_sha256": "c88bf4295436a59eb7e068c0b108821e762313418820a0fbd0b43feb8f8a59ba",
+  "next_stage": "STEP1_MODEL_SANITY",
+  "no_generation": true,
+  "no_human_review": true,
+  "no_model_forward": true,
+  "official_paths": "outputs/selective_disengagement_cycle12_routing_dual_view_v3/data/official_paths.jsonl",
+  "official_paths_sha256": "b82209cb2d40f57475f2442e096300e4e79faf99be9ed2dbdea601e78435fba6",
+  "preparation_manifest": "outputs/selective_disengagement_cycle12_routing_dual_view_v3/data/preparation_manifest.json",
+  "preparation_manifest_sha256": "8c0f68f4741d4fb74a50f7a477c761fb3331ef1d10d749ec7f6878222666ffd3",
+  "schema_version": 1,
+  "status": "CYCLE12_PREPARATION_PASS"
+}
