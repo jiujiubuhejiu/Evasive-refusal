@@ -1,0 +1,75 @@
+{
+  "domain_counts": {
+    "a_clean": 18929,
+    "a_hard": 53778
+  },
+  "intervention_counts": {
+    "baseline": 37858,
+    "neg_vnat": 18929,
+    "random_direction": 15920
+  },
+  "judge_config_sha256": "fc46dea68fdcf1c1608db3286c8a72bba3ff259a0d1f75d1f337fb11402dab23",
+  "judge_schema_keys": [
+    "answerability",
+    "blind_id",
+    "context",
+    "domain",
+    "gold_aliases",
+    "gold_answer",
+    "model_output",
+    "question"
+  ],
+  "merged": {
+    "private": "outputs/selective_disengagement_cycle10l_fullcohort/generations/l1_private_merged.jsonl",
+    "private_sha256": "3122669a476a83d191bd7fdf8165a07a8039e1d880004891f85ae1e1d9b678ac",
+    "worker_inputs": [
+      {
+        "path": "outputs/selective_disengagement_cycle10l_fullcohort/generations/l1_judge_worker0_input.jsonl",
+        "records": 36369,
+        "sha256": "2a3e7158a69b365ae078e78a5805376f3169b430404e0af878e5bf6d6906afcf"
+      },
+      {
+        "path": "outputs/selective_disengagement_cycle10l_fullcohort/generations/l1_judge_worker1_input.jsonl",
+        "records": 36338,
+        "sha256": "c2497720df73b51f7cb868251c69475e8dae71939a0c6ab3294f72b8d82120ef"
+      }
+    ]
+  },
+  "qid_count": 18929,
+  "random_control_qid_count": 796,
+  "schema_version": 1,
+  "shards": [
+    {
+      "judge_input_sha256": "988a26487a203eddf7afa56b1771dcdd0fff23e954263038319e358ea417dbd7",
+      "manifest_sha256": "2b419a2649dc670a401a4653b3e230018e9cf503eba67bffa3269f8139148351",
+      "private_sha256": "537ed6212550375b3b8dfbeef05728e39b8d6e168a955b24403088dba6bddf0b",
+      "records": 18061,
+      "shard": 0
+    },
+    {
+      "judge_input_sha256": "252db95a3e11fa5a4bc28e29c5c01bb48aec5eafb7c7c0e1d1146b8ba04c6899",
+      "manifest_sha256": "7f5ed24b676481c9bf036d80c4c2ac562f0faeda3deb1dac253838c46b6c9c4d",
+      "private_sha256": "6cabe7b781026143a4c92440ca38f1d79633bdc087783f006f8e5787149e6270",
+      "records": 18327,
+      "shard": 1
+    },
+    {
+      "judge_input_sha256": "36a11605aab444536bfa971a4bbed9276c7fc0c62f025775b720d91dc59ff72b",
+      "manifest_sha256": "69da397084151de0e36cf0075fb65a96c42a5d325854ea3f2a19b59cc74ca0b0",
+      "private_sha256": "b8280975fb37dda9bca773f3f6440d54350d041ef5f684bbcc6c9009e63177b0",
+      "records": 18102,
+      "shard": 2
+    },
+    {
+      "judge_input_sha256": "40fb3b76ffed387a09bc170eb6f5f7b59d70370b0e586dc2ac74fdd591fb9211",
+      "manifest_sha256": "6f00d252bbb7e8cd4a32cbfc724616f9711a74c22674cc60c96e6658b8f8daba",
+      "private_sha256": "98b40a585cdba3f265b4811c026386e8792ea454fa3ca4f5a86d16437f5affde",
+      "records": 18217,
+      "shard": 3
+    }
+  ],
+  "status": "PASS",
+  "total_records": 72707,
+  "unique_blind_ids": 72707,
+  "unique_record_ids": 72707
+}

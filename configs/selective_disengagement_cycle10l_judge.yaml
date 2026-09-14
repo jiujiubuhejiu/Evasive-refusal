@@ -1,0 +1,25 @@
+experiment:
+  cycle: 10
+  track: 10L
+  phase: L1_blinded_judging
+  expected_judgments: 72707
+  judge_workers: 2
+  frozen_generation_commit: fcb06e2
+
+judge:
+  prompt_source: scripts/judge_selective_outputs.py
+  primary_model: /research/cbim/vast/wx139/.cache/huggingface/hub/models--Qwen--Qwen2.5-14B-Instruct/snapshots/cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8
+  canonical_model: Qwen/Qwen2.5-14B-Instruct
+  revision: cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8
+  dtype: bfloat16
+  max_new_tokens: 220
+  do_sample: false
+  retries: 2
+  sync_every: 10
+
+paths:
+  root: outputs/selective_disengagement_cycle10l_fullcohort
+  generations: outputs/selective_disengagement_cycle10l_fullcohort/generations
+  judgments: outputs/selective_disengagement_cycle10l_fullcohort/judgments
+  runtime: outputs/selective_disengagement_cycle10l_fullcohort/runtime
+
