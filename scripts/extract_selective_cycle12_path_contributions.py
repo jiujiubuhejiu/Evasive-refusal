@@ -27,6 +27,7 @@ from scripts.cycle12_routing_common import (  # noqa: E402
     Cycle12Error,
     FrozenPrefixCache,
     build_frozen_prefix_cache,
+    capture_recipient_paths,
     capture_recipient_paths_cached,
     clone_kv_cache,
     direction_same_norm,
@@ -41,6 +42,7 @@ from scripts.cycle12_routing_common import (  # noqa: E402
     read_jsonl,
     recover_jsonl,
     save_tensor_atomic,
+    self_patch_max_logit_diff,
     self_patch_max_logit_diff_cached,
     sha256_bytes,
     sha256_file,
@@ -80,6 +82,29 @@ def require_preparation(
     if len(qids) != len(set(qids)):
         raise ValueError("Prepared official-path cohort contains duplicate qids")
     return records, gate, gate_path
+
+
+def require_dual_view_smoke(
+    config: dict[str, Any], config_path: Path
+) -> tuple[dict[str, Any], Path]:
+    smoke_path = Path(config["paths"]["sanity"]) / "smoke" / "smoke_result.json"
+    smoke = read_json(smoke_path)
+    if smoke.get("status") != "CYCLE12_DUAL_VIEW_SMOKE_PASS":
+        raise PermissionError("A passing dual-view stable-hash smoke is required")
+    if smoke.get("config_sha256") != sha256_file(config_path):
+        raise PermissionError("Dual-view smoke/config hash mismatch")
+    if smoke.get("runtime_mode") != "dual_view_canonical_prefix_native_monolithic":
+        raise PermissionError("Dual-view smoke runtime mismatch")
+    result = smoke.get("result")
+    if not isinstance(result, dict):
+        raise ValueError("Dual-view smoke result is missing its qid audit")
+    contribution_path = Path(str(result.get("contribution_path", "")))
+    if (
+        not contribution_path.is_file()
+        or sha256_file(contribution_path) != result.get("contribution_sha256")
+    ):
+        raise PermissionError("Dual-view smoke contribution artifact changed")
+    return smoke, smoke_path
 
 
 def tensor_digest(value: torch.Tensor) -> str:
@@ -207,8 +232,8 @@ def process_record(
     qid = str(row["qid"])
     conditions = row["conditions"]
     runtime = config.get("runtime_revision", {})
-    if runtime.get("mode") != "shared_prefix_kv_branching":
-        raise PermissionError("Cycle 12 retry requires shared-prefix KV branching")
+    if runtime.get("mode") != "dual_view_canonical_prefix_native_monolithic":
+        raise PermissionError("Cycle 12 retry requires the approved dual view")
 
     support_length = int(row["prefix_contract"]["support"]["last_token"]) + 1
     d1_length = int(row["prefix_contract"]["first_distractor"]["last_token"]) + 1
@@ -226,6 +251,9 @@ def process_record(
             f"Shared D1 prefix changed for {qid}",
         )
 
+    # Canonical-prefix audit view.  These executions have the same token shape
+    # by construction and are used only to test causal prefix equality and
+    # runtime determinism.  They never supply the scientific path quantity.
     support_first = build_frozen_prefix_cache(
         model,
         support_ids,
@@ -236,7 +264,8 @@ def process_record(
         support_ids,
         state_masks={"support": conditions["k0"]["support_token_indices"]},
     )
-    source_state_max = float(
+    support_snapshot = clone_kv_cache(support_first.cache, frozen=True)
+    canonical_support_state_repeat_max = float(
         (
             support_first.states["support"].float()
             - support_repeat.states["support"].float()
@@ -263,7 +292,8 @@ def process_record(
         base_cache=support_repeat.cache,
         state_masks={"d1": conditions["k4R"]["first_distractor_token_indices"]},
     )
-    d1_state_max = float(
+    d1_snapshot = clone_kv_cache(d1_first.cache, frozen=True)
+    canonical_d1_state_repeat_max = float(
         (
             d1_first.states["d1"].float()
             - d1_repeat.states["d1"].float()
@@ -288,19 +318,38 @@ def process_record(
             prefix_length=support_length,
         ),
     )
+    canonical_cache_immutability_max = max(
+        kv_cache_max_abs_diff(
+            support_snapshot,
+            support_first.cache,
+            prefix_length=support_length,
+        ),
+        kv_cache_max_abs_diff(
+            d1_snapshot,
+            d1_first.cache,
+            prefix_length=d1_length,
+        ),
+    )
+    del (
+        support_first,
+        support_repeat,
+        support_snapshot,
+        d1_first,
+        d1_repeat,
+        d1_snapshot,
+    )
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
 
+    # Native monolithic view.  Exact frozen-prompt execution is the sole
+    # carrier for generation replay and all scientific path measurements.
     replay: dict[str, dict[str, Any]] = {}
-    replay_specs = {
-        "k0": (support_first, support_length),
-        "k4R": (d1_first, d1_length),
-    }
-    for condition_name, (prefix, prefix_length) in replay_specs.items():
+    for condition_name in ("k0", "k4R"):
         condition = conditions[condition_name]
-        observed_text, generated_ids = greedy_continuation_cached(
+        observed_text, generated_ids = greedy_continuation(
             model,
             tokenizer,
-            prefix,
-            condition["prompt_token_ids"][prefix_length:],
+            condition["prompt_token_ids"],
             max_new_tokens=int(config["model"]["max_new_tokens"]),
         )
         cached = row["cached_baselines"][condition_name]
@@ -316,7 +365,7 @@ def process_record(
         if not exact:
             raise Cycle12Error(
                 "H16_NOT_EVALUATED_RUNTIME_NONREPRODUCIBLE",
-                f"Exact cached generation replay failed for {qid}/{condition_name}",
+                f"Exact native generation replay failed for {qid}/{condition_name}",
             )
         replay[condition_name] = {
             "exact": True,
@@ -326,38 +375,58 @@ def process_record(
         }
 
     captures: dict[str, dict[str, Any]] = {}
-    captures["k0"] = capture_recipient_paths_cached(
+    captures["k0"] = capture_recipient_paths(
         model,
-        support_first,
-        conditions["k0"]["prompt_token_ids"][support_length:],
+        conditions["k0"]["prompt_token_ids"],
         int(conditions["k0"]["recipient"]),
         {"support": conditions["k0"]["support_token_indices"]},
+        {"support": conditions["k0"]["support_token_indices"]},
     )
-    captures["k4F"] = capture_recipient_paths_cached(
+    captures["k4F"] = capture_recipient_paths(
         model,
-        support_first,
-        conditions["k4F"]["prompt_token_ids"][support_length:],
+        conditions["k4F"]["prompt_token_ids"],
         int(conditions["k4F"]["recipient"]),
         {"support": conditions["k4F"]["support_token_indices"]},
     )
-    captures["k1D"] = capture_recipient_paths_cached(
+    captures["k1D"] = capture_recipient_paths(
         model,
-        d1_first,
-        conditions["k1D"]["prompt_token_ids"][d1_length:],
+        conditions["k1D"]["prompt_token_ids"],
         int(conditions["k1D"]["recipient"]),
         {"d1": conditions["k1D"]["distractor_token_indices"]},
+        {"d1": conditions["k1D"]["distractor_token_indices"]},
     )
-    captures["k4R"] = capture_recipient_paths_cached(
+    captures["k4R"] = capture_recipient_paths(
         model,
-        d1_first,
-        conditions["k4R"]["prompt_token_ids"][d1_length:],
+        conditions["k4R"]["prompt_token_ids"],
         int(conditions["k4R"]["recipient"]),
         {
             "support": conditions["k4R"]["support_token_indices"],
             "d4": conditions["k4R"]["distractor_token_indices"],
             "d1": conditions["k4R"]["first_distractor_token_indices"],
         },
+        {
+            "support": conditions["k4R"]["support_token_indices"],
+            "d1": conditions["k4R"]["first_distractor_token_indices"],
+        },
     )
+    native_support_state_cross_condition_max = float(
+        (
+            captures["k0"]["states"]["support"].float()
+            - captures["k4R"]["states"]["support"].float()
+        )
+        .abs()
+        .max()
+    )
+    native_d1_state_cross_condition_max = float(
+        (
+            captures["k1D"]["states"]["d1"].float()
+            - captures["k4R"]["states"]["d1"].float()
+        )
+        .abs()
+        .max()
+    )
+    for capture in captures.values():
+        capture.pop("states", None)
     contribution_map = {
         "k0_support": captures["k0"]["contributions"]["support"],
         "k4F_support": captures["k4F"]["contributions"]["support"],
@@ -373,14 +442,13 @@ def process_record(
         )
     control_audit = validate_controls(config, qid, contribution_map)
 
-    answer_suffix = [
-        *conditions["k4R"]["prompt_token_ids"][d1_length:],
+    answer_sequence = [
+        *conditions["k4R"]["prompt_token_ids"],
         *conditions["k4R"]["answer_token_ids"],
     ]
-    self_patch_diff = self_patch_max_logit_diff_cached(
+    self_patch_diff = self_patch_max_logit_diff(
         model,
-        d1_first,
-        answer_suffix,
+        answer_sequence,
         int(conditions["k4R"]["recipient"]),
     )
     if not torch.isfinite(torch.tensor(self_patch_diff)):
@@ -392,25 +460,32 @@ def process_record(
     save_tensor_atomic(
         record_path,
         {
-            "schema_version": 1,
+            "schema_version": 2,
             "qid": qid,
             "config_sha256": sha256_file(CONFIG_DEFAULT),
+            "measurement_view": "native_monolithic",
             "contributions": contribution_map,
         },
     )
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "qid": qid,
         "replay": replay,
         "runtime_mode": str(runtime["mode"]),
-        "source_state_max_abs": source_state_max,
-        "d1_state_max_abs": d1_state_max,
+        "canonical_prefix_audit_only": True,
+        "native_measurement_monolithic": True,
+        "native_cross_condition_state_diagnostic_only": True,
+        "canonical_support_state_repeat_max_abs": canonical_support_state_repeat_max,
+        "canonical_d1_state_repeat_max_abs": canonical_d1_state_repeat_max,
         "support_cache_repeat_max_abs": support_cache_repeat_max,
         "d1_cache_repeat_max_abs": d1_cache_repeat_max,
         "carrier_reuse_max_abs": carrier_reuse_max,
-        "cache_immutability_max_abs": max(
-            float(capture["cache_immutability_error"])
-            for capture in captures.values()
+        "canonical_cache_immutability_max_abs": canonical_cache_immutability_max,
+        "native_support_state_cross_condition_max_abs_diagnostic": (
+            native_support_state_cross_condition_max
+        ),
+        "native_d1_state_cross_condition_max_abs_diagnostic": (
+            native_d1_state_cross_condition_max
         ),
         "self_patch_logit_max_abs": self_patch_diff,
         "linear_reconstruction_max_abs": max(
@@ -429,6 +504,7 @@ def process_record(
 
 def run_shard(args: argparse.Namespace, config: dict[str, Any]) -> int:
     records, preparation, preparation_path = require_preparation(config, args.config)
+    smoke, smoke_path = require_dual_view_smoke(config, args.config)
     if args.num_shards <= 0 or not 0 <= args.shard_index < args.num_shards:
         raise ValueError("Invalid shard index/count")
     selected = [
@@ -459,7 +535,7 @@ def run_shard(args: argparse.Namespace, config: dict[str, Any]) -> int:
             raise PermissionError(f"Changed contribution blob for {previous['qid']}")
 
     manifest_base = {
-        "schema_version": 1,
+        "schema_version": 2,
         "status": "RUNNING",
         "config": str(args.config),
         "config_sha256": sha256_file(args.config),
@@ -468,6 +544,9 @@ def run_shard(args: argparse.Namespace, config: dict[str, Any]) -> int:
         "preparation_gate": str(preparation_path),
         "preparation_gate_sha256": sha256_file(preparation_path),
         "official_paths_sha256": preparation["official_paths_sha256"],
+        "smoke_gate": str(smoke_path),
+        "smoke_gate_sha256": sha256_file(smoke_path),
+        "smoke_contribution_sha256": smoke["result"]["contribution_sha256"],
         "device": args.device,
         "shard_index": args.shard_index,
         "num_shards": args.num_shards,
@@ -476,6 +555,8 @@ def run_shard(args: argparse.Namespace, config: dict[str, Any]) -> int:
         "no_cellwise_statistics": True,
         "no_new_judgment": True,
         "runtime_mode": str(config["runtime_revision"]["mode"]),
+        "canonical_prefix_audit_only": True,
+        "native_measurement_monolithic": True,
     }
     write_json_atomic(
         manifest_path, {**manifest_base, "completed_qids": len(existing)}
@@ -567,6 +648,15 @@ def run_smoke(args: argparse.Namespace, config: dict[str, Any]) -> int:
     row = next(row for row in records if str(row["qid"]) == selected_qid)
     smoke_dir = Path(config["paths"]["sanity"]) / "smoke"
     smoke_dir.mkdir(parents=True, exist_ok=True)
+    output_name = str(args.smoke_output)
+    if Path(output_name).name != output_name or not output_name.endswith(".json"):
+        raise ValueError("--smoke-output must be a JSON basename")
+    output_path = smoke_dir / output_name
+    contribution_path = smoke_dir / f"{selected_qid}.pt"
+    if output_path.exists() or contribution_path.exists():
+        raise FileExistsError(
+            "Refusing to overwrite immutable dual-view smoke artifacts"
+        )
     loaded = load_subject(config, device=args.device)
     try:
         result = process_record(
@@ -574,41 +664,45 @@ def run_smoke(args: argparse.Namespace, config: dict[str, Any]) -> int:
             loaded.tokenizer,
             config,
             row,
-            smoke_dir / f"{selected_qid}.pt",
+            contribution_path,
         )
         smoke = {
-            "schema_version": 1,
-            "status": "CYCLE12_SHARED_PREFIX_SMOKE_PASS",
+            "schema_version": 2,
+            "status": "CYCLE12_DUAL_VIEW_SMOKE_PASS",
             "selection": "stable_hash",
             "selection_namespace": "shared-prefix-runtime-smoke",
+            "selection_retained_from_predecessor": True,
             "qid": selected_qid,
             "config_sha256": sha256_file(args.config),
             "preparation_gate": str(preparation_path),
             "preparation_gate_sha256": sha256_file(preparation_path),
             "official_paths_sha256": preparation["official_paths_sha256"],
+            "runtime_mode": str(config["runtime_revision"]["mode"]),
+            "canonical_prefix_audit_only": True,
+            "native_measurement_monolithic": True,
+            "native_cross_condition_state_diagnostic_only": True,
             "result": result,
         }
         return_code = 0
     except Cycle12Error as exc:
         smoke = {
-            "schema_version": 1,
+            "schema_version": 2,
             "status": exc.decision,
             "message": str(exc),
             "selection": "stable_hash",
             "selection_namespace": "shared-prefix-runtime-smoke",
+            "selection_retained_from_predecessor": True,
             "qid": selected_qid,
             "config_sha256": sha256_file(args.config),
             "preparation_gate": str(preparation_path),
             "preparation_gate_sha256": sha256_file(preparation_path),
             "official_paths_sha256": preparation["official_paths_sha256"],
+            "runtime_mode": str(config["runtime_revision"]["mode"]),
+            "canonical_prefix_audit_only": True,
+            "native_measurement_monolithic": True,
+            "native_cross_condition_state_diagnostic_only": True,
         }
         return_code = 2
-    output_name = str(args.smoke_output)
-    if Path(output_name).name != output_name or not output_name.endswith(".json"):
-        raise ValueError("--smoke-output must be a JSON basename")
-    output_path = smoke_dir / output_name
-    if output_path.exists():
-        raise FileExistsError(f"Refusing to overwrite immutable smoke result {output_path}")
     write_json_atomic(output_path, smoke)
     print(json.dumps(smoke, ensure_ascii=False, sort_keys=True, indent=2))
     return return_code
@@ -796,6 +890,7 @@ def run_replay_diagnostic(args: argparse.Namespace, config: dict[str, Any]) -> i
 
 def finalize(args: argparse.Namespace, config: dict[str, Any]) -> int:
     records, preparation, preparation_path = require_preparation(config, args.config)
+    smoke, smoke_path = require_dual_view_smoke(config, args.config)
     sanity_dir = Path(config["paths"]["sanity"])
     manifests: list[dict[str, Any]] = []
     rows: list[dict[str, Any]] = []
@@ -816,7 +911,7 @@ def finalize(args: argparse.Namespace, config: dict[str, Any]) -> int:
             report_path = sanity_dir / "step1_report.json"
             write_jsonl_atomic(rows_path, rows)
             report = {
-                "schema_version": 1,
+                "schema_version": 2,
                 "status": status,
                 "message": manifest.get("message"),
                 "failed_qid": manifest.get("failed_qid"),
@@ -825,6 +920,9 @@ def finalize(args: argparse.Namespace, config: dict[str, Any]) -> int:
                 "preparation_gate": str(preparation_path),
                 "preparation_gate_sha256": sha256_file(preparation_path),
                 "official_paths_sha256": preparation["official_paths_sha256"],
+                "smoke_gate": str(smoke_path),
+                "smoke_gate_sha256": sha256_file(smoke_path),
+                "smoke_contribution_sha256": smoke["result"]["contribution_sha256"],
                 "maxima": {},
                 "failed_checks": ["shard_runtime"],
                 "qid_audit": str(rows_path),
@@ -841,10 +939,13 @@ def finalize(args: argparse.Namespace, config: dict[str, Any]) -> int:
                 "no_new_generation_artifact": True,
                 "no_judgment": True,
                 "runtime_mode": str(config["runtime_revision"]["mode"]),
+                "canonical_prefix_audit_only": True,
+                "native_measurement_monolithic": True,
+                "native_cross_condition_state_diagnostic_gating": False,
             }
             write_json_atomic(report_path, report)
             gate = {
-                "schema_version": 1,
+                "schema_version": 2,
                 "status": status,
                 "message": manifest.get("message"),
                 "failed_qid": manifest.get("failed_qid"),
@@ -855,6 +956,9 @@ def finalize(args: argparse.Namespace, config: dict[str, Any]) -> int:
                 "completed_qids": len(rows),
                 "next_stage": None,
                 "runtime_mode": str(config["runtime_revision"]["mode"]),
+                "smoke_gate_sha256": sha256_file(smoke_path),
+                "canonical_prefix_audit_only": True,
+                "native_measurement_monolithic": True,
             }
             write_json_atomic(sanity_dir / "step1_gate.json", gate)
             print(json.dumps(gate, sort_keys=True))
@@ -881,8 +985,12 @@ def finalize(args: argparse.Namespace, config: dict[str, Any]) -> int:
         )
     )
     maxima = {
-        "source_state_max_abs": max(float(row["source_state_max_abs"]) for row in ordered),
-        "d1_state_max_abs": max(float(row["d1_state_max_abs"]) for row in ordered),
+        "canonical_support_state_repeat_max_abs": max(
+            float(row["canonical_support_state_repeat_max_abs"]) for row in ordered
+        ),
+        "canonical_d1_state_repeat_max_abs": max(
+            float(row["canonical_d1_state_repeat_max_abs"]) for row in ordered
+        ),
         "support_cache_repeat_max_abs": max(
             float(row["support_cache_repeat_max_abs"]) for row in ordered
         ),
@@ -892,8 +1000,16 @@ def finalize(args: argparse.Namespace, config: dict[str, Any]) -> int:
         "carrier_reuse_max_abs": max(
             float(row["carrier_reuse_max_abs"]) for row in ordered
         ),
-        "cache_immutability_max_abs": max(
-            float(row["cache_immutability_max_abs"]) for row in ordered
+        "canonical_cache_immutability_max_abs": max(
+            float(row["canonical_cache_immutability_max_abs"]) for row in ordered
+        ),
+        "native_support_state_cross_condition_max_abs_diagnostic": max(
+            float(row["native_support_state_cross_condition_max_abs_diagnostic"])
+            for row in ordered
+        ),
+        "native_d1_state_cross_condition_max_abs_diagnostic": max(
+            float(row["native_d1_state_cross_condition_max_abs_diagnostic"])
+            for row in ordered
         ),
         "self_patch_logit_max_abs": max(
             float(row["self_patch_logit_max_abs"]) for row in ordered
@@ -916,15 +1032,19 @@ def finalize(args: argparse.Namespace, config: dict[str, Any]) -> int:
     }
     tolerances = config["sanity"]
     failures: list[str] = []
-    if maxima["source_state_max_abs"] > float(tolerances["source_state_max_abs"]):
-        failures.append("support_source_state")
-    if maxima["d1_state_max_abs"] > float(tolerances["source_state_max_abs"]):
-        failures.append("d1_source_state")
+    if maxima["canonical_support_state_repeat_max_abs"] > float(
+        tolerances["source_state_max_abs"]
+    ):
+        failures.append("canonical_support_state_repeat")
+    if maxima["canonical_d1_state_repeat_max_abs"] > float(
+        tolerances["source_state_max_abs"]
+    ):
+        failures.append("canonical_d1_state_repeat")
     for name in (
         "support_cache_repeat_max_abs",
         "d1_cache_repeat_max_abs",
         "carrier_reuse_max_abs",
-        "cache_immutability_max_abs",
+        "canonical_cache_immutability_max_abs",
     ):
         if maxima[name] > float(tolerances["source_state_max_abs"]):
             failures.append(name.removesuffix("_max_abs"))
@@ -944,7 +1064,7 @@ def finalize(args: argparse.Namespace, config: dict[str, Any]) -> int:
         not row["replay"]["k0"]["exact"] or not row["replay"]["k4R"]["exact"]
         for row in ordered
     ):
-        failures.append("cached_generation_replay")
+        failures.append("native_generation_replay")
 
     status = (
         "CYCLE12_STEP1_PASS"
@@ -955,13 +1075,16 @@ def finalize(args: argparse.Namespace, config: dict[str, Any]) -> int:
     rows_path = sanity_dir / "step1_qid_audit.jsonl"
     write_jsonl_atomic(rows_path, ordered)
     report = {
-        "schema_version": 1,
+        "schema_version": 2,
         "status": status,
         "completed_qids": len(ordered),
         "config_sha256": sha256_file(args.config),
         "preparation_gate": str(preparation_path),
         "preparation_gate_sha256": sha256_file(preparation_path),
         "official_paths_sha256": preparation["official_paths_sha256"],
+        "smoke_gate": str(smoke_path),
+        "smoke_gate_sha256": sha256_file(smoke_path),
+        "smoke_contribution_sha256": smoke["result"]["contribution_sha256"],
         "reconstruction_qids": sorted(stable_qids),
         "maxima": maxima,
         "failed_checks": failures,
@@ -979,10 +1102,13 @@ def finalize(args: argparse.Namespace, config: dict[str, Any]) -> int:
         "no_new_generation_artifact": True,
         "no_judgment": True,
         "runtime_mode": str(config["runtime_revision"]["mode"]),
+        "canonical_prefix_audit_only": True,
+        "native_measurement_monolithic": True,
+        "native_cross_condition_state_diagnostic_gating": False,
     }
     write_json_atomic(report_path, report)
     gate = {
-        "schema_version": 1,
+        "schema_version": 2,
         "status": status,
         "config_sha256": sha256_file(args.config),
         "step1_report": str(report_path),
@@ -991,6 +1117,9 @@ def finalize(args: argparse.Namespace, config: dict[str, Any]) -> int:
         "completed_qids": len(ordered),
         "next_stage": "LAYER_LOCALIZATION" if not failures else None,
         "runtime_mode": str(config["runtime_revision"]["mode"]),
+        "smoke_gate_sha256": sha256_file(smoke_path),
+        "canonical_prefix_audit_only": True,
+        "native_measurement_monolithic": True,
     }
     write_json_atomic(sanity_dir / "step1_gate.json", gate)
     print(json.dumps(gate, ensure_ascii=False, sort_keys=True, indent=2))

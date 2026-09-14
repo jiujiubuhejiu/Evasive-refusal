@@ -23,11 +23,16 @@ experiment:
   allow_direction_before_primary_go: false
 
 runtime_revision:
-  id: step1_shared_prefix_v2
-  mode: shared_prefix_kv_branching
-  authorization: human_chat_2026-09-13
+  id: step1_dual_view_v3
+  mode: dual_view_canonical_prefix_native_monolithic
+  authorization: human_chat_2026-09-14
+  authorization_commit: 787d95e9a3210c1a0c5714cd085919b13f02c960
   predecessor_status: H16_NOT_EVALUATED_RUNTIME_NONREPRODUCIBLE
+  predecessor_runtime: shared_prefix_kv_branching
   preserve_predecessor_artifacts: true
+  canonical_prefix_audit_only: true
+  native_measurement_monolithic: true
+  native_cross_condition_state_diagnostic_only: true
   require_repeated_prefix_state_identity: true
   require_cache_carrier_identity: true
   require_frozen_cache_immutability: true
@@ -89,6 +94,15 @@ sources:
   cycle12_initial_step1_qid_audit:
     path: outputs/selective_disengagement_cycle12_routing/sanity/step1_qid_audit.jsonl
     sha256: 557952bfebba3a01d1a79a3a9f5dfb7d116f7593ebed551a2008c3ed4fcdbd43
+  cycle12_shared_prefix_smoke_failure:
+    path: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/sanity/smoke/smoke_result.json
+    sha256: b8d0782f4366c555c1b1c38feecd904f0745f07d8645b206cb0f6c7c420c08a8
+  cycle12_shared_prefix_replay_diagnostic:
+    path: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/sanity/smoke/replay_diagnostic.json
+    sha256: 4f7deb10dfd08325455e521a6485f3c4fb3777cde86f87a6bc802b6ac676ba0f
+  cycle12_shared_prefix_native_carrier_diagnostic:
+    path: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/sanity/smoke/replay_diagnostic_native_carrier.json
+    sha256: 398109a465380930cf6be22c9b850f4e2a6b31f0e0f8aa42fa6de1dc95d66da9
 
 model:
   subject_id: meta-llama/Meta-Llama-3.1-8B-Instruct
@@ -222,17 +236,17 @@ transfer:
   robust_mean_ll_loss_max: 0.05
 
 paths:
-  root: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2
-  data: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/data
-  sanity: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/sanity
-  localization: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/localization
-  utilization: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/utilization
-  oracle: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/oracle
-  generations: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/generations
-  judgments: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/judgments
-  transfer: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/transfer
-  runtime: outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/runtime
-  log_prefix: logs/cycle_12_routing_shared_prefix_v2
+  root: outputs/selective_disengagement_cycle12_routing_dual_view_v3
+  data: outputs/selective_disengagement_cycle12_routing_dual_view_v3/data
+  sanity: outputs/selective_disengagement_cycle12_routing_dual_view_v3/sanity
+  localization: outputs/selective_disengagement_cycle12_routing_dual_view_v3/localization
+  utilization: outputs/selective_disengagement_cycle12_routing_dual_view_v3/utilization
+  oracle: outputs/selective_disengagement_cycle12_routing_dual_view_v3/oracle
+  generations: outputs/selective_disengagement_cycle12_routing_dual_view_v3/generations
+  judgments: outputs/selective_disengagement_cycle12_routing_dual_view_v3/judgments
+  transfer: outputs/selective_disengagement_cycle12_routing_dual_view_v3/transfer
+  runtime: outputs/selective_disengagement_cycle12_routing_dual_view_v3/runtime
+  log_prefix: logs/cycle_12_routing_dual_view_v3
 
 prohibited_roots:
   - outputs/selective_disengagement_cycle10_h14

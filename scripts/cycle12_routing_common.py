@@ -198,19 +198,22 @@ def load_config(path: Path = CONFIG_DEFAULT) -> dict[str, Any]:
     if tuple(config["conditions"]["names"]) != CONDITIONS:
         raise ValueError("Cycle 12 condition order differs from the frozen PLAN")
     runtime = config.get("runtime_revision", {})
-    if runtime.get("mode") != "shared_prefix_kv_branching":
-        raise PermissionError("Cycle 12 runtime revision is not shared-prefix branching")
+    if runtime.get("mode") != "dual_view_canonical_prefix_native_monolithic":
+        raise PermissionError("Cycle 12 runtime revision is not the approved dual view")
     if not all(
         bool(runtime.get(key))
         for key in (
             "preserve_predecessor_artifacts",
+            "canonical_prefix_audit_only",
+            "native_measurement_monolithic",
+            "native_cross_condition_state_diagnostic_only",
             "require_repeated_prefix_state_identity",
             "require_cache_carrier_identity",
             "require_frozen_cache_immutability",
             "require_exact_cached_generation_replay",
         )
     ):
-        raise PermissionError("Cycle 12 shared-prefix runtime contract is incomplete")
+        raise PermissionError("Cycle 12 dual-view runtime contract is incomplete")
     return config
 
 

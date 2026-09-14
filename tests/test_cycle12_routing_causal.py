@@ -39,6 +39,21 @@ class Cycle12RoutingTests(unittest.TestCase):
             Path(cls.config["model"]["snapshot_path"]), local_files_only=True
         )
 
+    def test_dual_view_runtime_contract_is_frozen(self) -> None:
+        runtime = self.config["runtime_revision"]
+        self.assertEqual(runtime["id"], "step1_dual_view_v3")
+        self.assertEqual(
+            runtime["mode"], "dual_view_canonical_prefix_native_monolithic"
+        )
+        self.assertTrue(runtime["canonical_prefix_audit_only"])
+        self.assertTrue(runtime["native_measurement_monolithic"])
+        self.assertTrue(runtime["native_cross_condition_state_diagnostic_only"])
+        self.assertEqual(runtime["predecessor_runtime"], "shared_prefix_kv_branching")
+        self.assertIn(
+            "selective_disengagement_cycle12_routing_dual_view_v3",
+            self.config["paths"]["root"],
+        )
+
     def test_grouped_query_source_contribution_matches_explicit_formula(self) -> None:
         generator = torch.Generator().manual_seed(4)
         scores = torch.randn(1, 4, 5, 5, generator=generator)

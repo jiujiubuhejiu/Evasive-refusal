@@ -87,9 +87,17 @@ def main() -> int:
     assert config["behavior"]["judge"]["manual_fallback"] is False
     assert config["transfer"]["enabled_only_after"] == "H16_ROUTING_CAUSAL_GO_V2"
     runtime = config["runtime_revision"]
-    assert runtime["mode"] == "shared_prefix_kv_branching"
+    assert runtime["id"] == "step1_dual_view_v3"
+    assert runtime["mode"] == "dual_view_canonical_prefix_native_monolithic"
+    assert runtime["authorization_commit"] == (
+        "787d95e9a3210c1a0c5714cd085919b13f02c960"
+    )
     assert runtime["predecessor_status"] == "H16_NOT_EVALUATED_RUNTIME_NONREPRODUCIBLE"
+    assert runtime["predecessor_runtime"] == "shared_prefix_kv_branching"
     assert runtime["preserve_predecessor_artifacts"] is True
+    assert runtime["canonical_prefix_audit_only"] is True
+    assert runtime["native_measurement_monolithic"] is True
+    assert runtime["native_cross_condition_state_diagnostic_only"] is True
     assert runtime["require_repeated_prefix_state_identity"] is True
     assert runtime["require_cache_carrier_identity"] is True
     assert runtime["require_frozen_cache_immutability"] is True
@@ -98,11 +106,45 @@ def main() -> int:
     predecessor_report = read_json(sources["cycle12_initial_step1_report"])
     predecessor_audit = read_jsonl(sources["cycle12_initial_step1_qid_audit"])
     if predecessor_gate.get("status") != runtime["predecessor_status"]:
-        raise PermissionError("Shared-prefix retry predecessor gate changed")
+        raise PermissionError("Dual-view predecessor gate changed")
     if predecessor_report.get("status") != runtime["predecessor_status"]:
-        raise PermissionError("Shared-prefix retry predecessor report changed")
+        raise PermissionError("Dual-view predecessor report changed")
     if len(predecessor_audit) != int(config["cohort"]["expected_qids"]):
-        raise PermissionError("Shared-prefix retry predecessor audit is incomplete")
+        raise PermissionError("Dual-view predecessor audit is incomplete")
+
+    shared_smoke = read_json(sources["cycle12_shared_prefix_smoke_failure"])
+    replay_diagnostic = read_json(sources["cycle12_shared_prefix_replay_diagnostic"])
+    native_carrier_diagnostic = read_json(
+        sources["cycle12_shared_prefix_native_carrier_diagnostic"]
+    )
+    if shared_smoke.get("status") != runtime["predecessor_status"]:
+        raise PermissionError("Shared-prefix smoke failure status changed")
+    for diagnostic in (replay_diagnostic, native_carrier_diagnostic):
+        if diagnostic.get("status") != "CYCLE12_REPLAY_DIAGNOSTIC_COMPLETE":
+            raise PermissionError("Shared-prefix diagnostic status changed")
+        if (
+            diagnostic.get("no_cellwise_statistics") is not True
+            or diagnostic.get("no_judgment") is not True
+        ):
+            raise PermissionError("Shared-prefix diagnostic opened outcomes")
+    predecessor_qids = {
+        str(shared_smoke.get("qid")),
+        str(replay_diagnostic.get("qid")),
+        str(native_carrier_diagnostic.get("qid")),
+    }
+    if len(predecessor_qids) != 1:
+        raise PermissionError("Shared-prefix diagnostics changed stable-hash qid")
+    if replay_diagnostic["strategies"]["k4R_monolithic"]["decoded_exact"] is not True:
+        raise PermissionError("Native monolithic predecessor replay changed")
+    for name in ("k4R_support_split", "k4R_d1_split"):
+        if replay_diagnostic["strategies"][name]["decoded_exact"] is not False:
+            raise PermissionError("Shared-prefix replay failure evidence changed")
+    for name in (
+        "k4R_native_k4R_support_carrier",
+        "k4R_native_k4R_d1_carrier",
+    ):
+        if native_carrier_diagnostic["strategies"][name]["decoded_exact"] is not False:
+            raise PermissionError("Native-carrier replay failure evidence changed")
 
     data_dir = Path(config["paths"]["data"])
     gate_path = data_dir / "preparation_gate.json"
@@ -192,8 +234,40 @@ def main() -> int:
         ):
             raise ValueError("A Cycle 12 recipient-space control source is empty")
 
+        smoke_path = Path(config["paths"]["sanity"]) / "smoke" / "smoke_result.json"
+        smoke = None
+        if smoke_path.is_file():
+            smoke = read_json(smoke_path)
+            if smoke.get("schema_version") != 2:
+                raise PermissionError("Dual-view smoke schema changed")
+            if smoke.get("status") != "CYCLE12_DUAL_VIEW_SMOKE_PASS":
+                raise PermissionError("Dual-view smoke did not pass")
+            if smoke.get("config_sha256") != sha256_file(args.config):
+                raise PermissionError("Dual-view smoke/config hash mismatch")
+            if smoke.get("runtime_mode") != runtime["mode"]:
+                raise PermissionError("Dual-view smoke runtime mismatch")
+            if (
+                smoke.get("canonical_prefix_audit_only") is not True
+                or smoke.get("native_measurement_monolithic") is not True
+                or smoke.get("native_cross_condition_state_diagnostic_only") is not True
+            ):
+                raise PermissionError("Dual-view smoke view contract changed")
+            if str(smoke.get("qid")) not in predecessor_qids:
+                raise PermissionError("Dual-view smoke changed the stable-hash qid")
+            result = smoke.get("result")
+            if not isinstance(result, dict):
+                raise ValueError("Dual-view smoke qid result is missing")
+            contribution_path = Path(str(result.get("contribution_path", "")))
+            if (
+                not contribution_path.is_file()
+                or result.get("contribution_sha256") != sha256_file(contribution_path)
+            ):
+                raise PermissionError("Dual-view smoke contribution artifact changed")
+
         step1_gate_path = Path(config["paths"]["sanity"]) / "step1_gate.json"
         if step1_gate_path.is_file():
+            if smoke is None:
+                raise PermissionError("Step 1 exists without a passing dual-view smoke")
             step1_gate = read_json(step1_gate_path)
             step1_status = str(step1_gate.get("status"))
             valid_step1_statuses = {
@@ -205,6 +279,12 @@ def main() -> int:
                 raise ValueError(f"Unexpected Cycle 12 Step 1 status {step1_status}")
             if step1_gate.get("config_sha256") != sha256_file(args.config):
                 raise PermissionError("Step 1 gate/config hash mismatch")
+            if step1_gate.get("schema_version") != 2:
+                raise PermissionError("Step 1 gate schema changed")
+            if step1_gate.get("runtime_mode") != runtime["mode"]:
+                raise PermissionError("Step 1 gate runtime mismatch")
+            if step1_gate.get("smoke_gate_sha256") != sha256_file(smoke_path):
+                raise PermissionError("Step 1 gate/smoke hash mismatch")
             report_path = Path(str(step1_gate["step1_report"]))
             if step1_gate.get("step1_report_sha256") != sha256_file(report_path):
                 raise PermissionError("Step 1 gate/report hash mismatch")
@@ -213,6 +293,24 @@ def main() -> int:
                 raise PermissionError("Step 1 gate/report status mismatch")
             if report.get("config_sha256") != sha256_file(args.config):
                 raise PermissionError("Step 1 report/config hash mismatch")
+            if report.get("schema_version") != 2:
+                raise PermissionError("Step 1 report schema changed")
+            if report.get("runtime_mode") != runtime["mode"]:
+                raise PermissionError("Step 1 report runtime mismatch")
+            if report.get("smoke_gate_sha256") != sha256_file(smoke_path):
+                raise PermissionError("Step 1 report/smoke hash mismatch")
+            if (
+                report.get("canonical_prefix_audit_only") is not True
+                or report.get("native_measurement_monolithic") is not True
+                or report.get("native_cross_condition_state_diagnostic_gating")
+                is not False
+            ):
+                raise PermissionError("Step 1 report dual-view contract changed")
+            if any(
+                str(name).startswith(("native_support_state", "native_d1_state"))
+                for name in report.get("failed_checks", [])
+            ):
+                raise PermissionError("Native cross-condition diagnostics gated Step 1")
             audit_path = Path(str(report["qid_audit"]))
             if report.get("qid_audit_sha256") != sha256_file(audit_path):
                 raise PermissionError("Step 1 report/qid-audit hash mismatch")
@@ -225,6 +323,23 @@ def main() -> int:
                 raise ValueError("Step 1 audit contains qids outside the frozen cohort")
             if int(report["completed_qids"]) != len(audit):
                 raise ValueError("Step 1 report/audit completion mismatch")
+            for row in audit:
+                if row.get("schema_version") != 2:
+                    raise PermissionError("Step 1 qid audit schema changed")
+                if row.get("runtime_mode") != runtime["mode"]:
+                    raise PermissionError("Step 1 qid audit runtime mismatch")
+                if (
+                    row.get("canonical_prefix_audit_only") is not True
+                    or row.get("native_measurement_monolithic") is not True
+                    or row.get("native_cross_condition_state_diagnostic_only")
+                    is not True
+                ):
+                    raise PermissionError("Step 1 qid dual-view contract changed")
+                if (
+                    row["replay"]["k0"]["exact"] is not True
+                    or row["replay"]["k4R"]["exact"] is not True
+                ):
+                    raise PermissionError("Step 1 qid native replay is not exact")
             if step1_status == "CYCLE12_STEP1_PASS" and audited_qids != prepared_qids:
                 raise ValueError("Passing Step 1 audit does not equal the frozen cohort")
 
@@ -252,6 +367,17 @@ def main() -> int:
                     raise PermissionError("Step 1 extraction script changed")
                 if shard_manifest.get("common_sha256") != common_hash:
                     raise PermissionError("Step 1 common module changed")
+                if shard_manifest.get("schema_version") != 2:
+                    raise PermissionError("Step 1 shard schema changed")
+                if shard_manifest.get("runtime_mode") != runtime["mode"]:
+                    raise PermissionError("Step 1 shard runtime mismatch")
+                if shard_manifest.get("smoke_gate_sha256") != sha256_file(smoke_path):
+                    raise PermissionError("Step 1 shard/smoke hash mismatch")
+                if (
+                    shard_manifest.get("canonical_prefix_audit_only") is not True
+                    or shard_manifest.get("native_measurement_monolithic") is not True
+                ):
+                    raise PermissionError("Step 1 shard dual-view contract changed")
 
             expected_next = (
                 "LAYER_LOCALIZATION" if step1_status == "CYCLE12_STEP1_PASS" else None
@@ -278,10 +404,16 @@ def main() -> int:
                     )
             details = {
                 "preparation_status": status,
+                "smoke_status": smoke["status"],
                 "step1_status": step1_status,
                 "step1_completed_qids": len(audit),
             }
             status = step1_status
+        elif smoke is not None:
+            details = {
+                "preparation_status": status,
+                "smoke_status": smoke["status"],
+            }
 
     result = {
         "status": "CYCLE12_ROUTING_GUARD_PASS",
