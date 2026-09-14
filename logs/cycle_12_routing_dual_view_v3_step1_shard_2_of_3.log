@@ -1,0 +1,73 @@
+[runtime] {"command": [".venv/bin/python", "scripts/extract_selective_cycle12_path_contributions.py", "--config", "configs/selective_disengagement_cycle12_routing_causal_v2.yaml", "--mode", "shard", "--shard-index", "2", "--num-shards", "3", "--device", "cuda", "--resume"], "command_shell": ".venv/bin/python scripts/extract_selective_cycle12_path_contributions.py --config configs/selective_disengagement_cycle12_routing_causal_v2.yaml --mode shard --shard-index 2 --num-shards 3 --device cuda --resume", "cuda_visible_devices": "7", "gpu": "7", "log": "/common/users/wx139/code/LazyMode/logs/cycle_12_routing_dual_view_v3_step1_shard_2_of_3.log", "resume_command": ".venv/bin/python scripts/extract_selective_cycle12_path_contributions.py --config configs/selective_disengagement_cycle12_routing_causal_v2.yaml --mode shard --shard-index 2 --num-shards 3 --device cuda --resume", "runtime_manifest": "/common/users/wx139/code/LazyMode/outputs/selective_disengagement_cycle12_routing_dual_view_v3/runtime/step1_shard_2_of_3.json", "schema_version": 1, "session": "c12_dv3_s1_2_of_3", "started_at_utc": "2026-09-14T04:57:54.968106+00:00", "status": "RUNNING", "worker_pid": 2657655, "working_directory": "/common/users/wx139/code/LazyMode"}
+[shard] 2/3 done=0 todo=66 device=cuda
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  4.81it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  4.92it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  4.93it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  4.81it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  4.84it/s]
+Loaded pretrained model meta-llama/Llama-3.1-8B-Instruct into HookedTransformer
+[model] loaded=meta-llama/Meta-Llama-3.1-8B-Instruct revision=0e9e39f249a16976918f6564b8830bc894c89659 device=cuda
+[progress] shard=2 1/66 qid=3hop1__104732_50615_480870 rate=0.0334/s
+[progress] shard=2 2/66 qid=3hop1__106139_81195_67444 rate=0.0208/s
+[progress] shard=2 3/66 qid=3hop1__108989_771265_1940 rate=0.0218/s
+[progress] shard=2 4/66 qid=3hop1__120823_7019_48224 rate=0.0227/s
+[progress] shard=2 5/66 qid=3hop1__130679_56750_44492 rate=0.0232/s
+[progress] shard=2 6/66 qid=3hop1__131450_548096_527472 rate=0.0246/s
+[progress] shard=2 7/66 qid=3hop1__136439_35178_686699 rate=0.0239/s
+[progress] shard=2 8/66 qid=3hop1__14235_56765_148411 rate=0.0241/s
+[progress] shard=2 9/66 qid=3hop1__153511_701863_22000 rate=0.0232/s
+[progress] shard=2 10/66 qid=3hop1__160794_11248_11179 rate=0.0238/s
+[progress] shard=2 11/66 qid=3hop1__162189_35178_826724 rate=0.0240/s
+[progress] shard=2 12/66 qid=3hop1__16401_4520_59736 rate=0.0236/s
+[progress] shard=2 13/66 qid=3hop1__171895_280480_194644 rate=0.0238/s
+[progress] shard=2 14/66 qid=3hop1__181511_797479_81829 rate=0.0239/s
+[progress] shard=2 15/66 qid=3hop1__190377_490280_41330 rate=0.0243/s
+[progress] shard=2 16/66 qid=3hop1__214286_852454_26118 rate=0.0246/s
+[progress] shard=2 17/66 qid=3hop1__22527_146265_82082 rate=0.0243/s
+[progress] shard=2 18/66 qid=3hop1__234534_50519_64447 rate=0.0240/s
+[progress] shard=2 19/66 qid=3hop1__239347_501716_79175 rate=0.0243/s
+[progress] shard=2 20/66 qid=3hop1__26417_449353_12320 rate=0.0246/s
+[progress] shard=2 21/66 qid=3hop1__299857_69818_308059 rate=0.0245/s
+[progress] shard=2 22/66 qid=3hop1__33286_22372_45098 rate=0.0248/s
+[progress] shard=2 23/66 qid=3hop1__352838_745783_71511 rate=0.0248/s
+[progress] shard=2 24/66 qid=3hop1__386632_291186_50964 rate=0.0250/s
+[progress] shard=2 25/66 qid=3hop1__4017_671787_54366 rate=0.0252/s
+[progress] shard=2 26/66 qid=3hop1__425384_652332_69397 rate=0.0255/s
+[progress] shard=2 27/66 qid=3hop1__429998_809999_533791 rate=0.0253/s
+[progress] shard=2 28/66 qid=3hop1__476951_652332_69397 rate=0.0254/s
+[progress] shard=2 29/66 qid=3hop1__48523_777020_31361 rate=0.0251/s
+[progress] shard=2 30/66 qid=3hop1__51280_6975_63427 rate=0.0251/s
+[progress] shard=2 31/66 qid=3hop1__52213_751642_160613 rate=0.0251/s
+[progress] shard=2 32/66 qid=3hop1__548676_833680_784866 rate=0.0253/s
+[progress] shard=2 33/66 qid=3hop1__599076_428297_590551 rate=0.0256/s
+[progress] shard=2 34/66 qid=3hop1__621401_782843_75255 rate=0.0258/s
+[progress] shard=2 35/66 qid=3hop1__638093_715836_26008 rate=0.0258/s
+[progress] shard=2 36/66 qid=3hop1__684351_10446_50948 rate=0.0257/s
+[progress] shard=2 37/66 qid=3hop1__69866_66733_33264 rate=0.0257/s
+[progress] shard=2 38/66 qid=3hop1__709382_146811_31312 rate=0.0255/s
+[progress] shard=2 39/66 qid=3hop1__750125_183029_831331 rate=0.0255/s
+[progress] shard=2 40/66 qid=3hop1__755191_780678_366897 rate=0.0255/s
+[progress] shard=2 41/66 qid=3hop1__765211_832324_795274 rate=0.0257/s
+[progress] shard=2 42/66 qid=3hop1__780836_369053_59330 rate=0.0255/s
+[progress] shard=2 43/66 qid=3hop1__8294_15324_44132 rate=0.0255/s
+[progress] shard=2 44/66 qid=3hop1__83954_482320_707201 rate=0.0256/s
+[progress] shard=2 45/66 qid=3hop1__860834_643936_36283 rate=0.0256/s
+[progress] shard=2 46/66 qid=3hop1__95375_147364_40239 rate=0.0254/s
+[progress] shard=2 47/66 qid=3hop2__103837_49355_89217 rate=0.0252/s
+[progress] shard=2 48/66 qid=3hop2__106350_21987_831253 rate=0.0252/s
+[progress] shard=2 49/66 qid=3hop2__162189_246947_73761 rate=0.0252/s
+[progress] shard=2 50/66 qid=3hop2__29467_132008_73594 rate=0.0253/s
+[progress] shard=2 51/66 qid=3hop2__30796_656547_24137 rate=0.0253/s
+[progress] shard=2 52/66 qid=3hop2__63595_20053_53125 rate=0.0251/s
+[progress] shard=2 53/66 qid=3hop2__70826_10543_89217 rate=0.0249/s
+[progress] shard=2 54/66 qid=3hop2__79453_418966_66325 rate=0.0249/s
+[progress] shard=2 55/66 qid=3hop2__9998_158735_46960 rate=0.0249/s
+[progress] shard=2 56/66 qid=4hop1__20527_35341_71250_135051 rate=0.0247/s
+[progress] shard=2 57/66 qid=4hop1__231402_783837_136629_126075 rate=0.0246/s
+[progress] shard=2 58/66 qid=4hop1__314513_106790_158589_157932 rate=0.0245/s
+[progress] shard=2 59/66 qid=4hop1__64964_84660_56765_148411 rate=0.0243/s
+[progress] shard=2 60/66 qid=4hop1__709382_146811_31258_43153 rate=0.0243/s
+[progress] shard=2 61/66 qid=4hop2__53235_83819_57802_311656 rate=0.0240/s
+[progress] shard=2 62/66 qid=4hop2__724536_810753_75897_19629 rate=0.0239/s
+[progress] shard=2 63/66 qid=4hop3__17249_45116_37620_47790 rate=0.0237/s
+[progress] shard=2 64/66 qid=4hop3__31642_754527_8373_20507 rate=0.0236/s
+[progress] shard=2 65/66 qid=4hop3__493923_300471_583182_62462 rate=0.0234/s
+[progress] shard=2 66/66 qid=4hop3__724536_75897_26851_19700 rate=0.0233/s
+[done] shard=2 qids=66
+[runtime] exit_code=0 signal=None ended_at_utc=2026-09-14T05:46:02.519840+00:00

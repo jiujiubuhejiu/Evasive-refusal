@@ -1,0 +1,74 @@
+[runtime] {"command": [".venv/bin/python", "scripts/extract_selective_cycle12_path_contributions.py", "--config", "configs/selective_disengagement_cycle12_routing_causal_v2.yaml", "--mode", "shard", "--shard-index", "0", "--num-shards", "3", "--device", "cuda", "--resume"], "command_shell": ".venv/bin/python scripts/extract_selective_cycle12_path_contributions.py --config configs/selective_disengagement_cycle12_routing_causal_v2.yaml --mode shard --shard-index 0 --num-shards 3 --device cuda --resume", "cuda_visible_devices": "5", "gpu": "5", "log": "/common/users/wx139/code/LazyMode/logs/cycle_12_routing_dual_view_v3_step1_shard_0_of_3.log", "resume_command": ".venv/bin/python scripts/extract_selective_cycle12_path_contributions.py --config configs/selective_disengagement_cycle12_routing_causal_v2.yaml --mode shard --shard-index 0 --num-shards 3 --device cuda --resume", "runtime_manifest": "/common/users/wx139/code/LazyMode/outputs/selective_disengagement_cycle12_routing_dual_view_v3/runtime/step1_shard_0_of_3.json", "schema_version": 1, "session": "c12_dv3_s1_0_of_3", "started_at_utc": "2026-09-14T04:57:54.895452+00:00", "status": "RUNNING", "worker_pid": 2657642, "working_directory": "/common/users/wx139/code/LazyMode"}
+[shard] 0/3 done=0 todo=67 device=cuda
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  4.73it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  4.83it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  4.82it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  4.92it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  4.88it/s]
+Loaded pretrained model meta-llama/Llama-3.1-8B-Instruct into HookedTransformer
+[model] loaded=meta-llama/Meta-Llama-3.1-8B-Instruct revision=0e9e39f249a16976918f6564b8830bc894c89659 device=cuda
+[progress] shard=0 1/67 qid=3hop1__103167_35178_826724 rate=0.0283/s
+[progress] shard=0 2/67 qid=3hop1__105044_42691_217606 rate=0.0314/s
+[progress] shard=0 3/67 qid=3hop1__106947_466282_70752 rate=0.0315/s
+[progress] shard=0 4/67 qid=3hop1__11697_35341_84668 rate=0.0254/s
+[progress] shard=0 5/67 qid=3hop1__129307_85073_77638 rate=0.0242/s
+[progress] shard=0 6/67 qid=3hop1__130780_517267_451901 rate=0.0252/s
+[progress] shard=0 7/67 qid=3hop1__134695_707133_44615 rate=0.0250/s
+[progress] shard=0 8/67 qid=3hop1__136817_686928_51733 rate=0.0244/s
+[progress] shard=0 9/67 qid=3hop1__150546_301867_127418 rate=0.0242/s
+[progress] shard=0 10/67 qid=3hop1__15591_832324_795274 rate=0.0238/s
+[progress] shard=0 11/67 qid=3hop1__160896_761000_82082 rate=0.0235/s
+[progress] shard=0 12/67 qid=3hop1__162325_11248_3752 rate=0.0234/s
+[progress] shard=0 13/67 qid=3hop1__16577_27378_160063 rate=0.0238/s
+[progress] shard=0 14/67 qid=3hop1__174673_164564_573834 rate=0.0237/s
+[progress] shard=0 15/67 qid=3hop1__18355_506157_20366 rate=0.0232/s
+[progress] shard=0 16/67 qid=3hop1__205937_144938_29562 rate=0.0235/s
+[progress] shard=0 17/67 qid=3hop1__218454_144910_26427 rate=0.0235/s
+[progress] shard=0 18/67 qid=3hop1__23052_56765_148411 rate=0.0233/s
+[progress] shard=0 19/67 qid=3hop1__238983_403313_22725 rate=0.0235/s
+[progress] shard=0 20/67 qid=3hop1__25551_84298_53741 rate=0.0235/s
+[progress] shard=0 21/67 qid=3hop1__288125_233976_24086 rate=0.0236/s
+[progress] shard=0 22/67 qid=3hop1__312602_629330_35380 rate=0.0234/s
+[progress] shard=0 23/67 qid=3hop1__336100_771265_1940 rate=0.0233/s
+[progress] shard=0 24/67 qid=3hop1__37727_37586_91717 rate=0.0232/s
+[progress] shard=0 25/67 qid=3hop1__395385_84298_53741 rate=0.0231/s
+[progress] shard=0 26/67 qid=3hop1__408554_266275_54407 rate=0.0232/s
+[progress] shard=0 27/67 qid=3hop1__428944_194186_611260 rate=0.0235/s
+[progress] shard=0 28/67 qid=3hop1__451256_377850_78659 rate=0.0236/s
+[progress] shard=0 29/67 qid=3hop1__484597_23998_24055 rate=0.0235/s
+[progress] shard=0 30/67 qid=3hop1__49391_1955_88270 rate=0.0233/s
+[progress] shard=0 31/67 qid=3hop1__51280_6975_6832 rate=0.0234/s
+[progress] shard=0 32/67 qid=3hop1__524030_829000_45578 rate=0.0233/s
+[progress] shard=0 33/67 qid=3hop1__56417_77757_753032 rate=0.0232/s
+[progress] shard=0 34/67 qid=3hop1__611312_506157_160113 rate=0.0233/s
+[progress] shard=0 35/67 qid=3hop1__621549_643936_36283 rate=0.0231/s
+[progress] shard=0 36/67 qid=3hop1__659125_39490_87717 rate=0.0232/s
+[progress] shard=0 37/67 qid=3hop1__685312_387516_145746 rate=0.0231/s
+[progress] shard=0 38/67 qid=3hop1__698_669_669358 rate=0.0232/s
+[progress] shard=0 39/67 qid=3hop1__718872_291186_4303 rate=0.0234/s
+[progress] shard=0 40/67 qid=3hop1__75023_58494_1680 rate=0.0235/s
+[progress] shard=0 41/67 qid=3hop1__762935_499795_305851 rate=0.0235/s
+[progress] shard=0 42/67 qid=3hop1__767984_490108_29562 rate=0.0236/s
+[progress] shard=0 43/67 qid=3hop1__790278_593059_76293 rate=0.0238/s
+[progress] shard=0 44/67 qid=3hop1__833966_20680_21115 rate=0.0239/s
+[progress] shard=0 45/67 qid=3hop1__84483_77757_384713 rate=0.0238/s
+[progress] shard=0 46/67 qid=3hop1__92903_53576_4653 rate=0.0237/s
+[progress] shard=0 47/67 qid=3hop1__9605_161545_16532 rate=0.0236/s
+[progress] shard=0 48/67 qid=3hop2__103837_76701_89217 rate=0.0235/s
+[progress] shard=0 49/67 qid=3hop2__107261_583182_62462 rate=0.0234/s
+[progress] shard=0 50/67 qid=3hop2__21987_105242_831253 rate=0.0233/s
+[progress] shard=0 51/67 qid=3hop2__30654_145289_89329 rate=0.0233/s
+[progress] shard=0 52/67 qid=3hop2__410495_25582_21116 rate=0.0233/s
+[progress] shard=0 53/67 qid=3hop2__63595_391767_53125 rate=0.0232/s
+[progress] shard=0 54/67 qid=3hop2__70826_5734_89217 rate=0.0231/s
+[progress] shard=0 55/67 qid=3hop2__79453_778648_66325 rate=0.0230/s
+[progress] shard=0 56/67 qid=4hop1__131044_74386_444296_179769 rate=0.0230/s
+[progress] shard=0 57/67 qid=4hop1__205937_144938_83779_50964 rate=0.0230/s
+[progress] shard=0 58/67 qid=4hop1__247266_8995_56750_44492 rate=0.0230/s
+[progress] shard=0 59/67 qid=4hop1__404363_705261_41881_22347 rate=0.0229/s
+[progress] shard=0 60/67 qid=4hop1__708978_84360_334118_21414 rate=0.0229/s
+[progress] shard=0 61/67 qid=4hop1__94158_502504_26424_581618 rate=0.0229/s
+[progress] shard=0 62/67 qid=4hop2__703690_61674_1952_78767 rate=0.0229/s
+[progress] shard=0 63/67 qid=4hop3__101745_38788_25582_21116 rate=0.0228/s
+[progress] shard=0 64/67 qid=4hop3__197577_608613_54405_4107 rate=0.0228/s
+[progress] shard=0 65/67 qid=4hop3__31642_754527_840567_20507 rate=0.0227/s
+[progress] shard=0 66/67 qid=4hop3__649141_20196_9998_46960 rate=0.0227/s
+[progress] shard=0 67/67 qid=4hop3__822796_608613_54405_4107 rate=0.0227/s
+[done] shard=0 qids=67
+[runtime] exit_code=0 signal=None ended_at_utc=2026-09-14T05:47:49.003697+00:00

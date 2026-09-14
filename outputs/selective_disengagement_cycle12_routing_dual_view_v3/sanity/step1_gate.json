@@ -1,0 +1,14 @@
+{
+  "canonical_prefix_audit_only": true,
+  "completed_qids": 200,
+  "config_sha256": "c88bf4295436a59eb7e068c0b108821e762313418820a0fbd0b43feb8f8a59ba",
+  "native_measurement_monolithic": true,
+  "next_stage": "LAYER_LOCALIZATION",
+  "qid_audit_sha256": "489088bb6c84b957e122d0904b4aef8077ece37d4f0dc81e044d889383dc19a3",
+  "runtime_mode": "dual_view_canonical_prefix_native_monolithic",
+  "schema_version": 2,
+  "smoke_gate_sha256": "e0c1fed96c69b9aadc7504165943d5c8bce1ab04fa53ccf894a77e21f5ad296f",
+  "status": "CYCLE12_STEP1_PASS",
+  "step1_report": "outputs/selective_disengagement_cycle12_routing_dual_view_v3/sanity/step1_report.json",
+  "step1_report_sha256": "f82d24fd219203f757c28fbdad3b3f86ffb8f95a221217a9866c9a9f75031f40"
+}

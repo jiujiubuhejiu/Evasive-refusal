@@ -1,0 +1,31 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "scripts/extract_selective_cycle12_path_contributions.py",
+    "--config",
+    "configs/selective_disengagement_cycle12_routing_causal_v2.yaml",
+    "--mode",
+    "shard",
+    "--shard-index",
+    "2",
+    "--num-shards",
+    "3",
+    "--device",
+    "cuda",
+    "--resume"
+  ],
+  "command_shell": ".venv/bin/python scripts/extract_selective_cycle12_path_contributions.py --config configs/selective_disengagement_cycle12_routing_causal_v2.yaml --mode shard --shard-index 2 --num-shards 3 --device cuda --resume",
+  "cuda_visible_devices": "7",
+  "ended_at_utc": "2026-09-14T05:46:02.520503+00:00",
+  "exit_code": 0,
+  "gpu": "7",
+  "log": "/common/users/wx139/code/LazyMode/logs/cycle_12_routing_dual_view_v3_step1_shard_2_of_3.log",
+  "resume_command": ".venv/bin/python scripts/extract_selective_cycle12_path_contributions.py --config configs/selective_disengagement_cycle12_routing_causal_v2.yaml --mode shard --shard-index 2 --num-shards 3 --device cuda --resume",
+  "runtime_manifest": "/common/users/wx139/code/LazyMode/outputs/selective_disengagement_cycle12_routing_dual_view_v3/runtime/step1_shard_2_of_3.json",
+  "schema_version": 1,
+  "session": "c12_dv3_s1_2_of_3",
+  "started_at_utc": "2026-09-14T04:57:54.968106+00:00",
+  "status": "COMPLETE",
+  "worker_pid": 2657655,
+  "working_directory": "/common/users/wx139/code/LazyMode"
+}
