@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import statistics
 import sys
 from pathlib import Path
 
@@ -34,6 +35,14 @@ REQUIREMENT_FLAGS = (
     "require_no_human_review",
     "require_direction_after_primary_go",
 )
+
+LOCALIZATION_INPUT_FIELDS = {
+    "answer_token_ids",
+    "prompt_token_ids",
+    "qid",
+    "recipient",
+    "support_token_indices",
+}
 
 
 def files_below(path: Path) -> list[Path]:
@@ -409,6 +418,254 @@ def main() -> int:
                 "step1_completed_qids": len(audit),
             }
             status = step1_status
+            localization_dir = Path(config["paths"]["localization"])
+            localization_input_manifest_path = (
+                localization_dir / "localization_input_manifest.json"
+            )
+            localization_input_manifest = None
+            if localization_input_manifest_path.is_file():
+                localization_input_manifest = read_json(
+                    localization_input_manifest_path
+                )
+                expected_development = {
+                    str(row["qid"])
+                    for row in records
+                    if row["cell"] == "ROBUST_CAG" and int(row["fold"]) in {0, 1}
+                }
+                expected_heldout = {
+                    str(row["qid"])
+                    for row in records
+                    if row["cell"] == "ROBUST_CAG" and int(row["fold"]) in {2, 3, 4}
+                }
+                if (
+                    localization_input_manifest.get("status")
+                    != "CYCLE12_LOCALIZATION_INPUT_PASS"
+                    or localization_input_manifest.get("config_sha256")
+                    != sha256_file(args.config)
+                    or localization_input_manifest.get("step1_gate_sha256")
+                    != sha256_file(step1_gate_path)
+                    or localization_input_manifest.get("official_paths_sha256")
+                    != sha256_file(records_path)
+                    or localization_input_manifest.get("input_fields")
+                    != sorted(LOCALIZATION_INPUT_FIELDS)
+                    or localization_input_manifest.get("selection_cell")
+                    != "ROBUST_CAG"
+                    or localization_input_manifest.get("selection_folds") != [0, 1]
+                    or localization_input_manifest.get("source_condition") != "k0"
+                    or localization_input_manifest.get("no_k4_effect") is not True
+                    or localization_input_manifest.get(
+                        "no_ruf_pof_load_assisted_effect"
+                    )
+                    is not True
+                    or localization_input_manifest.get("model_forward") is not False
+                    or localization_input_manifest.get("script_sha256")
+                    != sha256_file(
+                        Path("scripts/localize_selective_cycle12_layers.py")
+                    )
+                    or localization_input_manifest.get("intervention_sha256")
+                    != sha256_file(Path("scripts/cycle12_routing_interventions.py"))
+                ):
+                    raise PermissionError(
+                        "Sanitized localization input manifest changed"
+                    )
+                localization_input_path = Path(
+                    str(localization_input_manifest["localization_inputs"])
+                )
+                if localization_input_manifest.get(
+                    "localization_inputs_sha256"
+                ) != sha256_file(localization_input_path):
+                    raise PermissionError("Sanitized localization input changed")
+                localization_input_rows = read_jsonl(localization_input_path)
+                if (
+                    len(localization_input_rows) != len(expected_development)
+                    or {str(row["qid"]) for row in localization_input_rows}
+                    != expected_development
+                    or any(
+                        set(row) != LOCALIZATION_INPUT_FIELDS
+                        for row in localization_input_rows
+                    )
+                    or int(localization_input_manifest["development_qids"])
+                    != len(expected_development)
+                    or int(localization_input_manifest["heldout_qids_unopened"])
+                    != len(expected_heldout)
+                ):
+                    raise PermissionError(
+                        "Localization input is incomplete or retains prohibited fields"
+                    )
+                details["localization_input_status"] = (
+                    "CYCLE12_LOCALIZATION_INPUT_PASS"
+                )
+                details["localization_development_qids"] = len(
+                    localization_input_rows
+                )
+            localization_gate_path = localization_dir / "localization_gate.json"
+            if step1_status == "CYCLE12_STEP1_PASS" and localization_gate_path.is_file():
+                if localization_input_manifest is None:
+                    raise PermissionError(
+                        "Localization result exists without a sanitized input manifest"
+                    )
+                localization_gate = read_json(localization_gate_path)
+                if (
+                    localization_gate.get("status")
+                    != "CYCLE12_LAYER_LOCALIZATION_PASS"
+                    or localization_gate.get("config_sha256")
+                    != sha256_file(args.config)
+                    or localization_gate.get("step1_gate_sha256")
+                    != sha256_file(step1_gate_path)
+                    or localization_gate.get(
+                        "localization_input_manifest_sha256"
+                    )
+                    != sha256_file(localization_input_manifest_path)
+                    or localization_gate.get("next_stage") != "STEP2_UTILIZATION"
+                ):
+                    raise PermissionError("Localization gate contract changed")
+                localization_report_path = Path(
+                    str(localization_gate["localization_report"])
+                )
+                if (
+                    localization_gate.get("localization_report_sha256")
+                    != sha256_file(localization_report_path)
+                ):
+                    raise PermissionError("Localization gate/report hash mismatch")
+                localization_report = read_json(localization_report_path)
+                if (
+                    localization_report.get("status")
+                    != "CYCLE12_LAYER_LOCALIZATION_PASS"
+                    or localization_report.get("selection_cell") != "ROBUST_CAG"
+                    or localization_report.get("selection_folds") != [0, 1]
+                    or localization_report.get("source_condition") != "k0"
+                    or localization_report.get(
+                        "localization_input_manifest_sha256"
+                    )
+                    != sha256_file(localization_input_manifest_path)
+                    or localization_report.get("no_k4_effect") is not True
+                    or localization_report.get(
+                        "no_ruf_pof_load_assisted_effect"
+                    )
+                    is not True
+                ):
+                    raise PermissionError("Localization leakage boundary changed")
+                expected_development = {
+                    str(row["qid"])
+                    for row in records
+                    if row["cell"] == "ROBUST_CAG" and int(row["fold"]) in {0, 1}
+                }
+                expected_heldout = {
+                    str(row["qid"])
+                    for row in records
+                    if row["cell"] == "ROBUST_CAG" and int(row["fold"]) in {2, 3, 4}
+                }
+                localization_audit_path = Path(
+                    str(localization_report["qid_audit"])
+                )
+                if (
+                    localization_report.get("qid_audit_sha256")
+                    != sha256_file(localization_audit_path)
+                ):
+                    raise PermissionError("Localization qid audit changed")
+                localization_rows = read_jsonl(localization_audit_path)
+                if (
+                    {str(row["qid"]) for row in localization_rows}
+                    != expected_development
+                    or len(localization_rows) != len(expected_development)
+                ):
+                    raise PermissionError("Localization cohort leaked or changed")
+                if any(
+                    row.get("cell") != "ROBUST_CAG"
+                    or row.get("source_condition") != "k0"
+                    or row.get("no_k4_effect") is not True
+                    or row.get("no_ruf_pof_load_assisted_effect") is not True
+                    for row in localization_rows
+                ):
+                    raise PermissionError("Localization qid rows opened prohibited effects")
+                if (
+                    int(localization_report["development_qids"])
+                    != len(expected_development)
+                    or int(localization_report["heldout_qids_unopened"])
+                    != len(expected_heldout)
+                ):
+                    raise PermissionError("Localization split counts changed")
+                layer_scores_path = Path(
+                    str(localization_report["layer_scores"])
+                )
+                if (
+                    localization_report.get("layer_scores_sha256")
+                    != sha256_file(layer_scores_path)
+                ):
+                    raise PermissionError("Localization layer scores changed")
+                layer_scores = read_jsonl(layer_scores_path)
+                expected_layers = list(range(1, 31))
+                if [int(row["layer"]) for row in layer_scores] != expected_layers:
+                    raise PermissionError("Localization candidate layers changed")
+                for layer_index, layer in enumerate(expected_layers):
+                    observed = statistics.fmean(
+                        float(row["layers"][layer_index]["utilization"])
+                        for row in localization_rows
+                    )
+                    if observed != float(layer_scores[layer_index]["mean_utilization"]):
+                        raise PermissionError("Localization mean was not replayable")
+                peak = max(
+                    float(row["mean_utilization"]) for row in layer_scores
+                )
+                center = min(
+                    int(row["layer"])
+                    for row in layer_scores
+                    if float(row["mean_utilization"]) == peak
+                )
+                region = [center - 1, center, center + 1]
+                if (
+                    int(localization_gate["selected_center_layer"]) != center
+                    or list(localization_gate["selected_region"]) != region
+                    or int(localization_report["selected_center_layer"]) != center
+                    or list(localization_report["selected_region"]) != region
+                ):
+                    raise PermissionError("Localization selection rule was not replayable")
+                localization_manifest_paths = sorted(
+                    (Path(config["paths"]["localization"]) / "shards").glob(
+                        "shard_*_of_*.manifest.json"
+                    )
+                )
+                if [
+                    sha256_file(path) for path in localization_manifest_paths
+                ] != list(localization_report["shard_manifest_sha256"]):
+                    raise PermissionError("Localization shard manifests changed")
+                localization_script_hash = sha256_file(
+                    Path("scripts/localize_selective_cycle12_layers.py")
+                )
+                intervention_hash = sha256_file(
+                    Path("scripts/cycle12_routing_interventions.py")
+                )
+                for localization_manifest_path in localization_manifest_paths:
+                    localization_manifest = read_json(localization_manifest_path)
+                    if (
+                        localization_manifest.get("status") != "COMPLETE"
+                        or localization_manifest.get("script_sha256")
+                        != localization_script_hash
+                        or localization_manifest.get("intervention_sha256")
+                        != intervention_hash
+                        or localization_manifest.get("step1_gate_sha256")
+                        != sha256_file(step1_gate_path)
+                        or localization_manifest.get(
+                            "localization_input_manifest_sha256"
+                        )
+                        != sha256_file(localization_input_manifest_path)
+                        or localization_manifest.get("localization_inputs_sha256")
+                        != localization_input_manifest.get(
+                            "localization_inputs_sha256"
+                        )
+                        or localization_manifest.get("no_k4_effect") is not True
+                        or localization_manifest.get(
+                            "no_ruf_pof_load_assisted_effect"
+                        )
+                        is not True
+                    ):
+                        raise PermissionError(
+                            "Localization shard lineage or boundary changed"
+                        )
+                details["localization_status"] = localization_gate["status"]
+                details["selected_center_layer"] = center
+                details["selected_region"] = region
+                status = str(localization_gate["status"])
         elif smoke is not None:
             details = {
                 "preparation_status": status,

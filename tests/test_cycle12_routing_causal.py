@@ -23,11 +23,20 @@ from scripts.cycle12_routing_common import (
     load_config,
     mean_answer_log_likelihood,
     random_same_norm,
+    read_json,
+    read_jsonl,
     source_head_z,
     project_head_z,
     self_patch_max_logit_diff_cached,
     self_patch_max_logit_diff,
     source_contribution,
+)
+from scripts.cycle12_routing_interventions import (
+    teacher_forced_path_ablation_score,
+)
+from scripts.localize_selective_cycle12_layers import (
+    LOCALIZATION_INPUT_FIELDS,
+    localization_inputs,
 )
 
 
@@ -183,6 +192,60 @@ class Cycle12RoutingTests(unittest.TestCase):
         )
         self.assertEqual(cached, original)
 
+    def test_teacher_forced_path_ablation_recomputes_and_norm_matches(self) -> None:
+        cfg = HookedTransformerConfig(
+            n_layers=2,
+            d_model=8,
+            n_ctx=16,
+            d_head=4,
+            n_heads=2,
+            n_key_value_heads=1,
+            d_mlp=16,
+            d_vocab=32,
+            act_fn="relu",
+            normalization_type="RMS",
+            positional_embedding_type="rotary",
+            rotary_dim=4,
+            device="cpu",
+        )
+        model = HookedTransformer(cfg)
+        common = {
+            "model": model,
+            "prompt_token_ids": [1, 2, 3, 4],
+            "answer_token_ids": [5, 6],
+            "recipient": 3,
+            "support_indices": [0, 1],
+            "selected_layers": [0, 1],
+            "qid": "synthetic-qid",
+            "random_seed": 17,
+            "random_salt": "utilization",
+            "epsilon": 1.0e-8,
+        }
+        self_score = teacher_forced_path_ablation_score(**common, arm="self")
+        gold = teacher_forced_path_ablation_score(**common, arm="gold")
+        random_first = teacher_forced_path_ablation_score(**common, arm="random")
+        random_second = teacher_forced_path_ablation_score(**common, arm="random")
+        distractor = teacher_forced_path_ablation_score(
+            **common,
+            arm="distractor",
+            distractor_indices=[2],
+        )
+        for result in (self_score, gold, random_first, distractor):
+            self.assertTrue(torch.isfinite(torch.tensor(result["mean_log_likelihood"])))
+        self.assertEqual(self_score["interventions"], [])
+        self.assertEqual(len(gold["interventions"]), 2)
+        self.assertEqual(
+            random_first["mean_log_likelihood"],
+            random_second["mean_log_likelihood"],
+        )
+        for result in (gold, random_first, distractor):
+            self.assertTrue(
+                all(
+                    intervention["norm_error"] < 1.0e-5
+                    for intervention in result["interventions"]
+                )
+            )
+
     def test_mean_answer_log_likelihood_indexes_prompt_boundary(self) -> None:
         logits = torch.zeros(1, 5, 7)
         logits[0, 2, 4] = 3
@@ -192,6 +255,19 @@ class Cycle12RoutingTests(unittest.TestCase):
             [logits[0, 2].log_softmax(-1)[4], logits[0, 3].log_softmax(-1)[5]]
         ).mean()
         self.assertTrue(torch.equal(score, expected))
+
+    def test_localization_projection_is_robust_k0_only(self) -> None:
+        preparation = read_json(
+            Path(self.config["paths"]["data"]) / "preparation_gate.json"
+        )
+        records = read_jsonl(Path(preparation["official_paths"]))
+        development, heldout_count = localization_inputs(self.config, records)
+        self.assertEqual(len(development), 38)
+        self.assertEqual(heldout_count, 52)
+        self.assertEqual(len({row["qid"] for row in development}), 38)
+        self.assertTrue(
+            all(set(row) == set(LOCALIZATION_INPUT_FIELDS) for row in development)
+        )
 
     def test_real_tokenizer_prefix_and_neutral_position_contract(self) -> None:
         support = [

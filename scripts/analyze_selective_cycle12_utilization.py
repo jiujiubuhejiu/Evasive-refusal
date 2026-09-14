@@ -70,6 +70,45 @@ def main() -> int:
             elif step1_status != "CYCLE12_STEP1_PASS":
                 raise ValueError(f"Unexpected Step 1 status {step1_status}")
             else:
+                localization_gate_path = (
+                    Path(config["paths"]["localization"])
+                    / "localization_gate.json"
+                )
+                if not localization_gate_path.exists():
+                    input_manifest_path = (
+                        Path(config["paths"]["localization"])
+                        / "localization_input_manifest.json"
+                    )
+                    result = {
+                        "cycle": 12,
+                        "hypothesis": "H16",
+                        "primary_decision": "PENDING_LAYER_LOCALIZATION",
+                        "evaluated": False,
+                        "localization_input_prepared": input_manifest_path.exists(),
+                    }
+                    print(
+                        json.dumps(
+                            result, ensure_ascii=False, sort_keys=True, indent=2
+                        )
+                    )
+                    return 0
+                localization_gate = read_json(localization_gate_path)
+                if (
+                    localization_gate.get("status")
+                    != "CYCLE12_LAYER_LOCALIZATION_PASS"
+                    or localization_gate.get("config_sha256")
+                    != sha256_file(args.config)
+                    or localization_gate.get("step1_gate_sha256")
+                    != sha256_file(step1_gate_path)
+                ):
+                    raise PermissionError("Localization gate contract changed")
+                localization_report_path = Path(
+                    str(localization_gate["localization_report"])
+                )
+                if localization_gate.get(
+                    "localization_report_sha256"
+                ) != sha256_file(localization_report_path):
+                    raise PermissionError("Localization gate/report hash mismatch")
                 utilization_gate = (
                     Path(config["paths"]["utilization"]) / "step2_gate.json"
                 )
@@ -77,8 +116,14 @@ def main() -> int:
                     result = {
                         "cycle": 12,
                         "hypothesis": "H16",
-                        "primary_decision": "PENDING_LAYER_LOCALIZATION_OR_STEP2",
+                        "primary_decision": "PENDING_STEP2",
                         "evaluated": False,
+                        "selected_center_layer": int(
+                            localization_gate["selected_center_layer"]
+                        ),
+                        "selected_region": list(
+                            localization_gate["selected_region"]
+                        ),
                     }
                 else:
                     result = read_json(utilization_gate)

@@ -1,0 +1,33 @@
+{
+  "config_sha256": "c88bf4295436a59eb7e068c0b108821e762313418820a0fbd0b43feb8f8a59ba",
+  "development_qids": 38,
+  "heldout_qids_unopened": 52,
+  "input_fields": [
+    "answer_token_ids",
+    "prompt_token_ids",
+    "qid",
+    "recipient",
+    "support_token_indices"
+  ],
+  "intervention_sha256": "0459a82e9a05d082076fe69d687ad0e7235b2ac56fc1b32fc7ba3c9300a0acce",
+  "localization_inputs": "outputs/selective_disengagement_cycle12_routing_dual_view_v3/localization/localization_inputs.jsonl",
+  "localization_inputs_sha256": "a31a05e136d56fe8587a9775abdd929f5c08dc96c3e407fefd7c8ec22f993b21",
+  "model_forward": false,
+  "no_k4_effect": true,
+  "no_ruf_pof_load_assisted_effect": true,
+  "official_paths": "outputs/selective_disengagement_cycle12_routing_dual_view_v3/data/official_paths.jsonl",
+  "official_paths_sha256": "b82209cb2d40f57475f2442e096300e4e79faf99be9ed2dbdea601e78435fba6",
+  "schema_version": 1,
+  "script_sha256": "145c5d87fe03db7bb192c50db538e05e0765e1933747d99e89003880cf1ef686",
+  "selection_cell": "ROBUST_CAG",
+  "selection_folds": [
+    0,
+    1
+  ],
+  "source_condition": "k0",
+  "status": "CYCLE12_LOCALIZATION_INPUT_PASS",
+  "step1_commit": "87a10d46e77e3c1d2db6948fb38527769bdeddea",
+  "step1_gate": "outputs/selective_disengagement_cycle12_routing_dual_view_v3/sanity/step1_gate.json",
+  "step1_gate_sha256": "b07614aae1202e039f69c4f4f9c6d50fa975e5fd0ac02315ebddcf8d438bf21c",
+  "step1_report_sha256": "f82d24fd219203f757c28fbdad3b3f86ffb8f95a221217a9866c9a9f75031f40"
+}
