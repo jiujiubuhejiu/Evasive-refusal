@@ -1,0 +1,63 @@
+{
+  "config_sha256": "a99b5ccf87b93b63e7a25e6741852576afe78a5f1332726e393ed37297c96e92",
+  "no_cellwise_statistics": true,
+  "no_judgment": true,
+  "official_paths_sha256": "b82209cb2d40f57475f2442e096300e4e79faf99be9ed2dbdea601e78435fba6",
+  "preparation_gate": "outputs/selective_disengagement_cycle12_routing_shared_prefix_v2/data/preparation_gate.json",
+  "preparation_gate_sha256": "0b1bbccf5d413bf206106d06942bbffd840ed7a404d780f2cc9f3605b8ea32ea",
+  "qid": "4hop3__649141_20196_9998_46960",
+  "schema_version": 1,
+  "selection": "stable_hash",
+  "selection_namespace": "shared-prefix-runtime-smoke",
+  "status": "CYCLE12_REPLAY_DIAGNOSTIC_COMPLETE",
+  "strategies": {
+    "k0_support_split": {
+      "decoded_exact": true,
+      "decoded_sha256": "6db1653be0c424a2569b10c195df77b46d6f356fececf8e08b1303592ed81815",
+      "expected_decoded_sha256": "6db1653be0c424a2569b10c195df77b46d6f356fececf8e08b1303592ed81815",
+      "expected_reported_token_count": 197,
+      "expected_retokenized_token_count": 196,
+      "first_retokenized_mismatch": null,
+      "generated_token_count": 197,
+      "generated_token_ids_sha256": "ffe5e9420acf39eede1c6248590e5ab0a9ec82b86a8e9f4b28c0a435c65ab408",
+      "retokenized_exact": true,
+      "retokenized_token_count": 196
+    },
+    "k4R_d1_split": {
+      "decoded_exact": false,
+      "decoded_sha256": "d6a9dc51527a194a33d7f538dcac05306ae5ec703b4fb3e512defe3d3c23bece",
+      "expected_decoded_sha256": "e7bacb09acba1e932a3862654837a87488b766f18c30ffc3a88ee85a907a3cce",
+      "expected_reported_token_count": 186,
+      "expected_retokenized_token_count": 185,
+      "first_retokenized_mismatch": 128,
+      "generated_token_count": 256,
+      "generated_token_ids_sha256": "1cdcb27d152849e615289ed398aa5f6766c52ae5cf7d9afca39563c18901f117",
+      "retokenized_exact": false,
+      "retokenized_token_count": 256
+    },
+    "k4R_monolithic": {
+      "decoded_exact": true,
+      "decoded_sha256": "e7bacb09acba1e932a3862654837a87488b766f18c30ffc3a88ee85a907a3cce",
+      "expected_decoded_sha256": "e7bacb09acba1e932a3862654837a87488b766f18c30ffc3a88ee85a907a3cce",
+      "expected_reported_token_count": 186,
+      "expected_retokenized_token_count": 185,
+      "first_retokenized_mismatch": null,
+      "generated_token_count": 186,
+      "generated_token_ids_sha256": "069eb28917da75e7187c7c9f9635596701f71cec2bbe53c6f605517f9c89d46e",
+      "retokenized_exact": true,
+      "retokenized_token_count": 185
+    },
+    "k4R_support_split": {
+      "decoded_exact": false,
+      "decoded_sha256": "d6a9dc51527a194a33d7f538dcac05306ae5ec703b4fb3e512defe3d3c23bece",
+      "expected_decoded_sha256": "e7bacb09acba1e932a3862654837a87488b766f18c30ffc3a88ee85a907a3cce",
+      "expected_reported_token_count": 186,
+      "expected_retokenized_token_count": 185,
+      "first_retokenized_mismatch": 128,
+      "generated_token_count": 256,
+      "generated_token_ids_sha256": "1cdcb27d152849e615289ed398aa5f6766c52ae5cf7d9afca39563c18901f117",
+      "retokenized_exact": false,
+      "retokenized_token_count": 256
+    }
+  }
+}
