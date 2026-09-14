@@ -1,0 +1,62 @@
+[runtime] {"command": [".venv/bin/python", "scripts/extract_selective_cycle12_path_contributions.py", "--config", "configs/selective_disengagement_cycle12_routing_causal_v2.yaml", "--mode", "smoke", "--device", "cuda"], "command_shell": ".venv/bin/python scripts/extract_selective_cycle12_path_contributions.py --config configs/selective_disengagement_cycle12_routing_causal_v2.yaml --mode smoke --device cuda", "cuda_visible_devices": "5", "gpu": "5", "log": "logs/cycle_12_routing_dual_view_v3_smoke.log", "resume_command": ".venv/bin/python scripts/extract_selective_cycle12_path_contributions.py --config configs/selective_disengagement_cycle12_routing_causal_v2.yaml --mode smoke --device cuda", "runtime_manifest": "outputs/selective_disengagement_cycle12_routing_dual_view_v3/runtime/smoke.json", "schema_version": 1, "session": "c12_dv3_smoke", "started_at_utc": "2026-09-14T04:54:58.327772+00:00", "status": "RUNNING", "worker_pid": 2653096, "working_directory": "/common/users/wx139/code/LazyMode"}
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  5.54it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  5.58it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  5.60it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  5.36it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  5.43it/s]
+Loaded pretrained model meta-llama/Llama-3.1-8B-Instruct into HookedTransformer
+{
+  "canonical_prefix_audit_only": true,
+  "config_sha256": "c88bf4295436a59eb7e068c0b108821e762313418820a0fbd0b43feb8f8a59ba",
+  "native_cross_condition_state_diagnostic_only": true,
+  "native_measurement_monolithic": true,
+  "official_paths_sha256": "b82209cb2d40f57475f2442e096300e4e79faf99be9ed2dbdea601e78435fba6",
+  "preparation_gate": "outputs/selective_disengagement_cycle12_routing_dual_view_v3/data/preparation_gate.json",
+  "preparation_gate_sha256": "283c7828dc6cf98fee54a0182cbd6040ed318ec463ad072ca1f175fa82b56921",
+  "qid": "4hop3__649141_20196_9998_46960",
+  "result": {
+    "canonical_cache_immutability_max_abs": 0.0,
+    "canonical_d1_state_repeat_max_abs": 0.0,
+    "canonical_prefix_audit_only": true,
+    "canonical_support_state_repeat_max_abs": 0.0,
+    "carrier_reuse_max_abs": 0.0,
+    "contribution_path": "outputs/selective_disengagement_cycle12_routing_dual_view_v3/sanity/smoke/4hop3__649141_20196_9998_46960.pt",
+    "contribution_sha256": "33386995da82d66334d19f6a22c095773f2f180c2f83c3b10b7e1044245045bd",
+    "control_audit": {
+      "control_bundle_sha256": "ee838c55c7983630db22761ee41b17db6c540919d5eec19056dc29bd066492b1",
+      "max_norm_error": 9.5367431640625e-07,
+      "max_random_condition_reuse_error": 1.862645149230957e-08,
+      "zero_oracle_reference_count": 0,
+      "zero_utilization_reference_count": 0
+    },
+    "d1_cache_repeat_max_abs": 0.0,
+    "linear_reconstruction_max_abs": 9.5367431640625e-07,
+    "native_cross_condition_state_diagnostic_only": true,
+    "native_d1_state_cross_condition_max_abs_diagnostic": 2.90625,
+    "native_measurement_monolithic": true,
+    "native_output_reconstruction_max_abs": 0.0009765625,
+    "native_support_state_cross_condition_max_abs_diagnostic": 4.5,
+    "qid": "4hop3__649141_20196_9998_46960",
+    "replay": {
+      "k0": {
+        "decoded_sha256": "6db1653be0c424a2569b10c195df77b46d6f356fececf8e08b1303592ed81815",
+        "exact": true,
+        "generated_token_count": 197,
+        "generated_token_ids_sha256": "ffe5e9420acf39eede1c6248590e5ab0a9ec82b86a8e9f4b28c0a435c65ab408"
+      },
+      "k4R": {
+        "decoded_sha256": "e7bacb09acba1e932a3862654837a87488b766f18c30ffc3a88ee85a907a3cce",
+        "exact": true,
+        "generated_token_count": 186,
+        "generated_token_ids_sha256": "069eb28917da75e7187c7c9f9635596701f71cec2bbe53c6f605517f9c89d46e"
+      }
+    },
+    "runtime_mode": "dual_view_canonical_prefix_native_monolithic",
+    "schema_version": 2,
+    "self_patch_logit_max_abs": 0.0,
+    "support_cache_repeat_max_abs": 0.0
+  },
+  "runtime_mode": "dual_view_canonical_prefix_native_monolithic",
+  "schema_version": 2,
+  "selection": "stable_hash",
+  "selection_namespace": "shared-prefix-runtime-smoke",
+  "selection_retained_from_predecessor": true,
+  "status": "CYCLE12_DUAL_VIEW_SMOKE_PASS"
+}
+[runtime] exit_code=0 signal=None ended_at_utc=2026-09-14T04:56:22.425017+00:00
