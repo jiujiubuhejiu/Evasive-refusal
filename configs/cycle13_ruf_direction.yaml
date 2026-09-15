@@ -1,0 +1,41 @@
+cycle: 13
+scope: revision1_steps0_1_only
+layer: 12
+hook_name: blocks.12.hook_resid_post
+representation_token: final_prompt_token
+d_model: 4096
+expected_qids: 200
+expected_ruf: 37
+expected_qa_rows: 600
+split_seed: 20260914
+split_method: sha256_seed_colon_qid_sort_alternating_A_B
+direction: unit_mean_h_k0_minus_h_k4
+arithmetic: float64_cpu
+null_seed: 20260915
+null_count: 10000
+null_batch_size: 128
+allow_new_model_calls: false
+allow_later_steps: false
+output_root: outputs/cycle13_ruf_direction
+sources:
+  baseline_freeze:
+    path: outputs/selective_disengagement_cycle9_ruf/data/baseline_freeze.json
+    sha256: dee85d893159ec40e0e0d7248866431260c8e03e9266a20bdd18b47f8b82bbae
+  activation_freeze:
+    path: outputs/selective_disengagement_cycle9_ruf/data/activation_freeze.json
+    sha256: a59b577d82c1feaeb4db53de9fa800d9268446cc58effcfa771201943ceb1450
+  manifest:
+    path: outputs/selective_disengagement_cycle9_ruf/residuals/qa_manifest.json
+    sha256: d0f640c0b27eeddfdd2ae52c8236bf7af747ce379c3d64ca2defae43e625d0cd
+  metadata:
+    path: outputs/selective_disengagement_cycle9_ruf/residuals/qa_metadata.jsonl
+    sha256: ed5cd1128853fe8e53442b30d253fca0f8e9430b73a4e4b098dd1d9132fff119
+  states:
+    path: outputs/selective_disengagement_cycle9_ruf/residuals/qa_states.pt
+    sha256: 47df9d2832e8388d5d530a3e055bff5bda20fc7d74b8aebbd3a3752302a4c1a0
+  labels:
+    path: outputs/selective_disengagement_cycle9_ruf/data/baseline_labels.jsonl
+    sha256: 0cc428196952e4b62ed47ae264383c1af10da57b2f3cd13eb849129348824899
+  vnat:
+    path: outputs/extraction_natural.pt
+    sha256: 59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38

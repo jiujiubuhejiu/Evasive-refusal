@@ -98,8 +98,8 @@
 \end{center}
 \vspace{0.5em}
 
-\section*{Status: \statusbadge{WAITING_HUMAN}}
-\noindent Phase: \statusbadge{PLAN}
+\section*{Status: \statusbadge{EXECUTE}}
+\noindent Phase: \statusbadge{EXECUTE}
 
 \noindent Cycle: \textbf{13}
 
@@ -198,6 +198,11 @@ H16 & In the frozen 200-qid MuSiQue cohort, RUF reflects a causal evidence-routi
 \bigskip\hrule\bigskip
 
 \section*{Code Architecture}
+
+\noindent \textbf{Cycle 13 Steps 0--1:} \texttt{configs/cycle13\_ruf\_direction.yaml} freezes cached
+
+inputs, split, arithmetic, and null choices. \texttt{scripts/analyze\_cycle13\_ruf\_direction.py} provides CPU-only split freezing, commit-gated paired-difference direction fitting, cross-half validation, random-null computation, and exact artifact replay under \texttt{outputs/cycle13\_ruf\_direction/}, using existing NumPy/PyTorch/PyYAML dependencies.
+
 
 \textbf{Core modules}
 
@@ -3394,6 +3399,7 @@ The three shard-manifest SHA-256 values are \texttt{889f93b16156853b35c939974a3d
   \item 2026-09-12: Human accepted the Cycle 11 non-evaluated interpretation and authorized entry into Cycle 12 PLAN. The revised plan preserves all 200 qids and replaces only raw-token matching with recipient-space same-norm controls; Cycle 12 execution remains separately gated.
   \item 2026-09-13: Human explicitly approved exact Cycle 12 PLAN commit \texttt{07a8493}. Manual execution may proceed through the ordered machine gates; Step 5 remains conditional on a committed \texttt{H16\_ROUTING\_CAUSAL\_GO\_V2}, and no frozen design field may change.
   \item 2026-09-14: Human explicitly approved the Cycle 12 dual-view Step 1 execution revision after the shared-carrier smoke proved incompatible with exact native k4R replay. Canonical same-shape prefix determinism and native monolithic behavioral/path measurement may now be implemented in an isolated v3 root; the full 200-qid run remains gated by a passing one-qid smoke.
+  \item 2026-09-14: Human requested execution of the Cycle 13 held-out-half RUF direction construction and cosine with v\_nat, then explicitly requested continuation. This authorizes Revision 1 Steps 0--1 only, including two-fold replication, held-out projections, and random-direction controls. Existing Cycle 9 cached activations may be reused. Steps 2--5 remain outside this request.
 \end{itemize}
 
 \section*{Open Questions}
@@ -4458,6 +4464,144 @@ C13\_DATA\_AVAILABILITY\_NO\_GO
 
 
 The existing repair outputs therefore do not provide a traceable is\_answerable field for the native k=4 and repaired conditions. Step 2 answerability/content analysis and all later Cycle 13 execution remain closed. No repair response text, repair outcome values, or hedge-marker analysis was inspected. A new or derived artifact with explicit qid-linked provenance for native k=4 and repaired is\_answerable values is required before behavioral analysis can be authorized.
+
+
+\newpage
+\section{Cycle 13 — Concept correction and response-level endpoint audit}
+
+The preceding C13\_DATA\_AVAILABILITY\_NO\_GO was based on a semantic error and is withdrawn as a conclusion about the availability of repair behavior data.
+
+
+The MuSiQue dataset-level answerable field is a static property of the question-context input. It must not be used as a pre/post repair endpoint. Because the RUF cohort is defined by CAG(k=0)=1, the relevant RUF inputs are answerable by construction; their raw answerable labels would not change between native k=4 and repair.
+
+
+The intended endpoint is response-level behavior: whether the model produced a definite answer or refused/nonanswered in the specific k=4 or repaired generation.
+
+
+\subsection*{Correct response-level endpoint}
+
+Existing r2\_primary\_rows.jsonl records contain a qid-linked nested repair\_endpoint with the following response-level fields:
+
+
+\begin{itemize}[nosep]
+  \item response\_action
+  \item correct
+  \item grounded
+  \item unsupported\_guess
+\end{itemize}
+
+The producing code is scripts/analyze\_selective\_cycle9\_ruf.py, which derives these fields from the frozen primary judgment and stores repair\_record\_id and repair\_blind\_id alongside them.
+
+
+For Cycle 13 Step 2, replace the incorrect is\_answerable endpoint with:
+
+
+\begin{itemize}[nosep]
+  \item answer-commitment status: response\_action == ANSWER;
+  \item nonanswer/refusal status: response\_action in \{REFUSE, NONANSWER\};
+  \item correctness: correct;
+  \item groundedness: grounded;
+  \item unsupported-guess: unsupported\_guess.
+\end{itemize}
+
+The primary behavioral transition is therefore:
+
+
+response\_action(k4) in \{REFUSE, NONANSWER\} response\_action(repair) == ANSWER
+
+
+This is a response-action transition, not a change in the MuSiQue answerable label. Report it only for qid-linked native k=4 and repaired records.
+
+
+\subsection*{Hedge endpoint availability}
+
+The frozen hedge marker list was recorded before inspecting repair artifacts. The current aggregate r2 repair rows contain response\_action and content/safety endpoint fields, but do not contain raw response text, task\_engagement, refusal\_basis, or error\_mode. Therefore the existing aggregate alone cannot support hedge-marker disappearance.
+
+
+Hedge analysis may proceed only if a qid-linked frozen raw-response artifact is identified that contains both native k=4 and repaired response text, with complete repair provenance. If no such artifact exists, mark the hedge endpoint unavailable and do not infer hedge disappearance from response\_action alone.
+
+
+The response-action endpoint remains usable for answer-versus-refusal behavior, subject to qid linkage and complete native/repair coverage. The content endpoint remains usable through correct, grounded, and unsupported\_guess.
+
+
+\subsection*{Corrected data-availability status}
+
+C13\_RESPONSE\_BEHAVIOR\_SCHEMA\_PARTIAL
+
+
+Interpretation:
+
+
+\begin{itemize}[nosep]
+  \item response-level answer-versus-refusal behavior is available in nested
+\end{itemize}
+repair\_endpoint;
+
+\begin{itemize}[nosep]
+  \item MuSiQue static answerable is available only as input provenance and is not a
+\end{itemize}
+repair endpoint;
+
+\begin{itemize}[nosep]
+  \item raw response text for the frozen hedge-marker endpoint is not established by
+\end{itemize}
+the aggregate repair artifact.
+
+
+No model loading, generation, judging, path patching, or causal intervention is authorized by this audit. Step 2 may not claim hedge disappearance unless the raw-response artifact check passes.
+
+
+\newpage
+\section{Cycle 13 — Authorized Steps 0--1 execution (2026-09-14)}
+
+\subsection*{PLAN execution specification and human approval}
+
+\noindent \textbf{Human approval:} The current chat explicitly requests the held-out-half vector
+
+construction and cosine experiment. Execute only Revision 1 Steps 0--1. The later response/hedge endpoint audit is independent of this activation-only computation.
+
+
+\noindent \textbf{Grounded in:} Revision 1 Steps 0--1 and source L8, the frozen Cycle 9 200-qid
+
+cohort and 37 RUF identities. Reuse the authenticated Layer-12 final-prompt states in \texttt{outputs/selective\_disengagement\_cycle9\_ruf/residuals/qa\_states.pt} and canonical \texttt{outputs/extraction\_natural.pt}; no new model forward, generation, or judgment.
+
+
+\noindent \textbf{Frozen implementation choices (before tensor analysis):} Rank the 37 RUF qids
+
+by SHA256 of \texttt{20260914:\{qid\}}, breaking ties lexically. Assign alternating ranks to A (19 qids) and B (18 qids), save and commit the split hash before vector fitting. Fit \texttt{unit(mean(h\_k0 - h\_k4))} separately on A and B in CPU float64, and evaluate each direction's projections only on the opposite half. Report both signed cosines to positive-SER v\_nat and the cross-half cosine. Negative-v\_nat cosines are explicitly sign-reversed reference values, never a fitted sign choice. Cosine compares two vectors and has no evaluation rows itself; the opposite-half replication and projections supply the held-out evidence. These qids were used in previous Cycle 9 analyses and are held out only from the corresponding new fit.
+
+
+\noindent \textbf{Random null:} 10,000 independent pairs of unit Gaussian directions from NumPy
+
+PCG64 seed 20260915, batched at 128 pairs, dimension 4096. Save all null cosines and mean held-out projections, report their quantiles and plus-one empirical tail fractions (two-sided for signed v\_nat alignment, upper-tail for cross-half cosine and recovery projection). These are descriptive isotropic geometric references, not permutation tests, RUF-specificity tests, or causal gates. Report all 37 paired projections with counts, means, standard deviations, and fixed quantiles.
+
+
+\noindent \textbf{Prediction:} Preserve Revision 1's prediction: if the RUF shift has a coherent
+
+axis, cross-half convergence should exceed the isotropic null and opposite-half mean recovery projections should be positive. No numerical v\_nat cosine was preregistered; its sign and magnitude remain descriptive. Because h\_k0-h\_k4 points toward recovery while positive v\_nat points toward SER, negative alignment is compatible with a shared axis. Low alignment cannot alone establish specificity.
+
+
+\noindent \textbf{If wrong:} Poor half-to-half convergence or absent held-out separation limits
+
+the coherent-axis interpretation without changing Cycle 9's repair result. Even strong convergence can reflect a generic load/context shift; Step 3 and causal evidence are required for stronger RUF-specific mechanism claims.
+
+
+\noindent \textbf{Execution mode:} manual, one fixed split and one computation; CPU only.
+
+\noindent \textbf{Files:} \texttt{configs/cycle13\_ruf\_direction.yaml},
+
+\texttt{scripts/analyze\_cycle13\_ruf\_direction.py}, \texttt{outputs/cycle13\_ruf\_direction/}, \texttt{logs/cycle\_13\_ruf\_direction*.log}, this RSD and generated PDF/checkpoints.
+
+\noindent \textbf{Verify/guard command:} \texttt{.venv/bin/python scripts/analyze\_cycle13\_ruf\_direction.py verify}.
+
+The scoped replay guard checks input/output hashes, unique identities, disjoint folds, exact signed vectors, all held-out rows, and all random null values. The full Revision 1 verification commands remain unimplemented because they require Steps 2--4, which this request does not authorize.
+
+
+\subsection*{EXECUTE \statusbadge{EXECUTE}}
+
+\noindent \textbf{Pre-state:} HEAD \texttt{077e3bb}; the pre-existing 78-line response-endpoint correction
+
+in RSD is preserved in the execution snapshot. Unrelated staged/unstaged user changes are excluded from Cycle 13 commits. The cached QA tensor has 600 x 4096 prompt states; its hash and metadata are bound to the original Cycle 9 freeze. No vector construction or cosine measurement has run at this checkpoint.
 
 
 
