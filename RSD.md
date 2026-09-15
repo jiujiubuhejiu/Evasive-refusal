@@ -100,6 +100,12 @@ and the approval gate. The isolated artifact root is
 The analyzer imports hash-bound helpers from the existing Cycle 13 direction
 script; no model runtime or new dependency is added.
 
+**Cycle 13 refusal-projection execution update:** Human approval enabled the same
+config's calibration flag. The isolated root now also contains `calibration.json`
+(four frozen cutoffs), `records.json` (652 per-direction held-out projections),
+and `report.json` (aggregate/per-half rates and projection distributions). The
+analyzer and tests are unchanged from the preparation commit `ca2c618`.
+
 **Cycle 13 Steps 0--1:** `configs/cycle13_ruf_direction.yaml` freezes cached
 inputs, split, arithmetic, and null choices. `scripts/analyze_cycle13_ruf_direction.py`
 provides CPU-only split freezing, commit-gated paired-difference direction fitting,
@@ -3613,6 +3619,57 @@ Each cutoff is the largest training-half score satisfying the prespecified count
 with ties included. `U_H_scores_used=0`; an assigned detector uses no opposite-half
 RUF score in its calibration. These training sensitivities are not evaluation
 results. This artifact must be committed before U/H projection evaluation begins.
+
+**Experiment 13.2c — frozen-cutoff U/H evaluation:** Evaluated only after threshold
+freeze commit `5938f66`, using the unchanged analyzer from `ca2c618` and approved
+config from `8c877ce`. Status `C13_PROJECTION_FPR_COMPLETE`; zero new model calls.
+The output `outputs/cycle13_refusal_projection/report.json` has 314 lines and
+SHA256 `d8077652fa195bf005722ff5787500356dfb1b5e5897d2efbdc93a5a862ee8e0`.
+`records.json` has 652 evaluation rows (9130 formatted lines), SHA256
+`ca3b6d7e846420ea3623f14039faf60207b7ad4269a3389e8698123b1ccfcdf3`.
+Raw execution evidence: `logs/cycle_13_refusal_projection_evaluate.log` (one line).
+
+| Frozen scalar detector | U-REF false triggers | H-REF false triggers | Held-out RUF detection | Maximum control FPR |
+|---|---:|---:|---:|---:|
+| -h dot v_RUF | 65/104 = 62.5000% | 0/185 = 0.0000% | 23/37 = 62.1622% | 62.5000% |
+| +h dot v_nat | 91/104 = 87.5000% | 179/185 = 96.7568% | 26/37 = 70.2703% | 96.7568% |
+
+The primary v_RUF metric is `max_control_fpr=0.625`; its
+`both_controls_at_most_10_percent=false`. This is a narrow scalar operating-point
+diagnostic, not a completion of the original full R1/Step 3 gate.
+
+| Detector training half (evaluated on the other half) | U-REF false triggers | H-REF false triggers | Held-out RUF detection |
+|---|---:|---:|---:|
+| v_RUF A | 41/51 = 80.3922% | 0/93 = 0% | 14/18 = 77.7778% |
+| v_RUF B | 24/53 = 45.2830% | 0/92 = 0% | 9/19 = 47.3684% |
+| v_nat A | 44/51 = 86.2745% | 88/93 = 94.6237% | 10/18 = 55.5556% |
+| v_nat B | 47/53 = 88.6792% | 91/92 = 98.9130% | 16/19 = 84.2105% |
+
+Raw h dot v_RUF means are -0.8435626411 (RUF), -0.8136985319 (U-REF), and
+-0.2758027250 (H-REF); corresponding medians are -0.8645778960, -0.8121573511,
+and -0.2863043166. Raw h dot v_nat means are -0.4625215692, -0.2063166310,
+and -0.2402805640. All fixed quantiles, means, per-half summaries, signed risk
+scores, cutoffs, and individual trigger decisions are preserved in the report
+and records; no score/sign/threshold was selected after this evaluation.
+
+Historical M1 replay on exactly the same reference-control qids remains U-REF
+71/104 (68.2692%) and H-REF 185/185 (100%). It is explicitly labeled a different
+full-state classifier in the report and is not the scalar v_nat benchmark above.
+
+**Verification:** The declared `verify` command exactly reproduced every source
+binding, calibration row, projection, threshold comparison, count, and report
+value: `logs/cycle_13_refusal_projection_verify.log`, one line, status
+`C13_PROJECTION_VERIFY_PASS`. All six declared synthetic tests passed again in
+`logs/cycle_13_refusal_projection_tests.log` (11 lines). A supplementary one-off
+independent PyTorch dot-product audit verified all 326 unique original state
+records, 74 calibration rows, 652 evaluation rows, qid/group/record joins,
+opposite-half exclusion, independently sorted calibration thresholds, aggregate
+and per-half counts, and that `5938f66` contains calibration but no result report.
+Its maximum absolute projection discrepancy was 2.220446049250313e-16 (tolerance
+1e-12), with identical trigger decisions. Evidence:
+`logs/cycle_13_refusal_projection_independent_guard.log`, one line, status
+`C13_PROJECTION_INDEPENDENT_GUARD_PASS`. This supplementary audit did not modify
+any experiment code, data, metric, or threshold.
 
 
 ## Cycle 14 — Attention allocation diagnostic

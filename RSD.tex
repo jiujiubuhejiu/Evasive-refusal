@@ -209,6 +209,11 @@ H16 & In the frozen 200-qid MuSiQue cohort, RUF reflects a causal evidence-routi
 \texttt{configs/cycle13\_refusal\_projection.yaml} binds the frozen two-half vectors and Cycle 9 inputs, with \texttt{calibration\_approved: false} pending a scoring-rule revision. \texttt{scripts/analyze\_cycle13\_refusal\_projection.py} separates metadata-only preparation, training-RUF-only calibration, commit-gated U/H evaluation, and exact replay. \texttt{tests/test\_cycle13\_refusal\_projection.py} checks synthetic threshold arithmetic, ties, invalid inputs, qid exclusion, fixed signs, restricted calibration reads, and the approval gate. The isolated artifact root is \texttt{outputs/cycle13\_refusal\_projection/}; only \texttt{preparation.json} exists at this gate. The analyzer imports hash-bound helpers from the existing Cycle 13 direction script; no model runtime or new dependency is added.
 
 
+\noindent \textbf{Cycle 13 refusal-projection execution update:} Human approval enabled the same
+
+config's calibration flag. The isolated root now also contains \texttt{calibration.json} (four frozen cutoffs), \texttt{records.json} (652 per-direction held-out projections), and \texttt{report.json} (aggregate/per-half rates and projection distributions). The analyzer and tests are unchanged from the preparation commit \texttt{ca2c618}.
+
+
 \noindent \textbf{Cycle 13 Steps 0--1:} \texttt{configs/cycle13\_ruf\_direction.yaml} freezes cached
 
 inputs, split, arithmetic, and null choices. \texttt{scripts/analyze\_cycle13\_ruf\_direction.py} provides CPU-only split freezing, commit-gated paired-difference direction fitting, cross-half validation, random-null computation, and exact artifact replay under \texttt{outputs/cycle13\_ruf\_direction/}, using existing NumPy/PyTorch/PyYAML dependencies.
@@ -4807,6 +4812,47 @@ analyzer from approval/config boundary \texttt{8c877ce}. Status \texttt{CALIBRAT
 \end{longtable}
 
 Each cutoff is the largest training-half score satisfying the prespecified count, with ties included. \texttt{U\_H\_scores\_used=0}; an assigned detector uses no opposite-half RUF score in its calibration. These training sensitivities are not evaluation results. This artifact must be committed before U/H projection evaluation begins.
+
+
+\noindent \textbf{Experiment 13.2c — frozen-cutoff U/H evaluation:} Evaluated only after threshold
+
+freeze commit \texttt{5938f66}, using the unchanged analyzer from \texttt{ca2c618} and approved config from \texttt{8c877ce}. Status \texttt{C13\_PROJECTION\_FPR\_COMPLETE}; zero new model calls. The output \texttt{outputs/cycle13\_refusal\_projection/report.json} has 314 lines and SHA256 \texttt{d8077652fa195bf005722ff5787500356dfb1b5e5897d2efbdc93a5a862ee8e0}. \texttt{records.json} has 652 evaluation rows (9130 formatted lines), SHA256 \texttt{ca3b6d7e846420ea3623f14039faf60207b7ad4269a3389e8698123b1ccfcdf3}. Raw execution evidence: \texttt{logs/cycle\_13\_refusal\_projection\_evaluate.log} (one line).
+
+
+\begin{longtable}{lllll}
+\toprule
+\textbf{Frozen scalar detector} & \textbf{U-REF false triggers} & \textbf{H-REF false triggers} & \textbf{Held-out RUF detection} & \textbf{Maximum control FPR} \\
+\midrule
+\endhead
+-h dot v\_RUF & 65/104 = 62.5000\% & 0/185 = 0.0000\% & 23/37 = 62.1622\% & 62.5000\% \\
++h dot v\_nat & 91/104 = 87.5000\% & 179/185 = 96.7568\% & 26/37 = 70.2703\% & 96.7568\% \\
+\bottomrule
+\end{longtable}
+
+The primary v\_RUF metric is \texttt{max\_control\_fpr=0.625}; its \texttt{both\_controls\_at\_most\_10\_percent=false}. This is a narrow scalar operating-point diagnostic, not a completion of the original full R1/Step 3 gate.
+
+
+\begin{longtable}{llll}
+\toprule
+\textbf{Detector training half (evaluated on the other half)} & \textbf{U-REF false triggers} & \textbf{H-REF false triggers} & \textbf{Held-out RUF detection} \\
+\midrule
+\endhead
+v\_RUF A & 41/51 = 80.3922\% & 0/93 = 0\% & 14/18 = 77.7778\% \\
+v\_RUF B & 24/53 = 45.2830\% & 0/92 = 0\% & 9/19 = 47.3684\% \\
+v\_nat A & 44/51 = 86.2745\% & 88/93 = 94.6237\% & 10/18 = 55.5556\% \\
+v\_nat B & 47/53 = 88.6792\% & 91/92 = 98.9130\% & 16/19 = 84.2105\% \\
+\bottomrule
+\end{longtable}
+
+Raw h dot v\_RUF means are -0.8435626411 (RUF), -0.8136985319 (U-REF), and -0.2758027250 (H-REF); corresponding medians are -0.8645778960, -0.8121573511, and -0.2863043166. Raw h dot v\_nat means are -0.4625215692, -0.2063166310, and -0.2402805640. All fixed quantiles, means, per-half summaries, signed risk scores, cutoffs, and individual trigger decisions are preserved in the report and records; no score/sign/threshold was selected after this evaluation.
+
+
+Historical M1 replay on exactly the same reference-control qids remains U-REF 71/104 (68.2692\%) and H-REF 185/185 (100\%). It is explicitly labeled a different full-state classifier in the report and is not the scalar v\_nat benchmark above.
+
+
+\noindent \textbf{Verification:} The declared \texttt{verify} command exactly reproduced every source
+
+binding, calibration row, projection, threshold comparison, count, and report value: \texttt{logs/cycle\_13\_refusal\_projection\_verify.log}, one line, status \texttt{C13\_PROJECTION\_VERIFY\_PASS}. All six declared synthetic tests passed again in \texttt{logs/cycle\_13\_refusal\_projection\_tests.log} (11 lines). A supplementary one-off independent PyTorch dot-product audit verified all 326 unique original state records, 74 calibration rows, 652 evaluation rows, qid/group/record joins, opposite-half exclusion, independently sorted calibration thresholds, aggregate and per-half counts, and that \texttt{5938f66} contains calibration but no result report. Its maximum absolute projection discrepancy was 2.220446049250313e-16 (tolerance 1e-12), with identical trigger decisions. Evidence: \texttt{logs/cycle\_13\_refusal\_projection\_independent\_guard.log}, one line, status \texttt{C13\_PROJECTION\_INDEPENDENT\_GUARD\_PASS}. This supplementary audit did not modify any experiment code, data, metric, or threshold.
 
 
 
