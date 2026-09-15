@@ -1,7 +1,7 @@
 # Research State Document
 
 ## Status: EXECUTING
-## Phase: EXECUTE
+## Phase: INTERPRET
 ## Cycle: 14
 
 ## Research Goal
@@ -3909,3 +3909,33 @@ and report hash. Figures are `attention_share_contrasts.png`, its standalone PDF
 and `attention_share_heads.png`. The authors' two code files are saved as text
 under `source_audit/`, with GitHub blob identities, making the wording/index
 discrepancy auditable.
+
+
+**Codex review and resolved finding:** The initial automated review could not
+read the repository because its sandbox failed to create the loopback namespace.
+A second review received the complete frozen implementation diff directly and
+identified one P2 issue: resume validated input/config hashes but did not validate
+the saved capture-code identity. Evidence is
+`logs/cycle_14_attention_share_review_supplied_diff.log`. The fix in `d37c4f1`
+compares each saved commit's numerical capture AST, query-site constants, torch
+import and entire Cycle 12 loader module against the current implementation;
+resumption now rejects a changed capture or loader. It also requires successful
+first-token replay and fixes the worker's source commit at startup. Reporting-only
+guard changes do not invalidate unchanged numerical capture.
+
+This run never resumed and every measurement came from the original frozen
+numerical implementation. The four-test suite passes, including rejection of
+changed capture/loader fingerprints. The hardened full replay passes for all
+127 raw records, 1,524 measurements and bootstrap outputs, with no changed
+statistic; its transcript is `logs/cycle_14_attention_share_verify.log`. Manual
+review of the small hardening diff confirms that it changes validation only.
+No model rerun, span change, metric change or post-result selection was made.
+Residual limitations are scientific (finite, previously consumed cohort and
+limited measurement ports); automated repository-based runtime review was
+unavailable, while the main process executed the tests and complete replay.
+
+**Execute post-state:** Result/fix commit `d37c4f1`, prediction commit `b8811d1`.
+The complete raw/statistical/source audit is bound by artifact manifest SHA256
+`00bf7d18374263fded60356ac17f212a9061860af3863383ede0c9e5c1171674`; report SHA256
+is `06c3d1b456b561c8df142e3d16f62b2aff3fcdd5beb5a6a671b2e8fdf2c88a6e`.
+All three workers have exited and their GPU allocations are released.
