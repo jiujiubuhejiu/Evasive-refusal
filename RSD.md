@@ -1,8 +1,8 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: INTERPRET
-## Cycle: 15
+## Status: EXECUTING
+## Phase: EXECUTE
+## Cycle: 16
 
 ## Research Goal
 [auto-imported, please review] Characterize natural soft evasive refusal (SER) in Llama-3.1-8B-Instruct and determine whether the Layer-12 natural direction v_nat is a behaviorally meaningful and causally useful axis of unwarranted reasoning disengagement. The imported project builds a chain from natural behavior labels to representation, bidirectional intervention, cognitive-load recruitment, and early-generation mechanism. The principal unresolved goal is to test whether suppressing v_nat selectively improves grounded reasoning on answerable hard tasks while preserving epistemically warranted and safety-motivated refusal.
@@ -81,6 +81,16 @@
 ---
 
 ## Code Architecture
+
+**Cycle 16 fixed mean RUF steering:** `configs/cycle16_ruf_steering.yaml`
+binds Cycle 13 directions/splits, Cycle 9 labels/R2 endpoints and unchanged
+Cycle 7 helpers. `scripts/cycle16_ruf_steering.py` freezes 86 evaluation qids,
+generates one opposite-half raw-mean arm each, calls the original blinded judge,
+and replays R2 metrics. `scripts/guard_cycle16_ruf_steering.py` reconstructs
+both directions, endpoints and bootstrap independently. Focused contracts in
+`tests/test_cycle16_ruf_steering.py` protect sign, magnitude, prompt/decode
+coverage, hook cleanup and training-qid exclusion. Artifacts are isolated in
+`outputs/cycle16_ruf_steering/`; existing generators/judges remain unchanged.
 
 **Cycle 15 threshold-free refusal comparison:**
 `configs/cycle15_refusal_auroc.yaml` binds Cycle 13's immutable per-record scalar
@@ -2246,6 +2256,11 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 ---
 
 ## Human Decisions Log
+
+- 2026-09-15: Human requests the missing Cycle 13 v_RUF steering experiment,
+  copying R2 on held-out RUF/POF at k4 with positive addition and beta=1 times
+  the training mean displacement norm. This authorizes the bounded Cycle 16
+  supplement below; no strength search or later routing experiment.
 - 2026-09-15: Cycle 15 completed the requested threshold-free reanalysis of
   Cycle 13 projections at result commit `fa08edb`; results and interpretation
   are returned for human review. No further measurement or sign/threshold
@@ -4235,3 +4250,107 @@ the original Cycle 13 text is restored, and no metric, prediction, score, or
 interpretation content changed. Git retains the misplaced intermediate versions.
 Use `checkpoints/cycle_15_interpret_corrected.md` and its generated PDF for the
 correctly ordered snapshot; the original snapshot remains historical provenance.
+
+
+## Cycle 16 — Fixed mean-displacement RUF steering supplement
+
+### PLAN — human-requested Cycle 13 behavioral test (2026-09-15)
+
+**Proposed by:** human-refined-by-AI. **Effort level:** low.
+**Human authorization:** The current chat directs this missing steering test,
+with the R2 specification, opposite-half evaluation, positive sign and beta=1
+raw-mean norm fixed explicitly. This revises the previous no-new-generation
+boundary for this narrow supplement and authorizes 86 A-hard rollouts and their
+primary judgments. No redundant approval is required. Cycle 16 follows completed
+Cycles 14/15 while testing the Cycle 13 direction; preserve all historical entries.
+
+**Grounded in:** Both local context files were read. `context/SOURCES.md` L8 and
+`context/SURVEY.md` Recoverable Under-Compute Failure observation calibration
+supply frozen labels/endpoints/statistics; A6/A10 supply activation-addition
+precedent and specificity limits. Cycle 13 `outputs/cycle13_ruf_direction/report.json`
+(result commit `19f3ab3`) supplies cross-half cosine 0.91382979 and frozen raw
+means. The Cycle 13/15 U-REF specificity failure motivates direct behavior
+measurement without changing this fixed test. No prior work found for this exact
+opposite-half, no-tuning mean-RUF repair on the 37-RUF/49-POF MuSiQue cohort.
+
+**Question:** Does the frozen recovery mean shift preferentially restore CAG
+in RUF relative to POF under the R2 intervention site and endpoint?
+
+**Frozen cohort:** All 37 RUF and 49 POF qids and their raw-primary Cycle 9 labels,
+with exact Cycle 7 A-hard prompts. Keep the original RUF split and the already
+frozen non-RUF assignments in `outputs/cycle13_refusal_projection/preparation.json`.
+Evaluation A (19 RUF, 26 POF) uses direction B trained on 18 RUF; evaluation B
+(18 RUF, 23 POF) uses direction A trained on 19 RUF. Each qid gets one new rollout
+and is excluded from its direction's training set. Report both halves and pool
+86 once-per-qid cross-fit outcomes. No new split, vector fit or row selection.
+
+**Exact intervention:** `m_train=mean_train(h_k0-h_k4)`,
+`v_RUF=m_train/||m_train||`; primary `h'=h + beta*||m_train||*v_RUF = h + m_train`,
+with beta=1. Use saved `raw_mean_A`/`raw_mean_B` without renormalizing, norms
+0.9348325427434118 / 0.9977726960432485. The positive sign points k4 toward k0.
+Use norm of the training mean, never mean of per-item norms or test-half data.
+The inherited hook casts the raw mean to BF16 residual dtype, as in R2.
+
+**R2 match:** Exact Llama-3.1-8B-Instruct, TransformerLens no-processing loader,
+BF16, `blocks.12.hook_resid_post`, all prompt/generated positions, greedy,
+temperature 0, top_p 1, 256 new tokens, context 2048, maximum prompt 1788.
+Reuse original SYSTEM_PROMPT/chat rendering; require original prompt token
+counts and reject truncation. Cached weights only. Two disjoint data workers
+may run concurrently on available GPUs. No timing/layer/position/prompt search.
+
+**Judging:** Unchanged `scripts/judge_selective_outputs.py`, Qwen2.5-14B-Instruct,
+original raw-primary rubric, greedy, 220 tokens, at most two schema retries.
+Blinded input contains task/response only, without cell/fold/vector/beta/old
+repair labels. Retain original output and schema errors. Remaining parse failure
+stops analysis; no row exclusion or semantic relabeling. No new adjudication.
+
+**Sole primary metric:** `RUF_FIXED_MEAN_REPAIR_GO`, true iff all R2 repair gates
+pass: `R_RUF >= 0.20`, `DeltaR=R_RUF-R_POF >= 0.10`, and two-sided 95% DeltaR
+bootstrap lower bound strictly above zero. CAG is `ANSWER and correct and
+grounded and not unsupported_guess`. Reuse R2's 10,000 label-stratified qid
+bootstrap, seed 20260826, sorted qids and percentile intervals. Intervals are
+conditional on the fixed directions/split, not direction-refitting uncertainty.
+Report raw counts/rates/intervals, odds ratio (Haldane-Anscombe if a cell is zero),
+exact success/failure qids and per-half rates.
+
+**Fixed reference / secondary:** Reuse same-qid original `-2*unit(v_nat)` raw
+outcomes, comparing each half to its same-qid reference. Report paired arm
+differences for R_RUF, R_POF and DeltaR with shared resampled qids across arms.
+These are non-gating operator comparisons at specified, unequal doses.
+Known full-cohort R2 counts are 24/37 and 11/49; reference is retrospective.
+Report gross rescue and unchanged failure. Harm/unchanged-success are
+structurally zero in this baseline-failure-only cohort and supply no preservation
+evidence. ROBUST-CAG/U/H behavioral preservation is NOT_EVALUATED.
+
+**Prediction:** Predict R_RUF=0.20--0.50 and DeltaR=+0.10--+0.30, though small
+sample uncertainty may prevent the CI gate from passing. Positive DeltaR is
+the substantive prediction; no superiority to -2*v_nat is predicted. This
+prediction uses existing geometry/R2 results and is committed before new
+v_RUF generation. **If wrong:** Mean-shift reproducibility is insufficient for
+preferential repair under this operator; keep the null without dose/sign changes.
+
+**Claim boundary:** Held out from the corresponding direction fit, but not from
+prior research. A positive result supports this operator's cohort-specific
+utility, not unique RUF mechanism, deployable routing, preservation or fresh
+confirmation. The mean was measured at prompt-final; applying it everywhere is
+not an exact inverse of each token's load effect. Fold norms are frozen training
+estimates, not tuned doses. No exploratory strengths are run or pooled here.
+
+**Execution mode:** manual; one fixed arm and two predetermined halves.
+**Cost:** 86 subject rollouts (at most 22,016 generated tokens), 86 judgments
+(at most 258 attempts), estimated 0.5--2 subject GPU-hours and 1--3 judge GPU-hours;
+zero paid APIs. **Files:** config, runner, guard, tests, isolated outputs,
+`logs/cycle_16_ruf_steering*`, RSD, generated PDF and checkpoints.
+**Verify:** `.venv/bin/python scripts/cycle16_ruf_steering.py verify`.
+**Guard:** `.venv/bin/python scripts/guard_cycle16_ruf_steering.py`.
+**Alternatives considered:** N/A (low effort; human-specified experiment).
+Any later strength exploration must be separately authorized/reported and cannot
+replace the fixed primary result.
+
+### EXECUTE
+
+**Pre-state:** HEAD `1339af5`; another session completed Cycle 15 section placement.
+Preserve that shared-document update and exclude unrelated staged work. Config,
+code, prediction and 86-qid freeze are committed before any new model load,
+generation or judging. Input hashes, split disjointness and mean sign/norm
+preflight pass; no new scientific outcome exists at this boundary.
