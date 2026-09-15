@@ -1,8 +1,8 @@
 # Research State Document
 
 ## Status: WAITING_HUMAN
-## Phase: INTERPRET
-## Cycle: 14
+## Phase: PLAN
+## Cycle: 15
 
 ## Research Goal
 [auto-imported, please review] Characterize natural soft evasive refusal (SER) in Llama-3.1-8B-Instruct and determine whether the Layer-12 natural direction v_nat is a behaviorally meaningful and causally useful axis of unwarranted reasoning disengagement. The imported project builds a chain from natural behavior labels to representation, bidirectional intervention, cognitive-load recruitment, and early-generation mechanism. The principal unresolved goal is to test whether suppressing v_nat selectively improves grounded reasoning on answerable hard tasks while preserving epistemically warranted and safety-motivated refusal.
@@ -81,6 +81,16 @@
 ---
 
 ## Code Architecture
+
+**Cycle 15 threshold-free refusal comparison:**
+`configs/cycle15_refusal_auroc.yaml` binds Cycle 13's immutable per-record scalar
+scores and their provenance. `scripts/analyze_cycle15_refusal_auroc.py` computes
+within-fit pair-weighted and secondary pooled AUROCs, fixed-sign contrasts,
+qid-cluster paired bootstrap intervals, and exact replay with an independent
+scikit-learn rank-based check. No activation/model library is loaded.
+`tests/test_cycle15_refusal_auroc.py` checks ties, sign complements, qid coupling,
+threshold independence, and invariance to between-fold score offsets. Artifacts
+are isolated in `outputs/cycle15_refusal_auroc/`; no prior cycle is rewritten.
 
 **Cycle 14 attention share:** `configs/cycle14_attention_share.yaml` and
 `scripts/measure_cycle14_attention_share.py` freeze, extract, analyze and replay
@@ -2236,6 +2246,11 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 ---
 
 ## Human Decisions Log
+- 2026-09-15: Human requested threshold-free AUROCs for RUF versus H-REF and
+  RUF versus U-REF, comparing v_RUF with v_nat using existing projections, to
+  resolve the unequal-operating-point limitation in Cycle 13. This explicitly
+  authorizes the narrow retrospective metric recomputation as Cycle 15; it
+  authorizes no new model forwards, direction fitting, or causal intervention.
 
 - 2026-09-15: Cycle 14 completed the authorized 127-qid fresh attention round
   (results `d37c4f1`, execution/review `f3d2bb6`). At the primary assistant boundary,
@@ -3991,3 +4006,88 @@ code review, resolved provenance fix and exact replay are complete. No new
 experiment is proposed or executed here. Whether a more localized recognition
 mechanism exists remains an open scientific question requiring a separate
 prospective design if the human chooses to pursue it.
+
+## Cycle 15 — Threshold-free comparison of Cycle 13 refusal projections
+
+### PLAN — human-requested retrospective metric supplement (2026-09-15)
+
+**Proposed by:** human-refined-by-AI. **Effort level:** low.
+**Alternatives considered:** N/A (low effort; human-specified comparison).
+**Human authorization:** The latest message explicitly requests prioritizing
+RUF-versus-H-REF and RUF-versus-U-REF AUROC recomputation for both frozen vectors
+using existing projections. Treat this as an approved narrow revision to the
+comparison method, not a request to refit, recollect, or retune. Cycle 14's completed
+attention experiment is preserved; this supplement is recorded as the next cycle.
+
+**Grounded in:** `context/SOURCES.md` L8 and A15--A18, and the RUF observation-
+calibration section of `context/SURVEY.md`, plus Cycle 13's explicit warning that
+its achieved held-out sensitivities differ (23/37 versus 26/37). Both context
+files were read; no new context source was found. No new literature claim or
+model-family recommendation is needed for this arithmetic audit.
+
+**Retrospective boundary:** The scalar projections, their distributions, and
+single-threshold results have already been inspected. This is a transparently
+post-hoc, human-requested supplemental metric, not a fresh sealed or fully
+outcome-blind confirmation. Freeze the following rules and prediction before
+the first new AUROC computation; never replace the earlier FPR record.
+
+**Scope:** Reuse exactly 652 per-direction rows in Cycle 13 `records.json`:
+37 RUF k4 states, 104 U-REF states, and 185 H-REF states for each direction.
+Both methods use identical records and assignments. RUF is positive; H-REF or
+U-REF is negative in the two separate binary comparisons. Preserve earlier risk
+orientations: `s_RUF=-h dot v_RUF`, `s_nat=+h dot v_nat`. Do not fit signs,
+thresholds, normalization, nuisance transforms, or directions. Never use the
+stored trigger boolean or threshold as a ranking score.
+
+**Metric and aggregation:** AUROC is the fraction of positive-negative score
+pairs correctly ordered, giving exact ties half credit. Because A and B use
+different fitted v_RUF vectors, the primary AUROC compares pairs only within
+the same training-vector assignment. Aggregate as
+`sum_f(n_RUF_f * n_control_f * AUROC_f) / sum_f(n_RUF_f * n_control_f)`.
+Report each half's AUROC, all four primary AUROCs, and both paired differences
+`AUROC(v_RUF)-AUROC(v_nat)`. Also report conventional pooled raw-score AUROCs
+as a fixed secondary sensitivity, including cross-fit score pairs; do not choose
+which aggregation to emphasize after seeing results. The v_nat score is globally
+fixed but receives the identical primary stratification for comparability.
+
+**Fixed sign diagnostic:** Report the deterministic reverse-score reference
+`1-AUROC` for both methods, without choosing the better sign as the primary
+result or fitting a new detector. Below-chance fixed-sign v_nat AUROC is not
+evidence of absent information along the unsigned axis; it can imply an
+oppositely ordered score. A higher AUROC than v_nat is also distinct from a
+meaningfully above-chance RUF AUROC or causal RUF specificity.
+
+**Uncertainty:** 10,000 paired PCG64 bootstrap draws, seed 20260916. Resample
+qid clusters within training-vector half and exact group-membership stratum;
+keep a qid's RUF/U twins and both direction scores together, and use the same
+replicate for both control comparisons. There are 307 unique qids (19 RUF/U
+twins), with fixed membership totals 18 RUF-only, 19 RUF+U, 85 U-only, and
+185 H-only. Save all replicates. Report conditional percentile 95% intervals
+for each primary AUROC and difference, plus 97.5% intervals for each of the two
+differences (Bonferroni approximate simultaneous 95% family coverage). These
+intervals condition on the frozen fitted vectors, split and stratum sizes;
+they do not include refitting uncertainty or turn this reused cohort into an
+independent confirmatory sample. Near-boundary bootstrap intervals can be narrow
+and do not establish perfect population separation.
+
+**Prediction:** Informed by already seen Cycle 13 projection distributions,
+predict v_RUF AUROC above 0.95 against H-REF but between 0.45 and 0.65 against
+U-REF, with fixed-sign v_RUF-minus-v_nat AUROC differences positive for both.
+This predicts strong harmful-domain separation but weak epistemic-refusal
+separation, not a jointly specific RUF axis.
+**If wrong:** Comparable AUROCs would weaken any claim that lower FPR reflects
+better ranking; clearly above-chance U separation would revise the narrow
+epistemic-specificity assessment. Neither outcome proves causal specificity.
+
+**Execution mode:** manual; one frozen CPU-only recomputation and bootstrap.
+**Estimated cost:** seconds to minutes of CPU; zero forward/generation/judge calls.
+**Files:** the new config, analyzer, focused tests, `outputs/cycle15_refusal_auroc/`,
+`logs/cycle_15_refusal_auroc*`, this RSD and generated PDF/checkpoints. All unrelated
+staged/unstaged work is excluded from commits.
+**Verify:** `OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/analyze_cycle15_refusal_auroc.py verify`.
+**Guard:** `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest discover -s tests -p test_cycle15_refusal_auroc.py -v`.
+Both exact bootstrap replay and independent scikit-learn AUROC checks must pass.
+
+**Pre-state:** HEAD `3b87db0`. No new AUROC or bootstrap has been computed at this
+plan boundary; only synthetic tests were run. The Cycle 13 records hash is
+`ca3b6d7e846420ea3623f14039faf60207b7ad4269a3389e8698123b1ccfcdf3`.

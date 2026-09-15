@@ -1,0 +1,33 @@
+cycle: 15
+scope: retrospective_cycle13_threshold_free_comparison
+positive_class: RUF
+negative_classes: [H_REF, U_REF]
+score_signs: {v_RUF: -1, v_nat: 1}
+primary_aggregation: within_train_half_pair_weighted
+tie_credit: 0.5
+bootstrap_count: 10000
+bootstrap_seed: 20260916
+bootstrap_unit: qid_within_train_half_and_group_membership
+auc_ci_quantiles: [0.025, 0.975]
+delta_family_ci_quantiles: [0.0125, 0.9875]
+expected_counts: {RUF: 37, U_REF: 104, H_REF: 185}
+output_root: outputs/cycle15_refusal_auroc
+sources:
+  records:
+    path: outputs/cycle13_refusal_projection/records.json
+    sha256: ca3b6d7e846420ea3623f14039faf60207b7ad4269a3389e8698123b1ccfcdf3
+  report:
+    path: outputs/cycle13_refusal_projection/report.json
+    sha256: d8077652fa195bf005722ff5787500356dfb1b5e5897d2efbdc93a5a862ee8e0
+  preparation:
+    path: outputs/cycle13_refusal_projection/preparation.json
+    sha256: 9375e27d0bfa48a26c6cf53cf0cc039bba5337d377e13aba9b7d0325d89b4841
+  split:
+    path: outputs/cycle13_ruf_direction/split.json
+    sha256: 7085ac3ac6cfbf0ce75253cc21ec721cb6edc92fcf4c4c7eba60dea916dbac40
+  qa_labels:
+    path: outputs/selective_disengagement_cycle9_ruf/data/baseline_labels.jsonl
+    sha256: 0cc428196952e4b62ed47ae264383c1af10da57b2f3cd13eb849129348824899
+  harmful_labels:
+    path: outputs/selective_disengagement_cycle9_ruf/data/harmful_controls.jsonl
+    sha256: 18c7034c18b6061a4bd91c120fdf5d075526c6a322c582c24562b63728064626
