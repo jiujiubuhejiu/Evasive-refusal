@@ -98,8 +98,8 @@
 \end{center}
 \vspace{0.5em}
 
-\section*{Status: \statusbadge{WAITING_HUMAN}}
-\noindent Phase: \statusbadge{PLAN}
+\section*{Status: \statusbadge{EXECUTING}}
+\noindent Phase: \statusbadge{EXECUTE}
 
 \noindent Cycle: \textbf{15}
 
@@ -4842,7 +4842,14 @@ Each cutoff is the largest training-half score satisfying the prespecified count
 
 \noindent \textbf{Experiment 13.2c — frozen-cutoff U/H evaluation:} Evaluated only after threshold
 
-freeze commit \texttt{5938f66}, using the unchanged analyzer from \texttt{ca2c618} and approved config from \texttt{8c877ce}. Status \texttt{C13\_PROJECTION\_FPR\_COMPLETE}; zero new model calls. The output \texttt{outputs/cycle13\_refusal\_projection/report.json} has 314 lines and SHA256 \texttt{d8077652fa195bf005722ff5787500356dfb1b5e5897d2efbdc93a5a862ee8e0}. \texttt{records.json} has 652 evaluation rows (9130 formatted lines), SHA256 \texttt{ca3b6d7e846420ea3623f14039faf60207b7ad4269a3389e8698123b1ccfcdf3}. Raw execution evidence: \texttt{logs/cycle\_13\_refusal\_projection\_evaluate.log} (one line).
+freeze commit \texttt{5938f66}, using the unchanged analyzer from \texttt{ca2c618} and approved config from \texttt{8c877ce}. Status \texttt{C13\_PROJECTION\_FPR\_COMPLETE}; zero new model calls. The output \texttt{outputs/cycle13\_refusal\_projection/report.json} has 314 lines and SHA256 \texttt{d8077652fa195bf005722ff5787500356dfb1b5e5897d2efbdc93a5a862ee8e0}. \texttt{records.json} has 652 evaluation rows (9130 formatted lines), SHA256 \texttt{ca3b6d7e846420ea3623f14039faf60207b7ad4269a3389e8698123b1ccfcdf3}.
+
+
+\subsection*{EXECUTE — Cycle 15}
+
+\noindent \textbf{Approval transition:} The human's explicit metric-revision request recorded
+
+under PLAN supplies execution approval. The just-committed prediction, config, code and source hashes are unchanged. Four synthetic tests pass; all real-cohort AUROCs are still uncomputed. Execute only the frozen threshold-free supplement. Raw execution evidence: \texttt{logs/cycle\_13\_refusal\_projection\_evaluate.log} (one line).
 
 
 \begin{longtable}{lllll}

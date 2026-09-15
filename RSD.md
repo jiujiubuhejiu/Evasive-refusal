@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: PLAN
+## Status: EXECUTING
+## Phase: EXECUTE
 ## Cycle: 15
 
 ## Research Goal
@@ -3656,6 +3656,13 @@ The output `outputs/cycle13_refusal_projection/report.json` has 314 lines and
 SHA256 `d8077652fa195bf005722ff5787500356dfb1b5e5897d2efbdc93a5a862ee8e0`.
 `records.json` has 652 evaluation rows (9130 formatted lines), SHA256
 `ca3b6d7e846420ea3623f14039faf60207b7ad4269a3389e8698123b1ccfcdf3`.
+
+### EXECUTE — Cycle 15
+
+**Approval transition:** The human's explicit metric-revision request recorded
+under PLAN supplies execution approval. The just-committed prediction, config,
+code and source hashes are unchanged. Four synthetic tests pass; all real-cohort
+AUROCs are still uncomputed. Execute only the frozen threshold-free supplement.
 Raw execution evidence: `logs/cycle_13_refusal_projection_evaluate.log` (one line).
 
 | Frozen scalar detector | U-REF false triggers | H-REF false triggers | Held-out RUF detection | Maximum control FPR |
