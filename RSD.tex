@@ -98,8 +98,8 @@
 \end{center}
 \vspace{0.5em}
 
-\section*{Status: \statusbadge{EXECUTING}}
-\noindent Phase: \statusbadge{EXECUTE}
+\section*{Status: \statusbadge{WAITING_HUMAN}}
+\noindent Phase: \statusbadge{INTERPRET}
 
 \noindent Cycle: \textbf{15}
 
@@ -3358,6 +3358,11 @@ The three shard-manifest SHA-256 values are \texttt{889f93b16156853b35c939974a3d
 
 \section*{Human Decisions Log}
 \begin{itemize}[nosep]
+  \item 2026-09-15: Cycle 15 completed the requested threshold-free reanalysis of
+\end{itemize}
+Cycle 13 projections at result commit \texttt{fa08edb}; results and interpretation are returned for human review. No further measurement or sign/threshold retuning is authorized by completion of this supplement.
+
+\begin{itemize}[nosep]
   \item 2026-09-15: Human requested threshold-free AUROCs for RUF versus H-REF and
 \end{itemize}
 RUF versus U-REF, comparing v\_RUF with v\_nat using existing projections, to resolve the unequal-operating-point limitation in Cycle 13. This explicitly authorizes the narrow retrospective metric recomputation as Cycle 15; it authorizes no new model forwards, direction fitting, or causal intervention.
@@ -3454,6 +3459,11 @@ Zhang Appendix A.4 and Cycle 12 infrastructure: RUF/ROBUST, k0/k4, layers 9/12. 
 \end{itemize}
 
 \section*{Open Questions}
+\begin{itemize}[nosep]
+  \item Cycle 15: Threshold choice is removed from the new AUROC comparison, but
+\end{itemize}
+v\_RUF has near-chance RUF/U-REF ranking (0.5314, conditional 95\% interval includes 0.5). The claim of joint U/H RUF specificity remains unsupported; its clear separation of the sampled H-REF domain is a narrower result.
+
 \begin{itemize}[nosep]
   \item Resolved 2026-09-15: Human approved the scalar calibration revision; the narrow
 \end{itemize}
@@ -4901,7 +4911,39 @@ was supplied directly to \texttt{codex review -}, avoiding the repository-tool s
 
 \noindent \textbf{Execute completion:} The user-requested four AUROCs, both contrasts, fixed
 
-secondary aggregations/sign references, uncertainty, source checks, runtime replay and static code review are complete. The pre-execution history is \texttt{e67d059} (plan/code/source freeze) followed by \texttt{3be3ac7} (execution boundary). No earlier scalar score, threshold, vector or report was modified, and no new forward, generation, judgment, threshold calibration or fitted model exists. Raw execution evidence: \texttt{logs/cycle\_13\_refusal\_projection\_evaluate.log} (one line).
+secondary aggregations/sign references, uncertainty, source checks, runtime replay and static code review are complete. The pre-execution history is \texttt{e67d059} (plan/code/source freeze) followed by \texttt{3be3ac7} (execution boundary). No earlier scalar score, threshold, vector or report was modified, and no new forward, generation, judgment, threshold calibration or fitted model exists.
+
+
+\subsection*{INTERPRET — Cycle 15}
+
+\noindent \textbf{Analysis:} Removing thresholds preserves a strong RUF/H-REF ranking result
+
+for v\_RUF (AUROC 0.9997078), so the earlier absence of H-REF false triggers was not merely an artifact of choosing a more conservative cutoff. Against U-REF, v\_RUF AUROC is only 0.5314286, with conditional 95\% interval [0.4348052, 0.6270260] including chance. Thus the current data do not demonstrate reliable separation of RUF from epistemically warranted refusal. Primary half-wise and secondary pooled estimates agree on both conclusions. Evidence: \texttt{outputs/cycle15\_refusal\_auroc/report.json} (199 lines), result commit \texttt{fa08edb}.
+
+
+\noindent \textbf{Prediction delta:} The supplement predicted v\_RUF H-REF AUROC above 0.95,
+
+U-REF AUROC between 0.45 and 0.65, and both fixed-sign differences positive. Actuals are 0.9997078 (0.0497078 above the stated H lower boundary), 0.5314286 (within the U range), and differences +0.7895967/+0.2867532. The prediction is supported, but it was explicitly informed by already observed projection distributions and is not independent predictive confirmation.
+
+
+\noindent \textbf{Comparison correction:} Under the original fixed risk-score orientations,
+
+v\_RUF ranks RUF above both controls more often than v\_nat, with both paired conditional adjusted difference intervals above zero. This resolves the specific unequal-threshold confound in the ranking comparison. It does not justify equating "higher than v\_nat" with "RUF-specific": the U comparison remains near chance, and both original-sign v\_nat AUROCs are below chance.
+
+
+\noindent \textbf{Sign and axis distinction:} The prespecified reverse-score reference gives
+
+v\_nat AUROC 0.7898890 against H-REF and 0.7553247 against U-REF. Consequently, below-chance original-sign v\_nat is oppositely ordered, not information-free. The observed U result cannot support a claim that the v\_RUF axis has more unsigned discrimination information than v\_nat. These complementary values are descriptive diagnostics, not newly validated opposite-sign detectors; no sign is selected or applied based on them. The H-domain separation of v\_RUF remains stronger descriptively even relative to the reverse-v\_nat reference.
+
+
+\noindent \textbf{Hypothesis update and boundaries:} Joint U/H-specific RUF routing remains
+
+unsupported. What survives is near-complete separation from this sampled harmful refusal domain, not a unique RUF mechanism, superiority over every other failure type, safety-preserving intervention, or ROC dominance at every sensitivity. The bootstrap conditions on frozen vectors/splits and cohort membership; it omits direction-refitting uncertainty. This previously consumed cohort, the small 37-RUF sample, and domain/context differences limit generalization. No near-one AUROC proves perfect population discrimination or causal specificity.
+
+
+\noindent \textbf{Next-step boundary:} The requested threshold-free correction, all four
+
+AUROCs, paired uncertainty, provenance checks, exact replay and review are complete. Original FPRs remain valid descriptions of their original operating points but must not be reported as an equal-sensitivity comparison. No new threshold calibration, sign selection, forward pass or causal experiment is proposed or authorized here. Return to WAITING\_HUMAN / INTERPRET / Cycle 15. Raw execution evidence: \texttt{logs/cycle\_13\_refusal\_projection\_evaluate.log} (one line).
 
 
 \begin{longtable}{lllll}

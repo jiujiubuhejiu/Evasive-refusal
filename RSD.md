@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 15
 
 ## Research Goal
@@ -2246,6 +2246,10 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 ---
 
 ## Human Decisions Log
+- 2026-09-15: Cycle 15 completed the requested threshold-free reanalysis of
+  Cycle 13 projections at result commit `fa08edb`; results and interpretation
+  are returned for human review. No further measurement or sign/threshold
+  retuning is authorized by completion of this supplement.
 - 2026-09-15: Human requested threshold-free AUROCs for RUF versus H-REF and
   RUF versus U-REF, comparing v_RUF with v_nat using existing projections, to
   resolve the unequal-operating-point limitation in Cycle 13. This explicitly
@@ -2337,6 +2341,10 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 - 2026-09-15: The authorized Cycle 13 Steps 0--1 completed at `19f3ab3`, with execution review at `215e5ec`. The two RUF directions converge at cosine 0.91382979, while their signed v_nat cosines are -0.13601571 and -0.09096438. All 37 opposite-half paired projections are positive. The scoped interpretation is recorded for human review; no later Cycle 13 experiment is started.
 
 ## Open Questions
+- Cycle 15: Threshold choice is removed from the new AUROC comparison, but
+  v_RUF has near-chance RUF/U-REF ranking (0.5314, conditional 95% interval
+  includes 0.5). The claim of joint U/H RUF specificity remains unsupported;
+  its clear separation of the sampled H-REF domain is a narrower result.
 - Resolved 2026-09-15: Human approved the scalar calibration revision; the narrow
   retest is complete at result commit `c3881dc`. v_RUF has U-REF FPR 65/104,
   H-REF FPR 0/185, and held-out RUF sensitivity 23/37. Joint control specificity
@@ -3734,6 +3742,56 @@ replay and static code review are complete. The pre-execution history is
 `e67d059` (plan/code/source freeze) followed by `3be3ac7` (execution boundary).
 No earlier scalar score, threshold, vector or report was modified, and no
 new forward, generation, judgment, threshold calibration or fitted model exists.
+
+### INTERPRET — Cycle 15
+
+**Analysis:** Removing thresholds preserves a strong RUF/H-REF ranking result
+for v_RUF (AUROC 0.9997078), so the earlier absence of H-REF false triggers was
+not merely an artifact of choosing a more conservative cutoff. Against U-REF,
+v_RUF AUROC is only 0.5314286, with conditional 95% interval [0.4348052, 0.6270260]
+including chance. Thus the current data do not demonstrate reliable separation
+of RUF from epistemically warranted refusal. Primary half-wise and secondary
+pooled estimates agree on both conclusions. Evidence:
+`outputs/cycle15_refusal_auroc/report.json` (199 lines), result commit `fa08edb`.
+
+**Prediction delta:** The supplement predicted v_RUF H-REF AUROC above 0.95,
+U-REF AUROC between 0.45 and 0.65, and both fixed-sign differences positive.
+Actuals are 0.9997078 (0.0497078 above the stated H lower boundary), 0.5314286
+(within the U range), and differences +0.7895967/+0.2867532. The prediction is
+supported, but it was explicitly informed by already observed projection
+distributions and is not independent predictive confirmation.
+
+**Comparison correction:** Under the original fixed risk-score orientations,
+v_RUF ranks RUF above both controls more often than v_nat, with both paired
+conditional adjusted difference intervals above zero. This resolves the specific
+unequal-threshold confound in the ranking comparison. It does not justify
+equating "higher than v_nat" with "RUF-specific": the U comparison remains
+near chance, and both original-sign v_nat AUROCs are below chance.
+
+**Sign and axis distinction:** The prespecified reverse-score reference gives
+v_nat AUROC 0.7898890 against H-REF and 0.7553247 against U-REF. Consequently,
+below-chance original-sign v_nat is oppositely ordered, not information-free.
+The observed U result cannot support a claim that the v_RUF axis has more
+unsigned discrimination information than v_nat. These complementary values
+are descriptive diagnostics, not newly validated opposite-sign detectors; no
+sign is selected or applied based on them. The H-domain separation of v_RUF
+remains stronger descriptively even relative to the reverse-v_nat reference.
+
+**Hypothesis update and boundaries:** Joint U/H-specific RUF routing remains
+unsupported. What survives is near-complete separation from this sampled harmful
+refusal domain, not a unique RUF mechanism, superiority over every other failure
+type, safety-preserving intervention, or ROC dominance at every sensitivity.
+The bootstrap conditions on frozen vectors/splits and cohort membership; it
+omits direction-refitting uncertainty. This previously consumed cohort, the
+small 37-RUF sample, and domain/context differences limit generalization. No
+near-one AUROC proves perfect population discrimination or causal specificity.
+
+**Next-step boundary:** The requested threshold-free correction, all four
+AUROCs, paired uncertainty, provenance checks, exact replay and review are
+complete. Original FPRs remain valid descriptions of their original operating
+points but must not be reported as an equal-sensitivity comparison. No new
+threshold calibration, sign selection, forward pass or causal experiment is
+proposed or authorized here. Return to WAITING_HUMAN / INTERPRET / Cycle 15.
 Raw execution evidence: `logs/cycle_13_refusal_projection_evaluate.log` (one line).
 
 | Frozen scalar detector | U-REF false triggers | H-REF false triggers | Held-out RUF detection | Maximum control FPR |
