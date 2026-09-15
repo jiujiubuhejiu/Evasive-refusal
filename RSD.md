@@ -1,6 +1,6 @@
 # Research State Document
 
-## Status: EXECUTING
+## Status: WAITING_HUMAN
 ## Phase: INTERPRET
 ## Cycle: 14
 
@@ -2236,6 +2236,13 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 ---
 
 ## Human Decisions Log
+
+- 2026-09-15: Cycle 14 completed the authorized 127-qid fresh attention round
+  (results `d37c4f1`, execution/review `f3d2bb6`). At the primary assistant boundary,
+  RUF excess gold-share losses are -0.3487/-1.5930 pp at layers 9/12; both adjusted
+  intervals cross zero and lie within the prospective +/-5 pp margin. This weakens
+  the tested allocation account without globally excluding recognition or changing
+  Cycle 12 causal gates. No further experiment starts.
 - 2026-09-15: The approved Cycle 13 scalar projection retest has been executed,
   verified, and interpreted; results are returned for human review. No approval
   for another experiment or the remaining full Step 3 is inferred.
@@ -3939,3 +3946,48 @@ The complete raw/statistical/source audit is bound by artifact manifest SHA256
 `00bf7d18374263fded60356ac17f212a9061860af3863383ede0c9e5c1171674`; report SHA256
 is `06c3d1b456b561c8df142e3d16f62b2aff3fcdd5beb5a6a671b2e8fdf2c88a6e`.
 All three workers have exited and their GPU allocations are released.
+
+
+### INTERPRET — Cycle 14
+
+**Analysis:** The new measurement does not show that RUF uniquely loses attention
+allocation to gold support. Gold share falls strongly from k0 to k4 in both RUF
+and ROBUST; k0's 100% baseline is mathematical because its document set is entirely
+gold. The scientifically discriminating comparison is their difference in loss.
+At the primary pregeneration boundary, this difference is close to zero and
+slightly negative at both specified layers, with simultaneous intervals inside
+the prospective +/-5 pp margin. Raw gold-attention losses are also similar in
+descriptive group means. The genuine first-output-token diagnostic agrees.
+Evidence: `outputs/cycle14_attention_share/report.json` (4,255 lines), paired
+`measurements.jsonl` (1,524 rows), result commit `d37c4f1`; strengthened exact
+replay and review resolution are frozen at `f3d2bb6`.
+
+**Prediction delta:** Expected extra RUF loss was +2 to +10 pp at each layer
+with at least one positive simultaneous lower bound. Actual D_9=-0.3487 pp and
+D_12=-1.5930 pp, respectively 2.3487 and 3.5930 pp below the predicted lower end;
+zero of two primary signatures passed. The directional prediction was wrong.
+
+**Hypothesis update:** The broad head-averaged gold-document allocation-loss
+account of RUF is unsupported at the layer-9/12 generation boundary and is
+constrained to a small group-average difference under the chosen margin. This
+is more informative than a nonsignificant test alone, but is specific to that
+margin, port, frozen span, normalization, cohort and model. The original claim
+that unchanged share would completely rule out recognition is not justified.
+In particular, the final-question layer-9 interval permits up to 9.18 pp extra
+RUF loss; it is inconclusive, not equivalent. Within-document fact allocation,
+head-specific effects, other layers and later output positions remain outside
+the primary test. Averaging heads can conceal opposing changes, and an equal
+share need not imply equal information in attention-weighted value vectors.
+
+**Relation to Cycle 12:** The attention result neither overturns the prior
+causal NO-GO nor establishes that the earlier experiment merely chose a weak
+effect site. It supplies a previously missing direct allocation measurement,
+which fails to support the proposed RUF-specific broad reduction at these
+generation-boundary layers. Recognition is not globally excluded, and later
+Cycle 12/Cycle 13 intervention stages remain closed.
+
+**Next-step boundary / open question:** The requested extraction, report, plots,
+code review, resolved provenance fix and exact replay are complete. No new
+experiment is proposed or executed here. Whether a more localized recognition
+mechanism exists remains an open scientific question requiring a separate
+prospective design if the human chooses to pursue it.
