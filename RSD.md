@@ -3663,6 +3663,70 @@ SHA256 `d8077652fa195bf005722ff5787500356dfb1b5e5897d2efbdc93a5a862ee8e0`.
 under PLAN supplies execution approval. The just-committed prediction, config,
 code and source hashes are unchanged. Four synthetic tests pass; all real-cohort
 AUROCs are still uncomputed. Execute only the frozen threshold-free supplement.
+
+**Experiment 15.1 — threshold-free metric recomputation:** Plan/code freeze
+`e67d059` and execution boundary `3be3ac7` precede the first AUROC evaluation.
+The run returned `C15_THRESHOLD_FREE_AUROC_COMPLETE`, reading only the frozen
+scalar JSON scores and provenance; new model calls = 0 and thresholds used = false.
+`outputs/cycle15_refusal_auroc/report.json` has 199 lines, SHA256
+`38ae07b83307134f10937de21d4b4242b51bf2798e27aab34dd2f9b52b835124`.
+`bootstrap.npy` stores 10,000 x 6 float64 values (480,128 bytes), SHA256
+`bc10f7ef2773a349d0406da607141ecfd39d4f38e8a2b562da1afc506fd8f1c6`.
+The raw result is `logs/cycle_15_refusal_auroc_run.log` (one line).
+
+Primary, within-training-half pair-weighted AUROCs, with RUF as positive:
+
+| Negative control | v_RUF AUROC | Conditional 95% interval | v_nat AUROC | Conditional 95% interval | Difference |
+|---|---:|---|---:|---|---:|
+| H-REF | 0.9997077732 | [0.9982466394, 1.0000000000] | 0.2101110462 | [0.1215663355, 0.3094754530] | +0.7895967271 |
+| U-REF | 0.5314285714 | [0.4348051948, 0.6270259740] | 0.2446753247 | [0.1631168831, 0.3314285714] | +0.2867532468 |
+
+The two paired differences have conditional Bonferroni-adjusted 97.5% intervals
+[0.6747516072, 0.8874926943] for H-REF and [0.1397337662, 0.4342857143] for U-REF.
+Their unadjusted 95% intervals are [0.6899473992, 0.8781414378] and
+[0.1605194805, 0.4140389610], respectively. Both contrasts are positive under
+this fixed-sign, frozen-direction conditional bootstrap; this is not a new
+outcome-blind confirmation or inference over refitted directions.
+
+| Negative control | Half A: v_RUF / v_nat | Half B: v_RUF / v_nat | Within-half pair total |
+|---|---|---|---:|
+| H-REF | 1.0000000000 / 0.1827956989 | 0.9994279176 / 0.2362700229 | 3422 |
+| U-REF | 0.5642701525 / 0.2102396514 | 0.5014895730 / 0.2760675273 | 1925 |
+
+For H-REF, v_RUF correctly orders 3421/3422 eligible positive-negative pairs;
+v_nat orders 719/3422. For U-REF, the credits are 1023/1925 and 471/1925.
+These pair totals are not independent sample sizes; qids, not pairs, are the
+resampling units. Bootstrap preserves all 307 qids' membership structure,
+including 19 qids with both RUF and U-REF states.
+
+The prespecified conventional pooled raw-score AUROCs are H-REF
+0.9998539080 / 0.2108108108 and U-REF 0.5270270270 / 0.2492203742
+(v_RUF / v_nat). They agree qualitatively with the primary within-fit results.
+The fixed reverse-score references (1 minus primary AUROC) are H-REF
+0.0002922268 / 0.7898889538 and U-REF 0.4685714286 / 0.7553246753.
+No direction sign is changed, selected, or deployed based on these references.
+
+**Verification:** All four synthetic tests pass
+(`logs/cycle_15_refusal_auroc_tests.log`, nine lines). The exact replay command
+reproduces the complete report and all 10,000 bootstrap replicates and compares
+all fold-wise and pooled AUROCs to scikit-learn's independent rank-based
+implementation (`logs/cycle_15_refusal_auroc_verify.log`, one line,
+`C15_AUROC_VERIFY_PASS`). A supplementary one-off check independently reconstructs
+the qid-stratified draws, computes the first 100 replicates (600 values) with
+scikit-learn sample-weighted ROC integration, and checks every reported interval
+endpoint against all saved draws. Its maximum absolute discrepancy is
+1.1102230246251565e-16; evidence is
+`logs/cycle_15_refusal_auroc_bootstrap_guard.log`, one line,
+`C15_INDEPENDENT_BOOTSTRAP_GUARD_PASS`. No metric or code changed after evaluation.
+
+**Codex review:** The complete frozen config/analyzer/test diff from `e67d059`
+was supplied directly to `codex review -`, avoiding the repository-tool sandbox
+startup failures seen in earlier reviewer sessions. Static review found no
+concrete correctness bugs in pairwise AUROC, signs, within-fold weighting,
+paired qid-cluster bootstrap, or verification. It explicitly did not independently
+verify source contents/hashes/runtime; the main process's runtime guards above
+supply those checks. Evidence: `logs/cycle_15_refusal_auroc_review.log` (one line)
+and `logs/cycle_15_refusal_auroc_review_process.log` (384 lines).
 Raw execution evidence: `logs/cycle_13_refusal_projection_evaluate.log` (one line).
 
 | Frozen scalar detector | U-REF false triggers | H-REF false triggers | Held-out RUF detection | Maximum control FPR |

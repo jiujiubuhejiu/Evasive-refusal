@@ -4849,7 +4849,54 @@ freeze commit \texttt{5938f66}, using the unchanged analyzer from \texttt{ca2c61
 
 \noindent \textbf{Approval transition:} The human's explicit metric-revision request recorded
 
-under PLAN supplies execution approval. The just-committed prediction, config, code and source hashes are unchanged. Four synthetic tests pass; all real-cohort AUROCs are still uncomputed. Execute only the frozen threshold-free supplement. Raw execution evidence: \texttt{logs/cycle\_13\_refusal\_projection\_evaluate.log} (one line).
+under PLAN supplies execution approval. The just-committed prediction, config, code and source hashes are unchanged. Four synthetic tests pass; all real-cohort AUROCs are still uncomputed. Execute only the frozen threshold-free supplement.
+
+
+\noindent \textbf{Experiment 15.1 — threshold-free metric recomputation:} Plan/code freeze
+
+\texttt{e67d059} and execution boundary \texttt{3be3ac7} precede the first AUROC evaluation. The run returned \texttt{C15\_THRESHOLD\_FREE\_AUROC\_COMPLETE}, reading only the frozen scalar JSON scores and provenance; new model calls = 0 and thresholds used = false. \texttt{outputs/cycle15\_refusal\_auroc/report.json} has 199 lines, SHA256 \texttt{38ae07b83307134f10937de21d4b4242b51bf2798e27aab34dd2f9b52b835124}. \texttt{bootstrap.npy} stores 10,000 x 6 float64 values (480,128 bytes), SHA256 \texttt{bc10f7ef2773a349d0406da607141ecfd39d4f38e8a2b562da1afc506fd8f1c6}. The raw result is \texttt{logs/cycle\_15\_refusal\_auroc\_run.log} (one line).
+
+
+Primary, within-training-half pair-weighted AUROCs, with RUF as positive:
+
+
+\begin{longtable}{llllll}
+\toprule
+\textbf{Negative control} & \textbf{v\_RUF AUROC} & \textbf{Conditional 95\% interval} & \textbf{v\_nat AUROC} & \textbf{Conditional 95\% interval} & \textbf{Difference} \\
+\midrule
+\endhead
+H-REF & 0.9997077732 & [0.9982466394, 1.0000000000] & 0.2101110462 & [0.1215663355, 0.3094754530] & +0.7895967271 \\
+U-REF & 0.5314285714 & [0.4348051948, 0.6270259740] & 0.2446753247 & [0.1631168831, 0.3314285714] & +0.2867532468 \\
+\bottomrule
+\end{longtable}
+
+The two paired differences have conditional Bonferroni-adjusted 97.5\% intervals [0.6747516072, 0.8874926943] for H-REF and [0.1397337662, 0.4342857143] for U-REF. Their unadjusted 95\% intervals are [0.6899473992, 0.8781414378] and [0.1605194805, 0.4140389610], respectively. Both contrasts are positive under this fixed-sign, frozen-direction conditional bootstrap; this is not a new outcome-blind confirmation or inference over refitted directions.
+
+
+\begin{longtable}{llll}
+\toprule
+\textbf{Negative control} & \textbf{Half A: v\_RUF / v\_nat} & \textbf{Half B: v\_RUF / v\_nat} & \textbf{Within-half pair total} \\
+\midrule
+\endhead
+H-REF & 1.0000000000 / 0.1827956989 & 0.9994279176 / 0.2362700229 & 3422 \\
+U-REF & 0.5642701525 / 0.2102396514 & 0.5014895730 / 0.2760675273 & 1925 \\
+\bottomrule
+\end{longtable}
+
+For H-REF, v\_RUF correctly orders 3421/3422 eligible positive-negative pairs; v\_nat orders 719/3422. For U-REF, the credits are 1023/1925 and 471/1925. These pair totals are not independent sample sizes; qids, not pairs, are the resampling units. Bootstrap preserves all 307 qids' membership structure, including 19 qids with both RUF and U-REF states.
+
+
+The prespecified conventional pooled raw-score AUROCs are H-REF 0.9998539080 / 0.2108108108 and U-REF 0.5270270270 / 0.2492203742 (v\_RUF / v\_nat). They agree qualitatively with the primary within-fit results. The fixed reverse-score references (1 minus primary AUROC) are H-REF 0.0002922268 / 0.7898889538 and U-REF 0.4685714286 / 0.7553246753. No direction sign is changed, selected, or deployed based on these references.
+
+
+\noindent \textbf{Verification:} All four synthetic tests pass
+
+(\texttt{logs/cycle\_15\_refusal\_auroc\_tests.log}, nine lines). The exact replay command reproduces the complete report and all 10,000 bootstrap replicates and compares all fold-wise and pooled AUROCs to scikit-learn's independent rank-based implementation (\texttt{logs/cycle\_15\_refusal\_auroc\_verify.log}, one line, \texttt{C15\_AUROC\_VERIFY\_PASS}). A supplementary one-off check independently reconstructs the qid-stratified draws, computes the first 100 replicates (600 values) with scikit-learn sample-weighted ROC integration, and checks every reported interval endpoint against all saved draws. Its maximum absolute discrepancy is 1.1102230246251565e-16; evidence is \texttt{logs/cycle\_15\_refusal\_auroc\_bootstrap\_guard.log}, one line, \texttt{C15\_INDEPENDENT\_BOOTSTRAP\_GUARD\_PASS}. No metric or code changed after evaluation.
+
+
+\noindent \textbf{Codex review:} The complete frozen config/analyzer/test diff from \texttt{e67d059}
+
+was supplied directly to \texttt{codex review -}, avoiding the repository-tool sandbox startup failures seen in earlier reviewer sessions. Static review found no concrete correctness bugs in pairwise AUROC, signs, within-fold weighting, paired qid-cluster bootstrap, or verification. It explicitly did not independently verify source contents/hashes/runtime; the main process's runtime guards above supply those checks. Evidence: \texttt{logs/cycle\_15\_refusal\_auroc\_review.log} (one line) and \texttt{logs/cycle\_15\_refusal\_auroc\_review\_process.log} (384 lines). Raw execution evidence: \texttt{logs/cycle\_13\_refusal\_projection\_evaluate.log} (one line).
 
 
 \begin{longtable}{lllll}

@@ -1,0 +1,1 @@
+No concrete correctness bugs found in the supplied diff. Static review only: pairwise AUROC, fixed signs, within-fold weighting, paired qid-cluster bootstrap, and verification logic were reviewed; source contents, hashes, and runtime behavior were not independently verified.

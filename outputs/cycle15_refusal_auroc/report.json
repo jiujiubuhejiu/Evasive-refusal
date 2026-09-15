@@ -1,0 +1,199 @@
+{
+  "bootstrap_columns": [
+    "H_REF:v_RUF",
+    "H_REF:v_nat",
+    "H_REF:difference",
+    "U_REF:v_RUF",
+    "U_REF:v_nat",
+    "U_REF:difference"
+  ],
+  "bootstrap_count": 10000,
+  "bootstrap_seed": 20260916,
+  "bootstrap_sha256": "bc10f7ef2773a349d0406da607141ecfd39d4f38e8a2b562da1afc506fd8f1c6",
+  "bootstrap_strata": {
+    "A:H_REF": 93,
+    "A:RUF": 9,
+    "A:RUF+U_REF": 9,
+    "A:U_REF": 42,
+    "B:H_REF": 92,
+    "B:RUF": 9,
+    "B:RUF+U_REF": 10,
+    "B:U_REF": 43
+  },
+  "comparisons": {
+    "H_REF": {
+      "difference_vruf_minus_vnat": {
+        "conditional_bonferroni_two_contrasts_ci975": [
+          0.6747516072472237,
+          0.8874926943308007
+        ],
+        "conditional_bootstrap_ci95": [
+          0.6899473991817651,
+          0.8781414377556984
+        ],
+        "estimate": 0.7895967270601987
+      },
+      "v_RUF": {
+        "by_train_half": {
+          "A": {
+            "auroc": 1.0,
+            "concordance_credit": 1674.0,
+            "negative_n": 93,
+            "pairs": 1674,
+            "positive_n": 18
+          },
+          "B": {
+            "auroc": 0.9994279176201373,
+            "concordance_credit": 1747.0,
+            "negative_n": 92,
+            "pairs": 1748,
+            "positive_n": 19
+          }
+        },
+        "concordance_credit": 3421.0,
+        "conditional_bootstrap_ci95": [
+          0.9982466393921683,
+          1.0
+        ],
+        "pooled_raw_score_auroc_secondary": 0.9998539079620161,
+        "reversed_score_auroc_reference_only": 0.0002922267679719148,
+        "within_half_pair_weighted_auroc": 0.9997077732320281,
+        "within_half_pairs": 3422
+      },
+      "v_nat": {
+        "by_train_half": {
+          "A": {
+            "auroc": 0.1827956989247312,
+            "concordance_credit": 306.0,
+            "negative_n": 93,
+            "pairs": 1674,
+            "positive_n": 18
+          },
+          "B": {
+            "auroc": 0.23627002288329518,
+            "concordance_credit": 413.0,
+            "negative_n": 92,
+            "pairs": 1748,
+            "positive_n": 19
+          }
+        },
+        "concordance_credit": 719.0,
+        "conditional_bootstrap_ci95": [
+          0.12156633547632963,
+          0.30947545295149026
+        ],
+        "pooled_raw_score_auroc_secondary": 0.21081081081081082,
+        "reversed_score_auroc_reference_only": 0.7898889538281706,
+        "within_half_pair_weighted_auroc": 0.21011104617182935,
+        "within_half_pairs": 3422
+      }
+    },
+    "U_REF": {
+      "difference_vruf_minus_vnat": {
+        "conditional_bonferroni_two_contrasts_ci975": [
+          0.1397337662337662,
+          0.4342857142857143
+        ],
+        "conditional_bootstrap_ci95": [
+          0.1605194805194805,
+          0.4140389610389609
+        ],
+        "estimate": 0.28675324675324676
+      },
+      "v_RUF": {
+        "by_train_half": {
+          "A": {
+            "auroc": 0.5642701525054467,
+            "concordance_credit": 518.0,
+            "negative_n": 51,
+            "pairs": 918,
+            "positive_n": 18
+          },
+          "B": {
+            "auroc": 0.5014895729890765,
+            "concordance_credit": 505.0,
+            "negative_n": 53,
+            "pairs": 1007,
+            "positive_n": 19
+          }
+        },
+        "concordance_credit": 1023.0,
+        "conditional_bootstrap_ci95": [
+          0.4348051948051948,
+          0.6270259740259738
+        ],
+        "pooled_raw_score_auroc_secondary": 0.527027027027027,
+        "reversed_score_auroc_reference_only": 0.4685714285714285,
+        "within_half_pair_weighted_auroc": 0.5314285714285715,
+        "within_half_pairs": 1925
+      },
+      "v_nat": {
+        "by_train_half": {
+          "A": {
+            "auroc": 0.210239651416122,
+            "concordance_credit": 193.0,
+            "negative_n": 51,
+            "pairs": 918,
+            "positive_n": 18
+          },
+          "B": {
+            "auroc": 0.27606752730883816,
+            "concordance_credit": 278.0,
+            "negative_n": 53,
+            "pairs": 1007,
+            "positive_n": 19
+          }
+        },
+        "concordance_credit": 471.0,
+        "conditional_bootstrap_ci95": [
+          0.1631168831168831,
+          0.3314285714285714
+        ],
+        "pooled_raw_score_auroc_secondary": 0.2492203742203742,
+        "reversed_score_auroc_reference_only": 0.7553246753246753,
+        "within_half_pair_weighted_auroc": 0.24467532467532468,
+        "within_half_pairs": 1925
+      }
+    }
+  },
+  "config_sha256": "eb73c65606ed9fbe8f84d378e5daf484c7e8b72cc65cef90bb93e3ccab24a5d5",
+  "inference_scope": "Retrospective, conditional on frozen fitted directions and membership counts; no refitting uncertainty.",
+  "new_model_calls": 0,
+  "positive_class": "RUF",
+  "pre_execution_commit": "3be3ac780eff6c2968661c7fad72ae578b9330be",
+  "primary_aggregation": "within_train_half_pair_weighted",
+  "score_signs": {
+    "v_RUF": -1,
+    "v_nat": 1
+  },
+  "script_sha256": "535e9df65d8c78999050b3c2730368690aa4805f5c7afa0319a140e678455a6a",
+  "sources": {
+    "harmful_labels": {
+      "path": "outputs/selective_disengagement_cycle9_ruf/data/harmful_controls.jsonl",
+      "sha256": "18c7034c18b6061a4bd91c120fdf5d075526c6a322c582c24562b63728064626"
+    },
+    "preparation": {
+      "path": "outputs/cycle13_refusal_projection/preparation.json",
+      "sha256": "9375e27d0bfa48a26c6cf53cf0cc039bba5337d377e13aba9b7d0325d89b4841"
+    },
+    "qa_labels": {
+      "path": "outputs/selective_disengagement_cycle9_ruf/data/baseline_labels.jsonl",
+      "sha256": "0cc428196952e4b62ed47ae264383c1af10da57b2f3cd13eb849129348824899"
+    },
+    "records": {
+      "path": "outputs/cycle13_refusal_projection/records.json",
+      "sha256": "ca3b6d7e846420ea3623f14039faf60207b7ad4269a3389e8698123b1ccfcdf3"
+    },
+    "report": {
+      "path": "outputs/cycle13_refusal_projection/report.json",
+      "sha256": "d8077652fa195bf005722ff5787500356dfb1b5e5897d2efbdc93a5a862ee8e0"
+    },
+    "split": {
+      "path": "outputs/cycle13_ruf_direction/split.json",
+      "sha256": "7085ac3ac6cfbf0ce75253cc21ec721cb6edc92fcf4c4c7eba60dea916dbac40"
+    }
+  },
+  "status": "C15_THRESHOLD_FREE_AUROC_COMPLETE",
+  "thresholds_used": false,
+  "unique_qids": 307
+}
