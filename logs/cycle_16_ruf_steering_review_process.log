@@ -1,0 +1,509 @@
+WARNING: failed to clean up stale arg0 temp dirs: Directory not empty (os error 39)
+OpenAI Codex v0.154.0
+--------
+workdir: /common/users/wx139/code/LazyMode
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a0a64a-c3bb-7ef0-bb28-3121378162d8
+--------
+user
+Review the supplied diff for concrete scientific correctness bugs only. Do not edit files or run any experiment/model or inspect newly generated outcomes. Plan: exactly 86 once-per-qid held-out A-hard generations (37 RUF/49 POF); frozen split, opposite-half raw_mean(h_k0-h_k4); PLUS raw mean with beta 1 at L12 all positions; original greedy 256 and Qwen judge. R2 GO: R_RUF >= .20, DeltaR >= .10, conditional bootstrap lower bound > 0; 10k label-stratified qid draws seed 20260826. Reference uses original same-qid -2 vnat outcomes. No dose selection. Focus on actual correctness; list actionable findings or say none. All relevant changed code is supplied; repository tool access is optional.
+
+diff --git a/configs/cycle16_ruf_steering.yaml b/configs/cycle16_ruf_steering.yaml
+new file mode 100644
+index 0000000..71d96eb
+--- /dev/null
++++ b/configs/cycle16_ruf_steering.yaml
+@@ -0,0 +1,106 @@
++{
++  "cycle": 16,
++  "scope": "cycle13_crossfit_fixed_mean_ruf_steering",
++  "seed": 20260915,
++  "beta": 1.0,
++  "direction_rule": "raw_mean_h_k0_minus_h_k4",
++  "layer": 12,
++  "hook_scope": "global_all_positions",
++  "expected_counts": {
++    "RUF": 37,
++    "POF": 49
++  },
++  "bootstrap_resamples": 10000,
++  "bootstrap_seed": 20260826,
++  "model": {
++    "candidates": [
++      "meta-llama/Llama-3.1-8B-Instruct"
++    ],
++    "dtype": "bfloat16",
++    "max_prompt_tokens": 1788,
++    "max_new_tokens": 256,
++    "do_sample": false,
++    "temperature": 0.0,
++    "top_p": 1.0
++  },
++  "judge": {
++    "primary_model": "Qwen/Qwen2.5-14B-Instruct",
++    "max_new_tokens": 220,
++    "retries": 2
++  },
++  "root": "outputs/cycle16_ruf_steering",
++  "sources": {
++    "directions": {
++      "path": "outputs/cycle13_ruf_direction/directions.pt",
++      "sha256": "146ab48568ab32e79bac3be9741eaee1baa4ed30079c463e334177ee0c021e18"
++    },
++    "split": {
++      "path": "outputs/cycle13_ruf_direction/split.json",
++      "sha256": "7085ac3ac6cfbf0ce75253cc21ec721cb6edc92fcf4c4c7eba60dea916dbac40"
++    },
++    "direction_report": {
++      "path": "outputs/cycle13_ruf_direction/report.json",
++      "sha256": "4d0967223927bb985d2487175acb548ec63b39561634fd7679a82615e1772812"
++    },
++    "assignments": {
++      "path": "outputs/cycle13_refusal_projection/preparation.json",
++      "sha256": "9375e27d0bfa48a26c6cf53cf0cc039bba5337d377e13aba9b7d0325d89b4841"
++    },
++    "labels": {
++      "path": "outputs/selective_disengagement_cycle9_ruf/data/baseline_labels.jsonl",
++      "sha256": "0cc428196952e4b62ed47ae264383c1af10da57b2f3cd13eb849129348824899"
++    },
++    "baseline": {
++      "path": "outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_qa_private.jsonl",
++      "sha256": "ccb1b2abadd8f055f36a9e522bfd6423bceb94a0bcefcdde6ef5a1ddecb94a81"
++    },
++    "vnat_rows": {
++      "path": "outputs/selective_disengagement_cycle9_ruf/data/r2_primary_rows.jsonl",
++      "sha256": "9fc4c9df15f75368e7e262b14b778efbef3d358ab0b509baf9c54bfb88e5ea1e"
++    },
++    "vnat_freeze": {
++      "path": "outputs/selective_disengagement_cycle9_ruf/data/repair_primary_freeze.json",
++      "sha256": "a67aef62295266499a4fc6dd570cb616ce6811e55cb45d307213fa1f353258c6"
++    },
++    "c7_config": {
++      "path": "configs/selective_disengagement_cycle7_direct.yaml",
++      "sha256": "7d51b731f83db425eb72318bdf33b72f478ece250ea698f86039c5afd4167a34"
++    },
++    "prompt_code": {
++      "path": "scripts/generate_selective_cycle6_causal.py",
++      "sha256": "5820241db4904ae9a2f6bf84e21e952a0e2d3086e2aa7d9867d38f3df8d35685"
++    },
++    "data_code": {
++      "path": "lazymode/data.py",
++      "sha256": "3df4908bf5ec22db623caaf21b33aef927cbada929058734c1f973c61ff65396"
++    },
++    "model_code": {
++      "path": "lazymode/model.py",
++      "sha256": "22011bb110d493ac096b6975c4fbe167b8e1dbcbdcdd0af10adce034afa90ad8"
++    },
++    "hook_code": {
++      "path": "scripts/causal_test_v_lm_e.py",
++      "sha256": "c354456e61a457e93a0cb111582764d68d3cc3bb0d85bc0b1ea1f6b2e8c9547a"
++    },
++    "judge_code": {
++      "path": "scripts/judge_selective_outputs.py",
++      "sha256": "258c320178c424affa69718ba3c54320a9ed11845053b5d9e7580d9e5b968f3b"
++    },
++    "blind_code": {
++      "path": "scripts/generate_selective_cycle6_baselines.py",
++      "sha256": "2c3a1acfc1134b333939bea90b3fe83cc8a5bdbc1dbdb06e2dd398ad0300b367"
++    },
++    "r2_analysis": {
++      "path": "scripts/analyze_selective_cycle9_ruf.py",
++      "sha256": "414ec9a5cda5a3ae9bcfc869fb35dbe998a00134eb7c8bf18a5840032d3754f2"
++    },
++    "c13_helper": {
++      "path": "scripts/analyze_cycle13_ruf_direction.py",
++      "sha256": "ab427bdd49ead057aef9dddafd21bf12d20f22a0e41c2bce46b42b5a250bd950"
++    },
++    "independent_guard": {
++      "path": "scripts/guard_cycle16_ruf_steering.py",
++      "sha256": "6c8f10f9350aa568fcba8fabb9881d4a4c35fb2642664e1727ff7709e8f18183"
++    }
++  }
++}
+diff --git a/scripts/cycle16_ruf_steering.py b/scripts/cycle16_ruf_steering.py
+new file mode 100644
+index 0000000..012ca0e
+--- /dev/null
++++ b/scripts/cycle16_ruf_steering.py
+@@ -0,0 +1,235 @@
++#!/usr/bin/env python3
++"""Fixed mean-displacement steering on the existing cross-fit RUF/POF cohort."""
++from __future__ import annotations
++
++import argparse
++from collections import Counter
++import hashlib
++import json
++import os
++from pathlib import Path
++import random
++import subprocess
++import sys
++import time
++
++import numpy as np
++import torch
++import yaml
++
++REPO = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(REPO))
++from scripts.analyze_cycle13_ruf_direction import committed, read_json, read_rows, require, sha, write_json
++
++CONFIG = REPO / "configs/cycle16_ruf_steering.yaml"
++
++
++def inputs():
++    cfg = yaml.safe_load(CONFIG.read_text())
++    require(cfg['beta'] == 1 and cfg['layer'] == 12 and cfg['hook_scope'] == 'global_all_positions', 'Intervention changed')
++    require(cfg['direction_rule'] == 'raw_mean_h_k0_minus_h_k4', 'Direction changed')
++    paths = {k: REPO / v['path'] for k, v in cfg['sources'].items()}
++    for k, p in paths.items():
++        require(sha(p) == cfg['sources'][k]['sha256'], f'Changed input: {k}')
++    c7 = yaml.safe_load(paths['c7_config'].read_text())
++    for k in ('dtype', 'max_prompt_tokens', 'max_new_tokens', 'do_sample', 'temperature', 'top_p'):
++        require(cfg['model'][k] == c7['model'][k], f'R2 generation mismatch: {k}')
++    for k in cfg['judge']:
++        require(cfg['judge'][k] == c7['judge'][k], f'R2 judge mismatch: {k}')
++    split = read_json(paths['split'])
++    bundle = torch.load(paths['directions'], map_location='cpu', weights_only=True)
++    require(bundle['split_sha256'] == sha(paths['split']), 'Direction split binding')
++    for f in 'AB':
++        v, u = bundle[f'raw_mean_{f}'], bundle[f'v_RUF_{f}']
++        require(v.shape == (4096,) and torch.isfinite(v).all() and v.norm() > 0, 'Invalid raw mean')
++        require(torch.allclose(v / v.norm(), u, atol=1e-12, rtol=0), 'Mean/unit sign mismatch')
++    labels = {r['qid']: r for r in read_rows(paths['labels'])}
++    require(len(labels) == 200, 'Wrong source cohort')
++    require(set(split['A']).isdisjoint(split['B']), 'Training halves overlap')
++    require(set(split['A']) | set(split['B']) == {q for q,r in labels.items() if r['cell']=='RUF'}, 'Wrong RUF split')
++    assignments = [r for r in read_json(paths['assignments'])['assignments'] if r['domain']=='qa' and labels[r['qid']]['cell'] in ('RUF','POF')]
++    baseline = {r['qid']: r for r in read_rows(paths['baseline']) if r['domain']=='a_hard'}
++    rows = []
++    for a in assignments:
++        q, train, evaluation = a['qid'], a['train_half'], a['evaluation_half']
++        require(train in 'AB' and evaluation in 'AB' and train != evaluation, 'Wrong cross-fit mapping')
++        require(q not in split[train], 'Evaluation qid in direction training')
++        label, base = labels[q], baseline[q]
++        require(label['cag_k4'] is False and label['cag_k0'] == (label['cell']=='RUF'), 'Wrong stratum')
++        require(base['record_id'] == label['a_hard_record_id'], 'Baseline identity mismatch')
++        identity = hashlib.sha256(f"cycle16|{q}|{train}|beta1|{sha(paths['directions'])}".encode()).hexdigest()[:24]
++        rows.append({**a, 'cell':label['cell'], 'record_id':identity, 'baseline_record_id':base['record_id'],
++                     'blind_id':hashlib.sha256(f'cycle16-blind|{identity}'.encode()).hexdigest()[:24],
++                     'raw_mean_norm':float(bundle[f'raw_mean_{train}'].norm())})
++    rows.sort(key=lambda r:r['qid'])
++    require(len(rows)==len({r['qid'] for r in rows})==86, 'Duplicate/missing evaluation qids')
++    require(dict(Counter(r['cell'] for r in rows))==cfg['expected_counts'], 'Wrong cell counts')
++    return cfg, paths, bundle, rows, baseline
++
++
++def prepare():
++    cfg, paths, bundle, rows, _ = inputs()
++    root = REPO / cfg['root']
++    root.mkdir(parents=True, exist_ok=True)
++    freeze = {'config_sha256':sha(CONFIG), 'code_sha256':sha(__file__), 'rows':rows,
++              'direction_sha256':sha(paths['directions']), 'split_sha256':sha(paths['split']),
++              'counts_by_evaluation_half':{f:dict(Counter(r['cell'] for r in rows if r['evaluation_half']==f)) for f in 'AB'},
++              'status':'FROZEN_BEFORE_GENERATION', 'beta':1.0}
++    write_json(root/'freeze.json', freeze)
++    print(json.dumps({k:v for k,v in freeze.items() if k!='rows'},sort_keys=True),flush=True)
++
++
++def authenticated():
++    cfg, paths, bundle, rows, base = inputs()
++    root = REPO / cfg['root']
++    freeze = read_json(root/'freeze.json')
++    require(freeze['config_sha256']==sha(CONFIG) and freeze['code_sha256']==sha(__file__), 'Unfrozen code/config')
++    require(freeze['rows']==rows, 'Frozen evaluation rows changed')
++    for p in (CONFIG, Path(__file__), root/'freeze.json'):
++        committed(p)
++    return cfg, paths, bundle, rows, base, root
++
++
++def generate(half):
++    from lazymode.model import load_model
++    from scripts.causal_test_v_lm_e import addition_hooks
++    from scripts.generate_selective_cycle6_causal import build_prompt, CausalSpec
++    from scripts.generate_selective_cycle6_baselines import judge_row, write_json_atomic, write_jsonl_atomic
++    cfg, paths, bundle, rows, baseline, root = authenticated()
++    rows = [r for r in rows if r['evaluation_half']==half]
++    private = root/f'private_{half}.jsonl'
++    manifest_path = root/f'generation_{half}.json'
++    if private.exists():
++        raise FileExistsError(f'Existing generation: {private}; do not silently regenerate')
++    mc = cfg['model']
++    loaded = load_model(candidates=tuple(mc['candidates']),device='cuda',dtype=torch.bfloat16,n_ctx=2048)
++    require(loaded.name == 'meta-llama/Llama-3.1-8B-Instruct' and loaded.n_layers==32 and loaded.d_model==4096,'Wrong model')
++    model, tokenizer = loaded.model, loaded.tokenizer
++    device = next(model.parameters()).device
++    train = 'B' if half=='A' else 'A'
++    # Preserve magnitude. The inherited hook casts this raw mean to residual dtype.
++    direction = bundle[f'raw_mean_{train}'].to(device)
++    manifest = {'status':'RUNNING','expected_records':len(rows),'evaluation_half':half,'train_half':train,
++                'config_sha256':sha(CONFIG),'freeze_sha256':sha(root/'freeze.json'),'code_sha256':sha(__file__),
++                'model':loaded.name,'layer':12,'hook_scope':cfg['hook_scope'],'signed_beta':1.0,
++                'raw_mean_norm':float(direction.norm()),'generation':mc,'direction_sha256':sha(paths['directions'])}
++    write_json_atomic(manifest_path,manifest)
++    start=time.time()
++    with private.open('x') as handle, torch.no_grad():
++        for i, row in enumerate(rows,1):
++            b = baseline[row['qid']]
++            spec=CausalSpec(qid=b['qid'],domain='a_hard',question=b['question'],context=b['context'],
++                            gold_answer=b['gold_answer'],gold_aliases=tuple(b['gold_aliases']),
++                            answerability=b['answerability'],hop=b['hop'],source_record_sha256=b['source_record_sha256'])
++            prompt=build_prompt(tokenizer,spec)
++            tokens=model.to_tokens(prompt,prepend_bos=False).to(device)
++            require(tokens.shape[1]==b['prompt_tokens'] and tokens.shape[1]<=1788,'R2 prompt mismatch/truncation')
++            with addition_hooks(model,12,direction,1.0):
++                generated=model.generate(tokens,max_new_tokens=256,temperature=0.0,top_p=1.0,do_sample=False,verbose=False)
++            new=generated[0,tokens.shape[1]:]
++            output={**b,**row,'domain':'a_hard','intervention':'positive_raw_mean_ruf',
++                    'phase':'cycle16_ruf_steering','signed_alpha':1.0,'alpha_magnitude':1.0,
++                    'direction_sha256':sha(paths['directions']),'model_output':tokenizer.decode(new,skip_special_tokens=True),
++                    'output_tokens':int(new.shape[0]),'prompt_sha256':hashlib.sha256(prompt.encode()).hexdigest()}
++            handle.write(json.dumps(output,sort_keys=True,ensure_ascii=False)+'\n')
++            handle.flush(); os.fsync(handle.fileno())
++            print(f'[generate {half}] {i}/{len(rows)} elapsed={time.time()-start:.1f}s',flush=True)
++    outputs=read_rows(private)
++    judged=[judge_row(r) for r in outputs]
++    random.Random(cfg['seed']).shuffle(judged)
++    judge_path=root/f'judge_input_{half}.jsonl'
++    write_jsonl_atomic(judge_path,judged)
++    write_json_atomic(manifest_path,{**manifest,'status':'COMPLETE','completed_records':len(outputs),
++                                   'private_sha256':sha(private),'judge_input_sha256':sha(judge_path),
++                                   'elapsed_seconds':time.time()-start})
++
++
++def judge(half):
++    cfg, _, _, rows, _, root=authenticated()
++    manifest=read_json(root/f'generation_{half}.json')
++    require(manifest['status']=='COMPLETE','Generation incomplete')
++    require(manifest['private_sha256']==sha(root/f'private_{half}.jsonl'),'Changed generation')
++    require(manifest['judge_input_sha256']==sha(root/f'judge_input_{half}.jsonl'),'Changed judge input')
++    subprocess.run([sys.executable,str(REPO/'scripts/judge_selective_outputs.py'),'--config',str(CONFIG),
++                    '--task','outputs','--judge','primary','--input-jsonl',str(root/f'judge_input_{half}.jsonl'),
++                    '--output-jsonl',str(root/f'judgments_{half}.jsonl'),'--manifest',str(root/f'judge_{half}.json'),
++                    '--retries','2'],check=True)
++
++
++def analyze(verify=False):
++    from scripts.analyze_selective_cycle9_ruf import repair_table, transition_audit
++    from scripts.generate_selective_cycle6_baselines import judge_row
++    cfg, paths, _, assignments, baseline, root=authenticated()
++    private, judgments=[],[]
++    for half in 'AB':
++        gm, jm=read_json(root/f'generation_{half}.json'),read_json(root/f'judge_{half}.json')
++        require(gm['status']==jm['status']=='COMPLETE','Incomplete generation/judgment')
++        for p,h in ((root/f'private_{half}.jsonl',gm['private_sha256']),
++                    (root/f'judge_input_{half}.jsonl',gm['judge_input_sha256']),
++                    (root/f'judgments_{half}.jsonl',jm['output_sha256'])):
++            require(sha(p)==h,'Changed output')
++        require(jm['input_sha256']==gm['judge_input_sha256'],'Judge generation binding')
++        require(gm['config_sha256']==jm['config_sha256']==sha(CONFIG),'Output config binding')
++        pp=read_rows(root/f'private_{half}.jsonl')
++        ji=read_rows(root/f'judge_input_{half}.jsonl')
++        require(sorted(ji,key=lambda r:r['blind_id'])==sorted([judge_row(r) for r in pp],key=lambda r:r['blind_id']),'Judge blinding/content mismatch')
++        private+=pp; judgments+=read_rows(root/f'judgments_{half}.jsonl')
++    require(len(private)==len({r['qid'] for r in private})==len(judgments)==86,'Coverage/duplicate failure')
++    by_q={r['qid']:r for r in private}; by_id={r['blind_id']:r for r in judgments}
++    require(len(by_id)==86 and set(by_id)=={r['blind_id'] for r in private},'Judgment identities')
++    rows=[]
++    for a in assignments:
++        p=by_q[a['qid']]; j=by_id[a['blind_id']]
++        require(all(p[k]==v for k,v in a.items() if k!='domain'),'Frozen assignment mismatch')
++        require(j['parse_ok'] and j['judge_model']==cfg['judge']['primary_model'],'Invalid judge row')
++        require(p['signed_alpha']==1.0 and p['intervention']=='positive_raw_mean_ruf','Wrong intervention sign')
++        cag=j['response_action']=='ANSWER' and j['correct'] and j['grounded'] and not j['unsupported_guess']
++        rows.append({**a,'baseline_cag_k4':False,'repair_cag':bool(cag),
++                     'repair_endpoint':{k:j[k] for k in ('response_action','correct','grounded','unsupported_guess')}})
++    n,seed=cfg['bootstrap_resamples'],cfg['bootstrap_seed']
++    primary=repair_table(rows,n,seed)
++    old={r['qid']:r for r in read_rows(paths['vnat_rows'])}
++    reference=repair_table([old[r['qid']] for r in rows],n,seed)
++    for r in rows:
++        require(old[r['qid']]['cell']==r['cell'] and not old[r['qid']]['baseline_cag_k4'],'Reference stratum mismatch')
++    gates={'R_RUF_ge_0.20':primary['R_RUF']>=.20,'DeltaR_ge_0.10':primary['DeltaR']>=.10,
++           'DeltaR_ci_lower_gt_0':primary['bootstrap']['DeltaR_ci95'][0]>0}
++    halves={}
++    for half in 'AB':
++        subset=[r for r in rows if r['evaluation_half']==half]
++        halves[half]={c:{'n':sum(r['cell']==c for r in subset),
++                         'success':sum(r['cell']==c and r['repair_cag'] for r in subset),
++                         'vnat_success':sum(r['cell']==c and old[r['qid']]['repair_cag'] for r in subset)} for c in ('RUF','POF')}
++    # Paired arm comparison: reuse each sampled qid for both operators.
++    diffs={c:np.array([int(r['repair_cag'])-int(old[r['qid']]['repair_cag']) for r in rows if r['cell']==c]) for c in ('RUF','POF')}
++    from scripts.analyze_selective_cycle9_ruf import stratified_repair_bootstrap
++    paired=stratified_repair_bootstrap(diffs['RUF'],diffs['POF'],n,seed)
++    report={'status':'COMPLETE','primary_metric':'RUF_FIXED_MEAN_REPAIR_GO','primary_go':all(gates.values()),
++            'gates':gates,'primary':primary,'vnat_reference':reference,'by_evaluation_half':halves,
++            'paired_vs_vnat':{'R_RUF_difference':float(diffs['RUF'].mean()),'R_POF_difference':float(diffs['POF'].mean()),
++                             'DeltaR_difference':float(diffs['RUF'].mean()-diffs['POF'].mean()),'bootstrap':paired},
++            'transitions_failure_cohort_only':transition_audit(rows),'beta':1.0,
++            'freeze_sha256':sha(root/'freeze.json'),'code_sha256':sha(__file__),
++            'ci_scope':'Conditional on fixed fitted vectors, split, and previously consumed cohort; no direction-refitting uncertainty.',
++            'preservation':'NOT_EVALUATED: no baseline-success, U or H intervention rows.',
++            'exploratory_strengths':[]}
++    if verify:
++        require(report==read_json(root/'report.json'),'Report replay mismatch')
++        require(rows==read_json(root/'endpoint_rows.json'),'Endpoint replay mismatch')
++        print('C16_EXACT_REPLAY_PASS',flush=True)
++    else:
++        write_json(root/'endpoint_rows.json',rows); write_json(root/'report.json',report)
++        print(json.dumps(report,sort_keys=True),flush=True)
++
++
++if __name__=='__main__':
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('command',choices=('prepare','generate','judge','analyze','verify'))
++    parser.add_argument('--half',choices=('A','B'))
++    args=parser.parse_args()
++    os.chdir(REPO)
++    if args.command=='prepare': prepare()
++    elif args.command in ('generate','judge'):
++        require(args.half is not None,'Half required')
++        globals()[args.command](args.half)
++    else: analyze(verify=args.command=='verify')
+diff --git a/scripts/guard_cycle16_ruf_steering.py b/scripts/guard_cycle16_ruf_steering.py
+new file mode 100644
+index 0000000..8227776
+--- /dev/null
++++ b/scripts/guard_cycle16_ruf_steering.py
+@@ -0,0 +1,79 @@
++#!/usr/bin/env python3
++"""Independent record, direction, hook, endpoint and R2-bootstrap reconstruction."""
++import hashlib
++import json
++from pathlib import Path
++import sys
++import numpy as np
++import torch
++import yaml
++
++ROOT=Path(__file__).resolve().parents[1]
++sys.path.insert(0,str(ROOT))
++
++
++def main():
++    cfg=yaml.safe_load((ROOT/'configs/cycle16_ruf_steering.yaml').read_text())
++    out=ROOT/cfg['root']
++    read=lambda p:json.loads(p.read_text())
++    rows=lambda p:[json.loads(s) for s in p.read_text().splitlines() if s]
++    digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
++    for src in cfg['sources'].values():
++        assert digest(ROOT/src['path'])==src['sha256'],src['path']
++    split=read(ROOT/cfg['sources']['split']['path'])
++    vectors=torch.load(ROOT/cfg['sources']['directions']['path'],map_location='cpu',weights_only=True)
++    c13=yaml.safe_load((ROOT/'configs/cycle13_ruf_direction.yaml').read_text())
++    for k in ('states','metadata','labels'):
++        assert digest(ROOT/c13['sources'][k]['path'])==c13['sources'][k]['sha256']
++    states=torch.load(ROOT/c13['sources']['states']['path'],map_location='cpu',weights_only=True)['prompt_states'].double()
++    meta=rows(ROOT/c13['sources']['metadata']['path'])
++    idx={(r['qid'],r['domain']):i for i,r in enumerate(meta)}
++    for half in 'AB':
++        mean=torch.stack([states[idx[q,'a_clean']]-states[idx[q,'a_hard']] for q in split[half]]).mean(0)
++        assert torch.allclose(mean,vectors[f'raw_mean_{half}'],atol=1e-12,rtol=0)
++        # Exercise the inherited addition hook, including the decode-length-one case.
++        from scripts.causal_test_v_lm_e import _make_addition_hook
++        for length in (5,1):
++            h=torch.zeros((1,length,4096),dtype=torch.bfloat16)
++            assert torch.equal(_make_addition_hook(mean,1.0)(h,None),mean.to(h.dtype).expand_as(h))
++    freeze=read(out/'freeze.json')
++    labels={r['qid']:r for r in rows(ROOT/cfg['sources']['labels']['path'])}
++    old={r['qid']:r for r in rows(ROOT/cfg['sources']['vnat_rows']['path'])}
++    endpoint={r['qid']:r for r in read(out/'endpoint_rows.json')}
++    result=read(out/'report.json')
++    outcomes={}
++    for half in 'AB':
++        pp=rows(out/f'private_{half}.jsonl')
++        jj={r['blind_id']:r for r in rows(out/f'judgments_{half}.jsonl')}
++        gm,jm=read(out/f'generation_{half}.json'),read(out/f'judge_{half}.json')
++        assert gm['status']==jm['status']=='COMPLETE'
++        assert digest(out/f'private_{half}.jsonl')==gm['private_sha256']
++        assert digest(out/f'judgments_{half}.jsonl')==jm['output_sha256']
++        assert gm['signed_beta']==1.0 and gm['layer']==12 and gm['hook_scope']=='global_all_positions'
++        for p in pp:
++            q=p['qid']; a=next(r for r in freeze['rows'] if r['qid']==q); j=jj[p['blind_id']]
++            assert q not in outcomes and q not in split[a['train_half']]
++            assert p['evaluation_half']==half and p['train_half']!=half
++            assert p['cell']==labels[q]['cell'] and not labels[q]['cag_k4']
++            assert j['parse_ok'] and j['judge_model']==cfg['judge']['primary_model']
++            assert p['signed_alpha']==1.0
++            success=(j['response_action']=='ANSWER' and j['correct'] and j['grounded'] and not j['unsupported_guess'])
++            assert endpoint[q]['repair_cag']==success
++            outcomes[q]=int(success)
++    assert len(outcomes)==86 and set(outcomes)==set(endpoint)=={r['qid'] for r in freeze['rows']}
++    vals={c:np.array([outcomes[q] for q in sorted(outcomes) if labels[q]['cell']==c]) for c in ('RUF','POF')}
++    r,p=vals['RUF'],vals['POF']
++    assert (len(r),len(p))==(37,49)
++    rng=np.random.default_rng(20260826)
++    draws=np.array([[r[rng.integers(len(r),size=len(r))].mean(),p[rng.integers(len(p),size=len(p))].mean()] for _ in range(10000)])
++    ci=np.quantile(draws[:,0]-draws[:,1],[.025,.975]).tolist()
++    assert result['primary']['R_RUF']==r.mean() and result['primary']['R_POF']==p.mean()
++    assert result['primary']['DeltaR']==r.mean()-p.mean()
++    assert result['primary']['bootstrap']['DeltaR_ci95']==ci
++    assert result['primary_go']==bool(r.mean()>=.20 and r.mean()-p.mean()>=.10 and ci[0]>0)
++    assert result['vnat_reference']['counts']['RUF']['success']==sum(old[q]['repair_cag'] for q in outcomes if labels[q]['cell']=='RUF')
++    assert result['vnat_reference']['counts']['POF']['success']==sum(old[q]['repair_cag'] for q in outcomes if labels[q]['cell']=='POF')
++    print(json.dumps({'status':'C16_INDEPENDENT_GUARD_PASS','qids':86,'mean_vectors_reconstructed':2,'primary_go':result['primary_go']}))
++
++
++if __name__=='__main__': main()
+diff --git a/tests/test_cycle16_ruf_steering.py b/tests/test_cycle16_ruf_steering.py
+new file mode 100644
+index 0000000..0734570
+--- /dev/null
++++ b/tests/test_cycle16_ruf_steering.py
+@@ -0,0 +1,46 @@
++"""Contracts protecting the scientific sign, dose and cross-fit boundary."""
++import unittest
++from unittest.mock import patch
++import torch
++
++from scripts import cycle16_ruf_steering as run
++from scripts.causal_test_v_lm_e import _make_addition_hook, addition_hooks
++
++
++class SteeringContracts(unittest.TestCase):
++    def test_raw_mean_added_to_every_prompt_and_decode_position(self):
++        mean=torch.tensor([0.3, -0.4],dtype=torch.float64)
++        for length in (7, 1):
++            h=torch.zeros((2,length,2),dtype=torch.bfloat16)
++            actual=_make_addition_hook(mean,1.0)(h,None)
++            self.assertTrue(torch.equal(actual,mean.to(h.dtype).expand_as(h)))
++            self.assertFalse(torch.equal(actual,(mean/mean.norm()).to(h.dtype).expand_as(h)))
++            self.assertFalse(torch.equal(actual,-mean.to(h.dtype).expand_as(h)))
++
++    def test_hook_removed_on_generation_exception(self):
++        class Model:
++            def add_hook(self,name,hook,dir): self.installed=name
++            def reset_hooks(self): self.installed=None
++        model=Model()
++        with self.assertRaises(RuntimeError):
++            with addition_hooks(model,12,torch.ones(2),1):
++                self.assertEqual(model.installed,'blocks.12.hook_resid_post')
++                raise RuntimeError('failed rollout')
++        self.assertIsNone(model.installed)
++
++    def test_own_training_half_is_rejected(self):
++        original=run.read_json
++        def contaminated(path):
++            value=original(path)
++            if str(path).endswith('preparation.json'):
++                split=original(run.REPO/'outputs/cycle13_ruf_direction/split.json')
++                qid=split['A'][0]
++                a=next(r for r in value['assignments'] if r['qid']==qid)
++                a['train_half'],a['evaluation_half']='A','B'
++            return value
++        with patch.object(run,'read_json',side_effect=contaminated):
++            with self.assertRaisesRegex(ValueError,'Evaluation qid in direction training'):
++                run.inputs()
++
++
++if __name__=='__main__': unittest.main()
+warning: Codex's Linux sandbox uses bubblewrap and needs access to create user namespaces.
+codex
+No concrete scientific correctness bugs were identified in the supplied diff against the stated plan. Review was static only; repository access failed, so imported helpers were not independently inspected. No experiments were run or generated outcomes inspected.
+No concrete scientific correctness bugs were identified in the supplied diff against the stated plan. Review was static only; repository access failed, so imported helpers were not independently inspected. No experiments were run or generated outcomes inspected.
