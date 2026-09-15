@@ -3843,3 +3843,69 @@ completed Cycle 13 work through `3e02ffa` and committed the shared RSD, includin
 this new plan. Those entries are preserved. This cycle has its own plan/code/input
 freeze before extraction. No Cycle 13 scalar-projection result enters attention
 extraction or inference.
+
+
+**Experiment 14.1 — complete fresh attention extraction:** Prediction, code,
+config and 127-qid input freeze `b8811d1` preceded all model forwards. Three
+native BF16 Llama workers on GPUs 5/6/7 completed 43/43, 42/42 and 42/42 qids,
+all exit code 0, with no failed row or restarted measurement. All 254 first-output
+token replays matched the frozen baselines. Raw capture contains both requested
+layers, all 32 heads, both conditions and three separately labeled query sites.
+The 127 atomic tensor records remain on disk; committed shard manifests bind
+every raw file by SHA256, following the Cycle 12 artifact convention.
+
+**Actual results:** `outputs/cycle14_attention_share/report.json` (4,255 lines)
+reports C14_ATTENTION_COMPLETE; `measurements.jsonl` has 1,524 qid/condition/site/layer
+rows. Gold-union k0 share is 100% in both cells by construction. At the
+pregeneration assistant-boundary primary site:
+
+| Layer | RUF k4 gold share | ROBUST k4 gold share | Extra RUF loss D (pp) | Simultaneous 95% CI (pp) | Positive signature | Within +/-5 pp margin |
+|---|---:|---:|---:|---|---|---|
+| 9 | 51.9253% | 51.5766% | -0.3487 | [-3.5242, 2.8323] | no | yes |
+| 12 | 41.4429% | 39.8499% | -1.5930 | [-4.9658, 1.8515] | no | yes |
+
+Negative D means RUF loses slightly less gold share than ROBUST. Both intervals
+include zero and fall within the prospective +/-5 percentage-point margin.
+Layer 12 is close to that margin's negative boundary; this equivalence statement
+is tied to the frozen margin and approximate bootstrap coverage. It is not exact
+equality or evidence that no smaller association exists.
+
+**Mandatory site diagnostics (not alternative primary tests):**
+
+| Site | Layer | Extra RUF loss D (pp) | Two-layer adjusted interval (pp) |
+|---|---:|---:|---|
+| Final question | 9 | 3.6632 | [-1.9496, 9.1795] |
+| Final question | 12 | 1.5740 | [-2.2752, 5.4818] |
+| First actual output token | 9 | 0.0745 | [-3.0673, 3.3083] |
+| First actual output token | 12 | -1.1201 | [-4.4196, 2.1627] |
+
+All cross zero. Final-question uncertainty is too wide for the +/-5 pp
+equivalence statement, particularly at layer 9; recognition at that port cannot
+be ruled out at that magnitude. These diagnostic intervals do not provide joint
+95% coverage across all sites. The actual first output token broadly agrees with
+the boundary result; its identity is native and can differ between conditions.
+
+**Other frozen diagnostics:** Raw total gold attention also declines in both
+cells. At the boundary, RUF/ROBUST raw-gold losses are 2.8159/2.9441 pp (layer 9)
+and 4.1817/4.4865 pp (layer 12); thus the observed group means do not hide a
+RUF-specific extra loss behind document renormalization. This is descriptive.
+The held-out-ROBUST comparison (52 qids, folds 2--4) has D=-0.7805 pp at layer 9
+(95% CI [-3.7999, 2.3221]) and -2.1234 pp at layer 12 ([-5.4027, 1.1341]).
+All per-document, minimum-gold and per-head shares are retained; no favorable
+head is selected or interpreted as a corrected discovery.
+
+**Validation / resources:** Three independent synthetic arithmetic/span tests
+passed, including the noncommutativity of head averaging and normalization.
+The verify command reloaded all 127 raw tensor records, checked shard coverage,
+input/config/source hashes and causal attention shapes, and exactly reconstructed
+all 1,524 rows and seeded bootstrap report: C14_REPLAY_PASS. Workers started at
+05:59:16 UTC and all finished by 06:03:33 UTC (about 4m17s wall, 0.21 GPU-hours
+including model loading); GPUs 5--7 returned to 4 MiB each.
+
+**Artifacts:** `outputs/cycle14_attention_share/artifact_manifest.json` contains
+the sizes and SHA256 values of all raw, statistical, graphical, runtime and
+source-code-audit files. `logs/exp_14_1.json` records the primary numerical result
+and report hash. Figures are `attention_share_contrasts.png`, its standalone PDF,
+and `attention_share_heads.png`. The authors' two code files are saved as text
+under `source_audit/`, with GitHub blob identities, making the wording/index
+discrepancy auditable.

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import os
@@ -10,6 +11,7 @@ import subprocess
 import sys
 import time
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -185,9 +187,40 @@ def record_path(out, qid):
     return out / "records" / (hashlib.sha256(qid.encode()).hexdigest() + ".pt")
 
 
+def capture_fingerprint(script_source, common_source):
+    """Identify numerical capture code while allowing reporting/guard hardening."""
+    selected = []
+    for node in ast.parse(script_source).body:
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            if any(a.name == "torch" for a in node.names):
+                selected.append(ast.dump(node, include_attributes=False))
+        elif isinstance(node, ast.FunctionDef) and node.name == "capture":
+            selected.append(ast.dump(node, include_attributes=False))
+        elif isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "SITES" for t in node.targets):
+            selected.append(ast.dump(node, include_attributes=False))
+    require(len(selected) == 3, "Missing capture dependency in source fingerprint")
+    return hashlib.sha256(("\n".join(selected) + "\n" + common_source).encode()).hexdigest()
+
+
+@lru_cache(maxsize=32)
+def committed_capture_fingerprint(revision):
+    require(len(revision) == 40 and all(c in "0123456789abcdef" for c in revision), "Invalid capture commit")
+    sources = [subprocess.check_output(["git", "-C", str(ROOT), "show", f"{revision}:{p}"]).decode()
+               for p in ("scripts/measure_cycle14_attention_share.py", "scripts/cycle12_routing_common.py")]
+    return capture_fingerprint(*sources)
+
+
+def validate_capture_lineage(bundle):
+    expected = capture_fingerprint(SCRIPT.read_text(), (ROOT / "scripts/cycle12_routing_common.py").read_text())
+    require(committed_capture_fingerprint(bundle["code_commit"]) == expected,
+            "Saved record uses a different numerical capture implementation")
+
+
 def validate_bundle(bundle, row, cfg, input_hash):
     require(bundle["qid"] == row["qid"], "Wrong saved qid")
     require(bundle["config_sha256"] == sha256_file(CONFIG) and bundle["inputs_sha256"] == input_hash, "Stale capture")
+    require(bundle["first_token_replay"] is True, "Missing successful first-token replay")
+    validate_capture_lineage(bundle)
     for condition in cfg["conditions"]:
         c = row["conditions"][condition]
         for site in SITES:
@@ -199,6 +232,7 @@ def validate_bundle(bundle, row, cfg, input_hash):
 
 def worker(shard, nshards):
     cfg, out, rows = frozen_inputs()
+    run_commit = git("rev-parse", "HEAD")
     require(0 <= shard < nshards, "Invalid shard")
     subset = rows[shard::nshards]
     input_hash = sha256_file(out / "inputs.jsonl")
@@ -216,7 +250,7 @@ def worker(shard, nshards):
         for i, row in enumerate(todo):
             t = time.time()
             bundle = {"qid": row["qid"], "config_sha256": sha256_file(CONFIG),
-                      "inputs_sha256": input_hash, "code_commit": git("rev-parse", "HEAD"),
+                      "inputs_sha256": input_hash, "code_commit": run_commit,
                       "attention": {}, "first_token_replay": True}
             for condition in cfg["conditions"]:
                 bundle["attention"][condition] = capture(model, row["conditions"][condition], cfg["layers"])

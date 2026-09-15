@@ -1,0 +1,31 @@
+{
+  "status": "C14_ATTENTION_COMPLETE",
+  "code_prediction_commit": "b8811d1",
+  "qids": 127,
+  "measurements": 1524,
+  "primary": [
+    {
+      "equivalence_margin": 0.05,
+      "mean": -0.0034865360824971603,
+      "positive_signature": false,
+      "simultaneous_ci95": [
+        -0.03524218650615008,
+        0.028323068761748893
+      ],
+      "within_practical_equivalence_margin": true
+    },
+    {
+      "equivalence_margin": 0.05,
+      "mean": -0.01592964785001827,
+      "positive_signature": false,
+      "simultaneous_ci95": [
+        -0.049658184899237394,
+        0.018514614413813215
+      ],
+      "within_practical_equivalence_margin": true
+    }
+  ],
+  "report": "outputs/cycle14_attention_share/report.json",
+  "report_sha256": "06c3d1b456b561c8df142e3d16f62b2aff3fcdd5beb5a6a671b2e8fdf2c88a6e",
+  "artifact_manifest_sha256": "00bf7d18374263fded60356ac17f212a9061860af3863383ede0c9e5c1171674"
+}

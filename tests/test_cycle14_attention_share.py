@@ -1,12 +1,15 @@
 """Independent arithmetic and failure checks for the scientific measurement."""
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.measure_cycle14_attention_share import document_metrics
+from scripts.measure_cycle14_attention_share import (
+    SCRIPT, ROOT, capture_fingerprint, document_metrics, validate_capture_lineage,
+)
 
 
 class AttentionShareTest(unittest.TestCase):
@@ -41,6 +44,22 @@ class AttentionShareTest(unittest.TestCase):
                 document_metrics(a, docs)
         with self.assertRaises(ValueError):
             document_metrics(np.array([[float("nan")]]), [{"content_token_indices": [0], "is_supporting": True}])
+
+
+    def test_changed_capture_or_loader_rejected(self):
+        source = SCRIPT.read_text()
+        common = (ROOT / "scripts/cycle12_routing_common.py").read_text()
+        good = capture_fingerprint(source, common)
+        changed_capture = capture_fingerprint(source.replace("stop_at_layer=max(layers) + 1", "stop_at_layer=max(layers)"), common)
+        changed_loader = capture_fingerprint(source, common + "\n# changed loader\n")
+        self.assertNotEqual(good, changed_capture)
+        self.assertNotEqual(good, changed_loader)
+        for fingerprint in (changed_capture, changed_loader):
+            with patch("scripts.measure_cycle14_attention_share.committed_capture_fingerprint", return_value=fingerprint):
+                with self.assertRaises(ValueError):
+                    validate_capture_lineage({"code_commit": "a" * 40})
+        with patch("scripts.measure_cycle14_attention_share.committed_capture_fingerprint", return_value=good):
+            validate_capture_lineage({"code_commit": "a" * 40})
 
 
 if __name__ == "__main__":

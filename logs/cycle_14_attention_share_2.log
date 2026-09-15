@@ -1,0 +1,48 @@
+[runtime] {"command": [".venv/bin/python", "scripts/measure_cycle14_attention_share.py", "worker", "--shard", "2", "--num-shards", "3"], "command_shell": ".venv/bin/python scripts/measure_cycle14_attention_share.py worker --shard 2 --num-shards 3", "cuda_visible_devices": "7", "gpu": "7", "log": "logs/cycle_14_attention_share_2.log", "resume_command": ".venv/bin/python scripts/measure_cycle14_attention_share.py worker --shard 2 --num-shards 3", "runtime_manifest": "outputs/cycle14_attention_share/runtime_2.json", "schema_version": 1, "session": "c14_attention_2", "started_at_utc": "2026-09-15T05:59:16.847435+00:00", "status": "RUNNING", "worker_pid": 434341, "working_directory": "/common/users/wx139/code/LazyMode"}
+{"stage": "loading", "shard": 2, "pending": 42}
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  6.17it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  6.17it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  5.80it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  5.96it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  5.97it/s]
+Loaded pretrained model meta-llama/Llama-3.1-8B-Instruct into HookedTransformer
+{"shard": 2, "completed": 1, "total": 42, "qid": "3hop1__104732_50615_480870", "seconds": 4.58}
+{"shard": 2, "completed": 2, "total": 42, "qid": "3hop1__106947_466282_70752", "seconds": 3.65}
+{"shard": 2, "completed": 3, "total": 42, "qid": "3hop1__129307_85073_77638", "seconds": 4.39}
+{"shard": 2, "completed": 4, "total": 42, "qid": "3hop1__131450_548096_527472", "seconds": 2.76}
+{"shard": 2, "completed": 5, "total": 42, "qid": "3hop1__14235_56765_148411", "seconds": 4.33}
+{"shard": 2, "completed": 6, "total": 42, "qid": "3hop1__160794_11248_11179", "seconds": 3.12}
+{"shard": 2, "completed": 7, "total": 42, "qid": "3hop1__162325_11248_3752", "seconds": 6.54}
+{"shard": 2, "completed": 8, "total": 42, "qid": "3hop1__16577_27378_160063", "seconds": 5.66}
+{"shard": 2, "completed": 9, "total": 42, "qid": "3hop1__181511_797479_81829", "seconds": 5.52}
+{"shard": 2, "completed": 10, "total": 42, "qid": "3hop1__190377_490280_41330", "seconds": 4.74}
+{"shard": 2, "completed": 11, "total": 42, "qid": "3hop1__218454_144910_26427", "seconds": 4.75}
+{"shard": 2, "completed": 12, "total": 42, "qid": "3hop1__234534_50519_64447", "seconds": 8.63}
+{"shard": 2, "completed": 13, "total": 42, "qid": "3hop1__257997_104557_161232", "seconds": 5.55}
+{"shard": 2, "completed": 14, "total": 42, "qid": "3hop1__289297_277018_820681", "seconds": 3.84}
+{"shard": 2, "completed": 15, "total": 42, "qid": "3hop1__33286_22372_45098", "seconds": 3.73}
+{"shard": 2, "completed": 16, "total": 42, "qid": "3hop1__352838_745783_71511", "seconds": 5.88}
+{"shard": 2, "completed": 17, "total": 42, "qid": "3hop1__386632_291186_50964", "seconds": 4.37}
+{"shard": 2, "completed": 18, "total": 42, "qid": "3hop1__41763_66386_45021", "seconds": 6.0}
+{"shard": 2, "completed": 19, "total": 42, "qid": "3hop1__476951_652332_69397", "seconds": 3.47}
+{"shard": 2, "completed": 20, "total": 42, "qid": "3hop1__48523_777020_31361", "seconds": 6.67}
+{"shard": 2, "completed": 21, "total": 42, "qid": "3hop1__51280_6975_63427", "seconds": 3.94}
+{"shard": 2, "completed": 22, "total": 42, "qid": "3hop1__548614_104557_86736", "seconds": 4.89}
+{"shard": 2, "completed": 23, "total": 42, "qid": "3hop1__599076_428297_590551", "seconds": 3.42}
+{"shard": 2, "completed": 24, "total": 42, "qid": "3hop1__621401_782843_75255", "seconds": 4.56}
+{"shard": 2, "completed": 25, "total": 42, "qid": "3hop1__659125_39490_87717", "seconds": 3.83}
+{"shard": 2, "completed": 26, "total": 42, "qid": "3hop1__698_669_669358", "seconds": 4.73}
+{"shard": 2, "completed": 27, "total": 42, "qid": "3hop1__748762_42691_217606", "seconds": 3.12}
+{"shard": 2, "completed": 28, "total": 42, "qid": "3hop1__767984_490108_29562", "seconds": 5.09}
+{"shard": 2, "completed": 29, "total": 42, "qid": "3hop1__833966_20680_21115", "seconds": 5.54}
+{"shard": 2, "completed": 30, "total": 42, "qid": "3hop2__103837_49355_89217", "seconds": 6.02}
+{"shard": 2, "completed": 31, "total": 42, "qid": "3hop2__107261_583182_62462", "seconds": 6.63}
+{"shard": 2, "completed": 32, "total": 42, "qid": "3hop2__21987_105242_831253", "seconds": 4.9}
+{"shard": 2, "completed": 33, "total": 42, "qid": "3hop2__30654_146067_89329", "seconds": 4.17}
+{"shard": 2, "completed": 34, "total": 42, "qid": "3hop2__63595_391767_53125", "seconds": 4.77}
+{"shard": 2, "completed": 35, "total": 42, "qid": "3hop2__79453_418966_66325", "seconds": 3.09}
+{"shard": 2, "completed": 36, "total": 42, "qid": "4hop1__205937_144938_83779_50964", "seconds": 4.06}
+{"shard": 2, "completed": 37, "total": 42, "qid": "4hop1__314513_106790_158589_157932", "seconds": 6.12}
+{"shard": 2, "completed": 38, "total": 42, "qid": "4hop2__53235_83819_57802_311656", "seconds": 9.49}
+{"shard": 2, "completed": 39, "total": 42, "qid": "4hop3__101745_38788_25582_21116", "seconds": 5.73}
+{"shard": 2, "completed": 40, "total": 42, "qid": "4hop3__197577_608613_54405_4107", "seconds": 3.4}
+{"shard": 2, "completed": 41, "total": 42, "qid": "4hop3__493923_300471_583182_62462", "seconds": 8.09}
+{"shard": 2, "completed": 42, "total": 42, "qid": "4hop3__822796_608613_54405_4107", "seconds": 3.54}
+{"status": "C14_SHARD_COMPLETE", "shard": 2}
+[runtime] exit_code=0 signal=None ended_at_utc=2026-09-15T06:03:22.416845+00:00

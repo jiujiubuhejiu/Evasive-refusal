@@ -1,0 +1,25 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "scripts/measure_cycle14_attention_share.py",
+    "worker",
+    "--shard",
+    "0",
+    "--num-shards",
+    "3"
+  ],
+  "command_shell": ".venv/bin/python scripts/measure_cycle14_attention_share.py worker --shard 0 --num-shards 3",
+  "cuda_visible_devices": "5",
+  "ended_at_utc": "2026-09-15T06:03:30.838634+00:00",
+  "exit_code": 0,
+  "gpu": "5",
+  "log": "logs/cycle_14_attention_share_0.log",
+  "resume_command": ".venv/bin/python scripts/measure_cycle14_attention_share.py worker --shard 0 --num-shards 3",
+  "runtime_manifest": "outputs/cycle14_attention_share/runtime_0.json",
+  "schema_version": 1,
+  "session": "c14_attention_0",
+  "started_at_utc": "2026-09-15T05:59:16.807928+00:00",
+  "status": "COMPLETE",
+  "worker_pid": 434335,
+  "working_directory": "/common/users/wx139/code/LazyMode"
+}
