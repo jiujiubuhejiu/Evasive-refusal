@@ -4354,3 +4354,17 @@ Preserve that shared-document update and exclude unrelated staged work. Config,
 code, prediction and 86-qid freeze are committed before any new model load,
 generation or judging. Input hashes, split disjointness and mean sign/norm
 preflight pass; no new scientific outcome exists at this boundary.
+
+
+**Experiment 16.1 — generation freeze:** Prediction/config/code/86-qid freeze
+commit `2f84d4d` preceded both offline model loads and every new rollout.
+Evaluation A completed 45/45 and B 41/41, both exit 0, with no regeneration,
+truncation, dropped qid or parameter change. `private_A.jsonl` / `private_B.jsonl`
+and matching `generation_A.json` / `generation_B.json` under
+`outputs/cycle16_ruf_steering/` preserve the outputs and hashes. Runtime was
+693.7 / 632.3 seconds. `logs/cycle_16_ruf_steering_generation_audit.log`
+rechecks exact task/context/gold/token-count equality to the original baselines
+and exact blinded-input reconstruction; status GENERATION_AND_BLINDING_PASS.
+Both primary judges are running; no CAG metric has been computed at this
+checkpoint. Software versions and cached model revisions are recorded in
+`logs/cycle_16_ruf_steering_runtime.json`.

@@ -5377,4 +5377,10 @@ Preserve that shared-document update and exclude unrelated staged work. Config, 
 
 
 
+\noindent \textbf{Experiment 16.1 — generation freeze:} Prediction/config/code/86-qid freeze
+
+commit \texttt{2f84d4d} preceded both offline model loads and every new rollout. Evaluation A completed 45/45 and B 41/41, both exit 0, with no regeneration, truncation, dropped qid or parameter change. \texttt{private\_A.jsonl} / \texttt{private\_B.jsonl} and matching \texttt{generation\_A.json} / \texttt{generation\_B.json} under \texttt{outputs/cycle16\_ruf\_steering/} preserve the outputs and hashes. Runtime was 693.7 / 632.3 seconds. \texttt{logs/cycle\_16\_ruf\_steering\_generation\_audit.log} rechecks exact task/context/gold/token-count equality to the original baselines and exact blinded-input reconstruction; status GENERATION\_AND\_BLINDING\_PASS. Both primary judges are running; no CAG metric has been computed at this checkpoint. Software versions and cached model revisions are recorded in \texttt{logs/cycle\_16\_ruf\_steering\_runtime.json}.
+
+
+
 \end{document}

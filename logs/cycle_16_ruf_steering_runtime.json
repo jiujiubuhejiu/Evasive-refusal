@@ -1,0 +1,29 @@
+{
+  "host": "thasos.cs.rutgers.edu",
+  "packages": {
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0",
+    "transformer-lens": "2.15.4",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.8.0",
+    "huggingface-hub": "0.36.2"
+  },
+  "cached_models": {
+    "meta-llama/Llama-3.1-8B-Instruct": {
+      "config.json": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659/config.json",
+      "model.safetensors.index.json": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659/model.safetensors.index.json",
+      "tokenizer_config.json": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659/tokenizer_config.json"
+    },
+    "Qwen/Qwen2.5-14B-Instruct": {
+      "config.json": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--Qwen--Qwen2.5-14B-Instruct/snapshots/cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8/config.json",
+      "model.safetensors.index.json": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--Qwen--Qwen2.5-14B-Instruct/snapshots/cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8/model.safetensors.index.json",
+      "tokenizer_config.json": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--Qwen--Qwen2.5-14B-Instruct/snapshots/cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8/tokenizer_config.json"
+    }
+  },
+  "subject_worker_gpus": {
+    "A": "1,2",
+    "B": "3,4"
+  },
+  "network_for_model_loading": "offline"
+}

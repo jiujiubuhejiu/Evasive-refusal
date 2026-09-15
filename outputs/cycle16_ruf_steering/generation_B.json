@@ -1,0 +1,30 @@
+{
+  "code_sha256": "9953a21650402386ae71b983a3bff9f5d0d527dbd183fe75135435a3d47eade1",
+  "completed_records": 41,
+  "config_sha256": "7b73de725d938f0d077bd8f82640eebb5430899aa06606023514fe1be330873b",
+  "direction_sha256": "146ab48568ab32e79bac3be9741eaee1baa4ed30079c463e334177ee0c021e18",
+  "elapsed_seconds": 632.3740637302399,
+  "evaluation_half": "B",
+  "expected_records": 41,
+  "freeze_sha256": "829a02717651084f2da16eb5bc46ade881c667674e3108a3925b25f680b396ae",
+  "generation": {
+    "candidates": [
+      "meta-llama/Llama-3.1-8B-Instruct"
+    ],
+    "do_sample": false,
+    "dtype": "bfloat16",
+    "max_new_tokens": 256,
+    "max_prompt_tokens": 1788,
+    "temperature": 0.0,
+    "top_p": 1.0
+  },
+  "hook_scope": "global_all_positions",
+  "judge_input_sha256": "db479b0bd3eb1163286e136c7ac6aa1e66890c68f38a9d07c5a0ffd31e02cad2",
+  "layer": 12,
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "private_sha256": "f7e1dfc00c143cb0ce4ae33b3ab2650a4b63ec7c4f8699550eb022d41713fccd",
+  "raw_mean_norm": 0.9348325427434118,
+  "signed_beta": 1.0,
+  "status": "COMPLETE",
+  "train_half": "A"
+}

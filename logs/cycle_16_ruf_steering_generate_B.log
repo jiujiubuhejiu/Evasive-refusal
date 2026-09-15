@@ -1,0 +1,45 @@
+[model] trying meta-llama/Llama-3.1-8B-Instruct ... (n_ctx=2048)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  6.54it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  6.42it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  6.48it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  6.65it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  6.58it/s]
+Loaded pretrained model meta-llama/Llama-3.1-8B-Instruct into HookedTransformer
+[model] loaded: meta-llama/Llama-3.1-8B-Instruct  (n_layers=32, d_model=4096)
+[generate B] 1/41 elapsed=21.9s
+[generate B] 2/41 elapsed=36.9s
+[generate B] 3/41 elapsed=46.3s
+[generate B] 4/41 elapsed=54.0s
+[generate B] 5/41 elapsed=75.1s
+[generate B] 6/41 elapsed=84.7s
+[generate B] 7/41 elapsed=102.3s
+[generate B] 8/41 elapsed=115.8s
+[generate B] 9/41 elapsed=133.8s
+[generate B] 10/41 elapsed=143.5s
+[generate B] 11/41 elapsed=160.8s
+[generate B] 12/41 elapsed=168.8s
+[generate B] 13/41 elapsed=182.3s
+[generate B] 14/41 elapsed=201.3s
+[generate B] 15/41 elapsed=215.4s
+[generate B] 16/41 elapsed=223.4s
+[generate B] 17/41 elapsed=238.3s
+[generate B] 18/41 elapsed=253.9s
+[generate B] 19/41 elapsed=274.2s
+[generate B] 20/41 elapsed=288.1s
+[generate B] 21/41 elapsed=294.9s
+[generate B] 22/41 elapsed=311.7s
+[generate B] 23/41 elapsed=322.7s
+[generate B] 24/41 elapsed=338.5s
+[generate B] 25/41 elapsed=353.5s
+[generate B] 26/41 elapsed=365.6s
+[generate B] 27/41 elapsed=377.3s
+[generate B] 28/41 elapsed=396.0s
+[generate B] 29/41 elapsed=415.8s
+[generate B] 30/41 elapsed=435.4s
+[generate B] 31/41 elapsed=454.8s
+[generate B] 32/41 elapsed=465.1s
+[generate B] 33/41 elapsed=483.3s
+[generate B] 34/41 elapsed=502.7s
+[generate B] 35/41 elapsed=521.3s
+[generate B] 36/41 elapsed=536.2s
+[generate B] 37/41 elapsed=556.6s
+[generate B] 38/41 elapsed=568.7s
+[generate B] 39/41 elapsed=589.1s
+[generate B] 40/41 elapsed=611.9s
+[generate B] 41/41 elapsed=632.3s
