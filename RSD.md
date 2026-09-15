@@ -1,7 +1,7 @@
 # Research State Document
 
 ## Status: EXECUTE
-## Phase: EXECUTE
+## Phase: INTERPRET
 ## Cycle: 13
 
 ## Research Goal
@@ -3396,3 +3396,18 @@ all 74 source-record hashes and all 37 held-out rows, reconstructing the vectors
 with maximum absolute discrepancy 1.1102230246251565e-16; its one-line evidence is
 `logs/cycle_13_ruf_direction_independent_guard.log`, status
 `C13_INDEPENDENT_RECORD_GUARD_PASS`.
+
+**Post-state:** Experiment artifacts and independent guard are committed at
+`19f3ab3`; the prediction-before-execution range is `83e394f..19f3ab3`.
+The authorized Steps 0--1 are complete; Steps 2--5 remain unexecuted.
+
+**Codex review:** `codex review --commit 83e394f` completed with no actionable
+regressions. Static review confirmed agreement with the frozen plan, source
+schemas, and held-out split. The review process could not run its own runtime
+verification because of sandbox errors; the main process separately passed both
+the exact replay and independent 74-record reconstruction. Review evidence is
+`logs/cycle_13_ruf_direction_review.log` (4 lines, committed at `19f3ab3`).
+Manual inspection of the added independent guard confirmed record-ID-based joins,
+fixed signs, opposite-half-only projections, and a 1e-12 comparison tolerance.
+Residual risk is scientific generalization: only 37 previously analyzed RUF qids
+and one fixed split; generic load/context effects have not been ruled out.
