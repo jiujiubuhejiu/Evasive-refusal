@@ -1,8 +1,8 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: INTERPRET
-## Cycle: 13
+## Status: EXECUTING
+## Phase: EXECUTE
+## Cycle: 14
 
 ## Research Goal
 [auto-imported, please review] Characterize natural soft evasive refusal (SER) in Llama-3.1-8B-Instruct and determine whether the Layer-12 natural direction v_nat is a behaviorally meaningful and causally useful axis of unwarranted reasoning disengagement. The imported project builds a chain from natural behavior labels to representation, bidirectional intervention, cognitive-load recruitment, and early-generation mechanism. The principal unresolved goal is to test whether suppressing v_nat selectively improves grounded reasoning on answerable hard tasks while preserving epistemically warranted and safety-motivated refusal.
@@ -3836,3 +3836,10 @@ generated PDF/checkpoints. Unrelated staged and unstaged user work is preserved.
 
 **Pre-state:** HEAD `36ab8c5`, source gate CYCLE12_STEP1_PASS. No new attention
 forward or numerical share has been computed at this prediction boundary.
+
+
+**Concurrent-session bookkeeping:** During Cycle 14 preparation another session
+completed Cycle 13 work through `3e02ffa` and committed the shared RSD, including
+this new plan. Those entries are preserved. This cycle has its own plan/code/input
+freeze before extraction. No Cycle 13 scalar-projection result enters attention
+extraction or inference.
