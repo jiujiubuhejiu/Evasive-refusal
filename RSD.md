@@ -3727,6 +3727,13 @@ paired qid-cluster bootstrap, or verification. It explicitly did not independent
 verify source contents/hashes/runtime; the main process's runtime guards above
 supply those checks. Evidence: `logs/cycle_15_refusal_auroc_review.log` (one line)
 and `logs/cycle_15_refusal_auroc_review_process.log` (384 lines).
+
+**Execute completion:** The user-requested four AUROCs, both contrasts, fixed
+secondary aggregations/sign references, uncertainty, source checks, runtime
+replay and static code review are complete. The pre-execution history is
+`e67d059` (plan/code/source freeze) followed by `3be3ac7` (execution boundary).
+No earlier scalar score, threshold, vector or report was modified, and no
+new forward, generation, judgment, threshold calibration or fitted model exists.
 Raw execution evidence: `logs/cycle_13_refusal_projection_evaluate.log` (one line).
 
 | Frozen scalar detector | U-REF false triggers | H-REF false triggers | Held-out RUF detection | Maximum control FPR |

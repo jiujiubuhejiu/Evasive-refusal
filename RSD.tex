@@ -4896,7 +4896,12 @@ The prespecified conventional pooled raw-score AUROCs are H-REF 0.9998539080 / 0
 
 \noindent \textbf{Codex review:} The complete frozen config/analyzer/test diff from \texttt{e67d059}
 
-was supplied directly to \texttt{codex review -}, avoiding the repository-tool sandbox startup failures seen in earlier reviewer sessions. Static review found no concrete correctness bugs in pairwise AUROC, signs, within-fold weighting, paired qid-cluster bootstrap, or verification. It explicitly did not independently verify source contents/hashes/runtime; the main process's runtime guards above supply those checks. Evidence: \texttt{logs/cycle\_15\_refusal\_auroc\_review.log} (one line) and \texttt{logs/cycle\_15\_refusal\_auroc\_review\_process.log} (384 lines). Raw execution evidence: \texttt{logs/cycle\_13\_refusal\_projection\_evaluate.log} (one line).
+was supplied directly to \texttt{codex review -}, avoiding the repository-tool sandbox startup failures seen in earlier reviewer sessions. Static review found no concrete correctness bugs in pairwise AUROC, signs, within-fold weighting, paired qid-cluster bootstrap, or verification. It explicitly did not independently verify source contents/hashes/runtime; the main process's runtime guards above supply those checks. Evidence: \texttt{logs/cycle\_15\_refusal\_auroc\_review.log} (one line) and \texttt{logs/cycle\_15\_refusal\_auroc\_review\_process.log} (384 lines).
+
+
+\noindent \textbf{Execute completion:} The user-requested four AUROCs, both contrasts, fixed
+
+secondary aggregations/sign references, uncertainty, source checks, runtime replay and static code review are complete. The pre-execution history is \texttt{e67d059} (plan/code/source freeze) followed by \texttt{3be3ac7} (execution boundary). No earlier scalar score, threshold, vector or report was modified, and no new forward, generation, judgment, threshold calibration or fitted model exists. Raw execution evidence: \texttt{logs/cycle\_13\_refusal\_projection\_evaluate.log} (one line).
 
 
 \begin{longtable}{lllll}
