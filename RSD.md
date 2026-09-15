@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 13
 
 ## Research Goal
@@ -2236,6 +2236,9 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 ---
 
 ## Human Decisions Log
+- 2026-09-15: The approved Cycle 13 scalar projection retest has been executed,
+  verified, and interpreted; results are returned for human review. No approval
+  for another experiment or the remaining full Step 3 is inferred.
 - 2026-09-15: Human approved the Cycle 13 scalar projection calibration revision
   in chat ("批准这个标定方"). This approves the plan at `ca2c618`: training-half
   70% RUF-sensitivity calibration, threshold commitment before U/H evaluation,
@@ -2312,6 +2315,10 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 - 2026-09-15: The authorized Cycle 13 Steps 0--1 completed at `19f3ab3`, with execution review at `215e5ec`. The two RUF directions converge at cosine 0.91382979, while their signed v_nat cosines are -0.13601571 and -0.09096438. All 37 opposite-half paired projections are positive. The scoped interpretation is recorded for human review; no later Cycle 13 experiment is started.
 
 ## Open Questions
+- Resolved 2026-09-15: Human approved the scalar calibration revision; the narrow
+  retest is complete at result commit `c3881dc`. v_RUF has U-REF FPR 65/104,
+  H-REF FPR 0/185, and held-out RUF sensitivity 23/37. Joint control specificity
+  remains unsupported at the frozen 10% limit; no next experiment is opened.
 - Cycle 13 scalar refusal-projection retest (2026-09-15): approve or revise the
   training-only 70% RUF-sensitivity calibration below. Legacy R1 froze an M1
   probability threshold, not a scalar v_nat projection threshold; the written
@@ -3689,6 +3696,50 @@ or test diff exists. Evidence: `logs/cycle_13_refusal_projection_review.log`
 (one line) and `logs/cycle_13_refusal_projection_review_process.log` (5372 lines).
 Remaining limitations concern scientific transfer and unequal held-out operating
 points, not an unresolved numerical or identity-integrity discrepancy.
+
+### INTERPRET — authorized scalar refusal-projection retest (2026-09-15)
+
+**Analysis:** The frozen v_RUF scalar detector separates the sampled H-REF states
+at this operating point (0/185 triggers), but still triggers on 65/104 U-REF
+states. Its U-REF trigger rate, 62.5%, is close descriptively to its held-out RUF
+detection rate, 62.1622%. Thus a high, reproducible RUF load-shift direction does
+not by itself provide specificity against epistemically warranted refusal.
+This result does not support a jointly selective U/H scalar router.
+Evidence: `outputs/cycle13_refusal_projection/report.json` (314 lines) and
+`records.json` (652 rows), result commit `c3881dc`.
+
+**Prediction delta:** The frozen prediction was that at least one v_RUF control
+FPR would exceed 10%. Actual maximum FPR is 62.5%, 52.5 percentage points above
+that limit, so the qualitative prediction is supported. No precise numeric FPR
+or cross-direction improvement was predicted, and no numeric prediction error
+or post-hoc inferential significance is claimed.
+
+**Matched benchmark:** Relative to identically calibrated scalar v_nat, observed
+v_RUF FPR is 25.0 percentage points lower on U-REF and 96.7568 points lower on
+H-REF. However, held-out RUF sensitivity is also 8.1081 points lower (23/37 versus
+26/37). Both use the same minimum training-sensitivity rule, not matched achieved
+held-out sensitivity; these figures cannot establish ROC dominance or an
+equal-sensitivity specificity gain. The historical full-state M1 classifier is
+not a substitute for this matched scalar benchmark.
+
+**Hypothesis update and limits:** Earlier cross-half direction convergence remains
+valid, while the proposed joint U/H-specific readout is not supported at this
+cutoff. The observed difference between harmful and unanswerable controls is a
+domain-specific projection pattern, not evidence of a unique RUF mechanism.
+Per-half v_RUF RUF sensitivities differ substantially (14/18 versus 9/19), so
+operating-point stability is limited despite the earlier geometric convergence.
+The 37 RUF identities and both refusal cohorts were previously used in research;
+they are held out only from their assigned new direction/calibration fit. Zero
+observed H-REF triggers does not establish zero population risk. No model
+intervention, answer generation, behavioral preservation test, or causal rescue
+was performed in this retest.
+
+**Next-step boundary:** The user's requested scalar U/H projection and false-trigger
+retest is complete, including fixed-threshold provenance, the matched v_nat
+benchmark, held-out RUF sensitivity, verification, and code review. No threshold
+retuning, additional experiment, AUROC/Delta LL/random-null stage, or causal work
+is proposed or authorized here. The current live state returns to human review
+at WAITING_HUMAN / INTERPRET / Cycle 13.
 
 
 ## Cycle 14 — Attention allocation diagnostic
