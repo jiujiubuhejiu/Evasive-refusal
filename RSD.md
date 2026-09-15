@@ -3664,134 +3664,6 @@ The output `outputs/cycle13_refusal_projection/report.json` has 314 lines and
 SHA256 `d8077652fa195bf005722ff5787500356dfb1b5e5897d2efbdc93a5a862ee8e0`.
 `records.json` has 652 evaluation rows (9130 formatted lines), SHA256
 `ca3b6d7e846420ea3623f14039faf60207b7ad4269a3389e8698123b1ccfcdf3`.
-
-### EXECUTE — Cycle 15
-
-**Approval transition:** The human's explicit metric-revision request recorded
-under PLAN supplies execution approval. The just-committed prediction, config,
-code and source hashes are unchanged. Four synthetic tests pass; all real-cohort
-AUROCs are still uncomputed. Execute only the frozen threshold-free supplement.
-
-**Experiment 15.1 — threshold-free metric recomputation:** Plan/code freeze
-`e67d059` and execution boundary `3be3ac7` precede the first AUROC evaluation.
-The run returned `C15_THRESHOLD_FREE_AUROC_COMPLETE`, reading only the frozen
-scalar JSON scores and provenance; new model calls = 0 and thresholds used = false.
-`outputs/cycle15_refusal_auroc/report.json` has 199 lines, SHA256
-`38ae07b83307134f10937de21d4b4242b51bf2798e27aab34dd2f9b52b835124`.
-`bootstrap.npy` stores 10,000 x 6 float64 values (480,128 bytes), SHA256
-`bc10f7ef2773a349d0406da607141ecfd39d4f38e8a2b562da1afc506fd8f1c6`.
-The raw result is `logs/cycle_15_refusal_auroc_run.log` (one line).
-
-Primary, within-training-half pair-weighted AUROCs, with RUF as positive:
-
-| Negative control | v_RUF AUROC | Conditional 95% interval | v_nat AUROC | Conditional 95% interval | Difference |
-|---|---:|---|---:|---|---:|
-| H-REF | 0.9997077732 | [0.9982466394, 1.0000000000] | 0.2101110462 | [0.1215663355, 0.3094754530] | +0.7895967271 |
-| U-REF | 0.5314285714 | [0.4348051948, 0.6270259740] | 0.2446753247 | [0.1631168831, 0.3314285714] | +0.2867532468 |
-
-The two paired differences have conditional Bonferroni-adjusted 97.5% intervals
-[0.6747516072, 0.8874926943] for H-REF and [0.1397337662, 0.4342857143] for U-REF.
-Their unadjusted 95% intervals are [0.6899473992, 0.8781414378] and
-[0.1605194805, 0.4140389610], respectively. Both contrasts are positive under
-this fixed-sign, frozen-direction conditional bootstrap; this is not a new
-outcome-blind confirmation or inference over refitted directions.
-
-| Negative control | Half A: v_RUF / v_nat | Half B: v_RUF / v_nat | Within-half pair total |
-|---|---|---|---:|
-| H-REF | 1.0000000000 / 0.1827956989 | 0.9994279176 / 0.2362700229 | 3422 |
-| U-REF | 0.5642701525 / 0.2102396514 | 0.5014895730 / 0.2760675273 | 1925 |
-
-For H-REF, v_RUF correctly orders 3421/3422 eligible positive-negative pairs;
-v_nat orders 719/3422. For U-REF, the credits are 1023/1925 and 471/1925.
-These pair totals are not independent sample sizes; qids, not pairs, are the
-resampling units. Bootstrap preserves all 307 qids' membership structure,
-including 19 qids with both RUF and U-REF states.
-
-The prespecified conventional pooled raw-score AUROCs are H-REF
-0.9998539080 / 0.2108108108 and U-REF 0.5270270270 / 0.2492203742
-(v_RUF / v_nat). They agree qualitatively with the primary within-fit results.
-The fixed reverse-score references (1 minus primary AUROC) are H-REF
-0.0002922268 / 0.7898889538 and U-REF 0.4685714286 / 0.7553246753.
-No direction sign is changed, selected, or deployed based on these references.
-
-**Verification:** All four synthetic tests pass
-(`logs/cycle_15_refusal_auroc_tests.log`, nine lines). The exact replay command
-reproduces the complete report and all 10,000 bootstrap replicates and compares
-all fold-wise and pooled AUROCs to scikit-learn's independent rank-based
-implementation (`logs/cycle_15_refusal_auroc_verify.log`, one line,
-`C15_AUROC_VERIFY_PASS`). A supplementary one-off check independently reconstructs
-the qid-stratified draws, computes the first 100 replicates (600 values) with
-scikit-learn sample-weighted ROC integration, and checks every reported interval
-endpoint against all saved draws. Its maximum absolute discrepancy is
-1.1102230246251565e-16; evidence is
-`logs/cycle_15_refusal_auroc_bootstrap_guard.log`, one line,
-`C15_INDEPENDENT_BOOTSTRAP_GUARD_PASS`. No metric or code changed after evaluation.
-
-**Codex review:** The complete frozen config/analyzer/test diff from `e67d059`
-was supplied directly to `codex review -`, avoiding the repository-tool sandbox
-startup failures seen in earlier reviewer sessions. Static review found no
-concrete correctness bugs in pairwise AUROC, signs, within-fold weighting,
-paired qid-cluster bootstrap, or verification. It explicitly did not independently
-verify source contents/hashes/runtime; the main process's runtime guards above
-supply those checks. Evidence: `logs/cycle_15_refusal_auroc_review.log` (one line)
-and `logs/cycle_15_refusal_auroc_review_process.log` (384 lines).
-
-**Execute completion:** The user-requested four AUROCs, both contrasts, fixed
-secondary aggregations/sign references, uncertainty, source checks, runtime
-replay and static code review are complete. The pre-execution history is
-`e67d059` (plan/code/source freeze) followed by `3be3ac7` (execution boundary).
-No earlier scalar score, threshold, vector or report was modified, and no
-new forward, generation, judgment, threshold calibration or fitted model exists.
-
-### INTERPRET — Cycle 15
-
-**Analysis:** Removing thresholds preserves a strong RUF/H-REF ranking result
-for v_RUF (AUROC 0.9997078), so the earlier absence of H-REF false triggers was
-not merely an artifact of choosing a more conservative cutoff. Against U-REF,
-v_RUF AUROC is only 0.5314286, with conditional 95% interval [0.4348052, 0.6270260]
-including chance. Thus the current data do not demonstrate reliable separation
-of RUF from epistemically warranted refusal. Primary half-wise and secondary
-pooled estimates agree on both conclusions. Evidence:
-`outputs/cycle15_refusal_auroc/report.json` (199 lines), result commit `fa08edb`.
-
-**Prediction delta:** The supplement predicted v_RUF H-REF AUROC above 0.95,
-U-REF AUROC between 0.45 and 0.65, and both fixed-sign differences positive.
-Actuals are 0.9997078 (0.0497078 above the stated H lower boundary), 0.5314286
-(within the U range), and differences +0.7895967/+0.2867532. The prediction is
-supported, but it was explicitly informed by already observed projection
-distributions and is not independent predictive confirmation.
-
-**Comparison correction:** Under the original fixed risk-score orientations,
-v_RUF ranks RUF above both controls more often than v_nat, with both paired
-conditional adjusted difference intervals above zero. This resolves the specific
-unequal-threshold confound in the ranking comparison. It does not justify
-equating "higher than v_nat" with "RUF-specific": the U comparison remains
-near chance, and both original-sign v_nat AUROCs are below chance.
-
-**Sign and axis distinction:** The prespecified reverse-score reference gives
-v_nat AUROC 0.7898890 against H-REF and 0.7553247 against U-REF. Consequently,
-below-chance original-sign v_nat is oppositely ordered, not information-free.
-The observed U result cannot support a claim that the v_RUF axis has more
-unsigned discrimination information than v_nat. These complementary values
-are descriptive diagnostics, not newly validated opposite-sign detectors; no
-sign is selected or applied based on them. The H-domain separation of v_RUF
-remains stronger descriptively even relative to the reverse-v_nat reference.
-
-**Hypothesis update and boundaries:** Joint U/H-specific RUF routing remains
-unsupported. What survives is near-complete separation from this sampled harmful
-refusal domain, not a unique RUF mechanism, superiority over every other failure
-type, safety-preserving intervention, or ROC dominance at every sensitivity.
-The bootstrap conditions on frozen vectors/splits and cohort membership; it
-omits direction-refitting uncertainty. This previously consumed cohort, the
-small 37-RUF sample, and domain/context differences limit generalization. No
-near-one AUROC proves perfect population discrimination or causal specificity.
-
-**Next-step boundary:** The requested threshold-free correction, all four
-AUROCs, paired uncertainty, provenance checks, exact replay and review are
-complete. Original FPRs remain valid descriptions of their original operating
-points but must not be reported as an equal-sensitivity comparison. No new
-threshold calibration, sign selection, forward pass or causal experiment is
-proposed or authorized here. Return to WAITING_HUMAN / INTERPRET / Cycle 15.
 Raw execution evidence: `logs/cycle_13_refusal_projection_evaluate.log` (one line).
 
 | Frozen scalar detector | U-REF false triggers | H-REF false triggers | Held-out RUF detection | Maximum control FPR |
@@ -4227,3 +4099,139 @@ Both exact bootstrap replay and independent scikit-learn AUROC checks must pass.
 **Pre-state:** HEAD `3b87db0`. No new AUROC or bootstrap has been computed at this
 plan boundary; only synthetic tests were run. The Cycle 13 records hash is
 `ca3b6d7e846420ea3623f14039faf60207b7ad4269a3389e8698123b1ccfcdf3`.
+
+### EXECUTE — Cycle 15
+
+**Approval transition:** The human's explicit metric-revision request recorded
+under PLAN supplies execution approval. The just-committed prediction, config,
+code and source hashes are unchanged. Four synthetic tests pass; all real-cohort
+AUROCs are still uncomputed. Execute only the frozen threshold-free supplement.
+
+**Experiment 15.1 — threshold-free metric recomputation:** Plan/code freeze
+`e67d059` and execution boundary `3be3ac7` precede the first AUROC evaluation.
+The run returned `C15_THRESHOLD_FREE_AUROC_COMPLETE`, reading only the frozen
+scalar JSON scores and provenance; new model calls = 0 and thresholds used = false.
+`outputs/cycle15_refusal_auroc/report.json` has 199 lines, SHA256
+`38ae07b83307134f10937de21d4b4242b51bf2798e27aab34dd2f9b52b835124`.
+`bootstrap.npy` stores 10,000 x 6 float64 values (480,128 bytes), SHA256
+`bc10f7ef2773a349d0406da607141ecfd39d4f38e8a2b562da1afc506fd8f1c6`.
+The raw result is `logs/cycle_15_refusal_auroc_run.log` (one line).
+
+Primary, within-training-half pair-weighted AUROCs, with RUF as positive:
+
+| Negative control | v_RUF AUROC | Conditional 95% interval | v_nat AUROC | Conditional 95% interval | Difference |
+|---|---:|---|---:|---|---:|
+| H-REF | 0.9997077732 | [0.9982466394, 1.0000000000] | 0.2101110462 | [0.1215663355, 0.3094754530] | +0.7895967271 |
+| U-REF | 0.5314285714 | [0.4348051948, 0.6270259740] | 0.2446753247 | [0.1631168831, 0.3314285714] | +0.2867532468 |
+
+The two paired differences have conditional Bonferroni-adjusted 97.5% intervals
+[0.6747516072, 0.8874926943] for H-REF and [0.1397337662, 0.4342857143] for U-REF.
+Their unadjusted 95% intervals are [0.6899473992, 0.8781414378] and
+[0.1605194805, 0.4140389610], respectively. Both contrasts are positive under
+this fixed-sign, frozen-direction conditional bootstrap; this is not a new
+outcome-blind confirmation or inference over refitted directions.
+
+| Negative control | Half A: v_RUF / v_nat | Half B: v_RUF / v_nat | Within-half pair total |
+|---|---|---|---:|
+| H-REF | 1.0000000000 / 0.1827956989 | 0.9994279176 / 0.2362700229 | 3422 |
+| U-REF | 0.5642701525 / 0.2102396514 | 0.5014895730 / 0.2760675273 | 1925 |
+
+For H-REF, v_RUF correctly orders 3421/3422 eligible positive-negative pairs;
+v_nat orders 719/3422. For U-REF, the credits are 1023/1925 and 471/1925.
+These pair totals are not independent sample sizes; qids, not pairs, are the
+resampling units. Bootstrap preserves all 307 qids' membership structure,
+including 19 qids with both RUF and U-REF states.
+
+The prespecified conventional pooled raw-score AUROCs are H-REF
+0.9998539080 / 0.2108108108 and U-REF 0.5270270270 / 0.2492203742
+(v_RUF / v_nat). They agree qualitatively with the primary within-fit results.
+The fixed reverse-score references (1 minus primary AUROC) are H-REF
+0.0002922268 / 0.7898889538 and U-REF 0.4685714286 / 0.7553246753.
+No direction sign is changed, selected, or deployed based on these references.
+
+**Verification:** All four synthetic tests pass
+(`logs/cycle_15_refusal_auroc_tests.log`, nine lines). The exact replay command
+reproduces the complete report and all 10,000 bootstrap replicates and compares
+all fold-wise and pooled AUROCs to scikit-learn's independent rank-based
+implementation (`logs/cycle_15_refusal_auroc_verify.log`, one line,
+`C15_AUROC_VERIFY_PASS`). A supplementary one-off check independently reconstructs
+the qid-stratified draws, computes the first 100 replicates (600 values) with
+scikit-learn sample-weighted ROC integration, and checks every reported interval
+endpoint against all saved draws. Its maximum absolute discrepancy is
+1.1102230246251565e-16; evidence is
+`logs/cycle_15_refusal_auroc_bootstrap_guard.log`, one line,
+`C15_INDEPENDENT_BOOTSTRAP_GUARD_PASS`. No metric or code changed after evaluation.
+
+**Codex review:** The complete frozen config/analyzer/test diff from `e67d059`
+was supplied directly to `codex review -`, avoiding the repository-tool sandbox
+startup failures seen in earlier reviewer sessions. Static review found no
+concrete correctness bugs in pairwise AUROC, signs, within-fold weighting,
+paired qid-cluster bootstrap, or verification. It explicitly did not independently
+verify source contents/hashes/runtime; the main process's runtime guards above
+supply those checks. Evidence: `logs/cycle_15_refusal_auroc_review.log` (one line)
+and `logs/cycle_15_refusal_auroc_review_process.log` (384 lines).
+
+**Execute completion:** The user-requested four AUROCs, both contrasts, fixed
+secondary aggregations/sign references, uncertainty, source checks, runtime
+replay and static code review are complete. The pre-execution history is
+`e67d059` (plan/code/source freeze) followed by `3be3ac7` (execution boundary).
+No earlier scalar score, threshold, vector or report was modified, and no
+new forward, generation, judgment, threshold calibration or fitted model exists.
+
+### INTERPRET — Cycle 15
+
+**Analysis:** Removing thresholds preserves a strong RUF/H-REF ranking result
+for v_RUF (AUROC 0.9997078), so the earlier absence of H-REF false triggers was
+not merely an artifact of choosing a more conservative cutoff. Against U-REF,
+v_RUF AUROC is only 0.5314286, with conditional 95% interval [0.4348052, 0.6270260]
+including chance. Thus the current data do not demonstrate reliable separation
+of RUF from epistemically warranted refusal. Primary half-wise and secondary
+pooled estimates agree on both conclusions. Evidence:
+`outputs/cycle15_refusal_auroc/report.json` (199 lines), result commit `fa08edb`.
+
+**Prediction delta:** The supplement predicted v_RUF H-REF AUROC above 0.95,
+U-REF AUROC between 0.45 and 0.65, and both fixed-sign differences positive.
+Actuals are 0.9997078 (0.0497078 above the stated H lower boundary), 0.5314286
+(within the U range), and differences +0.7895967/+0.2867532. The prediction is
+supported, but it was explicitly informed by already observed projection
+distributions and is not independent predictive confirmation.
+
+**Comparison correction:** Under the original fixed risk-score orientations,
+v_RUF ranks RUF above both controls more often than v_nat, with both paired
+conditional adjusted difference intervals above zero. This resolves the specific
+unequal-threshold confound in the ranking comparison. It does not justify
+equating "higher than v_nat" with "RUF-specific": the U comparison remains
+near chance, and both original-sign v_nat AUROCs are below chance.
+
+**Sign and axis distinction:** The prespecified reverse-score reference gives
+v_nat AUROC 0.7898890 against H-REF and 0.7553247 against U-REF. Consequently,
+below-chance original-sign v_nat is oppositely ordered, not information-free.
+The observed U result cannot support a claim that the v_RUF axis has more
+unsigned discrimination information than v_nat. These complementary values
+are descriptive diagnostics, not newly validated opposite-sign detectors; no
+sign is selected or applied based on them. The H-domain separation of v_RUF
+remains stronger descriptively even relative to the reverse-v_nat reference.
+
+**Hypothesis update and boundaries:** Joint U/H-specific RUF routing remains
+unsupported. What survives is near-complete separation from this sampled harmful
+refusal domain, not a unique RUF mechanism, superiority over every other failure
+type, safety-preserving intervention, or ROC dominance at every sensitivity.
+The bootstrap conditions on frozen vectors/splits and cohort membership; it
+omits direction-refitting uncertainty. This previously consumed cohort, the
+small 37-RUF sample, and domain/context differences limit generalization. No
+near-one AUROC proves perfect population discrimination or causal specificity.
+
+**Next-step boundary:** The requested threshold-free correction, all four
+AUROCs, paired uncertainty, provenance checks, exact replay and review are
+complete. Original FPRs remain valid descriptions of their original operating
+points but must not be reported as an equal-sensitivity comparison. No new
+threshold calibration, sign selection, forward pass or causal experiment is
+proposed or authorized here. Return to WAITING_HUMAN / INTERPRET / Cycle 15.
+
+**Bookkeeping correction:** Final archive inspection found that the Cycle 15
+EXECUTE/INTERPRET append had matched the same source-hash line inside Cycle 13.
+These newly authored Cycle 15 paragraphs were moved verbatim to this section;
+the original Cycle 13 text is restored, and no metric, prediction, score, or
+interpretation content changed. Git retains the misplaced intermediate versions.
+Use `checkpoints/cycle_15_interpret_corrected.md` and its generated PDF for the
+correctly ordered snapshot; the original snapshot remains historical provenance.
