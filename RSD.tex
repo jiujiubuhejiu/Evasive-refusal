@@ -99,7 +99,7 @@
 \vspace{0.5em}
 
 \section*{Status: \statusbadge{WAITING_HUMAN}}
-\noindent Phase: \statusbadge{INTERPRET}
+\noindent Phase: \statusbadge{PLAN}
 
 \noindent Cycle: \textbf{13}
 
@@ -198,6 +198,11 @@ H16 & In the frozen 200-qid MuSiQue cohort, RUF reflects a causal evidence-routi
 \bigskip\hrule\bigskip
 
 \section*{Code Architecture}
+
+\noindent \textbf{Cycle 13 refusal-projection preparation (not yet executed):}
+
+\texttt{configs/cycle13\_refusal\_projection.yaml} binds the frozen two-half vectors and Cycle 9 inputs, with \texttt{calibration\_approved: false} pending a scoring-rule revision. \texttt{scripts/analyze\_cycle13\_refusal\_projection.py} separates metadata-only preparation, training-RUF-only calibration, commit-gated U/H evaluation, and exact replay. \texttt{tests/test\_cycle13\_refusal\_projection.py} checks synthetic threshold arithmetic, ties, invalid inputs, qid exclusion, fixed signs, restricted calibration reads, and the approval gate. The isolated artifact root is \texttt{outputs/cycle13\_refusal\_projection/}; only \texttt{preparation.json} exists at this gate. The analyzer imports hash-bound helpers from the existing Cycle 13 direction script; no model runtime or new dependency is added.
+
 
 \noindent \textbf{Cycle 13 Steps 0--1:} \texttt{configs/cycle13\_ruf\_direction.yaml} freezes cached
 
@@ -3408,6 +3413,11 @@ The three shard-manifest SHA-256 values are \texttt{889f93b16156853b35c939974a3d
 
 \section*{Open Questions}
 \begin{itemize}[nosep]
+  \item Cycle 13 scalar refusal-projection retest (2026-09-15): approve or revise the
+\end{itemize}
+training-only 70\% RUF-sensitivity calibration below. Legacy R1 froze an M1 probability threshold, not a scalar v\_nat projection threshold; the written Step 3 prohibition on changing the scoring/threshold rule requires an explicit correction before scalar false-trigger evaluation. No new FPR is available yet.
+
+\begin{itemize}[nosep]
   \item Resolved 2026-07-24: Human verified the imported snapshot in chat.
   \item Cycle 2 was terminated before its primary metric was measured; H4/H5 remain unevaluated.
   \item The audit packet can be independently labeled by a second judge or by the human; this choice does not affect alpha selection or the frozen primary metric.
@@ -4669,6 +4679,81 @@ frozen RUF cohort. It does not establish that the shift is RUF-specific, causall
 \noindent \textbf{Next-step boundary:} No new experiment is proposed or authorized here.
 
 The original Revision 1 specificity, behavioral, attention, and causal stages would require their own authorized execution; neither geometric significance nor Step 1 completeness opens those stages. The user's requested construction, cosines, cross-half validation, result recording, and code review are complete.
+
+
+\newpage
+\section{Cycle 13 — Scalar U-REF/H-REF projection retest preparation (2026-09-15)}
+
+\subsection*{Request and frozen-R1 compatibility audit}
+
+The human explicitly requests another Cycle 13 experiment: project v\_RUF rather than v\_nat onto U-REF/H-REF pre-generation states and retest false-trigger rates. This authorizes preparation of that narrow test, not an unrelated experiment.
+
+
+The original Revision 1 Step 3 assumes an existing scalar projection detector whose vector alone can be replaced. Inspection finds a material mismatch: \texttt{scripts/analyze\_selective\_cycle9\_ruf.py} fits M1 on nuisance-residualized, standardized full-state PCA features with logistic regression. Its lines 809--860 calibrate and apply an M1 probability cutoff. The frozen cutoff is 0.3400923681665018 in \texttt{outputs/selective\_disengagement\_cycle9\_ruf/data/observation\_freeze.json}. The archived U-REF 71/104 and H-REF 185/185 positives in \texttt{data/r1\_control\_scores.jsonl} refer to that classifier, not to v\_nat scalar projection. The v\_nat scalar score was an AUROC diagnostic and has no frozen scalar trigger cutoff.
+
+
+Applying 0.3400923681665018 to a raw dot product would change both its units and meaning. A scalar calibration rule is therefore a necessary explicit Step 3 revision, not a reimplementation of its original probability threshold. The revision below is pending human approval; no new calibration or U/H activation projection has been computed. Historical entries and source artifacts are unchanged.
+
+
+\subsection*{PLAN — proposed narrow scoring-rule revision; NOT APPROVED}
+
+\noindent \textbf{Proposed by:} human-refined-by-AI. \textbf{Effort level:} low.
+
+\noindent \textbf{Alternatives considered:} N/A (low effort).
+
+\noindent \textbf{Grounded in:} \texttt{context/SOURCES.md} source L8 and the RUF observation-calibration
+
+section of \texttt{context/SURVEY.md}: use last-prompt-only observations and an answerable-calibrated, frozen operating point to test warranted-refusal controls. Both context files were read; no new unread source was found.
+
+
+\noindent \textbf{Proposed:} Reuse the committed A/B directions from experiment 13.1, with no
+
+refitting. Use Layer 12 \texttt{blocks.12.hook\_resid\_post}, \texttt{final\_prompt\_token}, unit directions, raw states, and CPU float64 dot products. Preserve every raw projection. Fix risk-score signs before results: \texttt{s\_RUF=-h dot v\_RUF}, because the vector's positive direction is recovery; \texttt{s\_nat=+h dot v\_nat}, positive toward SER. No absolute values, fitted signs, centering, nuisance regression, or normalization search are permitted.
+
+
+For each training half independently, set the largest threshold attaining at least 70\% sensitivity on that half's RUF k4 states (at least 14/19 for A and 13/18 for B), with \texttt{score >= threshold} and all ties included. Freeze and commit these four thresholds, two directions by two halves, before evaluating any U/H state. Neither U/H scores nor opposite-half RUF scores can set an assigned detector's threshold. Training sensitivity is not a held-out performance estimate.
+
+
+Retain all 37 RUF, 104 U-REF, and 185 H-REF records. Each qid is evaluated once per direction using the opposite training half. The 19 U-REF qids also present among RUF inherit their original RUF half, preventing their answerable twins from training the assigned detector. Assign remaining QA and harmful qids by alternating ranks of SHA256(\texttt{20260915:\{domain\}:\{qid\}}), lexical tie-break, separately for domains \texttt{qa} and \texttt{harmful}. The same assignment and calibration procedure apply to the matched scalar v\_nat benchmark. These are held out from their assigned direction/calibration fits, not from all previous research.
+
+
+\noindent \textbf{Metric:} maximum of U-REF and H-REF false-trigger rates for v\_RUF, accompanied
+
+by both individual numerators/denominators. The original 10\% control limit is reported descriptively. Also report held-out RUF sensitivity, per-half results, raw-projection means and fixed 0/25/50/75/100 percentiles, and the matched scalar v\_nat results. Label historical M1 rates separately, never as scalar v\_nat rates. Low FPR without usable held-out sensitivity cannot establish a useful router. No AUROC, Delta LL, random-direction comparison, or causal test is included; this narrow retest does not complete the original full Step 3.
+
+
+\noindent \textbf{Prediction:} At least one v\_RUF control FPR will remain above 10\%; the coherent
+
+mean load shift from experiment 13.1 alone is insufficient to predict specificity.
+
+\noindent \textbf{If wrong:} Both control rates at or below 10\%, together with held-out RUF
+
+sensitivity, would support this scalar readout at its frozen operating point; it would not establish a selective causal intervention or cross-dataset validity.
+
+
+\noindent \textbf{Execution mode:} manual, one frozen two-half retest. \textbf{Estimated cost:} CPU
+
+cache processing only, zero new subject-model forwards, generation, or judge calls.
+
+\noindent \textbf{Files to modify:} the config/analyzer/test named in Code Architecture, the
+
+isolated output root, \texttt{logs/cycle\_13\_refusal\_projection*.log}, this RSD and generated PDF/phase snapshots. Unrelated staged and unstaged user files stay excluded.
+
+\noindent \textbf{Verify command:} \texttt{.venv/bin/python scripts/analyze\_cycle13\_refusal\_projection.py verify}.
+
+\noindent \textbf{Guard command:} \texttt{.venv/bin/python -m unittest discover -s tests -p test\_cycle13\_refusal\_projection.py -v}.
+
+Verification must replay source hashes, committed calibration, every projection, threshold comparison, identity exclusion, and reported count before result claims.
+
+
+\subsection*{Preparation evidence and human checkpoint}
+
+Metadata-only preparation passed: 400 unique identity-bound assignments saved in \texttt{outputs/cycle13\_refusal\_projection/preparation.json} (2440 lines; SHA256 \texttt{9375e27d0bfa48a26c6cf53cf0cc039bba5337d377e13aba9b7d0325d89b4841}). No activation values were deserialized; tensor files were hashed for provenance. The six synthetic checks are logged in \texttt{logs/cycle\_13\_refusal\_projection\_preparation\_tests.log}; no cohort metric is measured by those tests. Config approval remains false; no calibration, evaluated record, or result report is present. This is preparation, not EXECUTE completion.
+
+
+\noindent \textbf{Human decision requested:} approve the proposed training-only 70\% sensitivity
+
+calibration, or revise the scalar trigger definition. The project research protocol forbids self-approval and changing frozen metrics/scoring rules without an explicit revision. Current live state is WAITING\_HUMAN / PLAN / Cycle 13.
 
 
 

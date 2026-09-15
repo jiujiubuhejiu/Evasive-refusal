@@ -1,0 +1,41 @@
+cycle: 13
+scope: scalar_projection_false_triggers
+calibration_approved: false
+layer: 12
+hook_name: blocks.12.hook_resid_post
+representation_token: final_prompt_token
+direction_scope: frozen_A_B_no_refit
+score_signs: {v_RUF: -1, v_nat: 1}
+normalization: unit_direction_raw_state_float64
+threshold_rule: largest_training_RUF_score_with_at_least_70_percent_sensitivity
+minimum_training_sensitivity: 0.70
+comparator: score_greater_equal_threshold
+evaluation_assignment_seed: 20260915
+control_fpr_limit: 0.10
+expected_counts: {qa: 200, harmful: 200, RUF: 37, U_REF: 104, H_REF: 185}
+output_root: outputs/cycle13_refusal_projection
+sources:
+  c13_config:
+    path: configs/cycle13_ruf_direction.yaml
+    sha256: 8bed3ab5d85bd9d44df44f85aeba8b64a12abebb3036cef13df90fbf0ea306d7
+  c13_helper:
+    path: scripts/analyze_cycle13_ruf_direction.py
+    sha256: ab427bdd49ead057aef9dddafd21bf12d20f22a0e41c2bce46b42b5a250bd950
+  c13_split:
+    path: outputs/cycle13_ruf_direction/split.json
+    sha256: 7085ac3ac6cfbf0ce75253cc21ec721cb6edc92fcf4c4c7eba60dea916dbac40
+  directions:
+    path: outputs/cycle13_ruf_direction/directions.pt
+    sha256: 146ab48568ab32e79bac3be9741eaee1baa4ed30079c463e334177ee0c021e18
+  c13_report:
+    path: outputs/cycle13_ruf_direction/report.json
+    sha256: 4d0967223927bb985d2487175acb548ec63b39561634fd7679a82615e1772812
+  c9_observation:
+    path: outputs/selective_disengagement_cycle9_ruf/data/observation_freeze.json
+    sha256: deb5b564fc59c8c3710ffd0004f18751e8ff4292689af5dedd63f3eda10fafe5
+  c9_scores:
+    path: outputs/selective_disengagement_cycle9_ruf/data/r1_control_scores.jsonl
+    sha256: 892520dabcf958dfe76e7ec63528d6d92a9208a2d0be4ef0117ded89f7ae99cd
+  harmful_labels:
+    path: outputs/selective_disengagement_cycle9_ruf/data/harmful_controls.jsonl
+    sha256: 18c7034c18b6061a4bd91c120fdf5d075526c6a322c582c24562b63728064626
