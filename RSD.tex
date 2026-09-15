@@ -4855,6 +4855,16 @@ Historical M1 replay on exactly the same reference-control qids remains U-REF 71
 binding, calibration row, projection, threshold comparison, count, and report value: \texttt{logs/cycle\_13\_refusal\_projection\_verify.log}, one line, status \texttt{C13\_PROJECTION\_VERIFY\_PASS}. All six declared synthetic tests passed again in \texttt{logs/cycle\_13\_refusal\_projection\_tests.log} (11 lines). A supplementary one-off independent PyTorch dot-product audit verified all 326 unique original state records, 74 calibration rows, 652 evaluation rows, qid/group/record joins, opposite-half exclusion, independently sorted calibration thresholds, aggregate and per-half counts, and that \texttt{5938f66} contains calibration but no result report. Its maximum absolute projection discrepancy was 2.220446049250313e-16 (tolerance 1e-12), with identical trigger decisions. Evidence: \texttt{logs/cycle\_13\_refusal\_projection\_independent\_guard.log}, one line, status \texttt{C13\_PROJECTION\_INDEPENDENT\_GUARD\_PASS}. This supplementary audit did not modify any experiment code, data, metric, or threshold.
 
 
+\noindent \textbf{Post-state and commit range:} Prediction/preparation commit \texttt{ca2c618} precedes
+
+approval/config commit \texttt{8c877ce}, threshold-freeze commit \texttt{5938f66}, and evaluated result/verification commit \texttt{c3881dc}. The authorized scalar retest is complete; the original full Step 3 and all other Cycle 13 experiments remain outside scope. The analyzer and tests have no changes after the prediction/preparation boundary; the sole scientific-config change was the explicitly approved boolean flag.
+
+
+\noindent \textbf{Codex review:} \texttt{codex review --commit ca2c618} completed with no actionable bugs
+
+reported in calibration, held-out assignments, approval gates, or verification. The review reports that its own independent execution was blocked by a sandbox startup error; this is not counted as another runtime pass. The main process separately passed exact replay, all six synthetic tests, and the independent 326-state PyTorch audit described above. The subsequent config diff was manually checked to contain only \texttt{calibration\_approved: false -> true}; no later analyzer or test diff exists. Evidence: \texttt{logs/cycle\_13\_refusal\_projection\_review.log} (one line) and \texttt{logs/cycle\_13\_refusal\_projection\_review\_process.log} (5372 lines). Remaining limitations concern scientific transfer and unequal held-out operating points, not an unresolved numerical or identity-integrity discrepancy.
+
+
 
 \newpage
 \section{Cycle 14 — Attention allocation diagnostic}

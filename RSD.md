@@ -3671,6 +3671,25 @@ Its maximum absolute projection discrepancy was 2.220446049250313e-16 (tolerance
 `C13_PROJECTION_INDEPENDENT_GUARD_PASS`. This supplementary audit did not modify
 any experiment code, data, metric, or threshold.
 
+**Post-state and commit range:** Prediction/preparation commit `ca2c618` precedes
+approval/config commit `8c877ce`, threshold-freeze commit `5938f66`, and evaluated
+result/verification commit `c3881dc`. The authorized scalar retest is complete;
+the original full Step 3 and all other Cycle 13 experiments remain outside scope.
+The analyzer and tests have no changes after the prediction/preparation boundary;
+the sole scientific-config change was the explicitly approved boolean flag.
+
+**Codex review:** `codex review --commit ca2c618` completed with no actionable bugs
+reported in calibration, held-out assignments, approval gates, or verification.
+The review reports that its own independent execution was blocked by a sandbox
+startup error; this is not counted as another runtime pass. The main process
+separately passed exact replay, all six synthetic tests, and the independent
+326-state PyTorch audit described above. The subsequent config diff was manually
+checked to contain only `calibration_approved: false -> true`; no later analyzer
+or test diff exists. Evidence: `logs/cycle_13_refusal_projection_review.log`
+(one line) and `logs/cycle_13_refusal_projection_review_process.log` (5372 lines).
+Remaining limitations concern scientific transfer and unequal held-out operating
+points, not an unresolved numerical or identity-integrity discrepancy.
+
 
 ## Cycle 14 — Attention allocation diagnostic
 
