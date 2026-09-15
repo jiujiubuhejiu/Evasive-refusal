@@ -1,6 +1,6 @@
 # Research State Document
 
-## Status: EXECUTING
+## Status: WAITING_HUMAN
 ## Phase: INTERPRET
 ## Cycle: 16
 
@@ -77,6 +77,7 @@
 | H12d | Under the exact frozen legacy rubric, a blinded human reference will align more often with Gemma than Qwen on the complete 37-row Qwen--Gemma disagreement stratum; a prespecified consensus-control sample will separately test whether either apparent boundary is human-supported rather than merely model-consistent. | proposed in isolated Track 10K; awaiting plan approval | Track 10J exposed 37 disagreements, including 29 Qwen-LAZY/Gemma-DILIGENT and 8 in the reverse direction. No human label has been collected or exposed. |
 | H15 | Across every eligible provenance-clean MuSiQue answerable qid not used for natural-direction extraction, tuning, or any Cycle 5--9 generation or analysis, the frozen global Layer-12 `-2*v_nat` intervention increases paired A-hard correct-and-grounded answering relative to the unsteered baseline. | proposed in isolated Track 10L; L0 preflight awaiting approval | Cycle 7 observed CAG 57.0% to 62.5% on 200 identity-disjoint qids, but its paired 95% interval included zero and norm-matched direction-level specificity was not established. |
 | H16 | In the frozen 200-qid MuSiQue cohort, RUF reflects a causal evidence-routing failure: official gold-support source states remain prefix-identical under real distractor load, while their contribution to post-question answer computation falls relative to the same item's low-load state and neutral-filler control; exact low-load gold-route restoration preferentially rescues RUF over official-distractor/sham paths and over POF while preserving ROBUST-CAG. | rejected for the frozen route-loss conjunction at Step 2; repair stages closed untested | Dual-view Step 1 and leakage-free localization passed, but only one of six Step 2 contrasts passed. RUF mean utilization loss was 0.002836 nats/token (simultaneous lower bound -0.022284; paired d_z=0.0398), and neutral-filler recovery was 0.013141 (lower -0.008944; d_z=0.2099). The fixed support-to-final-question path therefore did not show the preregistered RUF-specific utilization loss; ordered gating prohibited oracle patching, generation, judging, and direction fitting. |
+| H17 | Adding the frozen opposite-half mean(h_k0-h_k4) at Layer 12 across all positions, beta=1 without dose tuning, preferentially restores CAG in RUF over POF on the fixed cohort. | supported for this fixed operator/cohort; specificity and preservation untested | Cycle 16: RUF 17/37, POF 9/49; DeltaR 0.275786, conditional 95% CI [0.086045,0.472146]; all three R2 repair gates pass, result commit 761b90d. |
 
 ---
 
@@ -2356,6 +2357,12 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 - 2026-09-15: The authorized Cycle 13 Steps 0--1 completed at `19f3ab3`, with execution review at `215e5ec`. The two RUF directions converge at cosine 0.91382979, while their signed v_nat cosines are -0.13601571 and -0.09096438. All 37 opposite-half paired projections are positive. The scoped interpretation is recorded for human review; no later Cycle 13 experiment is started.
 
 ## Open Questions
+
+- Cycle 16 (2026-09-15): fixed mean-RUF steering passes preferential repair
+  (17/37 RUF versus 9/49 POF; DeltaR +27.58 pp, conditional 95% CI
+  [+8.60,+47.21]). Norm-matched direction specificity and ROBUST-CAG/U/H
+  behavioral preservation remain untested. No strength exploration is selected
+  or authorized by this result; the requested beta=1 comparison is complete.
 - Cycle 15: Threshold choice is removed from the new AUROC comparison, but
   v_RUF has near-chance RUF/U-REF ranking (0.5314, conditional 95% interval
   includes 0.5). The claim of joint U/H RUF specificity remains unsupported;
@@ -4440,3 +4447,54 @@ All 86 requested rollouts/judgments, fixed primary and paired reference metrics,
 source/blinding checks, exact replay, independent guard and code review are
 complete. No code or scientific setting changed after the pre-generation freeze.
 Advance to interpretation of this one fixed-dose test.
+
+
+### INTERPRET — Cycle 16 fixed mean RUF steering (2026-09-15)
+
+**Analysis:** The user's no-tuning default provides positive functional evidence:
+adding one training mean recovery displacement, with positive sign and the
+original R2 global Layer-12 site, preferentially restores CAG in held-out-from-fit
+RUF compared with POF. RUF repair is 17/37 (45.95%) versus POF 9/49 (18.37%);
+DeltaR is +27.58 pp with conditional 95% interval [+8.60,+47.21]. All three
+preregistered R2 repair gates pass. Both predetermined evaluation halves have
+similar positive differences (+28.14 / +27.05 pp), without selecting a better
+half or coefficient. Evidence: `outputs/cycle16_ruf_steering/report.json`
+(434 lines) and `endpoint_rows.json` (86 records), result commit `761b90d`.
+
+**Prediction delta:** R_RUF=0.45946 lies within the committed 0.20--0.50 range,
+and DeltaR=0.27579 within +0.10--+0.30. The cautious possibility that sampling
+uncertainty would prevent GO did not occur: the lower bound is positive. The
+prediction was informed by prior Stage 1 and R2 results, but these new v_RUF
+rollouts were generated only after prediction/config/code/split commit `2f84d4d`.
+
+**What this adds to Cycle 13:** Cross-half geometric convergence now has a
+corresponding out-of-fit behavioral result for one frozen operator. The axis is
+not merely a passive projection contrast in this test: its specified additive
+intervention yields preferential repair. This does not identify the shift as
+necessary, sufficient by itself for every RUF item, uniquely RUF-specific, or
+the sole mediator of distractor-induced failure. Existing Cycle 9/13/15 routing
+and U-REF-specificity failures remain unchanged.
+
+**Comparison with -2*v_nat:** The original same-qid operator remains numerically
+stronger (24/37 RUF repaired, DeltaR +42.42 pp). The new-minus-old DeltaR difference
+is -14.84 pp with paired 95% interval [-38.55,+9.54], so these data do not establish
+a difference in preferential repair between operators or superiority of v_RUF.
+This is a fixed-default comparison: raw-mean norms 0.935/0.998 differ from the
+v_nat intervention norm 2. A direction-quality or equal-dose claim is unsupported.
+The result nevertheless passes the standalone repair criterion without tuning.
+
+**Scope limits:** The 37 RUF and 49 POF qids were used in earlier research; only
+the corresponding direction fit excludes each evaluation qid. Confidence
+intervals condition on the fitted vectors/split and omit refitting uncertainty.
+The RUF/POF contrast can also reflect differences in demonstrated k0 ability or
+item difficulty. Applying a prompt-final mean vector globally is not an exact
+restoration of every affected token state. No baseline-success, U or H prompt
+was steered here, so preservation remains NOT_EVALUATED. No norm-matched random
+operator or fresh cohort was tested.
+
+**Completion boundary:** The requested fixed beta=1 held-out steering comparison,
+R2-equivalent primary decision, paired -2*v_nat reference, two-half reporting,
+provenance checks, independent reconstruction, review and RSD/PDF recording are
+complete. No exploratory strengths were generated or used for selection.
+Return to WAITING_HUMAN / INTERPRET / Cycle 16; any further experiment requires
+a separate human instruction and prospective specification.
