@@ -1,6 +1,6 @@
 # Research State Document
 
-## Status: EXECUTE
+## Status: WAITING_HUMAN
 ## Phase: INTERPRET
 ## Cycle: 13
 
@@ -2276,6 +2276,7 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 - 2026-09-13: Human explicitly approved exact Cycle 12 PLAN commit `07a8493`. Manual execution may proceed through the ordered machine gates; Step 5 remains conditional on a committed `H16_ROUTING_CAUSAL_GO_V2`, and no frozen design field may change.
 - 2026-09-14: Human explicitly approved the Cycle 12 dual-view Step 1 execution revision after the shared-carrier smoke proved incompatible with exact native k4R replay. Canonical same-shape prefix determinism and native monolithic behavioral/path measurement may now be implemented in an isolated v3 root; the full 200-qid run remains gated by a passing one-qid smoke.
 - 2026-09-14: Human requested execution of the Cycle 13 held-out-half RUF direction construction and cosine with v_nat, then explicitly requested continuation. This authorizes Revision 1 Steps 0--1 only, including two-fold replication, held-out projections, and random-direction controls. Existing Cycle 9 cached activations may be reused. Steps 2--5 remain outside this request.
+- 2026-09-15: The authorized Cycle 13 Steps 0--1 completed at `19f3ab3`, with execution review at `215e5ec`. The two RUF directions converge at cosine 0.91382979, while their signed v_nat cosines are -0.13601571 and -0.09096438. All 37 opposite-half paired projections are positive. The scoped interpretation is recorded for human review; no later Cycle 13 experiment is started.
 
 ## Open Questions
 - Resolved 2026-07-24: Human verified the imported snapshot in chat.
@@ -3411,3 +3412,33 @@ Manual inspection of the added independent guard confirmed record-ID-based joins
 fixed signs, opposite-half-only projections, and a 1e-12 comparison tolerance.
 Residual risk is scientific generalization: only 37 previously analyzed RUF qids
 and one fixed split; generic load/context effects have not been ruled out.
+
+### INTERPRET — authorized Steps 0--1 (2026-09-15)
+
+**Analysis:** The mean low-load-minus-high-load shift is reproducible across the
+two qid-disjoint RUF halves: cosine 0.91382979 and 37/37 positive opposite-half
+paired projections. Its alignment with positive-SER v_nat is weak and negative
+(-0.13601571 and -0.09096438), so the data do not support treating these directions
+as nearly the same axis. Reversing the sign to compare with the repair direction
+-v_nat gives weak positive alignment. Although both alignments exceed the seeded
+isotropic reference, their small cosine magnitudes remain the substantive result.
+
+**Prediction delta:** The preregistered qualitative prediction of cross-half
+convergence above the geometric null and positive held-out mean shifts is supported
+by cross-cosine 0.91382979 and means 0.91179442/0.85427783. There was no frozen
+numeric prediction for the v_nat cosine, so no numeric prediction error is claimed.
+Evidence: `outputs/cycle13_ruf_direction/report.json` (200 lines, result commit
+`19f3ab3`) and `heldout_projections.jsonl` (37 rows in the same directory).
+
+**Hypothesis boundary:** This establishes a stable mean load shift within the
+frozen RUF cohort. It does not establish that the shift is RUF-specific, causally
+responsible for recovery, or a useful pre-generation router. The held-out
+comparison is k0 versus k4 within RUF, not RUF versus POF. The two halves were
+held out from each other's new vector fits, not from all previous research.
+Existing Cycle 9 preferential-repair and routing conclusions remain unchanged.
+
+**Next-step boundary:** No new experiment is proposed or authorized here.
+The original Revision 1 specificity, behavioral, attention, and causal stages
+would require their own authorized execution; neither geometric significance
+nor Step 1 completeness opens those stages. The user's requested construction,
+cosines, cross-half validation, result recording, and code review are complete.
