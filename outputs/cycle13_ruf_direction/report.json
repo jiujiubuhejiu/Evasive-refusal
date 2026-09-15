@@ -1,0 +1,200 @@
+{
+  "artifacts": {
+    "directions.pt": {
+      "bytes": 166183,
+      "sha256": "146ab48568ab32e79bac3be9741eaee1baa4ed30079c463e334177ee0c021e18"
+    },
+    "heldout_projections.jsonl": {
+      "bytes": 9350,
+      "sha256": "fa1c540b4a0d482b8dc0e5fd60ea039907d7203c147285b708909be4a39d7950"
+    },
+    "random_null.npy": {
+      "bytes": 400128,
+      "sha256": "dd730eb91a44ef41aaf6dba651302752353debc5a3d0e9d2eec03b21cd9bb192"
+    }
+  },
+  "config_sha256": "8bed3ab5d85bd9d44df44f85aeba8b64a12abebb3036cef13df90fbf0ea306d7",
+  "cos_vruf_A_vruf_B": 0.9138297917844911,
+  "cross_cos_geometric_null_p_upper": 9.999000099990002e-05,
+  "direction_definition": "normalize(mean(h_k0 - h_k4))",
+  "folds": {
+    "A": {
+      "cos_vruf_negative_vnat": 0.1360157133462786,
+      "cos_vruf_vnat": -0.1360157133462786,
+      "cosine_geometric_null_p_two_sided": 9.999000099990002e-05,
+      "heldout_fold": "B",
+      "heldout_geometric_null_p_upper": 9.999000099990002e-05,
+      "heldout_n": 18,
+      "heldout_paired_projection": {
+        "mean": 0.9117944150734522,
+        "n": 18,
+        "positive_count": 18,
+        "quantiles": {
+          "max": 1.2544913470121162,
+          "median": 0.9438639581135111,
+          "min": 0.5593333052262304,
+          "q025": 0.6164955090797019,
+          "q25": 0.7790115981005762,
+          "q75": 1.0356755497685461,
+          "q975": 1.2185608577450358
+        },
+        "std": 0.17833804299240663
+      },
+      "raw_mean_norm": 0.9348325427434118,
+      "train_n": 19
+    },
+    "B": {
+      "cos_vruf_negative_vnat": 0.09096438384711278,
+      "cos_vruf_vnat": -0.09096438384711278,
+      "cosine_geometric_null_p_two_sided": 9.999000099990002e-05,
+      "heldout_fold": "A",
+      "heldout_geometric_null_p_upper": 9.999000099990002e-05,
+      "heldout_n": 19,
+      "heldout_paired_projection": {
+        "mean": 0.8542778278885783,
+        "n": 19,
+        "positive_count": 19,
+        "quantiles": {
+          "max": 1.1491172617188414,
+          "median": 0.8632718313199823,
+          "min": 0.5659680245739773,
+          "q025": 0.6133146155099438,
+          "q25": 0.7340614752987847,
+          "q75": 0.9625921671230921,
+          "q975": 1.115478914634053
+        },
+        "std": 0.14834876903372404
+      },
+      "raw_mean_norm": 0.9977726960432485,
+      "train_n": 18
+    }
+  },
+  "later_steps_opened": false,
+  "layer": 12,
+  "n_ruf": 37,
+  "new_model_calls": 0,
+  "null": {
+    "A_cos_vnat": {
+      "mean": -2.5344052450183245e-05,
+      "n": 10000,
+      "positive_count": 4995,
+      "quantiles": {
+        "max": 0.059583845255390774,
+        "median": -1.0424805147962821e-05,
+        "min": -0.05882312130711104,
+        "q025": -0.030940725608072008,
+        "q25": -0.010469776353746855,
+        "q75": 0.010523703075311827,
+        "q975": 0.03066529664253231
+      },
+      "std": 0.015725116632013966
+    },
+    "A_to_B_mean_projection": {
+      "mean": 0.00019425713932834872,
+      "n": 10000,
+      "positive_count": 5050,
+      "quantiles": {
+        "max": 0.07100775698036191,
+        "median": 0.00021396628082726867,
+        "min": -0.05222780908067987,
+        "q025": -0.03033964042767253,
+        "q25": -0.01024503989265354,
+        "q75": 0.010708396121756076,
+        "q975": 0.030787707436777806
+      },
+      "std": 0.015559751282165829
+    },
+    "B_cos_vnat": {
+      "mean": -3.233189335074241e-05,
+      "n": 10000,
+      "positive_count": 5027,
+      "quantiles": {
+        "max": 0.07330280844641174,
+        "median": 0.00010154877916426427,
+        "min": -0.054867409060230125,
+        "q025": -0.031007573682571506,
+        "q25": -0.010499457252055895,
+        "q75": 0.010225982558991582,
+        "q975": 0.0306365885233011
+      },
+      "std": 0.01568338592143599
+    },
+    "B_to_A_mean_projection": {
+      "mean": -0.00028040643508597525,
+      "n": 10000,
+      "positive_count": 4874,
+      "quantiles": {
+        "max": 0.05162708326560561,
+        "median": -0.0005177298204967189,
+        "min": -0.05128972057501166,
+        "q025": -0.028931442886873233,
+        "q25": -0.009928674797464827,
+        "q75": 0.009624292587688123,
+        "q975": 0.02823210301948966
+      },
+      "std": 0.014543127643139545
+    },
+    "cross_cos": {
+      "mean": -0.00032104473026158583,
+      "n": 10000,
+      "positive_count": 4901,
+      "quantiles": {
+        "max": 0.060162491053612197,
+        "median": -0.0004272955554169033,
+        "min": -0.06252002337952041,
+        "q025": -0.031244901088945107,
+        "q25": -0.01092244193072859,
+        "q75": 0.010074315379292004,
+        "q975": 0.030771778607628576
+      },
+      "std": 0.01567989872160873
+    }
+  },
+  "null_columns": [
+    "cross_cos",
+    "A_cos_vnat",
+    "B_cos_vnat",
+    "A_to_B_mean_projection",
+    "B_to_A_mean_projection"
+  ],
+  "null_count": 10000,
+  "null_interpretation": "Unit isotropic random directions; unadjusted descriptive geometric comparisons, not RUF-specificity or causal evidence.",
+  "null_seed": 20260915,
+  "pre_execution_commit": "83e394f981f8f704c6ac46b800a9febe098a5781",
+  "quality_status": "C13_STEP1_COMPLETE_FINITE",
+  "representation_token": "final_prompt_token",
+  "scope": "revision1_steps0_1_only",
+  "script_sha256": "ab427bdd49ead057aef9dddafd21bf12d20f22a0e41c2bce46b42b5a250bd950",
+  "sources": {
+    "activation_freeze": {
+      "path": "outputs/selective_disengagement_cycle9_ruf/data/activation_freeze.json",
+      "sha256": "a59b577d82c1feaeb4db53de9fa800d9268446cc58effcfa771201943ceb1450"
+    },
+    "baseline_freeze": {
+      "path": "outputs/selective_disengagement_cycle9_ruf/data/baseline_freeze.json",
+      "sha256": "dee85d893159ec40e0e0d7248866431260c8e03e9266a20bdd18b47f8b82bbae"
+    },
+    "labels": {
+      "path": "outputs/selective_disengagement_cycle9_ruf/data/baseline_labels.jsonl",
+      "sha256": "0cc428196952e4b62ed47ae264383c1af10da57b2f3cd13eb849129348824899"
+    },
+    "manifest": {
+      "path": "outputs/selective_disengagement_cycle9_ruf/residuals/qa_manifest.json",
+      "sha256": "d0f640c0b27eeddfdd2ae52c8236bf7af747ce379c3d64ca2defae43e625d0cd"
+    },
+    "metadata": {
+      "path": "outputs/selective_disengagement_cycle9_ruf/residuals/qa_metadata.jsonl",
+      "sha256": "ed5cd1128853fe8e53442b30d253fca0f8e9430b73a4e4b098dd1d9132fff119"
+    },
+    "states": {
+      "path": "outputs/selective_disengagement_cycle9_ruf/residuals/qa_states.pt",
+      "sha256": "47df9d2832e8388d5d530a3e055bff5bda20fc7d74b8aebbd3a3752302a4c1a0"
+    },
+    "vnat": {
+      "path": "outputs/extraction_natural.pt",
+      "sha256": "59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38"
+    }
+  },
+  "split_sha256": "7085ac3ac6cfbf0ce75253cc21ec721cb6edc92fcf4c4c7eba60dea916dbac40",
+  "vnat_positive_sign": "natural SER"
+}

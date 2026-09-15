@@ -88,6 +88,10 @@ provides CPU-only split freezing, commit-gated paired-difference direction fitti
 cross-half validation, random-null computation, and exact artifact replay under
 `outputs/cycle13_ruf_direction/`, using existing NumPy/PyTorch/PyYAML dependencies.
 
+`scripts/guard_cycle13_ruf_direction.py` independently reconstructs the two vectors
+using the 74 original per-record prompt states joined through frozen label record
+IDs, then checks the signed cosines and every held-out projection with PyTorch.
+
 **Core modules**
 - lazymode/data.py: MuSiQue loading, context formatting, prompt rendering, and contrastive-pair construction.
 - lazymode/model.py: subject-model loading and TransformerLens integration.
@@ -3352,3 +3356,43 @@ in RSD is preserved in the execution snapshot. Unrelated staged/unstaged user
 changes are excluded from Cycle 13 commits. The cached QA tensor has 600 x 4096
 prompt states; its hash and metadata are bound to the original Cycle 9 freeze.
 No vector construction or cosine measurement has run at this checkpoint.
+
+**Experiment 13.1 — fixed two-half RUF direction convergence:** Executed from
+prediction/config/code/split commit `83e394f981f8f704c6ac46b800a9febe098a5781`.
+The split SHA256 is `7085ac3ac6cfbf0ce75253cc21ec721cb6edc92fcf4c4c7eba60dea916dbac40`.
+The 200-line `outputs/cycle13_ruf_direction/report.json` records
+`C13_STEP1_COMPLETE_FINITE`, zero new model calls, and the following results:
+
+| Training half | Train n | Held-out n | cos(v_RUF, v_nat) | Held-out mean (h_k0-h_k4) projection | Positive held-out pairs |
+|---|---:|---:|---:|---:|---:|
+| A | 19 | 18 | -0.1360157133462786 | 0.9117944150734522 | 18/18 |
+| B | 18 | 19 | -0.09096438384711278 | 0.8542778278885783 | 19/19 |
+
+The primary cross-half cosine is **0.9138297917844911**. Raw mean-vector norms are
+0.9348325427434118 (A) and 0.9977726960432485 (B). The signed cosines to the repair
+reference `-v_nat` are +0.1360157133462786 and +0.09096438384711278; no sign was fitted.
+
+The 10,000-pair isotropic random reference has cross-half cosine central 95%
+interval [-0.031244901088945107, 0.030771778607628576]. Its v_nat cosine central
+95% intervals are [-0.030940725608072008, 0.03066529664253231] for A and
+[-0.031007573682571506, 0.0306365885233011] for B. All five prespecified geometric
+tail comparisons have the plus-one floor 1/10001 (0.00009999000099990002). These
+random-reference intervals are not confidence intervals for the fitted vectors;
+the tail values do not establish behavioral specificity or causal equivalence.
+
+**Saved artifacts:** `outputs/cycle13_ruf_direction/directions.pt` (166,183 bytes,
+SHA256 `146ab48568ab32e79bac3be9741eaee1baa4ed30079c463e334177ee0c021e18`)
+contains `v_RUF_A`, `v_RUF_B`, their raw mean vectors, `v_nat_unit`, and the split
+hash. `heldout_projections.jsonl` (37 lines, 9,350 bytes) contains every opposite-half
+paired projection. `random_null.npy` (400,128 bytes, 10,000 x 5 float64 values)
+contains the seeded reference draws' cosine/projection values; column names and
+all artifact hashes are in the report.
+
+**Verification:** The committed analyzer's `verify` command exactly replayed
+every report value, saved vector, held-out row, and random-reference value; the
+one-line evidence is `logs/cycle_13_ruf_direction_verify.log`.
+The independently implemented `scripts/guard_cycle13_ruf_direction.py` checked
+all 74 source-record hashes and all 37 held-out rows, reconstructing the vectors
+with maximum absolute discrepancy 1.1102230246251565e-16; its one-line evidence is
+`logs/cycle_13_ruf_direction_independent_guard.log`, status
+`C13_INDEPENDENT_RECORD_GUARD_PASS`.
