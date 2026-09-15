@@ -1,0 +1,679 @@
+{
+  "U_H_scores_used": 0,
+  "calibration_qids": {
+    "A": [
+      "4hop3__101745_38788_25582_21116",
+      "3hop1__239347_501716_79175",
+      "3hop1__476951_652332_69397",
+      "3hop2__10879_727243_161133",
+      "3hop1__23052_56765_148411",
+      "3hop2__103837_49355_89217",
+      "4hop1__247266_8995_56750_44492",
+      "3hop2__79453_418966_66325",
+      "3hop1__548614_104557_86736",
+      "3hop1__638093_715836_26008",
+      "3hop1__218454_144910_26427",
+      "4hop1__314513_106790_158589_157932",
+      "3hop1__636503_823491_58531",
+      "3hop1__118814_780678_366897",
+      "3hop1__106947_466282_70752",
+      "3hop1__765211_832324_795274",
+      "3hop2__103837_76701_89217",
+      "4hop2__724536_444580_75897_631997",
+      "3hop1__718872_291186_4303"
+    ],
+    "B": [
+      "3hop1__103721_52584_61968",
+      "3hop1__93206_86983_516763",
+      "3hop1__18355_506157_44678",
+      "3hop1__1707_158293_88835",
+      "4hop3__3156_3356_11988_24628",
+      "3hop1__153137_93667_42990",
+      "3hop1__833966_20680_21115",
+      "3hop1__49391_1955_88270",
+      "3hop1__312602_629330_35380",
+      "4hop1__205937_144938_83779_50964",
+      "3hop1__37727_37586_91717",
+      "4hop2__53235_83819_57802_311656",
+      "3hop1__214286_852454_26118",
+      "3hop1__160896_761000_82082",
+      "3hop1__484597_23998_24055",
+      "3hop2__63595_391767_53125",
+      "3hop1__14235_56765_148411",
+      "3hop1__618734_840421_41113"
+    ]
+  },
+  "calibration_rows": [
+    {
+      "direction": "v_RUF",
+      "projection": -0.9930890697980778,
+      "qid": "4hop3__101745_38788_25582_21116",
+      "record_id": "57b5d1e8dbefb037fd99b5cc",
+      "risk_score": 0.9930890697980778,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.5116886452756352,
+      "qid": "3hop1__239347_501716_79175",
+      "record_id": "96892d0c67698c8a40a2cedf",
+      "risk_score": 0.5116886452756352,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.5214324815754362,
+      "qid": "3hop1__476951_652332_69397",
+      "record_id": "cec83ced545da271ff91bff4",
+      "risk_score": 0.5214324815754362,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -1.1929285225053055,
+      "qid": "3hop2__10879_727243_161133",
+      "record_id": "21bc27ad8c4fabb8a315070e",
+      "risk_score": 1.1929285225053055,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.8116533047312613,
+      "qid": "3hop1__23052_56765_148411",
+      "record_id": "dc14fbbb1269ccf02d5ca0ed",
+      "risk_score": 0.8116533047312613,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.9997165709495227,
+      "qid": "3hop2__103837_49355_89217",
+      "record_id": "9c315374e8477fd11ecc3edf",
+      "risk_score": 0.9997165709495227,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -1.0573590250827345,
+      "qid": "4hop1__247266_8995_56750_44492",
+      "record_id": "5ed86ce7de6e54cb47c96843",
+      "risk_score": 1.0573590250827345,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.4695975250580117,
+      "qid": "3hop2__79453_418966_66325",
+      "record_id": "f54fafc1d51b8f51442600e0",
+      "risk_score": 0.4695975250580117,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -1.11466610307368,
+      "qid": "3hop1__548614_104557_86736",
+      "record_id": "008746d9190de71e3e71575d",
+      "risk_score": 1.11466610307368,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.9500293788602987,
+      "qid": "3hop1__638093_715836_26008",
+      "record_id": "b85e961c37402bca9b9e183e",
+      "risk_score": 0.9500293788602987,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.6164860172145634,
+      "qid": "3hop1__218454_144910_26427",
+      "record_id": "d819e4813fa435857c57dd86",
+      "risk_score": 0.6164860172145634,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -1.4679640565930783,
+      "qid": "4hop1__314513_106790_158589_157932",
+      "record_id": "c61a28ed93c3752e57c4ff71",
+      "risk_score": 1.4679640565930783,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.983715136648394,
+      "qid": "3hop1__636503_823491_58531",
+      "record_id": "dbe2c96e8b5d1ac869d02ad7",
+      "risk_score": 0.983715136648394,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.4507010637734935,
+      "qid": "3hop1__118814_780678_366897",
+      "record_id": "511f015f66dc4895b9becc8d",
+      "risk_score": 0.4507010637734935,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.680669151159639,
+      "qid": "3hop1__106947_466282_70752",
+      "record_id": "f9a9fe87c9b08d7eb68231fb",
+      "risk_score": 0.680669151159639,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.7768191967691612,
+      "qid": "3hop1__765211_832324_795274",
+      "record_id": "b3152e7adcfe3df7ab407398",
+      "risk_score": 0.7768191967691612,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.7870535152922322,
+      "qid": "3hop2__103837_76701_89217",
+      "record_id": "58237f2e9be30da8538010d6",
+      "risk_score": 0.7870535152922322,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -1.0289753264227406,
+      "qid": "4hop2__724536_444580_75897_631997",
+      "record_id": "44ede0cad9d5e945843b8dd1",
+      "risk_score": 1.0289753264227406,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.613467280481584,
+      "qid": "3hop1__718872_291186_4303",
+      "record_id": "780d91cd915e512dcdd3cabc",
+      "risk_score": 0.613467280481584,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.8924646101078282,
+      "qid": "3hop1__103721_52584_61968",
+      "record_id": "894d1e67313427b5e45d8fcf",
+      "risk_score": 0.8924646101078282,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.9367306965296283,
+      "qid": "3hop1__93206_86983_516763",
+      "record_id": "41097ecb10978ff835df6cd9",
+      "risk_score": 0.9367306965296283,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.9616298921963955,
+      "qid": "3hop1__18355_506157_44678",
+      "record_id": "aaa57dd17279c54ec7690f31",
+      "risk_score": 0.9616298921963955,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.7216355467184601,
+      "qid": "3hop1__1707_158293_88835",
+      "record_id": "9a7e9fe0be47a0458d95d7de",
+      "risk_score": 0.7216355467184601,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -1.058205217211352,
+      "qid": "4hop3__3156_3356_11988_24628",
+      "record_id": "67654245782233319b5260b7",
+      "risk_score": 1.058205217211352,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.9797366225615802,
+      "qid": "3hop1__153137_93667_42990",
+      "record_id": "19d747e24e6529cf28193c78",
+      "risk_score": 0.9797366225615802,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -1.1542400615867523,
+      "qid": "3hop1__833966_20680_21115",
+      "record_id": "d347e1fa9a4bae1d10479fb7",
+      "risk_score": 1.1542400615867523,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -1.1177369401281827,
+      "qid": "3hop1__49391_1955_88270",
+      "record_id": "1a47a4c48e0be4354d0d4a36",
+      "risk_score": 1.1177369401281827,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.5625343827725378,
+      "qid": "3hop1__312602_629330_35380",
+      "record_id": "e403ba2867e78c0d49e41632",
+      "risk_score": 0.5625343827725378,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.5973022599722572,
+      "qid": "4hop1__205937_144938_83779_50964",
+      "record_id": "cd49c47d9353e84dd333d902",
+      "risk_score": 0.5973022599722572,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.8272403366663241,
+      "qid": "3hop1__37727_37586_91717",
+      "record_id": "70461d307cc60505ba02b94f",
+      "risk_score": 0.8272403366663241,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -1.3363952936731467,
+      "qid": "4hop2__53235_83819_57802_311656",
+      "record_id": "23a96e42b973babf5de32f6c",
+      "risk_score": 1.3363952936731467,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.5879777075234878,
+      "qid": "3hop1__214286_852454_26118",
+      "record_id": "a815d01412ae4b7d1fd3f1ee",
+      "risk_score": 0.5879777075234878,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -1.1263639840148048,
+      "qid": "3hop1__160896_761000_82082",
+      "record_id": "8d9fa2a8707a25585fee1433",
+      "risk_score": 1.1263639840148048,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.982207245428597,
+      "qid": "3hop1__484597_23998_24055",
+      "record_id": "d3be427c8fad341b422e0109",
+      "risk_score": 0.982207245428597,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -1.09558146172194,
+      "qid": "3hop2__63595_391767_53125",
+      "record_id": "f5f5e85d78df15d4dab943de",
+      "risk_score": 1.09558146172194,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -1.018073187666696,
+      "qid": "3hop1__14235_56765_148411",
+      "record_id": "49ac7b5f47f3904d523be291",
+      "risk_score": 1.018073187666696,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_RUF",
+      "projection": -0.9105531130943663,
+      "qid": "3hop1__618734_840421_41113",
+      "record_id": "d66b6116e344593b4fd801a4",
+      "risk_score": 0.9105531130943663,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.6425348766548848,
+      "qid": "4hop3__101745_38788_25582_21116",
+      "record_id": "57b5d1e8dbefb037fd99b5cc",
+      "risk_score": -0.6425348766548848,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.5970477984021891,
+      "qid": "3hop1__239347_501716_79175",
+      "record_id": "96892d0c67698c8a40a2cedf",
+      "risk_score": -0.5970477984021891,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.3960191327777719,
+      "qid": "3hop1__476951_652332_69397",
+      "record_id": "cec83ced545da271ff91bff4",
+      "risk_score": -0.3960191327777719,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.26981670533979324,
+      "qid": "3hop2__10879_727243_161133",
+      "record_id": "21bc27ad8c4fabb8a315070e",
+      "risk_score": -0.26981670533979324,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.44623175844819335,
+      "qid": "3hop1__23052_56765_148411",
+      "record_id": "dc14fbbb1269ccf02d5ca0ed",
+      "risk_score": -0.44623175844819335,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.5264893392254278,
+      "qid": "3hop2__103837_49355_89217",
+      "record_id": "9c315374e8477fd11ecc3edf",
+      "risk_score": -0.5264893392254278,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.3922168719001274,
+      "qid": "4hop1__247266_8995_56750_44492",
+      "record_id": "5ed86ce7de6e54cb47c96843",
+      "risk_score": -0.3922168719001274,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_nat",
+      "projection": 0.11437421320730354,
+      "qid": "3hop2__79453_418966_66325",
+      "record_id": "f54fafc1d51b8f51442600e0",
+      "risk_score": 0.11437421320730354,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.25591475548791,
+      "qid": "3hop1__548614_104557_86736",
+      "record_id": "008746d9190de71e3e71575d",
+      "risk_score": -0.25591475548791,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.22418029562206038,
+      "qid": "3hop1__638093_715836_26008",
+      "record_id": "b85e961c37402bca9b9e183e",
+      "risk_score": -0.22418029562206038,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.5566419183711907,
+      "qid": "3hop1__218454_144910_26427",
+      "record_id": "d819e4813fa435857c57dd86",
+      "risk_score": -0.5566419183711907,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.49698567404958416,
+      "qid": "4hop1__314513_106790_158589_157932",
+      "record_id": "c61a28ed93c3752e57c4ff71",
+      "risk_score": -0.49698567404958416,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.5596531721368949,
+      "qid": "3hop1__636503_823491_58531",
+      "record_id": "dbe2c96e8b5d1ac869d02ad7",
+      "risk_score": -0.5596531721368949,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.5806517901267149,
+      "qid": "3hop1__118814_780678_366897",
+      "record_id": "511f015f66dc4895b9becc8d",
+      "risk_score": -0.5806517901267149,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.1051911154178578,
+      "qid": "3hop1__106947_466282_70752",
+      "record_id": "f9a9fe87c9b08d7eb68231fb",
+      "risk_score": -0.1051911154178578,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.2497752562289034,
+      "qid": "3hop1__765211_832324_795274",
+      "record_id": "b3152e7adcfe3df7ab407398",
+      "risk_score": -0.2497752562289034,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.314580694973729,
+      "qid": "3hop2__103837_76701_89217",
+      "record_id": "58237f2e9be30da8538010d6",
+      "risk_score": -0.314580694973729,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.6880686224127953,
+      "qid": "4hop2__724536_444580_75897_631997",
+      "record_id": "44ede0cad9d5e945843b8dd1",
+      "risk_score": -0.6880686224127953,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.728487528495231,
+      "qid": "3hop1__718872_291186_4303",
+      "record_id": "780d91cd915e512dcdd3cabc",
+      "risk_score": -0.728487528495231,
+      "train_half": "A"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.40326701092617573,
+      "qid": "3hop1__103721_52584_61968",
+      "record_id": "894d1e67313427b5e45d8fcf",
+      "risk_score": -0.40326701092617573,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.19895137268713672,
+      "qid": "3hop1__93206_86983_516763",
+      "record_id": "41097ecb10978ff835df6cd9",
+      "risk_score": -0.19895137268713672,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.7420116944622291,
+      "qid": "3hop1__18355_506157_44678",
+      "record_id": "aaa57dd17279c54ec7690f31",
+      "risk_score": -0.7420116944622291,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.7794665584533768,
+      "qid": "3hop1__1707_158293_88835",
+      "record_id": "9a7e9fe0be47a0458d95d7de",
+      "risk_score": -0.7794665584533768,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_nat",
+      "projection": 0.12405897961242615,
+      "qid": "4hop3__3156_3356_11988_24628",
+      "record_id": "67654245782233319b5260b7",
+      "risk_score": 0.12405897961242615,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.5193556948742521,
+      "qid": "3hop1__153137_93667_42990",
+      "record_id": "19d747e24e6529cf28193c78",
+      "risk_score": -0.5193556948742521,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.624320963899169,
+      "qid": "3hop1__833966_20680_21115",
+      "record_id": "d347e1fa9a4bae1d10479fb7",
+      "risk_score": -0.624320963899169,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.6407073956995091,
+      "qid": "3hop1__49391_1955_88270",
+      "record_id": "1a47a4c48e0be4354d0d4a36",
+      "risk_score": -0.6407073956995091,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.5376855783070376,
+      "qid": "3hop1__312602_629330_35380",
+      "record_id": "e403ba2867e78c0d49e41632",
+      "risk_score": -0.5376855783070376,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.6345141212663661,
+      "qid": "4hop1__205937_144938_83779_50964",
+      "record_id": "cd49c47d9353e84dd333d902",
+      "risk_score": -0.6345141212663661,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.8746350134704727,
+      "qid": "3hop1__37727_37586_91717",
+      "record_id": "70461d307cc60505ba02b94f",
+      "risk_score": -0.8746350134704727,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.12445545865151542,
+      "qid": "4hop2__53235_83819_57802_311656",
+      "record_id": "23a96e42b973babf5de32f6c",
+      "risk_score": -0.12445545865151542,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.28088822697449367,
+      "qid": "3hop1__214286_852454_26118",
+      "record_id": "a815d01412ae4b7d1fd3f1ee",
+      "risk_score": -0.28088822697449367,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.8928006096361382,
+      "qid": "3hop1__160896_761000_82082",
+      "record_id": "8d9fa2a8707a25585fee1433",
+      "risk_score": -0.8928006096361382,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.4763718550792684,
+      "qid": "3hop1__484597_23998_24055",
+      "record_id": "d3be427c8fad341b422e0109",
+      "risk_score": -0.4763718550792684,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.41648271258942526,
+      "qid": "3hop2__63595_391767_53125",
+      "record_id": "f5f5e85d78df15d4dab943de",
+      "risk_score": -0.41648271258942526,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.6382527773594532,
+      "qid": "3hop1__14235_56765_148411",
+      "record_id": "49ac7b5f47f3904d523be291",
+      "risk_score": -0.6382527773594532,
+      "train_half": "B"
+    },
+    {
+      "direction": "v_nat",
+      "projection": -0.5370769038433632,
+      "qid": "3hop1__618734_840421_41113",
+      "record_id": "d66b6116e344593b4fd801a4",
+      "risk_score": -0.5370769038433632,
+      "train_half": "B"
+    }
+  ],
+  "config_sha256": "7a127289e512f2d7e5746dafe7049e80e3b8f355773437dcdf32efad806ea52d",
+  "heldout_RUF_scores_used": 0,
+  "pre_calibration_commit": "8c877ceb62ba583e6529be668faa9c8fd354a343",
+  "preparation_sha256": "9375e27d0bfa48a26c6cf53cf0cc039bba5337d377e13aba9b7d0325d89b4841",
+  "script_sha256": "ea890419cab71176c03f91d2ab99f06bca4884c6662228371575c86cf8789ae6",
+  "thresholds": {
+    "v_RUF": {
+      "A": {
+        "n": 19,
+        "positive": 14,
+        "required_positive": 14,
+        "sensitivity": 0.7368421052631579,
+        "threshold": 0.6164860172145634
+      },
+      "B": {
+        "n": 18,
+        "positive": 13,
+        "required_positive": 13,
+        "sensitivity": 0.7222222222222222,
+        "threshold": 0.8924646101078282
+      }
+    },
+    "v_nat": {
+      "A": {
+        "n": 19,
+        "positive": 14,
+        "required_positive": 14,
+        "sensitivity": 0.7368421052631579,
+        "threshold": -0.5596531721368949
+      },
+      "B": {
+        "n": 18,
+        "positive": 13,
+        "required_positive": 13,
+        "sensitivity": 0.7222222222222222,
+        "threshold": -0.6382527773594532
+      }
+    }
+  }
+}

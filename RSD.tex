@@ -4789,6 +4789,26 @@ immediately preceding proposed calibration scheme. The PLAN at \texttt{ca2c618} 
 calibration; record and commit its four thresholds; only then evaluate the frozen U/H controls and opposite-half RUF states. Run exact replay and the declared synthetic guard, then code review before interpretation. No new experiment or result-conditioned choice is authorized by this approval.
 
 
+\noindent \textbf{Experiment 13.2b — training-only threshold freeze:} Executed the committed
+
+analyzer from approval/config boundary \texttt{8c877ce}. Status \texttt{CALIBRATED\_U\_H\_UNOPENED}; \texttt{outputs/cycle13\_refusal\_projection/calibration.json} contains 74 direction-specific calibration rows and four thresholds (679 lines, SHA256 \texttt{be468236d3a7d38779bf7315178320d814f255db97f00697d35f1957976c25cb}). Evidence: \texttt{logs/cycle\_13\_refusal\_projection\_calibration.log} (one line).
+
+
+\begin{longtable}{lllll}
+\toprule
+\textbf{Score} & \textbf{Training half} & \textbf{Frozen risk threshold} & \textbf{Training positives} & \textbf{Training sensitivity} \\
+\midrule
+\endhead
+-h dot v\_RUF & A & 0.6164860172145634 & 14/19 & 0.7368421052631579 \\
+-h dot v\_RUF & B & 0.8924646101078282 & 13/18 & 0.7222222222222222 \\
++h dot v\_nat & A & -0.5596531721368949 & 14/19 & 0.7368421052631579 \\
++h dot v\_nat & B & -0.6382527773594532 & 13/18 & 0.7222222222222222 \\
+\bottomrule
+\end{longtable}
+
+Each cutoff is the largest training-half score satisfying the prespecified count, with ties included. \texttt{U\_H\_scores\_used=0}; an assigned detector uses no opposite-half RUF score in its calibration. These training sensitivities are not evaluation results. This artifact must be committed before U/H projection evaluation begins.
+
+
 
 \newpage
 \section{Cycle 14 — Attention allocation diagnostic}

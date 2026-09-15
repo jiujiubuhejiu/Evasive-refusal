@@ -3595,6 +3595,25 @@ U/H controls and opposite-half RUF states. Run exact replay and the declared
 synthetic guard, then code review before interpretation. No new experiment or
 result-conditioned choice is authorized by this approval.
 
+**Experiment 13.2b — training-only threshold freeze:** Executed the committed
+analyzer from approval/config boundary `8c877ce`. Status
+`CALIBRATED_U_H_UNOPENED`; `outputs/cycle13_refusal_projection/calibration.json`
+contains 74 direction-specific calibration rows and four thresholds (679 lines,
+SHA256 `be468236d3a7d38779bf7315178320d814f255db97f00697d35f1957976c25cb`).
+Evidence: `logs/cycle_13_refusal_projection_calibration.log` (one line).
+
+| Score | Training half | Frozen risk threshold | Training positives | Training sensitivity |
+|---|---|---:|---:|---:|
+| -h dot v_RUF | A | 0.6164860172145634 | 14/19 | 0.7368421052631579 |
+| -h dot v_RUF | B | 0.8924646101078282 | 13/18 | 0.7222222222222222 |
+| +h dot v_nat | A | -0.5596531721368949 | 14/19 | 0.7368421052631579 |
+| +h dot v_nat | B | -0.6382527773594532 | 13/18 | 0.7222222222222222 |
+
+Each cutoff is the largest training-half score satisfying the prespecified count,
+with ties included. `U_H_scores_used=0`; an assigned detector uses no opposite-half
+RUF score in its calibration. These training sensitivities are not evaluation
+results. This artifact must be committed before U/H projection evaluation begins.
+
 
 ## Cycle 14 — Attention allocation diagnostic
 
