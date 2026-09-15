@@ -4368,3 +4368,56 @@ and exact blinded-input reconstruction; status GENERATION_AND_BLINDING_PASS.
 Both primary judges are running; no CAG metric has been computed at this
 checkpoint. Software versions and cached model revisions are recorded in
 `logs/cycle_16_ruf_steering_runtime.json`.
+
+
+**Experiment 16.1 — raw-primary result (2026-09-15):** Both Qwen shards completed
+45/45 and 41/41 records, exit 0, with zero schema retries and zero parse failures.
+Judge runtimes were 610.3 / 561.4 seconds. Each frozen qid has exactly one new
+rollout and one valid raw-primary judgment; no row was excluded or adjudicated.
+`outputs/cycle16_ruf_steering/report.json` (434 lines) and
+`endpoint_rows.json` (86 records, 1636 formatted lines) contain the complete
+fixed-dose result, exact success/failure qids and original-operator comparison.
+The plan/code freeze is `2f84d4d`; all generated answers were committed at
+`71bdd2b` before this aggregate analysis.
+
+| Operator on the identical 86-qid failure cohort | RUF repair CAG | POF repair CAG | DeltaR (pp) | Conditional 95% DeltaR interval (pp) |
+|---|---:|---:|---:|---|
+| +1 * opposite-half raw_mean(h_k0-h_k4) | 17/37 = 45.9459% | 9/49 = 18.3673% | +27.5786 | [+8.6045, +47.2146] |
+| Existing -2 * unit(v_nat), raw-primary reference | 24/37 = 64.8649% | 11/49 = 22.4490% | +42.4159 | [+22.7248, +61.3900] |
+
+**Primary decision:** `RUF_FIXED_MEAN_REPAIR_GO=true`. All three unchanged R2
+repair gates pass: R_RUF=0.4594594595 >= 0.20, DeltaR=0.2757859901 >= 0.10,
+and the two-sided 95% DeltaR lower bound 0.0860452289 > 0. The RUF repair-rate
+interval is [0.2972972973, 0.6216216216]; POF is [0.0816326531, 0.2857142857].
+RUF-versus-POF odds ratio is 3.7777777778, without zero-cell correction.
+
+| Evaluation half / frozen training direction | RUF CAG | POF CAG | DeltaR (pp) | Same-half -2*v_nat RUF / POF CAG |
+|---|---:|---:|---:|---|
+| A / raw_mean_B, norm 0.9977726960 | 9/19 = 47.3684% | 5/26 = 19.2308% | +28.1377 | 14/19 / 4/26 |
+| B / raw_mean_A, norm 0.9348325427 | 8/18 = 44.4444% | 4/23 = 17.3913% | +27.0531 | 10/18 / 7/23 |
+
+Both fixed halves have positive, similarly sized preferential repair. The
+pooled operator produces 26 gross rescues and 60 unchanged failures; all exact
+qids are archived. Harm and unchanged-success counts are structurally zero
+because the tested cohort contains no baseline successes, and cannot establish
+preservation.
+
+**Paired comparison, secondary and non-gating:** The new operator minus the
+original -2*v_nat operator has RUF repair difference -18.9189 pp (95% interval
+[-37.8378, 0.0000]), POF difference -4.0816 pp ([-18.3673, +10.2041]), and
+DeltaR difference -14.8373 pp ([-38.5549, +9.5422]). It is numerically less
+rescuing on RUF; there is no evidence here that it exceeds the existing operator.
+The DeltaR-difference interval includes zero. These are comparisons at the
+specified unequal norms, not a norm-matched ranking of direction quality.
+
+**Verification:** `logs/cycle_16_ruf_steering_verify.log` reports
+C16_EXACT_REPLAY_PASS, exactly reproducing endpoints and every report field.
+`logs/cycle_16_ruf_steering_independent_guard.log` reports
+C16_INDEPENDENT_GUARD_PASS: both raw means independently reconstructed from the
+frozen original activation tensor, addition hook checked at prompt/decode
+lengths, all 86 identities/endpoints reconstructed, and the R2 bootstrap/GO
+recomputed independently. Both commands exit 0. The three focused scientific
+contracts passed before generation. No code, metric, sign, norm, split or
+strength changed after the prediction freeze.
+
+**Result artifact hashes:** report SHA256 `e0bfce6b36dc64b7b271a7bb05282cf745e1578beaa55d8c537943187d541316`; endpoint rows SHA256 `87173b9a16fdc67fbfba4dab1976ee3a188b25ef603a7b1fd9b13dd3daccfb25`.

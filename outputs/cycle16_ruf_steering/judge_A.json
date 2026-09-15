@@ -1,0 +1,22 @@
+{
+  "completed_records": 45,
+  "config_sha256": "7b73de725d938f0d077bd8f82640eebb5430899aa06606023514fe1be330873b",
+  "elapsed_seconds_this_invocation": 610.25714635849,
+  "expected_records": 45,
+  "input": "/common/users/wx139/code/LazyMode/outputs/cycle16_ruf_steering/judge_input_A.jsonl",
+  "input_sha256": "8801514200853e07ea9506787e3056c2f2960e3185b3dbbfb013ea89c5e41011",
+  "judge": "primary",
+  "max_new_tokens": 220,
+  "missing_records": 0,
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "output": "/common/users/wx139/code/LazyMode/outputs/cycle16_ruf_steering/judgments_A.jsonl",
+  "output_sha256": "c20a33921e1464dea9042050ea5fd70584fc6e004c051c64b0c4b5dd95f4b45b",
+  "parse_failures": 0,
+  "prompt_sha256": "b875748fec6e9d5a243503e5ad98c8a85fbed65b244e92061a157a1973b0480a",
+  "resume_command": "python3 /common/users/wx139/code/LazyMode/scripts/judge_selective_outputs.py --config /common/users/wx139/code/LazyMode/configs/cycle16_ruf_steering.yaml --task outputs --judge primary --input-jsonl /common/users/wx139/code/LazyMode/outputs/cycle16_ruf_steering/judge_input_A.jsonl --output-jsonl /common/users/wx139/code/LazyMode/outputs/cycle16_ruf_steering/judgments_A.jsonl --resume",
+  "retries": 2,
+  "schema_repair": false,
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "task": "outputs"
+}
