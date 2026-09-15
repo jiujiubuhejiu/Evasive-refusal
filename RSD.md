@@ -4498,3 +4498,34 @@ provenance checks, independent reconstruction, review and RSD/PDF recording are
 complete. No exploratory strengths were generated or used for selection.
 Return to WAITING_HUMAN / INTERPRET / Cycle 16; any further experiment requires
 a separate human instruction and prospective specification.
+
+
+**Compact result summary for the generated PDF**
+
+The existing converter clips the rightmost columns of the wide tables above.
+This narrow-format restatement preserves those historical entries and makes
+all comparison values readable in the PDF. The RUF mean arm adds the frozen
+opposite-half raw mean with beta=1; the natural reference adds -2*unit(v_nat).
+
+| Measure | RUF mean arm | Natural reference |
+|---|---:|---:|
+| RUF CAG | 17/37 | 24/37 |
+| POF CAG | 9/49 | 11/49 |
+| RUF rate (%) | 45.9459 | 64.8649 |
+| POF rate (%) | 18.3673 | 22.4490 |
+| DeltaR (pp) | +27.5786 | +42.4159 |
+| CI lower (pp) | +8.6045 | +22.7248 |
+| CI upper (pp) | +47.2146 | +61.3900 |
+
+Intervals are the prespecified conditional two-sided 95% bootstrap intervals.
+The fixed mean arm passes all three R2 repair gates.
+
+| Evaluation half | RUF CAG | POF CAG | DeltaR (pp) |
+|---|---:|---:|---:|
+| A, using mean B | 9/19 | 5/26 | +28.1377 |
+| B, using mean A | 8/18 | 4/23 | +27.0531 |
+
+The same-half natural-reference counts are: evaluation A, RUF 14/19 and POF
+4/26; evaluation B, RUF 10/18 and POF 7/23. The paired mean-arm-minus-natural
+DeltaR difference is -14.8373 pp, 95% interval [-38.5549,+9.5422].
+Source: `outputs/cycle16_ruf_steering/report.json`, result commit `761b90d`.
