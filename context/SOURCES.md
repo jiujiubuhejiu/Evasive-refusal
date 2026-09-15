@@ -1,6 +1,6 @@
 # Mechanistic Intervention and SAE Sources
 
-Last updated: 2026-09-11
+Last updated: 2026-09-15
 
 Scope: diagnosing and improving the Llama-3.1-8B-Instruct
 `blocks.12.hook_resid_post` SAE, with special attention to the assistant
@@ -82,3 +82,12 @@ generation boundary used by the LM-E intervention.
 - External numbers should only be compared on matching distributions. In
   particular, broad-token FVE from E5 is not an acceptance threshold for the
   local token-271 assistant-boundary slice.
+
+### Primary-source recheck, 2026-09-15
+
+A10, A22, and A37--A40 were rechecked against primary publications for the
+user's demonstrated-capability-under-load question. A40's final ACL title uses
+"Effect"; its earlier arXiv title uses "Law". Its Section 3.1 oracle caveat and
+Appendix A.4 outcome-conditioned attention sampling are material to interpretation.
+See the appended audit in `SURVEY.md`; project-specific conclusions are recorded
+only in the Cycle 16 interpretation supplement in `RSD.md`.

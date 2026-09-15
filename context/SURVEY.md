@@ -775,3 +775,35 @@ combines the controlled-load logic of [A37, A39], the recall/use distinction of
   leaves the exact RUF question open: whether real load reduces an unchanged
   support pathway's causal contribution and whether internal routing-only
   restoration preferentially rescues the observed RUF stratum.
+
+## Primary-source interpretation audit (2026-09-15)
+
+This recheck supplements the existing per-paper entries; it does not introduce
+a new experiment or replace their task/model limitations.
+
+**A40: recognition evidence and selection.** The final
+[ACL paper](https://aclanthology.org/2026.acl-long.1937.pdf), Section 3.1,
+explicitly treats gold-index MFAI as an oracle that also eases search/synthesis.
+Appendix A.4 prioritizes MFAI-correct/baseline-incorrect examples, fills with
+both-correct examples, and excludes MFAI-incorrect/baseline-correct examples.
+Its attention plots are therefore conditional diagnostics, not an unbiased
+failure-versus-success mediation estimate. The weakest-link interpretation also
+concerns the least accessible required evidence; a sum over all gold documents
+can conceal a deficient individual link. The latter is a measurement implication,
+not a new empirical result. No numerical revision to the indexed paper results
+is needed.
+
+**Complementary causal questions.** [A38](https://aclanthology.org/2024.acl-long.550/)
+separates bridge recall from downstream use. [A22](https://aclanthology.org/2024.emnlp-main.781/)
+examines delayed computation with back-patching; its searched rescuing layer
+pairs are explicitly not a fixed practical inference method. These motivate
+separate availability, timing and utilization measurements rather than treating
+a successful intervention as proof of all three.
+
+**Construction and load controls.** [A10](https://arxiv.org/html/2406.11717v3)
+uses a mean activation difference and both addition and directional removal,
+providing precedent for distinguishing control from a stronger mediation claim.
+[A37](https://aclanthology.org/2024.tacl-1.9/) motivates position controls;
+[A39](https://aclanthology.org/2025.emnlp-main.674/) holds a solution path fixed
+while varying distracting context and separates path from execution accuracy.
+Neither external result determines the mechanism of a new paired-failure cohort.

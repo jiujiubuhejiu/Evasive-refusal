@@ -4529,3 +4529,159 @@ The same-half natural-reference counts are: evaluation A, RUF 14/19 and POF
 4/26; evaluation B, RUF 10/18 and POF 7/23. The paired mean-arm-minus-natural
 DeltaR difference is -14.8373 pp, 95% interval [-38.5549,+9.5422].
 Source: `outputs/cycle16_ruf_steering/report.json`, result commit `761b90d`.
+
+### INTERPRET supplement — demonstrated capability under load (2026-09-15)
+
+**Human clarification and scope:** The user requests a synthesis of Cycle 9 and
+Cycles 12 onward around the question: why does the same model fail under increased
+load on a question it answered successfully at low load? The intended sequence is
+demonstrated capability, failure under load, RUF representation, information
+availability, utilization, and causal repair. The objective is to explain and
+repair the capability-performance gap. A U/H-selective deployment router is a
+separate application objective, not a necessary condition for this mechanistic
+question to have research value. This is retrospective interpretation of recorded
+results and a primary-source literature audit; no new experiment, metric,
+prediction, execution approval, or phase transition is introduced.
+
+**Knowledge Sources supplement:** The existing context source index and survey
+were reviewed; primary publications A10, A22 and A37--A40 were rechecked. A40's
+final ACL version, Section 3.1 and Appendix A.4, anchors the recognition comparison.
+A38 distinguishes recall from utilization; A22 motivates computation timing;
+A10 motivates mean-difference interventions and their causal tests; A37 and A39
+motivate context-position/load controls. Full source links and the incremental
+external-method audit are in `context/SOURCES.md` and `context/SURVEY.md`.
+These are methodological antecedents, not independent replications of RUF.
+
+**Current conclusion:** There is positive evidence for a reproducible mean
+recovery direction and a fixed, out-of-fit intervention that preferentially
+repairs the operational RUF group. The measured direction is not nearly collinear
+with v_nat. The stronger claim that a distinct RUF mechanism mediates the natural
+effect of load on reasoning is not established. This supports continuing the
+demonstrated-capability research line without claiming the full explanatory chain
+has been closed.
+
+**What capability means here:** Cycle 9 freezes 37 RUF qids with CAG at k0 and
+failure at k4 for the same item/model; POF has 49 failures at both loads. CAG
+requires an answer that is correct and grounded without unsupported guessing.
+This demonstrates successful performance under one condition, not an invariant
+latent capability measurement or proof of a particular multi-hop algorithm.
+The model weights do not change. The defensible phenomenon is a failure to
+exercise demonstrated capability when the context changes. Here load means
+adding real distractor passages; semantic competition, length and position can
+all contribute. A cognitive-capacity depletion mechanism is not measured.
+RUF membership does not require explicit refusal: a failed CAG endpoint can also
+reflect an incorrect answer or inadequate grounding. Thus a defect in a specific
+reasoning step is a hypothesis to investigate, not part of the phenotype's proof.
+
+**Three meanings of overlap:**
+
+- Construction: v_nat contrasts natural SER/LAZY and DILIGENT activation means.
+  The RUF mean m contrasts paired states h(k0)-h(k4) within the training RUF half,
+  and v_RUF=m/||m||. Pairing reduces fixed item differences, but does not remove
+  generic load, context-layout, outcome or answer-initiation effects.
+- Geometry: the two RUF fits have cosine 0.91382979. Their signed cosines with
+  positive-SER v_nat are -0.13601571 and -0.09096438, or +0.13601571/+0.09096438
+  against the repair orientation -v_nat. This supports weak alignment rather
+  than a renamed version of the same axis; it does not establish exact
+  orthogonality or a unique RUF representation.
+- Function: weak cosine does not prove independent causal effects. The small
+  v_nat-parallel component could matter disproportionately, and distinct
+  directions could affect a common downstream computation. No intervention on
+  the orthogonal versus parallel components has established which is active.
+  Likewise, POF/ROBUST load-shift and norm-matched random behavioral controls
+  have not established RUF specificity of this mean operator.
+
+**Evidence along the intended route:**
+
+- Demonstrated capability and failure under load: Cycle 9 establishes the
+  within-item outcome phenotype under the frozen CAG judge/protocol. It also
+  reports preferential repair by -2*unit(v_nat): RUF 24/37 versus POF 11/49.
+  Conditioning on low-load success means this contrast can reflect differences
+  in task difficulty or recoverability; it is not sufficient evidence for a
+  distinct hidden state.
+- Representation: Cycle 13 establishes split-to-split convergence and 37/37
+  positive opposite-half paired recovery projections. It has not established
+  that this signal is exclusive to load-induced failures. The original full
+  v_RUF RUF-versus-POF specificity stage remains unexecuted.
+- Information availability: the Cycle 10 H14 track ended as
+  NOT_EVALUATED_MEASUREMENT_INFEASIBLE. Neither the presence of gold text in the
+  input nor deterministic canonical-prefix identity in Cycle 12 establishes
+  question-relevant information availability to downstream reasoning. No
+  validated hidden-answer/bridge readout result closes this link.
+- Utilization: Cycle 12 did not support the frozen full-support attention-output
+  route into the final-question token at layers 8--10. RUF loss had d_z=0.0398;
+  the low-load ROBUST positive control was weak, and only one of six contrasts
+  passed. Oracle route restoration and its behavioral test were not run.
+- Broad attention allocation: Cycle 14 constrains the extra RUF-versus-ROBUST
+  gold-share loss at the layer-9/12 assistant boundary to the prespecified
+  +/-5 pp equivalence margin. Estimates are -0.3487 and -1.5930 pp. It does not
+  test every individual fact, head, value representation, layer or decoding
+  time. The final-question layer-9 interval was inconclusive, not equivalent.
+- Repair: Cycle 16 adds the frozen opposite-half mean m at layer 12 across all
+  prompt and generated positions, with beta=1. It repairs 17/37 RUF and 9/49
+  POF, DeltaR=+27.5786 pp, conditional 95% interval [+8.6045,+47.2146]. All
+  primary R2 gates pass. This establishes a useful causal intervention under
+  that operator, while its natural mediation role remains unresolved.
+
+**Statistical wording correction to Cycle 12:** Preserve the historical NO-GO
+and wrong-prediction record. However, failure of a positive-effect conjunction,
+or lower confidence bounds crossing zero, does not by itself rule out a
+sufficiently large effect. The earlier "rules out a sufficiently large effect"
+wording should not be carried into the synthesis as an equivalence conclusion.
+The supported conclusion is that the specified route failed its prospective
+evidence requirements, with weak positive-control sensitivity limiting broader
+rejection. Cycle 14 has an explicit equivalence margin and two-sided intervals;
+that narrower size constraint must not be attributed retrospectively to Cycle 12.
+
+**Relation to the recognition-bottleneck paper:** A40's MFAI attention difference
+conditions on its outcome-selected sample and compares instructed versus
+uninstructed contexts. Cycle 14 instead compares load-induced gold-share losses
+between RUF and ROBUST at fixed ports. They estimate different quantities, so
+Cycle 14 is neither a direct replication nor a refutation of A40. In addition,
+equal total gold allocation can coexist with unequal allocation to one required
+link or with different attention-weighted values. These are remaining possible
+mechanisms, not findings from the saved exploratory per-head/per-document data.
+The local shared-vector repair uses no per-test-item oracle naming the correct
+documents, which gives a distinct operational question relative to MFAI.
+
+**Role of Cycle 13/15 refusal controls:** v_RUF's fixed-score AUROC is 0.9997078
+against H-REF but only 0.5314286 against U-REF, with the latter interval including
+chance. Reverse-score v_nat reaches 0.7553247 against U-REF, so the fixed-sign
+comparison does not establish greater unsigned information in v_RUF. These
+results restrict a claim of a unique or deployable RUF detector; they do not
+erase a paired load-dependent phenotype or an observed repair effect. Domain
+separation from H-REF is not proof of causal independence from refusal.
+
+**Why repair does not close the mechanism:** v_RUF is defined in the recovery
+orientation k4-to-k0. Its negative is the candidate failure orientation. Cycle 13
+shows an endpoint contrast, not a monotonic k-dependent trajectory or that moving
+low-load states in the negative direction induces the same failure process.
+Cycle 16 shows that h'=h+m can restore some high-load outputs; it does not show
+that natural failures were caused by a change in this component. A prompt-final
+mean applied globally is not an exact reversal of each token's natural load
+change. Repair could improve retrieval, timing, integration or answer initiation,
+and does not establish that the final answer was already encoded before repair.
+
+**Independent research value and evidence still needed:** Relative to the
+checked literature, the useful contribution is the combination of same-item
+demonstrated success, load-conditioned failure, a shared paired-state direction,
+and frozen out-of-fit repair. It need not outperform v_nat or solve U/H routing
+to be scientifically informative. Its causal independence and specificity need
+evidence beyond cosine: separating the v_nat-parallel contribution and generic
+load/perturbation effects is the most direct unresolved comparison. A stronger
+load-mechanism account also needs evidence connecting natural movement of the
+candidate component to failure, and a validated content/timing/utilization
+measurement with a strong successful-item positive control. These are inference
+requirements informed by A10/A22/A38--A40, not an executable next-cycle PLAN.
+
+**Generalization and decision:** Only 37 RUF qids and one split were used; these
+qids were held out from their corresponding direction fit, not from earlier
+research. Conditional intervals omit direction-refitting uncertainty. The
+v_nat reference is numerically stronger but has intervention norm 2 versus
+RUF mean norms 0.935/0.998, so it cannot rank equal-dose direction quality.
+Baseline-success, U and H preservation under the new operator remains unmeasured.
+The supported statement is: a stable load-associated recovery direction,
+geometrically weakly aligned with v_nat, preferentially repairs demonstrated-
+capability failures in this frozen cohort; the information-access/use mechanism
+and causal independence remain open. WAITING_HUMAN / INTERPRET / Cycle 16 is
+unchanged. No new experiment was run for this synthesis.
