@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: PLAN
+## Status: EXECUTING
+## Phase: EXECUTE
 ## Cycle: 13
 
 ## Research Goal
@@ -81,6 +81,12 @@
 ---
 
 ## Code Architecture
+
+**Cycle 14 attention share:** `configs/cycle14_attention_share.yaml` and
+`scripts/measure_cycle14_attention_share.py` freeze, extract, analyze and replay
+127 paired qids at blocks 9/12 using Cycle 12 subject loading, official spans and
+TransformerLens attention hooks. New results: `outputs/cycle14_attention_share/`.
+Existing Cycle 12 code and artifacts are unchanged.
 
 **Cycle 13 refusal-projection preparation (not yet executed):**
 `configs/cycle13_refusal_projection.yaml` binds the frozen two-half vectors and
@@ -2224,6 +2230,15 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 ---
 
 ## Human Decisions Log
+- 2026-09-15: Human approved the Cycle 13 scalar projection calibration revision
+  in chat ("批准这个标定方"). This approves the plan at `ca2c618`: training-half
+  70% RUF-sensitivity calibration, threshold commitment before U/H evaluation,
+  fixed signed scalar scores, qid-disjoint cross-half evaluation, and the matched
+  scalar v_nat benchmark. It does not open the remaining full Step 3 or causal work.
+
+- 2026-09-15: Human explicitly authorizes one new attention extraction using
+  Zhang Appendix A.4 and Cycle 12 infrastructure: RUF/ROBUST, k0/k4, layers 9/12.
+  This bounded Cycle 14 diagnostic does not reopen closed causal stages.
 
 *(append-only)*
 
@@ -3558,3 +3573,120 @@ record, or result report is present. This is preparation, not EXECUTE completion
 calibration, or revise the scalar trigger definition. The project research
 protocol forbids self-approval and changing frozen metrics/scoring rules without
 an explicit revision. Current live state is WAITING_HUMAN / PLAN / Cycle 13.
+
+### Human approval and EXECUTE — scalar projection retest (2026-09-15)
+
+**Human approval:** The latest chat, "批准这个标定方", explicitly approves the
+immediately preceding proposed calibration scheme. The PLAN at `ca2c618` is now
+authorized without changing its prediction, metric, signs, layer, normalization,
+qids, assignment seed, or threshold rule. Historical NOT APPROVED and preparation
+entries above remain as records of their earlier state.
+
+**Pre-state:** HEAD `ca2c618`; the analyzer, six synthetic tests, metadata-only
+400-qid preparation, and source hashes are committed. Only the config approval
+flag changes from false to true. There is no calibration/result artifact yet.
+The pre-existing uncommitted RSD.pdf has identical extracted text to the committed
+PDF and will be regenerated through the mandated compiler. All unrelated user
+changes, including the untracked Cycle 14 config, remain outside this execution.
+
+**Execution order:** Commit this approval/config boundary; run training-only
+calibration; record and commit its four thresholds; only then evaluate the frozen
+U/H controls and opposite-half RUF states. Run exact replay and the declared
+synthetic guard, then code review before interpretation. No new experiment or
+result-conditioned choice is authorized by this approval.
+
+
+## Cycle 14 — Attention allocation diagnostic
+
+### PLAN
+
+**Proposed by:** human-refined-by-AI. **Effort level:** low.
+**Human authorization:** The 2026-09-15 chat explicitly requests running this
+measurement, authorizing preparation and execution. Routine definitions below
+complete that request; no redundant approval is required. Cycle 13 Steps 0--1
+are complete and later historical plans remain unexecuted.
+
+**Goal / grounding:** Measure raw allocation separately from Cycle 12 causal
+necessity, using Zhang et al. [A40, Appendix A.4]
+(https://aclanthology.org/2026.acl-long.1937.pdf), context/SOURCES.md A40/L8,
+context/SURVEY.md recognition/utilization boundary, and Cycle 12 Step 1. Both
+local context files were read. This is new measurement on a previously analyzed
+cohort, not fresh independent confirmation.
+
+**Exact A.4 formula:** Given attention a_{l,h,i} and document d,
+M_{l,d} = (1/(H |d|)) sum_h sum_{i in d} a_{l,h,i};
+S_{l,d} = M_{l,d}/sum_{d'} M_{l,d'}. Gold share S_l is the sum of S_{l,d}
+over gold documents. Normalize each condition before differencing. At a fixed
+layer/head, m_{l,h,d} = (1/|d|) sum_{i in d} a_{l,h,i}, divided by its document
+sum. The paper averages its head panel over valid layers before normalization;
+the requested fixed-layer panels use a singleton layer range. Primary layer
+shares average heads before normalization. Averaging normalized head shares is
+a distinct diagnostic. Preserve individual paragraph lengths; never merge
+gold paragraphs before token normalization.
+
+**Primary metric:** At each of layers 9 and 12,
+D_l = mean_RUF(S_k0-S_k4R) - mean_ROBUST(S_k0-S_k4R).
+Positive means excess gold-share loss in RUF. Both layers must be reported.
+Because k0 has only gold documents, its gold-union share is exactly one. A
+k0-to-k4 decline alone is therefore insufficient evidence: the ROBUST comparison
+is primary. Raw gold mass, total document mass, each gold paragraph's share,
+minimum gold-document share, and all 32 heads are mandatory diagnostics.
+
+**Frozen sample:** All 37 RUF and 90 ROBUST_CAG from the frozen 200-qid source,
+conditions k0/k4R, zero-based blocks 9/12, 32 query heads. Reuse complete official
+title-and-text content token sets, excluding structural separators. Source
+config, official rows and Step 1 gate hashes are fixed in the YAML. Missing,
+duplicate, nonfinite or invalid-span rows stop measurement; no selective
+attrition. ROBUST folds 2--4 (52 rows) are a fixed sensitivity because layer 9
+was localized using ROBUST folds 0--1. No fitting, relabeling, head/layer search,
+MFAI, steering, repair endpoint, extra cohort or judgment.
+
+**Token-site audit:** A.4 calls the target the first generated answer token, but
+the public `extract_attention_data.py` passes only the rendered prompt to its
+attention forward. `span_extractor.py:find_answer_digit_token_idx` searches for
+a digit after the last Answer occurrence, falling back to len(tokens)-1. This
+need not be a generated token. Use the final assistant-boundary prompt token
+as the unambiguous pregeneration primary port; do not copy that digit heuristic
+into free-form MuSiQue prompts. Also save the Cycle 12 final-question content
+token and the true first frozen output token as distinct non-gating diagnostics.
+Replay/check the first token and teacher-force it for the latter; no new
+free-response rollout. Retain Cycle 12 native monolithic BF16 TransformerLens
+forwards to avoid the documented behavior-changing shared-prefix cache issue.
+
+**Statistics frozen before measurement:** Qid is the unit; preserve each
+k0/k4 pair and both layers. Resample RUF and ROBUST independently using
+10,000 PCG64 replicates, seed 20260915. Primary D_l intervals use percentiles
+1.25 and 98.75 (97.5% individually, approximate simultaneous 95% for two layers
+via Bonferroni). Lower bound above zero supports an allocation-loss signature.
+Freeze +/-0.05 share (5 percentage points) as an analyst-chosen, not paper-derived,
+practical equivalence margin: the whole simultaneous interval inside it supports
+no materially large RUF-specific difference at that tested port. Wide intervals
+are inconclusive. Per-head 95% intervals and other diagnostics are descriptive,
+with no headwise discovery claims or substitution for the primary endpoint.
+
+**Prediction:** D_9 and D_12 positive, extra RUF loss 0.02--0.10 share; at least
+one simultaneous lower bound above zero. This is prospective, not established
+by the causal result.
+**If wrong / interpretation:** A null weakens this allocation account; equivalence
+bounds constrain its size. Neither a null nor a positive attention association
+proves/excludes recognition globally, validates Cycle 12's causal necessity,
+or shows it merely missed a large-effect location. Values, sparse fact/head
+paths, other layers and later timing remain causal alternatives.
+
+**Execution mode:** manual, one fixed extraction/analysis with atomic resumable
+per-qid files and hash-bound inputs. Prediction/config/code/input commit precedes
+model loading.
+**Estimated cost:** 254 native prompts plus 254 first-output-token diagnostic
+forwards, approximately 1--4 GPU-hours on up to three free GPUs; no paid API.
+Only requested attention rows are retained, not full quadratic maps.
+**Files:** config, measurement script, focused formula/span tests,
+`outputs/cycle14_attention_share/`, `logs/cycle_14_attention_share*`, RSD and
+generated PDF/checkpoints. Unrelated staged and unstaged user work is preserved.
+**Verify:** `.venv/bin/python scripts/measure_cycle14_attention_share.py analyze`.
+**Guard:** `.venv/bin/python scripts/measure_cycle14_attention_share.py verify`.
+**Alternatives considered:** N/A (low effort; human-specified measurement).
+
+### EXECUTE
+
+**Pre-state:** HEAD `36ab8c5`, source gate CYCLE12_STEP1_PASS. No new attention
+forward or numerical share has been computed at this prediction boundary.
