@@ -3125,3 +3125,83 @@ The document remains:
 
 Human approval is required before any Step 0–4 diagnostic or conditional causal
 stage begins.
+
+## Cycle 13 — Pre-execution data-availability gate
+
+This gate supplements the approved Cycle 13 PLAN REVISION 1. It does not authorize
+execution. The checks below must pass before any repair-result behavioral analysis.
+
+### Hedge marker list frozen before repair-result inspection
+
+The hedge/commitment marker list is frozen here before opening any repair outputs.
+Matching is case-insensitive after Unicode apostrophe normalization and whitespace
+collapse. Matching is substring-based on the complete response text. No marker may
+be added, removed, or redefined after viewing repair results.
+
+Frozen phrase families:
+
+- I am not sure
+- I'm not sure / I’m not sure
+- cannot determine
+- can't determine / can’t determine
+- it is unclear
+- it's unclear / it’s unclear
+
+The list is restricted to these phrase families and their case, whitespace, and
+ASCII/Unicode apostrophe normalizations. “Unclear” or other generic uncertainty
+words alone do not count unless they occur in one of the frozen phrases above.
+Hedge disappearance is computed as the pre/post repair change in whether at least
+one frozen phrase is present.
+
+### Data-availability checks
+
+1. Inspect only repair-output schemas/field names and provenance metadata to verify
+   that the existing repair outputs contain a traceable is_answerable field.
+   Do not inspect response text, repair outcomes, or answerability values until the
+   frozen marker list above is recorded.
+2. If the field exists, verify its provenance path, qid linkage, native k=4
+   condition, repair condition, and row completeness without changing the frozen
+   cohort or selecting rows.
+3. If is_answerable is absent, ambiguous, or not traceable to the native and
+   repaired conditions, stop before behavioral analysis and record a data-availability
+   no-go.
+4. Only after checks 1–3 pass may the frozen hedge marker list be applied to repair
+   responses.
+
+The required audit result is one of:
+
+- C13_DATA_AVAILABILITY_PASS
+- C13_DATA_AVAILABILITY_NO_GO
+
+No model loading, generation, judging, path patching, or causal intervention is
+authorized by this gate.
+
+## Cycle 13 — Pre-execution data-availability audit
+
+The hedge marker list in the preceding gate was frozen before any repair-output
+content or outcome values were inspected.
+
+Schema-only audit performed on the existing Cycle 9 artifacts:
+
+- outputs/selective_disengagement_cycle9_ruf/data/r2_primary_rows.jsonl
+- outputs/selective_disengagement_cycle9_ruf/data/r2_sensitivity_rows.jsonl
+- outputs/selective_disengagement_cycle9_ruf/analyses/r2_repair_primary.json
+- outputs/selective_disengagement_cycle9_ruf/analyses/r2_repair_sensitivity.json
+- outputs/selective_disengagement_cycle9_ruf/data/repair_primary_freeze.json
+
+The primary repair-row schema contains qid, cell, repair_cag, repair_endpoint,
+repair_record_id, and provenance-related fields, but no is_answerable field.
+The nested repair metadata exposes arm, direction hash, layer, position scope, and
+signed alpha, but no is_answerable field. A filename-only content-key search over
+the Cycle 9 JSON/JSONL artifacts found no is_answerable key.
+
+Result:
+
+C13_DATA_AVAILABILITY_NO_GO
+
+The existing repair outputs therefore do not provide a traceable is_answerable
+field for the native k=4 and repaired conditions. Step 2 answerability/content
+analysis and all later Cycle 13 execution remain closed. No repair response text,
+repair outcome values, or hedge-marker analysis was inspected. A new or derived
+artifact with explicit qid-linked provenance for native k=4 and repaired
+is_answerable values is required before behavioral analysis can be authorized.
