@@ -1,8 +1,8 @@
 # Research State Document
 
 ## Status: WAITING_HUMAN
-## Phase: INTERPRET
-## Cycle: 16
+## Phase: PLAN
+## Cycle: 17
 
 ## Research Goal
 [auto-imported, please review] Characterize natural soft evasive refusal (SER) in Llama-3.1-8B-Instruct and determine whether the Layer-12 natural direction v_nat is a behaviorally meaningful and causally useful axis of unwarranted reasoning disengagement. The imported project builds a chain from natural behavior labels to representation, bidirectional intervention, cognitive-load recruitment, and early-generation mechanism. The principal unresolved goal is to test whether suppressing v_nat selectively improves grounded reasoning on answerable hard tasks while preserving epistemically warranted and safety-motivated refusal.
@@ -78,6 +78,7 @@
 | H15 | Across every eligible provenance-clean MuSiQue answerable qid not used for natural-direction extraction, tuning, or any Cycle 5--9 generation or analysis, the frozen global Layer-12 `-2*v_nat` intervention increases paired A-hard correct-and-grounded answering relative to the unsteered baseline. | proposed in isolated Track 10L; L0 preflight awaiting approval | Cycle 7 observed CAG 57.0% to 62.5% on 200 identity-disjoint qids, but its paired 95% interval included zero and norm-matched direction-level specificity was not established. |
 | H16 | In the frozen 200-qid MuSiQue cohort, RUF reflects a causal evidence-routing failure: official gold-support source states remain prefix-identical under real distractor load, while their contribution to post-question answer computation falls relative to the same item's low-load state and neutral-filler control; exact low-load gold-route restoration preferentially rescues RUF over official-distractor/sham paths and over POF while preserving ROBUST-CAG. | rejected for the frozen route-loss conjunction at Step 2; repair stages closed untested | Dual-view Step 1 and leakage-free localization passed, but only one of six Step 2 contrasts passed. RUF mean utilization loss was 0.002836 nats/token (simultaneous lower bound -0.022284; paired d_z=0.0398), and neutral-filler recovery was 0.013141 (lower -0.008944; d_z=0.2099). The fixed support-to-final-question path therefore did not show the preregistered RUF-specific utilization loss; ordered gating prohibited oracle patching, generation, judging, and direction fitting. |
 | H17 | Adding the frozen opposite-half mean(h_k0-h_k4) at Layer 12 across all positions, beta=1 without dose tuning, preferentially restores CAG in RUF over POF on the fixed cohort. | supported for this fixed operator/cohort; specificity and preservation untested | Cycle 16: RUF 17/37, POF 9/49; DeltaR 0.275786, conditional 95% CI [0.086045,0.472146]; all three R2 repair gates pass, result commit 761b90d. |
+| H18 | At the fixed Cycle 16 site and magnitude, reversing the RUF mean displacement induces low-load CAG failures, while its recovery orientation improves high-load CAG, including a nontrivial set of the same RUF items. | proposed; Cycle 17 awaits execution approval | A bidirectional intervention hypothesis motivated by Cycle 16 and A10; a positive result would establish bounded behavioral control, not complete natural mediation. |
 
 ---
 
@@ -4685,3 +4686,276 @@ geometrically weakly aligned with v_nat, preferentially repairs demonstrated-
 capability failures in this frozen cohort; the information-access/use mechanism
 and causal independence remain open. WAITING_HUMAN / INTERPRET / Cycle 16 is
 unchanged. No new experiment was run for this synthesis.
+
+## Cycle 17 — Bidirectional RUF state-control experiment
+
+### PLAN — core causal support before broad ablations (2026-09-15)
+
+**Proposed by:** human-refined-by-AI.
+
+**Effort level:** low.
+
+**Human Decisions Log addition:** The user requests a next-step experimental
+design prioritizing the strongest supporting or causal tests before ablations
+and competing-factor exclusions. This explicitly authorizes moving from Cycle 16
+interpretation to Cycle 17 planning. It does not approve execution of the new
+conditions. The earlier recommendation to start with v_nat-component separation
+is superseded as an ordering preference, not as a claim that independence has
+already been established.
+
+**Proposed:** Test H18 with one fixed, paired load-by-sign experiment. Preserve
+the already functional Cycle 16 intervention site and amplitude, and add the
+missing low-load induction and sign-control arms. The immediate question is
+whether the same frozen direction controls performance in both directions;
+natural-coordinate mediation and information utilization are subsequent causal
+questions. This order avoids changing dose, direction, recipient and question
+simultaneously. A positive result cannot by itself close the full mechanism.
+
+**Grounded in / Knowledge Sources supplement:** All local context sources were
+previously read and the latest survey audit was checked. A10
+[Arditi et al.](https://arxiv.org/html/2406.11717v3) motivates induction plus removal
+as stronger causal evidence than a useful readout alone; its intervention sites
+and safety-refusal task do not validate this QA mechanism. Cycle 16 supplies the
+exact locally functional operator. A8
+[Geiger et al.](https://arxiv.org/abs/2303.02536) motivates the later interchange
+question. A38 [Yang et al.](https://aclanthology.org/2024.acl-long.550/) distinguishes
+recall from use, and A22/A40 motivate later timing/recognition tests. The tested
+claims and later roadmap are local proposals, not findings from those papers.
+
+**Alternatives considered:** N/A (low effort).
+
+**Frozen cohort and direction assignment:**
+
+- Primary: all 37 frozen Cycle 9 RUF qids. Do not select only the 17 Cycle 16
+  repaired items. Preserve Cycle 13's 19/18 split and the exact opposite-half
+  mean used by Cycle 16 for each qid.
+- Context control: all 90 frozen ROBUST_CAG qids, evaluated at k0 only. Both
+  RUF and ROBUST are baseline-correct here, allowing a descriptive comparison
+  of induction susceptibility without a low-load correctness floor difference.
+  Sort ROBUST qids by SHA256("20260915:c17:" + qid); even-ranked qids use raw
+  mean A and odd-ranked qids use raw mean B. Freeze this assignment before any
+  new output. None belongs to either RUF training half.
+- POF's 9/49 Cycle 16 recovery and RUF's 17/37 recovery remain historical
+  references. No new POF, LOAD_ASSISTED, U or H generation is needed in this
+  initial bounded experiment.
+- These are previously consumed qids, held out only from their assigned
+  direction fit. This is a prospective test of missing intervention conditions
+  on a known cohort, not a fresh-cohort confirmation. No fit, sign choice or
+  strength selection uses the new outcomes.
+
+**Operator and sign:** Let m_i be the assigned frozen raw mean(h_k0-h_k4).
+Use h'=h+s*m_i with s in {-1,0,+1}. The nonzero magnitude is always one raw
+training mean; norms remain approximately 0.935/0.998. Positive is recovery,
+negative is the candidate failure orientation. Do not normalize m_i at
+application or add an adjustable coefficient.
+
+**RUF experimental cells:**
+
+| Load | Operator | Role |
+|---|---|---|
+| k0 | no hook | Frozen successful baseline |
+| k0 | +m_i | Equal-magnitude sign control |
+| k0 | -m_i | Induction test |
+| k4 | no hook | Frozen failed baseline |
+| k4 | +m_i | Frozen Cycle 16 repair |
+| k4 | -m_i | Equal-magnitude sign control |
+
+ROBUST has only k0 no-hook, +m_i and -m_i. Reuse existing immutable no-hook
+outputs and the 37 Cycle 16 RUF repair outputs; do not resample an already known
+condition and call it independent confirmation. This yields 111 new RUF
+outputs (37 x 3) and 180 new ROBUST outputs (90 x 2): exactly 291 new rollouts
+and first-pass judgments, plus the bounded runtime replays below.
+
+**Runtime and endpoint freeze:** Copy Cycle 16: Llama-3.1-8B-Instruct,
+TransformerLens no-processing, BF16, blocks.12.hook_resid_post, all prompt and
+generated positions, greedy decoding, at most 256 new tokens, unchanged prompt
+templates and 1,788-token prompt cap. Use the original paired k0/k4 contexts;
+no truncation, reordering, new instruction, answer hint, or per-item gold-state
+injection. Continue Qwen2.5-14B-Instruct raw-primary judging with 220 output
+tokens and at most two schema retries. Blind new judgments to intervention,
+cell, training half and old endpoints; shuffle by seed 20260915. CAG remains
+ANSWER and correct and grounded and not unsupported_guess. Unresolved parse
+failures cannot silently become CAG=false or be removed.
+
+**One primary metric:** BIDIRECTIONAL_RUF_CONTROL_GO, a prespecified Boolean.
+Let Y_i(k,s) be binary CAG on each RUF qid. Define the two paired sign contrasts:
+
+- D0 = mean_i[Y_i(0,+1) - Y_i(0,-1)].
+- D4 = mean_i[Y_i(4,+1) - Y_i(4,-1)].
+- J = mean_i[1{Y_i(0,-1)=0 AND Y_i(4,+1)=1}], the fraction showing both
+  low-load induced failure and high-load repair. Report the full transition
+  table on all 37 qids; J is not estimated only among known repaired items.
+
+GO requires D0 >= 0.20, D4 >= 0.20, both simultaneous confidence lower bounds
+strictly above zero, and J >= 0.10 (at least 4/37 items). The 20-point criterion
+requires a substantive signed effect at each load, aligned in scale with the
+prior 20% repair criterion. The 10% joint floor prevents entirely disjoint
+induction and rescue subgroups from being presented as same-item reversibility.
+These are design thresholds, not universal biological/causal constants and not
+values selected from the as-yet-unobserved induction outcomes.
+
+Use 10,000 qid-cluster bootstrap resamples, seed 20260915, stratified by the
+fixed 19/18 RUF halves. Carry all six cells together for each sampled qid.
+For D0 and D4 use two-sided 97.5% marginal percentile intervals (quantiles
+0.0125/0.9875), a Bonferroni family correction targeting 95% joint coverage.
+This remains a small-sample approximate bootstrap analysis, conditional on
+the frozen vectors, cohort and split; it omits direction-refitting uncertainty.
+Report all component counts, paired discordances and intervals even for NO-GO.
+
+**Prespecified descriptive outputs, not additional primary decisions:** Report
+the six RUF CAG rates, low-load induced-failure rate, J with a conditional 95%
+interval, the two-half results, k0 +m preservation, and the paired low-load
+contrast in ROBUST. Report the RUF-minus-ROBUST induction difference with
+uncertainty without an acceptance threshold. Keep raw judge-field breakdowns,
+output lengths and length-cap incidence to reveal whether induced failures
+look like refusals, incorrect answers, grounding failures or truncation. No
+post-hoc psychological subtype becomes a primary endpoint. The ROBUST contrast
+does not remove all item-difficulty or general-fragility confounding.
+
+**Prediction:** BIDIRECTIONAL_RUF_CONTROL_GO=true, with D0 approximately
+0.20--0.45, D4 approximately 0.30--0.46, and J approximately 0.10--0.30.
+This is one prospective H18 prediction with uncertainty: the reverse arm has
+not been measured, and a repair operator need not be a symmetric failure
+operator. The already observed 17/37 high-load repair informs the D4/J range
+and is not presented as a new independent prediction. No ROBUST numerical
+prediction or selectivity gate is added.
+
+**If wrong:** If low-load induction is absent, H18 fails at this default dose;
+the Cycle 16 repair result remains valid and may reflect an asymmetric control
+intervention. If both signs damage low-load performance similarly, the proposed
+signed control story is unsupported. If induction and repair occur in disjoint
+items, report population-level effects without a same-item reversal claim.
+If ROBUST is equally susceptible, broad performance modulation remains a live
+explanation. A NO-GO never triggers automatic dose/layer/position search or a
+global conclusion that no RUF mechanism exists. Generic text corruption or
+truncation cannot be relabeled as identified reasoning failure merely because
+the mechanical CAG criterion changed.
+
+**Verification and invalidation controls:** Before model loading, authenticate
+all sources bound by configs/cycle16_ruf_steering.yaml, the frozen Cycle 9
+baseline label/endpoint files, both load-specific prompt records and all reused
+Cycle 16 judgments. Copy their exact hashes into the new config and freeze
+the 127-qid arm/direction assignment with code in git before any new rollout.
+Reconstruct means from the frozen activations independently; assert no RUF qid
+is in its assigned fit and no raw mean is accidentally unit-normalized.
+
+Before the 291 new outputs, take the lowest hash qid in each RUF half without
+reading its repair outcome. On both qids, replay k0 and k4 no-hook baselines,
+k0 and k4 zero-vector hooks, and the frozen k4 +m output: at most 10 replay
+generations and no additional judge calls. Require exact decoded-output and
+available token-ID agreement. Synthetic hook tests must separately verify
+the sign/magnitude at prompt and length-one decode shapes and hook cleanup.
+If a replay fails, record NOT_EVALUATED_RUNTIME and diagnose before proceeding;
+never replace frozen baseline labels with a new runtime's outputs.
+
+The independent final guard must check exactly 291 new rows, reuse provenance,
+unique arm/qid IDs, complete blinded judgments, identical prompts by load,
+only the specified layer/site changes, all bootstrap arithmetic and the primary
+Boolean. No intermediate endpoint is opened to decide whether to finish an arm.
+Training-fitting uncertainty and the previously known repair arm remain explicit.
+
+**Files to modify after approval:** New
+configs/cycle17_ruf_bidirectional.yaml,
+scripts/cycle17_ruf_bidirectional.py,
+scripts/guard_cycle17_ruf_bidirectional.py,
+tests/test_cycle17_ruf_bidirectional.py,
+outputs/cycle17_ruf_bidirectional/** and logs/cycle_17_ruf_bidirectional*.
+Reuse helpers without modifying frozen Cycle 13/16 code or artifacts. Update
+Code Architecture when those files are actually implemented. No experiment code
+or config has been created as part of this planning turn.
+
+**Execution mode:** manual, one bounded experiment; no strength search and no
+automatic opening of the subsequent roadmap.
+
+**Estimated cost:** 291 new subject generations and 291 primary judgments,
+at most 582 additional judge attempts for schema retries, plus 10 runtime
+replays. Cycle 16 manifests report approximately 15.4 seconds per generation
+and 13.6 seconds per judgment; linear extrapolation is about 2.4 accelerator-
+hours before loading, contention, output-length changes and replay overhead.
+Budget roughly 3--5 accelerator-hours as an estimate, not a guaranteed runtime.
+Use available devices through the existing execution workflow; no new model
+download, paid API, unrelated process termination or environment upgrade.
+
+**Verify command (CLI contract to implement after approval):**
+
+```bash
+.venv/bin/python scripts/cycle17_ruf_bidirectional.py verify
+```
+
+**Guard command (CLI contract to implement after approval):**
+
+```bash
+.venv/bin/python scripts/guard_cycle17_ruf_bidirectional.py
+```
+
+Expected successful verification labels are C17_EXACT_REPLAY_PASS and
+C17_INDEPENDENT_GUARD_PASS. These scripts and labels are planned interfaces,
+not existing checks or claimed passes. Experimental completion requires code
+review and an artifact-linked EXECUTE/INTERPRET entry.
+
+### Mechanism roadmap — conceptual order, outside Cycle 17 execution
+
+**1. Bidirectional behavioral control (the PLAN above).** Establish whether
+the frozen operator can induce and repair failure at the previously effective
+site, including overlap in responding qids. This strengthens causal control
+evidence; it does not establish necessity or sufficiency for all natural RUF.
+
+**2. Same-item natural-coordinate interchange (next causal question).** Let
+u be the frozen unit recovery direction and a0=u^T h0, a4=u^T h4 at a fixed,
+aligned computation port. Replace only its scalar coordinate:
+
+- High-load restoration: h4' = h4 + (a0-a4)*u.
+- Low-load induction: h0' = h0 + (a4-a0)*u.
+
+All orthogonal residual components remain the recipient's. Unlike fixed mean
+addition, this tests the actual load-associated coordinate difference for the
+same item, without choosing beta. It is an oracle mechanistic intervention:
+it needs that item's low-load run and must not be described as an input-free
+deployment repair. Swapping a whole residual would move much more than u.
+
+The prompt-final Layer-12 port is the natural first alignment candidate because
+it defines the direction, but Cycle 16 intervened globally; single-position
+efficacy is not already established. A full-state low-load-to-high-load patch
+and self-patch at the identical port are necessary localization/implementation
+controls. Full-state transfer is a candidate positive control, not a guaranteed
+repair. If it fails, a null scalar transfer is not evidence against all RUF
+mechanisms. Any alternate port/window must be selected and validated on separate
+development qids and frozen before the mechanism test. Identical opposing
+additions at one hook that cancel algebraically are not a causal reversal test.
+Natural-coordinate transfer can support partial mediation at its tested site;
+it does not justify calling the entire load effect fully mediated.
+
+**3. Locate the information-processing mediator.** Following A38/A22/A40,
+distinguish question-relevant information availability from its downstream
+causal use. A readout must pass semantic-target and successful-item calibration
+first; Cycle 10 supplies no usable availability result and must not be silently
+treated as passed. Readout changes alongside steering alone are correlational.
+
+For a content-bearing component M localized independently of the test outcomes,
+a subsequent factorial interchange would compare Y(0,M0), Y(1,M1), Y(1,M0) and
+Y(0,M1), where 0/1 denote absent/present RUF steering and M0/M1 are its matched
+unsteered/steered values. Holding M to its unsteered value during steering tests
+whether the measured change carries the benefit; transferring M1 without
+steering tests its functional contribution. It must target the identified
+change, not simply delete all necessary evidence or globally destroy the model.
+Matched controls and non-floor/non-ceiling positive controls are part of causal
+identification here, even when broad ablation studies are deferred. If high-load
+information is not measurably available before repair but appears after repair,
+the supported account is information recovery/access, not preserved information
+that was merely unused. A probe's failure alone does not prove absence.
+
+**4. Generalization and mechanism-specific exclusions.** After core causal
+support, freeze the successful specification and evaluate on identity-disjoint
+qids. Then test v_nat-parallel versus orthogonal components, norm-matched random
+directions as a direction-level distribution, ROBUST/POF mean-load directions,
+and semantic versus position/length-matched load. These address uniqueness and
+confounding; no "independent RUF mechanism" claim is made before them. The
+information-mediation test may itself require targeted blocking controls; the
+user's preferred order postpones broad ablation campaigns, not the controls
+needed to interpret a causal test.
+
+**Approval boundary:** The requested design is complete. Cycle 17 remains
+WAITING_HUMAN / PLAN pending explicit approval or revision of this concrete
+291-rollout experiment. Later roadmap items are not executable specifications
+and are not authorized by approval of Cycle 17. No new model forward, rollout,
+judgment, activation metric or experimental result was produced in planning.

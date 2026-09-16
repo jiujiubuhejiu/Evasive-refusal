@@ -91,3 +91,7 @@ user's demonstrated-capability-under-load question. A40's final ACL title uses
 Appendix A.4 outcome-conditioned attention sampling are material to interpretation.
 See the appended audit in `SURVEY.md`; project-specific conclusions are recorded
 only in the Cycle 16 interpretation supplement in `RSD.md`.
+
+For Cycle 17 planning, A8/A10/A38 were rechecked against their primary papers.
+Mean-direction behavioral control, interchange interventions and recall/use
+measurements address distinct causal questions; none substitutes for the others.

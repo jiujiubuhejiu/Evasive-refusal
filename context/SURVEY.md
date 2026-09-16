@@ -807,3 +807,13 @@ providing precedent for distinguishing control from a stronger mediation claim.
 [A39](https://aclanthology.org/2025.emnlp-main.674/) holds a solution path fixed
 while varying distracting context and separates path from execution accuracy.
 Neither external result determines the mechanism of a new paired-failure cohort.
+
+**Causal-design distinction, rechecked for Cycle 17 planning.**
+[A8](https://arxiv.org/abs/2303.02536) uses intervention-based alignment of
+high-level variables and distributed representations. This motivates testing
+counterfactual representation values rather than inferring mediation from a
+cosine. [A10](https://arxiv.org/html/2406.11717v3) supplies direction-control
+precedent, while [A38](https://aclanthology.org/2024.acl-long.550/) separates
+recall from utilization. Bidirectional additive control, naturally occurring
+coordinate transfer and content-use mediation therefore need separate tests.
+The specific staged experimental proposal is recorded only in RSD.md.
