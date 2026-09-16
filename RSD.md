@@ -2280,6 +2280,11 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 
 ## Human Decisions Log
 
+- 2026-09-16: Human clarifies that high-load recovery is the central evidence
+  for the RUF repair objective; inducing failures is auxiliary. Record the
+  distinction between observed repair efficacy, signed control and natural
+  mediation, while retaining Cycle 16 GO and Cycle 17 NO-GO unchanged.
+
 - 2026-09-16: Cycle 17 completed the approved experiment and interpretation.
   The frozen bidirectional gate is NO-GO: D0=0.00 pp, D4=5.41 pp and J=4/37.
   Main replay, independent guard and post-execution code review are complete.
@@ -5405,6 +5410,95 @@ is not identical to restoring each item's natural scalar displacement at a
 matched position. These data do not determine whether global intervention,
 nonlinear effects, or measurement limitations explain the weak sign contrast.
 No dose search, revised gate or follow-on experiment is performed.
+
+### INTERPRET clarification — repair efficacy versus signed control (2026-09-16)
+
+**Human priority:** The user clarifies that recovering correct high-load
+performance is the central supporting result. Inducing errors is weaker
+evidence by itself because many sufficiently disruptive interventions can
+degrade a successful computation. This clarification concerns interpretation
+and research priorities; it changes no frozen labels, thresholds or results
+and authorizes no new rollout or strength search.
+
+**Sign convention:** The existing unit v_RUF is defined in the recovery
+orientation. Write r_i=mean_train(h_k0-h_k4), the existing raw mean with
+r_i=norm(r_i)*v_RUF_train. Current positive steering h'=h+beta*r_i therefore
+represents the proposed recovery intervention. If a failure-oriented vector
+is preferred for discussion, define f_i=-r_i=mean_train(h_k4-h_k0). Then
+h'=h-beta*f_i is exactly the same intervention. Adding a failure-oriented
+vector and subtracting it for recovery is a consistent notation, but it is
+the reverse sign convention from the current files. No direction is renamed
+or negated in the saved artifacts. The frozen main point remains beta=1
+on the raw mean, not beta=1 on a unit vector.
+
+**Three different claims:**
+
+- Observed high-load repair: a fixed intervention restores grounded successful
+  outputs on previously failed items. Cycle 16 supplies positive evidence
+  under its frozen judging.
+- RUF-directed repair specificity: the benefit is attributable to the chosen
+  direction rather than merely perturbing computation. Repair without clear
+  sign dependence does not settle this question.
+- Natural failure mechanism: the load-induced internal change causally carries
+  the failure and its relevant restoration carries recovery. This remains open.
+
+Restoration is the central behavior for a repair claim; low-load damage is
+auxiliary evidence and need not be a necessary success criterion for every
+useful repair intervention. Conversely, causing errors alone does not identify
+a RUF mechanism. No universal requirement of a linear, monotonic or symmetric
+response to both signs follows merely from observing repair. Nonlinear and
+load-dependent responses remain possible, but are not identified by these data.
+
+**Original purpose of Cycle 17:** Following the observed Cycle 16 recovery,
+test the stronger bidirectional-control hypothesis with the same fixed means,
+magnitude and intervention site. Add low-load -m induction, low-load +m
+preservation/sign control and high-load -m sign control; retain high-load +m
+repair and the unchanged baselines. The paired sign contrasts and same-item
+intersection were designed to distinguish a directed state-control account
+from merely observing damage and repair separately. ROBUST provides a
+descriptive susceptibility comparison. The experiment was a mechanism-oriented
+support test, not a repeat of the Cycle 16 repair-efficacy gate and not a test
+of full natural mediation. Its failed stronger gate must not be used as a
+general veto on a recovery-centered research objective.
+
+**Existing results under these distinct questions:** Cycle 16's positive raw
+mean recovers CAG on 17/37 RUF items and 9/49 POF items, a 27.58 pp preferential
+repair difference with conditional 95% interval [8.60,47.21] pp; its frozen
+repair gate passed. Cycle 17 finds 15/37 high-load RUF successes under the
+negative raw mean as well, giving a positive-minus-negative contrast of only
+2/37. The latter result weakens the particular explanation that the observed
+benefit depends on restoring the designated signed displacement. It does not
+erase the observed 17/37 positive-sign repair. Cycle 16 repair GO and Cycle 17
+bidirectional-control NO-GO answer different preregistered questions and can
+both remain true. Source: the unchanged Cycle 16 and 17 report.json files.
+
+The original Cycle 17 gate remains NO-GO; a later repair-centered question must
+not retroactively replace that gate. Both signs producing some high-load
+repair leaves open useful intervention effects along this axis, without
+establishing that the axis is special compared with other perturbations or
+that its naturally occurring coordinate causes the original load effect.
+
+**Floor/ceiling constraint:** All 37 RUF items already fail at k4 by cohort
+definition. Their high-load baseline error rate is 100%, so adding the putative
+failure orientation cannot increase that rate within this selected cohort.
+This explains why Cycle 17 places its induction test at k0, where these items
+are baseline-successful. Its low-load +m control tests whether observed harm
+is sign-dependent. A low-load damage result is useful context for a signed
+control hypothesis, but is not a substitute for high-load recovery. The
+reported rates are fractions across frozen qids under greedy decoding, not
+repeated-sampling success probabilities for a single question.
+
+**What constitutes the stronger recovery claim:** Restored final-answer
+accuracy should be supported by the relevant evidence and correct reasoning
+links. The preceding audit identified responses that reach the reference
+answer with an incorrect entity chain or missing evidential step. Thus the
+present 17/37 and 15/37 are raw-primary model-judged CAG observations, not
+37-item human-validated measurements of reasoning restoration. Addressing
+that validity limit is necessary for interpreting the effect as recovered
+reasoning, irrespective of whether bidirectional control is pursued. The
+current evidence supports observed repair effects and an open mechanism
+question; it does not establish independence from v_nat or fully close the
+availability/utilization/causal-repair chain.
 
 ## Cycle 18 — RUF projection versus gold-attention loss
 
