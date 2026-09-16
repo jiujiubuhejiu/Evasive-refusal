@@ -5658,3 +5658,12 @@ WAITING_HUMAN / INTERPRET; the global Cycle 17 EXECUTING / EXECUTE header is
 intentionally preserved for the concurrent session. The remaining open question
 is whether the diagnostic associations replicate and have a causal meaning,
 rather than whether a nonsignificant primary correlation proves independence.
+
+
+**Concurrent-session bookkeeping correction:** Cycle 17 finished while this
+independent CPU supplement was running (interpret commits `ced5d30`,
+`cb41e6c`, and audit `ed9d574`). Its current global header is
+WAITING_HUMAN / INTERPRET / Cycle 17, and was preserved unchanged by this
+session. Earlier Cycle 18 references to Cycle 17 EXECUTING describe the
+starting state and are superseded by this timing correction. Cycle 18 remains
+locally complete at WAITING_HUMAN / INTERPRET; no statistic or claim changed.
