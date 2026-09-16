@@ -1,0 +1,39 @@
+{
+  "schema": "cycle19_bridge_v1",
+  "seed": 19017,
+  "output": "outputs/cycle19_bridge_diagnostic",
+  "data": {
+    "format": "musique",
+    "path": "/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_train.jsonl",
+    "sha256": "b1cd998f7e0e2838d6fda024e4ad1eb0e7fc3edefdadb0bd9b5b10b0907f2034",
+    "hops": [3, 4],
+    "candidate_limit": 200,
+    "exclude_paths": [
+      "outputs/selective_disengagement/data/historical_exclusions.json",
+      "outputs/selective_disengagement/data/validation_candidate_pool.jsonl",
+      "outputs/selective_disengagement/data/test_candidate_3_4hop.jsonl",
+      "outputs/selective_disengagement_cycle6_refined/data/development_matched.jsonl",
+      "outputs/selective_disengagement_cycle7_direct/data/development_enriched_metadata.jsonl",
+      "outputs/selective_disengagement_cycle10l_fullcohort/data/historical_qids.jsonl",
+      "outputs/selective_disengagement_cycle10l_fullcohort/data/eligible_fullcohort.jsonl"
+    ]
+  },
+  "subject": {
+    "id": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "path": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Meta-Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659",
+    "dtype": "bfloat16",
+    "context_window": 8192,
+    "max_new_tokens": 256
+  },
+  "judge": {
+    "id": "Qwen/Qwen2.5-14B-Instruct",
+    "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+    "path": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--Qwen--Qwen2.5-14B-Instruct/snapshots/cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+    "dtype": "bfloat16",
+    "context_window": 16384,
+    "max_new_tokens": 1024
+  },
+  "runtime": {"shards": 4},
+  "analysis": {"bootstrap_resamples": 10000}
+}
