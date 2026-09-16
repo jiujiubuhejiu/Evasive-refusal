@@ -1,0 +1,584 @@
+WARNING: failed to clean up stale arg0 temp dirs: Directory not empty (os error 39)
+OpenAI Codex v0.154.0
+--------
+workdir: /common/users/wx139/code/LazyMode
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a0aaf1-c797-7f53-b3bc-17b6e3be1fcb
+--------
+user
+Review this complete frozen diff for actionable correctness issues. This is a read-only review, not experiment execution. The full diff is supplied because repo shell sandbox initialization failed. Review the supplied text directly; do not attempt shell tools. Focus on 37-qid joins, fixed signs, cross-fit strata, Pearson/bootstrap/permutation arithmetic, and artifact replay. Report only real defects; inference is explicitly conditional on fitted directions and not causal. Main process passed three synthetic contracts and exact 37-row/12-panel/20000-draw replay.
+
+Applicable repository instructions:
+# AnchoredAutoResearch
+
+## Protocol
+This project uses the $research skill ecosystem for phase-gated research.
+ALL experiment work MUST go through the $research protocol.
+NEVER run experiments outside the protocol.
+
+## Available Commands
+| Command | Purpose |
+|---------|---------|
+| `$research` | Main state machine — reads RSD, dispatches to current phase |
+| `$research-adopt` | Anchor the protocol to an in-progress project (existing LaTeX + git + logs) — imports as read-only Cycle 1 |
+| `$research-plan` | Interactive experiment design wizard (Goal→Scope→Metric→Verify→Prediction) |
+| `$research-execute` | Run experiments: fast-loop (bounded) or manual, with code review |
+| `$research-context` | Read, index, and cite knowledge sources from context/ directory |
+| `$research-paper` | Write / edit / compile a venue-formatted LaTeX paper from RSD (side-effect only — never touches RSD) |
+
+Codex alias note:
+- If the repo-local sub-skills are installed, `$research:adopt`, `$research:plan`, `$research:execute`, and `$research:context` are accepted aliases.
+- `/research:*` remains Claude-only slash-command syntax.
+- `$research` does not change Codex's permission state. Start Codex with the permissions you want for the session before invoking it.
+- Human checkpoints accept clear normal-language approval or revision in chat or RSD. Exact template wording is optional.
+
+## Rules
+- RSD.md is the single source of truth — all claims must be written there
+- RSD.md is the ONLY file the AI writes research state to. RSD.tex and RSD.pdf are auto-generated — NEVER write RSD LaTeX directly. The ONLY place AI may write LaTeX is `outputs/paper/**` (excluding any `.cls` file), and ONLY when invoked by `$research-paper`. See `core-principles.md` §8.
+- Every phase ends with a git commit
+- Never modify past RSD entries — append only within each cycle
+- Predictions MUST be written before experiments run
+- No metric selection after seeing results
+- When status is WAITING_HUMAN, do not proceed until the human gives explicit approval or revision in chat or RSD.md
+- Code Architecture section in RSD MUST be updated whenever code structure changes
+
+## Pre-planning knowledge
+- Before proposing ANY experiment, read all sources in context/
+- Every experiment proposal must cite which knowledge source informed it
+- If no relevant prior work exists, explicitly state "no prior work found" and explain novelty
+- Human can add new sources between cycles by dropping files in context/
+
+## Execution modes
+- **manual** — AI implements each experiment directly, commits per experiment
+- **fast-loop-N** — Autonomous loop (modify→commit→verify→guard→decide→log) for N bounded iterations. NEVER unbounded.
+- Execution mode specified in PLAN section. Human approves before execution starts.
+
+## Code review
+- After EXECUTE completes, the code review tool reviews the changed code automatically
+- Review summary written to RSD under EXECUTE section
+- Human reads review summary instead of reviewing code directly
+
+## Directory conventions
+- context/ — external knowledge (papers/, notes/, prior_work/, SOURCES.md)
+- logs/ — raw experiment output + research-results.tsv, referenced by RSD
+- checkpoints/ — frozen RSD snapshots per cycle (.md and .pdf)
+- outputs/ — figures, tables, final artifacts
+- templates/ — LaTeX template for RSD compilation
+- scripts/ — compile_rsd.sh (MD→PDF), md2latex.py (converter)
+
+## Skill architecture
+- .agents/skills/research/SKILL.md — main routing + common rules
+- .agents/skills/research/references/ — symlink to shared protocol files
+- Each protocol independently readable and maintainable
+
+## Git conventions
+- Per-experiment commits: "research: cycle N exp M — [description]"
+- Phase commits: "research: cycle N [plan|execute complete|interpret]"
+- Each experiment is independently revertable via `git revert`
+- `git log --oneline` shows the full experiment timeline
+
+## Dual-format system
+- AI writes RSD.md (markdown) — this is the source of truth
+- scripts/compile_rsd.sh converts RSD.md → RSD.tex → RSD.pdf deterministically
+- Human reads RSD.pdf for a well-formatted view
+- Human can give approval or revision in chat or by editing RSD.md
+
+## Dual-agent support
+This project also supports Claude Code — see CLAUDE.md.
+
+
+Diff:
+commit dca9d3f625f1cf55af3191405b6ab040ea42d32e
+Author:     jiujiubuhejiu <2932514630@qq.com>
+AuthorDate: Wed Sep 16 09:31:55 2026 -0400
+Commit:     jiujiubuhejiu <2932514630@qq.com>
+CommitDate: Wed Sep 16 09:31:55 2026 -0400
+
+    research: cycle 18 plan — freeze paired projection and attention correlations
+
+diff --git a/configs/cycle18_projection_attention.yaml b/configs/cycle18_projection_attention.yaml
+new file mode 100644
+index 0000000..cae7bd1
+--- /dev/null
++++ b/configs/cycle18_projection_attention.yaml
+@@ -0,0 +1,52 @@
++cycle: 18
++scope: retrospective_37_ruf_projection_attention_correlation
++new_model_calls: 0
++expected_qids: 37
++layers:
++- 9
++- 12
++sites:
++- assistant_boundary
++- final_question
++- first_output_token
++primary_site: assistant_boundary
++primary_projection: k0_minus_k4_projection
++diagnostic_projection: k4_projection
++share_loss: gold_share_k0_minus_k4R
++primary_statistic: pooled_pearson
++primary_p: two_sided_pearson_beta_null_holm_two_layers
++bootstrap_count: 20000
++bootstrap_seed: 20260918
++bootstrap_strata: frozen_train_fold
++bootstrap_ci:
++- 0.025
++- 0.975
++primary_family_ci:
++- 0.0125
++- 0.9875
++permutation_count: 20000
++permutation_seed: 20260919
++permutation_scope: within_train_fold_for_centered_diagnostic
++output_root: outputs/cycle18_projection_attention
++sources:
++  projections:
++    path: outputs/cycle13_ruf_direction/heldout_projections.jsonl
++    sha256: fa1c540b4a0d482b8dc0e5fd60ea039907d7203c147285b708909be4a39d7950
++  split:
++    path: outputs/cycle13_ruf_direction/split.json
++    sha256: 7085ac3ac6cfbf0ce75253cc21ec721cb6edc92fcf4c4c7eba60dea916dbac40
++  projection_report:
++    path: outputs/cycle13_ruf_direction/report.json
++    sha256: 4d0967223927bb985d2487175acb548ec63b39561634fd7679a82615e1772812
++  attention:
++    path: outputs/cycle14_attention_share/measurements.jsonl
++    sha256: d4b725df827d51999df1ae33eb84316494bfd3a243d8f47413fabfd37cf99218
++  attention_manifest:
++    path: outputs/cycle14_attention_share/artifact_manifest.json
++    sha256: 00bf7d18374263fded60356ac17f212a9061860af3863383ede0c9e5c1171674
++  refusal_records:
++    path: outputs/cycle13_refusal_projection/records.json
++    sha256: ca3b6d7e846420ea3623f14039faf60207b7ad4269a3389e8698123b1ccfcdf3
++  labels:
++    path: outputs/selective_disengagement_cycle9_ruf/data/baseline_labels.jsonl
++    sha256: 0cc428196952e4b62ed47ae264383c1af10da57b2f3cd13eb849129348824899
+diff --git a/scripts/analyze_cycle18_projection_attention.py b/scripts/analyze_cycle18_projection_attention.py
+new file mode 100644
+index 0000000..b35cb22
+--- /dev/null
++++ b/scripts/analyze_cycle18_projection_attention.py
+@@ -0,0 +1,318 @@
++#!/usr/bin/env python3
++"""Frozen CPU-only join of Cycle 13 projections and Cycle 14 attention shares."""
++from __future__ import annotations
++import argparse
++import csv
++import hashlib
++import io
++import json
++import subprocess
++from pathlib import Path
++
++import numpy as np
++import scipy
++from scipy import stats
++import yaml
++
++ROOT = Path(__file__).resolve().parents[1]
++CONFIG = ROOT / "configs/cycle18_projection_attention.yaml"
++LAYERS = (9, 12)
++SITES = ("assistant_boundary", "final_question", "first_output_token")
++XS = ("k0_minus_k4_projection", "k4_projection")
++
++
++def require(ok, message):
++    if not ok:
++        raise ValueError(message)
++
++
++def sha(path):
++    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
++
++
++def read(path):
++    return json.loads(Path(path).read_text())
++
++
++def jsonl(path):
++    return [json.loads(line) for line in Path(path).read_text().splitlines() if line]
++
++
++def git(*args):
++    return subprocess.check_output(["git", "-C", str(ROOT), *args], text=True).strip()
++
++
++def unique(rows, key, name):
++    indexed = {key(r): r for r in rows}
++    require(len(indexed) == len(rows), f"Duplicate {name}")
++    return indexed
++
++
++def join_rows(projections, attention, split, labels, refusal):
++    p = unique(projections, lambda r: r["qid"], "projection qid")
++    label_index = unique(labels, lambda r: r["qid"], "label qid")
++    expected = {q for q, r in label_index.items() if r["cell"] == "RUF"}
++    require(len(expected) == 37 and set(p) == expected, "Exact 37-RUF cohort mismatch")
++    require(len(split["A"]) == 19 and len(split["B"]) == 18, "Frozen split size")
++    require(not set(split["A"]) & set(split["B"]), "Overlapping folds")
++    require(set(split["A"]) | set(split["B"]) == expected, "Split cohort")
++    a = unique(attention, lambda r: (r["qid"], r["condition"], r["site"], r["layer"]),
++               "attention key")
++    require(len(a) == 1524, "Cycle 14 total coverage")
++    expected_keys = {(q, c, s, l) for q in expected for c in ("k0", "k4R")
++                     for s in SITES for l in LAYERS}
++    require({k for k, r in a.items() if r["cell"] == "RUF"} == expected_keys,
++            "Missing/extra/mislabeled RUF attention")
++    refusal = [r for r in refusal if r["direction"] == "v_RUF" and r["group"] == "RUF"]
++    ref = unique(refusal, lambda r: r["qid"], "refusal qid")
++    require(set(ref) == expected, "Refusal cohort")
++    rows = []
++    for q in sorted(expected):
++        pr = p[q]
++        heldout = "A" if q in split["A"] else "B"
++        train = "B" if heldout == "A" else "A"
++        require(pr["heldout_fold"] == heldout and pr["train_fold"] == train,
++                "Not opposite-half projection")
++        require(ref[q]["train_half"] == train and ref[q]["evaluation_half"] == heldout,
++                "Refusal split mismatch")
++        require(ref[q]["record_id"] == label_index[q]["a_hard_record_id"],
++                "Refusal source record mismatch")
++        require(np.isclose(pr["k4_projection"], ref[q]["projection"], atol=1e-12, rtol=0),
++                "Raw-k4 projection mismatch")
++        require(np.isclose(pr["k0_minus_k4_projection"],
++                           pr["k0_projection"] - pr["k4_projection"], atol=1e-12, rtol=0),
++                "Paired projection/sign mismatch")
++        row = {k: pr[k] for k in ("qid", "heldout_fold", "train_fold", "k0_projection", *XS)}
++        require(all(np.isfinite(row[k]) for k in ("k0_projection", *XS)), "Nonfinite x")
++        for s in SITES:
++            for l in LAYERS:
++                r0, r4 = (a[(q, c, s, l)] for c in ("k0", "k4R"))
++                v0, v4 = r0["gold_share"], r4["gold_share"]
++                require(np.isfinite([v0, v4]).all(), "Nonfinite attention")
++                require(abs(v0 - 1) < 1e-12 and -1e-12 <= v4 <= 1 + 1e-12,
++                        "Invalid normalized share")
++                stem = f"{s}_l{l}"
++                row[stem + "_k0"] = v0
++                row[stem + "_k4"] = v4
++                row[stem + "_loss"] = v0 - v4
++        rows.append(row)
++    return rows
++
++
++def load_inputs():
++    cfg = yaml.safe_load(CONFIG.read_text())
++    require(cfg["cycle"] == 18 and cfg["expected_qids"] == 37 and
++            cfg["layers"] == list(LAYERS) and cfg["sites"] == list(SITES) and
++            cfg["primary_site"] == SITES[0] and cfg["primary_projection"] == XS[0] and
++            cfg["diagnostic_projection"] == XS[1] and cfg["new_model_calls"] == 0,
++            "Frozen scientific setting mismatch")
++    paths = {key: ROOT / item["path"] for key, item in cfg["sources"].items()}
++    for key, path in paths.items():
++        require(sha(path) == cfg["sources"][key]["sha256"], f"Source hash: {key}")
++    pr = read(paths["projection_report"])
++    require(pr["artifacts"]["heldout_projections.jsonl"]["sha256"] == sha(paths["projections"]),
++            "Cycle 13 report binding")
++    require(pr["split_sha256"] == sha(paths["split"]), "Cycle 13 split binding")
++    require(pr["layer"] == 12 and pr["representation_token"] == "final_prompt_token",
++            "Projection layer/site")
++    am = read(paths["attention_manifest"])
++    require(am["files"][cfg["sources"]["attention"]["path"]]["sha256"] == sha(paths["attention"]),
++            "Cycle 14 manifest binding")
++    split = read(paths["split"])
++    require(split["labels_sha256"] == sha(paths["labels"]), "Split-label binding")
++    rows = join_rows(jsonl(paths["projections"]), jsonl(paths["attention"]), split,
++                     jsonl(paths["labels"]), read(paths["refusal_records"]))
++    return cfg, rows
++
++
++def corr(x, y):
++    """Vectorized last-axis Pearson; fail closed on degenerate resamples."""
++    x, y = np.asarray(x, float), np.asarray(y, float)
++    require(x.shape == y.shape and x.shape[-1] >= 3, "Correlation shape")
++    x = x - x.mean(axis=-1, keepdims=True)
++    y = y - y.mean(axis=-1, keepdims=True)
++    den = np.sqrt(np.sum(x*x, axis=-1) * np.sum(y*y, axis=-1))
++    require(np.all(np.isfinite(den)) and np.all(den > 0), "Constant correlation input")
++    return np.clip(np.sum(x*y, axis=-1) / den, -1, 1)
++
++
++def center_by_half(x, halves):
++    x = np.asarray(x, float).copy()
++    for half in ("A", "B"):
++        mask = halves == half
++        require(mask.any(), "Missing half")
++        x[..., mask] -= x[..., mask].mean(axis=-1, keepdims=True)
++    return x
++
++
++def holm(p):
++    p = np.asarray(p, float)
++    order = np.argsort(p, kind="stable")
++    adjusted = np.maximum.accumulate((len(p) - np.arange(len(p))) * p[order])
++    result = np.empty_like(p)
++    result[order] = np.minimum(1., adjusted)
++    return result.tolist()
++
++
++def indices(halves, count, seed, permutation=False):
++    rng = np.random.Generator(np.random.PCG64(seed))
++    ix = np.broadcast_to(np.arange(len(halves)), (count, len(halves))).copy()
++    for half in ("A", "B"):
++        ids = np.flatnonzero(halves == half)
++        if permutation:
++            ix[:, ids] = ids[np.argsort(rng.random((count, len(ids))), axis=1)]
++        else:
++            ix[:, ids] = rng.choice(ids, size=(count, len(ids)), replace=True)
++    return ix
++
++
++def calculate(cfg, rows):
++    halves = np.array([r["train_fold"] for r in rows])
++    boot_ix = indices(halves, cfg["bootstrap_count"], cfg["bootstrap_seed"])
++    perm_ix = indices(halves, cfg["permutation_count"], cfg["permutation_seed"], True)
++    panels, draws, columns = [], [], []
++    for xkey in XS:
++        x = np.array([r[xkey] for r in rows])
++        xc = center_by_half(x, halves)
++        for site in SITES:
++            for layer in LAYERS:
++                y = np.array([r[f"{site}_l{layer}_loss"] for r in rows])
++                yc = center_by_half(y, halves)
++                direct = stats.pearsonr(x, y)
++                rank = stats.spearmanr(x, y)
++                r = float(corr(x, y))
++                rc = float(corr(xc, yc))
++                require(abs(r - direct.statistic) < 1e-12, "Independent Pearson disagreement")
++                br = corr(x[boot_ix], y[boot_ix])
++                bc = corr(center_by_half(x[boot_ix], halves),
++                          center_by_half(y[boot_ix], halves))
++                null = corr(np.broadcast_to(xc, perm_ix.shape), yc[perm_ix])
++                cp = float((1 + np.sum(np.abs(null) >= abs(rc))) / (len(null) + 1))
++                loo = [float(corr(np.delete(x, i), np.delete(y, i))) for i in range(len(x))]
++                panel = {
++                    "projection": xkey, "site": site, "layer": layer, "n": len(rows),
++                    "primary": xkey == XS[0] and site == SITES[0],
++                    "pearson_r": r, "pearson_p_two_sided": float(direct.pvalue),
++                    "pearson_ci95": np.quantile(br, cfg["bootstrap_ci"]).tolist(),
++                    "spearman_rho": float(rank.statistic), "spearman_p_two_sided": float(rank.pvalue),
++                    "within_half_pearson_r": rc, "within_half_permutation_p": cp,
++                    "within_half_ci95": np.quantile(bc, cfg["bootstrap_ci"]).tolist(),
++                    "by_train_half": {
++                        half: {"n": int(np.sum(halves == half)),
++                               "pearson_r": float(corr(x[halves == half], y[halves == half]))}
++                        for half in ("A", "B")},
++                    "leave_one_out_r_range": [min(loo), max(loo)],
++                    "x_mean": float(x.mean()), "x_sd": float(x.std(ddof=1)),
++                    "loss_mean": float(y.mean()), "loss_sd": float(y.std(ddof=1))
++                }
++                if panel["primary"]:
++                    panel["pearson_simultaneous_ci95"] = np.quantile(br, cfg["primary_family_ci"]).tolist()
++                panels.append(panel)
++                for name, values in (("pearson", br), ("within_half", bc)):
++                    columns.append(f"{xkey}:{site}:l{layer}:{name}")
++                    draws.append(values)
++    primary = [p for p in panels if p["primary"]]
++    for p, adjusted in zip(primary, holm([p["pearson_p_two_sided"] for p in primary])):
++        p["pearson_p_holm_two_layers"] = adjusted
++    report = {
++        "status": "C18_CORRELATION_COMPLETE", "n_qids": len(rows), "new_model_calls": 0,
++        "primary_definition": "(h_k0-h_k4) dot opposite-half unit v_RUF versus S(k0)-S(k4R), assistant boundary",
++        "diagnostic_definition": "Raw h_k4 dot unit v_RUF, other sites, ranks and within-fit checks; no replacement primary",
++        "inference_scope": "Retrospective selected RUF cohort; conditional on frozen directions/strata. Pearson p assumes independent fixed scores under its null; no end-to-end vector-fit uncertainty or causal independence inference.",
++        "bootstrap_count": cfg["bootstrap_count"], "bootstrap_seed": cfg["bootstrap_seed"],
++        "permutation_count": cfg["permutation_count"], "permutation_seed": cfg["permutation_seed"],
++        "bootstrap_columns": columns, "panels": panels,
++        "primary_abs_r_below_predicted_0_30": all(abs(p["pearson_r"]) < .30 for p in primary)
++    }
++    return report, np.array(draws).T
++
++
++def joined_csv(rows):
++    stream = io.StringIO(newline="")
++    writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
++    writer.writeheader()
++    writer.writerows(rows)
++    return stream.getvalue()
++
++
++def draw_figure(rows, report, output):
++    import matplotlib
++    matplotlib.use("Agg")
++    import matplotlib.pyplot as plt
++    fig, axes = plt.subplots(2, 2, figsize=(10.4, 7.6), constrained_layout=True)
++    colors = {"A": "#2468a2", "B": "#cf7635"}
++    halves = np.array([r["train_fold"] for r in rows])
++    for j, xkey in enumerate(XS):
++        x = np.array([r[xkey] for r in rows])
++        for k, layer in enumerate(LAYERS):
++            ax = axes[j, k]
++            y = np.array([100*r[f"assistant_boundary_l{layer}_loss"] for r in rows])
++            for half in ("A", "B"):
++                mask = halves == half
++                ax.scatter(x[mask], y[mask], color=colors[half], s=39, alpha=.85,
++                           label=f"Direction fit on {half} (n={mask.sum()})")
++            slope, intercept = np.polyfit(x, y, 1)
++            xx = np.array([x.min(), x.max()])
++            ax.plot(xx, intercept + slope*xx, color="#555555", linewidth=1)
++            p = next(p for p in report["panels"] if p["projection"] == xkey and
++                     p["site"] == SITES[0] and p["layer"] == layer)
++            ax.set_title(f"Attention layer {layer}: r={p['pearson_r']:+.3f}, rho={p['spearman_rho']:+.3f}")
++            ax.set_xlabel("Layer-12 paired projection (k0 - k4)" if j == 0 else
++                          "Layer-12 raw k4 projection (recovery orientation)")
++            ax.set_ylabel("Gold-share loss (percentage points)")
++            ax.grid(alpha=.15)
++            ax.spines[["top", "right"]].set_visible(False)
++            if j == k == 0:
++                ax.legend(frameon=False, fontsize=9)
++    fig.suptitle("37 RUF items: frozen projection versus attention loss\nAssistant boundary; top: primary paired shift, bottom: raw-k4 diagnostic", fontsize=13)
++    fig.savefig(output / "projection_attention.png", dpi=180)
++    fig.savefig(output / "projection_attention.pdf")
++    plt.close(fig)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("action", choices=("analyze", "verify"))
++    args = parser.parse_args()
++    cfg, rows = load_inputs()
++    # Commit-before-analysis: both immutable config and numerical implementation.
++    for path in (CONFIG, Path(__file__).resolve()):
++        rel = path.relative_to(ROOT).as_posix()
++        blob = subprocess.check_output(["git", "-C", str(ROOT), "show", f"HEAD:{rel}"])
++        require(hashlib.sha256(blob).hexdigest() == sha(path), f"Uncommitted implementation: {rel}")
++    output = ROOT / cfg["output_root"]
++    manifest_path = output / "manifest.json"
++    if args.action == "analyze":
++        require(not manifest_path.exists(), "Results already exist; use verify")
++    report, draws = calculate(cfg, rows)
++    table = joined_csv(rows)
++    if args.action == "analyze":
++        output.mkdir(parents=True, exist_ok=True)
++        (output / "joined.csv").write_text(table)
++        (output / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n")
++        np.save(output / "bootstrap.npy", draws, allow_pickle=False)
++        draw_figure(rows, report, output)
++        files = ("joined.csv", "report.json", "bootstrap.npy", "projection_attention.png", "projection_attention.pdf")
++        manifest = {"status": "C18_ARTIFACTS_COMPLETE", "pre_analysis_commit": git("rev-parse", "HEAD"),
++                    "script_sha256": sha(__file__), "config_sha256": sha(CONFIG), "sources": cfg["sources"],
++                    "versions": {"numpy": np.__version__, "scipy": scipy.__version__},
++                    "files": {f: {"sha256": sha(output/f), "bytes": (output/f).stat().st_size} for f in files}}
++        manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
++    else:
++        manifest = read(manifest_path)
++        require(manifest["script_sha256"] == sha(__file__) and manifest["config_sha256"] == sha(CONFIG),
++                "Capture/code config changed")
++        require(manifest["sources"] == cfg["sources"], "Changed source ledger")
++        for f, entry in manifest["files"].items():
++            require(sha(output/f) == entry["sha256"] and (output/f).stat().st_size == entry["bytes"],
++                    f"Artifact hash: {f}")
++        require(read(output/"report.json") == report, "Statistical replay")
++        require((output/"joined.csv").read_text() == table, "Join replay")
++        require(np.array_equal(np.load(output/"bootstrap.npy", allow_pickle=False), draws), "Bootstrap replay")
++    status = "C18_REPLAY_PASS" if args.action == "verify" else report["status"]
++    print(json.dumps({"status": status, "qids": len(rows), "panels": len(report["panels"]),
++                      "new_model_calls": 0, "primary": [p for p in report["panels"] if p["primary"]]}))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/tests/test_cycle18_projection_attention.py b/tests/test_cycle18_projection_attention.py
+new file mode 100644
+index 0000000..86abbf3
+--- /dev/null
++++ b/tests/test_cycle18_projection_attention.py
+@@ -0,0 +1,89 @@
++"""Scientific contracts for the offline cross-cycle correlation."""
++import importlib.util
++from pathlib import Path
++import unittest
++import numpy as np
++from scipy import stats
++
++spec = importlib.util.spec_from_file_location("c18", Path(__file__).resolve().parents[1] /
++                                            "scripts/analyze_cycle18_projection_attention.py")
++m = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(m)
++
++
++def fixture():
++    qids = [f"q{i:02}" for i in range(37)]
++    split = {"A": qids[:19], "B": qids[19:]}
++    projections, attention, labels, refusal = [], [], [], []
++    for i, q in enumerate(qids):
++        held = "A" if q in split["A"] else "B"
++        train = "B" if held == "A" else "A"
++        projections.append(dict(qid=q, heldout_fold=held, train_fold=train,
++                                k0_projection=float(i), k4_projection=-.5,
++                                k0_minus_k4_projection=i+.5))
++        labels.append(dict(qid=q, cell="RUF", a_hard_record_id=q+"hard"))
++        refusal.append(dict(qid=q, direction="v_RUF", group="RUF", projection=-.5,
++                            train_half=train, evaluation_half=held, record_id=q+"hard"))
++        for site in m.SITES:
++            for layer in m.LAYERS:
++                for cond in ("k0", "k4R"):
++                    attention.append(dict(qid=q, cell="RUF", condition=cond, site=site,
++                                          layer=layer, gold_share=1. if cond=="k0" else .2+i/100))
++    for i in range(90):
++        for site in m.SITES:
++            for layer in m.LAYERS:
++                for cond in ("k0", "k4R"):
++                    attention.append(dict(qid=f"robust{i}", cell="ROBUST_CAG", condition=cond,
++                                          site=site, layer=layer, gold_share=.5))
++    return projections, attention, split, labels, refusal
++
++
++class Contracts(unittest.TestCase):
++    def test_join_order_sign_coverage(self):
++        args = fixture()
++        a = m.join_rows(*args)
++        b = m.join_rows(list(reversed(args[0])), list(reversed(args[1])), *args[2:])
++        self.assertEqual(a, b)
++        self.assertAlmostEqual(a[0]["assistant_boundary_l9_loss"], .8)
++        self.assertEqual(len(a), 37)
++        with self.assertRaisesRegex(ValueError, "Duplicate"):
++            m.join_rows(args[0]+[args[0][0]], *args[1:])
++        with self.assertRaisesRegex(ValueError, "coverage"):
++            m.join_rows(args[0], args[1][1:], *args[2:])
++        args[0][0]["train_fold"] = args[0][0]["heldout_fold"]
++        with self.assertRaisesRegex(ValueError, "opposite-half"):
++            m.join_rows(*args)
++
++    def test_correlation_and_holm_reference(self):
++        x = np.array([1., 3., 2., 7., 4., 6.])
++        y = np.array([2., -1., 0., 4., 3., 5.])
++        self.assertAlmostEqual(float(m.corr(x, y)), float(np.corrcoef(x, y)[0, 1]))
++        self.assertAlmostEqual(float(m.corr(x, y)), float(stats.pearsonr(x, y).statistic))
++        np.testing.assert_allclose(m.holm([.04, .01]), [.04, .02])
++        np.testing.assert_allclose(m.holm([.03, .04]), [.06, .06])
++        with self.assertRaisesRegex(ValueError, "Constant"):
++            m.corr(np.ones(6), y)
++
++    def test_fold_offset_confound_and_stratified_resampling(self):
++        halves = np.array(["A"]*4+["B"]*4)
++        base = np.tile([1., 2., 3., 4.], 2)
++        x = base + np.repeat([0., 100.], 4)
++        y = -base + np.repeat([0., 100.], 4)
++        self.assertGreater(float(m.corr(x, y)), .99)
++        self.assertAlmostEqual(float(m.corr(m.center_by_half(x, halves),
++                                           m.center_by_half(y, halves))), -1.)
++        for permutation in (False, True):
++            ix = m.indices(halves, 100, 123, permutation)
++            self.assertTrue(np.all(halves[ix] == halves))
++            if permutation:
++                np.testing.assert_array_equal(np.sort(ix, axis=1),
++                                              np.tile(np.arange(8), (100, 1)))
++        # Recenter each bootstrap draw, not the original sample means.
++        ix = m.indices(halves, 100, 123)
++        centered = m.center_by_half(x[ix], halves)
++        np.testing.assert_allclose(centered[:, :4].mean(axis=1), 0, atol=1e-12)
++        np.testing.assert_allclose(centered[:, 4:].mean(axis=1), 0, atol=1e-12)
++
++
++if __name__ == "__main__":
++    unittest.main()
+warning: Codex's Linux sandbox uses bubblewrap and needs access to create user namespaces.
+codex
+The supplied diff correctly handles the 37-qid joins, fixed signs, fold-stratified resampling, statistical arithmetic, and artifact replay. No actionable correctness defects were found in this text-only review; tests were not independently rerun.
+The supplied diff correctly handles the 37-qid joins, fixed signs, fold-stratified resampling, statistical arithmetic, and artifact replay. No actionable correctness defects were found in this text-only review; tests were not independently rerun.

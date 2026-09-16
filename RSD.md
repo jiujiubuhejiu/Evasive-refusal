@@ -5590,3 +5590,17 @@ binding source/config/code/output hashes. Evidence logs are
 `logs/cycle_18_projection_attention_verify.log`, and `logs/exp_18_1.json`.
 The four-panel scatter plot was visually checked: all 37 points, correct
 projection/share-loss signs, and separate primary/raw-k4 labels.
+
+
+**Execution review / phase complete:** Experiment artifacts are committed at
+`061def3`, following prediction/code commit `dca9d3f`. The initial
+`codex review --commit dca9d3f` could not access the repository because its
+sandbox failed to initialize; that attempt is not an approval. A second review
+received the full committed config/analyzer/test diff and applicable AGENTS
+instructions via stdin. It found no actionable correctness defects in qid joins,
+fixed signs, fold-stratified resampling, statistics or artifact replay.
+Evidence: `logs/cycle_18_projection_attention_review_supplied_diff.log`.
+That review was text-only and did not independently rerun tests; the main
+process passed the three synthetic contracts and exact full replay. No code
+change, metric change, additional experiment or model call followed results.
+Local Cycle 18 EXECUTE is complete; concurrent Cycle 17 remains untouched.
