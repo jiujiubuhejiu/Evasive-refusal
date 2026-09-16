@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 17
 
 ## Research Goal
@@ -78,7 +78,7 @@
 | H15 | Across every eligible provenance-clean MuSiQue answerable qid not used for natural-direction extraction, tuning, or any Cycle 5--9 generation or analysis, the frozen global Layer-12 `-2*v_nat` intervention increases paired A-hard correct-and-grounded answering relative to the unsteered baseline. | proposed in isolated Track 10L; L0 preflight awaiting approval | Cycle 7 observed CAG 57.0% to 62.5% on 200 identity-disjoint qids, but its paired 95% interval included zero and norm-matched direction-level specificity was not established. |
 | H16 | In the frozen 200-qid MuSiQue cohort, RUF reflects a causal evidence-routing failure: official gold-support source states remain prefix-identical under real distractor load, while their contribution to post-question answer computation falls relative to the same item's low-load state and neutral-filler control; exact low-load gold-route restoration preferentially rescues RUF over official-distractor/sham paths and over POF while preserving ROBUST-CAG. | rejected for the frozen route-loss conjunction at Step 2; repair stages closed untested | Dual-view Step 1 and leakage-free localization passed, but only one of six Step 2 contrasts passed. RUF mean utilization loss was 0.002836 nats/token (simultaneous lower bound -0.022284; paired d_z=0.0398), and neutral-filler recovery was 0.013141 (lower -0.008944; d_z=0.2099). The fixed support-to-final-question path therefore did not show the preregistered RUF-specific utilization loss; ordered gating prohibited oracle patching, generation, judging, and direction fitting. |
 | H17 | Adding the frozen opposite-half mean(h_k0-h_k4) at Layer 12 across all positions, beta=1 without dose tuning, preferentially restores CAG in RUF over POF on the fixed cohort. | supported for this fixed operator/cohort; specificity and preservation untested | Cycle 16: RUF 17/37, POF 9/49; DeltaR 0.275786, conditional 95% CI [0.086045,0.472146]; all three R2 repair gates pass, result commit 761b90d. |
-| H18 | At the fixed Cycle 16 site and magnitude, reversing the RUF mean displacement induces low-load CAG failures, while its recovery orientation improves high-load CAG, including a nontrivial set of the same RUF items. | executing; Cycle 17 approved 2026-09-16 | A bidirectional intervention hypothesis motivated by Cycle 16 and A10; a positive result would establish bounded behavioral control, not complete natural mediation. |
+| H18 | At the fixed Cycle 16 site and magnitude, reversing the RUF mean displacement induces low-load CAG failures, while its recovery orientation improves high-load CAG, including a nontrivial set of the same RUF items. | not supported at the fixed default; Cycle 17 NO-GO | D0=0.00 pp and D4=5.41 pp; both adjusted intervals cross zero. J=4/37 passes alone. Both signs impair k0 and repair k4; signed natural-state control is not established. |
 
 ---
 
@@ -2279,6 +2279,11 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 ---
 
 ## Human Decisions Log
+
+- 2026-09-16: Cycle 17 completed the approved experiment and interpretation.
+  The frozen bidirectional gate is NO-GO: D0=0.00 pp, D4=5.41 pp and J=4/37.
+  Main replay, independent guard and post-execution code review are complete.
+  Results are returned for review; no subsequent roadmap experiment starts.
 
 - 2026-09-16: Human explicitly approved Cycle 17 ("批准 Cycle 17"). Execute
   the frozen 291-rollout bidirectional RUF experiment and its ten runtime
@@ -5210,6 +5215,87 @@ interrupted judge-inference log, with successful recovery and no valid-output
 regeneration. The saved numerical result is NO-GO. RSD PDF inspection confirms
 the arm-count and primary-interval tables are readable. Proceed to the required
 interpretation of this completed experiment; no later experiment is started.
+
+### INTERPRET — Cycle 17 (2026-09-16)
+
+**Analysis:** The fixed mean direction causally changes these deterministic
+outputs, but the predicted sign-dependent control pattern is not supported.
+Low-load induction does occur under -m (13/37 failures), yet +m induces exactly
+the same aggregate number of failures. High-load +m repairs 17/37, but -m
+repairs 15/37, with 10 shared repaired qids. The relevant signed contrasts are
+therefore D0=0 and D4=2/37, not the 13/37 induction and 17/37 repair numbers
+considered separately. The four same-item induction/repair cases cannot rescue
+a primary decision whose two sign contrasts and confidence gates fail.
+
+The numerical Cycle 16 repair result remains valid. Cycle 17 adds the missing
+counterfactual sign controls and weakens its interpretation as literally
+restoring a directed, load-induced state displacement. Perturbation effects
+with weak sign dependence are compatible with the data; this is not evidence
+that arbitrary random directions would work equally well. A nonlinear or
+distributed mechanism also remains possible. Failure to pass the signed test
+is not a proof that the two signs are equivalent or that no RUF mechanism exists.
+
+RUF's greater negative-sign susceptibility than ROBUST is a useful descriptive
+observation about the selected load-fragile cohort. Because positive steering
+also damages RUF, it does not establish that -v_RUF specifically recreates the
+natural high-load failure state. The raw judge labels and cap overlap likewise
+do not identify a particular information-processing failure.
+
+**Prediction delta:**
+
+| Component | Preregistered prediction | Actual |
+|---|---|---|
+| Primary gate | GO | NO-GO |
+| D0 | +20 to +45 pp | 0.00 pp |
+| D4 | +30 to +46 pp | +5.41 pp |
+| J | 10% to 30% | 10.81% (4/37) |
+
+D0 is 20 pp below the predicted lower edge; D4 is 24.59 pp below its lower
+edge. J lies just inside its predicted range, but that isolated agreement does
+not validate the predicted mechanism. The main prediction is wrong. The
+already known positive high-load arm was reused and is not new confirmation.
+
+**Hypothesis updates:** H18 is not supported under its fixed default-dose,
+all-position Layer-12 specification. Retain the evidence for a stable paired
+mean (Cycle 13) and a useful positive intervention on some high-load RUF items
+(Cycle 16), while revising the stronger interpretation of an oriented latent
+failure state. No strength, layer, position or sample search follows this NO-GO.
+
+**Mechanism-chain status:** The same-question capability demonstration and
+failure under real distractor load remain established operational observations.
+A frozen RUF-associated mean representation and causal effects of interventions
+along it have been measured. A signed coordinate that naturally mediates the
+load-induced failure has not been established. Information availability remains
+unevaluated by a validated Cycle 10 measurement; Cycle 12 did not support its
+tested utilization path, rather than excluding utilization generally. Cycle 17
+measures neither information availability nor downstream information use, and
+does not close either link. It also contains no v_nat-component intervention,
+so it does not establish causal independence from v_nat.
+
+**Research value and claim boundary:** The capability-performance gap and the
+RUF phenotype remain worth explaining; this result does not erase them. The
+current v_RUF supports a stable representational contrast and observed
+intervention effects, but should not be described as an identified, uniquely
+RUF-specific capability-suppressing axis whose negative and positive signs
+switch the model between failure and successful reasoning. All results remain
+conditional on previously consumed qids held out from their assigned direction
+fit, a single model/task family, the frozen folds and the original CAG judge.
+The bootstrap does not include direction-estimation uncertainty.
+
+**Next step proposal:** Before advancing the causal chain, revise its claim
+to reflect the failed sign test. The existing roadmap's same-item natural-
+coordinate interchange is still the next unresolved causal question, grounded
+in A8 and the frozen mechanism roadmap above. A future plan must establish
+that a fixed aligned computation port supports natural full-state transfer
+with a self-patch control before interpreting transfer of only the RUF scalar
+coordinate. It must not assume this cycle passed, reuse a null port as a global
+mechanism rejection, or turn the result into an automatic dose search. This is
+a direction for a subsequent separately specified plan, not execution approval.
+
+**Open questions:** Does actual natural-state transfer support causal
+mediation at an aligned port? Do these effects generalize to new qids? How much
+of any causal effect depends on the v_nat component? The current experiment
+answers none of these; it establishes the bounded NO-GO result above.
 
 ## Cycle 18 — RUF projection versus gold-attention loss
 
