@@ -84,6 +84,16 @@
 
 ## Code Architecture
 
+**Cycle 18 projection/attention correlation:**
+`configs/cycle18_projection_attention.yaml` binds the frozen Cycle 13 scalar
+projections and Cycle 14 attention measurements. The CPU-only
+`scripts/analyze_cycle18_projection_attention.py` joins all 37 RUF qids,
+computes fixed correlation panels and uncertainty, plots them, and replays the
+saved numerical artifacts. `tests/test_cycle18_projection_attention.py` checks
+identity/sign alignment and statistics against independent synthetic references.
+Outputs live in `outputs/cycle18_projection_attention/`. No model, activation
+tensor, direction fitting, generation, judging, or earlier-code change is needed.
+
 **Cycle 16 fixed mean RUF steering:** `configs/cycle16_ruf_steering.yaml`
 binds Cycle 13 directions/splits, Cycle 9 labels/R2 endpoints and unchanged
 Cycle 7 helpers. `scripts/cycle16_ruf_steering.py` freezes 86 evaluation qids,
@@ -2258,6 +2268,12 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 ---
 
 ## Human Decisions Log
+
+- 2026-09-16: Human prioritizes the existing-data correlation between Cycle 13
+  layer-12 v_RUF projections and Cycle 14 layer-9/layer-12 gold-share losses on
+  exactly the same 37 RUF qids, explicitly excluding new forwards. This authorizes
+  the bounded Cycle 18 retrospective supplement. Concurrent Cycle 17 execution
+  and its global status remain unchanged by this independent CPU task.
 
 - 2026-09-15: Human requests the missing Cycle 13 v_RUF steering experiment,
   copying R2 on held-out RUF/POF at k4 with positive addition and beta=1 times
@@ -5013,3 +5029,95 @@ correctness defect in signs, counts, endpoints or paired bootstrapping. Its
 workspace tools could not run because of the review sandbox; local tests,
 independent mean/assignment reconstruction and actual model replays were
 performed by the main process. Evidence: `logs/cycle_17_preexecution_review.log`.
+
+
+## Cycle 18 — RUF projection versus gold-attention loss
+
+### PLAN — authorized existing-data correlation (2026-09-16)
+
+**Proposed by:** human-refined-by-AI. **Effort level:** low.
+**Human authorization:** The user explicitly requests calculating correlations
+on the same 37 RUF items using existing Cycle 13/14 data, with no new forwards.
+This authorizes the bounded offline analysis and ordinary definitions below;
+no redundant approval is needed. Cycle 17 is concurrently executing in another
+session: preserve its global status and all its files. Cycle 18 is an isolated
+manual supplement, with its own local phase and final checkpoint.
+
+**Grounding:** All files currently in context/ (SOURCES.md and SURVEY.md) were
+read. Source L8 motivates paired same-question load changes; A40 supplies the
+document-normalized attention metric; A38 and the primary-source interpretation
+audit require separating allocation, downstream use and causal mediation.
+Cycle 13 heldout_projections.jsonl and Cycle 14 measurements.jsonl provide the
+exact existing measurements. Cycle 15 motivates checking the two fitted-direction
+strata before interpreting a pooled statistic. Prior group-average results are
+known, but the itemwise cross-cycle correlations have not been calculated.
+
+**Frozen sample and join:** All 37 RUF qids, no exclusions. Join by qid, never
+row order. Validate source SHA256 against the original reports/manifests, exact
+RUF labels, unique condition/site/layer keys, complete 37 x 2 x 3 x 2 attention
+coverage, finite values and the original opposite-half A/B assignments (19/18).
+Cross-check k4 projections against the existing scalar-refusal records. No
+tensor loading, fitting, sign selection, model call, generation or judge call.
+
+**Variables:** At the layer-12 final-prompt residual, primary x_i is the existing
+opposite-half paired projection (h_k0-h_k4) dot unit(v_RUF_train), positive in the
+frozen recovery orientation. Secondary x_i is the existing raw k4 projection
+h_k4 dot v_RUF, whose negative is the earlier refusal-risk score. Report both
+definitions explicitly, rather than selecting between them after results.
+For each attention layer l in {9,12}, y_il=S_il(k0)-S_il(k4R), with Cycle 14's
+head-averaged, length-normalized document-union gold share. Primary query site
+is assistant_boundary, matching the projection's final-prompt position.
+final_question and first_output_token are fixed descriptive site diagnostics.
+k0 share is one by construction; within-RUF y therefore varies as 1-S(k4).
+This is not the earlier RUF-minus-ROBUST group contrast.
+
+**Primary metric and uncertainty:** Report the two pooled Pearson r values
+between paired projection x and boundary loss y, on all 37 items. Conventional
+two-sided Pearson beta-null p values are adjusted by Holm over these two layers
+only. These p values assume independent fixed-score observations under the
+Pearson null, and are not a causal or end-to-end cross-fitting test.
+Preserve all columns for each sampled qid and resample within the frozen train
+fold using 20,000 PCG64 bootstrap draws, seed 20260918. Report ordinary 95%
+percentile intervals and individual 97.5% intervals (1.25/98.75 percentiles),
+giving approximate simultaneous 95% coverage for the two primary layers.
+These intervals condition on the fitted directions and stratum sizes; they do
+not include vector-estimation uncertainty or solve cross-fit dependence.
+
+**Fixed robustness diagnostics:** Spearman rho and its conventional two-sided
+p, per-half Pearson r, leave-one-out Pearson range, and pooled correlation
+after subtracting each training half's x/y means. The centered diagnostic has
+a two-sided, plus-one within-half pairing-permutation p (20,000 permutations,
+PCG64 seed 20260919) and paired, within-half bootstrap interval; this checks
+between-fit offsets rather than establishing fresh-sample independence.
+Use the same resamples/permutations across layers. Raw-k4 and other-site panels
+are descriptive, carry ordinary conditional intervals, and cannot replace
+the primary tests. No head search, new confound regression, repair-outcome
+join or additional direction comparison.
+
+**Prediction:** Tentatively expect |r| < 0.30 at both primary layers, informed
+by Cycle 14's small between-group excess loss but not logically implied by it.
+The per-item association could differ from the group contrast. If the prediction
+fails, record the magnitude/direction; an association motivates a possible
+shared signal but does not establish a shared causal mechanism.
+
+**Interpretation boundary:** A nonsignificant correlation cannot directly
+confirm mechanistic independence, especially with n=37, selection on RUF status,
+and two cross-fitted directions. Linear/monotonic nonassociation does not
+exclude nonlinear relationships or omitted heads/facts/timing. No equivalence
+threshold or causal gate is introduced. Confidence bounds, not p>0.05 alone,
+will determine how strong an association remains compatible with these data.
+
+**Execution mode:** manual, one frozen CPU analysis.
+**Estimated cost:** minutes on CPU; zero model/API calls and zero GPU allocation.
+**Files:** config, analyzer, focused tests, outputs/cycle18_projection_attention/,
+logs/cycle_18_projection_attention*, RSD plus generated PDF and snapshots.
+**Verify:** .venv/bin/python scripts/analyze_cycle18_projection_attention.py verify
+**Guard:** .venv/bin/python -m unittest discover -s tests -p test_cycle18_projection_attention.py -v
+**Alternatives considered:** N/A (low effort; human-specified analysis).
+
+### EXECUTE — pre-state
+
+Source analysis records are frozen and only their schema/provenance has been
+inspected for this analysis; no joined correlation has run. Prediction/config/code
+must be committed before calculate. Unrelated staged/unstaged files and the
+concurrent Cycle 17 experiment are excluded from Cycle 18 commits.

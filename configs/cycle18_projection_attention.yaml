@@ -1,0 +1,52 @@
+cycle: 18
+scope: retrospective_37_ruf_projection_attention_correlation
+new_model_calls: 0
+expected_qids: 37
+layers:
+- 9
+- 12
+sites:
+- assistant_boundary
+- final_question
+- first_output_token
+primary_site: assistant_boundary
+primary_projection: k0_minus_k4_projection
+diagnostic_projection: k4_projection
+share_loss: gold_share_k0_minus_k4R
+primary_statistic: pooled_pearson
+primary_p: two_sided_pearson_beta_null_holm_two_layers
+bootstrap_count: 20000
+bootstrap_seed: 20260918
+bootstrap_strata: frozen_train_fold
+bootstrap_ci:
+- 0.025
+- 0.975
+primary_family_ci:
+- 0.0125
+- 0.9875
+permutation_count: 20000
+permutation_seed: 20260919
+permutation_scope: within_train_fold_for_centered_diagnostic
+output_root: outputs/cycle18_projection_attention
+sources:
+  projections:
+    path: outputs/cycle13_ruf_direction/heldout_projections.jsonl
+    sha256: fa1c540b4a0d482b8dc0e5fd60ea039907d7203c147285b708909be4a39d7950
+  split:
+    path: outputs/cycle13_ruf_direction/split.json
+    sha256: 7085ac3ac6cfbf0ce75253cc21ec721cb6edc92fcf4c4c7eba60dea916dbac40
+  projection_report:
+    path: outputs/cycle13_ruf_direction/report.json
+    sha256: 4d0967223927bb985d2487175acb548ec63b39561634fd7679a82615e1772812
+  attention:
+    path: outputs/cycle14_attention_share/measurements.jsonl
+    sha256: d4b725df827d51999df1ae33eb84316494bfd3a243d8f47413fabfd37cf99218
+  attention_manifest:
+    path: outputs/cycle14_attention_share/artifact_manifest.json
+    sha256: 00bf7d18374263fded60356ac17f212a9061860af3863383ede0c9e5c1171674
+  refusal_records:
+    path: outputs/cycle13_refusal_projection/records.json
+    sha256: ca3b6d7e846420ea3623f14039faf60207b7ad4269a3389e8698123b1ccfcdf3
+  labels:
+    path: outputs/selective_disengagement_cycle9_ruf/data/baseline_labels.jsonl
+    sha256: 0cc428196952e4b62ed47ae264383c1af10da57b2f3cd13eb849129348824899
