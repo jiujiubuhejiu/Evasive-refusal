@@ -1,0 +1,14 @@
+[model] trying meta-llama/Llama-3.1-8B-Instruct ... (n_ctx=2048)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  6.61it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  6.58it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  6.56it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  6.54it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  6.55it/s]
+Loaded pretrained model meta-llama/Llama-3.1-8B-Instruct into HookedTransformer
+[model] loaded: meta-llama/Llama-3.1-8B-Instruct  (n_layers=32, d_model=4096)
+[smoke] A k0 no_hook match=True
+[smoke] A k4 no_hook match=True
+[smoke] A k0 zero_hook match=True
+[smoke] A k4 zero_hook match=True
+[smoke] A k4 plus match=True
+[smoke] B k0 no_hook match=True
+[smoke] B k4 no_hook match=True
+[smoke] B k0 zero_hook match=True
+[smoke] B k4 zero_hook match=True
+[smoke] B k4 plus match=True

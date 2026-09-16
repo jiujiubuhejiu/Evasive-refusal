@@ -1,0 +1,16 @@
+[model] trying meta-llama/Llama-3.1-8B-Instruct ... (n_ctx=2048)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  6.48it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  6.42it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  6.44it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  6.53it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  6.49it/s]
+[model] failed meta-llama/Llama-3.1-8B-Instruct: OutOfMemoryError: CUDA out of memory. Tried to allocate 112.00 MiB. GPU 0 has a total capacity of 21.97 GiB of which 88.00 MiB is free. Including non-PyTorch memory, this process has 8.93 GiB memory in use. Process 289
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/cycle17_ruf_bidirectional.py", line 406, in <module>
+    else: globals()[args.command]()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/cycle17_ruf_bidirectional.py", line 175, in smoke
+    model, tokenizer = load_subject()
+                       ^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/cycle17_ruf_bidirectional.py", line 146, in load_subject
+    loaded = load_model(candidates=('meta-llama/Llama-3.1-8B-Instruct',), device='cuda', dtype=torch.bfloat16, n_ctx=2048)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/lazymode/model.py", line 79, in load_model
+    raise RuntimeError(f"All model candidates failed; last error: {last_err}")
+RuntimeError: All model candidates failed; last error: CUDA out of memory. Tried to allocate 112.00 MiB. GPU 0 has a total capacity of 21.97 GiB of which 88.00 MiB is free. Including non-PyTorch memory, this process has 8.93 GiB memory in use. Process 2891692 has 12.96 GiB memory in use. Of the allocated memory 8.73 GiB is allocated by PyTorch, and 17.58 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

@@ -4997,3 +4997,19 @@ load-specific prompt lengths exactly, with no prompt exceeding 1,788 tokens.
 The initial module-style unittest invocation could not import this non-package
 test directory; discovery ran the unchanged tests successfully. No model
 forward or new judgment occurred in these checks.
+
+**Experiment 17.1 — runtime gate PASS:** All 10 preregistered replays match
+the frozen decoded output and token count. New zero-hook/no-hook token IDs
+also match exactly. Evidence: `outputs/cycle17_ruf_bidirectional/smoke.json`
+(10 replay records) and `logs/cycle_17_runtime_smoke_retry.log`. An earlier
+startup on GPU 1 encountered a newly started unrelated process and ran out
+of memory during loading, before any forward or replay; its original log
+is retained as `logs/cycle_17_runtime_smoke.log`. Moving to idle GPU 7
+resolved the resource collision without changing code or scientific settings.
+The execution inputs/code were committed at `2427ea5` before these calls.
+
+**Pre-execution review:** The supplied-source Codex review found no actionable
+correctness defect in signs, counts, endpoints or paired bootstrapping. Its
+workspace tools could not run because of the review sandbox; local tests,
+independent mean/assignment reconstruction and actual model replays were
+performed by the main process. Evidence: `logs/cycle_17_preexecution_review.log`.
