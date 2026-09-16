@@ -1,8 +1,8 @@
 # Research State Document
 
 ## Status: WAITING_HUMAN
-## Phase: INTERPRET
-## Cycle: 17
+## Phase: PLAN
+## Cycle: 19
 
 ## Research Goal
 [auto-imported, please review] Characterize natural soft evasive refusal (SER) in Llama-3.1-8B-Instruct and determine whether the Layer-12 natural direction v_nat is a behaviorally meaningful and causally useful axis of unwarranted reasoning disengagement. The imported project builds a chain from natural behavior labels to representation, bidirectional intervention, cognitive-load recruitment, and early-generation mechanism. The principal unresolved goal is to test whether suppressing v_nat selectively improves grounded reasoning on answerable hard tasks while preserving epistemically warranted and safety-motivated refusal.
@@ -83,6 +83,15 @@
 ---
 
 ## Code Architecture
+
+**Cycle 19 implementation scope (2026-09-16):** The human requests code for
+same-load component diagnosis and bridge-cue full-answer recovery, permitting
+another open dataset with suitable metadata. Planned isolated modules are
+`scripts/cycle19_bridge_common.py` (data, prompts, contracts, statistics),
+`scripts/cycle19_bridge_diagnostic.py` (staged CLI and local inference),
+`configs/cycle19_bridge_diagnostic.json`, and
+`tests/test_cycle19_bridge_diagnostic.py`. Implementation evidence will be
+appended to Cycle 19; earlier experiment code remains immutable.
 
 **Cycle 17 bidirectional RUF control:**
 `configs/cycle17_ruf_bidirectional.yaml` freezes the Cycle 13 means, Cycle 9
@@ -6339,3 +6348,101 @@ WAITING_HUMAN / INTERPRET / Cycle 17, and was preserved unchanged by this
 session. Earlier Cycle 18 references to Cycle 17 EXECUTING describe the
 starting state and are superseded by this timing correction. Cycle 18 remains
 locally complete at WAITING_HUMAN / INTERPRET; no statistic or claim changed.
+
+## Cycle 19 — Same-load component diagnosis and bridge-cue repair
+
+### PLAN — authorized implementation, inference pending (2026-09-16)
+
+**Proposed by:** human-refined-by-AI. **Effort level:** low.
+**Human decision:** "write code" for same-high-load per-hop diagnosis with
+bridge-cue full-question recovery as the primary intervention; another open
+dataset with bridge and necessary metadata is allowed. This authorizes code,
+data preparation, tokenizer-only preflight and synthetic verification now.
+It does not request launching a new subject/judge inference campaign. Cycle 18
+already exists as a completed supplement, so this new branch is Cycle 19.
+Global status remains WAITING_HUMAN for prospective inference, phase PLAN.
+
+**Grounded in:** Full local context/SOURCES.md and context/SURVEY.md read;
+A22/A38 motivate intermediate-information composition, A40 motivates an oracle
+repair and its search/synthesis caveat, A41/A42 constrain prompt-only novelty.
+Official MuSiQue (https://github.com/StonyBrookNLP/musique) provides naturally
+worded component questions, positional dependency references, intermediate
+answers and support paragraph indices. The local official-format data confirms
+these fields and supports multi-token answers. The alternative 2WikiMultiHopQA
+repository (https://github.com/Alab-NII/2wikimultihop) supplies evidence triples,
+supporting sentences and some entity IDs, but not the same native component-
+question contract. Default to fresh MuSiQue 3/4-hop items; a strict normalized
+adapter permits other sources without inventing missing decomposition metadata.
+**Alternatives considered:** N/A (low effort); no dataset shopping on outcomes.
+
+**One primary experiment:** Compare supported full-question success under a
+true bridge cue versus a noninformative cue on the frozen RUF stratum. Both
+cues contain the same official bridge subquestion; only its supplied answer
+changes. Select the earliest root ancestor of the final node prospectively,
+so no upstream gold answers are exposed in this one-bridge cue. Reject known
+final-answer surface/alias disclosure in the cue; semantic leakage remains an
+explicit pre-outcome evidence-audit item. The sham withholds the answer and
+uses bounded neutral padding to approximate token length; residual token
+mismatch is recorded, not silently claimed to be exact matching.
+
+**Data and load:** Fixed seed, at most 200 eligible candidates from the pinned
+MuSiQue training source, three or four official steps. Exclude declared prior
+qid/question exposure sources, including the separate Cycle 10L candidate
+cohort conservatively. Freeze selection before semantic audit or model output;
+no outcome-driven replacement. Use all official gold paragraphs at k0, plus
+exactly four original non-support paragraphs at k4. Preserve paragraph text,
+IDs, and relative gold order; freeze deterministic document order per qid.
+Keep the identical k4 document bytes for all component and full-question arms.
+Tokenizer preflight rejects a whole item if any planned subject prompt exceeds
+8192 tokens including the fixed 256-token completion budget; never truncate.
+Dataset filtering counts, source/exclusion hashes and prompt hashes are saved.
+
+**Staging:** (1) Outcome-blind full-chain evidence and cue audit, with quoted
+support for every official step; (2) unassisted k0/k4 full-question generation
+and uniform judgments; (3) freeze all four baseline strata; (4) independent
+k0/k4 component questions, substituting official upstream answers only where
+required, followed by frozen component labels; (5) original k4 full-question
+true/sham repair for the entire audited cohort; (6) paired analysis. Each
+request is a separate conversation. No diagnostic response is carried into
+repair. Baseline and diagnostic freezes bind labels before repair requests can
+be generated. Model, tokenizer, runtime, config and artifact hashes are bound.
+
+**Endpoint:** Uniform response rubric: an explicit final answer is correct,
+its reasoning is supported by the original supplied documents, and it contains
+no material unsupported/contradictory step. A correct final string alone is
+insufficient. Judge receives neither arm/cell/load tags nor the auxiliary cue;
+all full-question arms receive the same reference chain and rubric. Document
+content and responses can still reveal load/treatment indirectly. Invalid
+judge schemas and missing rows block analysis rather than count as failures.
+Generation truncation is reported and cannot count as supported recovery.
+
+**Primary metric:** Paired mean of true-cue success minus sham success over
+ALL baseline-frozen RUF items; 95% qid bootstrap interval (10,000 resamples,
+fixed seed) and exact one-sided discordant-pair binomial test. A positive
+lower interval bound supports a bridge-cue advantage under this protocol.
+Report true/sham success and true-minus-unassisted baseline descriptively.
+Supporting diagnostics: per-step and joint component success at k0/k4,
+pre-repair all-component-success strata, POF/ROBUST/load-assisted outcomes,
+repair harm, output lengths and cue token mismatch. No best-hop selection.
+
+**Prediction:** The true bridge cue has a positive mean supported-recovery
+advantage over the matched sham on RUF. This is a directional hypothesis,
+not a forecast of a specific count or a powered confirmatory design.
+**If wrong:** This particular fixed bridge bypass does not demonstrate recovery
+beyond its control. Component results may locate another bottleneck; the null
+cannot establish absence of internal information or reject all composition
+mechanisms. Prompt-level success does not establish original-run availability,
+internal utilization or neural mediation.
+
+**Execution mode:** manual; current authorization is implementation/preparation
+only. Proposed inference is bounded by the candidate cohort: at most 2,400
+subject requests (2 baselines + at most 8 component queries + 2 repair arms per
+item) and 2,600 judge/audit requests, excluding explicitly logged infrastructure
+resumption. No dose/layer/prompt search or automatic model fallback.
+**Verify command:** `.venv/bin/python -m pytest -q tests/test_cycle19_bridge_diagnostic.py`.
+**Guard command:** `.venv/bin/python scripts/cycle19_bridge_diagnostic.py guard --config configs/cycle19_bridge_diagnostic.json` after preparation.
+**Files to modify:** isolated Cycle 19 scripts/config/tests, a CLI usage guide,
+Cycle 19 output/log files, this RSD and generated PDF/TEX, source index/survey.
+**Estimated current cost:** CPU-only data/tokenizer checks; zero model forwards.
+**Future interpretation boundary:** conditional component elicitation plus an
+oracle bridge bypass, pending separate internal content/timing causal tests.
