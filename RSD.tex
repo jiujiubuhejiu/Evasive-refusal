@@ -6215,6 +6215,95 @@ definition. Their high-load baseline error rate is 100\%, so adding the putative
 accuracy should be supported by the relevant evidence and correct reasoning links. The preceding audit identified responses that reach the reference answer with an incorrect entity chain or missing evidential step. Thus the present 17/37 and 15/37 are raw-primary model-judged CAG observations, not 37-item human-validated measurements of reasoning restoration. Addressing that validity limit is necessary for interpreting the effect as recovered reasoning, irrespective of whether bidirectional control is pursued. The current evidence supports observed repair effects and an open mechanism question; it does not establish independence from v\_nat or fully close the availability/utilization/causal-repair chain.
 
 
+\subsection*{INTERPRET synthesis — recovery-centered closure proposal (2026-09-16)}
+
+\noindent \textbf{Human question and scope:} The user asks what next step would bring the
+
+previous value/causal story to a conclusion. This is a strategic proposal within Cycle 17 interpretation, informed also by the completed independent Cycle 18 below. It does not reopen the Cycle 17 gate, create a new PLAN, authorize inference, or change historical labels. Both context/SOURCES.md and context/SURVEY.md were reread before this proposal.
+
+
+\noindent \textbf{Evidence determining the priority:} Cycle 16 reports 17/37 RUF repairs
+
+versus 9/49 POF repairs under its frozen raw-primary judge; Cycle 17's reverse sign also repairs 15/37. These support investigating recovery while leaving the natural signed-state explanation unresolved. The qualitative audit above also found incorrect entity chains and missing evidence bridges among selected cases; its error prevalence is unknown. Cycle 18's primary boundary correlations are r=0.032674/0.019077, with simultaneous intervals still admitting moderate associations. They do not support a simple displacement-to-gold-share-loss story, nor prove independence. Evidence: Cycle 16 report.json (434 lines), Cycle 17 report.json and logs/cycle\_17\_reaudit\_cases.json (audit commit ed9d574), and Cycle 18 report.json (519 lines; result commit 061def3).
+
+
+\noindent \textbf{Recommended closure target:} Establish, if supported, that a frozen
+
+low-dimensional component of a same-item low-load state can causally contribute to restoring evidence-supported high-load answers. The immediate decisive test is recovery-oriented natural-coordinate interchange. The full claim that information was already internally available but was not used remains a separate, stronger claim requiring a validated content measurement and a content-specific causal intervention. Neither an accuracy gain nor attention correlation can supply those missing links.
+
+
+\noindent \textbf{Grounded in:} A8's distributed interchange intervention motivates replacing
+
+natural coordinate values; A22 motivates oracle repair with a frozen port; A38 separates recall from downstream use. A40's gold-index instruction is explicitly an oracle diagnostic that also eases search/synthesis, so it motivates a repair-first question without identifying our internal mechanism. A20 and the local audit motivate checking evidence-chain validity. Relevant primary sources were rechecked: https://arxiv.org/html/2303.02536v4, https://aclanthology.org/2024.acl-long.550/ and https://aclanthology.org/2026.acl-long.1937.pdf. These are methodological precedents; none establishes this proposed RUF effect.
+
+
+\noindent \textbf{Prerequisite — validate what is being recovered:} Freeze a uniform rubric
+
+that checks the final answer, referenced entities and necessary evidence links, with the same requirements across loads and interventions. Remove explicit load labels and load-specific guidance from judge inputs; actual context length/content can still reveal load, so complete load blinding is impossible. Judges should be blind to intervention, cohort and paired outcomes. Audit the original baseline cohort uniformly, not just selected rescues, and assess evidence sufficiency independently of treatment outcomes. Re-evaluation must be a separately versioned audit, preserving every original label/result. For confirmation, freeze evidence eligibility and k0/k4 baseline judgments on identity-disjoint qids before opening any treatment outcomes. A new judge alone does not establish validity; independent evidence-based adjudication is needed. Correct visible reasoning is still not proof of faithful internal computation.
+
+
+\noindent \textbf{Core experiment — recover the natural RUF coordinate at a matched port:}
+
+Use the existing frozen unit recovery vector u, with any choice between the two frozen fits assigned without inspecting new outcomes. Let h0 and h4 be the same item's unsteered residual states at one semantically aligned port, Delta=h0-h4, and P=u*u\textasciicircum{}T. Begin with the Layer-12 final-prompt port where the direction was defined. Every recipient still receives the original k4 prompt. Only the designated residual state is replaced; the rest of the recipient computation and its caches are not copied from k0.
+
+
+\begin{longtable}{ll}
+\toprule
+\textbf{Arm} & \textbf{Residual at the selected k4 port} \\
+\midrule
+\endhead
+B: baseline/self-patch & h4 \\
+R: RUF component only & h4 + P*Delta \\
+F: full state at this port & h4 + Delta = h0 \\
+O: orthogonal component only & h4 + (I-P)*Delta \\
+\bottomrule
+\end{longtable}
+
+R is equivalently h4 + (u\textasciicircum{}T h0-u\textasciicircum{}T h4)*u. Its coordinate comes from this item's natural low-load state; there is no beta search. O restores all other coordinates at this port while keeping the RUF coordinate at its original high-load value. Thus F versus O tests the RUF contribution in the context of the other restored components. This is a four-cell factorial interchange, not addition followed by subtraction that algebraically cancels one steering operation. Low-load error induction is not a primary success requirement.
+
+
+\noindent \textbf{Primary and supporting comparisons:} The primary recovery contrast is
+
+mean(Y\_R-Y\_B), where Y is the newly validated evidence-supported correctness endpoint. The targeted supporting contrast is mean(Y\_F-Y\_O). A positive first contrast supports partial recovery from replacing this component; a positive second shows that the component contributes in the full-transfer background. Their agreement is stronger evidence for the proposed mechanism than damage alone. F versus B calibrates transfer at the port, and self-patch versus an ordinary no-hook replay checks implementation. Report all four arms on the entire frozen cohort, without selecting F-successful or R-successful items. The interpretation of each contrast, minimum meaningful effect, paired uncertainty/multiplicity procedure, cohort size and stopping rule must be committed in an executable PLAN before new outcomes. This proposal supplies no numerical prediction or claimed pass for that unrun experiment.
+
+
+\noindent \textbf{Operator and sampling limits:} Cycle 16's global all-position addition does
+
+not establish efficacy of a single-position interchange. Full-state transfer at this port is a candidate positive control, not a guaranteed recovery or a theoretical upper bound. Mixed coordinates can interact nonlinearly. If both R and F fail to improve behavior, this port cannot resolve the global mechanism question. If R works while F fails, retain the R result; the larger patch may be disruptive. Any alternate port needs a separate development freeze, not a best-port search on the confirmation cohort. The old 37 items are development evidence, not fresh confirmation simply because they were held out of their assigned direction fit. Baseline screening and direction assignment must precede treatment outcomes on the new cohort.
+
+
+\noindent \textbf{Bounded interpretation and stopping decisions:}
+
+
+\begin{itemize}[nosep]
+  \item R improves and F exceeds O: support a causal contribution from the natural
+\end{itemize}
+RUF coordinate at this port; assess effect sizes and uncertainty. This is conditional evidence, not global necessity, uniqueness or complete mediation.
+
+\begin{itemize}[nosep]
+  \item R improves without an established F-minus-O effect: retain partial repair
+\end{itemize}
+evidence; the stronger dependence claim remains unestablished, including when uncertainty is too wide to decide it.
+
+\begin{itemize}[nosep]
+  \item F improves but R does not: the scalar is insufficient at this port. An
+\end{itemize}
+F-minus-O effect could still show a conditional contribution requiring other components. Otherwise conclude that low-load state transfer is helpful without attributing its benefit to the proposed one-dimensional component.
+
+\begin{itemize}[nosep]
+  \item Both fail, or measurement validity fails: stop this proposed mechanism
+\end{itemize}
+claim at the corresponding limitation; do not search doses/ports until a desired result appears or reinterpret the historical NO-GO as a pass.
+
+
+\noindent \textbf{How to finish rather than expand indefinitely:} Retain fixed beta=1 raw-mean
+
+steering as the practical repair reference, reported separately from the item-specific oracle. If the natural-coordinate test gives credible support, the limited mechanistic story is demonstrated low-load success, high-load failure, a frozen representational component, and counterfactual recovery. Specific superiority to generic perturbation still needs a prespecified norm-matched random-direction distribution. A claim of a contribution beyond v\_nat additionally needs interventions on the v\_nat-orthogonal RUF component and appropriate component/dose controls; small cosine and Cycle 18 correlation results cannot establish this. These are targeted claim-dependent completion checks after the core recovery test, not a new open-ended ablation campaign. If the main claim remains recovery plus a local causal contribution, do not describe it as an independent RUF mechanism or a solved availability/use chain.
+
+
+The oracle requires the same item's k0 run and does not by itself yield a deployable high-load repair policy. No new experiment or model call was run for this synthesis; global status remains WAITING\_HUMAN / INTERPRET / Cycle 17.
+
+
 \newpage
 \section{Cycle 18 — RUF projection versus gold-attention loss}
 
