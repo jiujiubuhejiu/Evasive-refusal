@@ -1,0 +1,45 @@
+{
+  "analysis": {
+    "bootstrap_resamples": 10000
+  },
+  "data": {
+    "candidate_limit": 200,
+    "exclude_paths": [
+      "outputs/selective_disengagement/data/historical_exclusions.json",
+      "outputs/selective_disengagement_cycle6_refined/data/development_matched.jsonl",
+      "outputs/selective_disengagement_cycle7_direct/data/development_enriched_metadata.jsonl",
+      "outputs/selective_disengagement_cycle9_ruf/data/baseline_labels.jsonl",
+      "outputs/selective_disengagement_cycle10l_fullcohort/data/eligible_fullcohort.jsonl"
+    ],
+    "format": "musique",
+    "history_root": "outputs",
+    "hops": [
+      3,
+      4
+    ],
+    "path": "/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_dev.jsonl",
+    "sha256": "8cab31d56a3a1c4ef491b205a8dab3f1ac9c66e472098c6cf1de4e20294f7a4a"
+  },
+  "judge": {
+    "context_window": 16384,
+    "dtype": "bfloat16",
+    "id": "Qwen/Qwen2.5-14B-Instruct",
+    "max_new_tokens": 1024,
+    "path": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--Qwen--Qwen2.5-14B-Instruct/snapshots/cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+    "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8"
+  },
+  "output": "outputs/cycle19_bridge_diagnostic",
+  "runtime": {
+    "shards": 4
+  },
+  "schema": "cycle19_bridge_v1",
+  "seed": 19017,
+  "subject": {
+    "context_window": 8192,
+    "dtype": "bfloat16",
+    "id": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+    "max_new_tokens": 256,
+    "path": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Meta-Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659"
+  }
+}

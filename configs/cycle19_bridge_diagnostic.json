@@ -4,17 +4,16 @@
   "output": "outputs/cycle19_bridge_diagnostic",
   "data": {
     "format": "musique",
-    "path": "/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_train.jsonl",
-    "sha256": "b1cd998f7e0e2838d6fda024e4ad1eb0e7fc3edefdadb0bd9b5b10b0907f2034",
+    "path": "/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_dev.jsonl",
+    "sha256": "8cab31d56a3a1c4ef491b205a8dab3f1ac9c66e472098c6cf1de4e20294f7a4a",
+    "history_root": "outputs",
     "hops": [3, 4],
     "candidate_limit": 200,
     "exclude_paths": [
       "outputs/selective_disengagement/data/historical_exclusions.json",
-      "outputs/selective_disengagement/data/validation_candidate_pool.jsonl",
-      "outputs/selective_disengagement/data/test_candidate_3_4hop.jsonl",
       "outputs/selective_disengagement_cycle6_refined/data/development_matched.jsonl",
       "outputs/selective_disengagement_cycle7_direct/data/development_enriched_metadata.jsonl",
-      "outputs/selective_disengagement_cycle10l_fullcohort/data/historical_qids.jsonl",
+      "outputs/selective_disengagement_cycle9_ruf/data/baseline_labels.jsonl",
       "outputs/selective_disengagement_cycle10l_fullcohort/data/eligible_fullcohort.jsonl"
     ]
   },

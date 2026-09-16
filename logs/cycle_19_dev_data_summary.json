@@ -1,0 +1,27 @@
+{
+  "n_items": 200,
+  "ranked_candidates": 241,
+  "construction_attempted": 201,
+  "exclusions_n_qids": 23850,
+  "exclusions_n_questions": 22821,
+  "dropped": {
+    "duplicate_question": 1,
+    "historical_exposure": 1576,
+    "hop_filter": 600,
+    "unanswerable": 2417
+  },
+  "status": "PREPARED_NOT_SEMANTICALLY_VALIDATED",
+  "hop_counts": {
+    "3": 154,
+    "4": 46
+  },
+  "max_subject_calls": 2092,
+  "cue_mismatch_min": 0,
+  "cue_mismatch_max": 3,
+  "cue_exact_matches": 22,
+  "maximum_prompt_tokens": 2054,
+  "history_index_bytes": 3846762,
+  "output_history_qids": 22729,
+  "output_history_questions": 22821,
+  "history_source_count": 36
+}

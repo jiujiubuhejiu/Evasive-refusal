@@ -41,7 +41,8 @@ Use the existing repository environment:
 .venv/bin/python scripts/cycle19_bridge_diagnostic.py --help
 ```
 
-No new dependency is required. The default config pins existing local MuSiQue,
+No new Python dependency is required; history inventory also uses `rg`.
+The default config pins the existing local MuSiQue **dev** split,
 Llama-3.1-8B-Instruct and Qwen2.5-14B-Instruct snapshots. On another machine,
 edit the paths in a new config **before** preparing its output directory.
 Weights are loaded only by `generate` and `judge`, using local files only.
@@ -66,6 +67,14 @@ an existing output directory. Use `--output /path/to/new/run` consistently on
 every command for an independent run. Source/config/code hashes, local snapshot
 file identities, exclusions, construction attrition and prompt hashes are saved.
 Preparation does not certify semantic answerability.
+
+Historical exclusions combine the declared reservation/deny files and an
+index of actual output-bearing JSON/JSONL records in `data.history_root`.
+The current output directory is excluded from that inventory. Pure candidate
+metadata does not establish model-outcome exposure; the resulting cohort is
+described as **outcome-unseen in the indexed history**, not annotation-unseen.
+The separate Cycle 10L candidate cohort remains reserved. `config.json` and
+`history_exclusions.json` preserve the preparation inputs and history snapshot.
 
 ## Ordered inference commands
 

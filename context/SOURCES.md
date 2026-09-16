@@ -80,6 +80,13 @@ generation boundary used by the LM-E intervention.
 | A41 | [Decomposed Prompting: A Modular Approach for Solving Complex Tasks](https://arxiv.org/abs/2210.02406) | Primary paper | Direct precedent for decomposition-assisted multi-hop QA | Uses modular subtask prompts and reports improvements on long-context and open-domain multi-hop QA. Decomposition improving accuracy is therefore an existing result family; it does not identify an internal load-induced mediator. Primary abstract checked. |
 | A42 | [Decomposed Prompting Does Not Fix Knowledge Gaps, But Helps Models Say "I Don't Know", v2](https://arxiv.org/abs/2602.04853v2) | Primary paper / Findings ACL 2026 | Recent decomposition/reliability precedent | Compares Direct, Assistive and Incremental prompting in closed-book multi-hop QA and uses cross-regime disagreement for error detection/abstention. Its closed-book setting and reliability objective differ from passage-grounded paired-load causal repair. Primary abstract and v2 full-text entry checked; no numerical result imported. |
 
+## Component-diagnostic dataset interfaces (2026-09-16)
+
+| ID | Source | Type | Relevance | Status / notes |
+|---|---|---|---|---|
+| A43 | [Official MuSiQue repository](https://github.com/StonyBrookNLP/musique) | Primary dataset/code | Native component questions and evidence annotations | Official distribution is CC BY 4.0. Existing pinned official-format train/dev files expose question_decomposition, intermediate answers and paragraph_support_idx. Positional references such as #1 refer to list positions, not the component's source id. The local schema was inspected directly; annotations still require semantic evidence auditing. |
+| A44 | [Official 2WikiMultiHopQA repository](https://github.com/Alab-NII/2wikimultihop) | Primary dataset/code | Alternative evidence-graph metadata | Documents supporting_facts, subject/relation/object evidences, question type and entity identifiers; updates include evidences_id/answer_id for some types. These fields do not themselves provide MuSiQue-style component questions. A future conversion must explicitly validate its question/dependency contract. |
+
 ## Retrieval notes
 
 - The FAST paper links `https://github.com/Geaming2002/FAST`, but that URL

@@ -830,3 +830,16 @@ the novelty of merely showing that decomposition or supplied bridge information
 improves answers. A22/A38 motivate the stronger, separate question of when
 intermediate information forms and whether it causally affects downstream
 computation. Project-specific comparisons and recommendations remain in RSD.md.
+
+## Dataset interfaces for component questions (2026-09-16)
+
+The official MuSiQue repository [A43] and pinned local official-format files
+provide component questions, intermediate answers and supporting paragraph
+indices. References such as #1 address decomposition list positions; the
+per-component id is an upstream dataset identifier. This distinction matters
+for correct dependency substitution and branching compositions.
+
+2WikiMultiHopQA [A44] documents evidence triples, supporting sentences and
+entity metadata. Those annotations can support an evidence-graph adapter, but
+do not automatically supply validated natural-language component questions.
+Neither dataset's annotations replace semantic evidence-sufficiency checking.

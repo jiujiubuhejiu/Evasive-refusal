@@ -10,6 +10,7 @@ import importlib.metadata
 import json
 import os
 import platform
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -97,6 +98,54 @@ def read_exclusions(paths):
     return qids, questions, sources
 
 
+def outcome_history(history_root, output_root):
+    """Index actual output-bearing records, not metadata-only candidate pools."""
+    keys = ("model_output", "generated_text", "completion", "response", "output_text")
+    command = ["rg", "-l", "--hidden", "--no-ignore", "-g", "*.json", "-g", "*.jsonl",
+               r'"(model_output|generated_text|completion|response|output_text)"\s*:',
+               str(local(history_root))]
+    found = subprocess.run(command, capture_output=True, text=True)
+    c.require(found.returncode in (0, 1), f"History inventory failed: {found.stderr}")
+    qids, questions, sources = set(), set(), {}
+
+    def visit(value, qid=None, question=None):
+        if isinstance(value, list):
+            for child in value:
+                visit(child, qid, question)
+        elif isinstance(value, dict):
+            qid = value.get("qid", qid)
+            question = value.get("question", question)
+            if any(isinstance(value.get(k), str) for k in keys):
+                if isinstance(qid, str):
+                    qids.add(qid)
+                if isinstance(question, str):
+                    questions.add(c.normalized(question))
+            for child in value.values():
+                if isinstance(child, (dict, list)):
+                    visit(child, qid, question)
+
+    for name in sorted(found.stdout.splitlines()):
+        path = Path(name)
+        if path.resolve().is_relative_to(output_root.resolve()):
+            continue
+        # Historical outputs may still be appended by another research track.
+        # Save the index and source fingerprint observed now, not a requirement
+        # that those unrelated output files remain immutable in the future.
+        before = (len(qids), len(questions))
+        with path.open() as handle:
+            if path.suffix == ".jsonl":
+                for line in handle:
+                    if line.strip():
+                        visit(json.loads(line))
+            else:
+                visit(json.load(handle))
+        if before != (len(qids), len(questions)):
+            sources[str(path)] = c.file_sha(path)
+    return {"qids": sorted(qids), "questions": sorted(questions), "source_snapshots": sources,
+            "scope": "Output-bearing JSON/JSONL records plus separately declared reservations; "
+                     "not a claim that candidate annotations were never inspected."}
+
+
 def save_phase(root, phase, requests, dependencies):
     folder = root / phase
     c.require(not folder.exists(), f"Phase already prepared: {folder}")
@@ -112,6 +161,11 @@ def prepare(cfg, root, tokenizer=None):
     source_sha = c.file_sha(source)
     c.require(source_sha == cfg["data"]["sha256"], "Dataset hash mismatch")
     qids, questions, exclusions = read_exclusions(cfg["data"]["exclude_paths"])
+    history = None
+    if cfg["data"].get("history_root"):
+        history = outcome_history(cfg["data"]["history_root"], root)
+        qids.update(history["qids"])
+        questions.update(history["questions"])
     seen, candidates, dropped = set(), [], Counter()
     with source.open() as handle:
         for line in handle:
@@ -152,6 +206,9 @@ def prepare(cfg, root, tokenizer=None):
         selected.append(item)
         seen_questions.add(question_key)
     c.require(selected, "No structurally eligible items")
+    c.write_new(root / "config.json", cfg)
+    if history is not None:
+        c.write_new(root / "history_exclusions.json", history)
     c.write_rows(root / "items.jsonl", selected)
     c.write_new(root / "freeze.json", {
         "schema": c.SCHEMA, "config_sha256": c.digest(cfg), "code": code_binding(),
@@ -159,6 +216,7 @@ def prepare(cfg, root, tokenizer=None):
         "subject_snapshot": snapshot_binding(cfg["subject"]["path"]),
         "judge_snapshot": snapshot_binding(cfg["judge"]["path"]),
         "items_sha256": c.file_sha(root / "items.jsonl"),
+        "history_index_sha256": c.file_sha(root / "history_exclusions.json") if history else None,
         "n_items": len(selected), "ranked_candidates": len(candidates),
         "construction_attempted": attempted, "exclusions_n_qids": len(qids),
         "exclusions_n_questions": len(questions), "dropped": dict(dropped),
@@ -176,6 +234,9 @@ def authenticate(cfg, root):
     c.require(freeze["config_sha256"] == c.digest(cfg), "Config changed after preparation")
     c.require(freeze["code"] == code_binding(), "Code changed after preparation")
     c.require(freeze["items_sha256"] == c.file_sha(root / "items.jsonl"), "Items changed")
+    if freeze.get("history_index_sha256"):
+        c.require(freeze["history_index_sha256"] == c.file_sha(root / "history_exclusions.json"),
+                  "Historical outcome index changed")
     for role in ("subject", "judge"):
         c.require(freeze[f"{role}_snapshot"] == snapshot_binding(cfg[role]["path"]),
                   f"{role} snapshot changed")

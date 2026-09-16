@@ -353,3 +353,22 @@ def test_tiny_sample_and_empty_ruf_cannot_claim_advantage(setup):
     assert out["status"] == "ADVANTAGE_NOT_ESTABLISHED"
     out = c.analyze_items([item], {"qA": "POF"}, b, d, r, cfg)
     assert out["status"] == "NO_RUF_ITEMS"
+
+
+def test_history_excludes_outcomes_not_candidate_metadata(tmp_path):
+    history = tmp_path / "history"
+    output = history / "new_run"
+    output.mkdir(parents=True)
+    c.write_rows(history / "candidates.jsonl",
+                 [{"qid": "unseen", "question": "Metadata only?", "answer": "yes"}])
+    c.write_rows(history / "generations.jsonl",
+                 [{"qid": "seen", "question": "Old question?", "model_output": "A response."}])
+    c.write_new(history / "nested.json",
+                {"qid": "nested", "question": "Another question?",
+                 "runs": [{"generated_text": "Already generated."}]})
+    c.write_rows(output / "current.jsonl",
+                 [{"qid": "current", "question": "New question?", "model_output": "Own run."}])
+    value = cli.outcome_history(history, output)
+    assert value["qids"] == ["nested", "seen"]
+    assert c.normalized("Old question?") in value["questions"]
+    assert len(value["source_snapshots"]) == 2
