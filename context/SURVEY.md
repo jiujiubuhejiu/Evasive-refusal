@@ -817,3 +817,16 @@ precedent, while [A38](https://aclanthology.org/2024.acl-long.550/) separates
 recall from utilization. Bidirectional additive control, naturally occurring
 coordinate transfer and content-use mediation therefore need separate tests.
 The specific staged experimental proposal is recorded only in RSD.md.
+
+## Decomposition: established benefit and mechanistic boundary (2026-09-16)
+
+Decomposed Prompting [A41] already evaluates modular subtask prompting on
+long-context and open-domain multi-hop QA. Madhwal et al. [A42], in its July
+2026 v2, studies Direct/Assistive/Incremental regimes for closed-book QA and
+uses disagreement as a reliability signal. These are relevant precedents for
+behavioral component checks, not evidence about an internal mediator under
+matched distractor load. Together with A40's explicit oracle caveat, they limit
+the novelty of merely showing that decomposition or supplied bridge information
+improves answers. A22/A38 motivate the stronger, separate question of when
+intermediate information forms and whether it causally affects downstream
+computation. Project-specific comparisons and recommendations remain in RSD.md.
