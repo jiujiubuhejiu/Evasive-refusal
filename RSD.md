@@ -78,7 +78,7 @@
 | H15 | Across every eligible provenance-clean MuSiQue answerable qid not used for natural-direction extraction, tuning, or any Cycle 5--9 generation or analysis, the frozen global Layer-12 `-2*v_nat` intervention increases paired A-hard correct-and-grounded answering relative to the unsteered baseline. | proposed in isolated Track 10L; L0 preflight awaiting approval | Cycle 7 observed CAG 57.0% to 62.5% on 200 identity-disjoint qids, but its paired 95% interval included zero and norm-matched direction-level specificity was not established. |
 | H16 | In the frozen 200-qid MuSiQue cohort, RUF reflects a causal evidence-routing failure: official gold-support source states remain prefix-identical under real distractor load, while their contribution to post-question answer computation falls relative to the same item's low-load state and neutral-filler control; exact low-load gold-route restoration preferentially rescues RUF over official-distractor/sham paths and over POF while preserving ROBUST-CAG. | rejected for the frozen route-loss conjunction at Step 2; repair stages closed untested | Dual-view Step 1 and leakage-free localization passed, but only one of six Step 2 contrasts passed. RUF mean utilization loss was 0.002836 nats/token (simultaneous lower bound -0.022284; paired d_z=0.0398), and neutral-filler recovery was 0.013141 (lower -0.008944; d_z=0.2099). The fixed support-to-final-question path therefore did not show the preregistered RUF-specific utilization loss; ordered gating prohibited oracle patching, generation, judging, and direction fitting. |
 | H17 | Adding the frozen opposite-half mean(h_k0-h_k4) at Layer 12 across all positions, beta=1 without dose tuning, preferentially restores CAG in RUF over POF on the fixed cohort. | supported for this fixed operator/cohort; specificity and preservation untested | Cycle 16: RUF 17/37, POF 9/49; DeltaR 0.275786, conditional 95% CI [0.086045,0.472146]; all three R2 repair gates pass, result commit 761b90d. |
-| H18 | At the fixed Cycle 16 site and magnitude, reversing the RUF mean displacement induces low-load CAG failures, while its recovery orientation improves high-load CAG, including a nontrivial set of the same RUF items. | proposed; Cycle 17 awaits execution approval | A bidirectional intervention hypothesis motivated by Cycle 16 and A10; a positive result would establish bounded behavioral control, not complete natural mediation. |
+| H18 | At the fixed Cycle 16 site and magnitude, reversing the RUF mean displacement induces low-load CAG failures, while its recovery orientation improves high-load CAG, including a nontrivial set of the same RUF items. | executing; Cycle 17 approved 2026-09-16 | A bidirectional intervention hypothesis motivated by Cycle 16 and A10; a positive result would establish bounded behavioral control, not complete natural mediation. |
 
 ---
 
@@ -5030,6 +5030,20 @@ workspace tools could not run because of the review sandbox; local tests,
 independent mean/assignment reconstruction and actual model replays were
 performed by the main process. Evidence: `logs/cycle_17_preexecution_review.log`.
 
+
+**Experiment 17.2 — generation/judgment continuation:** The 291-row generation
+and blinded-input freeze is committed at `4a1c2a9`; the generation-complete
+note appended below during concurrent Cycle 18 edits belongs to Cycle 17.
+All six generation shards completed without restart. During judge execution,
+shard 1 encountered CUDA OOM while sharing GPUs 5/6/7 with shard 0, after
+writing one valid judgment. The failed log is preserved at
+`logs/cycle_17_judge_1.log`. That one-row file has pre-resume SHA256
+`a00039961bd3779bc522f5c0052b62c9c191d56e9ce09ff5589251cd3342705c`.
+Retain that row byte-for-byte and resume only the 96 missing shard-1 rows
+using the unchanged helper's `--resume`; run the remaining judge work
+sequentially on these devices. No valid result is retried and no prompt,
+precision, endpoint, retry limit or scientific setting changes. Shard 0
+continues normally; only row counts and parse validity have been inspected.
 
 ## Cycle 18 — RUF projection versus gold-attention loss
 
