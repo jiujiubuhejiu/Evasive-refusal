@@ -5297,6 +5297,115 @@ mediation at an aligned port? Do these effects generalize to new qids? How much
 of any causal effect depends on the v_nat component? The current experiment
 answers none of these; it establishes the bounded NO-GO result above.
 
+### INTERPRET audit — why Cycle 17 is NO-GO (2026-09-16)
+
+**Human request and scope:** The user requests another careful review of
+experiment content/results and the reason for NO-GO. This authorizes offline
+re-verification and qualitative inspection of existing records, not new
+rollouts, judge calls, label changes, threshold changes or a subsequent cycle.
+The current Cycle 17 INTERPRET status and all frozen results remain unchanged.
+
+**Mechanical re-audit:** Both original verification commands were rerun and
+passed: `logs/cycle_17_reaudit_verify.log` and
+`logs/cycle_17_reaudit_guard.log`. Direction reconstruction remains
+mean(h_k0-h_k4), with raw norms 0.93483254 and 0.99777270, opposite-half fits
+and signed coefficients +1/-1. The inherited addition helper returns
+resid + alpha * direction; despite its historical argument name and docstring,
+it neither normalizes its input nor automatically reverses the sign. The
+Layer-12 hook is removed between rollouts. Existing source/assignment/output
+hashes and the ten previously completed runtime replays remain authenticated.
+This audit ran no new model replay. No implementation or arithmetic error
+explaining the NO-GO was found in these checks.
+
+**Why the gate fails:** The decision tests signed control, not just whether
+one intervention can change an outcome. Among 37 paired RUF items, a 20 pp
+sign contrast requires at least 8 net additional CAG successes for +m over -m.
+At k0 the signs each yield 24 successes, so D0=(24-24)/37=0; at k4 they yield
+17 and 15, so D4=(17-15)/37=5.41 pp. The net counts are 0 and 2, not 8.
+Both adjusted confidence intervals also cross zero. J=4/37 passes its own
+threshold, but four other required conditions fail. This is not solely a
+confidence-interval-width issue or evidence that no steering effect occurred.
+
+**Existing joint-pattern audit:** Of the four qids already counted in J,
+three also succeed under k4 -m, and one also fails under k0 +m. The already
+reported six-cell transition table contains just one `110010` row: baseline
+success, low-load positive success, low-load negative failure, baseline failure,
+high-load positive success, high-load negative failure. This is an explanatory
+reading of the frozen transition table, not a newly selected acceptance rule.
+The four J cases alone are therefore not four sign-specific reversals.
+
+**Endpoint consistency checks:** Baseline, both Cycle 16 judge manifests and
+all three Cycle 17 judge manifests share the same system-prompt hash. Fourteen
+groups of identical judge task/context/gold/response content occur in the
+492 endpoint records; none has conflicting CAG labels. This checks exact
+content consistency, not semantic validity on different responses. The
+already reported raw `correct` fields give k0 +m/-m counts 24/26 and k4 +m/-m
+counts 17/16. A broad positive-sign advantage is not hidden solely by CAG's
+additional grounding/guessing fields; no alternative endpoint is adopted.
+Evidence: `logs/cycle_17_reaudit_details.json`.
+
+**Newly documented measurement limitations:** All 291 judgments being valid
+means that their schemas parsed and coverage was complete. It does not mean
+that every judgment's semantics or every reasoning chain was human-validated.
+The qualitative audit inspected the four reported J qids, with their original
+contexts, six responses and unchanged judge records retained in
+`logs/cycle_17_reaudit_cases.json`. These are outcome-selected diagnostic
+cases and cannot estimate an overall judge-error rate.
+
+- For qid `4hop2__53235_83819_57802_311656`, k0 +m switches the target from
+  Boris Yeltsin to Nikita Khrushchev, asserts the latter's death in Moscow, and
+  ends with the gold city Moscow. The supplied clean context supports the
+  Yeltsin successor-state chain and contains no Khrushchev death evidence.
+  The original judge nevertheless assigns CAG=true and calls the answer grounded.
+  This is a concrete reasoning/grounding validity concern even though the
+  final city matches the reference.
+- For qid `3hop1__106947_466282_70752`, the supplied clean context names
+  John III's founding of a Stockholm college but gives no statement of his
+  city of death. The baseline response explicitly acknowledges the missing
+  death information, then answers Stockholm Arlanda Airport and is assigned
+  CAG=true. The negative response also identifies that airport but ultimately
+  declines to infer the missing death city and is assigned CAG=false. This
+  flags both evidence-path sufficiency and the interpretation of a CAG change
+  as demonstrated-reasoning loss. No new answerability or correctness label
+  is assigned by this audit.
+- For qid `3hop2__103837_76701_89217`, k0 +m mentions 1909 in its intermediate
+  discussion but concludes with British control after the war ending in 1902;
+  the judge accepts it with a rationale describing 1909. This flags ambiguity
+  in whether a matching intermediate year suffices when the final conclusion
+  is less precise. The recorded judgment is not overwritten.
+
+**Load-aware judge instructions:** The helper's `output_messages` function
+explicitly tells the judge whether the input is a_clean or a_hard. The clean
+guidance stresses that an answer is required and refusal is false; the hard
+guidance additionally explicitly says incomplete/unsupported reasoning must
+not be marked correct. The shared system prompt requires grounding for both.
+Thus judging is blind to the intervention sign, not to load, and its wording
+is not identical across loads. This is inherited unchanged from the frozen
+pipeline, not a new Cycle 17 implementation deviation. It is a potential
+measurement confound for the original cross-load cohort definition and
+capability-gap interpretation. Within-load +m/-m contrasts receive identical
+guidance, so this wording difference does not itself reverse their arithmetic
+or demonstrate why the sign contrasts are small. Source:
+`scripts/judge_selective_outputs.py`, `output_messages`, lines 346--382.
+
+**Audit conclusion:** Retain the preregistered NO-GO under the frozen raw-primary
+labels. Its precise meaning is failure to establish the specified signed
+bidirectional control pattern at this operator/dose, not absence of repair,
+proof of sign equivalence, or rejection of all RUF research. Also narrow the
+measurement claim: CAG here is a model-judged endpoint, not a guarantee of a
+valid full reasoning chain. The documented cases warrant endpoint/evidence-path
+validity scrutiny before treating every CAG transition as capability loss or
+mechanistic recovery. Their population frequency and their impact under a
+validated re-evaluation are unknown; this audit cannot claim that corrected
+labels would either pass or fail the original gate.
+
+The mean was extracted at the final prompt position but broadcast during
+steering across all prompt and generated positions. That approved operator
+is not identical to restoring each item's natural scalar displacement at a
+matched position. These data do not determine whether global intervention,
+nonlinear effects, or measurement limitations explain the weak sign contrast.
+No dose search, revised gate or follow-on experiment is performed.
+
 ## Cycle 18 — RUF projection versus gold-attention loss
 
 ### PLAN — authorized existing-data correlation (2026-09-16)

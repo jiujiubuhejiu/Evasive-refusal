@@ -1,0 +1,42 @@
+{
+  "scope": "User-requested existing-artifact audit. Frozen primary endpoints and GO rules unchanged; zero new model calls.",
+  "report_sha256": "4e07bc0e98067743421c88b0df055410979bd2f74fd60f55030cc4111fae6d0d",
+  "endpoint_rows_sha256": "8e33f0038ec1b75ab72bbff2bdf1c60fae9ade59bd72105688fe7a35a80f3533",
+  "code_sha256": "a68a28b1fd9846086fd053abc967a049b01b67b77ee45edce3d9692a3cd864b5",
+  "gates_unchanged": {
+    "D0_adjusted_lower_gt_0": false,
+    "D0_ge_0.20": false,
+    "D4_adjusted_lower_gt_0": false,
+    "D4_ge_0.20": false,
+    "J_ge_0.10": true
+  },
+  "go_unchanged": false,
+  "judge_system_prompt_hashes": {
+    "outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_qa_primary.manifest.json": "b875748fec6e9d5a243503e5ad98c8a85fbed65b244e92061a157a1973b0480a",
+    "outputs/cycle16_ruf_steering/judge_A.json": "b875748fec6e9d5a243503e5ad98c8a85fbed65b244e92061a157a1973b0480a",
+    "outputs/cycle16_ruf_steering/judge_B.json": "b875748fec6e9d5a243503e5ad98c8a85fbed65b244e92061a157a1973b0480a",
+    "outputs/cycle17_ruf_bidirectional/judge_0.json": "b875748fec6e9d5a243503e5ad98c8a85fbed65b244e92061a157a1973b0480a",
+    "outputs/cycle17_ruf_bidirectional/judge_1.json": "b875748fec6e9d5a243503e5ad98c8a85fbed65b244e92061a157a1973b0480a",
+    "outputs/cycle17_ruf_bidirectional/judge_2.json": "b875748fec6e9d5a243503e5ad98c8a85fbed65b244e92061a157a1973b0480a"
+  },
+  "identical_judge_content_groups": 14,
+  "conflicting_CAG_groups": 0,
+  "joint_qids": [
+    "3hop1__106947_466282_70752",
+    "3hop2__103837_76701_89217",
+    "3hop2__10879_727243_161133",
+    "4hop2__53235_83819_57802_311656"
+  ],
+  "joint_qids_also_repaired_by_minus": 3,
+  "joint_qids_also_damaged_by_plus": 1,
+  "existing_full_transition_pattern_110010_count": 1,
+  "existing_raw_correct_field_counts": {
+    "k0_zero": 37,
+    "k0_plus": 24,
+    "k0_minus": 26,
+    "k4_zero": 4,
+    "k4_plus": 17,
+    "k4_minus": 16
+  },
+  "case_packet_sha256": "20a1b1c26742f61859b6654b41b88f28e258ea18ac5b033bc6251c739e63e636"
+}
