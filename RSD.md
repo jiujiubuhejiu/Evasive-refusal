@@ -5397,3 +5397,87 @@ Evidence: `outputs/cycle17_ruf_bidirectional/private_0.jsonl` through
 were reused rather than resampled. Three globally shuffled judge inputs of
 97 records each are hash-frozen in `judge_freeze.json`. No new endpoint
 analysis has been performed; judging is the next approved step.
+
+
+### EXECUTE — Experiment 18.1 complete
+
+**Prediction boundary:** Commit `dca9d3f` froze the plan, source hashes, metric
+definitions, code and three synthetic contracts before the cross-cycle join.
+The CPU-only analyzer then completed all 37/37 RUF qids with no missing or
+excluded item, all 444 RUF condition/site/layer source rows, and zero new model,
+GPU or judge calls. Both direction-fit strata are preserved (18 items scored by
+A, 19 by B). Each raw-k4 projection agrees with the Cycle 13 scalar-refusal
+record to 1e-12; all paired projections agree with k0 minus k4 to 1e-12.
+
+**Primary result (paired projection versus boundary gold-share loss):**
+
+| Attention layer | Pearson r | Ordinary 95% bootstrap CI | Two-layer simultaneous CI | Pearson p | Holm p (2 layers) | Spearman rho |
+|---|---:|---|---|---:|---:|---:|
+| 9 | 0.032674 | [-0.241439, 0.334723] | [-0.283097, 0.378142] | 0.847760 | 1.000000 | 0.058084 |
+| 12 | 0.019077 | [-0.276952, 0.323413] | [-0.318494, 0.371136] | 0.910769 | 1.000000 | 0.047179 |
+
+The common projection mean/SD is 0.882259/0.163926. Boundary share-loss mean/SD
+is 0.480747/0.072933 at layer 9 and 0.585571/0.077686 at layer 12 (share units).
+The two primary point estimates satisfy the prospective |r|<0.30 prediction.
+Their intervals still include correlations near +0.37: this is no observed
+linear association, not evidence of exact independence or an equivalence test.
+
+**Fixed half and influence diagnostics:** After removing the fitted-direction
+half's x/y means, r is 0.053904 at layer 9 and 0.011766 at layer 12; within-half
+permutation p values are 0.748413 and 0.946053. Thus the primary near-zero
+correlations are not explained by the two fitted directions' mean offsets.
+Per-fit A/B correlations are 0.233025/-0.109436 (layer 9) and
+0.067995/-0.053963 (layer 12). Deleting any single qid leaves pooled r within
+[-0.036582,0.102637] and [-0.055702,0.086552], respectively.
+
+**Absolute-k4 projection diagnostic at the same boundary:** This is the user's
+other possible meaning of "projection value": h_k4 dot v_RUF, not its load
+change. Its sign is the frozen recovery orientation, opposite to the prior
+refusal-risk score. These results were specified before calculation.
+
+| Attention layer | Raw-k4 Pearson r | Ordinary 95% bootstrap CI | Unadjusted p | Spearman rho | Within-half r |
+|---|---:|---|---:|---:|---:|
+| 9 | -0.191698 | [-0.504399, 0.140987] | 0.255700 | -0.175913 | -0.186241 |
+| 12 | -0.327396 | [-0.564961, -0.034222] | 0.047927 | -0.224514 | -0.330955 |
+
+Lower k4 recovery-coordinate values accompany larger layer-12 share loss in this
+sample. Its nominal p just below 0.05 is unadjusted across the diagnostic panels
+and cannot be promoted to a confirmed discovery or replace the primary test.
+The Spearman magnitude is smaller. Absolute-state association and absence of
+a paired-change association answer different questions.
+
+**All predeclared other-site diagnostics (ordinary, unadjusted intervals/p):**
+
+| Projection | Site | Layer | Pearson r | 95% bootstrap CI | Unadjusted p | Spearman rho |
+|---|---|---:|---:|---|---:|---:|
+| k0-k4 | final question | 9 | -0.386859 | [-0.617299,-0.090968] | 0.018014 | -0.333807 |
+| k0-k4 | final question | 12 | -0.099071 | [-0.402939,0.218725] | 0.559638 | 0.004030 |
+| k0-k4 | first output | 9 | 0.166098 | [-0.103328,0.452473] | 0.325850 | 0.254860 |
+| k0-k4 | first output | 12 | 0.115607 | [-0.183970,0.406028] | 0.495641 | 0.121147 |
+| raw k4 | final question | 9 | 0.140547 | [-0.221065,0.457909] | 0.406709 | 0.100047 |
+| raw k4 | final question | 12 | -0.024585 | [-0.303054,0.252910] | 0.885157 | 0.018492 |
+| raw k4 | first output | 9 | -0.330105 | [-0.601109,-0.009140] | 0.046004 | -0.197250 |
+| raw k4 | first output | 12 | -0.385692 | [-0.596618,-0.104589] | 0.018394 | -0.247037 |
+
+The final-question layer-9 paired-change association persists after half
+centering (r=-0.366259; unadjusted within-half permutation p=0.025799).
+It is negative: larger recovery-oriented displacement accompanies less share
+loss at this port, opposite to a simple claim that larger displacement always
+means more gold-attention loss. These nonprimary signals are not jointly
+multiplicity-confirmed; nevertheless, omitting them and claiming universal
+nonassociation would misrepresent the results.
+
+**Validation and artifacts:** Three synthetic scientific-contract tests pass:
+qid-order invariance/duplicate/coverage/leakage rejection; independent NumPy/
+SciPy Pearson and Holm arithmetic; and a constructed between-half-offset
+counterexample with within-half resampling. The verify command exactly replayed
+all 37 joined rows, all 12 panels and the 20,000 x 24 bootstrap array, status
+C18_REPLAY_PASS, without changing historical inputs.
+`outputs/cycle18_projection_attention/report.json` has 519 lines;
+`joined.csv` has a header plus 37 rows. The same directory contains
+`bootstrap.npy`, `projection_attention.png`, its PDF, and `manifest.json`
+binding source/config/code/output hashes. Evidence logs are
+`logs/cycle_18_projection_attention_run.log`,
+`logs/cycle_18_projection_attention_verify.log`, and `logs/exp_18_1.json`.
+The four-panel scatter plot was visually checked: all 37 points, correct
+projection/share-loss signs, and separate primary/raw-k4 labels.

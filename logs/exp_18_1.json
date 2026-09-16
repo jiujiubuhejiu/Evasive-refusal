@@ -1,0 +1,100 @@
+{
+  "cycle": 18,
+  "experiment": 1,
+  "new_model_calls": 0,
+  "prediction_commit": "0592819fc32fc38bdd6ff1cfb71cc1d0742459aa",
+  "primary": [
+    {
+      "by_train_half": {
+        "A": {
+          "n": 18,
+          "pearson_r": 0.23302463014954639
+        },
+        "B": {
+          "n": 19,
+          "pearson_r": -0.10943603315796309
+        }
+      },
+      "layer": 9,
+      "leave_one_out_r_range": [
+        -0.036582223016740245,
+        0.10263730256157284
+      ],
+      "loss_mean": 0.4807470331492675,
+      "loss_sd": 0.07293261639099058,
+      "n": 37,
+      "pearson_ci95": [
+        -0.24143851916006084,
+        0.3347227427537924
+      ],
+      "pearson_p_holm_two_layers": 1.0,
+      "pearson_p_two_sided": 0.8477598814232391,
+      "pearson_r": 0.03267394695046061,
+      "pearson_simultaneous_ci95": [
+        -0.2830973436139099,
+        0.37814232453126634
+      ],
+      "primary": true,
+      "projection": "k0_minus_k4_projection",
+      "site": "assistant_boundary",
+      "spearman_p_two_sided": 0.7327456417030824,
+      "spearman_rho": 0.05808440018966335,
+      "within_half_ci95": [
+        -0.23118459830523186,
+        0.37467546678842856
+      ],
+      "within_half_pearson_r": 0.05390434639727041,
+      "within_half_permutation_p": 0.7484125793710315,
+      "x_mean": 0.8822588703028416,
+      "x_sd": 0.16392633143904203
+    },
+    {
+      "by_train_half": {
+        "A": {
+          "n": 18,
+          "pearson_r": 0.06799530782729492
+        },
+        "B": {
+          "n": 19,
+          "pearson_r": -0.05396302820537237
+        }
+      },
+      "layer": 12,
+      "leave_one_out_r_range": [
+        -0.055701650878817434,
+        0.08655190592491248
+      ],
+      "loss_mean": 0.585571206938592,
+      "loss_sd": 0.0776863998131223,
+      "n": 37,
+      "pearson_ci95": [
+        -0.276951521506643,
+        0.32341304504074486
+      ],
+      "pearson_p_holm_two_layers": 1.0,
+      "pearson_p_two_sided": 0.910769268846226,
+      "pearson_r": 0.01907702928256395,
+      "pearson_simultaneous_ci95": [
+        -0.3184939113669544,
+        0.37113558885517633
+      ],
+      "primary": true,
+      "projection": "k0_minus_k4_projection",
+      "site": "assistant_boundary",
+      "spearman_p_two_sided": 0.7815637567772762,
+      "spearman_rho": 0.04717875770507349,
+      "within_half_ci95": [
+        -0.2821934799942232,
+        0.31689125410562746
+      ],
+      "within_half_pearson_r": 0.011765721855613151,
+      "within_half_permutation_p": 0.9460526973651318,
+      "x_mean": 0.8822588703028416,
+      "x_sd": 0.16392633143904203
+    }
+  ],
+  "qids": 37,
+  "report_path": "outputs/cycle18_projection_attention/report.json",
+  "report_sha256": "f647aa49bb6592b334695cf13c7ee43db9afb96e631c9d8fdfbaed784c0ad737",
+  "verification": "C18_REPLAY_PASS"
+}

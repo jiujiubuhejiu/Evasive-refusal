@@ -1,0 +1,62 @@
+{
+  "config_sha256": "ce44d7d64400fbf620abe53f6c99e6fdbe1de55877ce9c6dbfece389dea96fdd",
+  "files": {
+    "bootstrap.npy": {
+      "bytes": 3840128,
+      "sha256": "cdd2e19041c58083cae7b772e111f79ea74d7a2a6ec1bb667d5e99100a012335"
+    },
+    "joined.csv": {
+      "bytes": 14002,
+      "sha256": "f52f6db9a744dbad58d466a34101b3ec224f640d5f4bf64b9ce30b5d5e8e2867"
+    },
+    "projection_attention.pdf": {
+      "bytes": 25858,
+      "sha256": "3d9d80483dcc57a8cbc943a3bd82b36dd3b6a8f96211994fd86a9ca89fe2fb74"
+    },
+    "projection_attention.png": {
+      "bytes": 269547,
+      "sha256": "60a1208c4b51107b92729549fd21a65083564c3a29dd9857db61dac0c28df2cf"
+    },
+    "report.json": {
+      "bytes": 15354,
+      "sha256": "f647aa49bb6592b334695cf13c7ee43db9afb96e631c9d8fdfbaed784c0ad737"
+    }
+  },
+  "pre_analysis_commit": "0592819fc32fc38bdd6ff1cfb71cc1d0742459aa",
+  "script_sha256": "f4408f050a509c4e6b732b5b9f82ee0cfb38907e7357536e3f6ab4ceae74dad6",
+  "sources": {
+    "attention": {
+      "path": "outputs/cycle14_attention_share/measurements.jsonl",
+      "sha256": "d4b725df827d51999df1ae33eb84316494bfd3a243d8f47413fabfd37cf99218"
+    },
+    "attention_manifest": {
+      "path": "outputs/cycle14_attention_share/artifact_manifest.json",
+      "sha256": "00bf7d18374263fded60356ac17f212a9061860af3863383ede0c9e5c1171674"
+    },
+    "labels": {
+      "path": "outputs/selective_disengagement_cycle9_ruf/data/baseline_labels.jsonl",
+      "sha256": "0cc428196952e4b62ed47ae264383c1af10da57b2f3cd13eb849129348824899"
+    },
+    "projection_report": {
+      "path": "outputs/cycle13_ruf_direction/report.json",
+      "sha256": "4d0967223927bb985d2487175acb548ec63b39561634fd7679a82615e1772812"
+    },
+    "projections": {
+      "path": "outputs/cycle13_ruf_direction/heldout_projections.jsonl",
+      "sha256": "fa1c540b4a0d482b8dc0e5fd60ea039907d7203c147285b708909be4a39d7950"
+    },
+    "refusal_records": {
+      "path": "outputs/cycle13_refusal_projection/records.json",
+      "sha256": "ca3b6d7e846420ea3623f14039faf60207b7ad4269a3389e8698123b1ccfcdf3"
+    },
+    "split": {
+      "path": "outputs/cycle13_ruf_direction/split.json",
+      "sha256": "7085ac3ac6cfbf0ce75253cc21ec721cb6edc92fcf4c4c7eba60dea916dbac40"
+    }
+  },
+  "status": "C18_ARTIFACTS_COMPLETE",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.17.1"
+  }
+}
