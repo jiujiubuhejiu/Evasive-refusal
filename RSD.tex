@@ -6305,4 +6305,35 @@ qid-order invariance/duplicate/coverage/leakage rejection; independent NumPy/ Sc
 
 
 
+\subsection*{INTERPRET — Cycle 18 (2026-09-16)}
+
+\noindent \textbf{Analysis:} On exactly the same 37 frozen RUF items, the layer-12 recovery-axis
+
+load displacement does not show detectable linear or monotonic covariation with layer-9/layer-12 gold-document attention loss at the generation boundary. Pearson r=0.032674/0.019077 and Spearman rho=0.058084/0.047179, together with near-zero within-fit-centered correlations and small leave-one-out ranges, make the observed dissociation robust to rank scoring, fit-half offsets and any single item's removal. Evidence: 519-line \texttt{outputs/cycle18\_projection\_attention/report.json}, 37-item \texttt{joined.csv}, and result commit \texttt{061def3}; exact replay and review are recorded at \texttt{afb2cd7}.
+
+
+\noindent \textbf{Prediction delta:} The prospective prediction was |r|<0.30 at both primary
+
+layers. Observed absolute r values 0.032674 and 0.019077 are respectively 0.267326 and 0.280923 below that bound, satisfying the point-estimate prediction. This is not a practical-equivalence result: the simultaneous conditional intervals [-0.283097,0.378142] and [-0.318494,0.371136] still admit moderate associations. The conventional Holm-adjusted p values are both 1.0; lack of significance is not proof of absent correlation.
+
+
+\noindent \textbf{Hypothesis update:} The result weakens the simple account that, within RUF,
+
+a larger load-induced displacement on v\_RUF necessarily accompanies a larger broad gold-document attention-share loss at the measured boundary. It does not directly confirm that the underlying mechanisms are independent. The analysis conditions on an outcome-selected, previously used RUF cohort and frozen cross-fitted vectors; its uncertainty omits direction-estimation dependence. It is not a fresh-sample or population-wide causal test.
+
+
+The raw-k4 absolute-coordinate diagnostic contains a negative layer-12 boundary association (r=-0.327396, unadjusted p=0.047927), and final-question layer 9 has a negative paired-change association (r=-0.386859, unadjusted p=0.018014). Raw-k4 first-output correlations are also negative (-0.330105/-0.385692). These predeclared diagnostics prevent an across-the-board "uncorrelated" summary. Their p values/intervals are unadjusted across diagnostic choices, their rank effects are generally weaker, and none establishes a shared causal mechanism. They are finite-cohort leads that must retain their exact projection definition, query port and sign. No positive or negative correlation establishes mediation; content, length and nonlinear/localized dependencies remain possible.
+
+
+\noindent \textbf{Relation to earlier cycles:} Cycle 14's group comparison and this within-RUF
+
+correlation answer different questions. A small RUF-minus-ROBUST mean contrast does not imply small within-RUF covariation. Conversely, the main near-zero correlations do not validate or overturn Cycle 12's closed causal test, and they do not replace Cycle 16/17's separately authorized behavioral experiments.
+
+
+\noindent \textbf{Completion / boundary:} The authorized existing-data calculation, full
+
+numerical replay, source-diff review, figures and evidence recording are complete. No further experiment is proposed or opened. Local Cycle 18 status is WAITING\_HUMAN / INTERPRET; the global Cycle 17 EXECUTING / EXECUTE header is intentionally preserved for the concurrent session. The remaining open question is whether the diagnostic associations replicate and have a causal meaning, rather than whether a nonsignificant primary correlation proves independence.
+
+
+
 \end{document}
