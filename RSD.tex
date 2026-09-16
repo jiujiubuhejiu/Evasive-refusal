@@ -6019,6 +6019,16 @@ ROBUST mean lengths for k0 no hook/+m/-m are 151.97/152.60/150.81 tokens, with c
 all endpoint rows. \texttt{C17\_INDEPENDENT\_GUARD\_PASS} independently reconstructs the two raw means, assignments, blinded input order, new/reused endpoint provenance, paired bootstrap and NO-GO decision. Both commands exit 0; evidence is in \texttt{logs/cycle\_17\_verify.log} and \texttt{logs/cycle\_17\_guard.log}. The earlier five focused scientific contracts and ten deterministic runtime replays passed. No new analysis parameter, selected subset or outcome-dependent stopping rule was introduced. Main evidence: \texttt{outputs/cycle17\_ruf\_bidirectional/report.json}, \texttt{endpoint\_rows.json}, and \texttt{logs/cycle\_17\_analysis.log}.
 
 
+\noindent \textbf{Post-EXECUTE Codex review:} The required post-execution \texttt{codex review -}
+
+reviewed the complete isolated Cycle 17 config/runner/guard/test diff against plan commit \texttt{73a5fab}, with the frozen contract, runtime-recovery history and final numerical summary supplied. It reported no concrete actionable correctness defects. Its workspace access failed because its Linux sandbox could not create user namespaces, so it reviewed the supplied diff only and ran no runtime checks. The actual replays, exact statistical reconstruction and independent guard were run by the main process as documented above. Evidence: \texttt{logs/cycle\_17\_postexecution\_review.log}. No scientific code changed after the pre-execution freeze, and no post-result bug fix, outcome revision or retuning was needed.
+
+
+\noindent \textbf{EXECUTE complete / post-state:} Result artifacts and validation are committed
+
+at \texttt{62af0a2}. Cycle 17's execution commits are \texttt{2427ea5}, \texttt{e7140c8}, \texttt{4a1c2a9}, \texttt{0592819}, \texttt{8e0b245} and \texttt{62af0a2}; interleaved Cycle 18 work is separate. The bounded execution finished 291 new subject generations, 291 valid judgments and 10 runtime replays. It preserved one failed model-loading log and one interrupted judge-inference log, with successful recovery and no valid-output regeneration. The saved numerical result is NO-GO. RSD PDF inspection confirms the arm-count and primary-interval tables are readable. Proceed to the required interpretation of this completed experiment; no later experiment is started.
+
+
 \newpage
 \section{Cycle 18 — RUF projection versus gold-attention loss}
 

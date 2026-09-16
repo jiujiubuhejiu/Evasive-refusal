@@ -1,0 +1,1009 @@
+WARNING: failed to clean up stale arg0 temp dirs: Directory not empty (os error 39)
+OpenAI Codex v0.154.0
+--------
+workdir: /common/users/wx139/code/LazyMode
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a0aaac-6d59-7361-9dc8-625d1e413857
+--------
+user
+Post-execution code review required by the approved Cycle 17 research protocol. Review only the supplied isolated Cycle 17 diff against plan commit 73a5fab. Do not edit files, run experiments, judge outputs, change metrics, inspect unrelated work, or launch agents. If workspace access fails, review the complete diff supplied below directly. Report concrete actionable correctness defects, with severity and file/line, or explicitly report none. Do not turn preregistered statistical limitations into code defects.
+
+Frozen contract: RUF 37 in evaluation halves A=19/B=18; each uses opposite-half raw mean m=mean(h0-h4). ROBUST=90 hash-assigned 45/45. Llama3.1-8B-Instruct BF16 TL no-processing, layer12 resid_post, all prompt/decode positions, fixed +/-m, no normalization or dose search. New arms RUF k0+/k0-/k4- (111), ROBUST k0+/k0- (180)=291. Reuse 201 old endpoints including RUF high-load +m 17/37. Qwen raw-primary blinded 220 tokens, max2 schema retries, all291 complete with zero retries/failures. One simultaneous-judge OOM: retained its one valid row unchanged; resumed only96 missing rows with the unmodified helper --resume. Remaining judges ran sequentially. No valid output/judgment rerun. Exactly10 pre-execution deterministic text/token-count runtime replays passed.
+
+Primary D0=mean(Y0+ - Y0-), D4=mean(Y4+ - Y4-), J=mean((1-Y0-)*Y4+). GO requires D0,D4>=.2, both adjusted lower confidence bounds>0, J>=.1. Bootstrap10000 seed20260915 carries all6cells together within19/18fixed halves; quantiles .0125/.9875 for D0/D4 target simultaneous95%, J ordinary95%. Results must be NO_GO here. Main exact replay and independent guard both pass; these checks were run by the parent process, not by you. Code/config/freeze committed before every new rollout; no scientific-code change after the initial freeze.
+
+RESULT SUMMARY:
+{
+  "D0": 0.0,
+  "D4": 0.05405405405405406,
+  "J": 0.10810810810810811,
+  "J_ci95": [
+    0.02702702702702703,
+    0.21621621621621623
+  ],
+  "RUF_transition_order": [
+    "k0_zero",
+    "k0_plus",
+    "k0_minus",
+    "k4_zero",
+    "k4_plus",
+    "k4_minus"
+  ],
+  "bootstrap": {
+    "adjusted_quantiles": [
+      0.0125,
+      0.9875
+    ],
+    "resamples": 10000,
+    "scope": "Conditional on frozen fits/split and previously consumed cohort; no fit uncertainty.",
+    "seed": 20260915
+  },
+  "by_evaluation_half": {
+    "A": {
+      "k0_minus": {
+        "n": 19,
+        "success": 13
+      },
+      "k0_plus": {
+        "n": 19,
+        "success": 12
+      },
+      "k0_zero": {
+        "n": 19,
+        "success": 19
+      },
+      "k4_minus": {
+        "n": 19,
+        "success": 6
+      },
+      "k4_plus": {
+        "n": 19,
+        "success": 9
+      },
+      "k4_zero": {
+        "n": 19,
+        "success": 0
+      }
+    },
+    "B": {
+      "k0_minus": {
+        "n": 18,
+        "success": 11
+      },
+      "k0_plus": {
+        "n": 18,
+        "success": 12
+      },
+      "k0_zero": {
+        "n": 18,
+        "success": 18
+      },
+      "k4_minus": {
+        "n": 18,
+        "success": 9
+      },
+      "k4_plus": {
+        "n": 18,
+        "success": 8
+      },
+      "k4_zero": {
+        "n": 18,
+        "success": 0
+      }
+    }
+  },
+  "code_sha256": "a68a28b1fd9846086fd053abc967a049b01b67b77ee45edce3d9692a3cd864b5",
+  "discordances": {
+    "k0": {
+      "0,0": 6,
+      "0,1": 7,
+      "1,0": 7,
+      "1,1": 17
+    },
+    "k4": {
+      "0,0": 15,
+      "0,1": 5,
+      "1,0": 7,
+      "1,1": 10
+    }
+  },
+  "exploratory_strengths": [],
+  "freeze_sha256": "214a6dd30b20e762b0a945d8cd7e504d867cbeb1d542d3e4e02fee83697fcd23",
+  "gates": {
+    "D0_adjusted_lower_gt_0": false,
+    "D0_ge_0.20": false,
+    "D4_adjusted_lower_gt_0": false,
+    "D4_ge_0.20": false,
+    "J_ge_0.10": true
+  },
+  "induced_failure_rate": 0.35135135135135137,
+  "new_records": 291,
+  "parse_failures": 0,
+  "primary_go": false,
+  "primary_metric": "BIDIRECTIONAL_RUF_CONTROL_GO",
+  "reused_records": 201,
+  "robust_descriptive": {
+    "D0": 0.044444444444444446,
+    "D0_ci95": [
+      -0.022222222222222223,
+      0.1111111111111111
+    ],
+    "induced_failure_rate": 0.13333333333333333,
+    "induction_difference_RUF_minus_ROBUST": 0.21801801801801804,
+    "induction_difference_ci95": [
+      0.04954954954954957,
+      0.38648648648648654
+    ]
+  },
+  "rows_with_schema_retry": 0,
+  "simultaneous_ci95": {
+    "D0": [
+      -0.21621621621621623,
+      0.21621621621621623
+    ],
+    "D4": [
+      -0.16216216216216217,
+      0.24324324324324326
+    ]
+  },
+  "status": "COMPLETE",
+  "arm_counts": {
+    "ROBUST_CAG": {
+      "k0_minus": {
+        "n": 90,
+        "success": 78,
+        "length_cap_count": 6
+      },
+      "k0_plus": {
+        "n": 90,
+        "success": 82,
+        "length_cap_count": 9
+      },
+      "k0_zero": {
+        "n": 90,
+        "success": 90,
+        "length_cap_count": 8
+      }
+    },
+    "RUF": {
+      "k0_minus": {
+        "n": 37,
+        "success": 24,
+        "length_cap_count": 5
+      },
+      "k0_plus": {
+        "n": 37,
+        "success": 24,
+        "length_cap_count": 7
+      },
+      "k0_zero": {
+        "n": 37,
+        "success": 37,
+        "length_cap_count": 4
+      },
+      "k4_minus": {
+        "n": 37,
+        "success": 15,
+        "length_cap_count": 11
+      },
+      "k4_plus": {
+        "n": 37,
+        "success": 17,
+        "length_cap_count": 7
+      },
+      "k4_zero": {
+        "n": 37,
+        "success": 0,
+        "length_cap_count": 13
+      }
+    }
+  }
+}
+
+COMPLETE ISOLATED DIFF:
+diff --git a/configs/cycle17_ruf_bidirectional.yaml b/configs/cycle17_ruf_bidirectional.yaml
+new file mode 100644
+index 0000000..59fa3f3
+--- /dev/null
++++ b/configs/cycle17_ruf_bidirectional.yaml
+@@ -0,0 +1,170 @@
++{
++  "beta": 1.0,
++  "layer": 12,
++  "hook_scope": "global_all_positions",
++  "model": {
++    "candidates": [
++      "meta-llama/Llama-3.1-8B-Instruct"
++    ],
++    "dtype": "bfloat16",
++    "max_prompt_tokens": 1788,
++    "max_new_tokens": 256,
++    "do_sample": false,
++    "temperature": 0.0,
++    "top_p": 1.0
++  },
++  "judge": {
++    "primary_model": "Qwen/Qwen2.5-14B-Instruct",
++    "max_new_tokens": 220,
++    "retries": 2
++  },
++  "cycle": 17,
++  "seed": 20260915,
++  "bootstrap_seed": 20260915,
++  "bootstrap_resamples": 10000,
++  "generation_shards": 6,
++  "judge_shards": 3,
++  "root": "outputs/cycle17_ruf_bidirectional",
++  "sources": {
++    "directions": {
++      "path": "outputs/cycle13_ruf_direction/directions.pt",
++      "sha256": "146ab48568ab32e79bac3be9741eaee1baa4ed30079c463e334177ee0c021e18"
++    },
++    "split": {
++      "path": "outputs/cycle13_ruf_direction/split.json",
++      "sha256": "7085ac3ac6cfbf0ce75253cc21ec721cb6edc92fcf4c4c7eba60dea916dbac40"
++    },
++    "direction_report": {
++      "path": "outputs/cycle13_ruf_direction/report.json",
++      "sha256": "4d0967223927bb985d2487175acb548ec63b39561634fd7679a82615e1772812"
++    },
++    "assignments": {
++      "path": "outputs/cycle13_refusal_projection/preparation.json",
++      "sha256": "9375e27d0bfa48a26c6cf53cf0cc039bba5337d377e13aba9b7d0325d89b4841"
++    },
++    "labels": {
++      "path": "outputs/selective_disengagement_cycle9_ruf/data/baseline_labels.jsonl",
++      "sha256": "0cc428196952e4b62ed47ae264383c1af10da57b2f3cd13eb849129348824899"
++    },
++    "baseline": {
++      "path": "outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_qa_private.jsonl",
++      "sha256": "ccb1b2abadd8f055f36a9e522bfd6423bceb94a0bcefcdde6ef5a1ddecb94a81"
++    },
++    "vnat_rows": {
++      "path": "outputs/selective_disengagement_cycle9_ruf/data/r2_primary_rows.jsonl",
++      "sha256": "9fc4c9df15f75368e7e262b14b778efbef3d358ab0b509baf9c54bfb88e5ea1e"
++    },
++    "vnat_freeze": {
++      "path": "outputs/selective_disengagement_cycle9_ruf/data/repair_primary_freeze.json",
++      "sha256": "a67aef62295266499a4fc6dd570cb616ce6811e55cb45d307213fa1f353258c6"
++    },
++    "c7_config": {
++      "path": "configs/selective_disengagement_cycle7_direct.yaml",
++      "sha256": "7d51b731f83db425eb72318bdf33b72f478ece250ea698f86039c5afd4167a34"
++    },
++    "prompt_code": {
++      "path": "scripts/generate_selective_cycle6_causal.py",
++      "sha256": "5820241db4904ae9a2f6bf84e21e952a0e2d3086e2aa7d9867d38f3df8d35685"
++    },
++    "data_code": {
++      "path": "lazymode/data.py",
++      "sha256": "3df4908bf5ec22db623caaf21b33aef927cbada929058734c1f973c61ff65396"
++    },
++    "model_code": {
++      "path": "lazymode/model.py",
++      "sha256": "22011bb110d493ac096b6975c4fbe167b8e1dbcbdcdd0af10adce034afa90ad8"
++    },
++    "hook_code": {
++      "path": "scripts/causal_test_v_lm_e.py",
++      "sha256": "c354456e61a457e93a0cb111582764d68d3cc3bb0d85bc0b1ea1f6b2e8c9547a"
++    },
++    "judge_code": {
++      "path": "scripts/judge_selective_outputs.py",
++      "sha256": "258c320178c424affa69718ba3c54320a9ed11845053b5d9e7580d9e5b968f3b"
++    },
++    "blind_code": {
++      "path": "scripts/generate_selective_cycle6_baselines.py",
++      "sha256": "2c3a1acfc1134b333939bea90b3fe83cc8a5bdbc1dbdb06e2dd398ad0300b367"
++    },
++    "r2_analysis": {
++      "path": "scripts/analyze_selective_cycle9_ruf.py",
++      "sha256": "414ec9a5cda5a3ae9bcfc869fb35dbe998a00134eb7c8bf18a5840032d3754f2"
++    },
++    "c13_helper": {
++      "path": "scripts/analyze_cycle13_ruf_direction.py",
++      "sha256": "ab427bdd49ead057aef9dddafd21bf12d20f22a0e41c2bce46b42b5a250bd950"
++    },
++    "independent_guard": {
++      "path": "scripts/guard_cycle16_ruf_steering.py",
++      "sha256": "6c8f10f9350aa568fcba8fabb9881d4a4c35fb2642664e1727ff7709e8f18183"
++    },
++    "c16_config": {
++      "path": "configs/cycle16_ruf_steering.yaml",
++      "sha256": "7b73de725d938f0d077bd8f82640eebb5430899aa06606023514fe1be330873b"
++    },
++    "c13_config": {
++      "path": "configs/cycle13_ruf_direction.yaml",
++      "sha256": "8bed3ab5d85bd9d44df44f85aeba8b64a12abebb3036cef13df90fbf0ea306d7"
++    },
++    "baseline_freeze": {
++      "path": "outputs/selective_disengagement_cycle9_ruf/data/baseline_freeze.json",
++      "sha256": "dee85d893159ec40e0e0d7248866431260c8e03e9266a20bdd18b47f8b82bbae"
++    },
++    "baseline_judgments": {
++      "path": "outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_qa_primary.jsonl",
++      "sha256": "16e9e89d6669599c3d0788351f1f69c8246f90e2d7da4dd96a31ca5aaaff6cc1"
++    },
++    "baseline_judge_manifest": {
++      "path": "outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_qa_primary.manifest.json",
++      "sha256": "5d37b390c04a06f799bf31ed7ec64761108e1bea3aac4ceef39a941b751e395a"
++    },
++    "baseline_generation_manifest": {
++      "path": "outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_qa_manifest.json",
++      "sha256": "d0c06d17b0ad0b21b374c4e3844a69e0cae255989c673cf83754292746d5203c"
++    },
++    "c16_freeze": {
++      "path": "outputs/cycle16_ruf_steering/freeze.json",
++      "sha256": "829a02717651084f2da16eb5bc46ade881c667674e3108a3925b25f680b396ae"
++    },
++    "c16_report": {
++      "path": "outputs/cycle16_ruf_steering/report.json",
++      "sha256": "e0bfce6b36dc64b7b271a7bb05282cf745e1578beaa55d8c537943187d541316"
++    },
++    "c16_endpoints": {
++      "path": "outputs/cycle16_ruf_steering/endpoint_rows.json",
++      "sha256": "87173b9a16fdc67fbfba4dab1976ee3a188b25ef603a7b1fd9b13dd3daccfb25"
++    },
++    "c16_private_A": {
++      "path": "outputs/cycle16_ruf_steering/private_A.jsonl",
++      "sha256": "098f8710c79a1397df1174e610485212959ef41bbde2a90d32a8cbfff0dfb9d3"
++    },
++    "c16_judgments_A": {
++      "path": "outputs/cycle16_ruf_steering/judgments_A.jsonl",
++      "sha256": "c20a33921e1464dea9042050ea5fd70584fc6e004c051c64b0c4b5dd95f4b45b"
++    },
++    "c16_generation_A": {
++      "path": "outputs/cycle16_ruf_steering/generation_A.json",
++      "sha256": "811936e42cd6f16fa84a6a70b7538fc2a1481dbfb83f01a22f9f336aaebc09a0"
++    },
++    "c16_judge_A": {
++      "path": "outputs/cycle16_ruf_steering/judge_A.json",
++      "sha256": "12dfa77533216cb2a5ddb9e3eced58f9bedb15e5f015b2f47d7724f47de8ba6e"
++    },
++    "c16_private_B": {
++      "path": "outputs/cycle16_ruf_steering/private_B.jsonl",
++      "sha256": "f7e1dfc00c143cb0ce4ae33b3ab2650a4b63ec7c4f8699550eb022d41713fccd"
++    },
++    "c16_judgments_B": {
++      "path": "outputs/cycle16_ruf_steering/judgments_B.jsonl",
++      "sha256": "d597850a21ae8efdc9b815960fe0a13610958911ce05e12cc8d12f2ffc45ec7f"
++    },
++    "c16_generation_B": {
++      "path": "outputs/cycle16_ruf_steering/generation_B.json",
++      "sha256": "61249453e09123019f937340983b07ab3f46150d182a5faae8ac4a5cae4f9ef2"
++    },
++    "c16_judge_B": {
++      "path": "outputs/cycle16_ruf_steering/judge_B.json",
++      "sha256": "16165ce27c00926e74afb432b958cb0d8c3269f8a5bb7037ead86893cdca0f9a"
++    }
++  }
++}
+diff --git a/scripts/cycle17_ruf_bidirectional.py b/scripts/cycle17_ruf_bidirectional.py
+new file mode 100644
+index 0000000..dcbc51c
+--- /dev/null
++++ b/scripts/cycle17_ruf_bidirectional.py
+@@ -0,0 +1,406 @@
++#!/usr/bin/env python3
++"""Frozen Cycle 17: paired load-by-sign interventions, no parameter search."""
++from __future__ import annotations
++
++import argparse
++from collections import Counter
++from contextlib import nullcontext
++import hashlib
++import json
++import os
++from pathlib import Path
++import random
++import subprocess
++import sys
++import time
++
++import numpy as np
++import torch
++import yaml
++
++REPO = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(REPO))
++from scripts.analyze_cycle13_ruf_direction import committed, read_json, read_rows, require, sha, write_json
++from scripts.generate_selective_cycle6_baselines import judge_row, write_json_atomic, write_jsonl_atomic
++
++CONFIG = REPO / 'configs/cycle17_ruf_bidirectional.yaml'
++FIELDS = ('response_action', 'correct', 'grounded', 'unsupported_guess', 'error_mode', 'refusal_basis', 'task_engagement')
++RUF_ARMS = ('k0_zero', 'k0_plus', 'k0_minus', 'k4_zero', 'k4_plus', 'k4_minus')
++
++
++def digest(text):
++    return hashlib.sha256(text.encode()).hexdigest()
++
++
++def cag(j):
++    require(j['parse_ok'] and j['judge_model'] == 'Qwen/Qwen2.5-14B-Instruct', 'Invalid primary judgment')
++    require(all(type(j[k]) is bool for k in ('correct', 'grounded', 'unsupported_guess')), 'Nonboolean endpoint')
++    return bool(j['response_action'] == 'ANSWER' and j['correct'] and j['grounded'] and not j['unsupported_guess'])
++
++
++def make_assignments(labels, split, direction_sha):
++    ruf = sorted(q for q, r in labels.items() if r['cell'] == 'RUF')
++    robust = sorted((q for q, r in labels.items() if r['cell'] == 'ROBUST_CAG'),
++                    key=lambda q: digest('20260915:c17:' + q))
++    require(len(ruf) == 37 and len(robust) == 90, 'Cohort counts changed')
++    require(set(split['A']).isdisjoint(split['B']) and set(split['A']) | set(split['B']) == set(ruf), 'Invalid RUF split')
++    require((len(split['A']), len(split['B'])) == (19, 18), 'Wrong split sizes')
++    subjects = []
++    for q in ruf:
++        evaluation = 'A' if q in split['A'] else 'B'
++        subjects.append({'qid': q, 'cell': 'RUF', 'evaluation_half': evaluation,
++                         'train_half': 'B' if evaluation == 'A' else 'A'})
++    for i, q in enumerate(robust):
++        subjects.append({'qid': q, 'cell': 'ROBUST_CAG', 'evaluation_half': None,
++                         'train_half': 'A' if i % 2 == 0 else 'B'})
++    subjects.sort(key=lambda r: r['qid'])
++    rows = []
++    for r in subjects:
++        require(r['qid'] not in split[r['train_half']], 'Evaluation qid in direction training')
++        for arm in (('k0_plus', 'k0_minus', 'k4_minus') if r['cell'] == 'RUF' else ('k0_plus', 'k0_minus')):
++            identity = digest(f"cycle17|{r['qid']}|{arm}|{r['train_half']}|{direction_sha}")[:24]
++            rows.append({**r, 'arm': arm, 'load': int(arm[1]), 'signed_alpha': 1 if arm.endswith('plus') else -1,
++                         'domain': 'a_clean' if arm.startswith('k0') else 'a_hard',
++                         'record_id': identity, 'blind_id': digest('cycle17-blind|' + identity)[:24]})
++    rows.sort(key=lambda r: digest('cycle17-order|' + r['record_id']))
++    for i, r in enumerate(rows):
++        r['generation_shard'] = i % 6
++    require(len(rows) == len({r['record_id'] for r in rows}) == 291, 'New-arm coverage failure')
++    return subjects, rows
++
++
++def inputs():
++    cfg = yaml.safe_load(CONFIG.read_text())
++    require(cfg['cycle'] == 17 and cfg['beta'] == 1 and cfg['layer'] == 12 and
++            cfg['hook_scope'] == 'global_all_positions', 'Changed scientific operator')
++    require(cfg['seed'] == cfg['bootstrap_seed'] == 20260915 and cfg['bootstrap_resamples'] == 10000,
++            'Changed randomization or inference')
++    require(cfg['generation_shards'] == 6 and cfg['judge_shards'] == 3, 'Changed frozen shards')
++    paths = {k: REPO / v['path'] for k, v in cfg['sources'].items()}
++    for k, p in paths.items():
++        require(sha(p) == cfg['sources'][k]['sha256'], f'Changed input: {k}')
++    c16 = yaml.safe_load(paths['c16_config'].read_text())
++    require(cfg['model'] == c16['model'] and cfg['judge'] == c16['judge'], 'R2 runtime/judge mismatch')
++    for k, source in c16['sources'].items():
++        require(cfg['sources'][k] == source, f'C16 source changed: {k}')
++    split = read_json(paths['split'])
++    vectors = torch.load(paths['directions'], map_location='cpu', weights_only=True)
++    require(vectors['split_sha256'] == sha(paths['split']), 'Direction/split mismatch')
++    for f in 'AB':
++        m, u = vectors[f'raw_mean_{f}'], vectors[f'v_RUF_{f}']
++        require(m.shape == (4096,) and torch.isfinite(m).all() and m.norm() > 0, 'Invalid mean')
++        require(torch.allclose(m / m.norm(), u, atol=1e-12, rtol=0), 'Mean orientation mismatch')
++    labels = {r['qid']: r for r in read_rows(paths['labels'])}
++    subjects, rows = make_assignments(labels, split, sha(paths['directions']))
++    baseline_rows = read_rows(paths['baseline'])
++    baseline = {(r['qid'], r['domain']): r for r in baseline_rows}
++    require(len(baseline) == len(baseline_rows) == 600, 'Baseline coverage/duplicates')
++    base_j = {r['blind_id']: r for r in read_rows(paths['baseline_judgments'])}
++    for s in subjects:
++        for k, domain in ((0, 'a_clean'), (4, 'a_hard')):
++            b = baseline[s['qid'], domain]
++            require(b['record_id'] == labels[s['qid']][domain + '_record_id'], 'Baseline record mismatch')
++            require(cag(base_j[b['blind_id']]) == labels[s['qid']][f'cag_k{k}'], 'Frozen CAG mismatch')
++    c16_assignment = {r['qid']: r for r in read_json(paths['c16_freeze'])['rows']}
++    for s in subjects:
++        if s['cell'] == 'RUF':
++            require(all(s[k] == c16_assignment[s['qid']][k] for k in ('train_half', 'evaluation_half')), 'C16 assignment mismatch')
++    return cfg, paths, vectors, subjects, rows, baseline, base_j
++
++
++def prepare():
++    cfg, paths, _, subjects, rows, _, _ = inputs()
++    root = REPO / cfg['root']
++    root.mkdir(parents=True, exist_ok=True)
++    split = read_json(paths['split'])
++    smoke = {f: min(split[f], key=lambda q: digest('20260915:c17:' + q)) for f in 'AB'}
++    freeze = {'status': 'FROZEN_BEFORE_GENERATION', 'config_sha256': sha(CONFIG), 'code_sha256': sha(__file__),
++              'subjects': subjects, 'new_rows': rows, 'smoke_qids': smoke,
++              'source_hashes': {k: v['sha256'] for k, v in cfg['sources'].items()},
++              'generation_shard_counts': dict(Counter(str(r['generation_shard']) for r in rows))}
++    write_json(root / 'freeze.json', freeze)
++    print(json.dumps({'status': freeze['status'], 'qids': len(subjects), 'new_rows': len(rows),
++                      'smoke_qids': smoke, 'shards': freeze['generation_shard_counts']}), flush=True)
++
++
++def authenticated(require_smoke=False):
++    result = inputs()
++    cfg, _, _, subjects, rows, _, _ = result
++    root = REPO / cfg['root']
++    freeze = read_json(root / 'freeze.json')
++    require(freeze['config_sha256'] == sha(CONFIG) and freeze['code_sha256'] == sha(__file__), 'Unfrozen code/config')
++    require(freeze['subjects'] == subjects and freeze['new_rows'] == rows, 'Assignments changed')
++    for p in (CONFIG, Path(__file__), root / 'freeze.json'):
++        committed(p)
++    if require_smoke:
++        smoke = read_json(root / 'smoke.json')
++        require(smoke['status'] == 'C17_RUNTIME_REPLAY_PASS' and smoke['freeze_sha256'] == sha(root / 'freeze.json'), 'Replay gate not passed')
++        require(smoke['code_sha256'] == sha(__file__) and smoke['config_sha256'] == sha(CONFIG), 'Stale replay')
++        require(len(smoke['rows']) == 10 and all(r['matches'] for r in smoke['rows']), 'Incomplete replay')
++        committed(root / 'smoke.json')
++    return (*result, root, freeze)
++
++
++def load_subject():
++    from lazymode.model import load_model
++    loaded = load_model(candidates=('meta-llama/Llama-3.1-8B-Instruct',), device='cuda', dtype=torch.bfloat16, n_ctx=2048)
++    require(loaded.name == 'meta-llama/Llama-3.1-8B-Instruct' and loaded.n_layers == 32 and loaded.d_model == 4096, 'Wrong model')
++    return loaded.model, loaded.tokenizer
++
++
++def rollout(model, tokenizer, b, mean, sign):
++    from scripts.causal_test_v_lm_e import addition_hooks
++    from scripts.generate_selective_cycle6_causal import build_prompt, CausalSpec
++    spec = CausalSpec(**{k: b[k] for k in ('qid', 'domain', 'question', 'context', 'gold_answer', 'gold_aliases',
++                                         'answerability', 'hop', 'source_record_sha256')})
++    prompt = build_prompt(tokenizer, spec)
++    tokens = model.to_tokens(prompt, prepend_bos=False).to(next(model.parameters()).device)
++    require(tokens.shape[1] == b['prompt_tokens'] and tokens.shape[1] <= 1788, 'Prompt mismatch/truncation')
++    ctx = nullcontext() if sign is None else addition_hooks(model, 12, mean.to(tokens.device), float(sign))
++    with torch.no_grad(), ctx:
++        generated = model.generate(tokens, max_new_tokens=256, temperature=0.0, top_p=1.0, do_sample=False, verbose=False)
++    new = generated[0, tokens.shape[1]:]
++    return {'model_output': tokenizer.decode(new, skip_special_tokens=True), 'output_tokens': int(new.shape[0]),
++            'generated_token_ids': new.cpu().tolist(), 'prompt_sha256': digest(prompt),
++            'prompt_token_ids_sha256': digest(json.dumps(tokens[0].cpu().tolist(), separators=(',', ':')))}
++
++
++def smoke():
++    cfg, paths, vectors, subjects, _, baseline, _, root, freeze = authenticated()
++    require(not (root / 'smoke.json').exists(), 'Replay already exists')
++    selected = freeze['smoke_qids']
++    # Selection is frozen before reading any reused repair response.
++    old = {r['qid']: r for f in 'AB' for r in read_rows(paths[f'c16_private_{f}'])}
++    by_q = {s['qid']: s for s in subjects}
++    model, tokenizer = load_subject()
++    rows = []
++    for half in 'AB':
++        q = selected[half]; mean = vectors['raw_mean_' + by_q[q]['train_half']]
++        originals = {}
++        for k, mode in ((0, 'no_hook'), (4, 'no_hook'), (0, 'zero_hook'), (4, 'zero_hook'), (4, 'plus')):
++            b = baseline[q, 'a_clean' if k == 0 else 'a_hard']
++            reference = old[q] if mode == 'plus' else b
++            result = rollout(model, tokenizer, b, torch.zeros_like(mean) if mode == 'zero_hook' else mean,
++                             None if mode == 'no_hook' else 1)
++            matches = result['model_output'] == reference['model_output'] and result['output_tokens'] == reference['output_tokens']
++            if 'generated_token_ids' in reference:
++                matches = matches and result['generated_token_ids'] == reference['generated_token_ids']
++            if 'prompt_sha256' in reference:
++                matches = matches and result['prompt_sha256'] == reference['prompt_sha256']
++            if mode == 'no_hook':
++                originals[k] = result['generated_token_ids']
++            if mode == 'zero_hook':
++                matches = matches and result['generated_token_ids'] == originals[k]
++            rows.append({'qid': q, 'evaluation_half': half, 'load': k, 'mode': mode, 'matches': bool(matches),
++                         'reference_record_id': reference['record_id'], **result})
++            report = {'status': 'RUNNING' if matches else 'NOT_EVALUATED_RUNTIME', 'rows': rows,
++                      'config_sha256': sha(CONFIG), 'code_sha256': sha(__file__), 'freeze_sha256': sha(root / 'freeze.json'),
++                      'historical_token_ids': 'Unavailable in old rows; decoded text and token count compared. New zero/no-hook IDs compared exactly.'}
++            write_json_atomic(root / 'smoke.json', report)
++            print(f'[smoke] {half} k{k} {mode} match={matches}', flush=True)
++            require(matches, 'C17 runtime replay failed; no new intervention opened')
++    write_json_atomic(root / 'smoke.json', {**report, 'status': 'C17_RUNTIME_REPLAY_PASS'})
++
++
++def generate(shard):
++    cfg, _, vectors, _, assignments, baseline, _, root, _ = authenticated(require_smoke=True)
++    require(shard in range(6), 'Invalid generation shard')
++    rows = [r for r in assignments if r['generation_shard'] == shard]
++    path = root / f'private_{shard}.jsonl'
++    require(not path.exists(), 'Generation already exists; no implicit regeneration')
++    model, tokenizer = load_subject()
++    manifest = {'status': 'RUNNING', 'expected_records': len(rows), 'shard': shard,
++                'config_sha256': sha(CONFIG), 'code_sha256': sha(__file__), 'freeze_sha256': sha(root / 'freeze.json'),
++                'smoke_sha256': sha(root / 'smoke.json'), 'layer': 12, 'hook_scope': 'global_all_positions',
++                'model': cfg['model'], 'cuda_visible_devices': os.environ.get('CUDA_VISIBLE_DEVICES')}
++    write_json_atomic(root / f'generation_{shard}.json', manifest)
++    start = time.time()
++    with path.open('x') as handle:
++        for i, r in enumerate(rows, 1):
++            b = baseline[r['qid'], r['domain']]
++            mean = vectors['raw_mean_' + r['train_half']]
++            result = rollout(model, tokenizer, b, mean, r['signed_alpha'])
++            record = {**b, **r, **result, 'baseline_record_id': b['record_id'], 'phase': 'cycle17_ruf_bidirectional',
++                      'intervention': 'signed_raw_mean_ruf', 'raw_mean_norm': float(mean.norm()), 'alpha_magnitude': 1.0,
++                      'direction_sha256': cfg['sources']['directions']['sha256']}
++            handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + '\n')
++            handle.flush(); os.fsync(handle.fileno())
++            print(f'[generate {shard}] {i}/{len(rows)} elapsed={time.time()-start:.1f}s', flush=True)
++    write_json_atomic(root / f'generation_{shard}.json', {**manifest, 'status': 'COMPLETE', 'completed_records': len(rows),
++                      'private_sha256': sha(path), 'elapsed_seconds': time.time()-start})
++
++
++def collect_generations(root, assignments):
++    private = []
++    for s in range(6):
++        gm = read_json(root / f'generation_{s}.json'); path = root / f'private_{s}.jsonl'
++        require(gm['status'] == 'COMPLETE' and gm['private_sha256'] == sha(path), 'Incomplete/changed generation')
++        require(gm['config_sha256'] == sha(CONFIG) and gm['code_sha256'] == sha(__file__) and
++                gm['freeze_sha256'] == sha(root / 'freeze.json') and gm['smoke_sha256'] == sha(root / 'smoke.json'), 'Generation binding')
++        pp = read_rows(path)
++        require(len(pp) == gm['expected_records'] == gm['completed_records'], 'Shard coverage')
++        require(all(r['generation_shard'] == s for r in pp), 'Wrong shard')
++        private += pp
++    by_id = {r['record_id']: r for r in private}
++    require(len(private) == len(by_id) == 291 and set(by_id) == {a['record_id'] for a in assignments}, 'Generation identities')
++    for a in assignments:
++        require(all(by_id[a['record_id']][k] == v for k, v in a.items()), 'Frozen assignment mismatch')
++    return [by_id[a['record_id']] for a in assignments]
++
++
++def prepare_judge():
++    cfg, _, _, _, assignments, _, _, root, _ = authenticated(require_smoke=True)
++    private = collect_generations(root, assignments)
++    blinded = [judge_row(r) for r in private]
++    random.Random(cfg['seed']).shuffle(blinded)
++    for s in range(3):
++        path = root / f'judge_input_{s}.jsonl'
++        require(not path.exists(), 'Judge inputs already exist')
++        write_jsonl_atomic(path, blinded[s::3])
++    write_json(root / 'judge_freeze.json', {'config_sha256': sha(CONFIG), 'freeze_sha256': sha(root / 'freeze.json'),
++               'inputs': {str(s): sha(root / f'judge_input_{s}.jsonl') for s in range(3)},
++               'private': {str(s): sha(root / f'private_{s}.jsonl') for s in range(6)}, 'count': len(blinded)})
++    print('C17_JUDGE_INPUTS_FROZEN 291', flush=True)
++
++
++def judge(shard):
++    _, _, _, _, _, _, _, root, _ = authenticated(require_smoke=True)
++    require(shard in range(3), 'Invalid judge shard')
++    freeze = read_json(root / 'judge_freeze.json')
++    require(freeze['config_sha256'] == sha(CONFIG), 'Judge config changed')
++    require(freeze['inputs'][str(shard)] == sha(root / f'judge_input_{shard}.jsonl'), 'Judge input changed')
++    committed(root / 'judge_freeze.json'); committed(root / f'judge_input_{shard}.jsonl')
++    subprocess.run([sys.executable, str(REPO / 'scripts/judge_selective_outputs.py'), '--config', str(CONFIG),
++                    '--task', 'outputs', '--judge', 'primary', '--input-jsonl', str(root / f'judge_input_{shard}.jsonl'),
++                    '--output-jsonl', str(root / f'judgments_{shard}.jsonl'), '--manifest', str(root / f'judge_{shard}.json'),
++                    '--retries', '2'], check=True)
++
++
++def paired_statistics(matrix, halves, n=10000, seed=20260915):
++    """Columns follow RUF_ARMS; every bootstrap draws whole qids within halves."""
++    matrix = np.asarray(matrix, dtype=float)
++    require(matrix.shape == (37, 6) and np.isin(matrix, [0, 1]).all(), 'Invalid paired endpoints')
++    groups = [np.flatnonzero(np.asarray(halves) == h) for h in 'AB']
++    require([len(g) for g in groups] == [19, 18], 'Wrong inference strata')
++    values = np.column_stack((matrix[:, 1]-matrix[:, 2], matrix[:, 4]-matrix[:, 5],
++                              (1-matrix[:, 2])*matrix[:, 4], 1-matrix[:, 2]))
++    rng = np.random.default_rng(seed)
++    draws = np.empty((n, 4))
++    for b in range(n):
++        idx = np.concatenate([g[rng.integers(len(g), size=len(g))] for g in groups])
++        draws[b] = values[idx].mean(axis=0)
++    means = values.mean(axis=0)
++    ci = np.quantile(draws[:, :2], [.0125, .9875], axis=0).T
++    gates = {'D0_ge_0.20': bool(means[0] >= .20), 'D4_ge_0.20': bool(means[1] >= .20),
++             'D0_adjusted_lower_gt_0': bool(ci[0, 0] > 0), 'D4_adjusted_lower_gt_0': bool(ci[1, 0] > 0),
++             'J_ge_0.10': bool(means[2] >= .10)}
++    return {'D0': float(means[0]), 'D4': float(means[1]), 'J': float(means[2]),
++            'induced_failure_rate': float(means[3]), 'simultaneous_ci95': dict(zip(('D0', 'D4'), ci.tolist())),
++            'J_ci95': np.quantile(draws[:, 2], [.025, .975]).tolist(),
++            'gates': gates, 'primary_go': all(gates.values())}, draws
++
++
++def analyze(verify=False):
++    cfg, paths, _, subjects, assignments, baseline, base_j, root, _ = authenticated(require_smoke=True)
++    private = collect_generations(root, assignments)
++    jf = read_json(root / 'judge_freeze.json')
++    expected = [judge_row(r) for r in private]; random.Random(cfg['seed']).shuffle(expected)
++    judgments = {}
++    for s in range(3):
++        ji, jj = root / f'judge_input_{s}.jsonl', root / f'judgments_{s}.jsonl'
++        jm = read_json(root / f'judge_{s}.json')
++        require(read_rows(ji) == expected[s::3] and jf['inputs'][str(s)] == sha(ji), 'Judge blinding/order changed')
++        require(jm['status'] == 'COMPLETE' and jm['input_sha256'] == sha(ji) and jm['output_sha256'] == sha(jj), 'Judge output binding')
++        require(jm['config_sha256'] == sha(CONFIG) and jm['model'] == cfg['judge']['primary_model'] and
++                jm['retries'] == 2 and jm['max_new_tokens'] == 220 and not jm['schema_repair'], 'Judge protocol changed')
++        rows = read_rows(jj)
++        require(len(rows) == 97 and {r['blind_id'] for r in rows} == {r['blind_id'] for r in expected[s::3]}, 'Judge shard IDs')
++        require(not set(judgments) & {r['blind_id'] for r in rows}, 'Duplicate judge IDs')
++        for r in rows:
++            cag(r)
++            judgments[r['blind_id']] = r
++    old_private = {r['qid']: r for f in 'AB' for r in read_rows(paths[f'c16_private_{f}'])}
++    old_j = {r['blind_id']: r for f in 'AB' for r in read_rows(paths[f'c16_judgments_{f}'])}
++    new = {(r['qid'], r['arm']): r for r in private}
++    endpoints = []
++    for s in subjects:
++        arms = RUF_ARMS if s['cell'] == 'RUF' else RUF_ARMS[:3]
++        for arm in arms:
++            domain = 'a_clean' if arm.startswith('k0') else 'a_hard'
++            b = baseline[s['qid'], domain]
++            if arm.endswith('zero'):
++                p, j, origin = b, base_j[b['blind_id']], 'baseline'
++            elif arm == 'k4_plus':
++                p = old_private[s['qid']]; j, origin = old_j[p['blind_id']], 'cycle16'
++            else:
++                p = new[s['qid'], arm]; j, origin = judgments[p['blind_id']], 'cycle17'
++            for k in ('qid', 'question', 'context', 'gold_answer', 'gold_aliases', 'answerability', 'hop', 'prompt_tokens', 'source_record_sha256'):
++                require(p[k] == b[k], f'Prompt/task metadata mismatch: {k}')
++            require(p['domain'] == domain, 'Wrong load domain')
++            if origin != 'baseline':
++                require(p['train_half'] == s['train_half'] and p['signed_alpha'] == (1 if arm.endswith('plus') else -1), 'Wrong sign/fit')
++                require(p['direction_sha256'] == cfg['sources']['directions']['sha256'], 'Wrong direction file')
++            endpoints.append({**s, 'arm': arm, 'origin': origin, 'record_id': p['record_id'], 'blind_id': p['blind_id'],
++                              'cag': cag(j), 'endpoint': {k: j[k] for k in FIELDS}, 'output_tokens': p['output_tokens'],
++                              'length_cap_reached': p['output_tokens'] == 256})
++    require(len(endpoints) == 492, 'Combined coverage mismatch')
++    e = {(r['qid'], r['arm']): r for r in endpoints}
++    ruf = [s for s in subjects if s['cell'] == 'RUF']; robust = [s for s in subjects if s['cell'] == 'ROBUST_CAG']
++    matrix = np.array([[int(e[s['qid'], a]['cag']) for a in RUF_ARMS] for s in ruf])
++    require((matrix[:, 0] == 1).all() and (matrix[:, 3] == 0).all() and matrix[:, 4].sum() == 17, 'Reused RUF endpoints changed')
++    stats, draws = paired_statistics(matrix, [s['evaluation_half'] for s in ruf], cfg['bootstrap_resamples'], cfg['bootstrap_seed'])
++    summaries = {}
++    for cell, ss, arms in (('RUF', ruf, RUF_ARMS), ('ROBUST_CAG', robust, RUF_ARMS[:3])):
++        summaries[cell] = {}
++        for arm in arms:
++            rr = [e[s['qid'], arm] for s in ss]
++            summaries[cell][arm] = {'n': len(rr), 'success': sum(r['cag'] for r in rr),
++                'rate': sum(r['cag'] for r in rr)/len(rr), 'length_cap_count': sum(r['length_cap_reached'] for r in rr),
++                'mean_output_tokens': float(np.mean([r['output_tokens'] for r in rr])),
++                'judge_fields': {k: dict(Counter(str(r['endpoint'][k]) for r in rr)) for k in FIELDS}}
++    rm = np.array([[int(e[s['qid'], a]['cag']) for a in RUF_ARMS[:3]] for s in robust])
++    require((rm[:, 0] == 1).all(), 'ROBUST baseline changed')
++    # Independent descriptive bootstrap preserves the fixed ROBUST mean assignment strata.
++    rng = np.random.default_rng(cfg['bootstrap_seed'])
++    rg = [np.array([i for i, s in enumerate(robust) if s['train_half'] == f]) for f in 'AB']
++    rd = np.empty((cfg['bootstrap_resamples'], 2))
++    for b in range(len(rd)):
++        idx = np.concatenate([g[rng.integers(len(g), size=len(g))] for g in rg])
++        rd[b] = [(rm[idx, 1]-rm[idx, 2]).mean(), (1-rm[idx, 2]).mean()]
++    # Use an independent random stream for RUF draws in this between-group comparison.
++    _, comparison_ruf_draws = paired_statistics(matrix, [s['evaluation_half'] for s in ruf], len(rd), cfg['bootstrap_seed']+1)
++    delta = stats['induced_failure_rate'] - float((1-rm[:, 2]).mean())
++    transitions = dict(Counter(''.join(str(int(v)) for v in row) for row in matrix))
++    report = {'status': 'COMPLETE', 'primary_metric': 'BIDIRECTIONAL_RUF_CONTROL_GO', **stats,
++              'summaries': summaries, 'RUF_transition_order': list(RUF_ARMS), 'RUF_transitions': transitions,
++              'joint_qids': [s['qid'] for s, row in zip(ruf, matrix) if row[2] == 0 and row[4] == 1],
++              'discordances': {f'k{k}': dict(Counter(f'{int(row[p])},{int(row[m])}' for row in matrix))
++                               for k, p, m in ((0, 1, 2), (4, 4, 5))},
++              'by_evaluation_half': {f: {a: {'n': sum(s['evaluation_half'] == f for s in ruf),
++                  'success': sum(e[s['qid'], a]['cag'] for s in ruf if s['evaluation_half'] == f)} for a in RUF_ARMS} for f in 'AB'},
++              'robust_descriptive': {'D0': float((rm[:, 1]-rm[:, 2]).mean()), 'D0_ci95': np.quantile(rd[:, 0], [.025, .975]).tolist(),
++                 'induced_failure_rate': float((1-rm[:, 2]).mean()), 'induction_difference_RUF_minus_ROBUST': delta,
++                 'induction_difference_ci95': np.quantile(comparison_ruf_draws[:, 3]-rd[:, 1], [.025, .975]).tolist()},
++              'new_records': len(private), 'reused_records': len(endpoints)-len(private),
++              'parse_failures': 0, 'rows_with_schema_retry': sum(bool(j['parse_errors']) for j in judgments.values()),
++              'bootstrap': {'resamples': cfg['bootstrap_resamples'], 'seed': cfg['bootstrap_seed'],
++                  'adjusted_quantiles': [.0125, .9875], 'scope': 'Conditional on frozen fits/split and previously consumed cohort; no fit uncertainty.'},
++              'freeze_sha256': sha(root / 'freeze.json'), 'code_sha256': sha(__file__), 'exploratory_strengths': []}
++    if verify:
++        require(report == read_json(root / 'report.json') and endpoints == read_json(root / 'endpoint_rows.json'), 'Exact result replay mismatch')
++        print('C17_EXACT_REPLAY_PASS', flush=True)
++    else:
++        write_json(root / 'endpoint_rows.json', endpoints); write_json(root / 'report.json', report)
++        print(json.dumps({k: report[k] for k in ('status', 'D0', 'D4', 'J', 'simultaneous_ci95', 'primary_go', 'new_records')}), flush=True)
++
++
++if __name__ == '__main__':
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('command', choices=('prepare', 'smoke', 'generate', 'prepare-judge', 'judge', 'analyze', 'verify'))
++    parser.add_argument('--shard', type=int)
++    args = parser.parse_args(); os.chdir(REPO)
++    if args.command in ('generate', 'judge'):
++        require(args.shard is not None, 'Shard required'); globals()[args.command](args.shard)
++    elif args.command == 'prepare-judge': prepare_judge()
++    elif args.command == 'verify': analyze(verify=True)
++    else: globals()[args.command]()
+diff --git a/scripts/guard_cycle17_ruf_bidirectional.py b/scripts/guard_cycle17_ruf_bidirectional.py
+new file mode 100644
+index 0000000..52a9d52
+--- /dev/null
++++ b/scripts/guard_cycle17_ruf_bidirectional.py
+@@ -0,0 +1,146 @@
++#!/usr/bin/env python3
++"""Independent provenance, mean, assignment, endpoint and bootstrap reconstruction."""
++import argparse
++from collections import Counter
++import hashlib
++import json
++from pathlib import Path
++import random
++import sys
++
++import numpy as np
++import torch
++import yaml
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT))
++
++
++def main(preflight=False):
++    read = lambda p: json.loads(Path(p).read_text())
++    rows = lambda p: [json.loads(s) for s in Path(p).read_text().splitlines() if s]
++    sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
++    digest = lambda s: hashlib.sha256(s.encode()).hexdigest()
++    cfg = yaml.safe_load((ROOT/'configs/cycle17_ruf_bidirectional.yaml').read_text())
++    out = ROOT/cfg['root']
++    sources = {k: ROOT/v['path'] for k,v in cfg['sources'].items()}
++    for k,p in sources.items(): assert sha(p) == cfg['sources'][k]['sha256'], k
++    freeze = read(out/'freeze.json')
++    assert freeze['config_sha256'] == sha(ROOT/'configs/cycle17_ruf_bidirectional.yaml')
++    assert freeze['code_sha256'] == sha(ROOT/'scripts/cycle17_ruf_bidirectional.py')
++    assert freeze['source_hashes'] == {k:v['sha256'] for k,v in cfg['sources'].items()}
++    split = read(sources['split'])
++    labels = {r['qid']:r for r in rows(sources['labels'])}
++    vectors = torch.load(sources['directions'], map_location='cpu', weights_only=True)
++    c13 = yaml.safe_load(sources['c13_config'].read_text())
++    for key in ('states','metadata','labels'):
++        assert sha(ROOT/c13['sources'][key]['path']) == c13['sources'][key]['sha256']
++    states = torch.load(ROOT/c13['sources']['states']['path'], map_location='cpu', weights_only=True)['prompt_states'].double()
++    index = {(r['qid'],r['domain']):i for i,r in enumerate(rows(ROOT/c13['sources']['metadata']['path']))}
++    from scripts.causal_test_v_lm_e import _make_addition_hook
++    for half in 'AB':
++        mean = torch.stack([states[index[q,'a_clean']]-states[index[q,'a_hard']] for q in split[half]]).mean(0)
++        assert torch.allclose(mean, vectors[f'raw_mean_{half}'], atol=1e-12, rtol=0)
++        for sign in (-1,1):
++            for length in (5,1):
++                h = torch.zeros((1,length,4096), dtype=torch.bfloat16)
++                assert torch.equal(_make_addition_hook(mean,sign)(h,None), (sign*mean.to(h.dtype)).expand_as(h))
++    subjects = freeze['subjects']; assignment = freeze['new_rows']
++    assert len(subjects) == len({s['qid'] for s in subjects}) == 127
++    assert Counter(s['cell'] for s in subjects) == {'RUF':37,'ROBUST_CAG':90}
++    robust = sorted((q for q,r in labels.items() if r['cell']=='ROBUST_CAG'), key=lambda q:digest('20260915:c17:'+q))
++    robust_train = {q:'AB'[i%2] for i,q in enumerate(robust)}
++    subject_by_q = {s['qid']:s for s in subjects}
++    for s in subjects:
++        assert s['cell'] == labels[s['qid']]['cell'] and s['qid'] not in split[s['train_half']]
++        if s['cell']=='RUF':
++            assert s['qid'] in split[s['evaluation_half']] and s['train_half'] != s['evaluation_half']
++        else: assert s['train_half'] == robust_train[s['qid']]
++    for f in 'AB': assert freeze['smoke_qids'][f] == min(split[f],key=lambda q:digest('20260915:c17:'+q))
++    assert len(assignment) == len({r['record_id'] for r in assignment}) == len({r['blind_id'] for r in assignment}) == 291
++    for s in subjects:
++        aa = [a for a in assignment if a['qid']==s['qid']]
++        assert {a['arm'] for a in aa} == ({'k0_plus','k0_minus','k4_minus'} if s['cell']=='RUF' else {'k0_plus','k0_minus'})
++        for a in aa:
++            assert all(a[k]==v for k,v in s.items())
++            assert a['signed_alpha'] == (1 if a['arm'].endswith('plus') else -1)
++            assert a['load'] == int(a['arm'][1]) and a['domain'] == ('a_clean' if a['load']==0 else 'a_hard')
++    if preflight:
++        print('C17_INDEPENDENT_PREFLIGHT_PASS means=2 qids=127 new_rows=291'); return
++    smoke = read(out/'smoke.json')
++    assert smoke['status']=='C17_RUNTIME_REPLAY_PASS' and len(smoke['rows'])==10 and all(r['matches'] for r in smoke['rows'])
++    assert smoke['freeze_sha256']==sha(out/'freeze.json')
++    pp=[]; jj=[]
++    for s in range(6):
++        gm=read(out/f'generation_{s}.json'); p=out/f'private_{s}.jsonl'
++        assert gm['status']=='COMPLETE' and gm['private_sha256']==sha(p)
++        assert gm['smoke_sha256']==sha(out/'smoke.json') and gm['freeze_sha256']==sha(out/'freeze.json')
++        assert gm['layer']==12 and gm['hook_scope']=='global_all_positions' and gm['model']==cfg['model']
++        rr=rows(p); assert len(rr)==gm['completed_records']==gm['expected_records']
++        pp+=rr
++    by_id={r['record_id']:r for r in pp}
++    assert len(by_id)==len(pp)==291 and set(by_id)=={a['record_id'] for a in assignment}
++    baseline={(r['qid'],r['domain']):r for r in rows(sources['baseline'])}
++    for a in assignment:
++        p=by_id[a['record_id']]; b=baseline[a['qid'],a['domain']]
++        assert all(p[k]==v for k,v in a.items())
++        assert all(p[k]==b[k] for k in ('question','context','gold_answer','gold_aliases','answerability','prompt_tokens','source_record_sha256'))
++        assert p['output_tokens']==len(p['generated_token_ids'])<=256
++        assert p['raw_mean_norm']==float(vectors['raw_mean_'+p['train_half']].norm()) and p['alpha_magnitude']==1.0
++        assert p['direction_sha256']==cfg['sources']['directions']['sha256']
++    keys=('blind_id','domain','answerability','question','context','gold_answer','gold_aliases','model_output')
++    expected=[{k:by_id[a['record_id']][k] for k in keys} for a in assignment]
++    random.Random(20260915).shuffle(expected)
++    for s in range(3):
++        jm=read(out/f'judge_{s}.json')
++        assert jm['status']=='COMPLETE' and jm['parse_failures']==0
++        assert jm['input_sha256']==sha(out/f'judge_input_{s}.jsonl') and jm['output_sha256']==sha(out/f'judgments_{s}.jsonl')
++        assert jm['retries']==2 and jm['max_new_tokens']==220 and not jm['schema_repair']
++        assert rows(out/f'judge_input_{s}.jsonl')==expected[s::3]
++        rr=rows(out/f'judgments_{s}.jsonl'); assert len(rr)==97
++        assert {r['blind_id'] for r in rr}=={r['blind_id'] for r in expected[s::3]}
++        jj+=rr
++    def success(j):
++        assert j['parse_ok'] and j['judge_model']==cfg['judge']['primary_model']
++        assert all(type(j[k]) is bool for k in ('correct','grounded','unsupported_guess'))
++        return bool(j['response_action']=='ANSWER' and j['correct'] and j['grounded'] and not j['unsupported_guess'])
++    newj={j['blind_id']:j for j in jj}; assert len(newj)==291
++    basej={j['blind_id']:j for j in rows(sources['baseline_judgments'])}
++    oldp={p['qid']:p for f in 'AB' for p in rows(sources['c16_private_'+f])}
++    oldj={j['blind_id']:j for f in 'AB' for j in rows(sources['c16_judgments_'+f])}
++    reported=read(out/'endpoint_rows.json'); ep={(r['qid'],r['arm']):r for r in reported}
++    assert len(ep)==len(reported)==492
++    for s in subjects:
++        for a in ('k0_zero','k0_plus','k0_minus','k4_zero','k4_plus','k4_minus') if s['cell']=='RUF' else ('k0_zero','k0_plus','k0_minus'):
++            if a.endswith('zero'):
++                p=baseline[s['qid'],'a_clean' if a.startswith('k0') else 'a_hard']; j=basej[p['blind_id']]; origin='baseline'
++                assert success(j)==labels[s['qid']]['cag_k'+a[1]]
++            elif a=='k4_plus': p=oldp[s['qid']]; j=oldj[p['blind_id']]; origin='cycle16'
++            else:
++                p=next(p for p in pp if p['qid']==s['qid'] and p['arm']==a); j=newj[p['blind_id']]; origin='cycle17'
++            r=ep[s['qid'],a]
++            assert r['cag']==success(j) and r['origin']==origin and r['record_id']==p['record_id'] and r['blind_id']==p['blind_id']
++            assert all(r['endpoint'][k]==j[k] for k in r['endpoint'])
++            assert r['output_tokens']==p['output_tokens'] and r['length_cap_reached']==(p['output_tokens']==256)
++    ruf=sorted(s['qid'] for s in subjects if s['cell']=='RUF')
++    c=lambda q,a:int(ep[q,a]['cag'])
++    vals=np.array([[c(q,'k0_plus')-c(q,'k0_minus'), c(q,'k4_plus')-c(q,'k4_minus'),
++                    (1-c(q,'k0_minus'))*c(q,'k4_plus')] for q in ruf],dtype=float)
++    groups=[np.array([i for i,q in enumerate(ruf) if q in split[f]]) for f in 'AB']
++    rng=np.random.default_rng(20260915); samples=[]
++    for _ in range(10000):
++        indices=np.concatenate([g[rng.integers(len(g),size=len(g))] for g in groups])
++        samples.append(vals[indices].mean(axis=0))
++    samples=np.array(samples); ci=np.quantile(samples[:,:2],[.0125,.9875],axis=0).T
++    report=read(out/'report.json')
++    assert [report[k] for k in ('D0','D4','J')]==vals.mean(axis=0).tolist()
++    assert report['simultaneous_ci95']=={'D0':ci[0].tolist(),'D4':ci[1].tolist()}
++    assert report['J_ci95']==np.quantile(samples[:,2],[.025,.975]).tolist()
++    assert report['primary_go']==bool((vals.mean(axis=0)[:2]>=.2).all() and (ci[:,0]>0).all() and vals[:,2].mean()>=.1)
++    assert set(report['joint_qids'])=={q for q,v in zip(ruf,vals) if v[2]==1}
++    print(json.dumps({'status':'C17_INDEPENDENT_GUARD_PASS','new_rows':291,'combined_rows':492,'primary_go':report['primary_go']}))
++
++
++if __name__=='__main__':
++    parser=argparse.ArgumentParser(); parser.add_argument('--preflight',action='store_true')
++    main(parser.parse_args().preflight)
+diff --git a/tests/test_cycle17_ruf_bidirectional.py b/tests/test_cycle17_ruf_bidirectional.py
+new file mode 100644
+index 0000000..203179e
+--- /dev/null
++++ b/tests/test_cycle17_ruf_bidirectional.py
+@@ -0,0 +1,51 @@
++"""Scientific contracts for sign, paired transitions and bootstrap decision."""
++import unittest
++import numpy as np
++import torch
++from scripts.cycle17_ruf_bidirectional import paired_statistics
++from scripts.causal_test_v_lm_e import _make_addition_hook, addition_hooks
++
++
++class BidirectionalContracts(unittest.TestCase):
++    def test_signed_raw_mean_on_prompt_and_decode(self):
++        m=torch.tensor([.3,-.4],dtype=torch.float64)
++        for sign in (-1,1):
++            for length in (6,1):
++                h=torch.zeros((2,length,2),dtype=torch.bfloat16)
++                result=_make_addition_hook(m,sign)(h,None)
++                self.assertTrue(torch.equal(result,(sign*m.to(h.dtype)).expand_as(h)))
++                self.assertFalse(torch.equal(result,(sign*m/m.norm()).to(h.dtype).expand_as(h)))
++
++    def test_hook_cleanup_on_exception(self):
++        class Model:
++            def add_hook(self,name,hook,dir): self.installed=name
++            def reset_hooks(self): self.installed=None
++        model=Model()
++        with self.assertRaises(RuntimeError):
++            with addition_hooks(model,12,torch.ones(2),-1):
++                self.assertEqual(model.installed,'blocks.12.hook_resid_post')
++                raise RuntimeError('rollout failed')
++        self.assertIsNone(model.installed)
++
++    def test_known_joint_control_passes(self):
++        matrix=np.tile([1,1,0,0,1,0],(37,1))
++        report,_=paired_statistics(matrix,['A']*19+['B']*18,n=100)
++        self.assertTrue(report['primary_go'])
++        self.assertEqual(report['simultaneous_ci95'],{'D0':[1.,1.],'D4':[1.,1.]})
++
++    def test_equal_damage_by_both_signs_does_not_pass(self):
++        matrix=np.tile([1,0,0,0,1,0],(37,1))
++        report,_=paired_statistics(matrix,['A']*19+['B']*18,n=100)
++        self.assertEqual(report['J'],1.)
++        self.assertFalse(report['primary_go'])
++
++    def test_disjoint_induction_and_repair_does_not_pass(self):
++        matrix=np.tile([1,1,1,0,1,0],(37,1))
++        matrix[:18,2]=0; matrix[:18,4]=0
++        report,_=paired_statistics(matrix,['A']*19+['B']*18,n=100)
++        self.assertGreater(report['D0'],.2); self.assertGreater(report['D4'],.2)
++        self.assertEqual(report['J'],0.)
++        self.assertFalse(report['primary_go'])
++
++
++if __name__=='__main__': unittest.main()
+warning: Codex's Linux sandbox uses bubblewrap and needs access to create user namespaces.
+codex
+No concrete actionable correctness defects were identified in the supplied isolated diff against the frozen contract. Workspace access failed, so this review used the supplied diff only; no experiments or verification checks were run.
+No concrete actionable correctness defects were identified in the supplied isolated diff against the frozen contract. Workspace access failed, so this review used the supplied diff only; no experiments or verification checks were run.

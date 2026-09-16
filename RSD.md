@@ -5189,6 +5189,28 @@ No new analysis parameter, selected subset or outcome-dependent stopping rule
 was introduced. Main evidence: `outputs/cycle17_ruf_bidirectional/report.json`,
 `endpoint_rows.json`, and `logs/cycle_17_analysis.log`.
 
+**Post-EXECUTE Codex review:** The required post-execution `codex review -`
+reviewed the complete isolated Cycle 17 config/runner/guard/test diff against
+plan commit `73a5fab`, with the frozen contract, runtime-recovery history and
+final numerical summary supplied. It reported no concrete actionable correctness
+defects. Its workspace access failed because its Linux sandbox could not create
+user namespaces, so it reviewed the supplied diff only and ran no runtime checks.
+The actual replays, exact statistical reconstruction and independent guard were
+run by the main process as documented above. Evidence:
+`logs/cycle_17_postexecution_review.log`. No scientific code changed after the
+pre-execution freeze, and no post-result bug fix, outcome revision or retuning
+was needed.
+
+**EXECUTE complete / post-state:** Result artifacts and validation are committed
+at `62af0a2`. Cycle 17's execution commits are `2427ea5`, `e7140c8`, `4a1c2a9`,
+`0592819`, `8e0b245` and `62af0a2`; interleaved Cycle 18 work is separate.
+The bounded execution finished 291 new subject generations, 291 valid judgments
+and 10 runtime replays. It preserved one failed model-loading log and one
+interrupted judge-inference log, with successful recovery and no valid-output
+regeneration. The saved numerical result is NO-GO. RSD PDF inspection confirms
+the arm-count and primary-interval tables are readable. Proceed to the required
+interpretation of this completed experiment; no later experiment is started.
+
 ## Cycle 18 — RUF projection versus gold-attention loss
 
 ### PLAN — authorized existing-data correlation (2026-09-16)
