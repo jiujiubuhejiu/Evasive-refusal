@@ -5639,6 +5639,157 @@ The oracle requires the same item's k0 run and does not by itself yield a
 deployable high-load repair policy. No new experiment or model call was run
 for this synthesis; global status remains WAITING_HUMAN / INTERPRET / Cycle 17.
 
+### INTERPRET retrieval audit — revise the immediate RUF priority (2026-09-16)
+
+**Human request:** Retrieve and review previous experiments before deciding
+which next step best strengthens the RUF story. This authorizes source-grounded
+interpretation and planning discussion, not a new experimental calculation,
+model call or label change. The preceding closure proposal remains historical;
+this entry explicitly revises its priority order after a broader retrieval.
+
+**Retrieval scope:** Revisited the imported v_nat mainline, Cycle 5--9
+interpretations, Cycle 10 measurement freeze, Cycle 11 construction failure,
+Cycle 12 localization/utilization, Cycle 13 construction and refusal tests,
+Cycles 14--18 results, and the recent endpoint audit. Read key stored fields in
+the underlying JSON reports rather than relying only on GO/NO-GO headings.
+`logs/cycle_17_prior_evidence_retrieval.json` records paths, byte/line counts
+and SHA256 hashes for 15 source files. It is a retrieval/provenance log, not a
+new scientific analysis. The two context files were read in full in the
+preceding turn and remain unchanged; their hashes are included in the log.
+
+**Retrieved evidence that determines experimental priority:**
+
+- Original v_nat random controls: ten fixed random directions rescued a mean
+  12.2/30 SER cases, range 8--17; v_nat at the reported alpha=-3 rescued 19/30.
+  The plus-one direction-tail estimate was 0.090909. Source:
+  `outputs/qwen_blind_rescue_random_L12_multiseed_analysis.json` (21,696 bytes)
+  and the mainline Sections 4.3/6.7. These are SER-to-DILIGENT transitions at
+  a different dose and on a different cohort, not the current CAG endpoint.
+  The 40.7% random rescue rate cannot be numerically subtracted from Cycle 16's
+  45.9%. It supplies direct local motivation for testing generic perturbation
+  on the actual RUF cohort/operator rather than assuming it is negligible.
+- Cycle 5 and Cycle 7: grounded-answer gains and representational separation
+  did not ensure preserved warranted refusal or a selective global edit.
+  Cycle 7's final-prompt readout passed while the all-position causal version
+  failed. Thus readout geometry and behavioral mechanism must remain separate.
+- Cycle 9: fixed -2*v_nat repairs 24/37 RUF versus 11/49 POF; the tested
+  final-prompt router has AUROC 0.505792. Its existing descriptive paired
+  residual-shift magnitudes are similar across cells (RUF mean L2 1.5543,
+  ROBUST 1.5244, POF 1.5241). These magnitudes do not compare shift directions
+  and do not establish equivalence, but they already warn that load-induced
+  activation movement is not exclusive to failure. Sources: r1_observation.json
+  (9,186 bytes) and r2_repair_primary.json (14,542 bytes) in the Cycle 9 analyses.
+- Cycle 10 H14 is NOT_EVALUATED_MEASUREMENT_INFEASIBLE; Cycle 11 stopped at
+  control construction. Neither supplies evidence that information is absent
+  or available. Cycle 12 measured the specified path, with RUF utilization loss
+  0.00283641 nats/token and d_z=0.0398; the held-out successful-item positive
+  control was also weak. Its report explicitly records
+  no_oracle_generation_judgment_or_transfer=true. Source: Cycle 12 dual-view
+  utilization/step2_report.json (7,687 bytes), result boundary 549eabc.
+- Cycle 13: cross-half cosine 0.91382979 and 37/37 positive held-out shifts
+  establish a stable within-RUF mean. The 10,000 random directions are a
+  geometric null; no behavioral random control was run. The construction
+  did not subtract or behaviorally compare a ROBUST/POF mean load shift.
+  Source: outputs/cycle13_ruf_direction/report.json (6,781 bytes), 19f3ab3.
+- Cycles 13/15: harmful-refusal separation does not establish RUF-specificity;
+  the U-REF AUROC remains 0.5314. Successful refusal discrimination is not a
+  prerequisite for the narrower high-load QA recovery question.
+- Cycle 14's broad gold-share comparison and Cycle 18's primary correlations
+  do not support the simple broad attention-loss account. Their site-specific
+  diagnostic signals and inference limitations remain as reported below;
+  neither is evidence of causal independence or a validated utilization path.
+- Cycle 16: the raw-mean beta=1 repair is 17/37 RUF versus 9/49 POF, with no
+  fresh cohort, behavioral random directions, or high-load baseline-success
+  preservation arm. Cycle 17: the negative mean repairs 15/37, and both signs
+  leave 24/37 successes at k0. Its ROBUST controls are k0, not k4. Sources:
+  Cycle 16 report.json (14,008 bytes), 761b90d; Cycle 17 report.json
+  (11,107 bytes), 62af0a2. Weak sign dependence makes the generic-perturbation
+  alternative relevant but does not demonstrate that random controls will win.
+- The recent response audit documents concrete chain/grounding concerns,
+  and judge_selective_outputs.py:346--382 uses different explicit guidance
+  across loads. Its overall impact remains unknown. Endpoint validity is a
+  measurement prerequisite, not a reason to relabel selected successes ad hoc.
+
+**Revised priority judgment:** The immediate missing comparison is whether the
+frozen RUF-derived direction provides credible high-load recovery beyond
+matched generic perturbation and a load-shift direction learned without the
+failure phenotype. This is a causal repair experiment with necessary controls.
+It directly tests the added value of learning from RUF. Calling those controls
+optional late ablations, while immediately changing to a single-position
+natural-state patch, would leave the candidate's specificity unanswered and
+introduce an additional unvalidated intervention port. This revises the prior
+recommendation to place the four-cell natural-coordinate experiment first.
+
+**One focused successor experiment, conceptual specification:** Preserve the
+existing L12 all-position operator, frozen two RUF means, recovery sign and
+beta=1 raw-mean dose. Assign the frozen means to new qids without inspecting
+their treatment outcomes. After uniform baseline/evidence validation, compare
+the following interventions on the same identity-disjoint high-load RUF items:
+
+| Condition family | Purpose |
+|---|---|
+| No hook | Measure unsteered high-load behavior |
+| +m_RUF | Replicate fixed default recovery |
+| Norm-matched seeded random directions | Test benefit beyond generic perturbation |
+| Norm-matched ROBUST mean load reversal | Test benefit of learning from failures |
+| Norm-matched -unit(v_nat) | Compare direction quality at equal intervention norm |
+
+Each nonzero control has norm ||m_RUF|| for the assigned fit, with the same
+layer, token scope, decoding and evaluation. The ROBUST mean uses
+mean(h_k0-h_k4) from separate construction qids correct at both loads;
+construction size, hop/context matching, seed, any infeasibility rule and
+normalization must be frozen before test outcomes. It is a comparator for a
+shared load shift, not an assertion that all nuisance variation is removed.
+Random directions are frozen as a distribution before execution; report every
+seed, never select a winning direction or pool direction-by-qid observations
+as independent samples. Their number must match the planned inferential
+resolution; the old ten-direction plus-one limit cannot support a tail claim
+below 0.05 even if the target beats all ten. The original -2*v_nat result
+remains a separate unequal-dose historical reference.
+
+**What would be primary:** Evidence-supported high-load RUF recovery and its
+paired increment over the prespecified random-direction benchmark. The ROBUST
+load-direction contrast then tests the stronger failure-derived contribution;
+v_nat is a matched comparator, not a requirement that RUF must outperform it
+to have scientific value. RUF-versus-POF treatment-effect differences and
+high-load ROBUST harm/net changes are supporting endpoints on the same frozen
+cohort. They separate enrichment and preservation from recovery; their status
+must be fixed before results. Do not make router accuracy, low-load damage or
+a speculative attention mediator prerequisites for running the core repair
+test. Effect thresholds, uncertainty across qids/directions, multiplicity,
+sample size, cost and predictions remain to be specified in an executable PLAN.
+
+**Measurement and leakage boundary:** Apply the same answer/grounding standard
+across all arms and loads, with intervention-blind independent evidence-based
+validation. Freeze baseline cohort membership before treatment outcomes;
+audit the source cohort uniformly rather than only known rescues. Preserve
+original labels as a separate historical version. The old 37 qids can support
+development/audit but cannot become fresh confirmation by resplitting. Do not
+fit the control direction on confirmation ROBUST items. These controls do not
+establish safety or epistemic-refusal preservation outside the tested QA scope.
+
+**How the result would guide closure:** If v_RUF credibly exceeds generic
+perturbations and the matched ROBUST load direction while repairing validated
+RUF outputs, advance to the earlier natural-coordinate interchange to test
+whether restoring naturally occurring values carries that effect. If it beats
+random controls but not the ROBUST load comparator, retain a shared load-repair
+account and withhold a failure-specific direction claim. If it does not exceed
+random controls, with adequate precision, do not promote this vector as a
+special RUF mechanism; RUF can still be an intervention-responsive behavioral
+phenotype. Wide intervals remain inconclusive rather than proof of equality.
+Success against v_nat at matched norm still would not establish causal
+independence; the orthogonal-component intervention remains necessary for
+that stronger claim. A validated content readout/use intervention is still
+required to assert that available information was not utilized.
+
+**Sources and completion:** This ordering is principally driven by the retrieved
+local random-control evidence and Cycles 7/9/12/13/16/17, supported by context
+L6--L8 and A10/A37/A39 for intervention/load controls. A8/A22 remain relevant
+to subsequent natural-state transfer; A38/A40 preserve the recall/use and
+oracle-diagnostic boundaries. No numerical result has been added or recomputed.
+This is an appended revision to research priorities, not a new cycle or
+execution approval. Global status remains WAITING_HUMAN / INTERPRET / Cycle 17.
+
 ## Cycle 18 — RUF projection versus gold-attention loss
 
 ### PLAN — authorized existing-data correlation (2026-09-16)

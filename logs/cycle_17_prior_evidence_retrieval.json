@@ -1,0 +1,95 @@
+{
+  "scope": "Read-only retrieval of existing reports; no reanalysis, inference, judging or relabeling",
+  "sources": [
+    {
+      "path": "outputs/NATURAL_SER_RESEARCH_MAINLINE.md",
+      "bytes": 33217,
+      "lines": 569,
+      "sha256": "3166b4f1c394bb92eb84488980c1f546ca663dbd130810375d8f431fe1034a66"
+    },
+    {
+      "path": "outputs/qwen_blind_rescue_random_L12_multiseed_analysis.json",
+      "bytes": 21696,
+      "lines": 775,
+      "sha256": "7a467d77daafa6b7a5a60938a8833c1a8c31c16498fac692e0d4907f7cf91f25"
+    },
+    {
+      "path": "outputs/selective_disengagement_cycle9_ruf/analyses/r1_observation.json",
+      "bytes": 9186,
+      "lines": 339,
+      "sha256": "540639cf7771a5e986132c2dea81094eece4fd58eb6432c6d813300a98f01f22"
+    },
+    {
+      "path": "outputs/selective_disengagement_cycle9_ruf/analyses/r2_repair_primary.json",
+      "bytes": 14542,
+      "lines": 407,
+      "sha256": "567582533bc08bbe996dd500931fa8cda61bc6a9e2446d3e656f0bb2ad4d1e9c"
+    },
+    {
+      "path": "outputs/selective_disengagement_cycle12_routing_dual_view_v3/utilization/step2_report.json",
+      "bytes": 7687,
+      "lines": 218,
+      "sha256": "99b736c2ae2695520a37a52f1c3754928365e8d7e1a5ede3b53fef49458943b3"
+    },
+    {
+      "path": "outputs/cycle13_ruf_direction/report.json",
+      "bytes": 6781,
+      "lines": 200,
+      "sha256": "4d0967223927bb985d2487175acb548ec63b39561634fd7679a82615e1772812"
+    },
+    {
+      "path": "outputs/cycle14_attention_share/report.json",
+      "bytes": 131799,
+      "lines": 4255,
+      "sha256": "06c3d1b456b561c8df142e3d16f62b2aff3fcdd5beb5a6a671b2e8fdf2c88a6e"
+    },
+    {
+      "path": "outputs/cycle15_refusal_auroc/report.json",
+      "bytes": 6251,
+      "lines": 199,
+      "sha256": "38ae07b83307134f10937de21d4b4242b51bf2798e27aab34dd2f9b52b835124"
+    },
+    {
+      "path": "outputs/cycle16_ruf_steering/report.json",
+      "bytes": 14008,
+      "lines": 434,
+      "sha256": "e0bfce6b36dc64b7b271a7bb05282cf745e1578beaa55d8c537943187d541316"
+    },
+    {
+      "path": "outputs/cycle17_ruf_bidirectional/report.json",
+      "bytes": 11107,
+      "lines": 496,
+      "sha256": "4e07bc0e98067743421c88b0df055410979bd2f74fd60f55030cc4111fae6d0d"
+    },
+    {
+      "path": "outputs/cycle18_projection_attention/report.json",
+      "bytes": 15354,
+      "lines": 519,
+      "sha256": "f647aa49bb6592b334695cf13c7ee43db9afb96e631c9d8fdfbaed784c0ad737"
+    },
+    {
+      "path": "logs/cycle_17_reaudit_cases.json",
+      "bytes": 82265,
+      "lines": 618,
+      "sha256": "20a1b1c26742f61859b6654b41b88f28e258ea18ac5b033bc6251c739e63e636"
+    },
+    {
+      "path": "scripts/judge_selective_outputs.py",
+      "bytes": 26770,
+      "lines": 660,
+      "sha256": "258c320178c424affa69718ba3c54320a9ed11845053b5d9e7580d9e5b968f3b"
+    },
+    {
+      "path": "context/SOURCES.md",
+      "bytes": 28684,
+      "lines": 97,
+      "sha256": "947dd4e4fda9d0366b8794e9f0f30c8b6722c40d505e15987916d9eb621f558a"
+    },
+    {
+      "path": "context/SURVEY.md",
+      "bytes": 61193,
+      "lines": 819,
+      "sha256": "fa0275f9ca3abbfde1e7c8fbb6752d998b4b02bc873edda0aabf5589071a22f4"
+    }
+  ]
+}
