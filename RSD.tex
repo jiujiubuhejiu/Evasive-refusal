@@ -201,6 +201,11 @@ H18 & At the fixed Cycle 16 site and magnitude, reversing the RUF mean displacem
 
 \section*{Code Architecture}
 
+\noindent \textbf{Cycle 17 bidirectional RUF control:}
+
+\texttt{configs/cycle17\_ruf\_bidirectional.yaml} freezes the Cycle 13 means, Cycle 9 cohort/baselines and Cycle 16 reuse. \texttt{scripts/cycle17\_ruf\_bidirectional.py} authenticates inputs, replays the runtime, generates 291 signed arms, blinds the judge inputs and reconstructs paired endpoints and prespecified statistics. \texttt{scripts/guard\_cycle17\_ruf\_bidirectional.py} independently rebuilds means, assignments, provenance, endpoints and the primary bootstrap decision. \texttt{tests/test\_cycle17\_ruf\_bidirectional.py} covers sign/norm, hook cleanup and paired/same-item decision contracts. Outputs are isolated in \texttt{outputs/cycle17\_ruf\_bidirectional/}; inherited helpers remain frozen.
+
+
 \noindent \textbf{Cycle 18 projection/attention correlation:}
 
 \texttt{configs/cycle18\_projection\_attention.yaml} binds the frozen Cycle 13 scalar projections and Cycle 14 attention measurements. The CPU-only \texttt{scripts/analyze\_cycle18\_projection\_attention.py} joins all 37 RUF qids, computes fixed correlation panels and uncertainty, plots them, and replays the saved numerical artifacts. \texttt{tests/test\_cycle18\_projection\_attention.py} checks identity/sign alignment and statistics against independent synthetic references. Outputs live in \texttt{outputs/cycle18\_projection\_attention/}. No model, activation tensor, direction fitting, generation, judging, or earlier-code change is needed.
@@ -3371,6 +3376,12 @@ The three shard-manifest SHA-256 values are \texttt{889f93b16156853b35c939974a3d
 \section*{Human Decisions Log}
 
 \begin{itemize}[nosep]
+  \item 2026-09-16: Human explicitly approved Cycle 17 ("批准 Cycle 17"). Execute
+\end{itemize}
+the frozen 291-rollout bidirectional RUF experiment and its ten runtime replays in manual mode, including judging, verification, review and interpretation. This approval is also recorded in the Cycle 17 EXECUTE entry; the later conceptual mechanism roadmap remains outside this scope.
+
+
+\begin{itemize}[nosep]
   \item 2026-09-16: Human prioritizes the existing-data correlation between Cycle 13
 \end{itemize}
 layer-12 v\_RUF projections and Cycle 14 layer-9/layer-12 gold-share losses on exactly the same 37 RUF qids, explicitly excluding new forwards. This authorizes the bounded Cycle 18 retrospective supplement. Concurrent Cycle 17 execution and its global status remain unchanged by this independent CPU task.
@@ -5877,6 +5888,11 @@ correctness defect in signs, counts, endpoints or paired bootstrapping. Its work
 \noindent \textbf{Experiment 17.2 — generation/judgment continuation:} The 291-row generation
 
 and blinded-input freeze is committed at \texttt{4a1c2a9}; the generation-complete note appended below during concurrent Cycle 18 edits belongs to Cycle 17. All six generation shards completed without restart. During judge execution, shard 1 encountered CUDA OOM while sharing GPUs 5/6/7 with shard 0, after writing one valid judgment. The failed log is preserved at \texttt{logs/cycle\_17\_judge\_1.log}. That one-row file has pre-resume SHA256 \texttt{a00039961bd3779bc522f5c0052b62c9c191d56e9ce09ff5589251cd3342705c}. Retain that row byte-for-byte and resume only the 96 missing shard-1 rows using the unchanged helper's \texttt{--resume}; run the remaining judge work sequentially on these devices. No valid result is retried and no prompt, precision, endpoint, retry limit or scientific setting changes. Shard 0 continues normally; only row counts and parse validity have been inspected.
+
+
+\noindent \textbf{Experiment 17.3 — judging complete:} All three 97-row shards are COMPLETE:
+
+291 unique valid primary judgments, zero parse failures and zero schema retries. Shard 1 resumed 96 missing rows after shard 0 ended, then shard 2 ran normally. The pre-OOM valid row is byte-identical to its recorded hash. One interrupted judge inference had produced no completed judgment and was rerun on resume; no valid judgment or subject output was regenerated. Input/output hashes, counts and this preservation check pass in \texttt{logs/cycle\_17\_judgment\_completion.log}. Evidence: \texttt{judgments\_0.jsonl} through \texttt{judgments\_2.jsonl} and corresponding \texttt{judge\_*.json} under \texttt{outputs/cycle17\_ruf\_bidirectional/}, plus \texttt{logs/cycle\_17\_judge\_0.log}, \texttt{logs/cycle\_17\_judge\_1\_resume.log} and \texttt{logs/cycle\_17\_judge\_2.log}. All prescribed arms finished before endpoint analysis; no interim endpoint was used to decide arm completion.
 
 
 \newpage

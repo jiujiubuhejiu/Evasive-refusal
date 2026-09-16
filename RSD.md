@@ -84,6 +84,17 @@
 
 ## Code Architecture
 
+**Cycle 17 bidirectional RUF control:**
+`configs/cycle17_ruf_bidirectional.yaml` freezes the Cycle 13 means, Cycle 9
+cohort/baselines and Cycle 16 reuse. `scripts/cycle17_ruf_bidirectional.py`
+authenticates inputs, replays the runtime, generates 291 signed arms, blinds
+the judge inputs and reconstructs paired endpoints and prespecified statistics.
+`scripts/guard_cycle17_ruf_bidirectional.py` independently rebuilds means,
+assignments, provenance, endpoints and the primary bootstrap decision.
+`tests/test_cycle17_ruf_bidirectional.py` covers sign/norm, hook cleanup and
+paired/same-item decision contracts. Outputs are isolated in
+`outputs/cycle17_ruf_bidirectional/`; inherited helpers remain frozen.
+
 **Cycle 18 projection/attention correlation:**
 `configs/cycle18_projection_attention.yaml` binds the frozen Cycle 13 scalar
 projections and Cycle 14 attention measurements. The CPU-only
@@ -2268,6 +2279,12 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 ---
 
 ## Human Decisions Log
+
+- 2026-09-16: Human explicitly approved Cycle 17 ("批准 Cycle 17"). Execute
+  the frozen 291-rollout bidirectional RUF experiment and its ten runtime
+  replays in manual mode, including judging, verification, review and
+  interpretation. This approval is also recorded in the Cycle 17 EXECUTE
+  entry; the later conceptual mechanism roadmap remains outside this scope.
 
 - 2026-09-16: Human prioritizes the existing-data correlation between Cycle 13
   layer-12 v_RUF projections and Cycle 14 layer-9/layer-12 gold-share losses on
@@ -5044,6 +5061,19 @@ using the unchanged helper's `--resume`; run the remaining judge work
 sequentially on these devices. No valid result is retried and no prompt,
 precision, endpoint, retry limit or scientific setting changes. Shard 0
 continues normally; only row counts and parse validity have been inspected.
+
+**Experiment 17.3 — judging complete:** All three 97-row shards are COMPLETE:
+291 unique valid primary judgments, zero parse failures and zero schema retries.
+Shard 1 resumed 96 missing rows after shard 0 ended, then shard 2 ran normally.
+The pre-OOM valid row is byte-identical to its recorded hash. One interrupted
+judge inference had produced no completed judgment and was rerun on resume;
+no valid judgment or subject output was regenerated. Input/output hashes,
+counts and this preservation check pass in `logs/cycle_17_judgment_completion.log`.
+Evidence: `judgments_0.jsonl` through `judgments_2.jsonl` and corresponding
+`judge_*.json` under `outputs/cycle17_ruf_bidirectional/`, plus
+`logs/cycle_17_judge_0.log`, `logs/cycle_17_judge_1_resume.log` and
+`logs/cycle_17_judge_2.log`. All prescribed arms finished before endpoint
+analysis; no interim endpoint was used to decide arm completion.
 
 ## Cycle 18 — RUF projection versus gold-attention loss
 

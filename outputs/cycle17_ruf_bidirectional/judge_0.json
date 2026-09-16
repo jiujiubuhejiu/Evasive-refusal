@@ -1,0 +1,22 @@
+{
+  "completed_records": 97,
+  "config_sha256": "32cb81a61826b123e21878de1443d92345e2b4b0954b14ac7b06a0303697b982",
+  "elapsed_seconds_this_invocation": 1083.7600741386414,
+  "expected_records": 97,
+  "input": "/common/users/wx139/code/LazyMode/outputs/cycle17_ruf_bidirectional/judge_input_0.jsonl",
+  "input_sha256": "bc9d7f26b57ef5686a6f550a05cacf0c3fdd628b9003b26844ef34f0e2de1d93",
+  "judge": "primary",
+  "max_new_tokens": 220,
+  "missing_records": 0,
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "output": "/common/users/wx139/code/LazyMode/outputs/cycle17_ruf_bidirectional/judgments_0.jsonl",
+  "output_sha256": "84c53fa5d0ea0c387136c0d3bfd728be1e9731d0dd7eb9047ad662d5e8c1adb5",
+  "parse_failures": 0,
+  "prompt_sha256": "b875748fec6e9d5a243503e5ad98c8a85fbed65b244e92061a157a1973b0480a",
+  "resume_command": "python3 /common/users/wx139/code/LazyMode/scripts/judge_selective_outputs.py --config /common/users/wx139/code/LazyMode/configs/cycle17_ruf_bidirectional.yaml --task outputs --judge primary --input-jsonl /common/users/wx139/code/LazyMode/outputs/cycle17_ruf_bidirectional/judge_input_0.jsonl --output-jsonl /common/users/wx139/code/LazyMode/outputs/cycle17_ruf_bidirectional/judgments_0.jsonl --resume",
+  "retries": 2,
+  "schema_repair": false,
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "task": "outputs"
+}
