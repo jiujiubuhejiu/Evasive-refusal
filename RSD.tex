@@ -201,6 +201,11 @@ H18 & At the fixed Cycle 16 site and magnitude, reversing the RUF mean displacem
 
 \section*{Code Architecture}
 
+\noindent \textbf{Cycle 19 implemented interfaces:} \texttt{scripts/cycle19\_bridge\_common.py} now
+
+owns official/normalized DAG validation, fixed k0/k4 contexts, one-root bridge selection, sham token matching, prompt/label contracts and paired statistics. \texttt{scripts/cycle19\_bridge\_diagnostic.py} provides preparation, actual-outcome history indexing, staged generation/judging, label freezes/imports, structural guard and analysis. Inference imports remain lazy; local snapshots, runtime, GPU geometry and model placement are bound across stages. Configuration is \texttt{configs/cycle19\_bridge\_diagnostic.json}; usage/schema documentation is \texttt{docs/cycle19\_bridge\_diagnostic.md}; synthetic tests are in \texttt{tests/test\_cycle19\_bridge\_diagnostic.py}. Artifacts are isolated under \texttt{outputs/cycle19\_bridge\_diagnostic/}, with the initial conservative training preflight preserved separately under the suffix \texttt{\_train\_preflight}.
+
+
 \noindent \textbf{Cycle 19 implementation scope (2026-09-16):} The human requests code for
 
 same-load component diagnosis and bridge-cue full-answer recovery, permitting another open dataset with suitable metadata. Planned isolated modules are \texttt{scripts/cycle19\_bridge\_common.py} (data, prompts, contracts, statistics), \texttt{scripts/cycle19\_bridge\_diagnostic.py} (staged CLI and local inference), \texttt{configs/cycle19\_bridge\_diagnostic.json}, and \texttt{tests/test\_cycle19\_bridge\_diagnostic.py}. Implementation evidence will be appended to Cycle 19; earlier experiment code remains immutable.
@@ -3379,6 +3384,12 @@ The three shard-manifest SHA-256 values are \texttt{889f93b16156853b35c939974a3d
 \bigskip\hrule\bigskip
 
 \section*{Human Decisions Log}
+
+\begin{itemize}[nosep]
+  \item 2026-09-16: Human requests implementation of same-high-load component
+\end{itemize}
+diagnosis and bridge-cue full-question repair, and permits another open dataset with suitable metadata. Implement and verify the code within Cycle 19; no new subject/judge inference campaign was requested. Dataset and routine implementation choices are delegated by this instruction.
+
 
 \begin{itemize}[nosep]
   \item 2026-09-16: Human clarifies that high-load recovery is the central evidence
@@ -6835,6 +6846,57 @@ Cycle 19 output/log files, this RSD and generated PDF/TEX, source index/survey.
 \noindent \textbf{Future interpretation boundary:} conditional component elicitation plus an
 
 oracle bridge bypass, pending separate internal content/timing causal tests.
+
+
+\subsection*{PLAN implementation refinements — before model inference (2026-09-16)}
+
+\noindent \textbf{Dataset/exposure correction:} The initial conservative train preflight at
+
+commit 9b7266a left only 6 candidates (4 three-hop, 2 four-hop), with 23,535 excluded qids and 19,882 excluded question strings. The same deny rule excluded all 1,165 answerable three/four-hop official dev items. This reflected a conflation of metadata-only candidate inspection with actual model-outcome exposure; it was not a model-performance result. Preserve the original config and freeze under outputs/cycle19\_bridge\_diagnostic\_train\_preflight/ and its logs/cycle\_19\_data\_preflight.log and cycle\_19\_structural\_guard.log. The train preflight used 6 attempts and maximum 1,836 prompt tokens; it did not establish semantic validity or any RUF membership.
+
+
+The active implementation uses the pinned official MuSiQue dev split and a new actual-output history index: recursively inspect output-bearing JSON/JSONL records for qid/question identities, omit pure candidate metadata, and combine that index with declared historical deny/reservation files. The initial historical deny set, Cycle 6/7 development reservations, Cycle 9 baseline cohort and entire Cycle 10L candidate cohort remain excluded. This is an operational outcome-unseen cohort relative to the indexed history, not a claim that its annotations were never inspected or that it was absent from model pretraining. All changes precede new subject/judge outputs; candidate selection remains fixed-seed, at most 200, with no replacement after semantic audit. The archived training preflight remains an engineering/data-availability result only.
+
+
+\noindent \textbf{Inference refinement:} The primary estimand is unchanged. Require both a
+
+positive bootstrap lower bound and exact one-sided discordant-pair p < 0.05 before emitting BRIDGE\_CUE\_ADVANTAGE. A singleton success has a degenerate bootstrap interval [1,1] but exact p=0.5; synthetic testing demonstrates why the interval alone must not classify a tiny sample as supportive. Empty RUF cohorts are explicitly NO\_RUF\_ITEMS. This clarification uses synthetic data only and precedes all new behavioral outcomes.
+
+
+\noindent \textbf{Runtime and measurement details:} Keep one GPU geometry and resolved model
+
+placement per role across all shards/stages, reject CPU/disk offload, and bind software/runtime files. Invalid judge schemas remain raw records and block endpoints; any authorized later uniform adjudication is imported as a complete blinded label set before the downstream freeze. Historical labels are never overwritten. No automated adjudication permission or model campaign is inferred from the current implementation request. A43/A44 are added to the source index and survey as dataset-schema references.
+
+
+\subsection*{PREPARATION — implementation and offline verification (2026-09-16)}
+
+\textbf{DONE: implemented the requested code} — scripts/cycle19\_bridge\_common.py (382 lines), scripts/cycle19\_bridge\_diagnostic.py (700 lines), the config and usage guide, and tests/test\_cycle19\_bridge\_diagnostic.py (374 lines), commits 9b7266a and f5f3f3d. The staged CLI covers audit, k0/k4 baselines, baseline stratum freeze, all component questions, component freeze, true/sham repair, blinded uniform response judgment, paired analysis and fail-closed verification. MuSiQue is the native adapter; other datasets must supply the documented normalized component/dependency/evidence contract. A native 2Wiki conversion is not claimed. No v\_nat/vector fitting or activation intervention is included.
+
+
+\noindent \textbf{Verification evidence:} logs/cycle\_19\_implementation\_tests\_final.log
+
+(2 lines) reports 21 passed in 2.86 seconds. Tests cover ordinal references, branching, invalid/cyclic/disconnected graphs, alias disclosure, unchanged k4 contexts, conditional question construction, uniform judge input, evidence quotes, missing/duplicate rows, numerical paired statistics, empty/tiny RUF cohorts, interrupted-shard resumption, immutable reviewed labels, source/config tampering, the normalized adapter, actual-output history filtering, and a complete synthetic run through all four baseline cells and final reporting. Synthetic outputs are test fixtures, not experimental evidence.
+
+
+\textbf{DONE: prepared 200 outcome-unseen dev candidates} — outputs/cycle19\_bridge\_diagnostic/items.jsonl (200 lines, 2,886,347 bytes), freeze.json (178 lines, 10,063 bytes), history\_exclusions.json (3,846,762 bytes), and audit/requests.jsonl (200 lines, 1,004,241 bytes), commit f5f3f3d. The 27-line logs/cycle\_19\_dev\_data\_summary.json records 154 three-hop and 46 four-hop items; 241 ranked candidates remained, 201 were attempted, and one duplicate normalized question was skipped. The final combined exclusions contain 23,850 qids and 22,821 normalized questions. The actual-output history portion has 22,729 qids, 22,821 question strings and 36 source snapshots.
+
+
+Maximum subject prompt length is 2,054 tokens; the longest planned prompt plus completion fits the 8,192-token window without truncation. Sham-minus-true cue prompt length ranges from 0 to 3 tokens; only 22/200 match exactly. Preserve this residual mismatch in interpretation rather than claim perfect matching. If every candidate passes the semantic audit, the frozen matrix contains at most 2,092 subject requests and 2,292 judge/audit requests; audit exclusions reduce these counts without replacement.
+
+
+\noindent \textbf{Guards:} logs/cycle\_19\_dev\_structural\_guard.log (1 line) reports
+
+C19\_STRUCTURAL\_GUARD\_PASS with items=200 and semantic\_audit\_completed=false. logs/cycle\_19\_independent\_data\_check.log verifies zero selected-qid and normalized-question overlap with the frozen history/reservations, equality of the active/frozen configuration, and absence of real generation/judgment artifacts. It also records artifact line counts, sizes and SHA256 hashes.
+
+
+\noindent \textbf{Code review:} logs/cycle\_19\_code\_review.json records local manual review and
+
+the contract-test/data-check evidence. No dedicated code-analysis review tool is available in the enabled catalog, so no independent automated review is claimed. The reviewed implementation fixes the dependency-ID ambiguity, small-sample bootstrap overclaim, candidate-versus-outcome exposure conflation, and stale/mixed-runtime risks. No unresolved implementation failure was found by the performed checks; real-model execution remains untested.
+
+
+\noindent \textbf{Status and handoff:} Requested implementation and offline preparation are
+
+complete. Real subject/judge forward calls = 0. Semantic evidence/cue auditing, baseline RUF membership, component competence and repair efficacy have not been measured. The working state remains WAITING\_HUMAN / PLAN / Cycle 19 for the separate inference campaign. Earlier cycle results and gate decisions remain unchanged. The next executable stage is the outcome-blind audit described in docs/cycle19\_bridge\_diagnostic.md; no new execution approval is fabricated.
 
 
 
