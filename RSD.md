@@ -5121,3 +5121,13 @@ Source analysis records are frozen and only their schema/provenance has been
 inspected for this analysis; no joined correlation has run. Prediction/config/code
 must be committed before calculate. Unrelated staged/unstaged files and the
 concurrent Cycle 17 experiment are excluded from Cycle 18 commits.
+
+**Experiment 17.2 — generation complete:** All 291 new rows finished once
+across six frozen shards (49/49/49/48/48/48), with no generation restart or
+scientific-setting change. They cover 111 RUF and 180 ROBUST conditions.
+Evidence: `outputs/cycle17_ruf_bidirectional/private_0.jsonl` through
+`private_5.jsonl`, corresponding `generation_*.json` manifests and
+`logs/cycle_17_generate_*.log`. The known baselines and Cycle 16 repair arm
+were reused rather than resampled. Three globally shuffled judge inputs of
+97 records each are hash-frozen in `judge_freeze.json`. No new endpoint
+analysis has been performed; judging is the next approved step.

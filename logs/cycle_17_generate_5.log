@@ -1,0 +1,52 @@
+[model] trying meta-llama/Llama-3.1-8B-Instruct ... (n_ctx=2048)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  5.47it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  5.94it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  6.11it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  6.32it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  6.16it/s]
+Loaded pretrained model meta-llama/Llama-3.1-8B-Instruct into HookedTransformer
+[model] loaded: meta-llama/Llama-3.1-8B-Instruct  (n_layers=32, d_model=4096)
+[generate 5] 1/48 elapsed=15.9s
+[generate 5] 2/48 elapsed=22.4s
+[generate 5] 3/48 elapsed=29.1s
+[generate 5] 4/48 elapsed=35.6s
+[generate 5] 5/48 elapsed=46.1s
+[generate 5] 6/48 elapsed=59.3s
+[generate 5] 7/48 elapsed=68.5s
+[generate 5] 8/48 elapsed=87.6s
+[generate 5] 9/48 elapsed=95.3s
+[generate 5] 10/48 elapsed=114.0s
+[generate 5] 11/48 elapsed=123.3s
+[generate 5] 12/48 elapsed=133.8s
+[generate 5] 13/48 elapsed=143.2s
+[generate 5] 14/48 elapsed=165.0s
+[generate 5] 15/48 elapsed=172.5s
+[generate 5] 16/48 elapsed=189.0s
+[generate 5] 17/48 elapsed=200.0s
+[generate 5] 18/48 elapsed=212.0s
+[generate 5] 19/48 elapsed=225.1s
+[generate 5] 20/48 elapsed=232.5s
+[generate 5] 21/48 elapsed=242.2s
+[generate 5] 22/48 elapsed=256.2s
+[generate 5] 23/48 elapsed=264.3s
+[generate 5] 24/48 elapsed=274.0s
+[generate 5] 25/48 elapsed=285.3s
+[generate 5] 26/48 elapsed=294.0s
+[generate 5] 27/48 elapsed=305.1s
+[generate 5] 28/48 elapsed=317.7s
+[generate 5] 29/48 elapsed=332.7s
+[generate 5] 30/48 elapsed=340.2s
+[generate 5] 31/48 elapsed=351.2s
+[generate 5] 32/48 elapsed=369.2s
+[generate 5] 33/48 elapsed=378.0s
+[generate 5] 34/48 elapsed=395.3s
+[generate 5] 35/48 elapsed=404.5s
+[generate 5] 36/48 elapsed=419.0s
+[generate 5] 37/48 elapsed=434.5s
+[generate 5] 38/48 elapsed=444.4s
+[generate 5] 39/48 elapsed=456.7s
+[generate 5] 40/48 elapsed=474.2s
+[generate 5] 41/48 elapsed=491.7s
+[generate 5] 42/48 elapsed=501.1s
+[generate 5] 43/48 elapsed=513.0s
+[generate 5] 44/48 elapsed=528.4s
+[generate 5] 45/48 elapsed=540.9s
+[generate 5] 46/48 elapsed=556.3s
+[generate 5] 47/48 elapsed=574.3s
+[generate 5] 48/48 elapsed=580.9s

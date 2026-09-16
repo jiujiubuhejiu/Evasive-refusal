@@ -1,0 +1,26 @@
+{
+  "code_sha256": "a68a28b1fd9846086fd053abc967a049b01b67b77ee45edce3d9692a3cd864b5",
+  "completed_records": 48,
+  "config_sha256": "32cb81a61826b123e21878de1443d92345e2b4b0954b14ac7b06a0303697b982",
+  "cuda_visible_devices": "7",
+  "elapsed_seconds": 580.8644154071808,
+  "expected_records": 48,
+  "freeze_sha256": "214a6dd30b20e762b0a945d8cd7e504d867cbeb1d542d3e4e02fee83697fcd23",
+  "hook_scope": "global_all_positions",
+  "layer": 12,
+  "model": {
+    "candidates": [
+      "meta-llama/Llama-3.1-8B-Instruct"
+    ],
+    "do_sample": false,
+    "dtype": "bfloat16",
+    "max_new_tokens": 256,
+    "max_prompt_tokens": 1788,
+    "temperature": 0.0,
+    "top_p": 1.0
+  },
+  "private_sha256": "589f5f91a98046f9b5cf4de1ee50e3f8adbd891450a1a35e484d0ed50a22f528",
+  "shard": 5,
+  "smoke_sha256": "e476ef6b95497eb97687bfeb8a0db68452a4ba8a471c7f59caa3d484e12a54b3",
+  "status": "COMPLETE"
+}
