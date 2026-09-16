@@ -5790,6 +5790,91 @@ oracle-diagnostic boundaries. No numerical result has been added or recomputed.
 This is an appended revision to research priorities, not a new cycle or
 execution approval. Global status remains WAITING_HUMAN / INTERPRET / Cycle 17.
 
+### INTERPRET synthesis — overlap, research value and chain status (2026-09-16)
+
+**Human question:** Based on Cycle 12 and subsequent completed experiments,
+can RUF be distinguished from v_nat, does it have separate research value,
+and can demonstrated capability -> failure under load -> RUF representation
+-> information availability? -> utilization? -> causal repair organize the study?
+This entry synthesizes existing evidence only; no new experiment or gate.
+
+**Answer on overlap:** RUF is an outcome-defined behavioral stratum; v_RUF is
+the candidate direction estimated within that stratum. The actual fitted
+vectors are geometrically weakly aligned with v_nat (cosines -0.136016 and
+-0.090964; Cycle 13 report.json). They are not nearly collinear, even after
+allowing a sign reversal. Their construction also differs: a paired load-state
+contrast versus a natural SER/DILIGENT contrast. Functional independence is
+unresolved: small parallel components can have substantial effects, different
+directions can act through shared downstream computation, and the RUF mean
+could capture a general load/context shift. No component intervention or
+matched behavioral control establishes a separate RUF mechanism. Cycle 15's
+H-REF separation and Cycle 18's correlations cannot establish that independence.
+
+**Answer on research value:** The within-item demonstrated-success/high-load-
+failure question is scientifically meaningful even without a unique direction
+or superiority over v_nat. It includes wrong or ungrounded answers and does
+not require explicit refusal. The combination of a paired phenotype, a stable
+mean contrast and frozen repair effects supports a distinct research question.
+It remains a bounded single-model/task/cohort result, not a completed account
+of a new latent failure mechanism. Its contribution should be stated at the
+level supported by the controls, rather than inferred from the RUF name.
+
+**Status of the proposed chain:**
+
+| Link | Current evidence status |
+|---|---|
+| Demonstrated capability | Same-item k0 success under original CAG judgments |
+| Failure under load | Same-item k4 failure; 37 original RUF qids |
+| RUF representation | Stable within-RUF mean; specificity unresolved |
+| Internal information availability | Not established by a validated readout |
+| Impaired utilization | Tested Cycle 12 route unsupported; broader cause open |
+| Causal repair | Partial behavioral repair observed; natural mediation open |
+
+Source anchors: Cycle 9 r2_repair_primary.json (24/37 versus 11/49);
+Cycle 13 report.json (cross-half cosine 0.91382979, 37/37 positive projections);
+Cycle 10 H14 final freeze (NOT_EVALUATED_MEASUREMENT_INFEASIBLE);
+Cycle 12 dual-view step2_report.json (RUF gap 0.00283641 nats/token, weak
+successful-item positive control); Cycle 14 report.json (small primary group
+gold-share differences); Cycle 16 report.json (17/37 versus 9/49 repairs,
+DeltaR 27.58 pp, conditional interval [8.60,47.21] pp); Cycle 17 report.json
+(reverse-sign 15/37 repairs, D0=0, D4=5.41 pp, signed-control NO-GO);
+Cycle 18 report.json (primary r=0.032674/0.019077, moderate correlations still
+admitted by intervals). File sizes/hashes are in the preceding retrieval log.
+
+**Structure versus explanation:** The proposed chain is a valid research
+organization with explicit open questions. It is not a fully demonstrated
+causal sequence. The completed empirical sequence is paired failure phenotype,
+candidate mean representation and intervention-responsive recovery. Availability
+and utilization are competing or interacting explanatory questions on a separate
+mechanism branch. Repair is already observed and need not wait for that branch
+to be solved; conversely it does not prove the branch. Information may become
+newly accessible during repair, be integrated differently, or affect generation
+through another process. None of these alternatives is identified by current
+results. Successful visible reasoning also does not establish faithful internal
+computation. There is no RUF-specific monotonic load-dose result establishing
+that increasing this direction progressively suppresses reasoning capability.
+
+**Literature relation:** A38 explicitly separates bridge recall and downstream
+use; A40 explicitly characterizes gold-index MFAI as an oracle that also reduces
+search difficulty and may ease synthesis. Their primary sources were rechecked
+at https://aclanthology.org/2024.acl-long.550/ and
+https://aclanthology.org/2026.acl-long.1937.pdf, Section 3.1. They motivate the
+question marks rather than filling them with external evidence. Our internal
+mean-vector intervention differs from the gold-index prompt intervention;
+the local negative attention results do not directly refute A40.
+
+**Measurement boundary and present conclusion:** The original CAG labels have
+documented chain/grounding concerns and load-dependent judge guidance; the
+selected audit cases do not estimate their overall prevalence. Thus the
+strongest present statement is conditional on that evaluation: the model exhibits
+a same-item capability-performance gap, a stable load-associated recovery
+direction weakly aligned with v_nat, and preferential fixed-vector repair on
+the frozen cohort. This establishes neither loss of an underlying capability,
+an independent RUF mechanism, nor preserved-but-unused internal information.
+The broader question can lead the study, while the conclusion must describe
+partial recovery and an unresolved mechanism. The preceding priority revision
+remains in force; this synthesis opens no experiment and changes no prior result.
+
 ## Cycle 18 — RUF projection versus gold-attention loss
 
 ### PLAN — authorized existing-data correlation (2026-09-16)
