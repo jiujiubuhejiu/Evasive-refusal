@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: PLAN
+## Status: EXECUTING
+## Phase: EXECUTE
 ## Cycle: 17
 
 ## Research Goal
@@ -4959,3 +4959,41 @@ WAITING_HUMAN / PLAN pending explicit approval or revision of this concrete
 291-rollout experiment. Later roadmap items are not executable specifications
 and are not authorized by approval of Cycle 17. No new model forward, rollout,
 judgment, activation metric or experimental result was produced in planning.
+
+
+### EXECUTE — Cycle 17 (2026-09-16)
+
+**Human approval:** The user explicitly approved Cycle 17 in chat ("批准 Cycle 17").
+This authorizes the frozen 291-rollout experiment in plan commit `73a5fab`,
+including its bounded replay checks, judging, verification and interpretation.
+No later roadmap experiment is opened.
+
+**Pre-state and implementation:** Inputs and scientific rules remain those
+in the approved PLAN. The runner uses six deterministic, disjoint generation
+shards and three judge shards; judging shuffles all 291 blinded records with
+seed 20260915 before round-robin partitioning. The two smoke qids use the
+lowest SHA256("20260915:c17:" + qid) within each RUF evaluation half. Historical
+responses lack generated token IDs, so replay checks exact decoded text and
+token count; new zero-hook and no-hook outputs also compare token IDs.
+
+**Code Architecture addition — Cycle 17:**
+- `configs/cycle17_ruf_bidirectional.yaml`: immutable source hash ledger and runtime.
+- `scripts/cycle17_ruf_bidirectional.py`: assignment freeze, gated replay, signed
+  generation, blinded judge shards, paired endpoint reconstruction and bootstrap.
+- `scripts/guard_cycle17_ruf_bidirectional.py`: independent means, assignments,
+  source records, new/reused endpoints and primary bootstrap reconstruction.
+- `tests/test_cycle17_ruf_bidirectional.py`: scientific sign/norm, hook cleanup,
+  paired-control and same-item-overlap contracts.
+No inherited scientific helper or historical experiment artifact is modified.
+The descriptive ROBUST interval uses seed 20260915 within its mean-assignment
+strata; the descriptive between-group interval pairs it with an independent
+RUF bootstrap stream at seed 20260916. Primary inference remains unchanged.
+
+**Pre-execution validation:** Five scientific unit contracts pass via unittest
+discovery; Python compilation and diff hygiene pass. The independent preflight
+reconstructs both raw means and validates all 127 subjects and 291 new arm
+assignments. An outcome-independent tokenizer audit reproduces all 164 distinct
+load-specific prompt lengths exactly, with no prompt exceeding 1,788 tokens.
+The initial module-style unittest invocation could not import this non-package
+test directory; discovery ran the unchanged tests successfully. No model
+forward or new judgment occurred in these checks.
