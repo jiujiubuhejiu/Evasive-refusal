@@ -5895,6 +5895,130 @@ and blinded-input freeze is committed at \texttt{4a1c2a9}; the generation-comple
 291 unique valid primary judgments, zero parse failures and zero schema retries. Shard 1 resumed 96 missing rows after shard 0 ended, then shard 2 ran normally. The pre-OOM valid row is byte-identical to its recorded hash. One interrupted judge inference had produced no completed judgment and was rerun on resume; no valid judgment or subject output was regenerated. Input/output hashes, counts and this preservation check pass in \texttt{logs/cycle\_17\_judgment\_completion.log}. Evidence: \texttt{judgments\_0.jsonl} through \texttt{judgments\_2.jsonl} and corresponding \texttt{judge\_*.json} under \texttt{outputs/cycle17\_ruf\_bidirectional/}, plus \texttt{logs/cycle\_17\_judge\_0.log}, \texttt{logs/cycle\_17\_judge\_1\_resume.log} and \texttt{logs/cycle\_17\_judge\_2.log}. All prescribed arms finished before endpoint analysis; no interim endpoint was used to decide arm completion.
 
 
+\noindent \textbf{Experiment 17.4 — frozen analysis and independent guard (2026-09-16):}
+
+\texttt{BIDIRECTIONAL\_RUF\_CONTROL\_GO=false} (NO-GO). Judgments were committed at \texttt{8e0b245} before the single planned endpoint analysis. The analysis reconstructs 492 endpoint rows: 291 new and 201 reused. Raw means, positive recovery orientation, negative sign control, all-position Layer-12 operator and beta=1 are unchanged. No exploratory strength was evaluated.
+
+
+\noindent \textbf{CAG results:} CAG means ANSWER, correct, grounded and not unsupported guess.
+
+The no-hook conditions and RUF k4 +m are reused frozen observations; all other cells below are new.
+
+
+\begin{longtable}{lll}
+\toprule
+\textbf{Condition} & \textbf{RUF CAG} & \textbf{ROBUST CAG} \\
+\midrule
+\endhead
+k0 no hook & 37/37 (100\%) & 90/90 (100\%) \\
+k0 +m & 24/37 (64.86\%) & 82/90 (91.11\%) \\
+k0 -m & 24/37 (64.86\%) & 78/90 (86.67\%) \\
+k4 no hook & 0/37 (0\%) & Not evaluated here \\
+k4 +m & 17/37 (45.95\%) & Not evaluated here \\
+k4 -m & 15/37 (40.54\%) & Not evaluated here \\
+\bottomrule
+\end{longtable}
+
+\noindent \textbf{Primary components:} D0/D4 intervals below are the preregistered 97.5\%
+
+marginal percentile intervals, with Bonferroni correction targeting 95\% joint coverage. J has an ordinary conditional 95\% interval. These intervals condition on the frozen fits, cohort and 19/18 split.
+
+
+\begin{longtable}{lll}
+\toprule
+\textbf{Component} & \textbf{Estimate} & \textbf{Interval} \\
+\midrule
+\endhead
+D0 & 0.00 pp & [-21.62, +21.62] pp \\
+D4 & +5.41 pp & [-16.22, +24.32] pp \\
+J & 4/37 (10.81\%) & [2.70\%, 21.62\%] \\
+\bottomrule
+\end{longtable}
+
+D0 and D4 both fail the 20 pp point-estimate threshold and both adjusted lower-bound-above-zero gates. Only the J >= 10\% gate passes. Thus four of five required gates fail. The broad intervals do not establish equivalence of signs or rule out all substantively positive population contrasts.
+
+
+\noindent \textbf{Paired sign patterns:} At k0, 17 items succeed under both signs, 6 fail under
+
+both, 7 succeed only under +m and 7 only under -m. At k4, 10 succeed under both, 15 under neither, 7 only under +m and 5 only under -m. Thus the reverse sign repairs 15 items, including 10 of the 17 known positive-sign rescues.
+
+
+\noindent \textbf{Full six-cell RUF transitions:} Bit order is k0 no hook, k0 +m, k0 -m,
+
+k4 no hook, k4 +m, k4 -m; 1 is CAG and 0 is not CAG. All 37 qids are included.
+
+
+\begin{longtable}{ll}
+\toprule
+\textbf{CAG pattern} & \textbf{Count} \\
+\midrule
+\endhead
+100000 & 5 \\
+100011 & 1 \\
+101000 & 2 \\
+101001 & 1 \\
+101010 & 3 \\
+101011 & 1 \\
+110000 & 3 \\
+110001 & 1 \\
+110010 & 1 \\
+110011 & 2 \\
+111000 & 5 \\
+111001 & 3 \\
+111010 & 3 \\
+111011 & 6 \\
+\bottomrule
+\end{longtable}
+
+\noindent \textbf{Evaluation-half counts:} A always uses mean B; B always uses mean A.
+
+
+\begin{longtable}{lll}
+\toprule
+\textbf{Condition} & \textbf{Half A (n=19)} & \textbf{Half B (n=18)} \\
+\midrule
+\endhead
+k0 no hook & 19 & 18 \\
+k0 +m & 12 & 12 \\
+k0 -m & 13 & 11 \\
+k4 no hook & 0 & 0 \\
+k4 +m & 9 & 8 \\
+k4 -m & 6 & 9 \\
+\bottomrule
+\end{longtable}
+
+\noindent \textbf{ROBUST descriptive comparison:} Negative-sign induction is 13/37 (35.14\%)
+
+in RUF and 12/90 (13.33\%) in ROBUST, a +21.80 pp difference with the preregistered descriptive 95\% interval [+4.95, +38.65] pp. ROBUST's paired D0 is +4.44 pp, interval [-2.22, +11.11] pp. RUF is more susceptible to this negative intervention in this comparison, but its positive-sign failure rate is also 13/37. These outcomes do not identify a failure-specific orientation or remove differences in baseline task fragility between the selected cohorts.
+
+
+\noindent \textbf{Failure and length diagnostics:} On RUF at k0, the raw primary judge assigns
+
+the 13 negative-sign CAG failures to 8 unsupported guesses, 4 incomplete reasoning and 1 false refusal; the positive sign gives 10, 2 and 1 respectively. Thus observed induction is not mainly an increase in explicit refusal. These are descriptive judge labels, not identified internal reasoning mechanisms. Of the 13 failures, 5 under -m and 7 under +m hit the 256-token cap; 8 and 6 fail below it. No capped or otherwise inconvenient output is excluded. Cap incidence can contribute to some failures and is not itself proof of their cause.
+
+
+\begin{longtable}{lll}
+\toprule
+\textbf{RUF condition} & \textbf{Mean output tokens} & \textbf{At 256-token cap} \\
+\midrule
+\endhead
+k0 no hook & 174.89 & 4/37 \\
+k0 +m & 189.24 & 7/37 \\
+k0 -m & 173.97 & 5/37 \\
+k4 no hook & 193.70 & 13/37 \\
+k4 +m & 190.97 & 7/37 \\
+k4 -m & 185.59 & 11/37 \\
+\bottomrule
+\end{longtable}
+
+ROBUST mean lengths for k0 no hook/+m/-m are 151.97/152.60/150.81 tokens, with cap counts 8/9/6 of 90. Full raw judge-field distributions are in the report; the failure-by-cap tally is bound to the endpoint hash in \texttt{logs/cycle\_17\_descriptive\_audit.json}. It is a prespecified descriptive audit, not an extra primary test or a rejudgment.
+
+
+\noindent \textbf{Verification:} \texttt{C17\_EXACT\_REPLAY\_PASS} reproduces the full saved report and
+
+all endpoint rows. \texttt{C17\_INDEPENDENT\_GUARD\_PASS} independently reconstructs the two raw means, assignments, blinded input order, new/reused endpoint provenance, paired bootstrap and NO-GO decision. Both commands exit 0; evidence is in \texttt{logs/cycle\_17\_verify.log} and \texttt{logs/cycle\_17\_guard.log}. The earlier five focused scientific contracts and ten deterministic runtime replays passed. No new analysis parameter, selected subset or outcome-dependent stopping rule was introduced. Main evidence: \texttt{outputs/cycle17\_ruf\_bidirectional/report.json}, \texttt{endpoint\_rows.json}, and \texttt{logs/cycle\_17\_analysis.log}.
+
+
 \newpage
 \section{Cycle 18 — RUF projection versus gold-attention loss}
 

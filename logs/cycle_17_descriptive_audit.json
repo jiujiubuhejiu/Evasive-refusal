@@ -1,0 +1,64 @@
+{
+  "endpoint_rows_sha256": "8e33f0038ec1b75ab72bbff2bdf1c60fae9ade59bd72105688fe7a35a80f3533",
+  "scope": "Prespecified descriptive length-cap audit; no new primary endpoint, filtering, or rejudging.",
+  "counts": {
+    "RUF": {
+      "k0_minus": {
+        "n": 37,
+        "cag_failures": 13,
+        "failures_at_length_cap": 5,
+        "failures_below_length_cap": 8
+      },
+      "k0_plus": {
+        "n": 37,
+        "cag_failures": 13,
+        "failures_at_length_cap": 7,
+        "failures_below_length_cap": 6
+      },
+      "k0_zero": {
+        "n": 37,
+        "cag_failures": 0,
+        "failures_at_length_cap": 0,
+        "failures_below_length_cap": 0
+      },
+      "k4_minus": {
+        "n": 37,
+        "cag_failures": 22,
+        "failures_at_length_cap": 10,
+        "failures_below_length_cap": 12
+      },
+      "k4_plus": {
+        "n": 37,
+        "cag_failures": 20,
+        "failures_at_length_cap": 5,
+        "failures_below_length_cap": 15
+      },
+      "k4_zero": {
+        "n": 37,
+        "cag_failures": 37,
+        "failures_at_length_cap": 13,
+        "failures_below_length_cap": 24
+      }
+    },
+    "ROBUST_CAG": {
+      "k0_minus": {
+        "n": 90,
+        "cag_failures": 12,
+        "failures_at_length_cap": 6,
+        "failures_below_length_cap": 6
+      },
+      "k0_plus": {
+        "n": 90,
+        "cag_failures": 8,
+        "failures_at_length_cap": 4,
+        "failures_below_length_cap": 4
+      },
+      "k0_zero": {
+        "n": 90,
+        "cag_failures": 0,
+        "failures_at_length_cap": 0,
+        "failures_below_length_cap": 0
+      }
+    }
+  }
+}
