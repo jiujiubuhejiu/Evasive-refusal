@@ -109,3 +109,14 @@ only in the Cycle 16 interpretation supplement in `RSD.md`.
 For Cycle 17 planning, A8/A10/A38 were rechecked against their primary papers.
 Mean-direction behavioral control, interchange interventions and recall/use
 measurements address distinct causal questions; none substitutes for the others.
+
+## Distractors, underthinking and adaptive activations (2026-09-16)
+
+Primary full texts checked; A39 is the Yang et al. EMNLP 2025 paper supplied
+by the human, already indexed above.
+
+| ID | Source | Type | Relevance | Status / notes |
+|---|---|---|---|---|
+| A45 | [Large Language Models Can Be Easily Distracted by Irrelevant Context](https://proceedings.mlr.press/v202/shi23a.html) | Primary paper / ICML 2023 | Direct antecedent for clean-success/distracted-failure | Shi et al. preserve GSM8K problems and add irrelevant sentences; they explicitly examine failures among originally solvable problems. This phenotype is established prior work, not evidence of an internal under-computation state. |
+| A46 | [Thoughts Are All Over the Place: On the Underthinking of Long Reasoning Models](https://papers.nips.cc/paper_files/paper/2025/hash/2bfc4acb2e5c4af1576d14b0df9a664c-Abstract-Conference.html) | Primary paper / NeurIPS 2025 | Effective reasoning allocation and intervention precedent | Wang et al. analyze abandoned promising thoughts and improve performance with a thought-switching decoding penalty. Incorrect responses can be longer; underthinking here does not mean less total computation. |
+| A47 | [Sparse Brains are Also Adaptive Brains: Cognitive-Load-Aware Dynamic Activation for LLMs](https://aclanthology.org/2026.findings-eacl.270/) | Primary paper / Findings EACL 2026 | Peripheral activation-adaptation background | CLADA relates activation-pattern changes to surprisal/entropy and designs adaptive sparse inference. These signals differ from distractor count, and its efficiency results do not establish a load-induced reasoning-suppression direction. |

@@ -843,3 +843,41 @@ for correct dependency substitution and branching compositions.
 entity metadata. Those annotations can support an evidence-graph adapter, but
 do not automatically supply validated natural-language component questions.
 Neither dataset's annotations replace semantic evidence-sufficiency checking.
+
+## Distractor robustness, underthinking and activation adaptation (2026-09-16)
+
+### Methods landscape
+
+| Method / paper | Core idea | Strength | Limitation |
+|---|---|---|---|
+| GSM-IC / [Shi et al., A45](https://proceedings.mlr.press/v202/shi23a/shi23a.pdf) | Add irrelevant content to an unchanged arithmetic problem. | Direct paired robustness test, including originally solved items. | Behavioral failures do not identify their internal cause. |
+| GSM-DC / [Yang et al., A39](https://aclanthology.org/2025.emnlp-main.674.pdf) | Fixed gold DAG; separate path, arithmetic-step and final-answer scores. | Distinguishes path selection from execution errors. | Templated arithmetic; visible solution metrics are not neural mediation measurements. |
+| Underthinking / [Wang et al., A46](https://papers.nips.cc/paper_files/paper/2025/file/2bfc4acb2e5c4af1576d14b0df9a664c-Paper-Conference.pdf) | Diagnose thought switching and penalize transition tokens during decoding. | Includes an intervention, beyond trace correlations. | Long-reasoning-model setting; does not manipulate distractor load or a residual direction. |
+| CLADA / [A47](https://aclanthology.org/2026.findings-eacl.270.pdf) | Use surprisal/entropy in adaptive activation masks. | Connects input statistics to an efficiency intervention. | Activation similarity, sparsity and useful reasoning are different quantities. |
+
+### Findings and interpretation limits
+
+- **A45, introduction:** At most 18% of originally solvable problems remain
+  correct across *all* tested irrelevant-information variants. This is an
+  across-variants robustness statistic, not an 82% failure rate for a single
+  distractor. Mitigations include irrelevant-context exemplars and instructions.
+- **A39, Sections 3.4 and 4.3:** Errors can occur even with the right reasoning
+  path, and final-answer scores can conceal invalid intermediate computation.
+  This supports distinguishing component execution from composition, rather
+  than presuming that every failure is a retrieval or disengagement problem.
+- **A46, Sections 2.2 and 3:** Promising-thought labels use model assessment;
+  TIP changes output logits. Neither directly establishes an internal
+  representation of unused information. Longer unsuccessful traces caution
+  against treating token count as effective reasoning depth.
+- **A47, Section 2.2:** Authors interpret natural-language activation-pattern
+  changes as recruitment of emergent neurons at high surprisal/entropy.
+  Consequently this is not evidence for a universal load-to-deactivation law;
+  the paper's load proxies also differ from added irrelevant documents.
+
+**Synthesis:** These sources support the importance of disrupted reasoning
+under distraction and leave multiple causes open: evidence access, path
+selection, local execution, persistence and composition. They do not establish
+SER, RUF-specific representations, or a signed recovery mechanism. A45/A39 are
+central antecedents; A46 supplies a useful alternative mechanism; A47 supplies
+peripheral background. Project-specific novelty and outcome boundaries are
+recorded in the appended Cycle 19 literature audit in RSD.md.

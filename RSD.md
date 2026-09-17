@@ -52,6 +52,7 @@
 | context/SURVEY.md Question-conditioned hidden-answer availability | literature/local synthesis | Converts Cycle 9's preferential-repair/non-routability result into an observation-only test with a same-context question-shuffle null, joint layer/target multiplicity control, single-token scope, coverage guards, and explicit RUF/POF difficulty and causal-mediation boundaries. | yes |
 | context/SOURCES.md A26 and context/SURVEY.md Size-matched legacy judge replication | primary model artifact/local synthesis | Pins Microsoft Phi-4 as a different-family, nominal 14B judge and separates a size-matched replication claim from any causal claim about parameter scale. | yes |
 | context/SOURCES.md A20-A21 and A27-A33 plus context/SURVEY.md post-plan judge evidence review | primary papers/model artifacts/local synthesis | Phi-4 has strong first-party general-reasoning results but no direct multi-hop-judge validation and a documented strict-instruction weakness. Role-matched multi-hop evidence uses Qwen2.5-72B as judge or favors Gemma-4-31B for step-faithfulness detection; exact-14B Ministral-3 is paper-used but has weak trace-faithfulness evidence. | yes |
+| context/SOURCES.md A39, A45-A47 and context/SURVEY.md distractor/underthinking audit | primary full texts / literature synthesis | Distracted failure after demonstrated success is established prior work; path and execution diagnostics motivate Cycle 19, while longer unsuccessful reasoning and adaptive activations prevent equating failure with less total computation. These sources do not establish SER, a RUF direction, or original-run information availability. | yes |
 
 ---
 
@@ -6570,3 +6571,71 @@ measured. The working state remains WAITING_HUMAN / PLAN / Cycle 19 for the
 separate inference campaign. Earlier cycle results and gate decisions remain
 unchanged. The next executable stage is the outcome-blind audit described in
 docs/cycle19_bridge_diagnostic.md; no new execution approval is fabricated.
+
+### LITERATURE AUDIT — compatibility and claim boundaries (2026-09-16)
+
+**Human request:** Compare Cycle 19 with Shi et al. (ICML 2023), Yang et al.
+(EMNLP 2025), Wang et al. (NeurIPS 2025), and CLADA (Findings EACL 2026).
+Primary full texts were checked and indexed as A45, existing A39, A46 and A47
+in context/SOURCES.md; methods and limitations are in context/SURVEY.md.
+This is a literature interpretation supplement, not new experimental evidence.
+
+**Assessment:** No direct contradiction with Cycle 19's component-diagnostic
+and bridge-repair question. A45/A39 are core antecedents; A46 is a useful
+competing process explanation; A47 is peripheral activation background.
+The literature does not establish that distractor load reduces total
+computation, produces SER, or recruits a particular RUF residual direction.
+The operational RUF label remains a same-item observed performance transition,
+not a demonstrated under-computation mechanism.
+
+- **A45 Shi, introduction and GSM-IC:** Direct precedent for failure after
+  clean success under irrelevant context. The phenotype itself is not novel;
+  a replication needs diagnostic or causal specificity.
+- **A39 Yang, Sections 3.4/4.3:** Separating path choice and step execution
+  motivates the component checks and grounded endpoint. Local execution errors
+  compete with a pure preserved-information/utilization explanation.
+- **A46 Wang, Sections 2/3:** Ineffective allocation of reasoning and a
+  successful decoding intervention motivate studying recoverability. Does not
+  establish distractor-induced failure or SER; its long-trace mechanism is
+  unmeasured in Cycle 19.
+- **A47 CLADA, Sections 2/3:** Context-dependent activation patterns are
+  plausible background. Surprisal/entropy are not k; adaptive activation is
+  not a measurement of suppressed reasoning.
+
+**Cycle 19 contribution and limits:** Conditional per-hop elicitation in the
+same frozen k4 documents, followed by paired true-versus-sham bridge repair on
+the original question, can characterize which failures coexist with elicitable
+component competence and whether supplied intermediate information helps.
+Because downstream component questions substitute gold upstream answers, their
+success does not show autonomous end-to-end performance or information already
+available in the original failed run. The true cue provides an oracle partial
+solution; it can ease search, retrieval, path choice or computation as well as
+composition. Its advantage identifies the effect of this prompt intervention,
+not a unique internal mediator. Shared bridge-question wording in the sham
+controls some prompting effects but does not remove those interpretations.
+
+**Prospective interpretation, unchanged endpoints:**
+
+- All k4 components succeed and the true cue beats sham: compatible with
+  elicitable component competence plus a repairable composition/access problem;
+  not proof of original-run information availability or utilization failure.
+- Some k4 components fail: supports investigating those local bottlenecks;
+  does not by itself prove knowledge loss or inability under every elicitation.
+- The fixed true cue fails to beat sham: no supported advantage for this
+  particular earliest-root cue; other bridges and mechanisms remain untested.
+- Repair is similarly strong outside RUF: useful general assistance, with a
+  weaker claim to RUF selectivity. Primary RUF repair and secondary between-cell
+  selectivity must not be conflated.
+
+**Framing:** Ask whether added distractors disrupt access to required facts,
+their execution, or successful composition, and whether an intervention supplying
+intermediate information restores supported performance. Successful prompting
+alone does not close the representation-to-utilization-to-neural-repair chain;
+the earlier A22/A38/A40 availability, timing and oracle limitations still apply.
+It also does not resolve v_RUF versus v_nat causal independence.
+
+**Disposition:** Retain the existing fixed primary comparison; the supplied
+papers justify careful interpretation rather than outcome-driven protocol
+expansion. Code, model, candidate freeze, predictions and metrics are unchanged.
+Real subject/judge forward calls remain zero; Cycle 19 remains
+WAITING_HUMAN / PLAN. No Cycle 19 repair result is claimed.
