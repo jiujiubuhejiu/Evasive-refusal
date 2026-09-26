@@ -6838,3 +6838,9 @@ The independent prepared guard passed. Evidence: outputs/selective_disengagement
 The finite approved runner is active (PID 256377) at M1 correctness labeling; the current progress snapshot is 52/200 saved labels. Operational status and child PIDs are recorded in outputs/selective_disengagement_cycle10m_supervision/runtime/pipeline_status.json and logs in its runtime directory. Launch receipt: outputs/selective_disengagement_cycle10m_supervision/runtime/launch.json (SHA256 21164ab2d8f6a40dfc48f2965889234f93aaad0abceb7b6cea96d20ff06694fb). Each subsequent completed stage will append its evidence and commit automatically; any failed guard stops the run.
 
 While labeling used GPUs 1/2, the independent fixed-qid implementation replay used free GPU 3. Both old-arm responses on qid 2hop__519755_264298 exactly reproduced the saved model_output, prompt_tokens and output_tokens. Evidence: outputs/selective_disengagement_cycle10m_supervision/runtime/replay_manifest.json (SHA256 696b4f620e7954d677cb4d84daf935ed0454fcd536957a0f7c48aa17b0a6a59a). These two implementation replay generations do not replace any scientific response or change any test label. The replay process has exited successfully. Correctness-direction generation remains gated on completion of all 200 labels, both class counts being at least 30, and the independent same-cache direction guard. Original outputs and the canonical SER vector remain unchanged.
+
+### EXECUTE — Track 10M M1_labels (2026-09-26)
+
+Completed all 200 construction-set final-answer correctness labels with the frozen blind prompt.
+
+Artifact: outputs/selective_disengagement_cycle10m_supervision/judgments/construction_manifest.json; SHA256 62cbf0b795ef83a73b15edc53b99871ba4354f217d95122daff8235484eb916b. Config SHA256 18c719902f5cc102bd3f3868548a435ef05054d1a5f6c7c18941879320af06e9. This is the approved fixed comparison; no parameters or cohorts were selected from its outcomes.
