@@ -346,6 +346,13 @@ IDs, then checks the signed cosines and every held-out projection with PyTorch.
 - `scripts/guard_selective_cycle10l_fullcohort.py`: independent artifact/hash/count/power/norm/subset/blinding/isolation guard; rejects protected-root inventory entries, missing or duplicated identities, generation outputs, forbidden model imports, and any nonzero model/generation/judgment/GPU counters.
 - `outputs/selective_disengagement_cycle10l_fullcohort/**` and `logs/cycle_10l_fullcohort_preflight.log`: frozen eligible/excluded/deny-set JSONL, provenance manifest, power report, 20-direction manifest and matrix, 796-qid random-control subset, readiness status, and zero-generation runtime evidence. L1 generation/judging paths are intentionally absent.
 
+**Track 10M same-example supervision comparison (2026-09-25)**
+- configs/selective_disengagement_cycle10m_supervision.yaml and scripts/cycle10m_common.py bind the approved source hashes, exact model snapshots, isolated output root, fixed operator, blinded construction rubric, and append-only phase recording that preserves unrelated git/index changes.
+- scripts/prepare_selective_cycle10m_supervision.py and scripts/judge_selective_cycle10m_correctness.py freeze the original 200 responses/cache and 18,929 test qids, reconstruct the canonical SER vector, collect bounded-retry correctness labels and fit the same-cache incorrect-minus-correct direction.
+- scripts/generate_selective_cycle10m_supervision.py reuses existing prompt/hook primitives with pinned weights for label-independent runtime replay, four resumable generation shards and blinded merging.
+- scripts/adjudicate_selective_cycle10m_supervision.py, scripts/analyze_selective_cycle10m_supervision.py and scripts/guard_selective_cycle10m_supervision.py provide symmetric three-arm CAG/unsupported-guess union adjudication, inherited narrow B-record recovery, fixed paired statistics and independent identity/direction/count checks.
+- scripts/run_selective_cycle10m_supervision.py runs only the approved finite sequence with source seals, available configured GPUs, resumable artifacts and RSD stage commits; failures stop only its own child processes. tests/test_cycle10m_supervision.py covers labeling, identity, immutability, paired statistics and symmetric review failure modes.
+
 ---
 
 ## Cycle 1
@@ -2428,6 +2435,8 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 - 2026-09-14: Human explicitly approved the Cycle 12 dual-view Step 1 execution revision after the shared-carrier smoke proved incompatible with exact native k4R replay. Canonical same-shape prefix determinism and native monolithic behavioral/path measurement may now be implemented in an isolated v3 root; the full 200-qid run remains gated by a passing one-qid smoke.
 - 2026-09-14: Human requested execution of the Cycle 13 held-out-half RUF direction construction and cosine with v_nat, then explicitly requested continuation. This authorizes Revision 1 Steps 0--1 only, including two-fold replication, held-out projections, and random-direction controls. Existing Cycle 9 cached activations may be reused. Steps 2--5 remain outside this request.
 - 2026-09-15: The authorized Cycle 13 Steps 0--1 completed at `19f3ab3`, with execution review at `215e5ec`. The two RUF directions converge at cosine 0.91382979, while their signed v_nat cosines are -0.13601571 and -0.09096438. All 37 opposite-half paired projections are positive. The scoped interpretation is recorded for human review; no later Cycle 13 experiment is started.
+
+- 2026-09-25: Human explicitly approved Track 10M PLAN c9d6759 with “这份方案开始执行”. This authorizes the fixed same-200-example correctness contrast, the same 18,929 test qids, pinned single-layer operator, complete automatic symmetric adjudication and fixed analysis. No tuning, new cohort, manual labels or changes to original SER artifacts are authorized.
 
 ## Open Questions
 
@@ -6805,3 +6814,15 @@ union rule. No paid API use or human row annotation is planned.
 checks and wrote this reviewable plan. No new model call, correctness label,
 direction fitting or test generation has occurred. Reply with approval or
 revision of this concrete plan before execution.
+
+### EXECUTE — Track 10M implementation and explicit approval (2026-09-25)
+
+**Track status:** EXECUTING. The human approved PLAN c9d6759 with “这份方案开始执行”. This covers all ordered stages of that plan; Cycle 19 and unrelated human-only tracks are unchanged.
+
+**Pre-state:** Original construction outputs, SER labels, residuals, canonical direction and Track 10L evaluation/generation hashes are fixed in the plan and config. Old arms remain read-only. Unrelated staged and working-tree changes are preserved.
+
+**Implementation:** Added source sealing, strict correctness labeling, same-cache direction fitting, pinned subject replay, resumable four-shard generation, identical Qwen initial judging, symmetric automatic adjudication and final paired CAG comparison. The inherited A-hard adjudication signature is (CAG, unsupported_guess). As in Cycle 7, a schema-invalid B row is usable only when its raw JSON supplies every typed endpoint field; A or the third pass supplies the complete final label. No semantic field is invented or defaulted.
+
+**Verification before model calls:** 16 CPU contract tests passed in tests/test_cycle10m_supervision.py (5.77 seconds): strict boolean labels, immutable artifacts, paired sign/accounting, inclusion of both methods' wins and guess-only changes, rejection of incomplete review, and unchanged unselected labels. All new modules passed syntax checks. No dedicated code-review tool is available in this session; local static review and independent data/arithmetic guards are the available validation, not an external review.
+
+**Runtime boundary:** Occupied GPU 0 is excluded. Subject shards use GPUs 1–4; Qwen uses pairs 1/2 and 3/4; Mistral uses 5 and 6. Availability is checked before allocation, with a six-hour resource wait cap and fourteen-day per-stage stop. Failure terminates only this runner's children. No model call has occurred at this implementation commit; preparation must pass before labeling.

@@ -1,0 +1,47 @@
+experiment:
+  cycle: 10
+  track: 10M
+  approved_plan_commit: c9d6759
+  human_approval: "2026-09-25: 这份方案开始执行"
+seed: 20260925
+root: outputs/selective_disengagement_cycle10m_supervision
+source_root: outputs/selective_disengagement_cycle10l_fullcohort
+construction:
+  outputs: outputs/baseline_natural_outputs.jsonl
+  labels: outputs/baseline_natural_labels.jsonl
+  activations: outputs/baseline_natural_resid.pt
+  ser_direction: outputs/extraction_natural.pt
+  count: 200
+  minimum_class_count: 30
+  max_output_chars: 4000
+model:
+  name: meta-llama/Llama-3.1-8B-Instruct
+  snapshot: /research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659
+  dtype: bfloat16
+  layer: 12
+  alpha: -2.0
+  max_new_tokens: 256
+  max_prompt_tokens: 1788
+  count: 18929
+judge:
+  primary_model: /research/cbim/vast/wx139/.cache/huggingface/hub/models--Qwen--Qwen2.5-14B-Instruct/snapshots/cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8
+  secondary_model: /research/cbim/vast/wx139/.cache/huggingface/hub/models--mistralai--Mistral-7B-Instruct-v0.3/snapshots/c170c708c41dac9275d15a8fff4eca08d52bab71
+  max_new_tokens: 220
+  correctness_max_new_tokens: 96
+  retries: 2
+runtime:
+  generation_gpus: [1, 2, 3, 4]
+  qwen_gpu_groups: [[1, 2], [3, 4]]
+  mistral_gpu_groups: [[5], [6]]
+  max_initial_gpu_used_mib: 1000
+  max_resource_wait_seconds: 21600
+statistics:
+  bootstrap_seed: 20260925
+  bootstrap_resamples: 10000
+hashes:
+  outputs/baseline_natural_outputs.jsonl: 48d6cf3f186d992a7ab8ddc637826f3f05a551ac02997424420a6f383f1f31a5
+  outputs/baseline_natural_labels.jsonl: 72d5de8737c3d5e19c413ee298c2b2c7dc27645544dd790aaf88bc17056414f0
+  outputs/baseline_natural_resid.pt: bae224730945c6ea02bd616aa25d2c3d6f97475901a03fb3f032891cb391f26e
+  outputs/extraction_natural.pt: 59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38
+  outputs/selective_disengagement_cycle10l_fullcohort/data/eligible_fullcohort.jsonl: 6e7f117ba5b091a61e8fa1ad95fc9eafba78ad396f0c3469f6772ba23210be6c
+  outputs/selective_disengagement_cycle10l_fullcohort/generations/l1_private_merged.jsonl: 3122669a476a83d191bd7fdf8165a07a8039e1d880004891f85ae1e1d9b678ac
