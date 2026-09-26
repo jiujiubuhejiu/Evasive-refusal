@@ -6883,3 +6883,9 @@ The best 1.5B MATH logit penalty reaches 76.6, leaving SEAL a +1.4 pp advantage 
 The unweighted mean of the ten displayed gains is 4.996 pp (computed from Table 2, not a pooled sample-weighted gain). AIME-24/25 use 23/22 evaluation questions; the two gains each correspond to three additional correct questions. On AMC-12, probing scores 73.63, exceeding AdaRAS 70.33. Table 4 evaluates Qwen3-4B; Appendix Table 12 adds Qwen3-4B-Thinking-2507 and Qwen3-14B. Qwen3-4B AIME-25 is 59.09 to 72.73; 14B AIME-25 is 72.73 to 77.27, with no 14B AIME-24 gain. Table 5 without adaptive intervention gives AIME-24/25 56.52/45.45, versus full AdaRAS 60.87/54.55. Thus its full method includes a materially relevant gate; the current fixed residual correctness direction is not a faithful AdaRAS reproduction.
 
 **Comparison implication:** These mathematics/code accuracy changes cannot rank SER against either method on our Llama-3.1-8B MuSiQue CAG endpoint. Track 10M tests whether SER supervision outperforms correctness supervision under the frozen common operator. It does not test separately optimized native SEAL/AdaRAS implementations. No new experiment is proposed or authorized by this audit.
+
+### EXECUTE — Track 10M M3_generation (2026-09-26)
+
+Completed 18,929 new correctness-direction responses. Exact baseline/SER replay and all-qid fixed-operator guards passed; both old arms remain unchanged.
+
+Artifact: outputs/selective_disengagement_cycle10m_supervision/generations/merge_manifest.json; SHA256 bae20e75ad4dfc78fb1e38630a6e0a8765f7741c1396ac9a7c3bf590a8e53281. Config SHA256 18c719902f5cc102bd3f3868548a435ef05054d1a5f6c7c18941879320af06e9. This is the approved fixed comparison; no parameters or cohorts were selected from its outcomes.
