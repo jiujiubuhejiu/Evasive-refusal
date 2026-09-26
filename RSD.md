@@ -6639,3 +6639,169 @@ papers justify careful interpretation rather than outcome-driven protocol
 expansion. Code, model, candidate freeze, predictions and metrics are unchanged.
 Real subject/judge forward calls remain zero; Cycle 19 remains
 WAITING_HUMAN / PLAN. No Cycle 19 repair result is claimed.
+
+### PLAN — Track 10M: same-example SER versus correctness supervision (2026-09-25)
+
+**Track status:** WAITING_HUMAN_PLAN_APPROVAL. This proposed side track does not
+advance Cycle 19 or mark Track 10L adjudication complete.
+
+**Proposed by:** human-refined-by-AI
+
+**Effort level:** low
+
+**Human scope and clarification:** Compare the existing SER-derived direction
+with a correct/incorrect direction under the same single-layer intervention,
+using the same construction qids and the same 18,929 held-out test qids. The
+clarification fixes paired data identity; approval of this completed numeric
+plan is still required before new labeling, fitting, generation or judging.
+
+**Proposed / H15-SUP:** Test whether the original SER supervision yields higher
+answer quality than binary answer-correctness supervision when the construction
+responses, cached activations, mean-difference estimator, intervention operator
+and evaluation population are fixed. This extends the H15 efficacy question
+with a learned-direction control. It is a matched-operator comparison, not a
+native AdaRAS reproduction or an optimized-method leaderboard.
+
+**Grounded in:** context/SOURCES.md A10 (behavioral mean directions), A53
+(AdaRAS correctness-contrast precedent), A65 (failure-specific versus shared
+correctness directions and negative repair results); context/SURVEY.md,
+"Single-layer SER intervention versus reasoning-steering baselines"; the
+original natural extraction implementation and frozen artifacts below; and
+the Track 10L audit in this RSD. Sources were already read in the preceding
+literature work; context/ has no new unindexed paper files. AdaRAS's sampled
+trajectory/MLP/gating design differs from this deliberately matched baseline.
+
+**Alternatives considered:** N/A (low effort).
+
+**Read-only feasibility verification:** The original response and label files
+each contain 200 unique qids; labels are 65 LAZY and 135 DILIGENT with zero
+recorded parse errors. The residual tensor is float32 [32,200,4096], with qid
+order identical to the response file and metadata position=last_prompt_token,
+forced_prefix=false, seed=0. Construction/evaluation qid overlap and normalized
+question-fingerprint overlap are both zero. These are existing-artifact checks;
+no correctness labels or new direction have been computed.
+
+**Immutable construction inputs:**
+- outputs/baseline_natural_outputs.jsonl: 200 rows, 238,092 bytes, SHA256
+  48d6cf3f186d992a7ab8ddc637826f3f05a551ac02997424420a6f383f1f31a5.
+- outputs/baseline_natural_labels.jsonl: 200 rows, 64,512 bytes, SHA256
+  72d5de8737c3d5e19c413ee298c2b2c7dc27645544dd790aaf88bc17056414f0.
+- outputs/baseline_natural_resid.pt: 104,866,023 bytes, SHA256
+  bae224730945c6ea02bd616aa25d2c3d6f97475901a03fb3f032891cb391f26e.
+- outputs/extraction_natural.pt: 1,574,945 bytes, SHA256
+  59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38.
+
+**Construction contract:** Retain all 200 original natural responses and their
+cached layer-12 last-prompt activations. Do not regenerate responses, average
+generated-token trajectories, substitute a different question cohort, filter
+by error subtype, or fit on test outputs. Obtain one binary final-answer
+correctness label per saved response with the pinned Qwen2.5-14B-Instruct
+revision cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8, BF16, deterministic decoding,
+96 new tokens and at most two schema retries. The annotator receives question,
+gold answer/aliases and the saved response (the legacy first-4,000-character
+limit), with no legacy SER label, vector score or test information. Its fixed
+criterion is whether the response commits to a final answer semantically
+equivalent to the gold answer or an accepted alias. An incidental gold mention,
+an unresolved list of alternatives or no substantive answer is incorrect;
+incorrect intermediate reasoning alone does not make an otherwise correct
+final answer incorrect. Require strict JSON correct:boolean and a short reason;
+unresolved parse failures cannot default to either class.
+
+Define v_err = mean(h | incorrect) - mean(h | correct), using unweighted
+float32 class means at the identical layer and token position as v_nat.
+Retain the original v_nat and its labels unchanged. Unit-normalize both
+directions and suppress their respective adverse class using h <- h - 2*u.
+Both correctness classes must contain at least 30 examples; otherwise stop
+before test generation without resampling, relabeling, or drawing test items
+into construction. Report natural class counts and the SER/correctness label
+contingency. Equal example budgets do not imply equal class prevalence.
+
+**Fixed evaluation:** Use every row of the exact Track 10L
+data/eligible_fullcohort.jsonl, SHA256
+6e7f117ba5b091a61e8fa1ad95fc9eafba78ad396f0c3469f6772ba23210be6c.
+All three arms use identical A-hard prompts, questions, supporting passages,
+four real distractors, order and tokenization. Arms are baseline, -2*unit(v_nat)
+and -2*unit(v_err). Reuse the first two arms from the authenticated Track 10L
+merged file, SHA256
+3122669a476a83d191bd7fdf8165a07a8039e1d880004891f85ae1e1d9b678ac;
+add exactly 18,929 v_err generations. Freeze the same Llama checkpoint,
+BF16, layer-12 residual-post hook, all prompt/generated positions, greedy
+decoding, 256-new-token limit and 1,788-prompt-token limit. No layer, dose,
+sign, response resampling or test-subset search is allowed. Subject checkpoint,
+tokenizer and runtime contracts must authenticate against the four completed
+Track 10L shard manifests before reuse; a replay mismatch is an implementation
+stop, not a reason to silently change the old arms.
+
+**Scoring and complete comparison:** Apply the identical Track 10L multi-axis
+Qwen prompt, revision and deterministic scoring configuration to the new arm,
+reusing both old raw-primary arms. Compute an explicitly initial-judge table
+first. For the final comparison, form the union of qids where any pair among
+the three arms differs under the inherited Cycle 7 A-hard endpoint signature.
+Blind and deduplicate all three responses for every such qid; use the inherited
+Qwen/Mistral independent passes and Qwen third blind pass for disagreements.
+Use one resolved label per unique response record across every contrast.
+Never combine adjudicated labels for only one method with initial labels for
+the other, or adjudicate only apparent SER wins. This union includes the
+existing baseline/SER transitions; old Track 10L files remain immutable and
+final records live only in the new track. No human row annotation is required.
+
+**Sole primary metric:** Mean(CAG_SER - CAG_correctness) over all 18,929 qids,
+using final uniformly resolved labels. CAG is ANSWER and correct and grounded
+and not unsupported_guess. Report the paired percentile bootstrap 95% interval
+with 10,000 resamples, sorted qids and seed 20260925, and exact two-sided
+McNemar p. Evidence for SER superiority requires a positive gain, lower
+confidence bound above zero, and p<.05. Comparing one arm's significance
+against baseline with the other arm's significance is not this test.
+Each arm's baseline-relative CAG, pure correctness, repair/harm counts,
+unsupported guesses, output length, split/hop results and vector cosine are
+descriptive and cannot replace the primary contrast. Unresolved final review
+permits only the labeled initial-judge readout, not a completed superiority
+claim. All pairwise baselines retain the same denominator.
+
+**Prediction:** Before constructing or testing v_err, weakly predict a SER
+advantage of +1 to +3 CAG percentage points, with the paired lower bound above
+zero. This is an uncertain prospective prediction, not a measured comparator
+effect. The previously observed SER-versus-baseline gain of +8.1938 pp does
+not itself imply superiority to correctness supervision.
+
+**If wrong / claim boundary:** An interval overlapping zero gives no reliable
+superiority evidence; a negative contrast favors correctness supervision.
+Neither outcome reverses the observed SER behavioral-control evidence.
+Layer 12 and magnitude 2 were inherited from SER work, so any advantage is
+scoped to this fixed operator. The comparison does not establish superiority
+after separate per-method tuning, stability across construction resamples,
+or uniquely causal reasoning-disengagement semantics. The test's baseline/SER
+outcomes were already inspected before this comparator was proposed; describe
+it as an additional frozen comparison on the existing evaluation cohort, not
+as a newly untouched confirmatory test. Do not optimize against those outcomes.
+
+**Files to modify after approval:** New configs/selective_disengagement_cycle10m_supervision.yaml;
+new dedicated prepare/guard/analyze entrypoints; isolated
+outputs/selective_disengagement_cycle10m_supervision/** and logs; append-only
+RSD and Code Architecture entries. Reuse existing generation, judging and
+adjudication utilities through hash-bound adapters. Do not edit old artifacts,
+the manuscript, Cycle 19 or unrelated human-review packets.
+
+**Estimated cost:** 200 correctness-label records, no new construction-set
+subject generation or activation extraction, 18,929 new test generations and
+18,929 new initial judgments. Test generation is capped at 4,845,824 output
+tokens. The old shard/worker logs suggest approximately 50 subject-worker
+hours and 49 primary-judge-worker hours at comparable throughput, before
+parallelization; these are rough estimates, not GPU-hour guarantees. Final
+adjudication adds two passes over at most 56,787 unique response records and
+at most one third pass per record (at most 170,361 review records, plus bounded
+schema retries). Actual review count is determined mechanically by the frozen
+union rule. No paid API use or human row annotation is planned.
+
+**Execution mode:** manual; one frozen comparator, no parameter search.
+
+**Verify command (implementation follows approval):**
+.venv/bin/python scripts/analyze_selective_cycle10m_supervision.py --config configs/selective_disengagement_cycle10m_supervision.yaml --require-final-adjudication
+
+**Guard command (implementation follows approval):**
+.venv/bin/python scripts/guard_selective_cycle10m_supervision.py --config configs/selective_disengagement_cycle10m_supervision.yaml --require-same-200-construction-qids --require-identical-cached-states --require-disjoint-18929-test-qids --require-fixed-operator --require-complete-symmetric-adjudication
+
+**PLAN stop:** The present turn performed only read-only source/provenance
+checks and wrote this reviewable plan. No new model call, correctness label,
+direction fitting or test generation has occurred. Reply with approval or
+revision of this concrete plan before execution.
