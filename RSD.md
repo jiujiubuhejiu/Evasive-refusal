@@ -6844,3 +6844,9 @@ While labeling used GPUs 1/2, the independent fixed-qid implementation replay us
 Completed all 200 construction-set final-answer correctness labels with the frozen blind prompt.
 
 Artifact: outputs/selective_disengagement_cycle10m_supervision/judgments/construction_manifest.json; SHA256 62cbf0b795ef83a73b15edc53b99871ba4354f217d95122daff8235484eb916b. Config SHA256 18c719902f5cc102bd3f3868548a435ef05054d1a5f6c7c18941879320af06e9. This is the approved fixed comparison; no parameters or cohorts were selected from its outcomes.
+
+### EXECUTE — Track 10M M2_direction (2026-09-26)
+
+Correct/incorrect counts are 108/92; same-cache direction is frozen, cosine to v_nat=0.621547. Independent sign/partition/unit-norm guard passed. No new-arm test result has been inspected.
+
+Artifact: outputs/selective_disengagement_cycle10m_supervision/directions/manifest.json; SHA256 067c9a5bf6ff84a308433b95fcdfc613582edbd6456bd27874bb645913d49099. Config SHA256 18c719902f5cc102bd3f3868548a435ef05054d1a5f6c7c18941879320af06e9. This is the approved fixed comparison; no parameters or cohorts were selected from its outcomes.
