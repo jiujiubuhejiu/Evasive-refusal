@@ -6850,3 +6850,36 @@ Artifact: outputs/selective_disengagement_cycle10m_supervision/judgments/constru
 Correct/incorrect counts are 108/92; same-cache direction is frozen, cosine to v_nat=0.621547. Independent sign/partition/unit-norm guard passed. No new-arm test result has been inspected.
 
 Artifact: outputs/selective_disengagement_cycle10m_supervision/directions/manifest.json; SHA256 067c9a5bf6ff84a308433b95fcdfc613582edbd6456bd27874bb645913d49099. Config SHA256 18c719902f5cc102bd3f3868548a435ef05054d1a5f6c7c18941879320af06e9. This is the approved fixed comparison; no parameters or cohorts were selected from its outcomes.
+
+### Knowledge Sources — SEAL/AdaRAS quantitative audit (2026-09-26)
+
+The human requested verification of the two papers' models, baselines and gains while Track 10M executes. This is a literature audit; the approved operator, cohort, metrics and pipeline are unchanged. Sources: A52, https://arxiv.org/html/2504.07986v3 (Sections 4.2–5.3, Tables 1–4); A53, https://arxiv.org/html/2601.19847v3 (Tables 2–5, 8, 10–14). Source-index and survey supplements are appended in context/. Values below are reported accuracy percentages; deltas are absolute percentage points, not relative percent gains.
+
+**SEAL:** Subjects are DeepSeek-R1-Distill-Qwen-1.5B, DeepSeek-R1-Distill-Qwen-7B and QwQ-32B-Preview. Main controls are the unsteered subject and logit penalties on transition words, reflection words or both. Main decoding is greedy. The following cells give baseline to SEAL (delta), from Tables 1–2.
+
+| Subject | MATH-500 | GSM8K | LiveCodeBench |
+|---|---|---|---|
+| R1-Distill-Qwen-1.5B | 67.0 to 78.0 (+11.0) | 74.1 to 82.0 (+7.9) | 18.5 to 28.5 (+10.0) |
+| R1-Distill-Qwen-7B | 85.8 to 89.4 (+3.6) | 88.0 to 88.4 (+0.4) | 44.5 to 51.7 (+7.2) |
+| QwQ-32B-Preview | 90.4 to 91.0 (+0.6) | 95.4 to 95.7 (+0.3) | 62.5 to 63.5 (+1.0) |
+
+The best 1.5B MATH logit penalty reaches 76.6, leaving SEAL a +1.4 pp advantage over that comparator. QwQ MATH-Hard declines from 86.6 to 85.5. Table 2's 7B GSM8K SEAL score is 88.4, whereas ablation Table 4 reports 88.9; these must not be silently reconciled. SEAL itself uses a selected single layer (20 for the two Distill models, 55 for QwQ), so single-layer addition alone does not distinguish our method. Its abstract reports 11.8–50.4% token savings.
+
+**AdaRAS:** The main subject is Qwen3-1.7B. Within-subject controls are vanilla CoT and probing-based neuron steering. Other checkpoints are DeepSeek-R1-Distill-Qwen-1.5B, OpenThinker3-1.5B and OpenReasoning-Nemotron-1.5B. Appendix E also compares four-sample majority voting/pass@4, verifier Best-of-4 and three-shot CoT. Main Table 2 uses greedy accuracy; appendix sampling metrics must be kept separate.
+
+| Dataset | Qwen3-1.7B CoT | AdaRAS | Delta pp |
+|---|---|---|---|
+| AIME-24 | 47.83 | 60.87 | +13.04 |
+| AIME-25 | 40.91 | 54.55 | +13.64 |
+| AIME-Extend | 47.33 | 52.67 | +5.34 |
+| MATH-500 | 84.80 | 86.40 | +1.60 |
+| GSM8K | 88.32 | 89.08 | +0.76 |
+| AMC-12 | 65.93 | 70.33 | +4.40 |
+| HumanEval | 77.18 | 79.19 | +2.01 |
+| HumanEval+ | 69.80 | 73.15 | +3.35 |
+| MBPP | 68.78 | 72.22 | +3.44 |
+| MBPP+ | 58.20 | 60.58 | +2.38 |
+
+The unweighted mean of the ten displayed gains is 4.996 pp (computed from Table 2, not a pooled sample-weighted gain). AIME-24/25 use 23/22 evaluation questions; the two gains each correspond to three additional correct questions. On AMC-12, probing scores 73.63, exceeding AdaRAS 70.33. Table 4 evaluates Qwen3-4B; Appendix Table 12 adds Qwen3-4B-Thinking-2507 and Qwen3-14B. Qwen3-4B AIME-25 is 59.09 to 72.73; 14B AIME-25 is 72.73 to 77.27, with no 14B AIME-24 gain. Table 5 without adaptive intervention gives AIME-24/25 56.52/45.45, versus full AdaRAS 60.87/54.55. Thus its full method includes a materially relevant gate; the current fixed residual correctness direction is not a faithful AdaRAS reproduction.
+
+**Comparison implication:** These mathematics/code accuracy changes cannot rank SER against either method on our Llama-3.1-8B MuSiQue CAG endpoint. Track 10M tests whether SER supervision outperforms correctness supervision under the frozen common operator. It does not test separately optimized native SEAL/AdaRAS implementations. No new experiment is proposed or authorized by this audit.
