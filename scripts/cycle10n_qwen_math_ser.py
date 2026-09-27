@@ -72,7 +72,9 @@ def prepare(c, root, cfg):
     assert mc.model_type == 'qwen3'
     assert c['direction']['layer_index_zero_based'] < mc.num_hidden_layers
     example = render_prompt(c, tok, construction[0]['problem'])
-    assert '<think>' in example
+    # In this pinned template thinking=True leaves the standard assistant
+    # boundary; the model generates <think> itself. Do not force a prefix.
+    assert example.endswith('<|im_start|>assistant\n')
     assert '\\boxed{}' in example
     artifact_files = [root/'data/construction.jsonl', root/'data/test_inputs.jsonl',
                       root/'data/test_answers.jsonl', *vendor_files]

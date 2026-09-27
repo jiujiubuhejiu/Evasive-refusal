@@ -74,3 +74,17 @@ def test_chunked_full_context_greedy_matches_reference_on_synthetic_qwen():
 def test_wilson_is_bounded_at_extremes():
     assert wilson(0, 500)[0] >= -1e-15
     assert wilson(500, 500)[1] <= 1+1e-15
+
+
+def test_pinned_qwen_thinking_prompt_preserves_native_assistant_boundary():
+    from huggingface_hub import snapshot_download
+    from transformers import AutoTokenizer
+    from scripts.cycle10n_common import config
+    from scripts.cycle10n_qwen_math_ser import render_prompt
+    c, _ = config()
+    snapshot = snapshot_download(c['subject']['model'], revision=c['subject']['revision'], local_files_only=True)
+    tokenizer = AutoTokenizer.from_pretrained(snapshot, local_files_only=True)
+    prompt = render_prompt(c, tokenizer, 'Compute 1+1.')
+    assert prompt.endswith('<|im_start|>assistant\n')
+    assert '<think>' not in prompt
+    assert 'put your final answer in \\boxed{}.' in prompt
