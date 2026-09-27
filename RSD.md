@@ -6985,3 +6985,9 @@ The source/config/preparation guards were rechecked after launch. Current progre
 Completed the 200 natural construction responses and block-12 final-prompt residuals.
 
 Artifact: outputs/selective_disengagement_cycle10n_qwen_math_ser/construction/generations.manifest.json; SHA256 bb56616ff5f3ef14320187124092f79dc076068159f17514250601b9d47fee2e. Config SHA256 3708d35d69de31ecfec6d0a3d8ce25c23fb5668b1a2ea0f0d9a89f965f491f06. Completion time (Unix): 1790524877.834. No local unsteered MATH-500 or AdaRAS reproduction was run.
+
+### EXECUTE — Track 10N judge (2026-09-27)
+
+Completed bounded full-response SER judging, excluding truncations, context overflow and parse failures as specified.
+
+Artifact: outputs/selective_disengagement_cycle10n_qwen_math_ser/construction/judge_manifest.json; SHA256 fdbdde5a52a08a77609c687a8dec749b4d1e1678738a9435001630742ddfb4b0. Config SHA256 3708d35d69de31ecfec6d0a3d8ce25c23fb5668b1a2ea0f0d9a89f965f491f06. Completion time (Unix): 1790533120.403. No local unsteered MATH-500 or AdaRAS reproduction was run.
