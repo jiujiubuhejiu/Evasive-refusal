@@ -87,8 +87,6 @@
 
 **Track 10N Qwen3 mathematics screen:** `scripts/cycle10n_common.py` owns sampling, labeling, direction, source and resource contracts; `scripts/cycle10n_qwen_math_ser.py` provides prepare/construction/judge/fit/test/guard/analyze entrypoints; `scripts/cycle10n_runner.py` runs their finite subprocess sequence and records stage evidence. The approved YAML is `configs/selective_disengagement_cycle10n_qwen_math_ser.yaml`; contract tests are `tests/test_cycle10n_contracts.py`. Runtime artifacts live under `outputs/selective_disengagement_cycle10n_qwen_math_ser/`. The isolated `.venv-qwen3` overrides Transformers while reading immutable shared dependencies. Existing Track 10M modules are read-only dependencies and are never edited.
 
-## Code Architecture
-
 **Cycle 19 implemented interfaces:** `scripts/cycle19_bridge_common.py` now
 owns official/normalized DAG validation, fixed k0/k4 contexts, one-root bridge
 selection, sham token matching, prompt/label contracts and paired statistics.
