@@ -85,6 +85,9 @@
 
 ## Code Architecture
 
+**Track 10O GSM8K construction-only screen:** `scripts/cycle10o_gsm8k_ser.py` adapts pinned GSM8K question-only data, freezes a train-only cohort with test-fingerprint exclusion, and runs the bounded construction/judge/fit/verify sequence. It imports frozen Track 10N scientific primitives without editing them. Its CLI exposes no test generation or accuracy stage. Configuration is `configs/selective_disengagement_cycle10o_qwen_gsm8k_ser.yaml`; tests are `tests/test_cycle10o_contracts.py`; isolated outputs are `outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/`. Source/model/environment seals, class-support checks and independent reconstruction protect the same scientific contract.
+
+
 **Track 10N Qwen3 mathematics screen:** `scripts/cycle10n_common.py` owns sampling, labeling, direction, source and resource contracts; `scripts/cycle10n_qwen_math_ser.py` provides prepare/construction/judge/fit/test/guard/analyze entrypoints; `scripts/cycle10n_runner.py` runs their finite subprocess sequence and records stage evidence. The approved YAML is `configs/selective_disengagement_cycle10n_qwen_math_ser.yaml`; contract tests are `tests/test_cycle10n_contracts.py`. Runtime artifacts live under `outputs/selective_disengagement_cycle10n_qwen_math_ser/`. The isolated `.venv-qwen3` overrides Transformers while reading immutable shared dependencies. Existing Track 10M modules are read-only dependencies and are never edited.
 
 **Cycle 19 implemented interfaces:** `scripts/cycle19_bridge_common.py` now
@@ -2313,8 +2316,6 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 ## Human Decisions Log
 
 - 2026-09-27: Human explicitly authorizes switching the Qwen3 natural SER construction attempt to GSM8K (Track 10O), limited to construction feasibility; retain inherited settings and leave test evaluation closed.
-
-## Human Decisions Log
 
 - 2026-09-16: Human requests implementation of same-high-load component
   diagnosis and bridge-cue full-question repair, and permits another open
@@ -7033,3 +7034,11 @@ The frozen support gate did not permit direction construction. The conditional t
 **Guard command:** .venv-qwen3/bin/python scripts/cycle10o_gsm8k_ser.py guard --config configs/selective_disengagement_cycle10o_qwen_gsm8k_ser.yaml
 
 **Pre-execution boundary:** Only source/config inspection and a pinned dataset cache retrieval have occurred; zero GSM8K subject/judge calls. This PLAN/prediction commit must precede preparation sealing and scientific execution.
+
+### EXECUTE — Track 10O implementation and pre-inference review (2026-09-27)
+
+The authorized construction-only adapter and finite controller are implemented. GSM8K preparation reads only the question column, preserves deterministic train selection and test exclusion, and rejects any configuration change to the inherited subject/prompt/judge/operator or support thresholds. No test generation/scoring entrypoint is exposed. Both passing and failing construction gates have independent completion checks; a failed gate must leave no vector artifact. Stage evidence, bounded resource waits, errors and final interpretation are recorded automatically in RSD. The duplicate Human Decisions heading introduced by this track's PLAN insertion was corrected without changing any historical decision text.
+
+**Verification:** 20 CPU contract tests passed in 7.93 seconds across tests/test_cycle10o_contracts.py and tests/test_cycle10n_contracts.py. They cover Unicode train/test leakage, deterministic sampling, attempted threshold/rubric/model/scope changes, label/truncation exclusions, direction sign/unit norm, native prompt boundaries and chunked full-context greedy equivalence. Python syntax and git whitespace checks passed. No dedicated external code-review tool is available; local static review and independent guards are used and are not represented as an external review. Existing 10M/10N scripts, configs and environments were not edited.
+
+**Pre-state:** PLAN/prediction commit 7272fc0 precedes all GSM8K model calls. This implementation commit also precedes model calls; next is artifact/source sealing, its prepared guard, then the already authorized run. No scientific GSM8K outcome is asserted.
