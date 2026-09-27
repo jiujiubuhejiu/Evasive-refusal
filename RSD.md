@@ -7054,3 +7054,9 @@ Artifact: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/data/preparati
 The approved bounded GSM8K construction-only controller is running as PID 2691340; construction worker PID 2691739 uses physical GPU 7. Completed saved responses at this snapshot: 0/200. The prepared guard passed with zero train/test question overlap, and the 16-file Track 10M code/config seal was independently rechecked unchanged. Launch receipt: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/runtime/launch.json; SHA256 45a980b105334c457307372391f573436a35d903cb9e1c4e3767e870ff3c8cdd.
 
 Runtime verification: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/runtime/launch_verification.json; size=256 bytes; SHA256 22906806003f2c85af297861898048342d85320aa9fcf35f455395365b57e9c5. The first response is still generating; no completed scientific response is claimed yet. The controller will record complete construction, judging, gate/conditional fit and independent final checks, then stop at interpretation. No test-set generation or accuracy evaluation is scheduled. GPU 5/6 judge work yields to Track 10M, subject to the recorded resource timeout.
+
+### EXECUTE — Track 10M M4_initial (2026-09-27)
+
+Initial blind-judge SER-minus-correctness CAG gain is +4.4640 pp, CI [3.8670822547414017, 5.0505837603676875]. This is explicitly preliminary; complete symmetric adjudication follows irrespective of sign.
+
+Artifact: outputs/selective_disengagement_cycle10m_supervision/analyses/initial.json; SHA256 48d38fb48abe338703ccb4806e133f0b8aa49c51a0630bfccdd4f4a1c6c65517. Config SHA256 18c719902f5cc102bd3f3868548a435ef05054d1a5f6c7c18941879320af06e9. This is the approved fixed comparison; no parameters or cohorts were selected from its outcomes.
