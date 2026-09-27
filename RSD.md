@@ -6967,3 +6967,9 @@ Implemented the approved finite pipeline: pinned disjoint preparation, natural c
 ### EXECUTE — Track 10N native prompt preflight correction (2026-09-27)
 
 CPU preparation caught an overly strict assertion that thinking mode must prefill a <think> token. The pinned Qwen3 template instead leaves the ordinary assistant boundary and lets the model generate that token. The assertion was corrected to check the actual native template; no forced prefix, model parameter or scientific setting was added. No scientific model call preceded this correction. A pinned-tokenizer regression test was added; all 13 contract tests now pass (6.67 seconds). Existing Track 10M source/config seals were independently rechecked and remain intact, with Transformers 4.49.0 unchanged in its environment. Preparation will now be repeated before the first subject generation.
+
+### EXECUTE — Track 10N prepare (2026-09-27)
+
+Pinned model/data and parser artifacts; 200 construction and 500 test questions are disjoint. Independent prepared guard passed.
+
+Artifact: outputs/selective_disengagement_cycle10n_qwen_math_ser/data/preparation_manifest.json; SHA256 d97fabdbe77be0d4dd60f980b7c54747dfcdf6fa04adee26cd588cea56c8cf5b. Config SHA256 3708d35d69de31ecfec6d0a3d8ce25c23fb5668b1a2ea0f0d9a89f965f491f06. Completion time (Unix): 1790483059.096. No local unsteered MATH-500 or AdaRAS reproduction was run.
