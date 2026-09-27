@@ -85,6 +85,10 @@
 
 ## Code Architecture
 
+**Track 10N Qwen3 mathematics screen:** `scripts/cycle10n_common.py` owns sampling, labeling, direction, source and resource contracts; `scripts/cycle10n_qwen_math_ser.py` provides prepare/construction/judge/fit/test/guard/analyze entrypoints; `scripts/cycle10n_runner.py` runs their finite subprocess sequence and records stage evidence. The approved YAML is `configs/selective_disengagement_cycle10n_qwen_math_ser.yaml`; contract tests are `tests/test_cycle10n_contracts.py`. Runtime artifacts live under `outputs/selective_disengagement_cycle10n_qwen_math_ser/`. The isolated `.venv-qwen3` overrides Transformers while reading immutable shared dependencies. Existing Track 10M modules are read-only dependencies and are never edited.
+
+## Code Architecture
+
 **Cycle 19 implemented interfaces:** `scripts/cycle19_bridge_common.py` now
 owns official/normalized DAG validation, fixed k0/k4 contexts, one-root bridge
 selection, sham token matching, prompt/label contracts and paired statistics.
@@ -6953,3 +6957,11 @@ For a future approved SER evaluation, compute our accuracy gain against our own 
 **Track status:** EXECUTING. The human explicitly approved launching when resources allow. This activates the fixed PLAN at a0bb69b, including its 200-question construction gate and SER-only 500-question evaluation. The first resource check found 64 available logical CPUs, load average about 5.6, about 336 GiB available host memory, and idle GPUs 5–7. GPU 7 will host Qwen3; GPUs 0–4 are occupied and remain untouched. Evidence: outputs/selective_disengagement_cycle10n_qwen_math_ser/runtime/launch_resource_check.json.
 
 An isolated .venv-qwen3 will install Qwen3-compatible Transformers locally while reading unchanged shared torch/dependency packages from the old environment. Track 10M code, configuration and package versions remain frozen. The construction judge will defer to Track 10M's GPU 5/6 needs, with the already approved resource-wait cap. This entry precedes all new scientific model calls. Implementation and source-seal checks are required before the bounded pipeline launches; no Qwen result is asserted at this point.
+
+### EXECUTE — Track 10N implementation before launch (2026-09-27)
+
+Implemented the approved finite pipeline: pinned disjoint preparation, natural construction generation with final-prompt residual caching, full-response behavioral judging, the fixed class-support gate, independent direction reconstruction, SER-only test generation and the pinned AdaRAS answer scorer. The controller enforces source hashes, bounded resources/stages, resumability and per-stage evidence recording. The judge yields GPUs 5/6 between questions when Track 10M enters its review stage; subject generation uses only GPU 7. Long judge inputs use 256-token cached prefill chunks without cropping. The judge's layers are balanced across the two devices to leave room for its context cache. These are execution adaptations, not changes to the approved scientific operator.
+
+**Validation/review:** Twelve meaningful CPU contract tests passed in 7.10 seconds: Unicode overlap removal, deterministic sampling, strict rejection of invalid labels, exclusion of uncertain/truncated responses, direction orientation, all-position tuple-preserving intervention, and exact greedy-token agreement between chunked and ordinary prefill on a tiny randomly initialized Qwen3 test model. All modules pass syntax checks. Local static review caught and corrected chat-boundary-token exposure in judge inputs and unbalanced judge placement before any subject call. No dedicated external code-review tool is available; this is local review plus independent contract checks, not an external review. Files: tests/test_cycle10n_contracts.py and the three dedicated cycle10n modules.
+
+**Environment:** .venv-qwen3 uses Transformers 4.51.3, with unchanged Torch 2.4.1+cu121 and other read-only dependencies from the existing environment. The existing .venv retains Transformers 4.49.0. Qwen3/model imports succeed; all pinned subject weights and data are downloaded. No scientific Qwen generation has occurred at this commit. Preparation and source sealing follow this commit, then the approved background run can begin.
