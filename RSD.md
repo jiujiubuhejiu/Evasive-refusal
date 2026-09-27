@@ -6991,3 +6991,9 @@ Artifact: outputs/selective_disengagement_cycle10n_qwen_math_ser/construction/ge
 Completed bounded full-response SER judging, excluding truncations, context overflow and parse failures as specified.
 
 Artifact: outputs/selective_disengagement_cycle10n_qwen_math_ser/construction/judge_manifest.json; SHA256 fdbdde5a52a08a77609c687a8dec749b4d1e1678738a9435001630742ddfb4b0. Config SHA256 3708d35d69de31ecfec6d0a3d8ce25c23fb5668b1a2ea0f0d9a89f965f491f06. Completion time (Unix): 1790533120.403. No local unsteered MATH-500 or AdaRAS reproduction was run.
+
+### EXECUTE — Track 10N construction_no_go (2026-09-27)
+
+Construction support gate failed: SER=1, DILIGENT=180, excluded=19. No vector was fitted and no MATH-500 generation was opened. This is a feasibility result, not a steering failure.
+
+Artifact: outputs/selective_disengagement_cycle10n_qwen_math_ser/direction/construction_gate.json; SHA256 ac8a14f9ced9e1f9695f0fd381a75a05668bdc03713b21c6dd289702c184b5a4. Config SHA256 3708d35d69de31ecfec6d0a3d8ce25c23fb5668b1a2ea0f0d9a89f965f491f06. Completion time (Unix): 1790533137.798. No local unsteered MATH-500 or AdaRAS reproduction was run.
