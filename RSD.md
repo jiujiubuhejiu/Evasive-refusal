@@ -6979,3 +6979,9 @@ Artifact: outputs/selective_disengagement_cycle10n_qwen_math_ser/data/preparatio
 The approved bounded controller is running as PID 1760890; construction worker PID 1761087 uses only GPU 7. The launch receipt is outputs/selective_disengagement_cycle10n_qwen_math_ser/runtime/launch.json (SHA256 c0ba916ef4aa6fc7b14ed97dd0b1d70bbbfd7d769c5256ccf655cfa34b0bbc50). The first actual construction response completed with 1577 generated tokens in 44.96 seconds. Its cached FP32 final-prompt residual has shape [2048], contains only finite values and matches the per-response hash. Evidence: outputs/selective_disengagement_cycle10n_qwen_math_ser/construction/generations.jsonl, outputs/selective_disengagement_cycle10n_qwen_math_ser/runtime/construction_progress.json, and outputs/selective_disengagement_cycle10n_qwen_math_ser/runtime/pipeline_status.json.
 
 The source/config/preparation guards were rechecked after launch. Current progress is at least 1/200; no direction has yet been fitted and no MATH-500 test answer has been generated or scored. The approved runner will continue through its construction gate automatically, stopping if class support is insufficient. GPUs 0–4 remain assigned to earlier tasks; CPU thread limits are four for this worker. No local unsteered MATH-500 evaluation is scheduled in this first screen.
+
+### EXECUTE — Track 10N construction (2026-09-27)
+
+Completed the 200 natural construction responses and block-12 final-prompt residuals.
+
+Artifact: outputs/selective_disengagement_cycle10n_qwen_math_ser/construction/generations.manifest.json; SHA256 bb56616ff5f3ef14320187124092f79dc076068159f17514250601b9d47fee2e. Config SHA256 3708d35d69de31ecfec6d0a3d8ce25c23fb5668b1a2ea0f0d9a89f965f491f06. Completion time (Unix): 1790524877.834. No local unsteered MATH-500 or AdaRAS reproduction was run.
