@@ -7060,3 +7060,9 @@ Runtime verification: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/ru
 Initial blind-judge SER-minus-correctness CAG gain is +4.4640 pp, CI [3.8670822547414017, 5.0505837603676875]. This is explicitly preliminary; complete symmetric adjudication follows irrespective of sign.
 
 Artifact: outputs/selective_disengagement_cycle10m_supervision/analyses/initial.json; SHA256 48d38fb48abe338703ccb4806e133f0b8aa49c51a0630bfccdd4f4a1c6c65517. Config SHA256 18c719902f5cc102bd3f3868548a435ef05054d1a5f6c7c18941879320af06e9. This is the approved fixed comparison; no parameters or cohorts were selected from its outcomes.
+
+### EXECUTE — Track 10O construction (2026-09-27)
+
+Completed 200 natural responses and FP32 block-12 final-prompt residuals.
+
+Artifact: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/construction/generations.manifest.json; size=303 bytes; SHA256 31bb681d2a122fe869beb57f0548776ab0fe1117804065add4e24fc730a94d3a. Config SHA256 971ccc586f28fe8805dfb8329c552556ccbaa6a00b20f9c6b46f0a27492076a4. No test-set inference or accuracy evaluation.
