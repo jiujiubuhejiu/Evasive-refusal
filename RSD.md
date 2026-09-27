@@ -2312,6 +2312,10 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 
 ## Human Decisions Log
 
+- 2026-09-27: Human explicitly authorizes switching the Qwen3 natural SER construction attempt to GSM8K (Track 10O), limited to construction feasibility; retain inherited settings and leave test evaluation closed.
+
+## Human Decisions Log
+
 - 2026-09-16: Human requests implementation of same-high-load component
   diagnosis and bridge-cue full-question repair, and permits another open
   dataset with suitable metadata. Implement and verify the code within Cycle
@@ -7001,3 +7005,31 @@ Artifact: outputs/selective_disengagement_cycle10n_qwen_math_ser/direction/const
 ### INTERPRET — Track 10N construction gate
 
 The frozen support gate did not permit direction construction. The conditional test-accuracy prediction is untested. The approved run stops here, preserving the sample pool and label rubric. Track status: WAITING_HUMAN_INTERPRETATION; the actual gate counts and artifact hash are recorded immediately above. No main-paper efficacy claim follows from this feasibility outcome.
+
+### PLAN — Track 10O: GSM8K natural SER construction feasibility (2026-09-27)
+
+**Human authorization and revision:** The human explicitly requested in chat: “先试试换成GSM8K能不能构造出来向量”. This authorizes the GSM8K substitution and the bounded construction-only attempt described here, following the completed Track 10N construction no-go. The subsequent question about AdaRAS's Qwen3 model is informational and does not cancel this request. No renewed approval is needed for the inherited settings. Track status: EXECUTING; Phase: EXECUTE for this side track. Cycle 19 and Track 10M retain their own states.
+
+**Proposed by:** human-refined-by-AI. **Effort level:** low. **Alternatives considered:** N/A (low effort).
+
+**Goal:** Determine whether the unchanged natural SER rubric yields enough examples on GSM8K to construct a Qwen3-1.7B block-12 mean-difference direction. This is one feasibility experiment, with no test-set generation, accuracy scoring, intervention, parameter search or AdaRAS reconstruction.
+
+**Grounded in / Knowledge Sources:** context/SOURCES.md A53 and context/SURVEY.md quantitative/comparison entries establish AdaRAS's Qwen3-1.7B GSM8K precedent, not SER feasibility. The official GSM8K source https://github.com/openai/grade-school-math and paper https://arxiv.org/abs/2110.14168 describe multi-step arithmetic word problems. The pinned official artifact is openai/gsm8k, revision 740312add88f781978c0658806c59bc2815b9866, main subset. Track 10N's full-response construction gate observed SER=1, DILIGENT=180, excluded=19; its historical cohort and labels remain immutable. No prior work found that establishes natural SER prevalence or this direction's efficacy on Qwen3/GSM8K. This is a feasibility extension, not a novelty claim or multihop-QA replication.
+
+**Frozen scope:** Config configs/selective_disengagement_cycle10o_qwen_gsm8k_ser.yaml. Retain Track 10N's Qwen3-1.7B revision 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e, BF16, thinking enabled, native assistant boundary, identical prompt, greedy decoding, 32,768 output-token cap, one response per question, and zero-based decoder block 12 final-prompt residual. Retain seed 20260926 and ascending SHA256(seed + normalized question) sampling. Select exactly 200 unique official training questions after Unicode-NFKC/whitespace-normalized deduplication and exclusion against all 1,319 test questions. Expected source training size is 7,473. Read test question text only for overlap exclusion; do not expose gold solutions to sampling, the subject or the behavior judge.
+
+**Frozen labels and gate:** Same Qwen2.5-14B-Instruct revision cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8, complete-response mathematical engagement rubric, no response cropping, at most two attempts per question, 192 judge output tokens and 32,768 judge context. Exclude subject truncation, whole-response context overflow, exhausted parse errors and UNCERTAIN labels. A wrong answer remains eligible as DILIGENT when it substantively attempts the solution. Require SER>=20, DILIGENT>=20 and total usable>=160. Do not enlarge the pool or change thresholds/rubric after inspecting outcomes.
+
+**Sole primary metric:** Binary construction feasibility: the fixed support gate passes and the FP32 vector normalize(mean(h|SER)-mean(h|DILIGENT)) is finite, nonzero and independently reconstructible with unit norm. Report the component label/exclusion counts as supporting diagnostics. If the support gate fails, save the gate and stop without fitting a vector. Even a successful fit establishes only a constructible contrast; no behavioral improvement or held-out validity follows.
+
+**Prediction (before all new model calls):** Weakly predict 0–10 SER labels among the 200 natural responses and therefore failure of the >=20 SER support condition. This extrapolation from Track 10N is uncertain because the task distribution changes. **If wrong:** A passing gate supplies sufficient observed class support under this rubric; it does not establish causal efficacy, and no downstream evaluation opens automatically.
+
+**Execution mode:** manual, one bounded configuration. Prepare/freeze -> construction -> judge -> support gate/conditional fit -> independent guard -> interpretation. Subject GPU 7; judge GPUs 5/6 only when idle, yielding to Track 10M. Retain six hours cumulative resource wait per stage and 48 hours per stage. Only this track's subprocesses may be terminated. Maximum new subject tokens: 6,553,600; maximum judge attempts: 400 / 76,800 output tokens. Actual runtime is unknown; Track 10M may delay judge availability.
+
+**Files / Code Architecture scope:** New construction-only entrypoint scripts/cycle10o_gsm8k_ser.py and tests/test_cycle10o_contracts.py; the new YAML; isolated outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/. Reuse the frozen 10N generation/judge/direction primitives and 10M append-only RSD helper as read-only dependencies. Source, environment, dataset and model hashes must be sealed before inference. Preserve the old environment, running jobs and unrelated working/index changes.
+
+**Verify command:** .venv-qwen3/bin/python scripts/cycle10o_gsm8k_ser.py verify --config configs/selective_disengagement_cycle10o_qwen_gsm8k_ser.yaml
+
+**Guard command:** .venv-qwen3/bin/python scripts/cycle10o_gsm8k_ser.py guard --config configs/selective_disengagement_cycle10o_qwen_gsm8k_ser.yaml
+
+**Pre-execution boundary:** Only source/config inspection and a pinned dataset cache retrieval have occurred; zero GSM8K subject/judge calls. This PLAN/prediction commit must precede preparation sealing and scientific execution.
