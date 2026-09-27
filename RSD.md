@@ -7048,3 +7048,9 @@ The authorized construction-only adapter and finite controller are implemented. 
 Frozen 200 GSM8K training questions, disjoint from all 1,319 test questions; prepared guard passed.
 
 Artifact: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/data/preparation_manifest.json; size=9404 bytes; SHA256 515bdff1d54b74e44192f6b770f041071a71f238949af3f6aba68039d09d8a67. Config SHA256 971ccc586f28fe8805dfb8329c552556ccbaa6a00b20f9c6b46f0a27492076a4. No test-set inference or accuracy evaluation.
+
+### EXECUTE — Track 10O background launch verified (2026-09-27)
+
+The approved bounded GSM8K construction-only controller is running as PID 2691340; construction worker PID 2691739 uses physical GPU 7. Completed saved responses at this snapshot: 0/200. The prepared guard passed with zero train/test question overlap, and the 16-file Track 10M code/config seal was independently rechecked unchanged. Launch receipt: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/runtime/launch.json; SHA256 45a980b105334c457307372391f573436a35d903cb9e1c4e3767e870ff3c8cdd.
+
+Runtime verification: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/runtime/launch_verification.json; size=256 bytes; SHA256 22906806003f2c85af297861898048342d85320aa9fcf35f455395365b57e9c5. The first response is still generating; no completed scientific response is claimed yet. The controller will record complete construction, judging, gate/conditional fit and independent final checks, then stop at interpretation. No test-set generation or accuracy evaluation is scheduled. GPU 5/6 judge work yields to Track 10M, subject to the recorded resource timeout.
