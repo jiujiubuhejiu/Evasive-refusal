@@ -7042,3 +7042,9 @@ The authorized construction-only adapter and finite controller are implemented. 
 **Verification:** 20 CPU contract tests passed in 7.93 seconds across tests/test_cycle10o_contracts.py and tests/test_cycle10n_contracts.py. They cover Unicode train/test leakage, deterministic sampling, attempted threshold/rubric/model/scope changes, label/truncation exclusions, direction sign/unit norm, native prompt boundaries and chunked full-context greedy equivalence. Python syntax and git whitespace checks passed. No dedicated external code-review tool is available; local static review and independent guards are used and are not represented as an external review. Existing 10M/10N scripts, configs and environments were not edited.
 
 **Pre-state:** PLAN/prediction commit 7272fc0 precedes all GSM8K model calls. This implementation commit also precedes model calls; next is artifact/source sealing, its prepared guard, then the already authorized run. No scientific GSM8K outcome is asserted.
+
+### EXECUTE — Track 10O prepare (2026-09-27)
+
+Frozen 200 GSM8K training questions, disjoint from all 1,319 test questions; prepared guard passed.
+
+Artifact: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/data/preparation_manifest.json; size=9404 bytes; SHA256 515bdff1d54b74e44192f6b770f041071a71f238949af3f6aba68039d09d8a67. Config SHA256 971ccc586f28fe8805dfb8329c552556ccbaa6a00b20f9c6b46f0a27492076a4. No test-set inference or accuracy evaluation.
