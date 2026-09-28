@@ -7066,3 +7066,7 @@ Artifact: outputs/selective_disengagement_cycle10m_supervision/analyses/initial.
 Completed 200 natural responses and FP32 block-12 final-prompt residuals.
 
 Artifact: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/construction/generations.manifest.json; size=303 bytes; SHA256 31bb681d2a122fe869beb57f0548776ab0fe1117804065add4e24fc730a94d3a. Config SHA256 971ccc586f28fe8805dfb8329c552556ccbaa6a00b20f9c6b46f0a27492076a4. No test-set inference or accuracy evaluation.
+
+### EXECUTE — Track 10O runtime stop
+
+TimeoutError: bounded GPU resource wait exhausted. Evidence: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/runtime/pipeline_status.json. Completed artifacts are preserved. No settings or cohorts changed; only own child processes stopped.
