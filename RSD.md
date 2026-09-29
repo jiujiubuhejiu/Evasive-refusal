@@ -7168,3 +7168,9 @@ The bounded pipeline will continue automatically through judging, the frozen sup
 Completed bounded full-response behavioral judging.
 
 Artifact: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/construction/judge_manifest.json; size=216 bytes; SHA256 18ccefd0f26448bda8fc8df527bee2235075ec3dd58dc412925067110bdd0735. Config SHA256 971ccc586f28fe8805dfb8329c552556ccbaa6a00b20f9c6b46f0a27492076a4. No test-set inference or accuracy evaluation.
+
+### EXECUTE — Track 10O fit (2026-09-29)
+
+Applied the frozen support gate; a vector is fitted only if the gate passes.
+
+Artifact: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/direction/construction_gate.json; size=160 bytes; SHA256 7f3e4404ced7150cfc184aa8ce8316e29b73fc0ec1d98893386d8afabbb35e33. Config SHA256 971ccc586f28fe8805dfb8329c552556ccbaa6a00b20f9c6b46f0a27492076a4. No test-set inference or accuracy evaluation.
