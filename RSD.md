@@ -2323,6 +2323,8 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 
 ## Human Decisions Log
 
+- 2026-09-29: Human explicitly requests “启动GSM8K 任务”, authorizing Track 10O to resume judging on GPUs 5/6 and complete its frozen construction-only gate/conditional fit/verification after the prior resource timeout.
+
 - 2026-09-29: Human explicitly requests starting the third blind adjudication pass in Track 10M. Continue the previously approved fixed sequence through uniform resolution and guarded M6 analysis; use authenticated recovered B views while preserving original records.
 
 - 2026-09-29: Human explicitly authorizes preserving original records and rejudging only the 20 endpoint-unreadable Mistral reviews in Track 10M, using the discussed compact schema-recovery mode. Recovery artifacts must remain separate from the original reviews.
@@ -7047,6 +7049,8 @@ The frozen support gate did not permit direction construction. The conditional t
 
 **Pre-execution boundary:** Only source/config inspection and a pinned dataset cache retrieval have occurred; zero GSM8K subject/judge calls. This PLAN/prediction commit must precede preparation sealing and scientific execution.
 
+**Human resume authorization (2026-09-29, appended):** “启动GSM8K 任务” explicitly authorizes restarting the bounded judge stage after the resource timeout and continuing this same frozen construction-feasibility plan. Reuse completed construction artifacts; all predictions, support gates and scope remain unchanged.
+
 ### EXECUTE — Track 10O implementation and pre-inference review (2026-09-27)
 
 The authorized construction-only adapter and finite controller are implemented. GSM8K preparation reads only the question column, preserves deterministic train selection and test exclusion, and rejects any configuration change to the inherited subject/prompt/judge/operator or support thresholds. No test generation/scoring entrypoint is exposed. Both passing and failing construction gates have independent completion checks; a failed gate must leave no vector artifact. Stage evidence, bounded resource waits, errors and final interpretation are recorded automatically in RSD. The duplicate Human Decisions heading introduced by this track's PLAN insertion was corrected without changing any historical decision text.
@@ -7142,3 +7146,13 @@ The eight effective recovery records that are endpoint-valid but not full-schema
 The resumed finite controller is live as PID 1124016 at M5_third_blind_pass. Qwen workers 1124401 and 1124406 use physical GPU pairs 1/2 and 3/4, respectively. At 2026-09-29T17:56:22.857490+00:00, saved valid judgments are 5/4,793 and 5/4,792, with zero parse failures at this launch snapshot. Both processes have real allocations on their two intended GPUs. Source/config/input seals pass. This verifies actual scoring, not merely process creation.
 
 Evidence: `outputs/selective_disengagement_cycle10m_supervision/runtime/tiebreak_resume_launch_verified.json` (SHA256 6b3e2ec73152242167c5ee239b5abd1d55a1010f6d2cedec25e46f0658b4f153), runtime/tiebreak_resume_launch.json and the two runtime/review_tiebreak_*.log files. Active progress is tracked by runtime/pipeline_status.json and judgments/review_tiebreak_*.jsonl. The background controller will validate complete third-pass output, resolve the symmetric review set, run the already approved M6 analyzer and independent final guard, record phase commits, and stop at interpretation review. Incomplete/invalid output stops the pipeline and preserves evidence. No completed adjudication or final superiority result is claimed at this launch boundary.
+
+### EXECUTE — Track 10O authorized judge resume (2026-09-29)
+
+Human explicitly requests in chat: “启动GSM8K 任务”. This authorizes resuming the previously approved bounded construction-only pipeline after the six-hour GPU-resource timeout; Track 10O returns to EXECUTE. The original PLAN, prediction (0–10 SER / construction no-go), model revisions, rubric, support gate and attempt limits remain frozen. Cycle 19 and Track 10M retain their independent states.
+
+**Pre-state / provenance:** Preparation and construction are complete at stage commits 5118f08769981feeaaa31fc816f63c9ca71d57ef and d43f3f3988b796ba40278443491c4857219d596a. Resume preflight authenticated the source/environment seal, dataset/preparation, completed-stage journal, all 200 saved responses and all 200 finite FP32 block-12 residuals of shape (2048,). Training/test question overlap remains zero across 1,319 test questions. Saved response SHA256 is 46441062b78284536d35f99965e21fc65c94df7e33cd42a467e7674907a3289b; config SHA256 is 971ccc586f28fe8805dfb8329c552556ccbaa6a00b20f9c6b46f0a27492076a4. No judge rows or allocated judge attempts exist before this restart. Prior FAILED status is preserved in runtime/pipeline_status_before_resume_20260929.json; original launch/logs and construction artifacts are retained.
+
+**Execution boundary:** Reuse the existing controller and completed-stage journal, skip preparation/construction inference, and resume Qwen2.5-14B full-response judging on idle physical GPUs 5/6. Continue through the fixed support gate (SER>=20, DILIGENT>=20, usable>=160), conditional direction fit, independent guard and recorded interpretation. Resource wait is bounded to six hours for this explicitly requested restart, with the existing 48-hour per-stage ceiling. No test inference opens. The already running Track 10M third blind pass uses GPUs 1–4 and is unaffected.
+
+**Review / verification:** No code or environment changes are needed. Existing reviewed implementation and contract tests remain applicable; current prepared guard and saved-artifact integrity checks passed. Full final verify/guard remain dependent on completion of this judge stage. Preflight evidence: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/runtime/resume_preflight_20260929.json; SHA256 bd5acda51b4049afd08ec201f9d10a09a26cbd2189e88b8dc4cefc0d3c9cd525. This entry records authorization and preflight only, not a successful launch or scientific outcome.
