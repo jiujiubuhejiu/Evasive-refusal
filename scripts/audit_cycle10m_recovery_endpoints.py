@@ -16,7 +16,7 @@ from scripts.cycle10m_common import (
     unique, validate_judgment,
 )
 from scripts.adjudicate_selective_cycle10m_supervision import review_signature
-from scripts.judge_selective_outputs import OUTPUT_SYSTEM_PROMPT
+from scripts.judge_selective_outputs import OUTPUT_SYSTEM_PROMPT, validate_output_judgment
 
 
 def audit():
@@ -53,6 +53,7 @@ def audit():
         except ValueError:
             first_pass_unreadable.add(bid)
     extension = {}
+    syntax_repaired = []
     if first_pass_unreadable:
         ep = read_json(RECOVERY / 'extension_prepare_manifest.json')
         for p, h in ep['artifact_sha256'].items():
@@ -86,7 +87,37 @@ def audit():
                 raise ValueError('Extension input changed')
             if not r['raw_judge_text'].startswith(repaired[bid]['raw_judge_text']):
                 raise ValueError('Extension changed the already generated judgment prefix')
-            review_signature(r)
+            try:
+                review_signature(r)
+            except ValueError:
+                # A complete final string with just the terminal object brace absent.
+                # Preserve the actual model output; add no field or string content.
+                raw = r['raw_judge_text']
+                if not raw.startswith('{') or not raw.endswith('"'):
+                    raise ValueError('Not a sole missing-terminal-object-brace case')
+                def reject_duplicates(pairs):
+                    result = {}
+                    for key, value in pairs:
+                        if key in result:
+                            raise ValueError('Duplicate JSON key')
+                        result[key] = value
+                    return result
+                value = json.loads(raw + '}', object_pairs_hook=reject_duplicates)
+                normalized = validate_output_judgment(value)
+                fixed = {
+                    **r, **normalized, 'parse_ok': True, 'raw_judge_text': raw + '}',
+                    'format_recovery': {
+                        'operation': 'append exactly one terminal object brace',
+                        'generated_raw_judge_text': raw, 'generated_parse_ok': r['parse_ok'],
+                        'source': str(extension_output), 'source_sha256': sha(extension_output),
+                    },
+                }
+                # Never let normalization change any generated value in this repair.
+                if any(value[k] != fixed[k] for k in normalized):
+                    raise ValueError('Brace recovery would change a field value')
+                review_signature(fixed)
+                extension[bid] = fixed
+                syntax_repaired.append(bid)
         repaired.update(extension)
     schema_invalid = []
     for bid, r in repaired.items():
@@ -136,6 +167,7 @@ def audit():
         'first_pass_unreadable_records': len(first_pass_unreadable),
         'extended_records': len(extension),
         'extension_preserves_complete_generated_prefix': bool(extension),
+        'terminal_brace_repaired_records': syntax_repaired,
         'full_schema_valid_recovery_records': 20 - len(schema_invalid),
         'endpoint_valid_recovery_records': 20, 'endpoint_invalid_recovery_records': 0,
         'schema_invalid_recovery_records': schema_invalid,
