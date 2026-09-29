@@ -7174,3 +7174,9 @@ Artifact: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/construction/j
 Applied the frozen support gate; a vector is fitted only if the gate passes.
 
 Artifact: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/direction/construction_gate.json; size=160 bytes; SHA256 7f3e4404ced7150cfc184aa8ce8316e29b73fc0ec1d98893386d8afabbb35e33. Config SHA256 971ccc586f28fe8805dfb8329c552556ccbaa6a00b20f9c6b46f0a27492076a4. No test-set inference or accuracy evaluation.
+
+### EXECUTE — Track 10O verify (2026-09-29)
+
+Independent final guard passed. Construction feasible=False; SER=0, DILIGENT=191, excluded=9.
+
+Artifact: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/analysis/construction_summary.json; size=536 bytes; SHA256 fbbbad01004232266de6b32901a005f640b7e5f489f19cbe45d7ed340ec75340. Config SHA256 971ccc586f28fe8805dfb8329c552556ccbaa6a00b20f9c6b46f0a27492076a4. No test-set inference or accuracy evaluation.
