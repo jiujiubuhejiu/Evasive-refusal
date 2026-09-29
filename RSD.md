@@ -7070,3 +7070,7 @@ Artifact: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/construction/g
 ### EXECUTE — Track 10O runtime stop
 
 TimeoutError: bounded GPU resource wait exhausted. Evidence: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/runtime/pipeline_status.json. Completed artifacts are preserved. No settings or cohorts changed; only own child processes stopped.
+
+### EXECUTE — Track 10M runtime stop (2026-09-29)
+
+The approved fixed pipeline stopped at M5_review: RuntimeError: prepare_tiebreak failed with exit 1. Operational evidence: outputs/selective_disengagement_cycle10m_supervision/runtime/pipeline_status.json. Completed artifacts are preserved; no parameter, label or cohort is changed by this stop.
