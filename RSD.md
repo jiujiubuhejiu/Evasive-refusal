@@ -85,6 +85,8 @@
 
 ## Code Architecture
 
+**Track 10M recovered-review continuation:** `scripts/resume_cycle10m_adjudication.py` authenticates separate recovered B views and substitutes only their loader while retaining the frozen A/third-pass loaders and disagreement/resolution rules. It seals exact third-pass inputs, runs the original Qwen judge on two GPU pairs, and advances through existing final analysis/guard only after full adjudication. `runtime/tiebreak_resume_seal.json` binds added code and inputs; `runtime/pipeline_status.json` tracks the active controller. Tests in `tests/test_cycle10m_adjudication_resume.py` cover loader isolation and restoration. Original review artifacts and all frozen 10M sources remain unchanged.
+
 **Track 10M recovery completion detail:** The isolated endpoint audit additionally records one terminal-object-brace repair only after strict full-schema validation, duplicate-key rejection and unchanged-value checks. `format_recovery` preserves the actual generated text and source hash. `effective_judgments.jsonl` contains the 20 effective recovered records; original review files and first/extended model outputs remain intact. Eight recovered records retain non-endpoint schema errors, so consumers must use the inherited endpoint-only B rule and the explicit recovery provenance.
 
 **Track 10M recovery endpoint audit:** `scripts/audit_cycle10m_recovery_endpoints.py` reports the strict full-schema recovery gate separately from the unchanged inherited endpoint-validity rule. Its bounded continuation guard authenticates the still-incomplete responses' unchanged generated prefixes under a longer stop limit; it does not repair JSON or invent labels. Derived review files preserve all unselected original lines byte-for-byte.
@@ -2320,6 +2322,8 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 ---
 
 ## Human Decisions Log
+
+- 2026-09-29: Human explicitly requests starting the third blind adjudication pass in Track 10M. Continue the previously approved fixed sequence through uniform resolution and guarded M6 analysis; use authenticated recovered B views while preserving original records.
 
 - 2026-09-29: Human explicitly authorizes preserving original records and rejudging only the 20 endpoint-unreadable Mistral reviews in Track 10M, using the discussed compact schema-recovery mode. Recovery artifacts must remain separate from the original reviews.
 
@@ -7116,3 +7120,19 @@ The approved fixed pipeline stopped at M5_review: RuntimeError: prepare_tiebreak
 ### EXECUTE — Track 10M residual schema-error classification correction (2026-09-29)
 
 The eight effective recovery records that are endpoint-valid but not full-schema-valid comprise **seven invalid error_mode enums and one empty/missing reason**, not eight enum errors. This corrects the overly broad wording in the immediately preceding completion entry. The counts and usability are unchanged: 12/20 full-schema-valid, 20/20 endpoint-valid, zero unreadable endpoints; the empty reason is not fabricated. Exact record-level parser errors are retained in audits/recovery_20260929/endpoint_verification.json and every raw recovery output. All original records and the original endpoint rule remain unchanged.
+
+### EXECUTE — Track 10M third blind pass launch authorization and sealed packet (2026-09-29)
+
+**Human approval / local status:** The human explicitly requests "第三轮仲裁启动". Track 10M is EXECUTING at the third blind pass. The prior approval of PLAN c9d6759 covers all ordered stages, including uniform resolution and M6 final analysis after complete adjudication; no renewed approval is required for those dependent stages. The controller will complete that fixed sequence and stop at interpretation review. Global Cycle 19 WAITING_HUMAN / PLAN is unchanged.
+
+**Grounding and preserved contract:** Use the approved Track 10M symmetric review plan, the inherited Cycle 7 A-hard signature (CAG, unsupported_guess), and the authenticated 20-record recovery completed at 429acf7 / classified at 698f2ac. Original A/B files, all raw recovery outputs and the frozen 16-file source/config seal remain intact. The B provider alone reads the separate recovered views; frozen A/third-pass loading, disagreement selection, resolution, final analysis and independent final guard are reused unchanged. Fifty-five B rows are endpoint-valid but full-schema-invalid (47 original plus 8 recovered); only complete A or complete third-pass judgments may become final labels.
+
+**Sealed third-pass packet:** All 21,288 A/B records are endpoint-readable. Exactly 9,585 disagree and 11,703 agree. Two third-pass shards contain 4,793 and 4,792 records. Inputs are byte-content-equivalent task payloads from the frozen blind review packet, without arm identity or previous judge labels. Evidence: audits/tiebreak_manifest.json, runtime/tiebreak_resume_seal.json (SHA256 8cfdee2b0d30c40717e7ef81cbf00891d8283e7f850c9c34474f0c452e144129) and logs/cycle_10m_tiebreak_resume_independent_guard.log. Preparation introduced zero model calls.
+
+**Inference and bounds:** Same pinned Qwen2.5-14B-Instruct checkpoint, original prompt, BF16, greedy decoding, max_new_tokens=220 and retries=2; no schema-recovery prompt is enabled for this third pass. GPUs 1/2 and 3/4 run one worker each, using device UUIDs. GPU 0 is excluded. Maximum 28755 judge attempts and 6326100 output tokens. Retain the six-hour resource wait and fourteen-day inference-stage stop. Only this controller's children may be terminated; a lock prevents concurrent original/resume controllers. Any parse/coverage/hash/guard failure stops the controller and is logged to RSD; no partial label defaults are used.
+
+**Prediction and interpretation boundary:** The scientific prediction remains the original +1 to +3 CAG-point SER-minus-correctness advantage, without revision after observing the initial result. Operationally expect complete third-pass coverage and valid labels; any shortfall blocks final comparison. No final metric is asserted at launch.
+
+**Implementation, review and verification:** New scripts/resume_cycle10m_adjudication.py authenticates the recovered B views, temporarily substitutes only that artifact provider, uses frozen preparation/resolution functions, seals the exact disagreement inputs and source code, then runs durable M5/M6 with status/child tracking and append-only phase commits. tests/test_cycle10m_adjudication_resume.py checks that A/third-pass providers remain untouched, context mismatches are rejected and the original loader is restored on failures. All 19 focused tests pass (existing 16 plus 3 adapter checks); Python syntax and scoped whitespace checks pass. A separate plain-JSON reconstruction verifies every disagreement, exact shard coverage and blinded payload equality. No dedicated external code-review tool is available; local static review checked source sealing, immutable artifact reuse, child-only cleanup and complete-label gates.
+
+**Post-run verify/guard:** Existing analyze_selective_cycle10m_supervision.py --require-final-adjudication, followed by guard_selective_cycle10m_supervision.py --phase final. The original STOPPED status is archived before the active runtime/pipeline_status.json is updated. Completed M1-M4 stages are authenticated and retained. Failure evidence is preserved; complete M5/M6 stage entries are committed only after their checks pass.
