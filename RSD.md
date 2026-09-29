@@ -85,6 +85,8 @@
 
 ## Code Architecture
 
+**Track 10M bounded review recovery (2026-09-29):** `scripts/recover_cycle10m_review.py` prepares the human-authorized 20 endpoint-invalid Mistral records, seals their unchanged input payloads and original artifacts, and verifies separately saved compact-schema rejudgments. It writes derived B-review views under `outputs/selective_disengagement_cycle10m_supervision/audits/recovery_20260929/`, preserving all original files and every unselected judgment. The existing frozen judge performs inference; no original runner, scorer, or endpoint rule is edited.
+
 **Track 10O GSM8K construction-only screen:** `scripts/cycle10o_gsm8k_ser.py` adapts pinned GSM8K question-only data, freezes a train-only cohort with test-fingerprint exclusion, and runs the bounded construction/judge/fit/verify sequence. It imports frozen Track 10N scientific primitives without editing them. Its CLI exposes no test generation or accuracy stage. Configuration is `configs/selective_disengagement_cycle10o_qwen_gsm8k_ser.yaml`; tests are `tests/test_cycle10o_contracts.py`; isolated outputs are `outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/`. Source/model/environment seals, class-support checks and independent reconstruction protect the same scientific contract.
 
 
@@ -2314,6 +2316,8 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 ---
 
 ## Human Decisions Log
+
+- 2026-09-29: Human explicitly authorizes preserving original records and rejudging only the 20 endpoint-unreadable Mistral reviews in Track 10M, using the discussed compact schema-recovery mode. Recovery artifacts must remain separate from the original reviews.
 
 - 2026-09-27: Human explicitly authorizes switching the Qwen3 natural SER construction attempt to GSM8K (Track 10O), limited to construction feasibility; retain inherited settings and leave test evaluation closed.
 
@@ -7074,3 +7078,13 @@ TimeoutError: bounded GPU resource wait exhausted. Evidence: outputs/selective_d
 ### EXECUTE — Track 10M runtime stop (2026-09-29)
 
 The approved fixed pipeline stopped at M5_review: RuntimeError: prepare_tiebreak failed with exit 1. Operational evidence: outputs/selective_disengagement_cycle10m_supervision/runtime/pipeline_status.json. Completed artifacts are preserved; no parameter, label or cohort is changed by this stop.
+
+### EXECUTE — Track 10M bounded 20-record schema recovery authorization (2026-09-29)
+
+**Human revision / local status:** The human explicitly instructs: "保留原始记录，只对这 20 条无法读取评分的记录补评". This authorizes this isolated recovery in EXECUTE. The global Cycle 19 WAITING_HUMAN / PLAN state remains unchanged. Scope is exactly the 20 original Mistral records rejected by the inherited A-hard endpoint reader, not all 67 full-schema failures and not a new scientific comparison.
+
+**Grounding and pre-state:** The approved Track 10M PLAN and Cycle 7 Experiment 7.7 define the unchanged endpoint and compact schema-recovery precedent. Parent commit is 3450904. Frozen selection has 8/12 rows in shards 0/1: 15 raw JSON parse failures and 5 incomplete/invalid endpoint records. The other 47 schema-invalid rows already have valid endpoint fields and are retained as originally permitted. Source/config seals pass; all original A/B review files, manifests and inputs are authenticated. Selection artifact: outputs/selective_disengagement_cycle10m_supervision/audits/recovery_20260929/selection.jsonl (20 lines); preparation manifest SHA256 37f8ca8e2fd1f9b23b218e87e018815084b0bc252a48b45c6ddbdafdc1526837. No recovery model call has yet occurred.
+
+**Bounded recovery contract and prediction before inference:** Use the unchanged pinned Mistral-7B-Instruct-v0.3, unchanged blinded inputs, BF16/greedy generation, max_new_tokens=220 and retries=2, on one idle GPU with a 30-minute process timeout. Enable the existing schema-repair mode, requiring a reason of at most 20 words and no echoed invalid output. Maximum 60 generation attempts / 13,200 new tokens. Operational prediction: 20/20 complete valid judgments; no prediction or selection of favorable semantic labels. If validation still fails, preserve the failure and stop this bounded attempt rather than impute fields. Every original record remains unchanged; recovery output and derived review views are separate files under outputs/selective_disengagement_cycle10m_supervision/audits/recovery_20260929/. This scoped recovery does not itself execute third-pass adjudication or final comparison.
+
+**Verification:** Existing judge contract passes 20 checks. Prepared selection uses the exact inherited review_signature, independently of arm or score. Verify/guard command: `.venv/bin/python scripts/recover_cycle10m_review.py verify`; requires exact 20-ID coverage, full valid replacement judgments, original hash preservation, 21,288 valid effective endpoints, and identical content for the other 21,268 original judgments. No frozen source or config is modified. Local static review found no change to the scoring rubric, decoder, or endpoint reader; a dedicated external code-review tool is unavailable.
