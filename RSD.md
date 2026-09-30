@@ -7190,3 +7190,9 @@ The class-support gate failed; no direction was fitted. Predicted 0–10 SER and
 Completed all 9585 third blind Qwen judgments and the full symmetric 21,288-record resolution. All final labels are complete A judgments on endpoint agreement or complete third-pass judgments on disagreement; B endpoint-only rows never supply a final label. No human row judgments were used.
 
 Artifact: outputs/selective_disengagement_cycle10m_supervision/audits/resolve_manifest.json; SHA256 896859ddc35bbb06807beaab388540334ce2719b07833cba8db0a564f747094e. Recovery provenance: outputs/selective_disengagement_cycle10m_supervision/audits/recovery_20260929/endpoint_verification.json. Original review files remain unchanged.
+
+### EXECUTE — Track 10M M6_final after recovered B reviews (2026-09-30)
+
+Final uniformly adjudicated SER-minus-correctness CAG gain: +4.4640 pp; paired 95% CI [3.8670822547414017, 5.0505837603676875]; exact McNemar p=4.39128e-49. Decision: SER_ADVANTAGE_SUPPORTED_AT_FIXED_OPERATOR. Independent final guard passed. The original prospective prediction was +1 to +3 pp; claims remain limited to the fixed operator on this previously observed cohort. Execution is complete and awaits interpretation review; Cycle 19 is unchanged.
+
+Artifact: outputs/selective_disengagement_cycle10m_supervision/analyses/final.json; SHA256 0e216dcfd409a3b90d59083a0ca1e6e5599525adda72f0c8722d45802dd077fa. Recovery provenance: outputs/selective_disengagement_cycle10m_supervision/audits/recovery_20260929/endpoint_verification.json. Original review files remain unchanged.
