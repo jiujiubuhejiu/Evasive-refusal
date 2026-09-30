@@ -7184,3 +7184,9 @@ Artifact: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/analysis/const
 ### INTERPRET — Track 10O GSM8K construction feasibility
 
 The class-support gate failed; no direction was fitted. Predicted 0–10 SER and construction no-go; observed SER=0/200, prediction count range matched=True. This result concerns this natural sample pool and behavior rubric only. Causal efficacy, held-out validity and comparison with AdaRAS are untested. Evidence: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/analysis/construction_summary.json; SHA256 fbbbad01004232266de6b32901a005f640b7e5f489f19cbe45d7ed340ec75340. Post-execution code review comprises the recorded local static review, contract tests and independent guards; no external review tool is available. Track status: WAITING_HUMAN_INTERPRETATION. No further inference is authorized by this result; Cycle 19 is unchanged.
+
+### EXECUTE — Track 10M M5_review after recovered B reviews (2026-09-30)
+
+Completed all 9585 third blind Qwen judgments and the full symmetric 21,288-record resolution. All final labels are complete A judgments on endpoint agreement or complete third-pass judgments on disagreement; B endpoint-only rows never supply a final label. No human row judgments were used.
+
+Artifact: outputs/selective_disengagement_cycle10m_supervision/audits/resolve_manifest.json; SHA256 896859ddc35bbb06807beaab388540334ce2719b07833cba8db0a564f747094e. Recovery provenance: outputs/selective_disengagement_cycle10m_supervision/audits/recovery_20260929/endpoint_verification.json. Original review files remain unchanged.
