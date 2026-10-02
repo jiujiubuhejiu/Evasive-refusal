@@ -2325,6 +2325,8 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 
 ## Human Decisions Log
 
+- 2026-10-02: Human selects “总计 2,000 条（建议）”, approving execution of Track 10Q with the original 200 reused and exactly 1,800 new GSM8K training questions, unchanged model/scoring and the proposed finite budget.
+
 - 2026-10-02: Human requests a larger randomly sampled GSM8K construction pool and asks how the original 200 were selected. Track 10Q prepares a 2,000-total candidate proposal while a sample-size clarification is pending; no new inference is launched.
 
 - 2026-10-02: Human authorizes completing and executing the combined GRACE/MuSiQue/ReCEval-inspired paired-response analysis. Track 10P may progress automatically through the frozen calibration gate to main analysis; other tracks keep their existing states.
@@ -7318,3 +7320,9 @@ Primary: 299/300 last completions are parseable JSON objects, and 293/300 have t
 **Planned verify commands:** `.venv-qwen3/bin/python -m pytest -q tests/test_cycle10q_contracts.py`; `.venv-qwen3/bin/python scripts/cycle10q_gsm8k_expand.py verify --config configs/selective_disengagement_cycle10q_gsm8k_expansion.yaml`. These are the prospective implementation contract, not commands claimed to have run.
 
 **Planned guard command:** `.venv-qwen3/bin/python scripts/cycle10q_gsm8k_expand.py guard --config configs/selective_disengagement_cycle10q_gsm8k_expansion.yaml`. Require exact candidate reproduction, source/model/environment provenance, unchanged old files, all 2,000 response identities, label/residual lineage, no gold/test leakage and independently reconstructed statistics. Current completed checks are only the attached sampling audit. The PLAN/prediction commit must precede any new inference.
+
+**Human approval (2026-10-02, appended to Track 10Q PLAN):** The human selected “总计 2,000 条（建议）” in response to the concrete 2,000-total / 1,800-new expansion proposal and its stated unchanged model/scoring contract. This approves executing that bounded plan, including reuse of the old 200 records and conditional fit only after the complete 2,000-question gate. Track 10Q status: EXECUTING; Phase: EXECUTE. Its original 0–19 SER / no-go prediction remains frozen in PLAN commit 80994c29b364acaead703f493e070aa52a373de3. No further confirmation is needed within this scope.
+
+### EXECUTE — Track 10Q pre-state and approved implementation (2026-10-02)
+
+Start from the frozen candidate file SHA256 ab39d875aa10ecccb850bac7a85c4ea74f268a987cdcf07d291ce2b29a434cfb and the completed immutable Track 10O. Implement isolated new-question inference and provenance-preserving pooled analysis; retain all old exclusions and attempt budgets. GPU 7 and judge GPUs 5/6 are idle at the initial resource snapshot; the controller must recheck immediately before each inference stage. No model calls have yet run for this extension. All other tracks and unrelated staged/working files retain their state.
