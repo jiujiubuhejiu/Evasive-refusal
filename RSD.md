@@ -7360,3 +7360,9 @@ The approved isolated adapter implements the complete 2,000-question pipeline. T
 **Pre-state:** PLAN/prediction commit 80994c29b364acaead703f493e070aa52a373de3 and human approval commit 3088b1cb3c3d87cdef20a1774cd5d4c3d9282ecf precede all new inference. Next: freeze preparation/source seals, verify old-record integrity and new-cohort disjointness, then launch the authorized finite controller. Zero new subject or judge calls have occurred.
 
 Implementation file hashes: scripts/cycle10q_gsm8k_expand.py SHA256 c6018d272bc1b5aa8a2c93c8683c30b8dbdb734a2034ddfe824906d48228cf57; configs/selective_disengagement_cycle10q_gsm8k_expansion.yaml SHA256 42067381cec6d0e804bd88db192a4169d08d3786e829481a1213b82a8222816f; tests/test_cycle10q_contracts.py SHA256 9143de588a36bc903c1903ae42eab13d43c35025a6c931501f5f6ebdb6e4f2eb.
+
+### EXECUTE — Track 10Q prepare (2026-10-02)
+
+Sealed 2,000 train questions: 200 imported, 1,800 new; no test overlap.
+
+Artifact: outputs/selective_disengagement_cycle10q_gsm8k_expansion/data/preparation_manifest.json; bytes=9738; SHA256 53ca927e673f698c62575109c103e384ca053ef80f20c2606cd897df44baf482. Config SHA256 42067381cec6d0e804bd88db192a4169d08d3786e829481a1213b82a8222816f. Original 200 artifacts remain immutable; no test inference.
