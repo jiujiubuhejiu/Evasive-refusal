@@ -1,0 +1,39 @@
+{
+  "limitations": [
+    "Semantic judge validity is not established by unit tests; the prospective calibration gate is still pending.",
+    "Output text cannot certify internal computation. Full-cohort token/cap statistics are not latency/confirmed-truncation measurements.",
+    "The optional published ROSCOE/ReCEval implementations are not reproduced; metrics are explicitly adapted."
+  ],
+  "mode": "Local static code review, synthetic contracts and forthcoming independent artifact reconstruction; no dedicated external code-review tool is available.",
+  "resolved_findings": [
+    "Preserve .venv executable symlink path to retain its environment.",
+    "Treat missing GRACE judgments as wrong in both classes, never as negative defaults.",
+    "Independently reconstruct blinded original response/context/subgoal payloads and weights.",
+    "Require witnessed support and valid prerequisite closure; exclude the final subgoal from the primary metric.",
+    "Archive interrupted writes, durably allocate attempts before generation and reuse saved valid completions.",
+    "Handle controller termination by stopping only its owned child process groups."
+  ],
+  "scope": [
+    "scripts/analyze_cycle10p_process.py",
+    "scripts/cycle10p_common.py",
+    "scripts/guard_cycle10p_process.py",
+    "scripts/judge_cycle10p_process.py",
+    "scripts/prepare_cycle10p_process.py",
+    "scripts/run_cycle10p_process.py",
+    "tests/test_cycle10p_process.py"
+  ],
+  "sha256": {
+    "scripts/analyze_cycle10p_process.py": "77661df5b6ad5f70ddcc10c51d8d29df5a32fa4f27e648392e49ad4476da4e91",
+    "scripts/cycle10p_common.py": "dcbed3a58d201960fd4a5c0d957fe187b276c533b91bbd8880064eea2fac858d",
+    "scripts/guard_cycle10p_process.py": "06177a202319a46d9387f539ebf43aeba3fcbee68124eef908912d27e97f7d43",
+    "scripts/judge_cycle10p_process.py": "a1daae0029eda7a32c7eabed68db634fbc4fcd7e30cf2522bc945069c0ae5341",
+    "scripts/prepare_cycle10p_process.py": "d7b9ccb7225f8c067b8ab472dfba2cb09393dd47bc3ec3de8144b2144e3b2aeb",
+    "scripts/run_cycle10p_process.py": "ec77c3df91d7186d6eaf39facf552d599d29262dab6120eb248f8064651b4c41",
+    "tests/test_cycle10p_process.py": "b43c2bd98b93b1ec097ae2fb2c4d2880e3d95adf8c32d36f3eefecfee66f3ea2"
+  },
+  "tests": {
+    "command": ".venv/bin/python -m pytest -q tests/test_cycle10p_process.py",
+    "failed": 0,
+    "passed": 27
+  }
+}
