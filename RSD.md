@@ -7250,3 +7250,9 @@ The human-authorized Track 10P enters EXECUTE under PLAN commit e6e540446b5f4424
 Frozen 100 calibration and 400 disjoint main questions, with 420 calibration and 1,200 main packets per judge. All 18,929 original questions retain mechanical summaries. Source/model/code hashes, blinded inputs, literal-name handling and inclusion weights passed the independent preparation guard. No judge inference was required for this stage.
 
 Evidence: outputs/selective_disengagement_cycle10p_process/analyses/guard_prepared.json; bytes=415; SHA256 6164032a4c6d43b50c2c7b5b6eadd3011791a89a01c2b510203851a301b5d7a9. Configuration SHA256 1efea0c4c5db4770d924cf8f64f3454c4b5854b9158ca80b6f0d55dd0067512f. Pipeline evidence: outputs/selective_disengagement_cycle10p_process/runtime/pipeline_status.json. This fixed side track leaves Cycle 19 unchanged.
+
+### EXECUTE — Track 10P P1_calibration (2026-10-02)
+
+Completed bounded external grounding validation, local reliability and invariance checks. Gate=NO_GO; failed checks=['paired_coverage', 'primary_external', 'primary_invariance', 'primary_valid', 'progress_gap', 'secondary_external', 'secondary_invariance', 'secondary_valid', 'supported_agreement', 'supported_kappa']. This evaluates measurement feasibility, not the steering process hypothesis. No threshold or prompt was changed.
+
+Evidence: outputs/selective_disengagement_cycle10p_process/analyses/calibration.json; bytes=2176; SHA256 b286467c5fa6e63670c44a2f5e0285e9ad73aa04451dab1f1eaa69b59279c6c8. Configuration SHA256 1efea0c4c5db4770d924cf8f64f3454c4b5854b9158ca80b6f0d55dd0067512f. Pipeline evidence: outputs/selective_disengagement_cycle10p_process/runtime/pipeline_status.json. This fixed side track leaves Cycle 19 unchanged.
