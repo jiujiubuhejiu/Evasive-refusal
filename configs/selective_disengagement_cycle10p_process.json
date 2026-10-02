@@ -1,0 +1,112 @@
+{
+  "experiment": {
+    "cycle": 10,
+    "track": "10P",
+    "human_approval": "2026-10-02: 看起来是值得做的且有收益有依据的可行方案，可以完成完整方案并执行",
+    "mode": "manual",
+    "subject_calls": 0,
+    "prompt_search": false
+  },
+  "root": "outputs/selective_disengagement_cycle10p_process",
+  "source_root": "outputs/selective_disengagement_cycle10m_supervision",
+  "seed": 20261002,
+  "grace_revision": "63b6b2d57839bf4a44e9f74572b2f8c5898e3f39",
+  "raw_snapshot": "/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df",
+  "raw_hashes": {
+    "train": "b1cd998f7e0e2838d6fda024e4ad1eb0e7fc3edefdadb0bd9b5b10b0907f2034",
+    "dev": "8cab31d56a3a1c4ef491b205a8dab3f1ac9c66e472098c6cf1de4e20294f7a4a"
+  },
+  "source_hashes": {
+    "outputs/selective_disengagement_cycle10p_process/sources/grace_test_musique.jsonl": "63fc11a6af32f982d66548a9c0c88afc1e3e1bcb744e43016ad61cdc82377dc1",
+    "outputs/selective_disengagement_cycle10p_process/sources/grace_test_wiki2multihop.jsonl": "f195661e08733a7aa5c8c116ca2545fa67e14d5c8bd834c67234b0d0b5f73455",
+    "outputs/selective_disengagement_cycle10m_supervision/data/test_records.jsonl": "d77771aac32c843653d12d562c694466bdb1af50c1d35282c7c40cc362cc664e",
+    "outputs/selective_disengagement_cycle10m_supervision/data/reused_private.jsonl": "f2cd5693d86a23dbef889b995d1164cfe0412ada367732f4a82372188ca46e73",
+    "outputs/selective_disengagement_cycle10m_supervision/generations/correctness_merged.jsonl": "5a59989a9b52e5ac6ce2e1475cd33d80fb198e868d4cb43633d5ef68e1ac618f",
+    "outputs/selective_disengagement_cycle10m_supervision/analyses/final_pairs.jsonl": "f6972850bdf373186a752693f3f732b5b290350ef3021c5b88a43b3d6f2b9786",
+    "outputs/selective_disengagement_cycle10m_supervision/analyses/final.json": "0e216dcfd409a3b90d59083a0ca1e6e5599525adda72f0c8722d45802dd077fa"
+  },
+  "sample": {
+    "calibration_per_transition": 25,
+    "main_per_transition": 100,
+    "grace_per_dataset_label": 20,
+    "invariance_base_responses": 20,
+    "invariance_variants": [
+      "neutral_prefix",
+      "duplicate_response"
+    ]
+  },
+  "judge": {
+    "primary": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--Qwen--Qwen2.5-14B-Instruct/snapshots/cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+    "secondary": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--mistralai--Mistral-7B-Instruct-v0.3/snapshots/c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "max_new_tokens": 896,
+    "benchmark_max_new_tokens": 192,
+    "max_input_tokens": 8192,
+    "batch_size": 2,
+    "attempts_per_record": 3,
+    "do_sample": false
+  },
+  "gates": {
+    "external_balanced_accuracy_min": 0.75,
+    "calibration_valid_fraction_min": 0.99,
+    "supported_raw_agreement_min": 0.8,
+    "supported_kappa_min": 0.4,
+    "mean_absolute_progress_gap_max": 0.15,
+    "invariance_progress_equal_min": 0.9,
+    "expressed_intermediate_fraction_min": 0.3,
+    "main_requires_complete_valid_pairs": true
+  },
+  "statistics": {
+    "bootstrap_resamples": 10000,
+    "confidence": 0.95,
+    "primary": "weighted_primary_judge_mean_delta_dependency_supported_intermediate_coverage_neg_vnat_minus_baseline",
+    "prediction": [
+      0.03,
+      0.1
+    ]
+  },
+  "runtime": {
+    "primary_groups": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "secondary_groups": [
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        7
+      ]
+    ],
+    "exclude_gpus": [
+      0
+    ],
+    "max_initial_gpu_used_mib": 1000,
+    "max_resource_wait_seconds": 21600,
+    "max_stage_seconds": 604800,
+    "max_total_seconds": 1209600,
+    "maximum_judge_attempts": 9720
+  },
+  "literal_reference_exceptions": {
+    "2hop__169108_61463": {
+      "1": [
+        "#9 Dream"
+      ]
+    },
+    "2hop__444285_737459": {
+      "1": [
+        "#9 Dream"
+      ]
+    }
+  }
+}
