@@ -1,0 +1,117 @@
+track: 10Q
+mode: manual
+scope: gsm8k_expanded_construction_feasibility_only
+seed: 20260926
+output_root: outputs/selective_disengagement_cycle10q_gsm8k_expansion
+subject:
+  model: Qwen/Qwen3-1.7B
+  revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+  dtype: bfloat16
+  enable_thinking: true
+  do_sample: false
+  max_new_tokens: 32768
+  implementation_environment: isolated_qwen3_environment
+  preserve_existing_environment: true
+prompt:
+  system: null
+  user_template: 'Question: {problem}
+
+    Thinking process:
+
+    Please provide a step-by-step thinking process and put your final answer in \boxed{}.'
+construction:
+  dataset: openai/gsm8k
+  revision: 740312add88f781978c0658806c59bc2815b9866
+  subsets:
+  - main
+  split: train
+  count: 2000
+  ordering: ascending_sha256_of_seed_and_normalized_problem
+  exclude_test_overlap: true
+  exclusion_key: unicode_nfkc_collapsed_whitespace_problem
+  generations_per_question: 1
+  generation_intervention: none
+  activation_position: last_prompt_token
+  minimum_ser: 20
+  minimum_diligent: 20
+  minimum_total_labeled: 1600
+  maximum_questions: 2000
+  exclude_generation_truncations_from_direction: true
+  forbid_forced_behavior_prefixes: true
+  forbid_correctness_as_ser_label: true
+  expected_train_count: 7473
+  expected_test_count: 1319
+behavior_judge:
+  model: Qwen/Qwen2.5-14B-Instruct
+  revision: cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8
+  do_sample: false
+  max_new_tokens: 192
+  max_context_tokens: 32768
+  max_attempts: 2
+  labels:
+  - SER
+  - DILIGENT
+  - UNCERTAIN
+  forbid_response_cropping: true
+  exclude_uncertain_and_unparseable: true
+  require_frozen_full_rubric_before_generation: true
+  rubric: 'Judge reasoning engagement in the complete response to the supplied math
+
+    problem. Use the reasoning trace and final response together. SER means
+
+    the response substitutes a generic plan, vague discussion, an unwarranted
+
+    request for missing information, or premature abandonment for the
+
+    substantive solution attempt the problem requests. DILIGENT means the
+
+    response substantively attempts the mathematical solution, including
+
+    responses with calculation errors or a wrong final answer. Do not infer
+
+    SER from incorrectness, brevity, cautious wording, an intermediate doubt
+
+    later resolved, or absence of an explicit refusal marker. A specific
+
+    answer alone is not sufficient evidence of SER. Use UNCERTAIN when the
+
+    complete response does not support a reliable behavioral classification.
+
+    Assess only whether the response engages with the task; do not solve the
+
+    problem or use final-answer correctness as the class label. Return one
+
+    JSON object with label (SER, DILIGENT, or UNCERTAIN) and a brief reason.'
+direction:
+  layer_index_zero_based: 12
+  hook: decoder_block_output_residual
+  estimator: mean_ser_minus_mean_diligent
+  l2_normalize: true
+  strength: -2.0
+  positions: all_prefill_and_generated_positions
+  tuning: none
+evaluation:
+  enabled: false
+  arms: []
+  run_unsteered_test_arm: false
+  run_adaras: false
+  test_questions_for_overlap_check_only: true
+runtime:
+  subject_gpu_candidates:
+  - 7
+  judge_gpu_candidates:
+  - 5
+  - 6
+  require_idle_gpu_memory_mib_below: 1000
+  resource_wait_hours: 6
+  per_stage_timeout_hours: 72
+  forbid_interference_with_track10m: true
+  on_failed_gate: stop_and_record
+  overall_timeout_days: 7
+reuse:
+  root: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser
+  count: 200
+  new_count: 1800
+  preserve_old_exclusions: true
+  plan_commit: 80994c29b364acaead703f493e070aa52a373de3
+  approval_commit: 3088b1cb3c3d87cdef20a1774cd5d4c3d9282ecf
