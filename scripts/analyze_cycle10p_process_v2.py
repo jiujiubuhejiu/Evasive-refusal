@@ -24,6 +24,13 @@ def load_completed(cfg=contract.CONFIG):
     c, root = contract.configuration(cfg)
     repair = contract.repair_identity(cfg, models=True)
     packets, keys, shards, inventory = artifacts.source_metadata(c)
+    inputs = {(role, shard): Path(c['source_packet_root']) / f'data/calibration_{role}_{shard}.jsonl'
+              for role, shard in shards}
+    return load_prepared(c, root, repair, packets, keys, shards, inventory, inputs)
+
+
+def load_prepared(c, root, repair, packets, keys, shards, inventory, inputs):
+    """Authenticate a prepared cohort; caller owns source/subset authentication."""
     judges, identities, total_attempts = {}, {}, 0
     for role in ('primary', 'secondary'):
         labels = {}
@@ -33,7 +40,7 @@ def load_completed(cfg=contract.CONFIG):
             needed = [path, path.with_suffix('.identity.json'), path.with_suffix('.manifest.json'), path.with_suffix('.attempts.jsonl')]
             missing = [str(p) for p in needed if not p.is_file()]
             v1.require(not missing, 'incomplete v2 calibration; missing artifacts: ' + ', '.join(missing))
-            inp = Path(c['source_packet_root']) / f'data/calibration_{role}_{shard}.jsonl'
+            inp = inputs[role, shard]
             identity = artifacts.read(path.with_suffix('.identity.json'))
             expected = worker_identity(c, repair, inp, 'calibration', role, shard)
             v1.require(identity == expected, 'v2 worker metadata identity mismatch')
@@ -64,7 +71,7 @@ def load_completed(cfg=contract.CONFIG):
         judges[role] = labels
     v1.require(total_attempts <= 2 * len(packets) * c['judge']['attempts_per_record'], 'calibration attempt budget')
     provenance = {'schema_version': contract.VERSION, 'repair_identity_sha256': v1.digest(repair),
-                  'config_sha256': v1.sha(cfg), 'source_seal_sha256': repair['source_seal_sha256'],
+                  'config_sha256': repair['config_sha256'], 'source_seal_sha256': repair['source_seal_sha256'],
                   'worker_identity_sha256': identities, 'allocated_attempts': total_attempts, 'source_metadata': inventory}
     return c, root, packets, keys, judges, provenance
 

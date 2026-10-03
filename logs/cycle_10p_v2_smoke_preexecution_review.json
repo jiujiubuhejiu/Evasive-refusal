@@ -1,0 +1,127 @@
+{
+  "checks": [
+    "production worker and authenticated result reader reused",
+    "source/formal/smoke roots isolated",
+    "selection deterministic and outcome-independent",
+    "subset cannot produce formal calibration pass",
+    "completed-worker restart idempotent in synthetic full integration",
+    "original seal preserved"
+  ],
+  "code_hashes": {
+    "configs/cycle10p_v2_smoke.json": "d8df40f85ccf95e01f47b1e37812224c2d932bac011168e491fcb60cb38139f2",
+    "scripts/analyze_cycle10p_process_v2.py": "2f9907a078f3b05f7f45bd133da8f377f2eb0af8f30ba6e864e328be8fd95b57",
+    "scripts/cycle10p_v2_smoke.py": "ac986e27abf76f72fa0e723410fd3bd3b3a0e3b380a1c5c4457d5a9cf3eaba3a",
+    "scripts/judge_cycle10p_process_v2.py": "4a8df0121e239c42d037a7f824fa2ab15d3e4f5bd8b31c86e9cd32217519f8d0",
+    "tests/test_cycle10p_v2_smoke.py": "f4d4f0c85cf8be348a9b611081bb40a9b5cf6a516167f0c1045bcde3fe57fc4a"
+  },
+  "deselection_reason": "Unicode stress paths unchanged and passed in prior 125-case review; constrained decoding implementation not modified by smoke harness",
+  "limitations": [
+    "real model loading/generation not yet tested",
+    "local review only; no external review tool or independent agent"
+  ],
+  "preflight": {
+    "identity_sha256": "103a7dd0b4c6b068dfed7b8f15362a3b693c3cfa3f1dd43b521dadaaeee6c2b8",
+    "inventory": {
+      "kinds": {
+        "benchmark": 4,
+        "duplicate_response": 1,
+        "neutral_prefix": 1,
+        "original": 6
+      },
+      "packets": 12,
+      "questions": 2,
+      "scope": "cycle10p-process-v2-smoke",
+      "selection_sha256": "2767a247e2a2de938b6e6bde31d44e9ee8fa7212ebd1e3a75e19aab4c2954892",
+      "source_inventory": {
+        "calibration_weights": "explicit null, preserved",
+        "kinds": {
+          "benchmark": 80,
+          "duplicate_response": 20,
+          "neutral_prefix": 20,
+          "original": 300
+        },
+        "metadata_hashes": {
+          "calibration_packets.jsonl": "4c64226ccf129fc11bbb6f05d84fe2b5ab2b0f93bc01968cab4258d38d035fe5",
+          "private_key.jsonl": "6cc1f546e27f7bc825d806f1cc3467fb4f03f681015a2abdf1333201f36e87fe",
+          "sampling_manifest.json": "8f67ffa9796c463c22ab57223150dbff78e5eada87353f43ad34ddf1972a52a2"
+        },
+        "packets": 420,
+        "questions": 100,
+        "shard_counts": {
+          "primary_0": 210,
+          "primary_1": 210,
+          "secondary_0": 140,
+          "secondary_1": 140,
+          "secondary_2": 140
+        },
+        "unicode_packets": 360
+      }
+    },
+    "max_prompt_tokens": {
+      "primary": 2376,
+      "secondary": 2740
+    },
+    "maximum_attempts": 72,
+    "records_per_judge": 12,
+    "scope": "cycle10p-process-v2-smoke",
+    "status": "PREPARED"
+  },
+  "pretrained_forward_calls": 0,
+  "scope": "pre-inference local code review and regression verification",
+  "selection": {
+    "keys_sha256": "c4ba416a5d8ba33102e929ab8e5e6298a23217ef16fd5a5142dea3a8622169d4",
+    "kinds": {
+      "benchmark": 4,
+      "duplicate_response": 1,
+      "neutral_prefix": 1,
+      "original": 6
+    },
+    "packet_sha256": {
+      "058a093c3594aab5bf6f8972": "604410e61b2b76f02d1b78f9e3585aa07dae01f5f1f2f4ea0a92bab2a27514c5",
+      "07ab6220e8639b9fa656df07": "2d1dec705323fd2aece2b21a379456be0b1572f1ea55a74a094926694fccc6b4",
+      "13fd3bd5f3a789e1c6c32b1f": "6405312f0259117dfca45e7fdbd767af07b9396376c3fb86b4591218b2806af9",
+      "1500dea28b1d68b72ac6b35c": "5b671f0081cda73f4a81e97a29ed949de63558b88a542c42e74e2e49f295d258",
+      "1fde9b9386d9bdadc28dd6d1": "c8dbc53ec6493b60e9d246471fc6320f0a97518c262d12c51e3a791bd19136ee",
+      "22c91f33d3f80664baca5341": "fe1a708446f6e6ac16cffe17c59cde474512375f5a0af407a2576897f168caec",
+      "30dfd257d55cda7df2e1ce5a": "4b863917e5aa7ab5e7e440f035f87547f69bc2dc778acda6d50df0f0c5308333",
+      "b1d29f9439e70efbee33c067": "b61e1661e021f63fc44571cee494feeed4a355ad8d7451970ccecbfac7dd8f84",
+      "b3abec5b80407b5bf38b2c49": "be18f3be3a336eec68ef07ececa12d96bb7349ebbb587b351fd632852b610235",
+      "e4664165aeccbdcb6e6c4306": "6786e4cdee311255ca389cfe69c31a9d488cf3d088118294871e3809cdee7347",
+      "e7d701374ebce1ace6952a89": "d5f144ba61fa787e8a66a747490988890c1b702009eb11073b0ce8ee12b81f19",
+      "f892270643b11b59dfbb692c": "926b2bc2338a5b26d0052def0d0f6c80d195c929e09cdd162f99c03afe1b0440"
+    },
+    "qids": [
+      "2hop__131644_432112",
+      "4hop3__10725_484788_15766_63115"
+    ],
+    "scope": "cycle10p-process-v2-smoke",
+    "selection_rule": "two_qids_four_benchmarks_two_variants_v1",
+    "source_inventory": {
+      "calibration_weights": "explicit null, preserved",
+      "kinds": {
+        "benchmark": 80,
+        "duplicate_response": 20,
+        "neutral_prefix": 20,
+        "original": 300
+      },
+      "metadata_hashes": {
+        "calibration_packets.jsonl": "4c64226ccf129fc11bbb6f05d84fe2b5ab2b0f93bc01968cab4258d38d035fe5",
+        "private_key.jsonl": "6cc1f546e27f7bc825d806f1cc3467fb4f03f681015a2abdf1333201f36e87fe",
+        "sampling_manifest.json": "8f67ffa9796c463c22ab57223150dbff78e5eada87353f43ad34ddf1972a52a2"
+      },
+      "packets": 420,
+      "questions": 100,
+      "shard_counts": {
+        "primary_0": 210,
+        "primary_1": 210,
+        "secondary_0": 140,
+        "secondary_1": 140,
+        "secondary_2": 140
+      },
+      "unicode_packets": 360
+    }
+  },
+  "status": "PASS",
+  "tests_deselected": 2,
+  "tests_passed": 130
+}

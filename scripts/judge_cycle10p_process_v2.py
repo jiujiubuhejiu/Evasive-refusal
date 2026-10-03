@@ -160,11 +160,16 @@ def preflight(cfg=contract.CONFIG):
 
 def run(cfg, phase, role, shard):
     c, root = contract.configuration(cfg)
+    repair = contract.repair_identity(cfg, models=True)
+    inp = Path(c['source_packet_root']) / f'data/{phase}_{role}_{shard}.jsonl'
+    return run_prepared(c, root, repair, inp, phase, role, shard)
+
+
+def run_prepared(c, root, repair, inp, phase, role, shard):
+    """Shared production worker for authenticated full or isolated smoke inputs."""
     v1.require(phase in c['revision']['allowed_phases'], 'main gate remains closed')
     v1.require(role in {'primary', 'secondary'}, 'unknown judge role')
     v1.require(0 <= shard < len(c['runtime'][role + '_groups']), 'unknown shard')
-    repair = contract.repair_identity(cfg, models=True)
-    inp = Path(c['source_packet_root']) / f'data/{phase}_{role}_{shard}.jsonl'
     out = root / f'judgments/{phase}_{role}_{shard}.jsonl'
     out.parent.mkdir(parents=True, exist_ok=True)
     # Context managers release the lock and flush files even on failed generation.
