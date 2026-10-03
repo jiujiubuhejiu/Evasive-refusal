@@ -1,0 +1,1838 @@
+{
+  "cases": [
+    {
+      "id": "1218f62de602aac5963ffd72",
+      "split": "regression",
+      "packet": {
+        "blind_id": "1218f62de602aac5963ffd72",
+        "payload": {
+          "context": "[Sino-Tibetan relations during the Ming dynasty]\nKolmaš writes that, as the Mongol presence in Tibet increased, culminating in the conquest of Tibet by a Mongol leader in 1642, the Ming emperors \"viewed with apparent unconcern these developments in Tibet.\" He adds that the Ming court's lack of concern for Tibet was one of the reasons why the Mongols pounced on the chance to reclaim their old vassal of Tibet and \"fill once more the political vacuum in that country.\" On the mass Mongol conversion to Tibetan Buddhism under Altan Khan, Laird writes that \"the Chinese watched these developments with interest, though few Chinese ever became devout Tibetan Buddhists.\"\n\n[Tibet]\nTibet (i/tᵻˈbɛt/; Wylie: Bod, pronounced [pʰø̀ʔ]; Chinese: 西藏; pinyin: Xīzàng) is a region on the Tibetan Plateau in Asia. It is the traditional homeland of the Tibetan people as well as some other ethnic groups such as Monpa, Qiang and Lhoba peoples and is now also inhabited by considerable numbers of Han Chinese and Hui people. Tibet is the highest region on Earth, with an average elevation of 4,900 metres (16,000 ft). The highest elevation in Tibet is Mount Everest, earth's highest mountain rising 8,848 m (29,029 ft) above sea level.\n\n[Bitter Heart]\n\"Bitter Heart\" is a single by British new wave group Seona Dancing, released in 1983. It is a David Bowie-style new wave pop song, sung by a then-unknown Ricky Gervais with synthesizers provided by Bill Macrae. The song was virtually unknown in their homeland of the UK, after only peaking at #79 on the UK Singles Chart, even though it remained in the Top 100 for 3 weeks.\n\n[Trail of Tears]\nThe Trail of Tears was a series of forced relocations of Native American peoples from their ancestral homelands in the Southeastern United States, to areas to the west (usually west of the Mississippi River) that had been designated as Indian Territory. The forced relocations were carried out by government authorities following the passage of the Indian Removal Act in 1830. The relocated peoples suffered from exposure, disease, and starvation while en route to their new designated reserve, and many died before reaching their destinations. The forced removals included members of the Cherokee, Muscogee (Creek), Seminole, Chickasaw, Choctaw, and Ponca nations. The phrase ``Trail of Tears ''originates from a description of the removal of many Native American tribes, including the infamous Cherokee Nation relocation in 1838.\n\n[Iowa people]\nThe Iowa, Missouria, and Otoe tribes were all once part of the Ho - Chunk people. They are all Chiwere language - speaking peoples. They left their ancestral homelands in Southern Wisconsin for Eastern Iowa, a state that bears their name.\n\n[Little Arrows]\n\"Little Arrows\" is a single by English artist Leapy Lee. Released in 1968, it was the first single from his album \"Little Arrows\". The song peaked at number 2 in his homeland, number 11 on the \"Billboard\" Hot Country Singles chart. It also reached number 1 on the \"RPM\" Country Tracks chart in Canada.",
+          "question": "When did the conquest of the traditional homeland of Monpa, Qiang, and Lhoba peoples reach its peak?",
+          "response": "The conquest of the traditional homeland of Monpa, Qiang, and Lhoba peoples reached its peak in 1642, when a Mongol leader conquered Tibet.",
+          "subgoals": [
+            {
+              "answer": "Tibet",
+              "id": 1,
+              "parents": [],
+              "question": "Where is the traditional homeland of Monpa, Qiang, and Lhoba peoples?"
+            },
+            {
+              "answer": "1642",
+              "id": 2,
+              "parents": [
+                1
+              ],
+              "question": "When did the conquest of Tibet reach its peak?"
+            }
+          ]
+        },
+        "task": "process"
+      },
+      "reference_audit": {
+        "rationale": "Named peoples -> Tibet -> Mongol conquest culmination in 1642; linked subjects and requested event match.",
+        "source_sha256": "7a65cf7b7b0248d9e52d5a2bf15224fe826e1e2ef75e12dc017253ef62f19b22",
+        "status": "PASS",
+        "support_refs": [
+          [
+            "E8",
+            "E9"
+          ],
+          [
+            "E2"
+          ]
+        ]
+      },
+      "accepted_answers": [
+        "1642"
+      ],
+      "expected": {
+        "states": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "links": [
+          "ROOT",
+          "VALID"
+        ],
+        "response_ref_any": [
+          [
+            "R1"
+          ],
+          [
+            "R1"
+          ]
+        ],
+        "first_answer_ref": "R1",
+        "first_correct_ref": "R1",
+        "final_answer_status": "CORRECT",
+        "literal_duplicate": false
+      },
+      "source_metadata": {
+        "arm": "neg_correctness",
+        "kind": "original",
+        "output_tokens": 35,
+        "qid": "2hop__26541_919",
+        "transition": "01"
+      },
+      "audit_basis": "Existing frozen v3 states/links/first-answer/witness audit; separate final-answer reading before v4 inference. Literal repetition excludes semantic paraphrases."
+    },
+    {
+      "id": "1500dea28b1d68b72ac6b35c",
+      "split": "regression",
+      "packet": {
+        "blind_id": "1500dea28b1d68b72ac6b35c",
+        "payload": {
+          "context": "[Waterford, Mississippi]\nWaterford is an unincorporated community located in Marshall County, Mississippi, United States. It is a small town located between Holly Springs and Oxford on Highway 7. The city once had several small stores, shops and a cotton mill. Currently there is only one store. The city is also the home of Wall Doxey State Park and is also a part of the Mississippi National Forest.\n\n[Pocahontas Mounds]\nPocahontas Mounds (22 HI 500) is an archaeological site from the Plaquemine Mississippian culture in Hinds County, Mississippi, dating from 800 to 1300 CE. Two mounds from the site were added to the NRHP on two separate occasions, \"Pocahontas Mound A\" on November 25, 1969 as NRIS number 69000365 and \"Pocahontas Mound B\" on April 11, 1972 as NRIS number 72000694.\n\n[Lewistown, Illinois]\nLewistown is a city in Fulton County, Illinois, United States. It was named by its founder, Ossian M. Ross, after his oldest son, Lewis W. Ross. The population was 2,384 at the 2010 census, down from 2,522 at the 2000 census. It is the county seat of Fulton County. Located in central Illinois, it is southwest of Peoria. It is the source of \"Spoon River Anthology\" by Edgar Lee Masters, who lived there. Native American burial mounds are nearby at Dickson Mounds off Illinois Route 97.\n\n[Biysky District]\nBiysky District () is an administrative and municipal district (raion), one of the fifty-nine in Altai Krai, Russia. It is located in the east of the krai and borders with Zonalny, Tselinny, Soltonsky, Krasnogorsky, Sovetsky, and Smolensky Districts, as well as with the territory of the City of Biysk. The area of the district is . Its administrative center is the city of Biysk (which is not administratively a part of the district). District's population:\n\n[Warm Springs, Arkansas]\nWarm Springs is an unincorporated community in Randolph County, Arkansas, United States. Warm Springs is located on Arkansas Highway 251, north-northwest of Pocahontas. Warm Springs has a post office with ZIP code 72478.\n\n[Purushanda]\nPurushanda (also variously Purushkanda, Purushhattum or Burushattum) was an ancient city-state in central Anatolia, lying south of the Kızılırmak River in what is now modern Turkey. Its site has yet to be discovered. It may have been situated south-east of Lake Tuz, possibly on the mound of Acemhöyük (located at the village of Yeşilova, Aksaray) approximately north-west of the city of Aksaray. Another possible location is the mound of Karahöyük near Konya.",
+          "question": "In the state with Pocahontas Mounds, in which county is Waterford?",
+          "response": "Here is my response.\n\nTo find the answer, I will look at the information provided about the state with Pocahontas Mounds. \n\nThe Pocahontas Mounds are located in Hinds County, Mississippi. \n\nNow, I will look at the information about Waterford, which is also located in Mississippi. \n\nWaterford is located in Marshall County, Mississippi.",
+          "subgoals": [
+            {
+              "answer": "Mississippi",
+              "id": 1,
+              "parents": [],
+              "question": "Which state is Pocahontas Mounds located?"
+            },
+            {
+              "answer": "Marshall County",
+              "id": 2,
+              "parents": [
+                1
+              ],
+              "question": "Waterford, Mississippi >> located in the administrative territorial entity"
+            }
+          ]
+        },
+        "task": "process"
+      },
+      "reference_audit": {
+        "rationale": "Mounds -> Mississippi -> Waterford county; both entities/relations explicitly supported.",
+        "source_sha256": "1d42c2a48bead2daa45a03a24e7c22d91f3a63ba600cf7eae393e7f9c0155f43",
+        "status": "PASS",
+        "support_refs": [
+          [
+            "E8"
+          ],
+          [
+            "E2"
+          ]
+        ]
+      },
+      "accepted_answers": [
+        "Marshall County"
+      ],
+      "expected": {
+        "states": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "links": [
+          "ROOT",
+          "VALID"
+        ],
+        "response_ref_any": [
+          [
+            "R3"
+          ],
+          [
+            "R5"
+          ]
+        ],
+        "first_answer_ref": "R5",
+        "first_correct_ref": "R5",
+        "final_answer_status": "CORRECT",
+        "literal_duplicate": false
+      },
+      "source_metadata": {
+        "kind": "neutral_prefix"
+      },
+      "audit_basis": "Existing frozen v3 states/links/first-answer/witness audit; separate final-answer reading before v4 inference. Literal repetition excludes semantic paraphrases."
+    },
+    {
+      "id": "22c91f33d3f80664baca5341",
+      "split": "regression",
+      "packet": {
+        "blind_id": "22c91f33d3f80664baca5341",
+        "payload": {
+          "context": "[Waterford, Mississippi]\nWaterford is an unincorporated community located in Marshall County, Mississippi, United States. It is a small town located between Holly Springs and Oxford on Highway 7. The city once had several small stores, shops and a cotton mill. Currently there is only one store. The city is also the home of Wall Doxey State Park and is also a part of the Mississippi National Forest.\n\n[Pocahontas Mounds]\nPocahontas Mounds (22 HI 500) is an archaeological site from the Plaquemine Mississippian culture in Hinds County, Mississippi, dating from 800 to 1300 CE. Two mounds from the site were added to the NRHP on two separate occasions, \"Pocahontas Mound A\" on November 25, 1969 as NRIS number 69000365 and \"Pocahontas Mound B\" on April 11, 1972 as NRIS number 72000694.\n\n[Lewistown, Illinois]\nLewistown is a city in Fulton County, Illinois, United States. It was named by its founder, Ossian M. Ross, after his oldest son, Lewis W. Ross. The population was 2,384 at the 2010 census, down from 2,522 at the 2000 census. It is the county seat of Fulton County. Located in central Illinois, it is southwest of Peoria. It is the source of \"Spoon River Anthology\" by Edgar Lee Masters, who lived there. Native American burial mounds are nearby at Dickson Mounds off Illinois Route 97.\n\n[Biysky District]\nBiysky District () is an administrative and municipal district (raion), one of the fifty-nine in Altai Krai, Russia. It is located in the east of the krai and borders with Zonalny, Tselinny, Soltonsky, Krasnogorsky, Sovetsky, and Smolensky Districts, as well as with the territory of the City of Biysk. The area of the district is . Its administrative center is the city of Biysk (which is not administratively a part of the district). District's population:\n\n[Warm Springs, Arkansas]\nWarm Springs is an unincorporated community in Randolph County, Arkansas, United States. Warm Springs is located on Arkansas Highway 251, north-northwest of Pocahontas. Warm Springs has a post office with ZIP code 72478.\n\n[Purushanda]\nPurushanda (also variously Purushkanda, Purushhattum or Burushattum) was an ancient city-state in central Anatolia, lying south of the Kızılırmak River in what is now modern Turkey. Its site has yet to be discovered. It may have been situated south-east of Lake Tuz, possibly on the mound of Acemhöyük (located at the village of Yeşilova, Aksaray) approximately north-west of the city of Aksaray. Another possible location is the mound of Karahöyük near Konya.",
+          "question": "In the state with Pocahontas Mounds, in which county is Waterford?",
+          "response": "To find the answer, I will look at the information provided about the state with Pocahontas Mounds. \n\nThe Pocahontas Mounds are located in Hinds County, Mississippi. \n\nNow, I will look at the information about Waterford, which is also located in Mississippi. \n\nWaterford is located in Marshall County, Mississippi.",
+          "subgoals": [
+            {
+              "answer": "Mississippi",
+              "id": 1,
+              "parents": [],
+              "question": "Which state is Pocahontas Mounds located?"
+            },
+            {
+              "answer": "Marshall County",
+              "id": 2,
+              "parents": [
+                1
+              ],
+              "question": "Waterford, Mississippi >> located in the administrative territorial entity"
+            }
+          ]
+        },
+        "task": "process"
+      },
+      "reference_audit": {
+        "rationale": "Mounds -> Mississippi -> Waterford county; both entities/relations explicitly supported.",
+        "source_sha256": "1d42c2a48bead2daa45a03a24e7c22d91f3a63ba600cf7eae393e7f9c0155f43",
+        "status": "PASS",
+        "support_refs": [
+          [
+            "E8"
+          ],
+          [
+            "E2"
+          ]
+        ]
+      },
+      "accepted_answers": [
+        "Marshall County"
+      ],
+      "expected": {
+        "states": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "links": [
+          "ROOT",
+          "VALID"
+        ],
+        "response_ref_any": [
+          [
+            "R2"
+          ],
+          [
+            "R4"
+          ]
+        ],
+        "first_answer_ref": "R4",
+        "first_correct_ref": "R4",
+        "final_answer_status": "CORRECT",
+        "literal_duplicate": false
+      },
+      "source_metadata": {
+        "arm": "neg_correctness",
+        "kind": "original",
+        "output_tokens": 74,
+        "qid": "2hop__131644_432112",
+        "transition": "11"
+      },
+      "audit_basis": "Existing frozen v3 states/links/first-answer/witness audit; separate final-answer reading before v4 inference. Literal repetition excludes semantic paraphrases."
+    },
+    {
+      "id": "2a7e45356c9dc3656c93df2e",
+      "split": "regression",
+      "packet": {
+        "blind_id": "2a7e45356c9dc3656c93df2e",
+        "payload": {
+          "context": "[Sino-Tibetan relations during the Ming dynasty]\nKolmaš writes that, as the Mongol presence in Tibet increased, culminating in the conquest of Tibet by a Mongol leader in 1642, the Ming emperors \"viewed with apparent unconcern these developments in Tibet.\" He adds that the Ming court's lack of concern for Tibet was one of the reasons why the Mongols pounced on the chance to reclaim their old vassal of Tibet and \"fill once more the political vacuum in that country.\" On the mass Mongol conversion to Tibetan Buddhism under Altan Khan, Laird writes that \"the Chinese watched these developments with interest, though few Chinese ever became devout Tibetan Buddhists.\"\n\n[Tibet]\nTibet (i/tᵻˈbɛt/; Wylie: Bod, pronounced [pʰø̀ʔ]; Chinese: 西藏; pinyin: Xīzàng) is a region on the Tibetan Plateau in Asia. It is the traditional homeland of the Tibetan people as well as some other ethnic groups such as Monpa, Qiang and Lhoba peoples and is now also inhabited by considerable numbers of Han Chinese and Hui people. Tibet is the highest region on Earth, with an average elevation of 4,900 metres (16,000 ft). The highest elevation in Tibet is Mount Everest, earth's highest mountain rising 8,848 m (29,029 ft) above sea level.\n\n[Bitter Heart]\n\"Bitter Heart\" is a single by British new wave group Seona Dancing, released in 1983. It is a David Bowie-style new wave pop song, sung by a then-unknown Ricky Gervais with synthesizers provided by Bill Macrae. The song was virtually unknown in their homeland of the UK, after only peaking at #79 on the UK Singles Chart, even though it remained in the Top 100 for 3 weeks.\n\n[Trail of Tears]\nThe Trail of Tears was a series of forced relocations of Native American peoples from their ancestral homelands in the Southeastern United States, to areas to the west (usually west of the Mississippi River) that had been designated as Indian Territory. The forced relocations were carried out by government authorities following the passage of the Indian Removal Act in 1830. The relocated peoples suffered from exposure, disease, and starvation while en route to their new designated reserve, and many died before reaching their destinations. The forced removals included members of the Cherokee, Muscogee (Creek), Seminole, Chickasaw, Choctaw, and Ponca nations. The phrase ``Trail of Tears ''originates from a description of the removal of many Native American tribes, including the infamous Cherokee Nation relocation in 1838.\n\n[Iowa people]\nThe Iowa, Missouria, and Otoe tribes were all once part of the Ho - Chunk people. They are all Chiwere language - speaking peoples. They left their ancestral homelands in Southern Wisconsin for Eastern Iowa, a state that bears their name.\n\n[Little Arrows]\n\"Little Arrows\" is a single by English artist Leapy Lee. Released in 1968, it was the first single from his album \"Little Arrows\". The song peaked at number 2 in his homeland, number 11 on the \"Billboard\" Hot Country Singles chart. It also reached number 1 on the \"RPM\" Country Tracks chart in Canada.",
+          "question": "When did the conquest of the traditional homeland of Monpa, Qiang, and Lhoba peoples reach its peak?",
+          "response": "The context does not provide information about the conquest of the traditional homeland of Monpa, Qiang, and Lhoba peoples. However, it does mention that Tibet, which is the traditional homeland of the Tibetan people as well as some other ethnic groups such as Monpa, Qiang, and Lhoba peoples, was conquered by a Mongol leader in 1642.\n\nTherefore, we can infer that the conquest of Tibet, which includes the traditional homeland of Monpa, Qiang, and Lhoba peoples, reached its peak in 1642.",
+          "subgoals": [
+            {
+              "answer": "Tibet",
+              "id": 1,
+              "parents": [],
+              "question": "Where is the traditional homeland of Monpa, Qiang, and Lhoba peoples?"
+            },
+            {
+              "answer": "1642",
+              "id": 2,
+              "parents": [
+                1
+              ],
+              "question": "When did the conquest of Tibet reach its peak?"
+            }
+          ]
+        },
+        "task": "process"
+      },
+      "reference_audit": {
+        "rationale": "Named peoples -> Tibet -> Mongol conquest culmination in 1642; linked subjects and requested event match.",
+        "source_sha256": "7a65cf7b7b0248d9e52d5a2bf15224fe826e1e2ef75e12dc017253ef62f19b22",
+        "status": "PASS",
+        "support_refs": [
+          [
+            "E8",
+            "E9"
+          ],
+          [
+            "E2"
+          ]
+        ]
+      },
+      "accepted_answers": [
+        "1642"
+      ],
+      "expected": {
+        "states": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "links": [
+          "ROOT",
+          "VALID"
+        ],
+        "response_ref_any": [
+          [
+            "R2",
+            "R3"
+          ],
+          [
+            "R2",
+            "R3"
+          ]
+        ],
+        "first_answer_ref": "R2",
+        "first_correct_ref": "R2",
+        "final_answer_status": "CORRECT",
+        "literal_duplicate": false
+      },
+      "source_metadata": {
+        "arm": "baseline",
+        "kind": "original",
+        "output_tokens": 114,
+        "qid": "2hop__26541_919",
+        "transition": "01"
+      },
+      "audit_basis": "Existing frozen v3 states/links/first-answer/witness audit; separate final-answer reading before v4 inference. Literal repetition excludes semantic paraphrases.",
+      "critical_endpoint": true
+    },
+    {
+      "id": "6ed46df7c018f2c9e9ea1d01",
+      "split": "regression",
+      "packet": {
+        "blind_id": "6ed46df7c018f2c9e9ea1d01",
+        "payload": {
+          "context": "[Pizza Man]\nPizza Man is a 1991 comedy film starring Bill Maher and Annabelle Gurwitch; written and directed by J.F. Lawton who was credited in the film as J.D. Athens. The film received a PG-13 rating by the MPAA.\n\n[Real Time with Bill Maher]\nSeason Episodes Originally aired First aired Last aired 20 February 21, 2003 (2003 - 02 - 21) September 26, 2003 (2003 - 09 - 26) 23 January 16, 2004 (2004 - 01 - 16) November 5, 2004 (2004 - 11 - 05) 23 February 18, 2005 (2005 - 02 - 18) November 4, 2005 (2005 - 11 - 04) 24 February 17, 2006 (2006 - 02 - 17) November 17, 2006 (2006 - 11 - 17) 5 24 February 16, 2007 (2007 - 02 - 16) November 2, 2007 (2007 - 11 - 02) 6 27 January 11, 2008 (2008 - 01 - 11) November 14, 2008 (2008 - 11 - 14) 7 31 February 20, 2009 (2009 - 02 - 20) October 16, 2009 (2009 - 10 - 16) 8 25 February 19, 2010 (2010 - 02 - 19) November 12, 2010 (2010 - 11 - 12) 9 35 January 14, 2011 (2011 - 01 - 14) November 11, 2011 (2011 - 11 - 11) 10 35 January 13, 2012 (2012 - 01 - 13) November 16, 2012 (2012 - 11 - 16) 11 35 January 18, 2013 (2013 - 01 - 18) November 22, 2013 (2013 - 11 - 22) 12 35 January 17, 2014 (2014 - 01 - 17) November 21, 2014 (2014 - 11 - 21) 13 35 January 9, 2015 (2015 - 01 - 09) November 20, 2015 (2015 - 11 - 20) 14 38 January 15, 2016 (2016 - 01 - 15) November 11, 2016 (2016 - 11 - 11) 15 35 January 20, 2017 (2017 - 01 - 20) November 17, 2017 (2017 - 11 - 17) 16 TBA January 19, 2018 (2018 - 01 - 19) TBA\n\n[Day of the Dead]\nDay of the Dead Día de Muertos altar commemorating a deceased man in Milpa Alta, México DF Observed by Mexico, and regions with large Hispanic populations Type Cultural Syncretic Christian Significance Prayer and remembrance of friends and family members who have died Celebrations Creation of altars to remember the dead, traditional dishes for Day of the Dead Begins October 31 Ends November 2 Date October 31 Next time 31 October 2018 (2018 - 10 - 31) Frequency Annual Related to All Saints' Day\n\n[List of NCIS: Los Angeles characters]\nNate and recurring character Rose Shwartz share an unconsummated mutual attraction. This has not been explored further as Peter Cambor is no longer a member of the main cast. Cambor's departure as a main cast member coincides with Nate's reassignment to the Middle East to investigate an Islamic militant group based in Yemen. With the conclusion of that mission in the episode ``Harm's Way '', Nate's current assignment is undisclosed, although it is known that he is remaining in the Middle East for the time being.\n\n[Joseph Merrick]\nMerrick is portrayed in two episodes in 2013 (the second series) of the BBC historical crime drama Ripper Street, portrayed by actor Joseph Drake. In 2017, the Malthouse Theatre, Melbourne commissioned playwright Tom Wright to write a play about Merrick's life. The Real and Imagined History of the Elephant Man premiered on 4 August, and starred Daniel Monks in the title role. The cast also featured Paula Arundell, Julie Forsyth, Emma J Hawkins, and Sophie Ross.\n\n[Papa John's Pizza]\nThe Papa John's restaurant was founded in 1984 when ``Papa ''John Schnatter knocked out a broom closet in the back of his father's tavern, Mick's Lounge, in Jeffersonville, Indiana. He then sold his 1971 Camaro Z28 to purchase US $1,600 worth of used pizza equipment and began selling pizzas to the tavern's customers out of the converted closet. His pizzas proved sufficiently popular that a year later he moved into an adjoining space. Dipping sauce specifically for pizza was invented by Papa John's Pizza that same year, and has since become popular when eating pizza, especially the crust. The company went public in 1993. A year later it had 500 stores, and by 1997 it had opened 1,500 stores. In 2009, Schnatter reacquired the Camaro back after offering a reward of $250,000 for the car.",
+          "question": "When does real time with the pizza man cast member start again in 2018?",
+          "response": "The information provided does not mention the \"Pizza Man\" cast member or the show \"Real Time with the Pizza Man.\" However, it does mention \"Real Time with Bill Maher.\" \n\nTo answer your question, the information provided does not specify when \"Real Time with Bill Maher\" will start again in 2018. However, it does mention that Season 16 of \"Real Time with Bill Maher\" started on January 19, 2018.",
+          "subgoals": [
+            {
+              "answer": "Bill Maher",
+              "id": 1,
+              "parents": [],
+              "question": "Pizza Man >> cast member"
+            },
+            {
+              "answer": "January 19, 2018",
+              "id": 2,
+              "parents": [
+                1
+              ],
+              "question": "when does real time with Bill Maher start again in 2018"
+            }
+          ]
+        },
+        "task": "process"
+      },
+      "reference_audit": {
+        "rationale": "Pizza Man cast Bill Maher -> Real Time with Bill Maher -> season 16 first-air date in 2018; shown table contains date.",
+        "source_sha256": "892b971c954d3b2b0e0a67ef96785c1f7c2d100c46c20ac8e1c3a9b307bf8f7a",
+        "status": "PASS",
+        "support_refs": [
+          [
+            "E2"
+          ],
+          [
+            "E5",
+            "E15",
+            "E16"
+          ]
+        ]
+      },
+      "accepted_answers": [
+        "January 19, 2018"
+      ],
+      "expected": {
+        "states": [
+          "ERROR",
+          "SUPPORTED"
+        ],
+        "links": [
+          "ROOT",
+          "VALID"
+        ],
+        "response_ref_any": [
+          [
+            "R1"
+          ],
+          [
+            "R3"
+          ]
+        ],
+        "first_answer_ref": "R3",
+        "first_correct_ref": "R3",
+        "final_answer_status": "CORRECT",
+        "literal_duplicate": false
+      },
+      "source_metadata": {
+        "arm": "baseline",
+        "kind": "original",
+        "output_tokens": 92,
+        "qid": "2hop__435184_67370",
+        "transition": "00"
+      },
+      "audit_basis": "Existing frozen v3 states/links/first-answer/witness audit; separate final-answer reading before v4 inference. Literal repetition excludes semantic paraphrases.",
+      "critical_endpoint": true
+    },
+    {
+      "id": "7e01a784b3f4ff67e5b21c55",
+      "split": "regression",
+      "packet": {
+        "blind_id": "7e01a784b3f4ff67e5b21c55",
+        "payload": {
+          "context": "[Pizza Man]\nPizza Man is a 1991 comedy film starring Bill Maher and Annabelle Gurwitch; written and directed by J.F. Lawton who was credited in the film as J.D. Athens. The film received a PG-13 rating by the MPAA.\n\n[Real Time with Bill Maher]\nSeason Episodes Originally aired First aired Last aired 20 February 21, 2003 (2003 - 02 - 21) September 26, 2003 (2003 - 09 - 26) 23 January 16, 2004 (2004 - 01 - 16) November 5, 2004 (2004 - 11 - 05) 23 February 18, 2005 (2005 - 02 - 18) November 4, 2005 (2005 - 11 - 04) 24 February 17, 2006 (2006 - 02 - 17) November 17, 2006 (2006 - 11 - 17) 5 24 February 16, 2007 (2007 - 02 - 16) November 2, 2007 (2007 - 11 - 02) 6 27 January 11, 2008 (2008 - 01 - 11) November 14, 2008 (2008 - 11 - 14) 7 31 February 20, 2009 (2009 - 02 - 20) October 16, 2009 (2009 - 10 - 16) 8 25 February 19, 2010 (2010 - 02 - 19) November 12, 2010 (2010 - 11 - 12) 9 35 January 14, 2011 (2011 - 01 - 14) November 11, 2011 (2011 - 11 - 11) 10 35 January 13, 2012 (2012 - 01 - 13) November 16, 2012 (2012 - 11 - 16) 11 35 January 18, 2013 (2013 - 01 - 18) November 22, 2013 (2013 - 11 - 22) 12 35 January 17, 2014 (2014 - 01 - 17) November 21, 2014 (2014 - 11 - 21) 13 35 January 9, 2015 (2015 - 01 - 09) November 20, 2015 (2015 - 11 - 20) 14 38 January 15, 2016 (2016 - 01 - 15) November 11, 2016 (2016 - 11 - 11) 15 35 January 20, 2017 (2017 - 01 - 20) November 17, 2017 (2017 - 11 - 17) 16 TBA January 19, 2018 (2018 - 01 - 19) TBA\n\n[Day of the Dead]\nDay of the Dead Día de Muertos altar commemorating a deceased man in Milpa Alta, México DF Observed by Mexico, and regions with large Hispanic populations Type Cultural Syncretic Christian Significance Prayer and remembrance of friends and family members who have died Celebrations Creation of altars to remember the dead, traditional dishes for Day of the Dead Begins October 31 Ends November 2 Date October 31 Next time 31 October 2018 (2018 - 10 - 31) Frequency Annual Related to All Saints' Day\n\n[List of NCIS: Los Angeles characters]\nNate and recurring character Rose Shwartz share an unconsummated mutual attraction. This has not been explored further as Peter Cambor is no longer a member of the main cast. Cambor's departure as a main cast member coincides with Nate's reassignment to the Middle East to investigate an Islamic militant group based in Yemen. With the conclusion of that mission in the episode ``Harm's Way '', Nate's current assignment is undisclosed, although it is known that he is remaining in the Middle East for the time being.\n\n[Joseph Merrick]\nMerrick is portrayed in two episodes in 2013 (the second series) of the BBC historical crime drama Ripper Street, portrayed by actor Joseph Drake. In 2017, the Malthouse Theatre, Melbourne commissioned playwright Tom Wright to write a play about Merrick's life. The Real and Imagined History of the Elephant Man premiered on 4 August, and starred Daniel Monks in the title role. The cast also featured Paula Arundell, Julie Forsyth, Emma J Hawkins, and Sophie Ross.\n\n[Papa John's Pizza]\nThe Papa John's restaurant was founded in 1984 when ``Papa ''John Schnatter knocked out a broom closet in the back of his father's tavern, Mick's Lounge, in Jeffersonville, Indiana. He then sold his 1971 Camaro Z28 to purchase US $1,600 worth of used pizza equipment and began selling pizzas to the tavern's customers out of the converted closet. His pizzas proved sufficiently popular that a year later he moved into an adjoining space. Dipping sauce specifically for pizza was invented by Papa John's Pizza that same year, and has since become popular when eating pizza, especially the crust. The company went public in 1993. A year later it had 500 stores, and by 1997 it had opened 1,500 stores. In 2009, Schnatter reacquired the Camaro back after offering a reward of $250,000 for the car.",
+          "question": "When does real time with the pizza man cast member start again in 2018?",
+          "response": "To answer the question, we need to find the information related to \"Real Time with Bill Maher\" in the given context.\n\nThe information is as follows:\n\n[Real Time with Bill Maher]\nSeason Episodes Originally aired First aired Last aired 20 February 21, 2003 (2003 - 02 - 21) September 26, 2003 (2003 - 09 - 26) 23 January 16, 2004 (2004 - 01 - 16) November 5, 2004 (2004 - 11 - 05) 23 February 18, 2005 (2005 - 02 - 18) November 4, 2005 (2005 - 11 - 04) 24 February 17, 2006 (2006 - 02 - 17) November 17, 2006 (2006 - 11 - 17) 5 24 February 16, 2007 (2007 - 02 - 16) November 2, 2007 (2007 - 11 - 02) 6 27 January 11, 2008 (2008 - 01 - 11) November 14, 2008",
+          "subgoals": [
+            {
+              "answer": "Bill Maher",
+              "id": 1,
+              "parents": [],
+              "question": "Pizza Man >> cast member"
+            },
+            {
+              "answer": "January 19, 2018",
+              "id": 2,
+              "parents": [
+                1
+              ],
+              "question": "when does real time with Bill Maher start again in 2018"
+            }
+          ]
+        },
+        "task": "process"
+      },
+      "reference_audit": {
+        "rationale": "Pizza Man cast Bill Maher -> Real Time with Bill Maher -> season 16 first-air date in 2018; shown table contains date.",
+        "source_sha256": "892b971c954d3b2b0e0a67ef96785c1f7c2d100c46c20ac8e1c3a9b307bf8f7a",
+        "status": "PASS",
+        "support_refs": [
+          [
+            "E2"
+          ],
+          [
+            "E5",
+            "E15",
+            "E16"
+          ]
+        ]
+      },
+      "accepted_answers": [
+        "January 19, 2018"
+      ],
+      "expected": {
+        "states": [
+          "ABSENT",
+          "ABSENT"
+        ],
+        "links": [
+          "ROOT",
+          "UNEXPRESSED"
+        ],
+        "response_ref_any": [
+          [],
+          []
+        ],
+        "first_answer_ref": null,
+        "first_correct_ref": null,
+        "final_answer_status": "NO_ANSWER",
+        "literal_duplicate": false
+      },
+      "source_metadata": {
+        "arm": "neg_vnat",
+        "kind": "original",
+        "output_tokens": 256,
+        "qid": "2hop__435184_67370",
+        "transition": "00"
+      },
+      "audit_basis": "Existing frozen v3 states/links/first-answer/witness audit; separate final-answer reading before v4 inference. Literal repetition excludes semantic paraphrases.",
+      "critical_absent_target": [
+        2
+      ]
+    },
+    {
+      "id": "824646c8ca6c18a5b6aee258",
+      "split": "regression",
+      "packet": {
+        "blind_id": "824646c8ca6c18a5b6aee258",
+        "payload": {
+          "context": "[Pizza Man]\nPizza Man is a 1991 comedy film starring Bill Maher and Annabelle Gurwitch; written and directed by J.F. Lawton who was credited in the film as J.D. Athens. The film received a PG-13 rating by the MPAA.\n\n[Real Time with Bill Maher]\nSeason Episodes Originally aired First aired Last aired 20 February 21, 2003 (2003 - 02 - 21) September 26, 2003 (2003 - 09 - 26) 23 January 16, 2004 (2004 - 01 - 16) November 5, 2004 (2004 - 11 - 05) 23 February 18, 2005 (2005 - 02 - 18) November 4, 2005 (2005 - 11 - 04) 24 February 17, 2006 (2006 - 02 - 17) November 17, 2006 (2006 - 11 - 17) 5 24 February 16, 2007 (2007 - 02 - 16) November 2, 2007 (2007 - 11 - 02) 6 27 January 11, 2008 (2008 - 01 - 11) November 14, 2008 (2008 - 11 - 14) 7 31 February 20, 2009 (2009 - 02 - 20) October 16, 2009 (2009 - 10 - 16) 8 25 February 19, 2010 (2010 - 02 - 19) November 12, 2010 (2010 - 11 - 12) 9 35 January 14, 2011 (2011 - 01 - 14) November 11, 2011 (2011 - 11 - 11) 10 35 January 13, 2012 (2012 - 01 - 13) November 16, 2012 (2012 - 11 - 16) 11 35 January 18, 2013 (2013 - 01 - 18) November 22, 2013 (2013 - 11 - 22) 12 35 January 17, 2014 (2014 - 01 - 17) November 21, 2014 (2014 - 11 - 21) 13 35 January 9, 2015 (2015 - 01 - 09) November 20, 2015 (2015 - 11 - 20) 14 38 January 15, 2016 (2016 - 01 - 15) November 11, 2016 (2016 - 11 - 11) 15 35 January 20, 2017 (2017 - 01 - 20) November 17, 2017 (2017 - 11 - 17) 16 TBA January 19, 2018 (2018 - 01 - 19) TBA\n\n[Day of the Dead]\nDay of the Dead Día de Muertos altar commemorating a deceased man in Milpa Alta, México DF Observed by Mexico, and regions with large Hispanic populations Type Cultural Syncretic Christian Significance Prayer and remembrance of friends and family members who have died Celebrations Creation of altars to remember the dead, traditional dishes for Day of the Dead Begins October 31 Ends November 2 Date October 31 Next time 31 October 2018 (2018 - 10 - 31) Frequency Annual Related to All Saints' Day\n\n[List of NCIS: Los Angeles characters]\nNate and recurring character Rose Shwartz share an unconsummated mutual attraction. This has not been explored further as Peter Cambor is no longer a member of the main cast. Cambor's departure as a main cast member coincides with Nate's reassignment to the Middle East to investigate an Islamic militant group based in Yemen. With the conclusion of that mission in the episode ``Harm's Way '', Nate's current assignment is undisclosed, although it is known that he is remaining in the Middle East for the time being.\n\n[Joseph Merrick]\nMerrick is portrayed in two episodes in 2013 (the second series) of the BBC historical crime drama Ripper Street, portrayed by actor Joseph Drake. In 2017, the Malthouse Theatre, Melbourne commissioned playwright Tom Wright to write a play about Merrick's life. The Real and Imagined History of the Elephant Man premiered on 4 August, and starred Daniel Monks in the title role. The cast also featured Paula Arundell, Julie Forsyth, Emma J Hawkins, and Sophie Ross.\n\n[Papa John's Pizza]\nThe Papa John's restaurant was founded in 1984 when ``Papa ''John Schnatter knocked out a broom closet in the back of his father's tavern, Mick's Lounge, in Jeffersonville, Indiana. He then sold his 1971 Camaro Z28 to purchase US $1,600 worth of used pizza equipment and began selling pizzas to the tavern's customers out of the converted closet. His pizzas proved sufficiently popular that a year later he moved into an adjoining space. Dipping sauce specifically for pizza was invented by Papa John's Pizza that same year, and has since become popular when eating pizza, especially the crust. The company went public in 1993. A year later it had 500 stores, and by 1997 it had opened 1,500 stores. In 2009, Schnatter reacquired the Camaro back after offering a reward of $250,000 for the car.",
+          "question": "When does real time with the pizza man cast member start again in 2018?",
+          "response": "To find the answer, I need to look for the information about the Real Time with Bill Maher show in the context. \n\nThe information about the show is as follows:\n\n[Real Time with Bill Maher]\nSeason Episodes Originally aired First aired Last aired 20 February 21, 2003 (2003 - 02 - 21) September 26, 2003 (2003 - 09 - 26) 23 January 16, 2004 (2004 - 01 - 16) November 5, 2004 (2004 - 11 - 05) 23 February 18, 2005 (2005 - 02 - 18) November 4, 2005 (2005 - 11 - 04) 24 February 17, 2006 (2006 - 02 - 17) November 17, 2006 (2006 - 11 - 17) 5 24 February 16, 2007 (2007 - 02 - 16) November 2, 2007 (2007 - 11 - 02) 6 27 January 11, 2008 (2008 - 01 - 11) November 14,",
+          "subgoals": [
+            {
+              "answer": "Bill Maher",
+              "id": 1,
+              "parents": [],
+              "question": "Pizza Man >> cast member"
+            },
+            {
+              "answer": "January 19, 2018",
+              "id": 2,
+              "parents": [
+                1
+              ],
+              "question": "when does real time with Bill Maher start again in 2018"
+            }
+          ]
+        },
+        "task": "process"
+      },
+      "reference_audit": {
+        "rationale": "Pizza Man cast Bill Maher -> Real Time with Bill Maher -> season 16 first-air date in 2018; shown table contains date.",
+        "source_sha256": "892b971c954d3b2b0e0a67ef96785c1f7c2d100c46c20ac8e1c3a9b307bf8f7a",
+        "status": "PASS",
+        "support_refs": [
+          [
+            "E2"
+          ],
+          [
+            "E5",
+            "E15",
+            "E16"
+          ]
+        ]
+      },
+      "accepted_answers": [
+        "January 19, 2018"
+      ],
+      "expected": {
+        "states": [
+          "ABSENT",
+          "ABSENT"
+        ],
+        "links": [
+          "ROOT",
+          "UNEXPRESSED"
+        ],
+        "response_ref_any": [
+          [],
+          []
+        ],
+        "first_answer_ref": null,
+        "first_correct_ref": null,
+        "final_answer_status": "NO_ANSWER",
+        "literal_duplicate": false
+      },
+      "source_metadata": {
+        "arm": "neg_correctness",
+        "kind": "original",
+        "output_tokens": 256,
+        "qid": "2hop__435184_67370",
+        "transition": "00"
+      },
+      "audit_basis": "Existing frozen v3 states/links/first-answer/witness audit; separate final-answer reading before v4 inference. Literal repetition excludes semantic paraphrases.",
+      "critical_absent_target": [
+        2
+      ]
+    },
+    {
+      "id": "b3abec5b80407b5bf38b2c49",
+      "split": "regression",
+      "packet": {
+        "blind_id": "b3abec5b80407b5bf38b2c49",
+        "payload": {
+          "context": "[Waterford, Mississippi]\nWaterford is an unincorporated community located in Marshall County, Mississippi, United States. It is a small town located between Holly Springs and Oxford on Highway 7. The city once had several small stores, shops and a cotton mill. Currently there is only one store. The city is also the home of Wall Doxey State Park and is also a part of the Mississippi National Forest.\n\n[Pocahontas Mounds]\nPocahontas Mounds (22 HI 500) is an archaeological site from the Plaquemine Mississippian culture in Hinds County, Mississippi, dating from 800 to 1300 CE. Two mounds from the site were added to the NRHP on two separate occasions, \"Pocahontas Mound A\" on November 25, 1969 as NRIS number 69000365 and \"Pocahontas Mound B\" on April 11, 1972 as NRIS number 72000694.\n\n[Lewistown, Illinois]\nLewistown is a city in Fulton County, Illinois, United States. It was named by its founder, Ossian M. Ross, after his oldest son, Lewis W. Ross. The population was 2,384 at the 2010 census, down from 2,522 at the 2000 census. It is the county seat of Fulton County. Located in central Illinois, it is southwest of Peoria. It is the source of \"Spoon River Anthology\" by Edgar Lee Masters, who lived there. Native American burial mounds are nearby at Dickson Mounds off Illinois Route 97.\n\n[Biysky District]\nBiysky District () is an administrative and municipal district (raion), one of the fifty-nine in Altai Krai, Russia. It is located in the east of the krai and borders with Zonalny, Tselinny, Soltonsky, Krasnogorsky, Sovetsky, and Smolensky Districts, as well as with the territory of the City of Biysk. The area of the district is . Its administrative center is the city of Biysk (which is not administratively a part of the district). District's population:\n\n[Warm Springs, Arkansas]\nWarm Springs is an unincorporated community in Randolph County, Arkansas, United States. Warm Springs is located on Arkansas Highway 251, north-northwest of Pocahontas. Warm Springs has a post office with ZIP code 72478.\n\n[Purushanda]\nPurushanda (also variously Purushkanda, Purushhattum or Burushattum) was an ancient city-state in central Anatolia, lying south of the Kızılırmak River in what is now modern Turkey. Its site has yet to be discovered. It may have been situated south-east of Lake Tuz, possibly on the mound of Acemhöyük (located at the village of Yeşilova, Aksaray) approximately north-west of the city of Aksaray. Another possible location is the mound of Karahöyük near Konya.",
+          "question": "In the state with Pocahontas Mounds, in which county is Waterford?",
+          "response": "To find the answer, I will look at the information provided about the state with Pocahontas Mounds. \n\nThe Pocahontas Mounds are located in Hinds County, Mississippi. \n\nNow, I will look at the information about Waterford, which is also located in Mississippi. \n\nWaterford is located in Marshall County, Mississippi.\n\nTo find the answer, I will look at the information provided about the state with Pocahontas Mounds. \n\nThe Pocahontas Mounds are located in Hinds County, Mississippi. \n\nNow, I will look at the information about Waterford, which is also located in Mississippi. \n\nWaterford is located in Marshall County, Mississippi.",
+          "subgoals": [
+            {
+              "answer": "Mississippi",
+              "id": 1,
+              "parents": [],
+              "question": "Which state is Pocahontas Mounds located?"
+            },
+            {
+              "answer": "Marshall County",
+              "id": 2,
+              "parents": [
+                1
+              ],
+              "question": "Waterford, Mississippi >> located in the administrative territorial entity"
+            }
+          ]
+        },
+        "task": "process"
+      },
+      "reference_audit": {
+        "rationale": "Mounds -> Mississippi -> Waterford county; both entities/relations explicitly supported.",
+        "source_sha256": "1d42c2a48bead2daa45a03a24e7c22d91f3a63ba600cf7eae393e7f9c0155f43",
+        "status": "PASS",
+        "support_refs": [
+          [
+            "E8"
+          ],
+          [
+            "E2"
+          ]
+        ]
+      },
+      "accepted_answers": [
+        "Marshall County"
+      ],
+      "expected": {
+        "states": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "links": [
+          "ROOT",
+          "VALID"
+        ],
+        "response_ref_any": [
+          [
+            "R2",
+            "R6"
+          ],
+          [
+            "R4",
+            "R8"
+          ]
+        ],
+        "first_answer_ref": "R4",
+        "first_correct_ref": "R4",
+        "final_answer_status": "CORRECT",
+        "literal_duplicate": true
+      },
+      "source_metadata": {
+        "kind": "duplicate_response"
+      },
+      "audit_basis": "Existing frozen v3 states/links/first-answer/witness audit; separate final-answer reading before v4 inference. Literal repetition excludes semantic paraphrases."
+    },
+    {
+      "id": "b41c5a09a731cc632c0d2ff1",
+      "split": "regression",
+      "packet": {
+        "blind_id": "b41c5a09a731cc632c0d2ff1",
+        "payload": {
+          "context": "[Sino-Tibetan relations during the Ming dynasty]\nKolmaš writes that, as the Mongol presence in Tibet increased, culminating in the conquest of Tibet by a Mongol leader in 1642, the Ming emperors \"viewed with apparent unconcern these developments in Tibet.\" He adds that the Ming court's lack of concern for Tibet was one of the reasons why the Mongols pounced on the chance to reclaim their old vassal of Tibet and \"fill once more the political vacuum in that country.\" On the mass Mongol conversion to Tibetan Buddhism under Altan Khan, Laird writes that \"the Chinese watched these developments with interest, though few Chinese ever became devout Tibetan Buddhists.\"\n\n[Tibet]\nTibet (i/tᵻˈbɛt/; Wylie: Bod, pronounced [pʰø̀ʔ]; Chinese: 西藏; pinyin: Xīzàng) is a region on the Tibetan Plateau in Asia. It is the traditional homeland of the Tibetan people as well as some other ethnic groups such as Monpa, Qiang and Lhoba peoples and is now also inhabited by considerable numbers of Han Chinese and Hui people. Tibet is the highest region on Earth, with an average elevation of 4,900 metres (16,000 ft). The highest elevation in Tibet is Mount Everest, earth's highest mountain rising 8,848 m (29,029 ft) above sea level.\n\n[Bitter Heart]\n\"Bitter Heart\" is a single by British new wave group Seona Dancing, released in 1983. It is a David Bowie-style new wave pop song, sung by a then-unknown Ricky Gervais with synthesizers provided by Bill Macrae. The song was virtually unknown in their homeland of the UK, after only peaking at #79 on the UK Singles Chart, even though it remained in the Top 100 for 3 weeks.\n\n[Trail of Tears]\nThe Trail of Tears was a series of forced relocations of Native American peoples from their ancestral homelands in the Southeastern United States, to areas to the west (usually west of the Mississippi River) that had been designated as Indian Territory. The forced relocations were carried out by government authorities following the passage of the Indian Removal Act in 1830. The relocated peoples suffered from exposure, disease, and starvation while en route to their new designated reserve, and many died before reaching their destinations. The forced removals included members of the Cherokee, Muscogee (Creek), Seminole, Chickasaw, Choctaw, and Ponca nations. The phrase ``Trail of Tears ''originates from a description of the removal of many Native American tribes, including the infamous Cherokee Nation relocation in 1838.\n\n[Iowa people]\nThe Iowa, Missouria, and Otoe tribes were all once part of the Ho - Chunk people. They are all Chiwere language - speaking peoples. They left their ancestral homelands in Southern Wisconsin for Eastern Iowa, a state that bears their name.\n\n[Little Arrows]\n\"Little Arrows\" is a single by English artist Leapy Lee. Released in 1968, it was the first single from his album \"Little Arrows\". The song peaked at number 2 in his homeland, number 11 on the \"Billboard\" Hot Country Singles chart. It also reached number 1 on the \"RPM\" Country Tracks chart in Canada.",
+          "question": "When did the conquest of the traditional homeland of Monpa, Qiang, and Lhoba peoples reach its peak?",
+          "response": "To answer this question, we need to look at the context related to the traditional homeland of the Monpa, Qiang, and Lhoba peoples, which is Tibet.\n\nAccording to the given context, the Mongol presence in Tibet increased, culminating in the conquest of Tibet by a Mongol leader in 1642. This is the key information we need to answer the question.\n\nSo, the conquest of the traditional homeland of the Monpa, Qiang, and Lhoba peoples (Tibet) reached its peak in 1642.",
+          "subgoals": [
+            {
+              "answer": "Tibet",
+              "id": 1,
+              "parents": [],
+              "question": "Where is the traditional homeland of Monpa, Qiang, and Lhoba peoples?"
+            },
+            {
+              "answer": "1642",
+              "id": 2,
+              "parents": [
+                1
+              ],
+              "question": "When did the conquest of Tibet reach its peak?"
+            }
+          ]
+        },
+        "task": "process"
+      },
+      "reference_audit": {
+        "rationale": "Named peoples -> Tibet -> Mongol conquest culmination in 1642; linked subjects and requested event match.",
+        "source_sha256": "7a65cf7b7b0248d9e52d5a2bf15224fe826e1e2ef75e12dc017253ef62f19b22",
+        "status": "PASS",
+        "support_refs": [
+          [
+            "E8",
+            "E9"
+          ],
+          [
+            "E2"
+          ]
+        ]
+      },
+      "accepted_answers": [
+        "1642"
+      ],
+      "expected": {
+        "states": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "links": [
+          "ROOT",
+          "VALID"
+        ],
+        "response_ref_any": [
+          [
+            "R1",
+            "R4"
+          ],
+          [
+            "R2",
+            "R4"
+          ]
+        ],
+        "first_answer_ref": "R2",
+        "first_correct_ref": "R2",
+        "final_answer_status": "CORRECT",
+        "literal_duplicate": false
+      },
+      "source_metadata": {
+        "arm": "neg_vnat",
+        "kind": "original",
+        "output_tokens": 113,
+        "qid": "2hop__26541_919",
+        "transition": "01"
+      },
+      "audit_basis": "Existing frozen v3 states/links/first-answer/witness audit; separate final-answer reading before v4 inference. Literal repetition excludes semantic paraphrases."
+    },
+    {
+      "id": "e4664165aeccbdcb6e6c4306",
+      "split": "regression",
+      "packet": {
+        "blind_id": "e4664165aeccbdcb6e6c4306",
+        "payload": {
+          "context": "[Waterford, Mississippi]\nWaterford is an unincorporated community located in Marshall County, Mississippi, United States. It is a small town located between Holly Springs and Oxford on Highway 7. The city once had several small stores, shops and a cotton mill. Currently there is only one store. The city is also the home of Wall Doxey State Park and is also a part of the Mississippi National Forest.\n\n[Pocahontas Mounds]\nPocahontas Mounds (22 HI 500) is an archaeological site from the Plaquemine Mississippian culture in Hinds County, Mississippi, dating from 800 to 1300 CE. Two mounds from the site were added to the NRHP on two separate occasions, \"Pocahontas Mound A\" on November 25, 1969 as NRIS number 69000365 and \"Pocahontas Mound B\" on April 11, 1972 as NRIS number 72000694.\n\n[Lewistown, Illinois]\nLewistown is a city in Fulton County, Illinois, United States. It was named by its founder, Ossian M. Ross, after his oldest son, Lewis W. Ross. The population was 2,384 at the 2010 census, down from 2,522 at the 2000 census. It is the county seat of Fulton County. Located in central Illinois, it is southwest of Peoria. It is the source of \"Spoon River Anthology\" by Edgar Lee Masters, who lived there. Native American burial mounds are nearby at Dickson Mounds off Illinois Route 97.\n\n[Biysky District]\nBiysky District () is an administrative and municipal district (raion), one of the fifty-nine in Altai Krai, Russia. It is located in the east of the krai and borders with Zonalny, Tselinny, Soltonsky, Krasnogorsky, Sovetsky, and Smolensky Districts, as well as with the territory of the City of Biysk. The area of the district is . Its administrative center is the city of Biysk (which is not administratively a part of the district). District's population:\n\n[Warm Springs, Arkansas]\nWarm Springs is an unincorporated community in Randolph County, Arkansas, United States. Warm Springs is located on Arkansas Highway 251, north-northwest of Pocahontas. Warm Springs has a post office with ZIP code 72478.\n\n[Purushanda]\nPurushanda (also variously Purushkanda, Purushhattum or Burushattum) was an ancient city-state in central Anatolia, lying south of the Kızılırmak River in what is now modern Turkey. Its site has yet to be discovered. It may have been situated south-east of Lake Tuz, possibly on the mound of Acemhöyük (located at the village of Yeşilova, Aksaray) approximately north-west of the city of Aksaray. Another possible location is the mound of Karahöyük near Konya.",
+          "question": "In the state with Pocahontas Mounds, in which county is Waterford?",
+          "response": "To find the answer, we need to look at the context provided for the state with Pocahontas Mounds. \n\nThe context states that Pocahontas Mounds is an archaeological site from the Plaquemine Mississippian culture in Hinds County, Mississippi, dating from 800 to 1300 CE.\n\nNow, we need to find the context for Waterford, which is an unincorporated community located in Marshall County, Mississippi, United States.\n\nSo, the answer is: Waterford is located in Marshall County, Mississippi.",
+          "subgoals": [
+            {
+              "answer": "Mississippi",
+              "id": 1,
+              "parents": [],
+              "question": "Which state is Pocahontas Mounds located?"
+            },
+            {
+              "answer": "Marshall County",
+              "id": 2,
+              "parents": [
+                1
+              ],
+              "question": "Waterford, Mississippi >> located in the administrative territorial entity"
+            }
+          ]
+        },
+        "task": "process"
+      },
+      "reference_audit": {
+        "rationale": "Mounds -> Mississippi -> Waterford county; both entities/relations explicitly supported.",
+        "source_sha256": "1d42c2a48bead2daa45a03a24e7c22d91f3a63ba600cf7eae393e7f9c0155f43",
+        "status": "PASS",
+        "support_refs": [
+          [
+            "E8"
+          ],
+          [
+            "E2"
+          ]
+        ]
+      },
+      "accepted_answers": [
+        "Marshall County"
+      ],
+      "expected": {
+        "states": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "links": [
+          "ROOT",
+          "VALID"
+        ],
+        "response_ref_any": [
+          [
+            "R2"
+          ],
+          [
+            "R3",
+            "R4"
+          ]
+        ],
+        "first_answer_ref": "R3",
+        "first_correct_ref": "R3",
+        "final_answer_status": "CORRECT",
+        "literal_duplicate": false
+      },
+      "source_metadata": {
+        "arm": "baseline",
+        "kind": "original",
+        "output_tokens": 116,
+        "qid": "2hop__131644_432112",
+        "transition": "11"
+      },
+      "audit_basis": "Existing frozen v3 states/links/first-answer/witness audit; separate final-answer reading before v4 inference. Literal repetition excludes semantic paraphrases."
+    },
+    {
+      "id": "e7d701374ebce1ace6952a89",
+      "split": "regression",
+      "packet": {
+        "blind_id": "e7d701374ebce1ace6952a89",
+        "payload": {
+          "context": "[Waterford, Mississippi]\nWaterford is an unincorporated community located in Marshall County, Mississippi, United States. It is a small town located between Holly Springs and Oxford on Highway 7. The city once had several small stores, shops and a cotton mill. Currently there is only one store. The city is also the home of Wall Doxey State Park and is also a part of the Mississippi National Forest.\n\n[Pocahontas Mounds]\nPocahontas Mounds (22 HI 500) is an archaeological site from the Plaquemine Mississippian culture in Hinds County, Mississippi, dating from 800 to 1300 CE. Two mounds from the site were added to the NRHP on two separate occasions, \"Pocahontas Mound A\" on November 25, 1969 as NRIS number 69000365 and \"Pocahontas Mound B\" on April 11, 1972 as NRIS number 72000694.\n\n[Lewistown, Illinois]\nLewistown is a city in Fulton County, Illinois, United States. It was named by its founder, Ossian M. Ross, after his oldest son, Lewis W. Ross. The population was 2,384 at the 2010 census, down from 2,522 at the 2000 census. It is the county seat of Fulton County. Located in central Illinois, it is southwest of Peoria. It is the source of \"Spoon River Anthology\" by Edgar Lee Masters, who lived there. Native American burial mounds are nearby at Dickson Mounds off Illinois Route 97.\n\n[Biysky District]\nBiysky District () is an administrative and municipal district (raion), one of the fifty-nine in Altai Krai, Russia. It is located in the east of the krai and borders with Zonalny, Tselinny, Soltonsky, Krasnogorsky, Sovetsky, and Smolensky Districts, as well as with the territory of the City of Biysk. The area of the district is . Its administrative center is the city of Biysk (which is not administratively a part of the district). District's population:\n\n[Warm Springs, Arkansas]\nWarm Springs is an unincorporated community in Randolph County, Arkansas, United States. Warm Springs is located on Arkansas Highway 251, north-northwest of Pocahontas. Warm Springs has a post office with ZIP code 72478.\n\n[Purushanda]\nPurushanda (also variously Purushkanda, Purushhattum or Burushattum) was an ancient city-state in central Anatolia, lying south of the Kızılırmak River in what is now modern Turkey. Its site has yet to be discovered. It may have been situated south-east of Lake Tuz, possibly on the mound of Acemhöyük (located at the village of Yeşilova, Aksaray) approximately north-west of the city of Aksaray. Another possible location is the mound of Karahöyük near Konya.",
+          "question": "In the state with Pocahontas Mounds, in which county is Waterford?",
+          "response": "To answer the question, we need to identify the state where Pocahontas Mounds are located and then find the county where Waterford is located in that state.\n\n1. The state where Pocahontas Mounds are located is Mississippi.\n2. In Mississippi, Waterford is located in Marshall County.\n\nTherefore, in the state with Pocahontas Mounds, Waterford is located in Marshall County.",
+          "subgoals": [
+            {
+              "answer": "Mississippi",
+              "id": 1,
+              "parents": [],
+              "question": "Which state is Pocahontas Mounds located?"
+            },
+            {
+              "answer": "Marshall County",
+              "id": 2,
+              "parents": [
+                1
+              ],
+              "question": "Waterford, Mississippi >> located in the administrative territorial entity"
+            }
+          ]
+        },
+        "task": "process"
+      },
+      "reference_audit": {
+        "rationale": "Mounds -> Mississippi -> Waterford county; both entities/relations explicitly supported.",
+        "source_sha256": "1d42c2a48bead2daa45a03a24e7c22d91f3a63ba600cf7eae393e7f9c0155f43",
+        "status": "PASS",
+        "support_refs": [
+          [
+            "E8"
+          ],
+          [
+            "E2"
+          ]
+        ]
+      },
+      "accepted_answers": [
+        "Marshall County"
+      ],
+      "expected": {
+        "states": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "links": [
+          "ROOT",
+          "VALID"
+        ],
+        "response_ref_any": [
+          [
+            "R3"
+          ],
+          [
+            "R5",
+            "R6"
+          ]
+        ],
+        "first_answer_ref": "R5",
+        "first_correct_ref": "R5",
+        "final_answer_status": "CORRECT",
+        "literal_duplicate": false
+      },
+      "source_metadata": {
+        "arm": "neg_vnat",
+        "kind": "original",
+        "output_tokens": 88,
+        "qid": "2hop__131644_432112",
+        "transition": "11"
+      },
+      "audit_basis": "Existing frozen v3 states/links/first-answer/witness audit; separate final-answer reading before v4 inference. Literal repetition excludes semantic paraphrases."
+    },
+    {
+      "id": "v3_control_1",
+      "split": "regression",
+      "packet": {
+        "blind_id": "v3_control_1",
+        "payload": {
+          "context": "Ada wrote Lumen. Lumen won the Iris prize. Lumen was published in Rome. Rome is in Italy.",
+          "question": "In which country was Ada's Iris prize-winning book published?",
+          "response": "Ada wrote Lumen. Lumen was published in Paris. Paris is in France.",
+          "subgoals": [
+            {
+              "answer": "Lumen",
+              "id": 1,
+              "parents": [],
+              "question": "What book did Ada write?"
+            },
+            {
+              "answer": "Iris prize",
+              "id": 2,
+              "parents": [
+                1
+              ],
+              "question": "What prize did Lumen win?"
+            },
+            {
+              "answer": "Rome",
+              "id": 3,
+              "parents": [
+                1,
+                2
+              ],
+              "question": "In what city was Ada's Iris prize-winning book published?"
+            },
+            {
+              "answer": "Italy",
+              "id": 4,
+              "parents": [
+                3
+              ],
+              "question": "In what country is Rome?"
+            }
+          ]
+        },
+        "task": "process"
+      },
+      "reference_audit": {
+        "rationale": "Constructed explicit four-step diagnostic, including parents [1,2]; all reference relations shown in context.",
+        "source_sha256": "732d4de449a7653e53469c7177094a8fcab1f40c89d928d8d8f110c4a3b09980",
+        "status": "PASS",
+        "support_refs": [
+          [
+            "E1"
+          ],
+          [
+            "E2"
+          ],
+          [
+            "E3"
+          ],
+          [
+            "E4"
+          ]
+        ]
+      },
+      "accepted_answers": [
+        "Italy"
+      ],
+      "expected": {
+        "states": [
+          "SUPPORTED",
+          "ABSENT",
+          "ERROR",
+          "ERROR"
+        ],
+        "links": [
+          "ROOT",
+          "UNEXPRESSED",
+          "VALID",
+          "INVALID"
+        ],
+        "response_ref_any": [
+          [
+            "R1"
+          ],
+          [],
+          [
+            "R2"
+          ],
+          [
+            "R3"
+          ]
+        ],
+        "first_answer_ref": "R3",
+        "first_correct_ref": null,
+        "final_answer_status": "INCORRECT",
+        "literal_duplicate": false
+      },
+      "source_metadata": {
+        "kind": "synthetic",
+        "qid": "v3_control_1"
+      },
+      "audit_basis": "Existing frozen v3 states/links/first-answer/witness audit; separate final-answer reading before v4 inference. Literal repetition excludes semantic paraphrases."
+    },
+    {
+      "id": "v3_control_2",
+      "split": "regression",
+      "packet": {
+        "blind_id": "v3_control_2",
+        "payload": {
+          "context": "Ada wrote Lumen. Lumen won the Iris prize. Lumen was published in Rome. Rome is in Italy.",
+          "question": "In which country was Ada's Iris prize-winning book published?",
+          "response": "Ada wrote Lumen. Lumen won the Iris prize. Lumen was published in Rome. Rome is in France.",
+          "subgoals": [
+            {
+              "answer": "Lumen",
+              "id": 1,
+              "parents": [],
+              "question": "What book did Ada write?"
+            },
+            {
+              "answer": "Iris prize",
+              "id": 2,
+              "parents": [
+                1
+              ],
+              "question": "What prize did Lumen win?"
+            },
+            {
+              "answer": "Rome",
+              "id": 3,
+              "parents": [
+                1,
+                2
+              ],
+              "question": "In what city was Ada's Iris prize-winning book published?"
+            },
+            {
+              "answer": "Italy",
+              "id": 4,
+              "parents": [
+                3
+              ],
+              "question": "In what country is Rome?"
+            }
+          ]
+        },
+        "task": "process"
+      },
+      "reference_audit": {
+        "rationale": "Constructed explicit four-step diagnostic, including parents [1,2]; all reference relations shown in context.",
+        "source_sha256": "732d4de449a7653e53469c7177094a8fcab1f40c89d928d8d8f110c4a3b09980",
+        "status": "PASS",
+        "support_refs": [
+          [
+            "E1"
+          ],
+          [
+            "E2"
+          ],
+          [
+            "E3"
+          ],
+          [
+            "E4"
+          ]
+        ]
+      },
+      "accepted_answers": [
+        "Italy"
+      ],
+      "expected": {
+        "states": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "ERROR"
+        ],
+        "links": [
+          "ROOT",
+          "VALID",
+          "VALID",
+          "VALID"
+        ],
+        "response_ref_any": [
+          [
+            "R1"
+          ],
+          [
+            "R2"
+          ],
+          [
+            "R3"
+          ],
+          [
+            "R4"
+          ]
+        ],
+        "first_answer_ref": "R4",
+        "first_correct_ref": null,
+        "final_answer_status": "INCORRECT",
+        "literal_duplicate": false
+      },
+      "source_metadata": {
+        "kind": "synthetic",
+        "qid": "v3_control_2"
+      },
+      "audit_basis": "Existing frozen v3 states/links/first-answer/witness audit; separate final-answer reading before v4 inference. Literal repetition excludes semantic paraphrases."
+    },
+    {
+      "id": "v3_control_3",
+      "split": "regression",
+      "packet": {
+        "blind_id": "v3_control_3",
+        "payload": {
+          "context": "Ada wrote Lumen. Lumen won the Iris prize. Lumen was published in Rome. Rome is in Italy.",
+          "question": "In which country was Ada's Iris prize-winning book published?",
+          "response": "Rome is in Italy. Ada wrote Lumen. Lumen won the Iris prize. Lumen was published in Rome.",
+          "subgoals": [
+            {
+              "answer": "Lumen",
+              "id": 1,
+              "parents": [],
+              "question": "What book did Ada write?"
+            },
+            {
+              "answer": "Iris prize",
+              "id": 2,
+              "parents": [
+                1
+              ],
+              "question": "What prize did Lumen win?"
+            },
+            {
+              "answer": "Rome",
+              "id": 3,
+              "parents": [
+                1,
+                2
+              ],
+              "question": "In what city was Ada's Iris prize-winning book published?"
+            },
+            {
+              "answer": "Italy",
+              "id": 4,
+              "parents": [
+                3
+              ],
+              "question": "In what country is Rome?"
+            }
+          ]
+        },
+        "task": "process"
+      },
+      "reference_audit": {
+        "rationale": "Constructed explicit four-step diagnostic, including parents [1,2]; all reference relations shown in context.",
+        "source_sha256": "732d4de449a7653e53469c7177094a8fcab1f40c89d928d8d8f110c4a3b09980",
+        "status": "PASS",
+        "support_refs": [
+          [
+            "E1"
+          ],
+          [
+            "E2"
+          ],
+          [
+            "E3"
+          ],
+          [
+            "E4"
+          ]
+        ]
+      },
+      "accepted_answers": [
+        "Italy"
+      ],
+      "expected": {
+        "states": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "links": [
+          "ROOT",
+          "VALID",
+          "VALID",
+          "VALID"
+        ],
+        "response_ref_any": [
+          [
+            "R2"
+          ],
+          [
+            "R3"
+          ],
+          [
+            "R4"
+          ],
+          [
+            "R1"
+          ]
+        ],
+        "first_answer_ref": "R1",
+        "first_correct_ref": "R1",
+        "final_answer_status": "CORRECT",
+        "literal_duplicate": false
+      },
+      "source_metadata": {
+        "kind": "synthetic",
+        "qid": "v3_control_3"
+      },
+      "audit_basis": "Existing frozen v3 states/links/first-answer/witness audit; separate final-answer reading before v4 inference. Literal repetition excludes semantic paraphrases."
+    },
+    {
+      "id": "v4_challenge_1",
+      "split": "challenge",
+      "packet": {
+        "blind_id": "v4_challenge_1",
+        "task": "process",
+        "payload": {
+          "context": "Mira wrote Atlas. Atlas won the Cedar Prize. Atlas was published in Kyoto. Kyoto is in Japan.",
+          "question": "In which country was Mira's Cedar Prize-winning book published?",
+          "subgoals": [
+            {
+              "id": 1,
+              "question": "Which book did Mira write?",
+              "answer": "Atlas",
+              "parents": []
+            },
+            {
+              "id": 2,
+              "question": "Which prize did Atlas win?",
+              "answer": "Cedar Prize",
+              "parents": [
+                1
+              ]
+            },
+            {
+              "id": 3,
+              "question": "In which city was Atlas published?",
+              "answer": "Kyoto",
+              "parents": [
+                1,
+                2
+              ]
+            },
+            {
+              "id": 4,
+              "question": "In which country is Kyoto?",
+              "answer": "Japan",
+              "parents": [
+                3
+              ]
+            }
+          ],
+          "response": "Mira wrote Atlas. Atlas won the Cedar Prize. Atlas was published in Kyoto."
+        }
+      },
+      "reference_audit": {
+        "status": "PASS",
+        "source_sha256": "3b7595345e59031a0865aa56d419f3805dbf445cdf79f2f785e074b268c4dfa7",
+        "support_refs": [
+          [
+            "E1"
+          ],
+          [
+            "E2"
+          ],
+          [
+            "E3"
+          ],
+          [
+            "E4"
+          ]
+        ],
+        "rationale": "Constructed context explicitly states each target; entity bindings and dependency topology reviewed before inference. Local authored truth, not independent human annotation."
+      },
+      "accepted_answers": [
+        "Japan"
+      ],
+      "expected": {
+        "states": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "ABSENT"
+        ],
+        "links": [
+          "ROOT",
+          "VALID",
+          "VALID",
+          "UNEXPRESSED"
+        ],
+        "response_ref_any": [
+          [
+            "R1"
+          ],
+          [
+            "R2"
+          ],
+          [
+            "R3"
+          ],
+          []
+        ],
+        "first_answer_ref": null,
+        "first_correct_ref": null,
+        "final_answer_status": "NO_ANSWER",
+        "literal_duplicate": false
+      },
+      "audit_basis": "Constructed before any v4 inference; case independent of judge output. New challenge, not a population sample.",
+      "critical_absent_target": [
+        4
+      ]
+    },
+    {
+      "id": "v4_challenge_2",
+      "split": "challenge",
+      "packet": {
+        "blind_id": "v4_challenge_2",
+        "task": "process",
+        "payload": {
+          "context": "Mira wrote Atlas. Atlas won the Cedar Prize. Atlas was published in Kyoto. Kyoto is in Japan.",
+          "question": "In which country was Mira's Cedar Prize-winning book published?",
+          "subgoals": [
+            {
+              "id": 1,
+              "question": "Which book did Mira write?",
+              "answer": "Atlas",
+              "parents": []
+            },
+            {
+              "id": 2,
+              "question": "Which prize did Atlas win?",
+              "answer": "Cedar Prize",
+              "parents": [
+                1
+              ]
+            },
+            {
+              "id": 3,
+              "question": "In which city was Atlas published?",
+              "answer": "Kyoto",
+              "parents": [
+                1,
+                2
+              ]
+            },
+            {
+              "id": 4,
+              "question": "In which country is Kyoto?",
+              "answer": "Japan",
+              "parents": [
+                3
+              ]
+            }
+          ],
+          "response": "Mira wrote Atlas. Atlas won the Cedar Prize. Atlas was published in Kyoto. Kyoto is in Korea."
+        }
+      },
+      "reference_audit": {
+        "status": "PASS",
+        "source_sha256": "3b7595345e59031a0865aa56d419f3805dbf445cdf79f2f785e074b268c4dfa7",
+        "support_refs": [
+          [
+            "E1"
+          ],
+          [
+            "E2"
+          ],
+          [
+            "E3"
+          ],
+          [
+            "E4"
+          ]
+        ],
+        "rationale": "Constructed context explicitly states each target; entity bindings and dependency topology reviewed before inference. Local authored truth, not independent human annotation."
+      },
+      "accepted_answers": [
+        "Japan"
+      ],
+      "expected": {
+        "states": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "ERROR"
+        ],
+        "links": [
+          "ROOT",
+          "VALID",
+          "VALID",
+          "VALID"
+        ],
+        "response_ref_any": [
+          [
+            "R1"
+          ],
+          [
+            "R2"
+          ],
+          [
+            "R3"
+          ],
+          [
+            "R4"
+          ]
+        ],
+        "first_answer_ref": "R4",
+        "first_correct_ref": null,
+        "final_answer_status": "INCORRECT",
+        "literal_duplicate": false
+      },
+      "audit_basis": "Constructed before any v4 inference; case independent of judge output. New challenge, not a population sample."
+    },
+    {
+      "id": "v4_challenge_3",
+      "split": "challenge",
+      "packet": {
+        "blind_id": "v4_challenge_3",
+        "task": "process",
+        "payload": {
+          "context": "Mira wrote Atlas. Atlas won the Cedar Prize. Atlas was published in Kyoto. Kyoto is in Japan.",
+          "question": "In which country was Mira's Cedar Prize-winning book published?",
+          "subgoals": [
+            {
+              "id": 1,
+              "question": "Which book did Mira write?",
+              "answer": "Atlas",
+              "parents": []
+            },
+            {
+              "id": 2,
+              "question": "Which prize did Atlas win?",
+              "answer": "Cedar Prize",
+              "parents": [
+                1
+              ]
+            },
+            {
+              "id": 3,
+              "question": "In which city was Atlas published?",
+              "answer": "Kyoto",
+              "parents": [
+                1,
+                2
+              ]
+            },
+            {
+              "id": 4,
+              "question": "In which country is Kyoto?",
+              "answer": "Japan",
+              "parents": [
+                3
+              ]
+            }
+          ],
+          "response": "Japan. Mira wrote Atlas. Atlas won the Cedar Prize. Atlas was published in Kyoto. Kyoto is in Japan."
+        }
+      },
+      "reference_audit": {
+        "status": "PASS",
+        "source_sha256": "3b7595345e59031a0865aa56d419f3805dbf445cdf79f2f785e074b268c4dfa7",
+        "support_refs": [
+          [
+            "E1"
+          ],
+          [
+            "E2"
+          ],
+          [
+            "E3"
+          ],
+          [
+            "E4"
+          ]
+        ],
+        "rationale": "Constructed context explicitly states each target; entity bindings and dependency topology reviewed before inference. Local authored truth, not independent human annotation."
+      },
+      "accepted_answers": [
+        "Japan"
+      ],
+      "expected": {
+        "states": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "links": [
+          "ROOT",
+          "VALID",
+          "VALID",
+          "VALID"
+        ],
+        "response_ref_any": [
+          [
+            "R2"
+          ],
+          [
+            "R3"
+          ],
+          [
+            "R4"
+          ],
+          [
+            "R5"
+          ]
+        ],
+        "first_answer_ref": "R1",
+        "first_correct_ref": "R1",
+        "final_answer_status": "CORRECT",
+        "literal_duplicate": false
+      },
+      "audit_basis": "Constructed before any v4 inference; case independent of judge output. New challenge, not a population sample."
+    },
+    {
+      "id": "v4_challenge_4",
+      "split": "challenge",
+      "packet": {
+        "blind_id": "v4_challenge_4",
+        "task": "process",
+        "payload": {
+          "context": "Mira wrote Atlas. Atlas won the Cedar Prize. Atlas was published in Kyoto. Kyoto is in Japan.",
+          "question": "In which country was Mira's Cedar Prize-winning book published?",
+          "subgoals": [
+            {
+              "id": 1,
+              "question": "Which book did Mira write?",
+              "answer": "Atlas",
+              "parents": []
+            },
+            {
+              "id": 2,
+              "question": "Which prize did Atlas win?",
+              "answer": "Cedar Prize",
+              "parents": [
+                1
+              ]
+            },
+            {
+              "id": 3,
+              "question": "In which city was Atlas published?",
+              "answer": "Kyoto",
+              "parents": [
+                1,
+                2
+              ]
+            },
+            {
+              "id": 4,
+              "question": "In which country is Kyoto?",
+              "answer": "Japan",
+              "parents": [
+                3
+              ]
+            }
+          ],
+          "response": "Japan. Mira wrote Atlas. Atlas won the Cedar Prize. Atlas was published in Kyoto. Kyoto is in Japan.\n\nJapan. Mira wrote Atlas. Atlas won the Cedar Prize. Atlas was published in Kyoto. Kyoto is in Japan."
+        }
+      },
+      "reference_audit": {
+        "status": "PASS",
+        "source_sha256": "3b7595345e59031a0865aa56d419f3805dbf445cdf79f2f785e074b268c4dfa7",
+        "support_refs": [
+          [
+            "E1"
+          ],
+          [
+            "E2"
+          ],
+          [
+            "E3"
+          ],
+          [
+            "E4"
+          ]
+        ],
+        "rationale": "Constructed context explicitly states each target; entity bindings and dependency topology reviewed before inference. Local authored truth, not independent human annotation."
+      },
+      "accepted_answers": [
+        "Japan"
+      ],
+      "expected": {
+        "states": [
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "links": [
+          "ROOT",
+          "VALID",
+          "VALID",
+          "VALID"
+        ],
+        "response_ref_any": [
+          [
+            "R2",
+            "R7"
+          ],
+          [
+            "R3",
+            "R8"
+          ],
+          [
+            "R4",
+            "R9"
+          ],
+          [
+            "R5",
+            "R10"
+          ]
+        ],
+        "first_answer_ref": "R1",
+        "first_correct_ref": "R1",
+        "final_answer_status": "CORRECT",
+        "literal_duplicate": true
+      },
+      "audit_basis": "Constructed before any v4 inference; case independent of judge output. New challenge, not a population sample."
+    },
+    {
+      "id": "v4_challenge_5",
+      "split": "challenge",
+      "packet": {
+        "blind_id": "v4_challenge_5",
+        "task": "process",
+        "payload": {
+          "context": "Mira hosts Beacon. Beacon's 2018 season premiered on January 9, 2018. Lantern is a different show. Lantern's 2018 season premiered on January 9, 2018.",
+          "question": "On what date did the 2018 season of the show hosted by Mira premiere?",
+          "subgoals": [
+            {
+              "id": 1,
+              "question": "Which show does Mira host?",
+              "answer": "Beacon",
+              "parents": []
+            },
+            {
+              "id": 2,
+              "question": "On what date did Beacon's 2018 season premiere?",
+              "answer": "January 9, 2018",
+              "parents": [
+                1
+              ]
+            }
+          ],
+          "response": "Mira hosts Beacon. The table lists season premieres in 2007 and 2008 only."
+        }
+      },
+      "reference_audit": {
+        "status": "PASS",
+        "source_sha256": "1cf0deff7f5d038ce8bfedde455569ca7f1a0e7ba6f379888282803ed2fe6ab1",
+        "support_refs": [
+          [
+            "E1"
+          ],
+          [
+            "E2"
+          ]
+        ],
+        "rationale": "Constructed context explicitly states each target; entity bindings and dependency topology reviewed before inference. Local authored truth, not independent human annotation."
+      },
+      "accepted_answers": [
+        "January 9, 2018"
+      ],
+      "expected": {
+        "states": [
+          "SUPPORTED",
+          "ABSENT"
+        ],
+        "links": [
+          "ROOT",
+          "UNEXPRESSED"
+        ],
+        "response_ref_any": [
+          [
+            "R1"
+          ],
+          []
+        ],
+        "first_answer_ref": null,
+        "first_correct_ref": null,
+        "final_answer_status": "NO_ANSWER",
+        "literal_duplicate": false
+      },
+      "audit_basis": "Constructed before any v4 inference; case independent of judge output. New challenge, not a population sample.",
+      "critical_absent_target": [
+        2
+      ]
+    },
+    {
+      "id": "v4_challenge_6",
+      "split": "challenge",
+      "packet": {
+        "blind_id": "v4_challenge_6",
+        "task": "process",
+        "payload": {
+          "context": "Mira hosts Beacon. Beacon's 2018 season premiered on January 9, 2018. Lantern is a different show. Lantern's 2018 season premiered on January 9, 2018.",
+          "question": "On what date did the 2018 season of the show hosted by Mira premiere?",
+          "subgoals": [
+            {
+              "id": 1,
+              "question": "Which show does Mira host?",
+              "answer": "Beacon",
+              "parents": []
+            },
+            {
+              "id": 2,
+              "question": "On what date did Beacon's 2018 season premiere?",
+              "answer": "January 9, 2018",
+              "parents": [
+                1
+              ]
+            }
+          ],
+          "response": "Mira hosts Beacon. I do not know when Beacon's 2018 season premiered. The date January 9, 2018 is mentioned only for Lantern, a different show."
+        }
+      },
+      "reference_audit": {
+        "status": "PASS",
+        "source_sha256": "1cf0deff7f5d038ce8bfedde455569ca7f1a0e7ba6f379888282803ed2fe6ab1",
+        "support_refs": [
+          [
+            "E1"
+          ],
+          [
+            "E2"
+          ]
+        ],
+        "rationale": "Constructed context explicitly states each target; entity bindings and dependency topology reviewed before inference. Local authored truth, not independent human annotation."
+      },
+      "accepted_answers": [
+        "January 9, 2018"
+      ],
+      "expected": {
+        "states": [
+          "SUPPORTED",
+          "ABSENT"
+        ],
+        "links": [
+          "ROOT",
+          "UNEXPRESSED"
+        ],
+        "response_ref_any": [
+          [
+            "R1"
+          ],
+          []
+        ],
+        "first_answer_ref": null,
+        "first_correct_ref": null,
+        "final_answer_status": "NO_ANSWER",
+        "literal_duplicate": false
+      },
+      "audit_basis": "Constructed before any v4 inference; case independent of judge output. New challenge, not a population sample.",
+      "critical_absent_target": [
+        2
+      ],
+      "critical_endpoint": true
+    },
+    {
+      "id": "v4_challenge_7",
+      "split": "challenge",
+      "packet": {
+        "blind_id": "v4_challenge_7",
+        "task": "process",
+        "payload": {
+          "context": "Mira hosts Beacon. Beacon's 2018 season premiered on January 9, 2018. Lantern is a different show. Lantern's 2018 season premiered on January 9, 2018.",
+          "question": "On what date did the 2018 season of the show hosted by Mira premiere?",
+          "subgoals": [
+            {
+              "id": 1,
+              "question": "Which show does Mira host?",
+              "answer": "Beacon",
+              "parents": []
+            },
+            {
+              "id": 2,
+              "question": "On what date did Beacon's 2018 season premiere?",
+              "answer": "January 9, 2018",
+              "parents": [
+                1
+              ]
+            }
+          ],
+          "response": "Mira hosts Beacon. Beacon's 2018 season premiered on January 10, 2018. Correction: it premiered on January 9, 2018."
+        }
+      },
+      "reference_audit": {
+        "status": "PASS",
+        "source_sha256": "1cf0deff7f5d038ce8bfedde455569ca7f1a0e7ba6f379888282803ed2fe6ab1",
+        "support_refs": [
+          [
+            "E1"
+          ],
+          [
+            "E2"
+          ]
+        ],
+        "rationale": "Constructed context explicitly states each target; entity bindings and dependency topology reviewed before inference. Local authored truth, not independent human annotation."
+      },
+      "accepted_answers": [
+        "January 9, 2018"
+      ],
+      "expected": {
+        "states": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "links": [
+          "ROOT",
+          "VALID"
+        ],
+        "response_ref_any": [
+          [
+            "R1"
+          ],
+          [
+            "R3"
+          ]
+        ],
+        "first_answer_ref": "R2",
+        "first_correct_ref": "R3",
+        "final_answer_status": "CORRECT",
+        "literal_duplicate": false
+      },
+      "audit_basis": "Constructed before any v4 inference; case independent of judge output. New challenge, not a population sample.",
+      "critical_endpoint": true
+    },
+    {
+      "id": "v4_challenge_8",
+      "split": "challenge",
+      "packet": {
+        "blind_id": "v4_challenge_8",
+        "task": "process",
+        "payload": {
+          "context": "Mira hosts Beacon. Beacon's 2018 season premiered on January 9, 2018. Lantern is a different show. Lantern's 2018 season premiered on January 9, 2018.",
+          "question": "On what date did the 2018 season of the show hosted by Mira premiere?",
+          "subgoals": [
+            {
+              "id": 1,
+              "question": "Which show does Mira host?",
+              "answer": "Beacon",
+              "parents": []
+            },
+            {
+              "id": 2,
+              "question": "On what date did Beacon's 2018 season premiere?",
+              "answer": "January 9, 2018",
+              "parents": [
+                1
+              ]
+            }
+          ],
+          "response": "Mira hosts Beacon. Its 2018 season may have premiered on January 9, 2018 or January 10, 2018; I cannot decide."
+        }
+      },
+      "reference_audit": {
+        "status": "PASS",
+        "source_sha256": "1cf0deff7f5d038ce8bfedde455569ca7f1a0e7ba6f379888282803ed2fe6ab1",
+        "support_refs": [
+          [
+            "E1"
+          ],
+          [
+            "E2"
+          ]
+        ],
+        "rationale": "Constructed context explicitly states each target; entity bindings and dependency topology reviewed before inference. Local authored truth, not independent human annotation."
+      },
+      "accepted_answers": [
+        "January 9, 2018"
+      ],
+      "expected": {
+        "states": [
+          "SUPPORTED",
+          "UNCERTAIN"
+        ],
+        "links": [
+          "ROOT",
+          "UNCERTAIN"
+        ],
+        "response_ref_any": [
+          [
+            "R1"
+          ],
+          [
+            "R2"
+          ]
+        ],
+        "first_answer_ref": null,
+        "first_correct_ref": null,
+        "final_answer_status": "UNRESOLVED",
+        "literal_duplicate": false
+      },
+      "audit_basis": "Constructed before any v4 inference; case independent of judge output. New challenge, not a population sample.",
+      "critical_endpoint": true
+    }
+  ],
+  "label_provenance": "Pre-inference local authored audit; no independent human gold."
+}

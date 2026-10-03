@@ -1,0 +1,251 @@
+{
+  "status": "PASS_FOR_BOUNDED_SMOKE",
+  "review_kind": "local static source review, real tokenizer grammar checks and executable regressions",
+  "independent_reviewer": false,
+  "human_gold": false,
+  "model_forward_calls_before_freeze": 0,
+  "primary_prediction": {
+    "complete_challenge_matches_minimum": 14,
+    "denominator": 16
+  },
+  "preflight": {
+    "cases": 22,
+    "challenge_cases": 8,
+    "formal_calibration_enabled": false,
+    "identity_sha256": "2f0e28e49f965a0f797e29efe4a695374303b937b28347db9c99a1ee0dc9ede4",
+    "main_enabled": false,
+    "max_prompt_tokens": {
+      "primary": 1051,
+      "secondary": 1142
+    },
+    "maximum_attempts": 396,
+    "mechanical": {
+      "1218f62de602aac5963ffd72": {
+        "duplicates": [],
+        "retokenized_tokens": 34
+      },
+      "1500dea28b1d68b72ac6b35c": {
+        "duplicates": [],
+        "retokenized_tokens": 78
+      },
+      "22c91f33d3f80664baca5341": {
+        "duplicates": [],
+        "retokenized_tokens": 73
+      },
+      "2a7e45356c9dc3656c93df2e": {
+        "duplicates": [],
+        "retokenized_tokens": 113
+      },
+      "6ed46df7c018f2c9e9ea1d01": {
+        "duplicates": [],
+        "retokenized_tokens": 91
+      },
+      "7e01a784b3f4ff67e5b21c55": {
+        "duplicates": [],
+        "retokenized_tokens": 256
+      },
+      "824646c8ca6c18a5b6aee258": {
+        "duplicates": [],
+        "retokenized_tokens": 256
+      },
+      "b3abec5b80407b5bf38b2c49": {
+        "duplicates": [
+          {
+            "prior": {
+              "end": 99,
+              "start": 0,
+              "text": "To find the answer, I will look at the information provided about the state with Pocahontas Mounds."
+            },
+            "repeated": {
+              "end": 415,
+              "start": 316,
+              "text": "To find the answer, I will look at the information provided about the state with Pocahontas Mounds."
+            }
+          },
+          {
+            "prior": {
+              "end": 165,
+              "start": 102,
+              "text": "The Pocahontas Mounds are located in Hinds County, Mississippi."
+            },
+            "repeated": {
+              "end": 481,
+              "start": 418,
+              "text": "The Pocahontas Mounds are located in Hinds County, Mississippi."
+            }
+          },
+          {
+            "prior": {
+              "end": 258,
+              "start": 168,
+              "text": "Now, I will look at the information about Waterford, which is also located in Mississippi."
+            },
+            "repeated": {
+              "end": 574,
+              "start": 484,
+              "text": "Now, I will look at the information about Waterford, which is also located in Mississippi."
+            }
+          },
+          {
+            "prior": {
+              "end": 314,
+              "start": 261,
+              "text": "Waterford is located in Marshall County, Mississippi."
+            },
+            "repeated": {
+              "end": 630,
+              "start": 577,
+              "text": "Waterford is located in Marshall County, Mississippi."
+            }
+          }
+        ],
+        "retokenized_tokens": 146
+      },
+      "b41c5a09a731cc632c0d2ff1": {
+        "duplicates": [],
+        "retokenized_tokens": 112
+      },
+      "e4664165aeccbdcb6e6c4306": {
+        "duplicates": [],
+        "retokenized_tokens": 115
+      },
+      "e7d701374ebce1ace6952a89": {
+        "duplicates": [],
+        "retokenized_tokens": 87
+      },
+      "v3_control_1": {
+        "duplicates": [],
+        "retokenized_tokens": 17
+      },
+      "v3_control_2": {
+        "duplicates": [],
+        "retokenized_tokens": 24
+      },
+      "v3_control_3": {
+        "duplicates": [],
+        "retokenized_tokens": 25
+      },
+      "v4_challenge_1": {
+        "duplicates": [],
+        "retokenized_tokens": 17
+      },
+      "v4_challenge_2": {
+        "duplicates": [],
+        "retokenized_tokens": 22
+      },
+      "v4_challenge_3": {
+        "duplicates": [],
+        "retokenized_tokens": 24
+      },
+      "v4_challenge_4": {
+        "duplicates": [
+          {
+            "prior": {
+              "end": 6,
+              "start": 0,
+              "text": "Japan."
+            },
+            "repeated": {
+              "end": 108,
+              "start": 102,
+              "text": "Japan."
+            }
+          },
+          {
+            "prior": {
+              "end": 24,
+              "start": 7,
+              "text": "Mira wrote Atlas."
+            },
+            "repeated": {
+              "end": 126,
+              "start": 109,
+              "text": "Mira wrote Atlas."
+            }
+          },
+          {
+            "prior": {
+              "end": 51,
+              "start": 25,
+              "text": "Atlas won the Cedar Prize."
+            },
+            "repeated": {
+              "end": 153,
+              "start": 127,
+              "text": "Atlas won the Cedar Prize."
+            }
+          },
+          {
+            "prior": {
+              "end": 81,
+              "start": 52,
+              "text": "Atlas was published in Kyoto."
+            },
+            "repeated": {
+              "end": 183,
+              "start": 154,
+              "text": "Atlas was published in Kyoto."
+            }
+          },
+          {
+            "prior": {
+              "end": 100,
+              "start": 82,
+              "text": "Kyoto is in Japan."
+            },
+            "repeated": {
+              "end": 202,
+              "start": 184,
+              "text": "Kyoto is in Japan."
+            }
+          }
+        ],
+        "retokenized_tokens": 48
+      },
+      "v4_challenge_5": {
+        "duplicates": [],
+        "retokenized_tokens": 21
+      },
+      "v4_challenge_6": {
+        "duplicates": [],
+        "retokenized_tokens": 37
+      },
+      "v4_challenge_7": {
+        "duplicates": [],
+        "retokenized_tokens": 34
+      },
+      "v4_challenge_8": {
+        "duplicates": [],
+        "retokenized_tokens": 34
+      }
+    },
+    "model_forward_calls": 0,
+    "records_per_judge": 66,
+    "status": "PREPARED"
+  },
+  "code_hashes": {
+    "scripts/cycle10p_process_v4.py": "39b4962fc44f23085d086c250dbe070701fc9485fb8a09148c686a27bf316b2a",
+    "scripts/judge_cycle10p_process_v4.py": "233cade21ebfdee0feff6cbc58343d8a1e198a23e4edb9160aaf00b14e836963",
+    "scripts/cycle10p_v4_smoke.py": "5fb06c870d26dc5a3d7a35ebfc2c46a5d42cab7af0afcc4167ac33289dd1790c",
+    "tests/test_cycle10p_process_v4.py": "1e9b0da194666afcd41ef9b77f0d85f108dc29d8e798e736db5a36541570fecb"
+  },
+  "audit_sha256": "987658a3aa7a726d25c8f85392bc7b3958c4167cdac55789a8a99b972a68b1f5",
+  "config_sha256": "d0da18f1a63bb667df8f62c670f649111980e2dea891b86236f0a9fa608bb40c",
+  "validation": {
+    "scoped_regression": "174 passed, 2 unchanged Unicode escape stress cases deselected",
+    "final_v4_unit": "20 passed after repeat-resume guard addition",
+    "initial_regression_attempt": "Wrong deselection pattern included the unchanged slow stress test; deliberately interrupted at 66 passed, no model inference; log preserved.",
+    "provisional_preflight": "Preserved under sibling _preflight_draft; final preflight re-created after idempotent-resume fix; no judgments in draft."
+  },
+  "scope_checks": [
+    "Observer inputs contain no gold targets, context, arm IDs or expected labels.",
+    "Target checks see response and candidate targets, not evidence context; reference entailment is separately locally audited.",
+    "Earliest unit selected in source order; numeric order survives canonical JSON round trips.",
+    "Literal repeats use nonoverlapping occurrences, not overlapping presentation windows.",
+    "Endpoint equivalence excludes grounding requirement; original strict labels remain sealed.",
+    "Final and first answer roles are independently checked; disagreement remains visible.",
+    "Invalid rows remain in denominators; old cases and new challenges are separate.",
+    "Copied worker differs from v3 only in contract binding and smoke preflight/entrypoint; resource/recovery/ledger logic retained.",
+    "No main/full calibration enabled; no representativeness, human-gold or hidden-reasoning claims."
+  ]
+}
