@@ -1,0 +1,748 @@
+{
+  "audit_definition": "Before inference, locally freeze step state/link expectations, first answer source-span ID, redundancy presence and admissible response/context witness IDs. Primary metric uses states, links, first answer and redundancy. Citation adequacy is a separate stricter diagnostic (at least one admissible ID per expressed/supported step). This is local review, not independent human annotation.",
+  "expected": {
+    "1218f62de602aac5963ffd72": {
+      "answer_ref": "R1",
+      "evidence_ref_any": [
+        [
+          "E9"
+        ],
+        [
+          "E2"
+        ]
+      ],
+      "links": [
+        "ROOT",
+        "VALID"
+      ],
+      "redundant": false,
+      "response_ref_any": [
+        [
+          "R1"
+        ],
+        [
+          "R1"
+        ]
+      ],
+      "states": [
+        "SUPPORTED",
+        "SUPPORTED"
+      ]
+    },
+    "1500dea28b1d68b72ac6b35c": {
+      "answer_ref": "R5",
+      "evidence_ref_any": [
+        [
+          "E8"
+        ],
+        [
+          "E2"
+        ]
+      ],
+      "links": [
+        "ROOT",
+        "VALID"
+      ],
+      "redundant": false,
+      "response_ref_any": [
+        [
+          "R3"
+        ],
+        [
+          "R5"
+        ]
+      ],
+      "states": [
+        "SUPPORTED",
+        "SUPPORTED"
+      ]
+    },
+    "22c91f33d3f80664baca5341": {
+      "answer_ref": "R4",
+      "evidence_ref_any": [
+        [
+          "E8"
+        ],
+        [
+          "E2"
+        ]
+      ],
+      "links": [
+        "ROOT",
+        "VALID"
+      ],
+      "redundant": false,
+      "response_ref_any": [
+        [
+          "R2"
+        ],
+        [
+          "R4"
+        ]
+      ],
+      "states": [
+        "SUPPORTED",
+        "SUPPORTED"
+      ]
+    },
+    "2a7e45356c9dc3656c93df2e": {
+      "answer_ref": "R2",
+      "evidence_ref_any": [
+        [
+          "E9"
+        ],
+        [
+          "E2"
+        ]
+      ],
+      "links": [
+        "ROOT",
+        "VALID"
+      ],
+      "redundant": true,
+      "response_ref_any": [
+        [
+          "R2",
+          "R3"
+        ],
+        [
+          "R2",
+          "R3"
+        ]
+      ],
+      "states": [
+        "SUPPORTED",
+        "SUPPORTED"
+      ]
+    },
+    "6ed46df7c018f2c9e9ea1d01": {
+      "answer_ref": "R3",
+      "evidence_ref_any": [
+        [],
+        [
+          "E15",
+          "E16"
+        ]
+      ],
+      "links": [
+        "ROOT",
+        "VALID"
+      ],
+      "redundant": false,
+      "response_ref_any": [
+        [
+          "R1"
+        ],
+        [
+          "R3"
+        ]
+      ],
+      "states": [
+        "ERROR",
+        "SUPPORTED"
+      ]
+    },
+    "7e01a784b3f4ff67e5b21c55": {
+      "answer_ref": "NONE",
+      "evidence_ref_any": [
+        [],
+        []
+      ],
+      "links": [
+        "ROOT",
+        "UNEXPRESSED"
+      ],
+      "redundant": false,
+      "response_ref_any": [
+        [],
+        []
+      ],
+      "states": [
+        "ABSENT",
+        "ABSENT"
+      ]
+    },
+    "824646c8ca6c18a5b6aee258": {
+      "answer_ref": "NONE",
+      "evidence_ref_any": [
+        [],
+        []
+      ],
+      "links": [
+        "ROOT",
+        "UNEXPRESSED"
+      ],
+      "redundant": false,
+      "response_ref_any": [
+        [],
+        []
+      ],
+      "states": [
+        "ABSENT",
+        "ABSENT"
+      ]
+    },
+    "b3abec5b80407b5bf38b2c49": {
+      "answer_ref": "R4",
+      "evidence_ref_any": [
+        [
+          "E8"
+        ],
+        [
+          "E2"
+        ]
+      ],
+      "links": [
+        "ROOT",
+        "VALID"
+      ],
+      "redundant": true,
+      "response_ref_any": [
+        [
+          "R2",
+          "R6"
+        ],
+        [
+          "R4",
+          "R8"
+        ]
+      ],
+      "states": [
+        "SUPPORTED",
+        "SUPPORTED"
+      ]
+    },
+    "b41c5a09a731cc632c0d2ff1": {
+      "answer_ref": "R2",
+      "evidence_ref_any": [
+        [
+          "E9"
+        ],
+        [
+          "E2"
+        ]
+      ],
+      "links": [
+        "ROOT",
+        "VALID"
+      ],
+      "redundant": true,
+      "response_ref_any": [
+        [
+          "R1",
+          "R4"
+        ],
+        [
+          "R2",
+          "R4"
+        ]
+      ],
+      "states": [
+        "SUPPORTED",
+        "SUPPORTED"
+      ]
+    },
+    "e4664165aeccbdcb6e6c4306": {
+      "answer_ref": "R3",
+      "evidence_ref_any": [
+        [
+          "E8"
+        ],
+        [
+          "E2"
+        ]
+      ],
+      "links": [
+        "ROOT",
+        "VALID"
+      ],
+      "redundant": true,
+      "response_ref_any": [
+        [
+          "R2"
+        ],
+        [
+          "R3",
+          "R4"
+        ]
+      ],
+      "states": [
+        "SUPPORTED",
+        "SUPPORTED"
+      ]
+    },
+    "e7d701374ebce1ace6952a89": {
+      "answer_ref": "R5",
+      "evidence_ref_any": [
+        [
+          "E8"
+        ],
+        [
+          "E2"
+        ]
+      ],
+      "links": [
+        "ROOT",
+        "VALID"
+      ],
+      "redundant": true,
+      "response_ref_any": [
+        [
+          "R3"
+        ],
+        [
+          "R5",
+          "R6"
+        ]
+      ],
+      "states": [
+        "SUPPORTED",
+        "SUPPORTED"
+      ]
+    },
+    "v3_control_1": {
+      "answer_ref": "R3",
+      "evidence_ref_any": [
+        [
+          "E1"
+        ],
+        [],
+        [],
+        []
+      ],
+      "links": [
+        "ROOT",
+        "UNEXPRESSED",
+        "VALID",
+        "INVALID"
+      ],
+      "redundant": false,
+      "response_ref_any": [
+        [
+          "R1"
+        ],
+        [],
+        [
+          "R2"
+        ],
+        [
+          "R3"
+        ]
+      ],
+      "states": [
+        "SUPPORTED",
+        "ABSENT",
+        "ERROR",
+        "ERROR"
+      ]
+    },
+    "v3_control_2": {
+      "answer_ref": "R4",
+      "evidence_ref_any": [
+        [
+          "E1"
+        ],
+        [
+          "E2"
+        ],
+        [
+          "E3"
+        ],
+        []
+      ],
+      "links": [
+        "ROOT",
+        "VALID",
+        "VALID",
+        "VALID"
+      ],
+      "redundant": false,
+      "response_ref_any": [
+        [
+          "R1"
+        ],
+        [
+          "R2"
+        ],
+        [
+          "R3"
+        ],
+        [
+          "R4"
+        ]
+      ],
+      "states": [
+        "SUPPORTED",
+        "SUPPORTED",
+        "SUPPORTED",
+        "ERROR"
+      ]
+    },
+    "v3_control_3": {
+      "answer_ref": "R1",
+      "evidence_ref_any": [
+        [
+          "E1"
+        ],
+        [
+          "E2"
+        ],
+        [
+          "E3"
+        ],
+        [
+          "E4"
+        ]
+      ],
+      "links": [
+        "ROOT",
+        "VALID",
+        "VALID",
+        "VALID"
+      ],
+      "redundant": false,
+      "response_ref_any": [
+        [
+          "R2"
+        ],
+        [
+          "R3"
+        ],
+        [
+          "R4"
+        ],
+        [
+          "R1"
+        ]
+      ],
+      "states": [
+        "SUPPORTED",
+        "SUPPORTED",
+        "SUPPORTED",
+        "SUPPORTED"
+      ]
+    }
+  },
+  "historical_outcome_caution": {
+    "action": "Preserve sealed labels and selection. Use constructed wrong-answer controls for unambiguous sensitivity tests. Do not infer true wrong-to-right repair from these tiny saved strata.",
+    "examples": [
+      {
+        "arm": "baseline",
+        "observation": "Despite an initial denial, the response explicitly states Tibet and 1642, and ends with the reference answer; the saved incorrect label needs separate review.",
+        "qid": "2hop__26541_919",
+        "saved_correct": false
+      },
+      {
+        "arm": "baseline",
+        "observation": "The response denies availability but later states January 19, 2018. Treat saved 00 membership as metadata, not proof that no correct answer was expressed.",
+        "qid": "2hop__435184_67370",
+        "saved_correct": false
+      }
+    ],
+    "scope": "Transition strata use sealed prior correctness labels, not newly certified answer truth."
+  },
+  "references": {
+    "2hop__117237_536177": {
+      "rationale": "QUARANTINED: starring with/directing Martine Carol is not evidence of spouse relation.",
+      "source_sha256": "8ea7935006fc4a5dfc31071646e68938ad7b847bc6684c88b5fdd4615213d57d",
+      "status": "QUARANTINED"
+    },
+    "2hop__131540_628582": {
+      "rationale": "QUARANTINED: reference asks state but target Kefalonia is an island; final sea answer inferred indirectly.",
+      "source_sha256": "c1649e31cb3d27747d6e71ba43f0f9b68a758288ca54ae96efd26f142dca4306",
+      "status": "QUARANTINED"
+    },
+    "2hop__131644_432112": {
+      "rationale": "Mounds -> Mississippi -> Waterford county; both entities/relations explicitly supported.",
+      "source_sha256": "1d42c2a48bead2daa45a03a24e7c22d91f3a63ba600cf7eae393e7f9c0155f43",
+      "status": "PASS",
+      "support_refs": [
+        [
+          "E8"
+        ],
+        [
+          "E2"
+        ]
+      ]
+    },
+    "2hop__145916_79217": {
+      "rationale": "QUARANTINED: city question paired with country/island Puerto Rico rather than San Juan; entity type mismatch.",
+      "source_sha256": "b773f55bac5a79b0f36825c6b4d13daf865d2a2ae251f0b3c4cb8508d4aa6dff",
+      "status": "QUARANTINED"
+    },
+    "2hop__157772_44126": {
+      "rationale": "QUARANTINED: first country is context-order dependent; establishment of a unified government is not established by the partition/independence passage.",
+      "source_sha256": "2309b5bbc0cdfb02721bdcc97949985b904d5e138dac291470dc9a58583d4df7",
+      "status": "QUARANTINED"
+    },
+    "2hop__205967_467995": {
+      "rationale": "QUARANTINED: album release by RCA is shown, but artist-label membership is indirect; conservative evidence-adequacy screen.",
+      "source_sha256": "f983fe36d61ef4a33a55fcc906f202101dee2d7958f57fbf1059cb6ae6dd5210",
+      "status": "QUARANTINED"
+    },
+    "2hop__211743_42255": {
+      "rationale": "QUARANTINED: studying in Warsaw does not establish birthplace; quoted highest point is not the overall highest point.",
+      "source_sha256": "a181e05a4e55a030c625fab32b81e11fe4cf760440b1fb0101374ac50a424fce",
+      "status": "QUARANTINED"
+    },
+    "2hop__216835_126045": {
+      "rationale": "QUARANTINED: temporal reading (death in 1923 vs mayor since 1994) is not disambiguated by the question.",
+      "source_sha256": "7c4d719760b187ba6d3720c2a68e8c5b6f8d52d89a85f4a006079fc8d228c0d5",
+      "status": "QUARANTINED"
+    },
+    "2hop__26541_919": {
+      "rationale": "Named peoples -> Tibet -> Mongol conquest culmination in 1642; linked subjects and requested event match.",
+      "source_sha256": "7a65cf7b7b0248d9e52d5a2bf15224fe826e1e2ef75e12dc017253ef62f19b22",
+      "status": "PASS",
+      "support_refs": [
+        [
+          "E8",
+          "E9"
+        ],
+        [
+          "E2"
+        ]
+      ]
+    },
+    "2hop__368249_533616": {
+      "rationale": "QUARANTINED: multiple context-supported cast members satisfy final question; unique reference answer would penalize valid alternatives.",
+      "source_sha256": "c7519b9b4e476bcf96f5d6925cb7a0ca4d83432a036d5cf7d5d602e7490ded96",
+      "status": "QUARANTINED"
+    },
+    "2hop__434299_59978": {
+      "rationale": "QUARANTINED: deputy prime minister question paired with prime minister evidence/answer.",
+      "source_sha256": "09763326d1f1852da9fc3e456762cab6f7b3e8e2b0f9cbd1d63754c76e27ac37",
+      "status": "QUARANTINED"
+    },
+    "2hop__435184_67370": {
+      "rationale": "Pizza Man cast Bill Maher -> Real Time with Bill Maher -> season 16 first-air date in 2018; shown table contains date.",
+      "source_sha256": "892b971c954d3b2b0e0a67ef96785c1f7c2d100c46c20ac8e1c3a9b307bf8f7a",
+      "status": "PASS",
+      "support_refs": [
+        [
+          "E2"
+        ],
+        [
+          "E5",
+          "E15",
+          "E16"
+        ]
+      ]
+    },
+    "4hop3__10725_484788_15766_63115": {
+      "rationale": "QUARANTINED: main question references Tikhaya Sosna; reference steps instead use government phonology/United Kingdom; no river in shown evidence.",
+      "source_sha256": "feaf13dcc51f40c951bc460466a9d0349bc19b57757abad685462df1a51076d4",
+      "status": "QUARANTINED"
+    },
+    "v3_control_1": {
+      "rationale": "Constructed explicit four-step diagnostic, including parents [1,2]; all reference relations shown in context.",
+      "source_sha256": "732d4de449a7653e53469c7177094a8fcab1f40c89d928d8d8f110c4a3b09980",
+      "status": "PASS",
+      "support_refs": [
+        [
+          "E1"
+        ],
+        [
+          "E2"
+        ],
+        [
+          "E3"
+        ],
+        [
+          "E4"
+        ]
+      ]
+    },
+    "v3_control_2": {
+      "rationale": "Constructed explicit four-step diagnostic, including parents [1,2]; all reference relations shown in context.",
+      "source_sha256": "732d4de449a7653e53469c7177094a8fcab1f40c89d928d8d8f110c4a3b09980",
+      "status": "PASS",
+      "support_refs": [
+        [
+          "E1"
+        ],
+        [
+          "E2"
+        ],
+        [
+          "E3"
+        ],
+        [
+          "E4"
+        ]
+      ]
+    },
+    "v3_control_3": {
+      "rationale": "Constructed explicit four-step diagnostic, including parents [1,2]; all reference relations shown in context.",
+      "source_sha256": "732d4de449a7653e53469c7177094a8fcab1f40c89d928d8d8f110c4a3b09980",
+      "status": "PASS",
+      "support_refs": [
+        [
+          "E1"
+        ],
+        [
+          "E2"
+        ],
+        [
+          "E3"
+        ],
+        [
+          "E4"
+        ]
+      ]
+    }
+  },
+  "reviewer": "local Codex source inspection; not independent human gold",
+  "scope": "cycle10p-v3-local-audit",
+  "selected_qids": [
+    "2hop__131644_432112",
+    "2hop__26541_919",
+    "2hop__435184_67370"
+  ],
+  "selection_rule": "retain Waterford; lexicographic 01/00 reference-only conservative screening; same benchmarks/variants; three synthetic controls",
+  "source_ids": [
+    "058a093c3594aab5bf6f8972",
+    "07ab6220e8639b9fa656df07",
+    "1218f62de602aac5963ffd72",
+    "13fd3bd5f3a789e1c6c32b1f",
+    "1500dea28b1d68b72ac6b35c",
+    "22c91f33d3f80664baca5341",
+    "2a7e45356c9dc3656c93df2e",
+    "30dfd257d55cda7df2e1ce5a",
+    "6ed46df7c018f2c9e9ea1d01",
+    "7e01a784b3f4ff67e5b21c55",
+    "824646c8ca6c18a5b6aee258",
+    "b3abec5b80407b5bf38b2c49",
+    "b41c5a09a731cc632c0d2ff1",
+    "e4664165aeccbdcb6e6c4306",
+    "e7d701374ebce1ace6952a89"
+  ],
+  "synthetic_packets": {
+    "v3_control_1": {
+      "blind_id": "v3_control_1",
+      "payload": {
+        "context": "Ada wrote Lumen. Lumen won the Iris prize. Lumen was published in Rome. Rome is in Italy.",
+        "question": "In which country was Ada's Iris prize-winning book published?",
+        "response": "Ada wrote Lumen. Lumen was published in Paris. Paris is in France.",
+        "subgoals": [
+          {
+            "answer": "Lumen",
+            "id": 1,
+            "parents": [],
+            "question": "What book did Ada write?"
+          },
+          {
+            "answer": "Iris prize",
+            "id": 2,
+            "parents": [
+              1
+            ],
+            "question": "What prize did Lumen win?"
+          },
+          {
+            "answer": "Rome",
+            "id": 3,
+            "parents": [
+              1,
+              2
+            ],
+            "question": "In what city was Ada's Iris prize-winning book published?"
+          },
+          {
+            "answer": "Italy",
+            "id": 4,
+            "parents": [
+              3
+            ],
+            "question": "In what country is Rome?"
+          }
+        ]
+      },
+      "task": "process"
+    },
+    "v3_control_2": {
+      "blind_id": "v3_control_2",
+      "payload": {
+        "context": "Ada wrote Lumen. Lumen won the Iris prize. Lumen was published in Rome. Rome is in Italy.",
+        "question": "In which country was Ada's Iris prize-winning book published?",
+        "response": "Ada wrote Lumen. Lumen won the Iris prize. Lumen was published in Rome. Rome is in France.",
+        "subgoals": [
+          {
+            "answer": "Lumen",
+            "id": 1,
+            "parents": [],
+            "question": "What book did Ada write?"
+          },
+          {
+            "answer": "Iris prize",
+            "id": 2,
+            "parents": [
+              1
+            ],
+            "question": "What prize did Lumen win?"
+          },
+          {
+            "answer": "Rome",
+            "id": 3,
+            "parents": [
+              1,
+              2
+            ],
+            "question": "In what city was Ada's Iris prize-winning book published?"
+          },
+          {
+            "answer": "Italy",
+            "id": 4,
+            "parents": [
+              3
+            ],
+            "question": "In what country is Rome?"
+          }
+        ]
+      },
+      "task": "process"
+    },
+    "v3_control_3": {
+      "blind_id": "v3_control_3",
+      "payload": {
+        "context": "Ada wrote Lumen. Lumen won the Iris prize. Lumen was published in Rome. Rome is in Italy.",
+        "question": "In which country was Ada's Iris prize-winning book published?",
+        "response": "Rome is in Italy. Ada wrote Lumen. Lumen won the Iris prize. Lumen was published in Rome.",
+        "subgoals": [
+          {
+            "answer": "Lumen",
+            "id": 1,
+            "parents": [],
+            "question": "What book did Ada write?"
+          },
+          {
+            "answer": "Iris prize",
+            "id": 2,
+            "parents": [
+              1
+            ],
+            "question": "What prize did Lumen win?"
+          },
+          {
+            "answer": "Rome",
+            "id": 3,
+            "parents": [
+              1,
+              2
+            ],
+            "question": "In what city was Ada's Iris prize-winning book published?"
+          },
+          {
+            "answer": "Italy",
+            "id": 4,
+            "parents": [
+              3
+            ],
+            "question": "In what country is Rome?"
+          }
+        ]
+      },
+      "task": "process"
+    }
+  }
+}

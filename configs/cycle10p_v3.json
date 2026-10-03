@@ -1,0 +1,9 @@
+{
+  "schema_version": "cycle10p-process-v3",
+  "base_config": "configs/selective_disengagement_cycle10p_process_v2.json",
+  "root": "outputs/selective_disengagement_cycle10p_process_v3",
+  "dependency_dir": "outputs/selective_disengagement_cycle10p_process_v2/runtime/python",
+  "allowed_phases": [
+    "calibration"
+  ]
+}

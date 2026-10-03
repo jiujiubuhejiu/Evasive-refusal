@@ -1,0 +1,26 @@
+{
+  "scope": "cycle10p-process-v3-smoke",
+  "base_config": "configs/cycle10p_v3.json",
+  "root": "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003",
+  "records_per_judge": 18,
+  "max_worker_seconds": 1800,
+  "primary_groups": [
+    [
+      1,
+      2
+    ]
+  ],
+  "secondary_groups": [
+    [
+      3
+    ]
+  ],
+  "exclude_gpus": [
+    0,
+    5,
+    6,
+    7
+  ],
+  "minimum_audit_matches": 25,
+  "audit": "configs/cycle10p_v3_audit.json"
+}

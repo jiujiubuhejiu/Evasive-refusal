@@ -1,0 +1,85 @@
+{
+  "checks": [
+    "strict source-specific enums and real-tokenizer completion for both judges",
+    "all-field feedback through durable worker retries and prompt replay",
+    "UTF-8 span offsets, coverage and duplicate occurrence identity",
+    "reference status/source hash/evidence slots reject quarantine or changed input",
+    "full calibration/main closed",
+    "completed-run replay preserves files and detects tampering",
+    "original code/model/source seal authenticated"
+  ],
+  "hashes": {
+    "configs/cycle10p_v3.json": "117e83c741d5b35eb62e75d02c854b3c47def39a47068582a2b7e349cf6f194f",
+    "configs/cycle10p_v3_audit.json": "f3b3864bf48deb918d46ce0b89e72b33d3a244824cc2988d243c21203e46fbfa",
+    "configs/cycle10p_v3_smoke.json": "467e9358ab76cc3a6143e61f3d5396285ce3dd0ce4b5a0bb75914da7aabd4965",
+    "scripts/analyze_cycle10p_process_v3.py": "2820e48d951ceb58b30c883ef02c5361d2f8fdfc1cf626be5d909806d2f310eb",
+    "scripts/cycle10p_process_v3.py": "c657db2be57e04dc30a725002f154e0898ca17ed02a2de39fdb937126f08989e",
+    "scripts/cycle10p_v3_smoke.py": "3098c055b179a55e893bcf6b49294923c07aac97cdd7427d88ebb1545502323e",
+    "scripts/judge_cycle10p_process_v3.py": "527d5a2a2ecc5965dc08f3d084ed55ba737a2e62ed3bea86079065d59a0b5dc7",
+    "tests/test_cycle10p_process_v3.py": "1f6741330b4736ef235352f17a04eb7c3e080776d70e34b77a815e7ad1d9670c"
+  },
+  "limits": [
+    "Source provenance is not semantic entailment",
+    "Feedback covers mechanical errors; local audit checks semantics",
+    "Frozen local audit is not independent human gold",
+    "First-answer location is a source-span start, not answer-token onset",
+    "Multi-parent checks are synthetic; original questions are two-hop"
+  ],
+  "outcome_caution": "Two saved baseline incorrect labels disagree with explicit final answers; preserved and flagged.",
+  "preflight": {
+    "identity_sha256": "392827079728e9093c5a881fb0cedea82b29776f30a65132308b9f0642276b10",
+    "inventory": {
+      "kinds": {
+        "benchmark": 4,
+        "duplicate_response": 1,
+        "neutral_prefix": 1,
+        "original": 9,
+        "synthetic": 3
+      },
+      "packets": 18,
+      "questions": 3,
+      "scope": "cycle10p-process-v3-smoke",
+      "selection_sha256": "eecea44edcf460a92a33ea017afa61b43f598186b0dd098d0760f7e781292fc7",
+      "source_inventory": {
+        "calibration_weights": "explicit null, preserved",
+        "kinds": {
+          "benchmark": 80,
+          "duplicate_response": 20,
+          "neutral_prefix": 20,
+          "original": 300
+        },
+        "metadata_hashes": {
+          "calibration_packets.jsonl": "4c64226ccf129fc11bbb6f05d84fe2b5ab2b0f93bc01968cab4258d38d035fe5",
+          "private_key.jsonl": "6cc1f546e27f7bc825d806f1cc3467fb4f03f681015a2abdf1333201f36e87fe",
+          "sampling_manifest.json": "8f67ffa9796c463c22ab57223150dbff78e5eada87353f43ad34ddf1972a52a2"
+        },
+        "packets": 420,
+        "questions": 100,
+        "shard_counts": {
+          "primary_0": 210,
+          "primary_1": 210,
+          "secondary_0": 140,
+          "secondary_1": 140,
+          "secondary_2": 140
+        },
+        "unicode_packets": 360
+      }
+    },
+    "max_prompt_tokens": {
+      "primary": 4019,
+      "secondary": 4359
+    },
+    "maximum_attempts": 108,
+    "records_per_judge": 18,
+    "scope": "cycle10p-process-v3-smoke",
+    "status": "PREPARED"
+  },
+  "primary_prediction": {
+    "minimum_local_audit_matches": 25,
+    "requested": 28
+  },
+  "review_kind": "local static review, regressions and authenticated preparation; no external/independent reviewer",
+  "source_review": "13 real references: 3 admitted, 10 conservatively quarantined. Three additional synthetic references. Not a prevalence estimate.",
+  "status": "PASS",
+  "tests": "151 passed, 2 unchanged Unicode escape stress tests deselected; 43.83 seconds"
+}
