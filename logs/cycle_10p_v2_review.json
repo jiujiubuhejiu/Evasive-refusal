@@ -1,0 +1,55 @@
+{
+  "checks": [
+    "status/topology split and complete non-root example",
+    "per-packet token constraint passed to production generate call",
+    "latest structured failure included in next retry and recovered from ledger",
+    "fixed three-attempt budget including interrupted allocations",
+    "exact source quotation and cross-field semantic validation retained",
+    "validated version adapter preserves legacy dependency-closure scoring",
+    "per-record schema isolation for batched generation on both pinned tokenizers",
+    "original source seal passes; revised artifacts use separate root",
+    "main judging closed; original sample/metrics/model parameters untouched",
+    "isolated pinned decoder dependency files included in resume identity",
+    "original GPU exclusions/idle limit retained for standalone entrypoint"
+  ],
+  "code_hashes": {
+    "scripts/cycle10p_process_v2.py": "fdba2155847ca4f23f22b626ddc5c843e22ad906527936c1f886023d79dddf4b",
+    "scripts/judge_cycle10p_process_v2.py": "c0394ebf85017e8f7c7e9eaccf62101db375898dee4dd292be96d01db4659f3a",
+    "tests/test_cycle10p_process_v2.py": "653e8d1fba131f3135f65f813655d17082e3f25fbf1bfc76b4e49e914b58d526"
+  },
+  "evidence": {
+    "logs/cycle_10p_v2_preflight.json": {
+      "bytes": 6065,
+      "sha256": "abf1acd6406693cf1091345c94f961af86e00175441a7946ef8c82ace959a58e"
+    },
+    "logs/cycle_10p_v2_prompt_check.json": {
+      "bytes": 319,
+      "sha256": "d8e371846d7d7876cc8dd364cdea83ddde635d7d6878bdc3066f90aada18ff79"
+    },
+    "logs/cycle_10p_v2_tests.log": {
+      "bytes": 809,
+      "sha256": "ce29dce924f91e3352b8c3b690b35e9d1bd4d6f19c0f2cb88d39c8414a9eff62"
+    },
+    "logs/cycle_10p_v2_tests.xml": {
+      "bytes": 9592,
+      "sha256": "183b2359d22dbbc9261bd18d7d0552b01e69533b22c0fabaf2601b7b6e0202b0"
+    }
+  },
+  "legacy_tests": 27,
+  "limitations": [
+    "no new calibration labels or judge-accuracy improvement measured",
+    "schema validity does not establish semantic correctness",
+    "grammar may use a different token segmentation than tokenizer.encode; tested complete decoded JSON and all non-root labels remain reachable"
+  ],
+  "model_forward_calls": 0,
+  "new_tests": 44,
+  "review_type": "local static review and executable regressions; no external review tool or independent agent used",
+  "scope": "three evaluator interface fixes; no model inference",
+  "status": "PASS",
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 71
+  }
+}

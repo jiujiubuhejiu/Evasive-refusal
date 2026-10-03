@@ -1,0 +1,17 @@
+{
+  "model_forward_calls": 0,
+  "records_per_role": 420,
+  "roles": {
+    "primary": {
+      "max_prompt_tokens": 3219,
+      "min_prompt_tokens": 591,
+      "over_limit": 0
+    },
+    "secondary": {
+      "max_prompt_tokens": 3684,
+      "min_prompt_tokens": 649,
+      "over_limit": 0
+    }
+  },
+  "status": "PASS"
+}
