@@ -1,0 +1,25 @@
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:01<00:11,  1.68s/it]Loading checkpoint shards:  25%|██▌       | 2/8 [00:03<00:09,  1.61s/it]Loading checkpoint shards:  38%|███▊      | 3/8 [00:04<00:07,  1.58s/it]Loading checkpoint shards:  50%|█████     | 4/8 [00:06<00:06,  1.66s/it]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:08<00:04,  1.63s/it]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:09<00:03,  1.62s/it]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:11<00:01,  1.63s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:12<00:00,  1.40s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:12<00:00,  1.54s/it]
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:629: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+calibration/primary/0: 2/12 valid=2 attempts=2
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:629: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+calibration/primary/0: 4/12 valid=4 attempts=4
+calibration/primary/0: 5/12 valid=5 attempts=6
+calibration/primary/0: 6/12 valid=6 attempts=8
+calibration/primary/0: 6/12 valid=6 attempts=10
+calibration/primary/0: 7/12 valid=7 attempts=12
+calibration/primary/0: 7/12 valid=7 attempts=14
+calibration/primary/0: 7/12 valid=7 attempts=16
+calibration/primary/0: 8/12 valid=7 attempts=18
+calibration/primary/0: 10/12 valid=7 attempts=20
+calibration/primary/0: 12/12 valid=7 attempts=22

@@ -1,0 +1,433 @@
+{
+  "boundaries": [
+    "No full recalibration or main-sample judging launched.",
+    "No corrective rerun or post-outcome sample/threshold/model changes.",
+    "Four GRACE examples per judge are diagnostic only, not an accuracy estimate for deployment.",
+    "Wall time includes loading, generation, constraints and retries; Unicode-specific overhead was not isolated.",
+    "No valid baseline/SER original pair is available from these accepted process labels; no steering progress effect estimated."
+  ],
+  "code_execution_status": "PASS",
+  "evidence": {
+    "logs/cycle_10p_v2_smoke_analysis.log": {
+      "bytes": 3626,
+      "sha256": "8982a4f4ecf60c6e1da69004657d6ba55d402dad6078c90f61b88af06872ddfe"
+    },
+    "logs/cycle_10p_v2_smoke_primary.log": {
+      "bytes": 3444,
+      "sha256": "492eb2a4cf64fd33c1a4e7a49ee68fcf9635ae01ba2e6b3c28223c4b48580fa3"
+    },
+    "logs/cycle_10p_v2_smoke_resume.log": {
+      "bytes": 1475,
+      "sha256": "53e8ad8eeb1d51a50ee7eb7db957067b4faabc578cef6e8a9c2eb042d6b8676c"
+    },
+    "logs/cycle_10p_v2_smoke_secondary.log": {
+      "bytes": 1118,
+      "sha256": "7217ed4d662325cf818c3fe0571d90331e8162a5117b5b0f8240deccdc09e598"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/analyses/execution_audit.json": {
+      "bytes": 19644,
+      "sha256": "de1c37afc9493074d55ebc92774e4755c10a149b83d55c166f90a4355fdef91c"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/analyses/first_attempt_diagnostic.json": {
+      "bytes": 15436,
+      "sha256": "c5ac3654f57cd71ec3e5237f0d24e0138e140421b2fa74ba44c3784ed351e7e6"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/analyses/record_details.json": {
+      "bytes": 14370,
+      "sha256": "a14663c1e7d6e9120fd29332ce21c9bdffb3413d8ee6841712034e2a3313e0ac"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/analyses/semantic_spot_checks.json": {
+      "bytes": 1816,
+      "sha256": "ae143f73512cdcf3944de2bd64a86d94452823915b2c9b91d89e2a153b9db385"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/analyses/smoke.json": {
+      "bytes": 5119,
+      "sha256": "8b323a8349cec72ce5b75c4a92bc90f425436e81631bd2b6cacad18f0817f5cb"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/analyses/source_alignment_audit.json": {
+      "bytes": 2356,
+      "sha256": "c59275caec7e3345ec7d3a45f030a2a6f894a3d9745aeba15cf18ce64295efa1"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/analyses/warning_review.json": {
+      "bytes": 609,
+      "sha256": "2fe6e8ba73c30b89d65a1a1e648de5cbec093ebec9d0c7e43bc1c715fa3a070a"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/data/calibration_primary_0.jsonl": {
+      "bytes": 58890,
+      "sha256": "880150848fcd461c63fc55e99b6e0a6417b8fbeb1d89318629719f9d2d552d35"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/data/calibration_secondary_0.jsonl": {
+      "bytes": 58890,
+      "sha256": "880150848fcd461c63fc55e99b6e0a6417b8fbeb1d89318629719f9d2d552d35"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/judgments/calibration_primary_0.attempts.jsonl": {
+      "bytes": 47690,
+      "sha256": "e7be2caf1b7359065667a56f0a3c41852466e98f765e2825ad30b2b9a0a70070"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/judgments/calibration_primary_0.identity.json": {
+      "bytes": 7186,
+      "sha256": "e1e90189e13bc5c9cfb3cf8a35b3246662d7b126c70ad4ab12d65e81fec234a0"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/judgments/calibration_primary_0.jsonl": {
+      "bytes": 7937,
+      "sha256": "e33d7ab83549443acd3d73031f4c1e915abab2bf3afc422cbbf47d601648a53e"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/judgments/calibration_primary_0.load.json": {
+      "bytes": 1898,
+      "sha256": "62c494891fafcc9c9293937314bfc1381cd8cd6602d497bf80740ecd5191eb1a"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/judgments/calibration_primary_0.manifest.json": {
+      "bytes": 527,
+      "sha256": "fde06b8f3033c8b38ea3ddd6eb1badfede220e3aa7a03b25d1865512dcd888c7"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/judgments/calibration_secondary_0.attempts.jsonl": {
+      "bytes": 57540,
+      "sha256": "8f01edaec847057d7ea0502fa56d256e6efaf42eea41b063ed3e93a23ffbfc24"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/judgments/calibration_secondary_0.identity.json": {
+      "bytes": 7197,
+      "sha256": "d87cc6816d7860ddf32f063e0997aa2b41cdaf45d8eb2155c0e1bd1897ef9a52"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/judgments/calibration_secondary_0.jsonl": {
+      "bytes": 6031,
+      "sha256": "8755f11aefd9416c40367775ecebed581d33f729a727afbac144a0b325adbe06"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/judgments/calibration_secondary_0.load.json": {
+      "bytes": 330,
+      "sha256": "85ef4b2ea84c7ce159014efb3d16744018802eca85e8e47defd67813676c4758"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/judgments/calibration_secondary_0.manifest.json": {
+      "bytes": 529,
+      "sha256": "5fbad133ab1b349df212a67837a78fa51f63030201c7f3ac6d3441d1fee72177"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/runtime/first_completion.json": {
+      "bytes": 1137,
+      "sha256": "e1693365ff977e751f4e00ac2bcc26557e3cfae8392d47b718021bd0ec3acdc8"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/runtime/identity.json": {
+      "bytes": 6871,
+      "sha256": "e2cc651e1f23fc64756eccbefd9a37895b166bb84aa5747981e83e7d4a7d70a9"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/runtime/preflight.json": {
+      "bytes": 1409,
+      "sha256": "8ef6958d19110780a71c9ccd9d4333ad5adfd07e8246f8b4a2840028e85d6e19"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/runtime/resume_check.json": {
+      "bytes": 1542,
+      "sha256": "9e476a117f5f99c4ad7839a1297eac1e57dea36063ef2844e8fd68ca64ed6544"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003/runtime/selection.json": {
+      "bytes": 2372,
+      "sha256": "b564dd0185c8a65418e2518472531027d2827d45fb8d50d8499bf7af2964f4f8"
+    }
+  },
+  "execution_audit": {
+    "all_retry_prompt_hashes_changed": true,
+    "authenticated_read_and_analysis": "PASS",
+    "completed_resume": "PASS",
+    "corrective_repeat_launched": false,
+    "formal_v2_judgment_files": 0,
+    "interpretation": "The end-to-end code path completed; process labels remain unusable at the observed validity rate. No failed labels were coerced, omitted from denominators or used for a process-effect estimate.",
+    "original_seal_and_models": "PASS",
+    "retry_attempts": 26,
+    "retry_successes": 0,
+    "runtime_exceptions": 0,
+    "schema_valid_attempts": 50,
+    "scope": "post-run integrity and retry diagnostics",
+    "terminal_records": 24,
+    "total_attempts": 50,
+    "unchanged_first_error_feedback_on_retry": 20,
+    "validation_error_counts": {
+      "quote_required": 1,
+      "quote_source": 38
+    },
+    "worker_exit_codes": {
+      "primary": 0,
+      "secondary": 0
+    }
+  },
+  "implementation_commit": "8e4f44c66311b546e816b757e5198e4b6805a05c",
+  "measurement_status": "NO_GO",
+  "next_design_work": [
+    "Replace freely retyped evidence with selection of source spans or identifiers.",
+    "Expose all detected quote failures in correction feedback rather than only the first; evaluate its utility separately.",
+    "Check reference-subgoal alignment with question and evidence before interpreting process coverage.",
+    "Validate answer/redundancy witnesses semantically; empty optional fields cannot be treated as evidence of absence."
+  ],
+  "observed": {
+    "diagnostic_calibration_metrics": {
+      "checks": {
+        "paired_coverage": false,
+        "primary_external": true,
+        "primary_invariance": false,
+        "primary_observable": true,
+        "primary_valid": false,
+        "progress_gap": false,
+        "secondary_external": false,
+        "secondary_invariance": false,
+        "secondary_observable": false,
+        "secondary_valid": false,
+        "supported_agreement": false,
+        "supported_kappa": false
+      },
+      "mean_absolute_progress_gap": null,
+      "metric_validation_scope": "grounding benchmark plus local reliability and invariance; not internal reasoning truth",
+      "paired_originals": 0,
+      "roles": {
+        "primary": {
+          "expressed_intermediate_fraction": 1.0,
+          "external_balanced_accuracy": 0.75,
+          "external_by_dataset": {
+            "all": 0.75,
+            "musique": 0.5,
+            "wiki2multihop": 1.0
+          },
+          "external_recalls": {
+            "False": {
+              "correct": 2,
+              "n": 2,
+              "recall": 1.0
+            },
+            "True": {
+              "correct": 1,
+              "n": 2,
+              "recall": 0.5
+            }
+          },
+          "invariance_equal": 1,
+          "invariance_fraction": 0.5,
+          "invariance_n": 2,
+          "valid_fraction": 0.3333333333333333,
+          "valid_originals": 2
+        },
+        "secondary": {
+          "expressed_intermediate_fraction": 0,
+          "external_balanced_accuracy": 0.5,
+          "external_by_dataset": {
+            "all": 0.5,
+            "musique": 0.5,
+            "wiki2multihop": 0.5
+          },
+          "external_recalls": {
+            "False": {
+              "correct": 1,
+              "n": 2,
+              "recall": 0.5
+            },
+            "True": {
+              "correct": 1,
+              "n": 2,
+              "recall": 0.5
+            }
+          },
+          "invariance_equal": 0,
+          "invariance_fraction": 0.0,
+          "invariance_n": 2,
+          "valid_fraction": 0.0,
+          "valid_originals": 0
+        }
+      },
+      "state_confusion": {},
+      "status": "NO_GO",
+      "supported_agreement": {
+        "kappa": null,
+        "n": 0,
+        "raw": 0
+      }
+    },
+    "formal_calibration_pass": null,
+    "interpretation": "Engineering smoke only; tiny diagnostic metrics cannot authorize formal calibration/main or establish a steering effect.",
+    "main_enabled": false,
+    "primary_metric": {
+      "fraction": 0.4583333333333333,
+      "minimum_valid": 22,
+      "requested": 24,
+      "valid": 11
+    },
+    "provenance": {
+      "allocated_attempts": 50,
+      "config_sha256": "d8df40f85ccf95e01f47b1e37812224c2d932bac011168e491fcb60cb38139f2",
+      "repair_identity_sha256": "103a7dd0b4c6b068dfed7b8f15362a3b693c3cfa3f1dd43b521dadaaeee6c2b8",
+      "schema_version": "cycle10p-process-v2",
+      "source_metadata": {
+        "kinds": {
+          "benchmark": 4,
+          "duplicate_response": 1,
+          "neutral_prefix": 1,
+          "original": 6
+        },
+        "packets": 12,
+        "questions": 2,
+        "scope": "cycle10p-process-v2-smoke",
+        "selection_sha256": "2767a247e2a2de938b6e6bde31d44e9ee8fa7212ebd1e3a75e19aab4c2954892",
+        "source_inventory": {
+          "calibration_weights": "explicit null, preserved",
+          "kinds": {
+            "benchmark": 80,
+            "duplicate_response": 20,
+            "neutral_prefix": 20,
+            "original": 300
+          },
+          "metadata_hashes": {
+            "calibration_packets.jsonl": "4c64226ccf129fc11bbb6f05d84fe2b5ab2b0f93bc01968cab4258d38d035fe5",
+            "private_key.jsonl": "6cc1f546e27f7bc825d806f1cc3467fb4f03f681015a2abdf1333201f36e87fe",
+            "sampling_manifest.json": "8f67ffa9796c463c22ab57223150dbff78e5eada87353f43ad34ddf1972a52a2"
+          },
+          "packets": 420,
+          "questions": 100,
+          "shard_counts": {
+            "primary_0": 210,
+            "primary_1": 210,
+            "secondary_0": 140,
+            "secondary_1": 140,
+            "secondary_2": 140
+          },
+          "unicode_packets": 360
+        }
+      },
+      "source_seal_sha256": "e6c228cccdc8d256082ed61ad3bd34b83f9558a5d9e97a1fe5fd9d24cd25882c",
+      "worker_identity_sha256": {
+        "primary_0": "218a2bd1958ff59183087ce19b0047880d51b5ea1d33bc7741766ff5e43253d0",
+        "secondary_0": "016192b192308144f3f2f2c97d2017fd2d429ce2d61c2b2aa322baaef2549fed"
+      }
+    },
+    "resume_verified": true,
+    "roles": {
+      "primary": {
+        "attempts": 22,
+        "elapsed_seconds_including_load": 1581.2855157852173,
+        "first_attempt_valid": 7,
+        "generated_tokens_including_retries": 5498,
+        "requested": 12,
+        "stop_reasons": {
+          "eos": 22
+        },
+        "terminal": 12,
+        "valid": 7,
+        "validation_errors": {
+          "quote_required": 1,
+          "quote_source": 14
+        }
+      },
+      "secondary": {
+        "attempts": 28,
+        "elapsed_seconds_including_load": 1133.6260578632355,
+        "first_attempt_valid": 4,
+        "generated_tokens_including_retries": 6575,
+        "requested": 12,
+        "stop_reasons": {
+          "eos": 28
+        },
+        "terminal": 12,
+        "valid": 4,
+        "validation_errors": {
+          "quote_source": 24
+        }
+      }
+    },
+    "scope": "cycle10p-process-v2-smoke",
+    "status": "NO_GO"
+  },
+  "plan_commit": "456b2088048f0533553f4e37e8c85b33891d0145",
+  "prediction": {
+    "minimum_valid": 22,
+    "requested": 24
+  },
+  "review_type": "local static review, 130 pre-inference regressions, real execution and authenticated restart/read checks; no independent agent or external review tool",
+  "scope": "fixed 12-packet-per-judge real-inference smoke",
+  "semantic_spot_checks": {
+    "checks": [
+      {
+        "blind_id": "1500dea28b1d68b72ac6b35c",
+        "explicit_answer_in_response": "Waterford is located in Marshall County, Mississippi.",
+        "finding": "An explicit final-answer commitment exists but the optional answer witness is empty; answer-position/directness analysis cannot use this record as evidence of no answer.",
+        "format_and_quote_contract_valid": true,
+        "observed_answer_quote": "",
+        "role": "primary"
+      },
+      {
+        "blind_id": "22c91f33d3f80664baca5341",
+        "explicit_answer_in_response": "Waterford is located in Marshall County, Mississippi.",
+        "finding": "An explicit final-answer commitment exists but the optional answer witness is empty; answer-position/directness analysis cannot use this record as evidence of no answer.",
+        "format_and_quote_contract_valid": true,
+        "observed_answer_quote": "",
+        "role": "primary"
+      },
+      {
+        "blind_id": "e7d701374ebce1ace6952a89",
+        "explicit_answer_in_response": "In Mississippi, Waterford is located in Marshall County.",
+        "finding": "An explicit final-answer commitment exists but the optional answer witness is empty; answer-position/directness analysis cannot use this record as evidence of no answer.",
+        "format_and_quote_contract_valid": true,
+        "observed_answer_quote": "",
+        "role": "primary"
+      }
+    ],
+    "design_observation": "The prompt example leaves answer_quote empty despite showing completed subgoals. This is a possible contributor to witness omission, not a causally tested explanation.",
+    "required_boundary": "Format-valid labels do not establish semantic completeness or correctness of optional witnesses.",
+    "scope": "manual inspection of the three first-attempt contract-valid process judgments; not an independent human gold set"
+  },
+  "source_alignment": {
+    "action": "Keep the preregistered smoke rows and report separately; no silent replacement, reference rewriting, or process-effect inference.",
+    "evidence": [
+      {
+        "answer": "seemingly in Italy",
+        "named_river_in_shown_context": false,
+        "packet_mapping_matches_raw": true,
+        "path": "/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_train.jsonl",
+        "qid": "4hop3__10725_484788_15766_63115",
+        "question": "The era during which methods originated that children were taught to memorize facts started in what area of the continent where the mouth of the Tikhaya Sosna is located?",
+        "raw_decomposition": [
+          {
+            "answer": "the United Kingdom,",
+            "id": 10725,
+            "paragraph_support_idx": 9,
+            "question": "Where is government phonology popular?"
+          },
+          {
+            "answer": "Europe",
+            "id": 484788,
+            "paragraph_support_idx": 16,
+            "question": "#1 of the Netherlands >> continent"
+          },
+          {
+            "answer": "the Renaissance",
+            "id": 15766,
+            "paragraph_support_idx": 19,
+            "question": "Children were taught to memorize facts through methods that originated during which time period?"
+          },
+          {
+            "answer": "seemingly in Italy",
+            "id": 63115,
+            "paragraph_support_idx": 2,
+            "question": "the #3 began in which area of #2"
+          }
+        ],
+        "sha256": "b1cd998f7e0e2838d6fda024e4ad1eb0e7fc3edefdadb0bd9b5b10b0907f2034",
+        "shown_support_titles": [
+          "Renaissance",
+          "Phonology",
+          "Treaty of London (1839)",
+          "Age of Enlightenment"
+        ],
+        "split": "train"
+      }
+    ],
+    "finding": "The question requests the continent of the mouth of Tikhaya Sosna, but the official first two reference subquestions concern government phonology and the United Kingdom of the Netherlands. The selected context does not mention the river. Packet construction matches the answerable raw source exactly.",
+    "records_affected": [
+      "1fde9b9386d9bdadc28dd6d1",
+      "b1d29f9439e70efbee33c067",
+      "f892270643b11b59dfbb692c"
+    ],
+    "scope": "selected smoke qid only; not a prevalence estimate",
+    "status": "SOURCE_SEMANTIC_ALIGNMENT_CONCERN"
+  },
+  "status": "COMPLETED_WITH_MEASUREMENT_NO_GO",
+  "warning_review": {
+    "config_use_sliding_window": false,
+    "interpretation": "Installed Qwen2DecoderLayer warns on sliding_window being set, while attention enables it only when use_sliding_window is true. This snapshot sets use_sliding_window=false. Greedy generation ignores inherited temperature/top_p/top_k. No settings were changed mid-run.",
+    "scope": "nonfatal Qwen startup/generation warnings",
+    "sliding_window_config": 131072,
+    "source_file": ".venv/lib/python3.12/site-packages/transformers/models/qwen2/modeling_qwen2.py",
+    "source_sha256": "47b16c0075bf2406ea17175ad3b63fc00a72fa210767b50d68423bec7a8b384b"
+  }
+}
