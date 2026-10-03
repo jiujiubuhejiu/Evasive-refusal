@@ -1,0 +1,67 @@
+{
+  "fixes": [
+    "Only source-catalog mappings retain insertion order in prompt JSON; other keys retain canonical sorting.",
+    "Balanced device map plus single-record microbatches above 3000 rendered tokens; no input truncation or semantic setting change.",
+    "Expandable CUDA segments are recorded to reduce allocator fragmentation."
+  ],
+  "new_hashes": {
+    "configs/cycle10p_v3_smoke.json": "eabef4e1c6257047f778d547b253fd9e70601157a5b37134f86045fb9590bb32",
+    "scripts/cycle10p_process_v3.py": "83cffde1ac6f8e362f390c31d25461ce2e224c45f65b7c83f047296798ed2141",
+    "scripts/cycle10p_v3_smoke.py": "1adf878a941ec2157c02280e8aaec975997fa7b0afa9a27b996fa24596040bd2",
+    "scripts/judge_cycle10p_process_v3.py": "1b10ad4922709786ce4daa9d9c1ddc72ff108cb6079e6c8884ef455d71d0a42c",
+    "tests/test_cycle10p_process_v3.py": "37f2dc46942d115625824b0910212afef785249bb54e524f76ec6a58db541072"
+  },
+  "no_model_forward_before_freeze": true,
+  "preflight": {
+    "identity_sha256": "f18d8e8b784b8fa2f82099e7587e55ad4feea4fa692278765cf567cdc958730a",
+    "inventory": {
+      "kinds": {
+        "benchmark": 4,
+        "duplicate_response": 1,
+        "neutral_prefix": 1,
+        "original": 9,
+        "synthetic": 3
+      },
+      "packets": 18,
+      "questions": 3,
+      "scope": "cycle10p-process-v3-smoke",
+      "selection_sha256": "eecea44edcf460a92a33ea017afa61b43f598186b0dd098d0760f7e781292fc7",
+      "source_inventory": {
+        "calibration_weights": "explicit null, preserved",
+        "kinds": {
+          "benchmark": 80,
+          "duplicate_response": 20,
+          "neutral_prefix": 20,
+          "original": 300
+        },
+        "metadata_hashes": {
+          "calibration_packets.jsonl": "4c64226ccf129fc11bbb6f05d84fe2b5ab2b0f93bc01968cab4258d38d035fe5",
+          "private_key.jsonl": "6cc1f546e27f7bc825d806f1cc3467fb4f03f681015a2abdf1333201f36e87fe",
+          "sampling_manifest.json": "8f67ffa9796c463c22ab57223150dbff78e5eada87353f43ad34ddf1972a52a2"
+        },
+        "packets": 420,
+        "questions": 100,
+        "shard_counts": {
+          "primary_0": 210,
+          "primary_1": 210,
+          "secondary_0": 140,
+          "secondary_1": 140,
+          "secondary_2": 140
+        },
+        "unicode_packets": 360
+      }
+    },
+    "max_prompt_tokens": {
+      "primary": 4020,
+      "secondary": 4359
+    },
+    "maximum_attempts": 108,
+    "records_per_judge": 18,
+    "scope": "cycle10p-process-v3-smoke",
+    "status": "PREPARED"
+  },
+  "review_kind": "local code review and regression checks",
+  "sample_and_audit_unchanged": true,
+  "status": "PASS",
+  "tests": "155 passed, 2 unchanged Unicode stress tests deselected; 45.95 seconds"
+}

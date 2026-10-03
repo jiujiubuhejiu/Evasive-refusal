@@ -144,6 +144,17 @@ def generate_batch(model, encoded, packets, data, tokenizer, max_new):
                           prefix_allowed_tokens_fn=allowed)
 
 
+def bounded_batch(todo, c, attempts, feedback, tokenizer):
+    """Leave transient SDPA prefill headroom without truncating any input."""
+    batch, rest = todo[:c['judge']['batch_size']], todo[c['judge']['batch_size']:]
+    if len(batch) > 1:
+        counts = [contract.render_prompt(p, attempts[p['blind_id']], feedback.get(p['blind_id']), tokenizer)[1]['prompt_tokens']
+                  for p in batch]
+        if max(counts) > c['runtime']['single_record_prefill_threshold']:
+            return batch[:1], batch[1:] + rest
+    return batch, rest
+
+
 def preflight(cfg=contract.CONFIG):
     c, root = contract.configuration(cfg)
     identity = contract.repair_identity(cfg)
@@ -217,6 +228,7 @@ def run_prepared(c, root, repair, inp, phase, role, shard):
             if not pending:
                 return
             resources = resource_preflight(c, role, shard)
+            os.environ['PYTORCH_CUDA_ALLOC_CONF'] = c['runtime']['cuda_allocator']
             import torch
             from transformers import AutoModelForCausalLM
             torch.set_num_threads(2)
@@ -224,20 +236,23 @@ def run_prepared(c, root, repair, inp, phase, role, shard):
             v1.require(torch.cuda.is_available(), 'CUDA unavailable')
             data = contract.tokenizer_data(tokenizer)
             model = AutoModelForCausalLM.from_pretrained(
-                c['judge'][role], local_files_only=True, torch_dtype=torch.bfloat16, device_map='auto',
+                c['judge'][role], local_files_only=True, torch_dtype=torch.bfloat16, device_map=c['runtime']['model_placement'],
                 attn_implementation=c['judge']['attn_implementation'],
                 max_memory={i: '21GiB' for i in range(torch.cuda.device_count())}, low_cpu_mem_usage=True)
             v1.require(not any(str(d) in {'cpu', 'disk'} for d in model.hf_device_map.values()), 'CPU/disk offload forbidden')
             model.eval()
             artifacts.atomic(out.with_suffix('.load.json'), {
                 'identity_sha256': identity_hash, 'device_map': {k: str(v) for k, v in model.hf_device_map.items()},
+                'model_placement': c['runtime']['model_placement'],
+                'single_record_prefill_threshold': c['runtime']['single_record_prefill_threshold'],
+                'cuda_allocator': c['runtime']['cuda_allocator'],
                 'cuda_visible_devices': os.environ.get('CUDA_VISIBLE_DEVICES'), 'resource_preflight': resources})
             manifest('RUNNING')
             for task in ['benchmark', 'process']:
                 todo = [p for p in pending if p['task'] == task]
                 while todo:
                     v1.require(time.time() - started < c['runtime']['max_stage_seconds'], 'worker runtime bound')
-                    batch, todo = todo[:c['judge']['batch_size']], todo[c['judge']['batch_size']:]
+                    batch, todo = bounded_batch(todo, c, attempts, feedback, tokenizer)
                     texts, actual = [], []
                     for packet in batch:
                         bid, n = packet['blind_id'], attempts[packet['blind_id']]

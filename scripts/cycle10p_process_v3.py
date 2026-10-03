@@ -2,6 +2,7 @@
 from __future__ import annotations
 import copy
 import importlib.metadata
+import json
 from pathlib import Path
 import re
 import sys
@@ -227,6 +228,18 @@ def scores(value,packet):
     return result
 
 
+def prompt_json(value):
+    """Canonical order elsewhere, original source order for numbered catalogs."""
+    def ordered(item, field=None):
+        if isinstance(item, dict):
+            keys=list(item) if field in {'response_spans','context_spans'} else sorted(item)
+            return {k:ordered(item[k],k) for k in keys}
+        if isinstance(item, list):
+            return [ordered(x) for x in item]
+        return item
+    return json.dumps(ordered(value),ensure_ascii=False,separators=(',',':'))
+
+
 def messages(packet,attempt=0,feedback=None):
     v1.require(type(attempt) is int and 0<=attempt<3,'attempt outside repair budget')
     if packet['task']=='benchmark':
@@ -243,7 +256,7 @@ def messages(packet,attempt=0,feedback=None):
     if attempt:
         v1.require(feedback is not None,'retry requires feedback')
         data['validation_corrections']={'attempt_number':attempt+1,**feedback}
-    return [{'role':'system','content':prompt},{'role':'user','content':v1.canonical(data)}]
+    return [{'role':'system','content':prompt},{'role':'user','content':prompt_json(data)}]
 
 def load_dependencies(directory=None):
     directory = Path(directory or artifacts.read(CONFIG)['dependency_dir']).resolve()

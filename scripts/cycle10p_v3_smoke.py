@@ -63,7 +63,8 @@ def context(cfg=CONFIG, *, models=False, prepared=True):
     root = Path(plan['root'])
     for protected in (formal_root, Path(base['source_packet_root']),
                       Path('outputs/selective_disengagement_cycle10p_process_v2'),
-                      Path('outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003')):
+                      Path('outputs/selective_disengagement_cycle10p_process_v2_smoke_20261003'),
+                      Path('outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003')):
         a, b = root.resolve(), protected.resolve()
         v1.require(not a.is_relative_to(b) and not b.is_relative_to(a), 'smoke overlaps protected output root')
     repair = contract.repair_identity(plan['base_config'], models=models)
@@ -80,6 +81,10 @@ def context(cfg=CONFIG, *, models=False, prepared=True):
     excluded = set(base['runtime']['exclude_gpus']) | set(plan['exclude_gpus'])
     v1.require(len(chosen) == len(set(chosen)) and not set(chosen) & excluded, 'smoke GPU overlap/exclusion')
     c['runtime'].update(exclude_gpus=sorted(excluded), max_stage_seconds=plan['max_worker_seconds'])
+    policy={'model_placement':'balanced','single_record_prefill_threshold':3000,
+            'cuda_allocator':'expandable_segments:True'}
+    v1.require(plan['memory_policy']==policy,'corrective memory policy changed')
+    c['runtime'].update(policy)
     inputs = {(role, 0): root / f'data/calibration_{role}_0.jsonl' for role in ('primary', 'secondary')}
     selection = {'scope': SCOPE, 'selection_rule': audit['selection_rule'], 'source_inventory': inventory,
                  'audit_sha256': v1.sha(plan['audit']),

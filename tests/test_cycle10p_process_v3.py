@@ -195,6 +195,7 @@ def test_worker_retries_with_all_feedback_and_resumes(selected, tmp_path, monkey
     inp.write_text(json.dumps(packet) + '\n')
     original_hash = v1.sha(inp)
     c, _ = v1.config()
+    c['runtime'].update(model_placement='balanced',single_record_prefill_threshold=3000,cuda_allocator='expandable_segments:True')
     c['judge']['max_input_tokens']=20000
     c['judge']['max_new_tokens']=3000
     c.update(source_packet_root=str(source), revision={'allowed_phases': ['calibration']})
@@ -261,3 +262,27 @@ def test_worker_retries_with_all_feedback_and_resumes(selected, tmp_path, monkey
     worker.run_prepared(c,out,{'schema_version':v3.VERSION},inp,'calibration','primary',0)
     assert seen[3:] == seen[:3]  # Replay stored prompts; do not generate again.
     assert len(list(v1.rows(path))) == 1 and v1.sha(inp) == original_hash
+
+
+def test_prompt_keeps_source_order_past_nine_spans(selected):
+    packets,_,_=selected
+    packet=copy.deepcopy(packets['v3_control_3'])
+    packet['payload']['response']='\n'.join(f'Sentence {i}.' for i in range(1,15))
+    packet['payload']['context']=packet['payload']['response']
+    message=v3.messages(packet)[1]['content'];data=json.loads(message)['data']
+    assert list(data['response_spans'])==[f'R{i}' for i in range(1,15)]
+    assert list(data['context_spans'])==[f'E{i}' for i in range(1,15)]
+    assert message.index('"E2"')<message.index('"E10"')
+    assert message==v3.messages(packet)[1]['content']
+
+
+@pytest.mark.parametrize('lengths,expected_size', [([100,3000],2),([100,3001],1),([4000,100],1)])
+def test_long_prefill_microbatch_retains_records_and_budget(monkeypatch,lengths,expected_size):
+    from collections import Counter
+    packets=[{'blind_id':'a'},{'blind_id':'b'},{'blind_id':'c'}]
+    config={'judge':{'batch_size':2},'runtime':{'single_record_prefill_threshold':3000}}
+    mapping=dict(zip(['a','b'],lengths))
+    monkeypatch.setattr(v3,'render_prompt',lambda p,*args:('',{'prompt_tokens':mapping[p['blind_id']]}))
+    attempts=Counter();batch,rest=worker.bounded_batch(packets,config,attempts,{},None)
+    assert len(batch)==expected_size and batch+rest==packets
+    assert sum(attempts.values())==0
