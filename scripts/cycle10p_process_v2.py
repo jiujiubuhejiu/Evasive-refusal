@@ -12,6 +12,7 @@ from pathlib import Path
 import sys
 
 from scripts import cycle10p_common as v1
+from scripts import cycle10p_v2_artifacts as artifacts
 
 CONFIG = Path('configs/selective_disengagement_cycle10p_process_v2.json')
 VERSION = 'cycle10p-process-v2'
@@ -163,7 +164,7 @@ def validate(value, packet):
 
 def parse_validate(raw, packet):
     try:
-        value = v1.parse_object(raw)
+        value = artifacts.loads(raw)
     except (ValueError, TypeError) as exc:
         raise ContractError('$', raw[:240], 'one JSON object with unique keys: ' + str(exc)[:160], 'json') from exc
     return validate(value, packet)
@@ -205,7 +206,7 @@ def messages(packet, attempt=0, feedback=None):
 
 
 def load_dependencies(directory=None):
-    directory = Path(directory or v1.read(CONFIG)['dependency_dir']).resolve()
+    directory = Path(directory or artifacts.read(CONFIG)['dependency_dir']).resolve()
     v1.require(directory.is_dir(), 'Install pinned v2 dependencies using configs/cycle10p_v2_requirements.txt')
     if str(directory) not in sys.path:
         sys.path.insert(0, str(directory))
@@ -224,6 +225,8 @@ def schema_parser(packet):
 
 def tokenizer_data(tokenizer):
     from lmformatenforcer.integrations.transformers import build_token_enforcer_tokenizer_data
+    # Match generation-time decoding and preserve source quotation spacing.
+    tokenizer.clean_up_tokenization_spaces = False
     return build_token_enforcer_tokenizer_data(tokenizer)
 
 
@@ -248,11 +251,12 @@ def batch_constraint(data, packets):
 
 
 def configuration(cfg=CONFIG):
-    revision = v1.read(cfg)
+    revision = artifacts.read(cfg)
     v1.require(revision['schema_version'] == VERSION, 'unknown schema version')
     v1.require(revision['allowed_phases'] == ['calibration'], 'main gate remains closed')
     v1.require(revision['decoding'] == 'lm-format-enforcer==0.11.3', 'decoder configuration')
-    source, source_root = v1.config(revision['source_config'])
+    source = artifacts.read(revision['source_config'])
+    source_root = Path(source['root'])
     root = Path(revision['root'])
     a, b = root.resolve(), source_root.resolve()
     v1.require(not a.is_relative_to(b) and not b.is_relative_to(a), 'v2 output overlaps sealed v1')
@@ -265,11 +269,19 @@ def configuration(cfg=CONFIG):
 def repair_identity(cfg=CONFIG, models=False):
     c, root = configuration(cfg)
     source_cfg = c['revision']['source_config']
-    seal = v1.authenticate_seal(source_cfg, models=models)
+    seal = artifacts.read(Path(c['source_packet_root']) / 'runtime/seal.json')
+    v1.require(seal['config_sha256'] == v1.sha(source_cfg), 'source configuration changed')
+    for path, expected in {**seal['code_hashes'], **seal['prepared_hashes']}.items():
+        v1.require(v1.sha(path) == expected, 'sealed file changed: ' + path)
+    if models:
+        for role, saved in seal['models'].items():
+            v1.require(v1.model_identity(c['judge'][role]) == saved, 'model identity changed')
     dependency_dir = Path(c['revision']['dependency_dir'])
     load_dependencies(dependency_dir)
     code = [Path(__file__), Path('scripts/judge_cycle10p_process_v2.py'),
-            Path('tests/test_cycle10p_process_v2.py'), Path('configs/cycle10p_v2_requirements.txt')]
+            Path('scripts/cycle10p_v2_artifacts.py'), Path('scripts/analyze_cycle10p_process_v2.py'),
+            Path('tests/test_cycle10p_process_v2.py'), Path('tests/test_cycle10p_v2_artifacts.py'),
+            Path('configs/cycle10p_v2_requirements.txt')]
     dependency_hashes = {str(p): v1.sha(p) for module in ('lmformatenforcer', 'interegular')
                          for p in sorted((dependency_dir / module).rglob('*.py'))}
     return {'schema_version': VERSION, 'config_sha256': v1.sha(cfg),

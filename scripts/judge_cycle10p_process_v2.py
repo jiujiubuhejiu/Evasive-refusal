@@ -19,7 +19,8 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts import cycle10p_common as v1
 from scripts import cycle10p_process_v2 as contract
-from scripts.judge_cycle10p_process import durable_rows
+from scripts import cycle10p_v2_artifacts as artifacts
+from scripts.cycle10p_v2_artifacts import durable_rows
 
 
 def resource_preflight(c, role, shard):
@@ -47,20 +48,33 @@ def resource_preflight(c, role, shard):
 def restore_events(events, packets, identity_hash, max_attempts):
     """Recover the latest correction and count interrupted allocations as spent."""
     attempts, finished, feedback = Counter(), {}, {}
+    succeeded = set()
     for event in events:
         v1.require(event['identity_sha256'] == identity_hash, 'attempt identity changed')
         bid, n = event['blind_id'], event['attempt']
-        v1.require(bid in packets and type(n) is int, 'attempt input mismatch')
+        v1.require(bid in packets and type(n) is int and n >= 0, 'attempt input mismatch')
         if event['event'] == 'allocated':
+            v1.require(bid not in succeeded, 'attempt after successful completion')
             v1.require(n == attempts[bid] and n < max_attempts, 'attempt sequence/budget')
+            if 'retry_feedback' in event:
+                v1.require(event['retry_feedback'] == (feedback.get(bid) if n else None), 'allocated retry feedback mismatch')
             attempts[bid] += 1
             feedback[bid] = {'path': '$', 'actual': 'previous attempt interrupted before a durable completion',
                              'expected': 'one complete JSON object matching the schema', 'code': 'interrupted'}
         elif event['event'] == 'finished':
             v1.require(n == attempts[bid] - 1 and (bid, n) not in finished, 'unallocated/duplicate completion')
+            v1.require(type(event['parse_ok']) is bool, 'parse_ok must be Boolean')
+            try:
+                contract.parse_validate(event['raw_text'], packets[bid])
+            except contract.ContractError as exc:
+                v1.require(not event['parse_ok'] and event['feedback'] == exc.feedback
+                           and event['error'] == str(exc), 'failure metadata disagrees with raw completion')
+            else:
+                v1.require(event['parse_ok'] and event['feedback'] is None and event['error'] == '',
+                           'success metadata disagrees with raw completion')
             finished[bid, n] = event
             if event['parse_ok']:
-                contract.parse_validate(event['raw_text'], packets[bid])
+                succeeded.add(bid)
                 feedback.pop(bid, None)
             else:
                 v1.require(set(event['feedback']) == {'path', 'actual', 'expected', 'code'}, 'missing correction')
@@ -68,6 +82,40 @@ def restore_events(events, packets, identity_hash, max_attempts):
         else:
             raise ValueError('unknown ledger event')
     return attempts, finished, feedback
+
+
+def validate_record(row, packet, identity_hash, attempts, finished, max_attempts):
+    v1.require(set(row) == {'schema_version', 'blind_id', 'packet_sha256', 'identity_sha256',
+                            'parse_ok', 'judgment', 'error', 'attempt'}, 'output record keys')
+    bid, n = packet['blind_id'], row['attempt']
+    v1.require(row['blind_id'] == bid and row['schema_version'] == contract.VERSION
+               and row['identity_sha256'] == identity_hash and row['packet_sha256'] == v1.digest(packet),
+               'saved output identity')
+    v1.require(type(row['parse_ok']) is bool and isinstance(row['error'], str), 'output record types')
+    v1.require(n is None or (type(n) is int and 0 <= n < max_attempts), 'output attempt type/range')
+    if row['parse_ok']:
+        event = finished.get((bid, n))
+        v1.require(event is not None and event['parse_ok'] and row['error'] == '', 'missing durable successful completion')
+        v1.require(contract.parse_validate(event['raw_text'], packet) == row['judgment'], 'saved label changed')
+    else:
+        v1.require(row['judgment'] is None and bool(row['error']), 'failed output contains label or no error')
+        v1.require(not any(e['parse_ok'] for (key, _), e in finished.items() if key == bid),
+                   'successful completion marked failed')
+        if row['error'] == 'input exceeds frozen limit; not truncated':
+            v1.require(n == attempts[bid] and attempts[bid] < max_attempts, 'input-limit attempt mismatch')
+        else:
+            v1.require(attempts[bid] == max_attempts, 'premature exhausted output')
+            if n is None:
+                v1.require(row['error'] == 'attempt budget exhausted before valid completion', 'exhaustion reason')
+            else:
+                event = finished.get((bid, n))
+                v1.require(n == max_attempts - 1 and event is not None and not event['parse_ok']
+                           and event['error'] == row['error'], 'failed completion mismatch')
+
+
+def worker_identity(c, repair, inp, phase, role, shard):
+    return {**repair, 'input_sha256': v1.sha(inp), 'model': c['judge'][role],
+            'role': role, 'phase': phase, 'shard': shard, 'batch_size': c['judge']['batch_size']}
 
 
 def generate_batch(model, encoded, packets, data, tokenizer, max_new):
@@ -82,13 +130,14 @@ def preflight(cfg=contract.CONFIG):
     c, root = contract.configuration(cfg)
     identity = contract.repair_identity(cfg)
     source = Path(c['source_packet_root'])
-    packets = list(v1.rows(source / 'data/calibration_packets.jsonl'))
+    packets, _, shards, inventory = artifacts.source_metadata(c)
+    packets = list(packets.values())
     for packet in packets:
         contract.output_schema(packet)
         contract.messages(packet)
     return {'status': 'PASS', 'schema_version': contract.VERSION, 'packets': len(packets),
             'output_root': str(root), 'main_enabled': False, 'model_forward_calls': 0,
-            'identity_sha256': v1.digest(identity), 'identity': identity}
+            'identity_sha256': v1.digest(identity), 'identity': identity, 'source_metadata': inventory}
 
 
 def run(cfg, phase, role, shard):
@@ -101,13 +150,12 @@ def run(cfg, phase, role, shard):
     out = root / f'judgments/{phase}_{role}_{shard}.jsonl'
     out.parent.mkdir(parents=True, exist_ok=True)
     # Context managers release the lock and flush files even on failed generation.
-    with out.with_suffix('.lock').open('a') as lock:
+    with out.with_suffix('.lock').open('a', encoding='utf-8') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        identity = {**repair, 'input_sha256': v1.sha(inp), 'model': c['judge'][role],
-                    'role': role, 'phase': phase, 'shard': shard, 'batch_size': c['judge']['batch_size']}
-        v1.immutable(out.with_suffix('.identity.json'), identity)
+        identity = worker_identity(c, repair, inp, phase, role, shard)
+        artifacts.immutable(out.with_suffix('.identity.json'), identity)
         identity_hash = v1.digest(identity)
-        packets = v1.unique(v1.rows(inp), 'blind_id')
+        packets = v1.unique(artifacts.rows(inp), 'blind_id')
         events_path = out.with_suffix('.attempts.jsonl')
         events = durable_rows(events_path)
         done = v1.unique(durable_rows(out), 'blind_id')
@@ -116,13 +164,8 @@ def run(cfg, phase, role, shard):
         v1.require(max_attempts == 3, 'v2 attempt budget changed')
         attempts, finished, feedback = restore_events(events, packets, identity_hash, max_attempts)
         for bid, row in done.items():
-            v1.require(row['schema_version'] == contract.VERSION and row['identity_sha256'] == identity_hash
-                       and row['packet_sha256'] == v1.digest(packets[bid]), 'saved output identity')
-            if row['parse_ok']:
-                event = finished.get((bid, row['attempt']))
-                v1.require(event is not None and event['parse_ok'], 'missing durable successful completion')
-                v1.require(contract.parse_validate(event['raw_text'], packets[bid]) == row['judgment'], 'saved label changed')
-        with out.open('a') as oh, events_path.open('a') as eh:
+            validate_record(row, packets[bid], identity_hash, attempts, finished, max_attempts)
+        with out.open('a', encoding='utf-8', newline='\n') as oh, events_path.open('a', encoding='utf-8', newline='\n') as eh:
             def store(packet, judgment=None, error='', attempt=None):
                 row = {'schema_version': contract.VERSION, 'blind_id': packet['blind_id'],
                        'packet_sha256': v1.digest(packet), 'identity_sha256': identity_hash,
@@ -140,7 +183,7 @@ def run(cfg, phase, role, shard):
             started = time.time()
 
             def manifest(status):
-                v1.atomic(out.with_suffix('.manifest.json'), {
+                artifacts.atomic(out.with_suffix('.manifest.json'), {
                     'identity_sha256': identity_hash, 'schema_version': contract.VERSION,
                     'status': status, 'pid': os.getpid(), 'expected': len(packets), 'completed': len(done),
                     'valid': sum(r['parse_ok'] for r in done.values()), 'allocated_attempts': sum(attempts.values()),
@@ -166,7 +209,7 @@ def run(cfg, phase, role, shard):
                 max_memory={i: '21GiB' for i in range(torch.cuda.device_count())}, low_cpu_mem_usage=True)
             v1.require(not any(str(d) in {'cpu', 'disk'} for d in model.hf_device_map.values()), 'CPU/disk offload forbidden')
             model.eval()
-            v1.atomic(out.with_suffix('.load.json'), {
+            artifacts.atomic(out.with_suffix('.load.json'), {
                 'identity_sha256': identity_hash, 'device_map': {k: str(v) for k, v in model.hf_device_map.items()},
                 'cuda_visible_devices': os.environ.get('CUDA_VISIBLE_DEVICES'), 'resource_preflight': resources})
             manifest('RUNNING')
@@ -206,7 +249,7 @@ def run(cfg, phase, role, shard):
                         has_eos = eos in ids
                         if has_eos:
                             ids = ids[:ids.index(eos) + 1]
-                        raw = tokenizer.decode(ids, skip_special_tokens=True)
+                        raw = tokenizer.decode(ids, skip_special_tokens=True, clean_up_tokenization_spaces=False)
                         error, correction = '', None
                         try:
                             value = contract.parse_validate(raw, packet)

@@ -1,0 +1,100 @@
+{
+  "ascii_locale_matches_default": true,
+  "code_hashes": {
+    "scripts/analyze_cycle10p_process_v2.py": "2b9d654729f7ac8f4e35b111ee8dc2b0b8ddca2c088c51301f10d7dc509c1dbe",
+    "scripts/cycle10p_process_v2.py": "4d9e9bb6742d74478c48f1f297c7a0953f8c6036d0472af551d68faaa25757bc",
+    "scripts/cycle10p_v2_artifacts.py": "814960d0e24a1a847632d36280d0ceea8f0b4dcddbf95f4d964fa4739ff5f1fd",
+    "scripts/judge_cycle10p_process_v2.py": "7c799c50a22bee8a7d29bf04eed2c323795f38de178cc0404f790e7d539ab32f",
+    "tests/test_cycle10p_process_v2.py": "e1df90d77032e8bfad0d49c62d1d738711e4490e8c51ff331fa0b04813d9f085",
+    "tests/test_cycle10p_v2_artifacts.py": "90a1e5f37b28d4f7013ba2cc08b84c6c4893aa3fbe288e565b0195815a96b92d"
+  },
+  "evidence": {
+    "logs/cycle_10p_v2_absent_calibration_check.log": {
+      "bytes": 434,
+      "sha256": "8e03efa3d325e772a530ff2f788ac106044efceba7059e4e1fb04f81cc308af6"
+    },
+    "logs/cycle_10p_v2_ascii_preflight.json": {
+      "bytes": 6982,
+      "sha256": "cf22dd81ec9e78c2abf4bfc816512cc6e867e4fcd50b445d3703820a35a923c0"
+    },
+    "logs/cycle_10p_v2_encoding_reproduction.json": {
+      "bytes": 80,
+      "sha256": "c53725d20105bf3c0a317975ffeecf8f1b4700c7bcc27a14bc676b771cf721ff"
+    },
+    "logs/cycle_10p_v2_metadata_preflight.json": {
+      "bytes": 6982,
+      "sha256": "cf22dd81ec9e78c2abf4bfc816512cc6e867e4fcd50b445d3703820a35a923c0"
+    },
+    "logs/cycle_10p_v2_metadata_tests.log": {
+      "bytes": 903,
+      "sha256": "ec8efd7d200fd268c6ee79cfbb65f4375191edab9cfbb03f7419934c843ca3b6"
+    },
+    "logs/cycle_10p_v2_metadata_tests.xml": {
+      "bytes": 13306,
+      "sha256": "88986b294389bf2636d75b00493f0c7e3cb4fe0f84aa00f05b6011f2f728eb0e"
+    },
+    "logs/cycle_10p_v2_unicode_diagnostic.log": {
+      "bytes": 6597,
+      "sha256": "f1f53fa2961cda9a4c2b2cbaa7ee65e696ebcc28fe63c92b2a7597df3e7075ad"
+    },
+    "logs/cycle_10p_v2_unicode_prefix_probe.log": {
+      "bytes": 4029,
+      "sha256": "07b2b39ba0ee66405d9313b01cfa17a11f5a9e2756b707499fa05aff199b3e5a"
+    }
+  },
+  "fixes": [
+    "explicit strict UTF-8 JSON/JSONL with duplicate/nonfinite/surrogate rejection",
+    "archive interrupted bytes and retain complete unterminated final records",
+    "disable tokenizer cleanup to preserve exact quotation spacing",
+    "source packet/private-key/shard joins preserve null calibration weights",
+    "strict Boolean/attempt/feedback/raw-completion/terminal-record validation",
+    "authenticated v2 result reader understands source_seal_sha256 and compact manifests",
+    "calibration reader adapts validated step maps to unchanged v1 metrics; synthetic comparison exact"
+  ],
+  "legacy_seal": "PASS",
+  "limitations": [
+    "no real recalibration or judge-quality improvement measured",
+    "Unicode-escape decoding is correct in tested paths but expensive: two stress cases took 211.52 seconds; profiling locates cost in LMFE prefix-tree traversal",
+    "ordinary 97-case regression suite took 16.78 seconds; these synthetic timings are not an inference-throughput estimate"
+  ],
+  "model_forward_calls": 0,
+  "real_v2_judgment_files": 0,
+  "reproduced_baseline_encoding_error": {
+    "new_reader": "cycle10p-process-v2",
+    "old_reader": "UnicodeDecodeError"
+  },
+  "review_type": "local static review and executable regressions, no independent agent or external review tool",
+  "scope": "offline encoding and metadata compatibility review",
+  "source_inventory": {
+    "calibration_weights": "explicit null, preserved",
+    "kinds": {
+      "benchmark": 80,
+      "duplicate_response": 20,
+      "neutral_prefix": 20,
+      "original": 300
+    },
+    "metadata_hashes": {
+      "calibration_packets.jsonl": "4c64226ccf129fc11bbb6f05d84fe2b5ab2b0f93bc01968cab4258d38d035fe5",
+      "private_key.jsonl": "6cc1f546e27f7bc825d806f1cc3467fb4f03f681015a2abdf1333201f36e87fe",
+      "sampling_manifest.json": "8f67ffa9796c463c22ab57223150dbff78e5eada87353f43ad34ddf1972a52a2"
+    },
+    "packets": 420,
+    "questions": 100,
+    "shard_counts": {
+      "primary_0": 210,
+      "primary_1": 210,
+      "secondary_0": 140,
+      "secondary_1": 140,
+      "secondary_2": 140
+    },
+    "unicode_packets": 360
+  },
+  "status": "PASS",
+  "tests": {
+    "core_and_metadata": 97,
+    "failed": 0,
+    "legacy_contract_cases": 27,
+    "separately_completed_unicode_cases": 2,
+    "total_unique_passed": 99
+  }
+}

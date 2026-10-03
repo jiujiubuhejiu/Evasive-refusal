@@ -179,15 +179,20 @@ def test_latest_error_changes_retry_prompt_without_supplying_semantic_labels(exa
 
 
 def event(bid, kind, n, **extra):
+    if kind == 'finished':
+        extra.setdefault('feedback', None)
+        extra.setdefault('error', '')
     return {'blind_id': bid, 'event': kind, 'attempt': n, 'identity_sha256': 'identity', **extra}
 
 
 def test_retry_feedback_survives_durable_restart_and_interruption(example):
-    packet, _ = example
+    packet, value = example
     bid = packet['blind_id']
     correction = {'path': '$.steps.2.link_status', 'actual': '1',
                   'expected': list(v2.LINK_STATUSES), 'code': 'enum'}
-    events = [event(bid, 'allocated', 0), event(bid, 'finished', 0, parse_ok=False, feedback=correction)]
+    value['steps']['2']['link_status'] = '1'
+    events = [event(bid, 'allocated', 0), event(bid, 'finished', 0, parse_ok=False, feedback=correction,
+              error=v1.canonical(correction), raw_text=json.dumps(value))]
     counts, _, feedback = restore_events(events, {bid: packet}, 'identity', 3)
     assert counts[bid] == 1 and feedback[bid] == correction
     assert '"actual":"1"' in v2.messages(packet, counts[bid], feedback[bid])[1]['content']
@@ -209,7 +214,7 @@ def test_successful_ledger_completion_is_revalidated(example):
     _, _, feedback = restore_events(events, {bid: packet}, 'identity', 3)
     assert bid not in feedback
     events[-1]['raw_text'] = '{"bad":true}'
-    with pytest.raises(v2.ContractError):
+    with pytest.raises(ValueError, match='failure metadata disagrees'):
         restore_events(events, {bid: packet}, 'identity', 3)
 
 
@@ -245,7 +250,9 @@ def real_tokenizer(request):
     tokenizer = AutoTokenizer.from_pretrained(c['judge'][request.param], local_files_only=True, padding_side='left')
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token_id = tokenizer.eos_token_id
-    return tokenizer, v2.tokenizer_data(tokenizer)
+    data = v2.tokenizer_data(tokenizer)
+    tokenizer._test_token_fragments = data.tokenizer_tree.tokens_to_strs
+    return tokenizer, data
 
 
 def feed_tokens(callback, batch_id, tokenizer, prompt_ids, text, *, prior_ids=None):
@@ -262,6 +269,7 @@ def feed_tokens(callback, batch_id, tokenizer, prompt_ids, text, *, prior_ids=No
         # SentencePiece encode(word) may add a space absent inside an enum.
         candidates = []
         preferred = tokenizer.encode(target[len(base):], add_special_tokens=False)[:1]
+        preferred += tokenizer.encode(target[len(base):len(base) + 1], add_special_tokens=False)[-1:]
         for token in preferred:
             decoded = tokenizer.decode(generated + [token], clean_up_tokenization_spaces=False)
             if token in allowed and len(decoded) > len(base) and target.startswith(decoded):
@@ -282,6 +290,9 @@ def feed_tokens(callback, batch_id, tokenizer, prompt_ids, text, *, prior_ids=No
             generated.append(token)
             continue
         for token in allowed:
+            fragment = tokenizer._test_token_fragments.get(token, '')
+            if fragment and not any(target[len(base):].startswith(s) for s in [fragment, fragment.lstrip(' ')] if s):
+                continue
             decoded = tokenizer.decode(generated + [token], clean_up_tokenization_spaces=False)
             if len(decoded) > len(base) and target.startswith(decoded):
                 candidates.append((len(decoded), token, decoded))
@@ -430,3 +441,22 @@ def test_standalone_worker_preserves_gpu_resource_bounds(monkeypatch, visible, m
     else:
         with pytest.raises(ValueError):
             worker.resource_preflight(c, 'primary', 0)
+
+
+def test_unicode_and_escaped_quotes_survive_constrained_generation(example, real_tokenizer):
+    import torch
+    packet, value = example
+    tokenizer, data = real_tokenizer
+    quote = 'José 在 São Paulo 写了 "书"。\nPath: C:\\notes\\文。'
+    packet['payload']['context'] += '\n' + quote
+    packet['payload']['response'] += '\n' + quote
+    value['steps']['1'].update(response_quote=quote, evidence_quote=quote)
+    prompt = tokenizer.apply_chat_template(v2.messages(packet), tokenize=True, add_generation_prompt=True)
+    callback = v2.batch_constraint(data, [packet])
+    # JSON Unicode escapes are a lossless path even for a tokenizer whose byte
+    # pieces cannot individually represent the quoted Unicode scalar.
+    ids = feed_tokens(callback, 0, tokenizer, prompt, json.dumps(value, ensure_ascii=True, separators=(',', ':')))
+    assert tokenizer.eos_token_id in callback(0, torch.tensor(ids))
+    raw = tokenizer.decode(ids[len(prompt):], skip_special_tokens=True, clean_up_tokenization_spaces=False)
+    assert v2.parse_validate(raw, packet)['steps']['1']['response_quote'] == quote
+    assert v2.legacy_view(v2.parse_validate(raw, packet), packet)['steps'][0]['response_quote'] == quote
