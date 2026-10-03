@@ -1,0 +1,9 @@
+{
+  "schema_version": "cycle10p-process-v2",
+  "source_config": "configs/selective_disengagement_cycle10p_process.json",
+  "root": "outputs/selective_disengagement_cycle10p_process_v2",
+  "dependency_dir": "outputs/selective_disengagement_cycle10p_process_v2/runtime/python",
+  "allowed_phases": ["calibration"],
+  "decoding": "lm-format-enforcer==0.11.3",
+  "human_revision": "2026-10-02: 修复上述三个问题; code repair and offline verification only, no recalibration launched"
+}

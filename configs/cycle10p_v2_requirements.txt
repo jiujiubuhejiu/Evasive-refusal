@@ -1,0 +1,4 @@
+# Isolated additions to the existing .venv; do not install into shared site-packages.
+# uv pip install --python .venv/bin/python --target outputs/selective_disengagement_cycle10p_process_v2/runtime/python --no-deps --require-hashes -r configs/cycle10p_v2_requirements.txt
+lm-format-enforcer==0.11.3 --hash=sha256:cf586350875def1ae7a8fba84fcbbfc8371424b6c9d05c1fcba70aa233fbf06f
+interegular==0.3.3 --hash=sha256:b0c07007d48c89d6d19f7204972d369b2a77222722e126b6aa63aa721dc3b19c
