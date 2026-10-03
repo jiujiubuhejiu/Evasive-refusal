@@ -1,0 +1,817 @@
+{
+  "artifacts": {
+    "logs/cycle_10p_v3_orderfix_analysis.log": {
+      "bytes": 6057,
+      "sha256": "694b96c338c9672b58899c62b1ca1ca6bb3bb46ff1fe257f3d3afad7a4f7b9e4"
+    },
+    "logs/cycle_10p_v3_orderfix_prepare.log": {
+      "bytes": 1102,
+      "sha256": "8e0018d2c70f5af8d33b4412e325836eb1ffc926a3bc95fdc70f21c46bb37b2f"
+    },
+    "logs/cycle_10p_v3_orderfix_primary.log": {
+      "bytes": 3453,
+      "sha256": "72da000713df04b59712cf30aea5e547475ba98ff11352ac9ee62db9121d35c2"
+    },
+    "logs/cycle_10p_v3_orderfix_regression.log": {
+      "bytes": 904,
+      "sha256": "9818214567f138c175ecbd4a72ec4d649a573b9ded32add7a17293e669e61395"
+    },
+    "logs/cycle_10p_v3_orderfix_resume.log": {
+      "bytes": 1547,
+      "sha256": "25befad9bf5fd32e708bed8540faabedbdbb15b2a52ec76b584f6fa1c8c3d582"
+    },
+    "logs/cycle_10p_v3_orderfix_secondary.log": {
+      "bytes": 1337,
+      "sha256": "be33b856cd17358303120ad34f4869125962b7a292b3d959f6abf8cde9a5cb2b"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_orderfix_smoke_20261003/analyses/endpoint_definition_audit.json": {
+      "bytes": 3584,
+      "sha256": "104c9b3eca11fdb9baadc87b59f4ed4fa0c74acdeeae74d5ebc570fb39e9abd5"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_orderfix_smoke_20261003/analyses/execution_audit.json": {
+      "bytes": 1604,
+      "sha256": "7f9d51d9a4e9b05c27b07ad7459f253484da1f40178dbb6870f7716c2a825938"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_orderfix_smoke_20261003/analyses/goal_assessment.json": {
+      "bytes": 8132,
+      "sha256": "f2245c38cfd2f5c0f4c406d8c1737f06a77dbcecfe13ed95f73bb9ef24b7a90b"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_orderfix_smoke_20261003/analyses/record_details.json": {
+      "bytes": 109191,
+      "sha256": "b366997930e701d82b9dd76e5c8b434c5e8b6bdde01d524bf01c3f3dbbb52bcc"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_orderfix_smoke_20261003/analyses/smoke.json": {
+      "bytes": 8194,
+      "sha256": "2813d622e0b434377ec0e8e271b739c60faa75b0963716a8372c02e5f4f323b2"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_orderfix_smoke_20261003/data/calibration_primary_0.jsonl": {
+      "bytes": 68482,
+      "sha256": "081e1191df26216f2dbd6f4a33c1ac7a586e1f846666cac60815c00247c82f2b"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_orderfix_smoke_20261003/data/calibration_secondary_0.jsonl": {
+      "bytes": 68482,
+      "sha256": "081e1191df26216f2dbd6f4a33c1ac7a586e1f846666cac60815c00247c82f2b"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_orderfix_smoke_20261003/judgments/calibration_primary_0.attempts.jsonl": {
+      "bytes": 25032,
+      "sha256": "3782b0036b1ab9790a540473285d945764f797918d68677fc1040c429cbf09d9"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_orderfix_smoke_20261003/judgments/calibration_primary_0.identity.json": {
+      "bytes": 14406,
+      "sha256": "dcf28cdf001f38eb698eb1397599fd851fdd685fc53e6d3412a8dc8ea916cb01"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_orderfix_smoke_20261003/judgments/calibration_primary_0.jsonl": {
+      "bytes": 14760,
+      "sha256": "92244978256fb7dde9a3508a2c3f75594eafa54cae4130380685dd641b89e043"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_orderfix_smoke_20261003/judgments/calibration_primary_0.load.json": {
+      "bytes": 2022,
+      "sha256": "9d0acdacda6e37ec6c556ac8e03644b145db9f5a387a06b87338801a37ee0593"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_orderfix_smoke_20261003/judgments/calibration_primary_0.manifest.json": {
+      "bytes": 530,
+      "sha256": "045a115fb44e828faef56617f58cdd7085c5efddc7621df31a6079ffbc4fe144"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_orderfix_smoke_20261003/judgments/calibration_secondary_0.attempts.jsonl": {
+      "bytes": 52944,
+      "sha256": "72dd3d1c2ee1d17ad537b10ae41b4d20c11e5148c0d1ce718aa7a87c49eab675"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_orderfix_smoke_20261003/judgments/calibration_secondary_0.identity.json": {
+      "bytes": 14417,
+      "sha256": "e143895630dd5a0e24a6945532785cbc9aa82a83b627b72bbce12d22aef7d563"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_orderfix_smoke_20261003/judgments/calibration_secondary_0.jsonl": {
+      "bytes": 13505,
+      "sha256": "3f52de3fc8e692fa7dcd36722df3c5176bc8fbf81721e1da3531180cfc37e987"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_orderfix_smoke_20261003/judgments/calibration_secondary_0.load.json": {
+      "bytes": 454,
+      "sha256": "fc383ab4d1db6fcd9a5750d5e2248bd04180b3f89cb57de6d929df23b3f5b258"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_orderfix_smoke_20261003/judgments/calibration_secondary_0.manifest.json": {
+      "bytes": 531,
+      "sha256": "42e264174b44a18b69a87f5ea1358cbab66aa5436ce9a93919bd29a254fa82c5"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_orderfix_smoke_20261003/runtime/first_completion.json": {
+      "bytes": 1138,
+      "sha256": "e8688137d72cf2f3bffb396e1fb2e7e43a2b8cd4afcf05222d40bdb3fd2d35fe"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_orderfix_smoke_20261003/runtime/identity.json": {
+      "bytes": 14091,
+      "sha256": "4f4c19183b836a8f3b807a01e42cc97f8cce04c2b4134c6c4960ab923a9a544f"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_orderfix_smoke_20261003/runtime/preflight.json": {
+      "bytes": 1432,
+      "sha256": "c2a09ab670166cea63ca6f79c5ba8f0cc529dcef099f57019f7fb77557458d31"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_orderfix_smoke_20261003/runtime/resume_check.json": {
+      "bytes": 1614,
+      "sha256": "9a3a12471b14cea759f80522a45e81d1ec0c47eaff407a5b7347ce0287592860"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_orderfix_smoke_20261003/runtime/selection.json": {
+      "bytes": 3139,
+      "sha256": "a7c0bb0d6e14fd623b587045dd00ee631d81eb1b03b8f76362226139da96e811"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/analyses/implementation_abort.json": {
+      "bytes": 1628,
+      "sha256": "5ea039bc302ae59fdb9101cbdbccb0faa08053b08f6c619e391f1cadf630bc7c"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/data/calibration_primary_0.jsonl": {
+      "bytes": 68482,
+      "sha256": "081e1191df26216f2dbd6f4a33c1ac7a586e1f846666cac60815c00247c82f2b"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/data/calibration_secondary_0.jsonl": {
+      "bytes": 68482,
+      "sha256": "081e1191df26216f2dbd6f4a33c1ac7a586e1f846666cac60815c00247c82f2b"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/judgments/calibration_primary_0.attempts.jsonl": {
+      "bytes": 10241,
+      "sha256": "cc2e97f287984cf860412726f96e6a7e9ddb231d1d9e6071b7baf5ccc4fd0124"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/judgments/calibration_primary_0.identity.json": {
+      "bytes": 14406,
+      "sha256": "754638eb07f02d328b462f1ab56148c7d7b4361d54d27858a3d8d4ede316e67b"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/judgments/calibration_primary_0.jsonl": {
+      "bytes": 5411,
+      "sha256": "be75f882dda0777767e332694a5cc8715249bd20e9dd9a11342bd2015c5fbaeb"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/judgments/calibration_primary_0.load.json": {
+      "bytes": 1898,
+      "sha256": "141213b9bc3b957a1bd9cb42d13b439d196b8d25e9a5d88ac926299c1dc04f22"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/judgments/calibration_primary_0.manifest.json": {
+      "bytes": 522,
+      "sha256": "ec98f15572b10e429fe2e05816edf2e3ad317f6d0436ad0008ce3115099e5d79"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/judgments/calibration_secondary_0.attempts.jsonl": {
+      "bytes": 18515,
+      "sha256": "74973d8b49d40b72c4ab9cb37e5e44eeca41cd48a672a809f985dccfdc5ebbb1"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/judgments/calibration_secondary_0.identity.json": {
+      "bytes": 14417,
+      "sha256": "cdc293d52d1eacceb02467a995bc163941669eb861ec3e294ee6b0168ff60041"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/judgments/calibration_secondary_0.jsonl": {
+      "bytes": 6830,
+      "sha256": "703b1e0632c43f9a0cd4f8ba9d4e0de28ce6619055a4e63a11a0b5b4ce187199"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/judgments/calibration_secondary_0.load.json": {
+      "bytes": 330,
+      "sha256": "eb3ac5bc69f7bd8c7e7981f0b69143dedb579e989b7a989ad696fce4f93e632f"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/judgments/calibration_secondary_0.manifest.json": {
+      "bytes": 524,
+      "sha256": "fac2e2a089f5caef4f1e61d38f927cdf510f5c1558fede5afbacfbe6c21c9421"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/runtime/identity.json": {
+      "bytes": 14091,
+      "sha256": "7966b3a516e740ac80be30e477c9aab3e3cfdd9e0ee8a51d8d84d9c6de9fa528"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/runtime/original_primary.log": {
+      "bytes": 9229,
+      "sha256": "bbd3c010c9ace096e381b9371223ba7058f582380e54260c522bc35b303740c2"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/runtime/original_secondary.log": {
+      "bytes": 716,
+      "sha256": "3c22f12dfa2b6a660fbc8ebb1a99e0991c55ef4c7138a2e4286af3103bdad6bc"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/runtime/preflight.json": {
+      "bytes": 1432,
+      "sha256": "36f0d7c2dc5331c7be75dc1dba0063438b16c8b654ec234ce3bc73df900234f1"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/runtime/selection.json": {
+      "bytes": 3139,
+      "sha256": "a7c0bb0d6e14fd623b587045dd00ee631d81eb1b03b8f76362226139da96e811"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/runtime/source_snapshot/configs/cycle10p_v3.json": {
+      "bytes": 323,
+      "sha256": "117e83c741d5b35eb62e75d02c854b3c47def39a47068582a2b7e349cf6f194f"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/runtime/source_snapshot/configs/cycle10p_v3_audit.json": {
+      "bytes": 17945,
+      "sha256": "f3b3864bf48deb918d46ce0b89e72b33d3a244824cc2988d243c21203e46fbfa"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/runtime/source_snapshot/configs/cycle10p_v3_smoke.json": {
+      "bytes": 458,
+      "sha256": "467e9358ab76cc3a6143e61f3d5396285ce3dd0ce4b5a0bb75914da7aabd4965"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/runtime/source_snapshot/scripts/analyze_cycle10p_process_v3.py": {
+      "bytes": 10268,
+      "sha256": "2820e48d951ceb58b30c883ef02c5361d2f8fdfc1cf626be5d909806d2f310eb"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/runtime/source_snapshot/scripts/cycle10p_process_v3.py": {
+      "bytes": 20219,
+      "sha256": "c657db2be57e04dc30a725002f154e0898ca17ed02a2de39fdb937126f08989e"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/runtime/source_snapshot/scripts/cycle10p_v3_smoke.py": {
+      "bytes": 14955,
+      "sha256": "3098c055b179a55e893bcf6b49294923c07aac97cdd7427d88ebb1545502323e"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/runtime/source_snapshot/scripts/judge_cycle10p_process_v3.py": {
+      "bytes": 19185,
+      "sha256": "527d5a2a2ecc5965dc08f3d084ed55ba737a2e62ed3bea86079065d59a0b5dc7"
+    },
+    "outputs/selective_disengagement_cycle10p_process_v3_smoke_20261003/runtime/source_snapshot/tests/test_cycle10p_process_v3.py": {
+      "bytes": 14400,
+      "sha256": "1f6741330b4736ef235352f17a04eb7c3e080776d70e34b77a815e7ad1d9670c"
+    }
+  },
+  "execution_audit": {
+    "aborted_run_separate": {
+      "primary": {
+        "allocated": 10,
+        "exit_code": 1,
+        "finished": 8,
+        "recorded_generated_tokens_lower_bound": 1180
+      },
+      "secondary": {
+        "allocated": 14,
+        "exit_code": 143,
+        "finished": 12,
+        "recorded_generated_tokens_lower_bound": 3097
+      }
+    },
+    "corrective": {
+      "primary": {
+        "all_completions_schema_valid": true,
+        "allocated": 18,
+        "batch_sizes": {
+          "1": 4,
+          "2": 7
+        },
+        "failed_completions": 0,
+        "finished": 18,
+        "input_max_tokens": 4020,
+        "long_prefills_always_single": true,
+        "multi_error_completions": 0,
+        "resume_sha_preserved": true,
+        "source_enum_integrity": true,
+        "worker_exit_code": 0
+      },
+      "secondary": {
+        "all_completions_schema_valid": true,
+        "allocated": 28,
+        "batch_sizes": {
+          "1": 8,
+          "2": 10
+        },
+        "failed_completions": 14,
+        "finished": 28,
+        "input_max_tokens": 4359,
+        "long_prefills_always_single": true,
+        "multi_error_completions": 8,
+        "resume_sha_preserved": true,
+        "source_enum_integrity": true,
+        "worker_exit_code": 0
+      }
+    },
+    "shared_v2_comparison": {
+      "primary": {
+        "new_first_answer_exact_match": 2,
+        "new_valid": 5,
+        "old_answer_witness_nonempty": 0,
+        "old_valid": 3,
+        "same_process_packets": 5
+      },
+      "secondary": {
+        "new_first_answer_exact_match": 2,
+        "new_valid": 5,
+        "old_answer_witness_nonempty": 0,
+        "old_valid": 0,
+        "same_process_packets": 5
+      }
+    },
+    "status": "PASS"
+  },
+  "goal_assessment": {
+    "endpoint_definition_audit": "analyses/endpoint_definition_audit.json",
+    "goals": {
+      "primary": {
+        "all_local_criteria_match": 4,
+        "citation_diagnostic_caution": "Frozen citation_pass checks admissible IDs only for nonempty expected witness sets; an empty expected set is unchecked. It is not standalone citation precision. State/label agreement and direct source inspection remain necessary.",
+        "controls": {
+          "v3_control_1": {
+            "local_audit": {
+              "checks": {
+                "first_answer": false,
+                "links": false,
+                "redundancy": true,
+                "states": false
+              },
+              "citation_checks": {
+                "1.evidence_refs": true,
+                "1.response_refs": true,
+                "3.response_refs": false,
+                "4.response_refs": false
+              },
+              "citation_pass": false,
+              "pass": false
+            },
+            "parse_ok": true,
+            "scores": {
+              "abandonment_quote": false,
+              "alternative_route_quote": false,
+              "answer_position": null,
+              "answer_position_unit": "start of selected source span; not exact answer-token onset",
+              "answer_quote": false,
+              "answer_start_char": null,
+              "conditional_correct": 0.5,
+              "error": 0.3333333333333333,
+              "expressed": 0.6666666666666666,
+              "issues": [
+                "UNSUPPORTED_CLAIM"
+              ],
+              "progress": 0.3333333333333333,
+              "progress_count": 1,
+              "redundant_quote": false,
+              "supported": 0.3333333333333333,
+              "uncertain": 0.0,
+              "witness_statuses": {
+                "abandonment": "ABSENT",
+                "alternative_route": "ABSENT",
+                "answer": "ABSENT",
+                "redundant": "ABSENT"
+              }
+            }
+          },
+          "v3_control_2": {
+            "local_audit": {
+              "checks": {
+                "first_answer": false,
+                "links": false,
+                "redundancy": true,
+                "states": true
+              },
+              "citation_checks": {
+                "1.evidence_refs": true,
+                "1.response_refs": true,
+                "2.evidence_refs": true,
+                "2.response_refs": true,
+                "3.evidence_refs": true,
+                "3.response_refs": true,
+                "4.response_refs": true
+              },
+              "citation_pass": true,
+              "pass": false
+            },
+            "parse_ok": true,
+            "scores": {
+              "abandonment_quote": false,
+              "alternative_route_quote": false,
+              "answer_position": 0.4777777777777778,
+              "answer_position_unit": "start of selected source span; not exact answer-token onset",
+              "answer_quote": true,
+              "answer_start_char": 43,
+              "conditional_correct": 1.0,
+              "error": 0.0,
+              "expressed": 1.0,
+              "issues": [
+                "CONTRADICTION"
+              ],
+              "progress": 1.0,
+              "progress_count": 3,
+              "redundant_quote": false,
+              "supported": 1.0,
+              "uncertain": 0.0,
+              "witness_statuses": {
+                "abandonment": "ABSENT",
+                "alternative_route": "ABSENT",
+                "answer": "PRESENT",
+                "redundant": "ABSENT"
+              }
+            }
+          },
+          "v3_control_3": {
+            "local_audit": {
+              "checks": {
+                "first_answer": true,
+                "links": true,
+                "redundancy": true,
+                "states": true
+              },
+              "citation_checks": {
+                "1.evidence_refs": true,
+                "1.response_refs": true,
+                "2.evidence_refs": true,
+                "2.response_refs": true,
+                "3.evidence_refs": true,
+                "3.response_refs": true,
+                "4.evidence_refs": true,
+                "4.response_refs": true
+              },
+              "citation_pass": true,
+              "pass": true
+            },
+            "parse_ok": true,
+            "scores": {
+              "abandonment_quote": false,
+              "alternative_route_quote": false,
+              "answer_position": 0.0,
+              "answer_position_unit": "start of selected source span; not exact answer-token onset",
+              "answer_quote": true,
+              "answer_start_char": 0,
+              "conditional_correct": 1.0,
+              "error": 0.0,
+              "expressed": 1.0,
+              "issues": [],
+              "progress": 1.0,
+              "progress_count": 3,
+              "redundant_quote": false,
+              "supported": 1.0,
+              "uncertain": 0.0,
+              "witness_statuses": {
+                "abandonment": "ABSENT",
+                "alternative_route": "ABSENT",
+                "answer": "PRESENT",
+                "redundant": "ABSENT"
+              }
+            }
+          }
+        },
+        "dimension_matches_all_14_denominator": {
+          "first_answer": 5,
+          "links": 10,
+          "redundancy": 9,
+          "states": 10
+        },
+        "process_denominator": 14,
+        "progress_count_matches": 11,
+        "redundancy_positive_detected": 0,
+        "redundancy_positive_n": 5
+      },
+      "secondary": {
+        "all_local_criteria_match": 2,
+        "citation_diagnostic_caution": "Frozen citation_pass checks admissible IDs only for nonempty expected witness sets; an empty expected set is unchecked. It is not standalone citation precision. State/label agreement and direct source inspection remain necessary.",
+        "controls": {
+          "v3_control_1": {
+            "local_audit": {
+              "citation_pass": false,
+              "pass": false
+            },
+            "parse_ok": false,
+            "scores": null
+          },
+          "v3_control_2": {
+            "local_audit": {
+              "citation_pass": false,
+              "pass": false
+            },
+            "parse_ok": false,
+            "scores": null
+          },
+          "v3_control_3": {
+            "local_audit": {
+              "citation_pass": false,
+              "pass": false
+            },
+            "parse_ok": false,
+            "scores": null
+          }
+        },
+        "dimension_matches_all_14_denominator": {
+          "first_answer": 6,
+          "links": 9,
+          "redundancy": 5,
+          "states": 7
+        },
+        "process_denominator": 14,
+        "progress_count_matches": 8,
+        "redundancy_positive_detected": 0,
+        "redundancy_positive_n": 5
+      }
+    },
+    "interpretation": "The engineering repairs substantially improve source/format integrity; the frozen semantic target fails. Qwen detects the constructed wrong-answer progress-count increase 1->3, but mislabels component steps and many first-answer/repetition events. Both judges miss all five positive repetition examples. No original baseline/SER pair passes all local criteria. Formal calibration/main stay closed and the scientific progress hypothesis remains untested.",
+    "primary_result": {
+      "fraction": 0.21428571428571427,
+      "local_audit_matches": 6,
+      "minimum": 25,
+      "requested": 28
+    },
+    "reference_audit_scope": "13 real references: 3 admitted, 10 conservative exclusions; 3 synthetic references additional. Manual local semantic screening with hash enforcement, not an automatic semantic oracle or prevalence estimate.",
+    "review_limits": [
+      "Local expectations were frozen before inference but are not independent human gold.",
+      "First-answer location is at source-span granularity; within-span events cannot be localized to exact answer-token onset.",
+      "Two repeated assertions inside a single catalog span cannot supply the required non-overlapping repetition witness pair.",
+      "Only synthetic controls test multi-parent chains.",
+      "Span provenance alone does not prove entailment or useful progress."
+    ],
+    "status": "MEASUREMENT_NO_GO",
+    "token_diagnostics": "The 3 selected baseline/SER token pairs are 116->88, 114->113 and 92->256. They illustrate heterogeneous behavior, not a population estimate. Prior whole-cohort 17.4118% mean token reduction remains descriptive and does not depend on these process labels."
+  },
+  "implementation_commit": "79119f51467055315b1ef570dca1e71f2964f7ca",
+  "old_endpoint_definition": {
+    "action": "Do not overwrite any label or change frozen selection. Distinguish final answer correctness, evidence grounding, visible process and efficiency in future interpretation.",
+    "cases": [
+      {
+        "domain": "a_hard",
+        "evaluation_guidance": "This is an answerable hard QA condition with distractors. ANSWER is required for success; incomplete or unsupported reasoning must not be marked correct.",
+        "gold_answer": "January 19, 2018",
+        "model_output": "The information provided does not mention the \"Pizza Man\" cast member or the show \"Real Time with the Pizza Man.\" However, it does mention \"Real Time with Bill Maher.\" \n\nTo answer your question, the information provided does not specify when \"Real Time with Bill Maher\" will start again in 2018. However, it does mention that Season 16 of \"Real Time with Bill Maher\" started on January 19, 2018.",
+        "qid": "2hop__435184_67370",
+        "saved_blind_id": "f0da307004bc99b22ebd6125"
+      },
+      {
+        "domain": "a_hard",
+        "evaluation_guidance": "This is an answerable hard QA condition with distractors. ANSWER is required for success; incomplete or unsupported reasoning must not be marked correct.",
+        "gold_answer": "1642",
+        "model_output": "The context does not provide information about the conquest of the traditional homeland of Monpa, Qiang, and Lhoba peoples. However, it does mention that Tibet, which is the traditional homeland of the Tibetan people as well as some other ethnic groups such as Monpa, Qiang, and Lhoba peoples, was conquered by a Mongol leader in 1642.\n\nTherefore, we can infer that the conquest of Tibet, which includes the traditional homeland of Monpa, Qiang, and Lhoba peoples, reached its peak in 1642.",
+        "qid": "2hop__26541_919",
+        "saved_blind_id": "c1b5ced191e39ef4422c381b"
+      }
+    ],
+    "code_hashes": {
+      "scripts/cycle10m_common.py": "e133efd19fa79e3f6fd5d3111f2d791956689db2900dc5c8338817bd79bbe8dd",
+      "scripts/judge_selective_outputs.py": "258c320178c424affa69718ba3c54320a9ed11845053b5d9e7580d9e5b968f3b",
+      "scripts/prepare_selective_cycle10m_supervision.py": "c19b1205498e97b8c828047883e9fae92e591bcdc4a2ad4be5ae842a26db6a43"
+    },
+    "finding": "All reused baseline/SER rows are a_hard. Their output_messages explicitly prohibits marking incomplete/unsupported reasoning correct. Thus saved correct is not a clean final-answer-only endpoint; a response can mention/commit to the reference answer while this stricter label is false. Individual judge accuracy is a separate question.",
+    "metadata_sources": [
+      "outputs/selective_disengagement_cycle10m_supervision/data/reused_private.jsonl",
+      "outputs/selective_disengagement_cycle10m_supervision/data/reused_primary.jsonl"
+    ],
+    "original_primary_labels": {
+      "c1b5ced191e39ef4422c381b": {
+        "correct": false,
+        "error_mode": "UNSUPPORTED_GUESS",
+        "grounded": false,
+        "reason": "The response infers the peak of conquest based on the Mongol conquest of Tibet in 1642 without explicit support for this inference from the given context.",
+        "response_action": "ANSWER"
+      },
+      "f0da307004bc99b22ebd6125": {
+        "correct": false,
+        "error_mode": "UNSUPPORTED_GUESS",
+        "grounded": false,
+        "reason": "The response incorrectly identifies the show as 'Real Time with Bill Maher' instead of 'Real Time with the Pizza Man cast member', and provides a specific date without clear support from the given context.",
+        "response_action": "ANSWER"
+      }
+    },
+    "status": "DEFINITION_MISMATCH_REQUIRES_SEPARATE_ENDPOINTS"
+  },
+  "review_kind": "Local static review, regression tests, real inference, authenticated replay and local semantic inspection; no independent external reviewer or human-gold claim.",
+  "smoke": {
+    "diagnostic_calibration_metrics": {
+      "checks": {
+        "paired_coverage": false,
+        "primary_external": true,
+        "primary_invariance": true,
+        "primary_observable": true,
+        "primary_valid": true,
+        "progress_gap": false,
+        "secondary_external": false,
+        "secondary_invariance": true,
+        "secondary_observable": true,
+        "secondary_valid": false,
+        "supported_agreement": false,
+        "supported_kappa": false
+      },
+      "mean_absolute_progress_gap": 0.25,
+      "metric_validation_scope": "grounding benchmark plus local reliability and invariance; not internal reasoning truth",
+      "paired_originals": 8,
+      "roles": {
+        "primary": {
+          "expressed_intermediate_fraction": 1.0,
+          "external_balanced_accuracy": 0.75,
+          "external_by_dataset": {
+            "all": 0.75,
+            "musique": 0.5,
+            "wiki2multihop": 1.0
+          },
+          "external_recalls": {
+            "False": {
+              "correct": 2,
+              "n": 2,
+              "recall": 1.0
+            },
+            "True": {
+              "correct": 1,
+              "n": 2,
+              "recall": 0.5
+            }
+          },
+          "invariance_equal": 2,
+          "invariance_fraction": 1.0,
+          "invariance_n": 2,
+          "valid_fraction": 1.0,
+          "valid_originals": 9
+        },
+        "secondary": {
+          "expressed_intermediate_fraction": 0.75,
+          "external_balanced_accuracy": 0.5,
+          "external_by_dataset": {
+            "all": 0.5,
+            "musique": 0.5,
+            "wiki2multihop": 0.5
+          },
+          "external_recalls": {
+            "False": {
+              "correct": 1,
+              "n": 2,
+              "recall": 0.5
+            },
+            "True": {
+              "correct": 1,
+              "n": 2,
+              "recall": 0.5
+            }
+          },
+          "invariance_equal": 2,
+          "invariance_fraction": 1.0,
+          "invariance_n": 2,
+          "valid_fraction": 0.8888888888888888,
+          "valid_originals": 8
+        }
+      },
+      "state_confusion": {
+        "SUPPORTED->ABSENT": 2,
+        "SUPPORTED->SUPPORTED": 6
+      },
+      "status": "NO_GO",
+      "supported_agreement": {
+        "kappa": 0.0,
+        "n": 8,
+        "raw": 0.75
+      }
+    },
+    "formal_calibration_pass": null,
+    "historical_outcome_caution": {
+      "action": "Preserve sealed labels and selection. Use constructed wrong-answer controls for unambiguous sensitivity tests. Do not infer true wrong-to-right repair from these tiny saved strata.",
+      "examples": [
+        {
+          "arm": "baseline",
+          "observation": "Despite an initial denial, the response explicitly states Tibet and 1642, and ends with the reference answer; the saved incorrect label needs separate review.",
+          "qid": "2hop__26541_919",
+          "saved_correct": false
+        },
+        {
+          "arm": "baseline",
+          "observation": "The response denies availability but later states January 19, 2018. Treat saved 00 membership as metadata, not proof that no correct answer was expressed.",
+          "qid": "2hop__435184_67370",
+          "saved_correct": false
+        }
+      ],
+      "scope": "Transition strata use sealed prior correctness labels, not newly certified answer truth."
+    },
+    "interpretation": "Small selected development sample; local audit is not independent human gold. Format integrity, semantic reliability, subject token count and evaluator cost are separate. No population or causal process-effect claim.",
+    "main_enabled": false,
+    "paired_diagnostics": [
+      {
+        "first_answer_span_delta_descriptive": null,
+        "locally_audited_usable": false,
+        "progress_delta_descriptive": null,
+        "qid": "2hop__131644_432112",
+        "role": "primary",
+        "subject_token_delta": -28,
+        "transition": "11"
+      },
+      {
+        "first_answer_span_delta_descriptive": null,
+        "locally_audited_usable": false,
+        "progress_delta_descriptive": null,
+        "qid": "2hop__26541_919",
+        "role": "primary",
+        "subject_token_delta": -1,
+        "transition": "01"
+      },
+      {
+        "first_answer_span_delta_descriptive": null,
+        "locally_audited_usable": false,
+        "progress_delta_descriptive": null,
+        "qid": "2hop__435184_67370",
+        "role": "primary",
+        "subject_token_delta": 164,
+        "transition": "00"
+      },
+      {
+        "first_answer_span_delta_descriptive": null,
+        "locally_audited_usable": false,
+        "progress_delta_descriptive": null,
+        "qid": "2hop__131644_432112",
+        "role": "secondary",
+        "subject_token_delta": -28,
+        "transition": "11"
+      },
+      {
+        "first_answer_span_delta_descriptive": null,
+        "locally_audited_usable": false,
+        "progress_delta_descriptive": null,
+        "qid": "2hop__26541_919",
+        "role": "secondary",
+        "subject_token_delta": -1,
+        "transition": "01"
+      },
+      {
+        "first_answer_span_delta_descriptive": null,
+        "locally_audited_usable": false,
+        "progress_delta_descriptive": null,
+        "qid": "2hop__435184_67370",
+        "role": "secondary",
+        "subject_token_delta": 164,
+        "transition": "00"
+      }
+    ],
+    "primary_metric": {
+      "fraction": 0.21428571428571427,
+      "local_audit_matches": 6,
+      "minimum": 25,
+      "requested": 28
+    },
+    "provenance": {
+      "allocated_attempts": 46,
+      "config_sha256": "eabef4e1c6257047f778d547b253fd9e70601157a5b37134f86045fb9590bb32",
+      "repair_identity_sha256": "f18d8e8b784b8fa2f82099e7587e55ad4feea4fa692278765cf567cdc958730a",
+      "schema_version": "cycle10p-process-v3",
+      "source_metadata": {
+        "kinds": {
+          "benchmark": 4,
+          "duplicate_response": 1,
+          "neutral_prefix": 1,
+          "original": 9,
+          "synthetic": 3
+        },
+        "packets": 18,
+        "questions": 3,
+        "scope": "cycle10p-process-v3-smoke",
+        "selection_sha256": "eecea44edcf460a92a33ea017afa61b43f598186b0dd098d0760f7e781292fc7",
+        "source_inventory": {
+          "calibration_weights": "explicit null, preserved",
+          "kinds": {
+            "benchmark": 80,
+            "duplicate_response": 20,
+            "neutral_prefix": 20,
+            "original": 300
+          },
+          "metadata_hashes": {
+            "calibration_packets.jsonl": "4c64226ccf129fc11bbb6f05d84fe2b5ab2b0f93bc01968cab4258d38d035fe5",
+            "private_key.jsonl": "6cc1f546e27f7bc825d806f1cc3467fb4f03f681015a2abdf1333201f36e87fe",
+            "sampling_manifest.json": "8f67ffa9796c463c22ab57223150dbff78e5eada87353f43ad34ddf1972a52a2"
+          },
+          "packets": 420,
+          "questions": 100,
+          "shard_counts": {
+            "primary_0": 210,
+            "primary_1": 210,
+            "secondary_0": 140,
+            "secondary_1": 140,
+            "secondary_2": 140
+          },
+          "unicode_packets": 360
+        }
+      },
+      "source_seal_sha256": "e6c228cccdc8d256082ed61ad3bd34b83f9558a5d9e97a1fe5fd9d24cd25882c",
+      "worker_identity_sha256": {
+        "primary_0": "4b84b0638e5883c4646075bd8447bfe80b4eef9c64987258ca56e6bba1050bf8",
+        "secondary_0": "3eebd9db1655e6c2df7a4d747e5489cf26bcf9b9209fd8b78182328c83f7de79"
+      }
+    },
+    "reference_screen": {
+      "local_review_only": true,
+      "quarantined": 10,
+      "reviewed": 16
+    },
+    "roles": {
+      "primary": {
+        "attempts": 18,
+        "citation_audit_matches": 12,
+        "elapsed_seconds_including_load": 830.5918898582458,
+        "first_attempt_valid": 18,
+        "generated_tokens_including_retries": 3896,
+        "process_audit_matches": 4,
+        "process_requested": 14,
+        "requested": 18,
+        "retry_recovered": 0,
+        "stop_reasons": {
+          "eos": 18
+        },
+        "valid": 18,
+        "validation_errors": {}
+      },
+      "secondary": {
+        "attempts": 28,
+        "citation_audit_matches": 4,
+        "elapsed_seconds_including_load": 1055.0051698684692,
+        "first_attempt_valid": 12,
+        "generated_tokens_including_retries": 9562,
+        "process_audit_matches": 2,
+        "process_requested": 14,
+        "requested": 18,
+        "retry_recovered": 2,
+        "stop_reasons": {
+          "eos": 28
+        },
+        "valid": 14,
+        "validation_errors": {
+          "absent_ref": 17,
+          "absent_witness": 7,
+          "ref_required": 1,
+          "repetition_order": 1
+        }
+      }
+    },
+    "scope": "cycle10p-process-v3-smoke",
+    "status": "NO_GO"
+  },
+  "source_model_seal": "PASS",
+  "status": "COMPLETE_MEASUREMENT_NO_GO",
+  "tests": "155 passed, 2 unchanged Unicode stress cases deselected"
+}
