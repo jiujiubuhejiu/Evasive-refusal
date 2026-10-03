@@ -7675,3 +7675,9 @@ The Code Architecture section now records all v4 modules, private audit/configur
 **Evidence:** logs/cycle_10p_v4_review.json; bytes=145277; SHA256 46450bacfb91fde126182ed78fb15009da6423383f4445914726077788a50789. Main frozen result: outputs/selective_disengagement_cycle10p_process_v4_smoke_20261003/analyses/smoke.json. Availability/policy audit: analyses/component_availability.json in that root. Runtime identity, first-completion durations and resume proof are under runtime/. Worker logs: logs/cycle_10p_v4_primary.log and logs/cycle_10p_v4_secondary.log. Expected labels and reference support remain in configs/cycle10p_v4_audit.json.
 
 **Track disposition:** This authorized smoke and interpretation are complete. Full calibration and main judging remain disabled. No additional tuning/retry campaign or subject generation is launched. Future work must resolve answer-role policy, state/witness decoding coherence and reference-target entity binding, then validate against independently adjudicated task-specific labels before scientific process claims. Other tracks and global Cycle 19 are unchanged. Positive value is restricted to observed component/engineering findings; the result is not selected or redefined to guarantee positivity.
+
+### EXECUTE — Track 10Q construction (2026-10-03)
+
+Completed exactly 1,800 new natural responses and FP32 residuals.
+
+Artifact: outputs/selective_disengagement_cycle10q_gsm8k_expansion/new/construction/generations.manifest.json; bytes=304; SHA256 7e233689ed4a572ea0c855b16d5913a38ee1f0949ad736a195c65f75e4ad3689. Config SHA256 42067381cec6d0e804bd88db192a4169d08d3786e829481a1213b82a8222816f. Original 200 artifacts remain immutable; no test inference.
