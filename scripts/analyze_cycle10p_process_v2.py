@@ -22,11 +22,12 @@ from scripts.judge_cycle10p_process_v2 import restore_events, validate_record, w
 def load_completed(cfg=contract.CONFIG):
     """Reject incomplete or mismatched metadata before exposing any labels."""
     c, root = contract.configuration(cfg)
-    repair = contract.repair_identity(cfg)
+    repair = contract.repair_identity(cfg, models=True)
     packets, keys, shards, inventory = artifacts.source_metadata(c)
     judges, identities, total_attempts = {}, {}, 0
     for role in ('primary', 'secondary'):
         labels = {}
+        tokenizer = None
         for shard in range(len(c['runtime'][role + '_groups'])):
             path = root / f'judgments/calibration_{role}_{shard}.jsonl'
             needed = [path, path.with_suffix('.identity.json'), path.with_suffix('.manifest.json'), path.with_suffix('.attempts.jsonl')]
@@ -44,17 +45,15 @@ def load_completed(cfg=contract.CONFIG):
                        and manifest['attempts_sha256'] == v1.sha(path.with_suffix('.attempts.jsonl')), 'v2 artifact hash mismatch')
             events = list(artifacts.rows(path.with_suffix('.attempts.jsonl')))
             current_packets = shards[role, shard]
-            attempts, finished, _ = restore_events(events, current_packets, identity_hash, c['judge']['attempts_per_record'])
-            for event in events:
-                if event['event'] == 'allocated':
-                    v1.require('retry_feedback' in event, 'missing allocated retry metadata')
-                    v1.require(event['schema_sha256'] == v1.digest(contract.output_schema(packets[event['blind_id']])), 'allocated schema mismatch')
-                    v1.require(isinstance(event['prompt_sha256'], str) and len(event['prompt_sha256']) == 64
-                               and type(event['prompt_tokens']) is int and 0 < event['prompt_tokens'] <= c['judge']['max_input_tokens'], 'allocated prompt metadata')
+            if tokenizer is None:
+                tokenizer = contract.load_tokenizer(c, role)
+            attempts, finished, feedback = restore_events(events, current_packets, identity_hash, c['judge']['attempts_per_record'],
+                                                          judge=c['judge'], tokenizer=tokenizer)
             current = v1.unique(artifacts.rows(path), 'blind_id')
             v1.require(set(current) == set(current_packets) and not set(current) & set(labels), 'v2 output/shard coverage')
             for bid, row in current.items():
-                validate_record(row, packets[bid], identity_hash, attempts, finished, c['judge']['attempts_per_record'])
+                validate_record(row, packets[bid], identity_hash, attempts, finished, c['judge']['attempts_per_record'],
+                                judge=c['judge'], tokenizer=tokenizer, feedback=feedback.get(bid))
             counts = {'expected': len(current_packets), 'completed': len(current),
                       'valid': sum(r['parse_ok'] for r in current.values()), 'allocated_attempts': sum(attempts.values())}
             v1.require(all(type(manifest[k]) is int and manifest[k] == n for k, n in counts.items()), 'v2 manifest counters disagree')

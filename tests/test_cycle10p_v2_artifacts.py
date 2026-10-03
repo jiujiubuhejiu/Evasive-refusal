@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from types import SimpleNamespace
 
 import pytest
 
@@ -76,6 +77,30 @@ def test_duplicate_keys_in_unterminated_record_are_not_discarded(tmp_path):
     assert path.read_bytes() == raw
 
 
+@pytest.mark.parametrize('raw', [b'{"event":0}garbage', b'{bad}', b'{"x":"\xff"}',
+                               b'{"x":"abc\\q', b'{"x":truX', b'{"x":1e+X',
+                               b'{"x":"text"e', b'{"x":\xe6\x9c', b'{"x":1}\xe6\x9c', b'tru', b'['])
+def test_corrupt_unterminated_tail_is_never_truncated(tmp_path, raw):
+    path = tmp_path / 'bad.jsonl'
+    path.write_bytes(raw)
+    with pytest.raises(ValueError):
+        io.durable_rows(path)
+    assert path.read_bytes() == raw
+    assert list(tmp_path.iterdir()) == [path]
+
+
+@pytest.mark.parametrize('escaped', [False, True])
+def test_recovery_handles_every_byte_boundary_of_a_valid_record(tmp_path, escaped):
+    value = {'text': '中é "quoted"\n\\', 'array': [True, False, None, -12.3e-10, {}]}
+    raw = json.dumps(value, ensure_ascii=escaped, separators=(',', ':')).encode('utf-8')
+    prefix = b'{"previous":true}\n'
+    for end in range(1, len(raw)):
+        path = tmp_path / f'cut-{end}.jsonl'
+        path.write_bytes(prefix + raw[:end])
+        assert io.durable_rows(path) == [{'previous': True}], (end, raw[:end])
+        assert path.read_bytes() == prefix
+
+
 def test_utf8_io_and_config_loading_work_in_ascii_locale(tmp_path):
     script = r'''
 import sys
@@ -101,12 +126,23 @@ def completed(tmp_path, monkeypatch):
     c, _ = v1.config()
     source, root = tmp_path / 'source', tmp_path / 'v2'
     c['source_packet_root'] = str(source)
+    c['revision'] = {'allowed_phases': ['calibration']}
     c['runtime']['primary_groups'], c['runtime']['secondary_groups'] = [[1]], [[2]]
     cfg = tmp_path / 'config.json'
     io.atomic(cfg, {'schema_version': v2.VERSION, 'root': str(root)})
     repair = {'schema_version': v2.VERSION, 'source_seal_sha256': 'a' * 64, 'config_sha256': v1.sha(cfg)}
     monkeypatch.setattr(v2, 'configuration', lambda cfg: (c, root))
     monkeypatch.setattr(v2, 'repair_identity', lambda *args, **kwargs: repair)
+
+    class Tokenizer:
+        def apply_chat_template(self, messages, **kwargs):
+            return v1.canonical(messages)
+
+        def __call__(self, text, **kwargs):
+            return SimpleNamespace(input_ids=list(text))
+
+    tokenizer = Tokenizer()
+    monkeypatch.setattr(v2, 'load_tokenizer', lambda *args: tokenizer)
     text = 'José 写了 Book A. Book A was published in Rome. Rome is in Italy.'
     subgoals = [{'id': 1, 'question': 'Book?', 'answer': 'Book A', 'parents': []},
                 {'id': 2, 'question': 'City?', 'answer': 'Rome', 'parents': [1]},
@@ -153,12 +189,13 @@ def completed(tmp_path, monkeypatch):
         identity_hash = v1.digest(identity)
         records, events = [], []
         for bid, packet in packets.items():
+            _, prompt_meta = v2.render_prompt(packet, 0, None, tokenizer)
             events.extend([
                 {'event': 'allocated', 'blind_id': bid, 'attempt': 0, 'identity_sha256': identity_hash,
-                 'schema_sha256': v1.digest(v2.output_schema(packet)), 'prompt_sha256': 'b' * 64,
-                 'prompt_tokens': 100, 'retry_feedback': None},
+                 **prompt_meta, 'retry_feedback': None},
                 {'event': 'finished', 'blind_id': bid, 'attempt': 0, 'identity_sha256': identity_hash,
-                 'parse_ok': True, 'raw_text': v1.canonical(values[bid]), 'feedback': None, 'error': ''}])
+                 'parse_ok': True, 'raw_text': v1.canonical(values[bid]), 'feedback': None, 'error': '',
+                 'prompt_tokens': prompt_meta['prompt_tokens'], 'output_tokens': 20, 'stop_reason': 'eos'}])
             records.append({'schema_version': v2.VERSION, 'blind_id': bid, 'packet_sha256': v1.digest(packet),
                             'identity_sha256': identity_hash, 'parse_ok': True, 'judgment': values[bid], 'error': '', 'attempt': 0})
         path = root / f'judgments/calibration_{role}_0.jsonl'
@@ -202,7 +239,8 @@ def test_authenticated_v2_calibration_matches_frozen_v1_metrics(completed, monke
 
 @pytest.mark.parametrize('corruption', ['version', 'role', 'source_seal', 'manifest_count', 'record_hash',
                                       'string_boolean', 'label', 'negative_attempt', 'raw_text', 'missing_shard',
-                                      'stale_feedback', 'string_event_boolean'])
+                                      'stale_feedback', 'string_event_boolean', 'prompt_hash', 'prompt_count',
+                                      'schema_hash', 'finished_prompt_count', 'output_over_cap', 'false_cap'])
 def test_mismatched_worker_metadata_is_rejected(completed, corruption):
     cfg, c, root, *_ = completed
     path = root / 'judgments/calibration_primary_0.jsonl'
@@ -217,7 +255,8 @@ def test_mismatched_worker_metadata_is_rejected(completed, corruption):
         manifest['valid'] -= 1
     elif corruption == 'missing_shard':
         path.unlink()
-    elif corruption in ['negative_attempt', 'raw_text', 'stale_feedback', 'string_event_boolean']:
+    elif corruption in ['negative_attempt', 'raw_text', 'stale_feedback', 'string_event_boolean',
+                        'prompt_hash', 'prompt_count', 'schema_hash', 'finished_prompt_count', 'output_over_cap', 'false_cap']:
         ledger = path.with_suffix('.attempts.jsonl')
         events = list(io.rows(ledger))
         if corruption == 'negative_attempt':
@@ -226,6 +265,18 @@ def test_mismatched_worker_metadata_is_rejected(completed, corruption):
             events[0]['retry_feedback'] = {'code': 'unrelated_previous_record'}
         elif corruption == 'string_event_boolean':
             events[1]['parse_ok'] = 'true'
+        elif corruption == 'prompt_hash':
+            events[0]['prompt_sha256'] = 'c' * 64
+        elif corruption == 'schema_hash':
+            events[0]['schema_sha256'] = 'd' * 64
+        elif corruption == 'prompt_count':
+            events[0]['prompt_tokens'] -= 1
+        elif corruption == 'finished_prompt_count':
+            events[1]['prompt_tokens'] -= 1
+        elif corruption == 'output_over_cap':
+            events[1]['output_tokens'] = 897
+        elif corruption == 'false_cap':
+            events[1]['stop_reason'] = 'cap'
         else:
             events[1]['raw_text'] = '{}'
         write_rows(ledger, events)
@@ -267,3 +318,61 @@ def test_false_failure_flag_cannot_discard_successful_raw_result(completed):
     io.atomic(path.with_suffix('').with_suffix('.manifest.json'), manifest)
     with pytest.raises(ValueError, match='success metadata disagrees'):
         analysis.load_completed(cfg)
+
+
+def test_false_input_limit_failure_is_rejected_by_prompt_replay(completed):
+    cfg, c, root, *_ = completed
+    path = root / 'judgments/calibration_primary_0.jsonl'
+    records = list(io.rows(path))
+    bid = records[0]['blind_id']
+    records[0].update(parse_ok=False, judgment=None, error='input exceeds frozen limit; not truncated', attempt=0)
+    write_rows(path, records)
+    ledger = path.with_suffix('.attempts.jsonl')
+    write_rows(ledger, [e for e in io.rows(ledger) if e['blind_id'] != bid])
+    manifest = io.read(path.with_suffix('.manifest.json'))
+    manifest.update(valid=manifest['valid'] - 1, allocated_attempts=manifest['allocated_attempts'] - 1,
+                    output_sha256=v1.sha(path), attempts_sha256=v1.sha(ledger))
+    io.atomic(path.with_suffix('.manifest.json'), manifest)
+    with pytest.raises(ValueError, match='false input-limit failure'):
+        analysis.load_completed(cfg)
+
+
+@pytest.mark.parametrize('boundary', ['after_finished', 'during_output', 'exhausted_allocations'])
+def test_worker_crash_recovery_never_rejudges_durable_completions(completed, monkeypatch, boundary):
+    import transformers
+    cfg, c, root, packets, *_ = completed
+    path = root / 'judgments/calibration_primary_0.jsonl'
+    rows = list(io.rows(path))
+    removed = rows.pop()
+    bid = removed['blind_id']
+    write_rows(path, rows)
+    if boundary == 'during_output':
+        with path.open('ab') as handle:
+            handle.write(b'{"schema_version":"cycle10p-')
+    elif boundary == 'exhausted_allocations':
+        ledger = path.with_suffix('.attempts.jsonl')
+        events = [event for event in io.rows(ledger) if event['blind_id'] != bid]
+        tokenizer = v2.load_tokenizer(c, 'primary')
+        feedback = None
+        for n in range(3):
+            _, metadata = v2.render_prompt(packets[bid], n, feedback, tokenizer)
+            events.append({'event': 'allocated', 'blind_id': bid, 'attempt': n,
+                           'identity_sha256': removed['identity_sha256'], **metadata, 'retry_feedback': feedback})
+            feedback = {'path': '$', 'actual': 'previous attempt interrupted before a durable completion',
+                        'expected': 'one complete JSON object matching the schema', 'code': 'interrupted'}
+        write_rows(ledger, events)
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError('recovery must not load a model or request GPU resources')
+
+    monkeypatch.setattr(transformers.AutoModelForCausalLM, 'from_pretrained', forbidden)
+    monkeypatch.setattr(worker, 'resource_preflight', forbidden)
+    worker.run(cfg, 'calibration', 'primary', 0)
+    *_, judges, provenance = analysis.load_completed(cfg)
+    saved = judges['primary'][bid]
+    assert saved['parse_ok'] is (boundary != 'exhausted_allocations')
+    assert len(judges['primary']) == len(packets)
+    assert provenance['allocated_attempts'] == 2 * len(packets) + (2 if boundary == 'exhausted_allocations' else 0)
+    before = path.read_bytes()
+    worker.run(cfg, 'calibration', 'primary', 0)
+    assert path.read_bytes() == before

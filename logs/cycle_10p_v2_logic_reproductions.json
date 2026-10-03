@@ -1,0 +1,45 @@
+{
+  "baseline_commit": "79a8c17",
+  "corrupt_tails": [
+    {
+      "current": {
+        "preserved": true,
+        "rejected": true
+      },
+      "previous": {
+        "preserved": false,
+        "rejected": false
+      },
+      "raw_hex": "7b226576656e74223a307d67617262616765"
+    },
+    {
+      "current": {
+        "preserved": true,
+        "rejected": true
+      },
+      "previous": {
+        "preserved": false,
+        "rejected": false
+      },
+      "raw_hex": "7b6261647d"
+    },
+    {
+      "current": {
+        "preserved": true,
+        "rejected": true
+      },
+      "previous": {
+        "preserved": false,
+        "rejected": false
+      },
+      "raw_hex": "7b2278223a22ff227d"
+    }
+  ],
+  "library_fault": {
+    "strict_raises": true,
+    "upstream_allowed": [
+      1
+    ]
+  },
+  "pretrained_forward_calls": 0
+}

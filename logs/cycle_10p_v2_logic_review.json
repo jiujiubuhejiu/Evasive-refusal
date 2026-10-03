@@ -1,0 +1,96 @@
+{
+  "authorization_commit": "b403dbb59a41261818cdbc8d0e2f1888fbc3c4e9",
+  "baseline_commit": "79a8c17ef3aedc38957509c204c4c22bd837d0dd",
+  "checks": {
+    "ascii_default_preflight_identical": true,
+    "legacy_seal_and_model_identities": "PASS",
+    "metric_definitions": "unchanged; v1/v2 synthetic calibration equivalence test passes",
+    "missing_v2_results_rejected": true,
+    "source_packets": 420,
+    "syntax": "PASS",
+    "synthetic_retry_allocations_replayed": 2520,
+    "whitespace": "PASS"
+  },
+  "code_hashes": {
+    "scripts/analyze_cycle10p_process_v2.py": "e6d0dd7dfd36a4d6b208ec7c535ecfd27fd63d98c9b0f7c002b3636845bbd7e8",
+    "scripts/cycle10p_process_v2.py": "ace8172120616053c0e83ef3f76efab4af0e5d339a23ff86142a5fa11ebc7f0d",
+    "scripts/cycle10p_v2_artifacts.py": "ae5c1e769fadb97e27397ae0a228f45fcbc07e96f8bf5c78a885521fc49c8798",
+    "scripts/judge_cycle10p_process_v2.py": "bc35e88c02c80a290f2d6607df77d83049221ccee3160efe6c8aebd7186277ce",
+    "tests/test_cycle10p_process_v2.py": "a1f35aa4cf6fb53ad864110f5aacfc81fd4a02cf7c4b036c16b53b7b2e30a675",
+    "tests/test_cycle10p_v2_artifacts.py": "87d387edf4f8f3ea3d61cff8574526bb236d3c1efc8b99e32a3206e73aac0366"
+  },
+  "evidence": {
+    "logs/cycle_10p_v2_logic_absent_calibration.log": {
+      "bytes": 434,
+      "sha256": "8e03efa3d325e772a530ff2f788ac106044efceba7059e4e1fb04f81cc308af6"
+    },
+    "logs/cycle_10p_v2_logic_ascii_preflight.json": {
+      "bytes": 6982,
+      "sha256": "0614a463bfd0fd8fcdcd85a397e6ffedb888441a1ebcfcfd9582a67df0c4be95"
+    },
+    "logs/cycle_10p_v2_logic_preflight.json": {
+      "bytes": 6982,
+      "sha256": "0614a463bfd0fd8fcdcd85a397e6ffedb888441a1ebcfcfd9582a67df0c4be95"
+    },
+    "logs/cycle_10p_v2_logic_prompt_replay.json": {
+      "bytes": 543,
+      "sha256": "66ff6dc2d95b582cb4ff5a97b55a592e5e8db6a91d273a7f3660235968e96de4"
+    },
+    "logs/cycle_10p_v2_logic_reproductions.json": {
+      "bytes": 838,
+      "sha256": "34b93f87dc703970d47cddeb527e6011617e872092324e69538cd7357c08f83e"
+    },
+    "logs/cycle_10p_v2_logic_tests.log": {
+      "bytes": 821,
+      "sha256": "01615b8b3503912272aba9b07bdda28f2100d58bdd200edb7cb80be4951ee430"
+    },
+    "logs/cycle_10p_v2_logic_tests.xml": {
+      "bytes": 17378,
+      "sha256": "bb34080e68d5c95907088dff1a5d2ea15fd0bedc41c1588206cbfa3e243b8a1f"
+    }
+  },
+  "findings": [
+    {
+      "issue": "unterminated malformed JSON and invalid UTF-8 were treated as interrupted writes and truncated",
+      "resolution": "recover only recognized EOF prefixes; reject corrupt tails and preserve all original bytes",
+      "status": "fixed"
+    },
+    {
+      "issue": "pinned LMFE swallowed internal traversal errors into EOS and parser-consumption errors into ForceStop",
+      "resolution": "strict pinned-version adapter propagates faults; EOS/padding allowed only after a valid terminal state",
+      "status": "fixed"
+    },
+    {
+      "issue": "prompt hash/count were not replayed, finished token/stop metadata and input-limit terminal records were insufficiently checked",
+      "resolution": "shared deterministic prompt rendering and tokenizer replay in worker recovery and analyzer; validate token bounds, stop reasons and input-limit claims",
+      "status": "fixed"
+    }
+  ],
+  "limitations": [
+    "No real Qwen/Mistral inference or recalibration; semantic judge accuracy remains unmeasured.",
+    "Unicode escape prefix traversal remains expensive; this review does not claim a throughput improvement.",
+    "Strict adapter intentionally depends on pinned LM Format Enforcer 0.11.3 internal APIs; upgrades require compatibility review.",
+    "Token/stop metadata consistency is checked; historical token sequences are not persisted and are not reconstructed from text."
+  ],
+  "pretrained_forward_calls": 0,
+  "real_v2_judgment_files": 0,
+  "review_type": "local static review plus executable fault injection and regressions; no external review tool or independent agent",
+  "scope": "bounded offline implementation review and fixes",
+  "status": "PASS",
+  "tests": {
+    "by_module": {
+      "tests.test_cycle10p_process": 27,
+      "tests.test_cycle10p_process_v2": 49,
+      "tests.test_cycle10p_v2_artifacts": 49
+    },
+    "errors": 0,
+    "failed": 0,
+    "passed": 125,
+    "skipped": 0,
+    "unicode_case_seconds": {
+      "test_unicode_and_escaped_quotes_survive_constrained_generation[primary]": 185.608,
+      "test_unicode_and_escaped_quotes_survive_constrained_generation[secondary]": 13.683
+    },
+    "wall_seconds": 219.538
+  }
+}

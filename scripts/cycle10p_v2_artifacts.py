@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import tempfile
 
 
@@ -71,6 +72,32 @@ def immutable(path, value):
         atomic(path, value)
 
 
+def _incomplete_json(text, error):
+    """Recognize EOF prefixes, not arbitrary JSON syntax errors without a newline."""
+    if error.pos == len(text):
+        return error.msg in {'Expecting value', "Expecting ',' delimiter",
+                             "Expecting ':' delimiter", 'Expecting property name enclosed in double quotes'}
+    rest = text[error.pos:]
+    if error.msg == 'Expecting value':
+        return any(word.startswith(rest) for word in ('true', 'false', 'null', '-'))
+    if error.msg == 'Unterminated string starting at':
+        # A final backslash needs its escaped character before the closing quote.
+        for suffix in ('"', '\\"'):
+            try:
+                json.loads(rest + suffix)
+                return True
+            except ValueError:
+                pass
+    if error.msg.startswith('Invalid \\uXXXX escape'):
+        return re.fullmatch(r'u[0-9a-fA-F]{0,4}', rest) is not None
+    if error.msg == "Expecting ',' delimiter":
+        # raw_decode consumes the complete numeric prefix before an unfinished
+        # fraction/exponent. Require a preceding number, not e.g. '"text"e'.
+        return (re.search(r'(?:^|[\s:\[,])-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$', text[:error.pos]) is not None
+                and re.fullmatch(r'\.|[eE][+-]?', rest) is not None)
+    return False
+
+
 def durable_rows(path):
     """Recover a trailing interrupted write; preserve complete unterminated JSON.
 
@@ -91,10 +118,26 @@ def durable_rows(path):
     try:
         tail_text = tail.decode('utf-8-sig' if not prefix else 'utf-8')
         if tail_text.strip():
+            if not tail_text.lstrip().startswith('{'):
+                raise ValueError(f'{path}: unterminated artifact must start with a JSON object')
             record = loads(tail_text)
             complete = True
-    except (json.JSONDecodeError, UnicodeDecodeError):
-        pass
+    except json.JSONDecodeError as exc:
+        if not _incomplete_json(tail_text, exc):
+            raise ValueError(f'{path}: corrupt unterminated JSON record: {exc}') from exc
+    except UnicodeDecodeError as exc:
+        # Only an unfinished final UTF-8 scalar inside an open JSON string can
+        # be an interrupted write. Invalid bytes elsewhere are corruption.
+        interrupted = False
+        if exc.reason == 'unexpected end of data' and exc.end == len(tail):
+            prefix_text = tail[:exc.start].decode('utf-8-sig' if not prefix else 'utf-8')
+            try:
+                json.loads(prefix_text)
+            except json.JSONDecodeError as json_exc:
+                interrupted = (prefix_text.lstrip().startswith('{') and json_exc.msg == 'Unterminated string starting at'
+                               and _incomplete_json(prefix_text, json_exc))
+        if not interrupted:
+            raise ValueError(f'{path}: corrupt UTF-8 in unterminated record: {exc}') from exc
     # Duplicate keys, nonfinite numbers and invalid Unicode scalars deliberately
     # propagate: those are malformed metadata, not an interrupted JSON prefix.
     archive = path.with_name(path.name + '.interrupted.' + hashlib.sha256(raw).hexdigest()[:12])

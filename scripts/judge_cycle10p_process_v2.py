@@ -45,10 +45,11 @@ def resource_preflight(c, role, shard):
     return {str(i): devices[i] for i in group}
 
 
-def restore_events(events, packets, identity_hash, max_attempts):
+def restore_events(events, packets, identity_hash, max_attempts, *, judge=None, tokenizer=None):
     """Recover the latest correction and count interrupted allocations as spent."""
     attempts, finished, feedback = Counter(), {}, {}
     succeeded = set()
+    allocations = {}
     for event in events:
         v1.require(event['identity_sha256'] == identity_hash, 'attempt identity changed')
         bid, n = event['blind_id'], event['attempt']
@@ -58,12 +59,26 @@ def restore_events(events, packets, identity_hash, max_attempts):
             v1.require(n == attempts[bid] and n < max_attempts, 'attempt sequence/budget')
             if 'retry_feedback' in event:
                 v1.require(event['retry_feedback'] == (feedback.get(bid) if n else None), 'allocated retry feedback mismatch')
+            if judge is not None:
+                v1.require('retry_feedback' in event and tokenizer is not None, 'missing replay metadata/tokenizer')
+                _, expected = contract.render_prompt(packets[bid], n, feedback.get(bid), tokenizer)
+                v1.require(all(event[k] == value for k, value in expected.items()), 'allocated prompt/schema replay mismatch')
+                v1.require(type(event['prompt_tokens']) is int and 0 < event['prompt_tokens'] <= judge['max_input_tokens'],
+                           'allocated prompt token bound')
+            allocations[bid, n] = event
             attempts[bid] += 1
             feedback[bid] = {'path': '$', 'actual': 'previous attempt interrupted before a durable completion',
                              'expected': 'one complete JSON object matching the schema', 'code': 'interrupted'}
         elif event['event'] == 'finished':
             v1.require(n == attempts[bid] - 1 and (bid, n) not in finished, 'unallocated/duplicate completion')
             v1.require(type(event['parse_ok']) is bool, 'parse_ok must be Boolean')
+            if judge is not None:
+                cap = judge['benchmark_max_new_tokens' if packets[bid]['task'] == 'benchmark' else 'max_new_tokens']
+                v1.require(type(event['prompt_tokens']) is int
+                           and event['prompt_tokens'] == allocations[bid, n]['prompt_tokens'], 'finished prompt token mismatch')
+                v1.require(type(event['output_tokens']) is int and 0 < event['output_tokens'] <= cap, 'finished output token bound')
+                v1.require(event['stop_reason'] in {'eos', 'cap'}
+                           and (event['stop_reason'] != 'cap' or event['output_tokens'] == cap), 'finished stop reason mismatch')
             try:
                 contract.parse_validate(event['raw_text'], packets[bid])
             except contract.ContractError as exc:
@@ -84,7 +99,7 @@ def restore_events(events, packets, identity_hash, max_attempts):
     return attempts, finished, feedback
 
 
-def validate_record(row, packet, identity_hash, attempts, finished, max_attempts):
+def validate_record(row, packet, identity_hash, attempts, finished, max_attempts, *, judge=None, tokenizer=None, feedback=None):
     v1.require(set(row) == {'schema_version', 'blind_id', 'packet_sha256', 'identity_sha256',
                             'parse_ok', 'judgment', 'error', 'attempt'}, 'output record keys')
     bid, n = packet['blind_id'], row['attempt']
@@ -103,6 +118,9 @@ def validate_record(row, packet, identity_hash, attempts, finished, max_attempts
                    'successful completion marked failed')
         if row['error'] == 'input exceeds frozen limit; not truncated':
             v1.require(n == attempts[bid] and attempts[bid] < max_attempts, 'input-limit attempt mismatch')
+            if judge is not None:
+                _, metadata = contract.render_prompt(packet, n, feedback, tokenizer)
+                v1.require(metadata['prompt_tokens'] > judge['max_input_tokens'], 'false input-limit failure')
         else:
             v1.require(attempts[bid] == max_attempts, 'premature exhausted output')
             if n is None:
@@ -162,9 +180,12 @@ def run(cfg, phase, role, shard):
         v1.require(set(done) <= set(packets), 'unexpected output IDs')
         max_attempts = c['judge']['attempts_per_record']
         v1.require(max_attempts == 3, 'v2 attempt budget changed')
-        attempts, finished, feedback = restore_events(events, packets, identity_hash, max_attempts)
+        tokenizer = contract.load_tokenizer(c, role)
+        attempts, finished, feedback = restore_events(events, packets, identity_hash, max_attempts,
+                                                      judge=c['judge'], tokenizer=tokenizer)
         for bid, row in done.items():
-            validate_record(row, packets[bid], identity_hash, attempts, finished, max_attempts)
+            validate_record(row, packets[bid], identity_hash, attempts, finished, max_attempts,
+                            judge=c['judge'], tokenizer=tokenizer, feedback=feedback.get(bid))
         with out.open('a', encoding='utf-8', newline='\n') as oh, events_path.open('a', encoding='utf-8', newline='\n') as eh:
             def store(packet, judgment=None, error='', attempt=None):
                 row = {'schema_version': contract.VERSION, 'blind_id': packet['blind_id'],
@@ -195,13 +216,10 @@ def run(cfg, phase, role, shard):
                 return
             resources = resource_preflight(c, role, shard)
             import torch
-            from transformers import AutoTokenizer, AutoModelForCausalLM
+            from transformers import AutoModelForCausalLM
             torch.set_num_threads(2)
             torch.manual_seed(c['seed'])
             v1.require(torch.cuda.is_available(), 'CUDA unavailable')
-            tokenizer = AutoTokenizer.from_pretrained(c['judge'][role], local_files_only=True, padding_side='left')
-            if tokenizer.pad_token_id is None:
-                tokenizer.pad_token_id = tokenizer.eos_token_id
             data = contract.tokenizer_data(tokenizer)
             model = AutoModelForCausalLM.from_pretrained(
                 c['judge'][role], local_files_only=True, torch_dtype=torch.bfloat16, device_map='auto',
@@ -222,16 +240,14 @@ def run(cfg, phase, role, shard):
                     for packet in batch:
                         bid, n = packet['blind_id'], attempts[packet['blind_id']]
                         v1.require(n < max_attempts, 'attempt exhaustion')
-                        msg = contract.messages(packet, n, feedback.get(bid))
-                        prompt = tokenizer.apply_chat_template(msg, tokenize=False, add_generation_prompt=True)
-                        token_count = len(tokenizer(prompt, add_special_tokens=False).input_ids)
+                        prompt, prompt_meta = contract.render_prompt(packet, n, feedback.get(bid), tokenizer)
+                        token_count = prompt_meta['prompt_tokens']
                         if token_count > c['judge']['max_input_tokens']:
                             store(packet, error='input exceeds frozen limit; not truncated', attempt=n)
                             continue
                         v1.append_row(eh, {
                             'event': 'allocated', 'blind_id': bid, 'attempt': n, 'identity_sha256': identity_hash,
-                            'prompt_tokens': token_count, 'prompt_sha256': v1.digest(prompt),
-                            'schema_sha256': v1.digest(contract.output_schema(packet)),
+                            **prompt_meta,
                             'retry_feedback': feedback.get(bid) if n else None})
                         attempts[bid] += 1
                         texts.append(prompt)

@@ -228,6 +228,79 @@ def test_benchmark_boolean_remains_supported(answer):
     assert not grammar_accepts(packet, json.dumps(value))
 
 
+def test_constraint_library_fault_is_propagated_instead_of_becoming_eos(monkeypatch):
+    import torch
+    from lmformatenforcer.tokenenforcer import TokenEnforcer, TokenEnforcerTokenizerData
+    data = TokenEnforcerTokenizerData([(0, '{', False)], lambda ids: '', 1, False, 2)
+    packet = {'task': 'benchmark', 'payload': {}}
+
+    def broken(*args):
+        raise RuntimeError('injected traversal failure')
+
+    monkeypatch.setattr(TokenEnforcer, '_collect_allowed_tokens', broken)
+    callback = v2.batch_constraint(data, [packet])
+    with pytest.raises(RuntimeError, match='injected traversal failure'):
+        callback(0, torch.tensor([99]))
+
+
+def test_constraint_consumption_failure_is_not_a_normal_stop(monkeypatch):
+    import torch
+    from lmformatenforcer.characterlevelparser import ForceStopParser
+    from lmformatenforcer.tokenenforcer import TokenEnforcer, TokenEnforcerTokenizerData
+    data = TokenEnforcerTokenizerData([(0, '{', False)], lambda ids: '', 1, False, 2)
+    callback = v2.batch_constraint(data, [{'task': 'benchmark', 'payload': {}}])
+    assert 0 in callback(0, torch.tensor([99]))
+    monkeypatch.setattr(TokenEnforcer, '_apply_new_characters',
+                        lambda self, state, sequence: self.OutputTensorState(parser=ForceStopParser()))
+    with pytest.raises(ValueError, match='failed while consuming'):
+        callback(0, torch.tensor([99, 0]))
+
+
+def test_transformers_generation_handles_mixed_schemas_and_finished_batch_padding(example):
+    """Use the real HF generation loop with scripted logits, no pretrained model."""
+    import torch
+    from types import SimpleNamespace
+    from transformers import PretrainedConfig, PreTrainedModel, GenerationMixin
+    from transformers.modeling_outputs import CausalLMOutput
+    from lmformatenforcer.tokenenforcer import TokenEnforcerTokenizerData
+
+    packet, value = example
+    packets = [{'task': 'benchmark', 'payload': {}}, packet]
+    values = [{'faithful': True, 'reason': 'Yes.'}, value]
+    texts = [json.dumps(v, separators=(',', ':')) for v in values]
+    targets = [[ord(ch) + 3 for ch in text] + [1] for text in texts]
+    data = TokenEnforcerTokenizerData([(i + 3, chr(i), False) for i in range(32, 127)],
+                                     lambda ids: ''.join(chr(i - 3) for i in ids if i >= 35), 1, False, 130)
+
+    class ScriptedModel(PreTrainedModel, GenerationMixin):
+        config_class = PretrainedConfig
+        _supports_cache_class = False
+
+        def __init__(self):
+            super().__init__(PretrainedConfig(is_decoder=True, is_encoder_decoder=False, vocab_size=130,
+                                              pad_token_id=0, eos_token_id=1, bos_token_id=2, use_cache=False))
+            self.dummy = torch.nn.Parameter(torch.zeros(1))
+
+        def forward(self, input_ids, attention_mask=None, **kwargs):
+            step = input_ids.shape[1] - 2
+            logits = torch.full((*input_ids.shape, 130), -1000.)
+            for row, target in enumerate(targets):
+                wanted = target[step] if step < len(target) else 1
+                logits[row, -1, wanted] = 10.
+                logits[row, -1, 1] = 20.  # Premature EOS must be masked out.
+            return CausalLMOutput(logits=logits)
+
+    encoded = {'input_ids': torch.tensor([[0, 2], [2, 2]]), 'attention_mask': torch.tensor([[0, 1], [1, 1]])}
+    tokenizer = SimpleNamespace(pad_token_id=0, eos_token_id=1)
+    generated = generate_batch(ScriptedModel(), encoded, packets, data, tokenizer, 896)
+    for i, expected in enumerate(values):
+        ids = generated[i, 2:].tolist()
+        end = ids.index(1)
+        raw = ''.join(chr(t - 3) for t in ids[:end])
+        assert v2.parse_validate(raw, packets[i]) == expected
+        assert all(t == 0 for t in ids[end + 1:])
+
+
 def test_v1_seal_preserved_and_v2_output_cannot_overlap(tmp_path):
     v1.authenticate_seal()
     cfg = v1.read(v2.CONFIG)
@@ -424,7 +497,8 @@ def test_worker_retries_with_latest_feedback_and_resumes_without_rejudging(examp
     events = list(v1.rows(path.with_suffix('.attempts.jsonl')))
     assert len(events) == 6 and events[-2]['retry_feedback']['code'] == 'quote_source'
     worker.run(v2.CONFIG, 'calibration', 'primary', 0)
-    assert len(seen) == 3 and len(list(v1.rows(path))) == 1 and v1.sha(inp) == original_hash
+    assert seen[3:] == seen[:3]  # Replay stored prompts; do not generate again.
+    assert len(list(v1.rows(path))) == 1 and v1.sha(inp) == original_hash
 
 
 @pytest.mark.parametrize('visible,memory,valid', [('1,2', 0, True), ('GPU-a,GPU-b', 0, True),

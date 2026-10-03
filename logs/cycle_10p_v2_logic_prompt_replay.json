@@ -1,0 +1,27 @@
+{
+  "pretrained_forward_calls": 0,
+  "roles": {
+    "primary": {
+      "limit": 8192,
+      "max_prompt_tokens_by_attempt": [
+        3219,
+        3279,
+        3279
+      ],
+      "packets": 420,
+      "synthetic_allocations": 1260
+    },
+    "secondary": {
+      "limit": 8192,
+      "max_prompt_tokens_by_attempt": [
+        3684,
+        3762,
+        3762
+      ],
+      "packets": 420,
+      "synthetic_allocations": 1260
+    }
+  },
+  "scope": "synthetic retry ledgers, pinned real tokenizers; no measured labels",
+  "status": "PASS"
+}

@@ -230,10 +230,62 @@ def tokenizer_data(tokenizer):
     return build_token_enforcer_tokenizer_data(tokenizer)
 
 
+def load_tokenizer(c, role):
+    from transformers import AutoTokenizer
+    tokenizer = AutoTokenizer.from_pretrained(c['judge'][role], local_files_only=True, padding_side='left')
+    if tokenizer.pad_token_id is None:
+        tokenizer.pad_token_id = tokenizer.eos_token_id
+    tokenizer.clean_up_tokenization_spaces = False
+    return tokenizer
+
+
+def render_prompt(packet, attempt, feedback, tokenizer):
+    prompt = tokenizer.apply_chat_template(messages(packet, attempt, feedback), tokenize=False, add_generation_prompt=True)
+    return prompt, {'prompt_tokens': len(tokenizer(prompt, add_special_tokens=False).input_ids),
+                    'prompt_sha256': v1.digest(prompt), 'schema_sha256': v1.digest(output_schema(packet))}
+
+
 def batch_constraint(data, packets):
     """One independent grammar per batch member, rebuilt for every generation."""
-    from lmformatenforcer.integrations.transformers import build_transformers_prefix_allowed_tokens_fn
-    callbacks = [build_transformers_prefix_allowed_tokens_fn(data, schema_parser(p)) for p in packets]
+    from lmformatenforcer.characterlevelparser import ForceStopParser
+    from lmformatenforcer.integrations.transformers import TransformersPrefixAllowedTokensFn
+    from lmformatenforcer.tokenenforcer import TokenEnforcer
+    from lmformatenforcer.tokenlist import TokenList
+
+    class StrictTokenEnforcer(TokenEnforcer):
+        # The pinned 0.11.3 base implementation catches unexpected exceptions
+        # and silently returns EOS. Preserve its cache/traversal algorithm but
+        # propagate infrastructure errors instead of consuming label retries.
+        def _compute_allowed_tokens(self, state_tokens, state):
+            key = state.parser.cache_key()
+            if key is not None and key in self.allowed_token_cache:
+                state.allowed_tokens = self.allowed_token_cache[key]
+                return
+            allowed = TokenList(self.use_bitmask, self.vocab_size)
+            self._collect_allowed_tokens(state.parser, self.tokenizer_tree.root, allowed, state.parser.shortcut_key())
+            if state.parser.can_end():
+                allowed.extend(self.eos_token_id if isinstance(self.eos_token_id, list) else [self.eos_token_id])
+            v1.require(bool(allowed), 'constraint parser has no legal continuation')
+            state.allowed_tokens = allowed
+            if key is not None:
+                self.allowed_token_cache[key] = allowed
+
+        def _apply_new_characters(self, state, sequence):
+            # Transformers continues calling the mask for finished batch rows.
+            # Only an explicitly allowed EOS may enter the padding/stop state.
+            if isinstance(state.parser, ForceStopParser):
+                return self.OutputTensorState(parser=state.parser)
+            token = sequence[-1]
+            v1.require(token in state.allowed_tokens.allowed_tokens, 'generated token violates grammar mask')
+            eos = self.eos_token_id if isinstance(self.eos_token_id, list) else [self.eos_token_id]
+            if token in eos:
+                v1.require(state.parser.can_end(), 'premature constrained EOS')
+                return self.OutputTensorState(parser=ForceStopParser())
+            result = super()._apply_new_characters(state, sequence)
+            v1.require(not isinstance(result.parser, ForceStopParser), 'constraint parser failed while consuming token')
+            return result
+
+    callbacks = [TransformersPrefixAllowedTokensFn(StrictTokenEnforcer(data, schema_parser(p))) for p in packets]
     # LMFE resets parser configuration when binding a tokenizer. Set this AFTER
     # building each enforcer, so environment overrides cannot alter our contract.
     for cb in callbacks:
