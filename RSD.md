@@ -8304,3 +8304,9 @@ Evidence: outputs/selective_disengagement_cycle10r_aime24_vnat/construction/gene
 All 15 full responses received a bounded behavior judgment or explicit exclusion.
 
 Evidence: outputs/selective_disengagement_cycle10r_aime24_vnat/construction/judge_manifest.json; bytes=215; SHA256 6ae4dd6e82d52dedba7d310d2db21d23e43c530af7d91ea37283fddb49dc27d6. Plan commit 5733b65479fa777cf4c302f4a60a9b5d5d8d4ec1; config SHA256 7785e4b0bd2477e9b3bb4cc729bc50dfbb632db3b6b86f04ba7db62ee1cef917. This is the declared 15-question exploratory pilot, not the earlier 20-per-class protocol.
+
+### EXECUTE — Track 10R fit (2026-10-04)
+
+Prospective exploratory support gate: {"passed": false, "ser": 0, "diligent": 8, "excluded": 7, "judgments_sha256": "de70feb56693b67312afbc84f412234e0c5039fee682aae713d8042257e607c4"}.
+
+Evidence: outputs/selective_disengagement_cycle10r_aime24_vnat/direction/construction_gate.json; bytes=158; SHA256 e3590395d450fad873db69e06c392e89b19774ee3431e364943562effefc641b. Plan commit 5733b65479fa777cf4c302f4a60a9b5d5d8d4ec1; config SHA256 7785e4b0bd2477e9b3bb4cc729bc50dfbb632db3b6b86f04ba7db62ee1cef917. This is the declared 15-question exploratory pilot, not the earlier 20-per-class protocol.
