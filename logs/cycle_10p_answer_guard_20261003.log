@@ -1,0 +1,6 @@
+scored 10000
+scored 20000
+scored 30000
+scored 40000
+scored 50000
+{"human_sample_rows": 100, "official_answer_metric_rows": 2645, "passed": true, "review": "local deterministic replay and source review; no independent human validation", "rows_replayed": 56787, "runtime": {"code_commit": "b90a3ec8e69214c5a18478e3b40f7512ba1fe6ba", "identity": {"code_sha256": {"scripts/cycle10p_answer_audit.py": "1c201d82c47e88528b590ae1c59f8dd20b7a42331ca02518a9e26a577ae8a703", "scripts/cycle10p_answer_metrics.py": "7b31e17b13295e417f8518bcbe1337a50ba4d1f65725075e645c81da47423df2", "tests/test_cycle10p_answer_audit.py": "5ba6b09f32e67b5300e46e630774226fab47eb1654f50bbdd30edb401973cb8b"}, "config_sha256": "bdc5d9e42fc9bd1539d07e13e2baa4f3cc1e8519adaed30beaaadca287cdd8bb", "numpy": "1.26.4", "official_metric_sha256": "10368f619b4d5ef5d83748c05a96c0afd332a14ab5c010740c98d58dfaefe974", "python": "3.12.3", "scipy": "1.17.1"}, "model_calls": 0, "scope": "pre-existing 256-token generations only"}}

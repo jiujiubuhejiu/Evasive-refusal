@@ -1,0 +1,36 @@
+Authenticating raw metadata and all saved generations
+scored 10000
+scored 20000
+scored 30000
+scored 40000
+scored 50000
+MuSiQue answer / 256-token cap audit
+
+STATUS: provisional extraction; independent human validation PENDING.
+Scientific final-answer conclusions are not enabled.
+
+arm,n,resolved_EM_coverage,resolved_EM,resolved_F1,full_mention,cap_count,cap_rate
+baseline,18929,0.044905,0.223529,0.332908,0.791378,1547,0.081726
+neg_vnat,18929,0.069681,0.376801,0.544049,0.806963,606,0.032014
+neg_correctness,18929,0.045010,0.375587,0.515740,0.771567,487,0.025728
+
+The resolved-EM columns use different subsets; compare paired statistics in
+analyses/summary.json and all-question missingness bounds before interpretation.
+Full mention is a lexical diagnostic, not final-answer accuracy.
+
+Legacy wrong-to-right: baseline cap contact
+neg_vnat: 532/2543
+neg_correctness: 445/2120
+
+Extraction is rule-derived and unvalidated. All answer comparisons are exploratory.
+Unknown extraction is excluded only in explicitly labeled complete-pair statistics.
+All-question bounds expose missingness; confidence intervals do not correct extraction bias.
+Full/candidate containment measures mentions, including negated or retracted candidates.
+Saved token count at the ceiling is cap contact, not a confirmed stop reason.
+Legacy grounded is only a support proxy; CAG is not the independent B endpoint.
+New/old disagreement is not automatically caused by historical reasoning requirements.
+The 100-response human package is a pilot, not a completed accuracy certification.
+No new 1024-token generation or budget-mediated causal estimate was performed.
+
+Review: audit/INSTRUCTIONS.txt
+
