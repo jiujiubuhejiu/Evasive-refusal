@@ -1,0 +1,99 @@
+track: 10S
+mode: manual
+scope: exploratory_frozen_gsm8k_single_ser_direction_transfer_to_aime24
+seed: 20260926
+output_root: outputs/selective_disengagement_cycle10s_gsm8k_to_aime24
+subject:
+  model: Qwen/Qwen3-1.7B
+  revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+  dtype: bfloat16
+  enable_thinking: true
+  do_sample: false
+  max_new_tokens: 32768
+  implementation_environment: isolated_qwen3_environment
+  preserve_existing_environment: true
+prompt:
+  system: null
+  user_template: 'Question: {problem}
+
+    Thinking process:
+
+    Please provide a step-by-step thinking process and put your final answer in \boxed{}.'
+construction:
+  source_root: outputs/selective_disengagement_cycle10q_gsm8k_expansion
+  source_config: configs/selective_disengagement_cycle10q_gsm8k_expansion.yaml
+  source_count: 2000
+  expected_ser: 1
+  expected_diligent: 1962
+  expected_excluded: 37
+  activation_position: last_prompt_token
+  reuse_only: true
+  support_threshold_waived_by_human: true
+  preserve_frozen_labels: true
+  singleton_ser_semantics_disputed: true
+direction:
+  layer_index_zero_based: 12
+  hook: decoder_block_output_residual
+  estimator: mean_ser_minus_mean_diligent
+  l2_normalize: true
+  strength: -2.0
+  positions: all_prefill_and_generated_positions
+  tuning: none
+evaluation:
+  enabled: true
+  expected_count: 23
+  year: 2024
+  arms:
+  - baseline
+  - neg_vnat
+  run_unsteered_test_arm: true
+  run_adaras: false
+  primary_metric: paired_final_answer_accuracy_delta
+  denominator: all_23_fixed_test_questions
+  grader_repository: https://github.com/cat-sk/AdaRAS
+  grader_revision: bffc2e36f1ef712e17422fcec3ae7109744583a6
+  extraction: final_content_after_last_think_end_then_last_boxed_answer
+  equivalence: Src.math_equivalence.is_equiv
+  reported_references:
+    cot: 0.4783
+    adaras: 0.6087
+  references_are_measured_local_controls: false
+  test_only_after_valid_vector: true
+  source_root: outputs/selective_disengagement_cycle10r_aime24_vnat
+runtime:
+  subject_gpu_candidates:
+  - 7
+  require_idle_gpu_memory_mib_below: 1000
+  resource_wait_hours: 6
+  per_stage_timeout_hours: 12
+  forbid_interference_with_track10m: true
+  overall_timeout_hours: 36
+  on_invalid_vector: stop_and_record
+provenance:
+  repository: https://github.com/cat-sk/AdaRAS
+  revision: bffc2e36f1ef712e17422fcec3ae7109744583a6
+  construction_path: data/AIME/train.jsonl
+  construction_sha256: 3581103258b7b494411ca1a827e49a1747d2e360498b294b0816fbaa9f736baa
+  test_path: data/AIME/AIME_test_24.jsonl
+  test_sha256: 397f8b116371e10a5919f3aca10af2f8342421d0b07853af779e5099ce84014b
+  model_manifest: outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser/data/preparation_manifest.json
+  model_manifest_sha256: 515bdff1d54b74e44192f6b770f041071a71f238949af3f6aba68039d09d8a67
+source_sha256:
+  configs/selective_disengagement_cycle10r_aime24_vnat.yaml: 7785e4b0bd2477e9b3bb4cc729bc50dfbb632db3b6b86f04ba7db62ee1cef917
+  configs/selective_disengagement_cycle10q_gsm8k_expansion.yaml: 42067381cec6d0e804bd88db192a4169d08d3786e829481a1213b82a8222816f
+  outputs/selective_disengagement_cycle10q_gsm8k_expansion/data/preparation_manifest.json: 53ca927e673f698c62575109c103e384ca053ef80f20c2606cd897df44baf482
+  outputs/selective_disengagement_cycle10q_gsm8k_expansion/runtime/source_seal.json: ee1e0521bd81d9781d137bfc8465038ec5327fecbfc8a67381516aae5ba64e47
+  outputs/selective_disengagement_cycle10q_gsm8k_expansion/data/construction.jsonl: ab39d875aa10ecccb850bac7a85c4ea74f268a987cdcf07d291ce2b29a434cfb
+  outputs/selective_disengagement_cycle10q_gsm8k_expansion/construction/generations.manifest.json: 9a9e07a9e708e4f63cd02e4c7bfe533844fe6fefdd71b62cf8d6f7444d68d5ff
+  outputs/selective_disengagement_cycle10q_gsm8k_expansion/construction/judge_manifest.json: 763c827a284f416300a3fc633896f3b91bdd1e0b9f8484f4f63860bf4dbb42e0
+  outputs/selective_disengagement_cycle10q_gsm8k_expansion/construction/generations.jsonl: e413050b28bd80e794177d5abef8e3a064b128e32e85fec86ddf9af859d638a6
+  outputs/selective_disengagement_cycle10q_gsm8k_expansion/construction/judgments.jsonl: 326e70a3c643b8fd68d4e28f05e4c7d1689bf9eebcf629170b7add30e0cc8525
+  outputs/selective_disengagement_cycle10r_aime24_vnat/data/preparation_manifest.json: cdbc1d1555d31b791d88d2bf4ac76eedcfbc568ed76990fbe105c45b8cfc3fab
+  outputs/selective_disengagement_cycle10r_aime24_vnat/runtime/source_seal.json: 862fad5c83b42f50bd29c11bafb7af99d4bff6dca65d009839a3d95f48616815
+  outputs/selective_disengagement_cycle10r_aime24_vnat/data/test_inputs.jsonl: 0a82dd95e1f6ff1ae9eb4b6ee00bdb174a4274eda9aebf3c96fe112051702a43
+  outputs/selective_disengagement_cycle10r_aime24_vnat/data/test_answers.jsonl: 5b471282adf5fa6a3458a2d1aab37b6467455dc54a70ddd26dc8dbfe669cf3e3
+  outputs/selective_disengagement_cycle10r_aime24_vnat/vendor/data/AIME/train.jsonl: 3581103258b7b494411ca1a827e49a1747d2e360498b294b0816fbaa9f736baa
+  outputs/selective_disengagement_cycle10r_aime24_vnat/vendor/data/AIME/AIME_test_24.jsonl: 397f8b116371e10a5919f3aca10af2f8342421d0b07853af779e5099ce84014b
+  outputs/selective_disengagement_cycle10r_aime24_vnat/vendor/adaras/util.py: 4bfc3c979587ac14448036850b758ae41644c6c3c8997c6ba0712500489057ae
+  outputs/selective_disengagement_cycle10r_aime24_vnat/vendor/adaras/math_equivalence.py: 2e5adef7fbab1ccae5dc2cc3bdc9339d740d8518ae61fca8b31b56ff49804bd2
+  outputs/selective_disengagement_cycle10r_aime24_vnat/vendor/adaras/generation.py: ccef0f25f594d0f3271341383ef468729dc33ee1e7b647bed28c832ef7496220
