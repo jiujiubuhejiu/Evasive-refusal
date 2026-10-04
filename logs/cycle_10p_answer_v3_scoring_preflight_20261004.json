@@ -1,0 +1,16 @@
+{
+  "existing_metric_tests_passed": 45,
+  "existing_metric_tests_seconds": 1.12,
+  "full_scores_observed": false,
+  "review": "Local source inspection; not independent review",
+  "source": "scripts/cycle10p_answer_v3_score.py",
+  "source_sha256": "b05a9b6fbd1801449f86d0c008ff7cdb44c917c6c2c305f216419d1b5b5bb8fc",
+  "synthetic_checks": [
+    "official alias and normalization parity",
+    "explicit abstention zero",
+    "UNCERTAIN and UNRESOLVED remain null",
+    "answer-only, resolved and full denominators",
+    "missingness-only interval",
+    "containment distinguished from strict EM"
+  ]
+}
