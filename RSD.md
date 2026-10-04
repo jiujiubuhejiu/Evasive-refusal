@@ -388,6 +388,12 @@ IDs, then checks the signed cosines and every held-out projection with PyTorch.
 
 ---
 
+### Track 10Q-J1 isolated GSM8K judge comparison (2026-10-03)
+
+- configs/gsm8k_judge_single_llama_2580276c.json pins one already generated response, local Llama-3.1-8B-Instruct revision, unchanged judge contract, GPU 7, strict attempt/token/time bounds and the pre-inference prediction.
+- scripts/gsm8k_single_judge_test.py provides CPU preparation, a single-example judge worker and independent artifact verification; it reuses the frozen chunked greedy decoder and strict parser without modifying the running 10Q implementation. No new dependency is introduced.
+- outputs/gsm8k_judge_single_llama_2580276c_20261003/ contains the exact messages/context, pinned source/model hashes, durable attempts, raw outputs and comparison artifacts, isolated from all original experiment roots.
+
 ## Cycle 1
 
 > **imported:** true
@@ -7791,3 +7797,11 @@ All three truncated subject responses contain 32768 generated tokens, do not end
 **Resources / bound:** GPU 7 was verified idle (4 MiB used); the main judge remains on GPUs 5/6 and other processes are untouched. Use local files only in the existing .venv-qwen3 environment, no downloads/upgrades or subject inference. At most 384 generated tokens across two attempts and 1200 seconds wall time. Estimated single-GPU cost is a few minutes including loading. Stop after this example regardless of label. No test-split inference or vector fit is authorized.
 
 **Files / verification:** configs/gsm8k_judge_single_llama_2580276c.json pins the scope; a separate scripts/gsm8k_single_judge_test.py will implement prepare/run/verify without modifying the running pipeline. Artifacts go exclusively under outputs/gsm8k_judge_single_llama_2580276c_20261003. CPU preflight authenticates the original export, both input-message fields, full response, pinned model files and tokenized input. Verify/guard: `.venv-qwen3/bin/python scripts/gsm8k_single_judge_test.py verify` must confirm source hashes unchanged, exact message equality, no input crop, output token decode, strict parse consistency, bounded attempts, baseline identity and output manifest hashes. Code review will be local static review plus executed guards unless an external review tool is available; no external review is assumed.
+
+### EXECUTE — Track 10Q-J1 implementation and CPU preflight (2026-10-03)
+
+PLAN/authorization commit: 6b930a58392e2fe52bf8ce98f7c6198fdc85ec96. Implemented the separate prepare/run/verify runner and retained the exact source model/output/rubric. No model forward pass has occurred. Preparation hashes every local Llama snapshot file (including all four required weight shards), the config, runner and imported frozen inference/parser dependencies; no download or package installation occurs. Prepared artifact: outputs/gsm8k_judge_single_llama_2580276c_20261003/prepared.json; bytes=21548; SHA256 b041e808b07fcc75016eec0def9d0f72ea5bddabe1b5d33c6cea38106f335748.
+
+The Llama native context contains 1657 tokens, SHA256 1c32379d8d55ee822f8d2cace03bafab560be8aa35d347e80465176fed9ddde0, below the unchanged 32768-token input-plus-output limit. An independent CPU check reconstructed system/user messages directly from the frozen 10Q YAML and first actual question/generation source lines and confirmed exact equality to messages.json and subject_response.txt, rather than relying only on the prior export. The native Llama template is the only prompt serialization difference; both substantive message contents are identical. The baseline label is stored only in comparison metadata, not passed to the model.
+
+Local static review and Python compilation passed. The runner has a process lock, durable attempt allocations, no automatic replacement of unfinished attempts, at most two generations, explicit physical-GPU isolation, local-only model loading, frozen-source checks, saved raw token IDs and stop evidence, and a CPU-only verification/resume path after completion. External code-review tooling was not used; this is local review plus executed preflight. Model revisions, prediction and primary comparison remain unchanged. The next action is the authorized bounded run on GPU 7.
