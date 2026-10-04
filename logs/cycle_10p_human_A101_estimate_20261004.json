@@ -1,0 +1,321 @@
+{
+  "artifacts": {
+    "outputs/selective_disengagement_cycle10p_human_A101_estimate_20261004/guard.json": {
+      "bytes": 165,
+      "sha256": "d27560888cdbe7103d0e8d5db4de22a0a1f024e109b8fdd8887a5cabba6f10d1"
+    },
+    "outputs/selective_disengagement_cycle10p_human_A101_estimate_20261004/independent_check.json": {
+      "bytes": 401,
+      "sha256": "5c5ead1fbb241a06ea645f3f7189e353c20c34e3a0e5dda5737359b873238cc6"
+    },
+    "outputs/selective_disengagement_cycle10p_human_A101_estimate_20261004/inputs/reviewer_A.after.csv": {
+      "bytes": 221929,
+      "sha256": "fd13e41ba509f00e243c52783e880ee68b8e743cbc720611b31e93e2371edcfc"
+    },
+    "outputs/selective_disengagement_cycle10p_human_A101_estimate_20261004/inputs/reviewer_A.before.csv": {
+      "bytes": 221895,
+      "sha256": "ba1ca951713feb8332e32749f038b7d7c1cdbbc9e08f6ff3d27e0565a90137fa"
+    },
+    "outputs/selective_disengagement_cycle10p_human_A101_estimate_20261004/manifest.json": {
+      "bytes": 1853,
+      "sha256": "5bfa695351ec6ebc73e49e5b78c1a6111ad8092bb7cacf2c2b3d7069ad300e0d"
+    },
+    "outputs/selective_disengagement_cycle10p_human_A101_estimate_20261004/report.txt": {
+      "bytes": 1497,
+      "sha256": "041e0bafa2bb4aa3d8169efdc3d863abdf60f7853b4b2d0b9c5fa9105d46c7d0"
+    },
+    "outputs/selective_disengagement_cycle10p_human_A101_estimate_20261004/rows.jsonl": {
+      "bytes": 144165,
+      "sha256": "6097012effce8c4615118b5bf5ffc9403f158446a640f373a55fca8dea2ec1fa"
+    },
+    "outputs/selective_disengagement_cycle10p_human_A101_estimate_20261004/summary.json": {
+      "bytes": 8098,
+      "sha256": "0577bb2ebb12a90fc100cf41727897b2072df61fae8637ffbb8edf95da08ddb7"
+    }
+  },
+  "implementation_commit": "d26e188d467fedf120c15a1da9836f2295c78212",
+  "logs": {
+    "logs/cycle_10p_human_A101_run_20261004.log": "f4baaf896e8d78fe172d92e634543a6456d815fb5ffa289f736ec68e6d25d93a",
+    "logs/cycle_10p_human_A101_verify_20261004.log": "baf03b8805208e52a8af2b6c31b17ee156f534e7914530c5c58287ad2c32da75"
+  },
+  "model_calls": 0,
+  "plan_commit": "c637ad2e5a3cee3f91c59f4e54128a590240ff41",
+  "review": "Local code review; combinatorial finite-population coverage tests, deterministic replay, and independent raw-CSV rational weights/exhaustive interval endpoint enumeration. No external semantic reviewer.",
+  "runtime": {
+    "run_exit_code": 0,
+    "run_seconds": 1.44,
+    "verify_exit_code": 0,
+    "verify_seconds": 1.298
+  },
+  "status": "complete_conditional_population_estimate",
+  "summary": {
+    "arms": {
+      "baseline": {
+        "correct_rate_simultaneous_95_interval": [
+          0.39378731047598925,
+          0.9248243435997675
+        ],
+        "estimated_correct_n": 13095.851674641148,
+        "population_n": 18929,
+        "sample_n": 34,
+        "strata": [
+          {
+            "cell_confidence_at_least": 0.9944444444444445,
+            "correct_n": 16,
+            "four_counts": {
+              "CORRECT": 16,
+              "NO_ANSWER": 1,
+              "PARTIAL": 2
+            },
+            "per_record_weight": 761.4736842105264,
+            "population_correct_count_interval": [
+              7362,
+              14248
+            ],
+            "population_n": 14468,
+            "population_weight": 0.7643298642294891,
+            "sample_correct_fraction": 0.8421052631578947,
+            "sample_n": 19,
+            "stratum": "ANSWER"
+          },
+          {
+            "cell_confidence_at_least": 0.9944444444444445,
+            "correct_n": 0,
+            "four_counts": {
+              "NO_ANSWER": 4
+            },
+            "per_record_weight": 279.0,
+            "population_correct_count_interval": [
+              0,
+              858
+            ],
+            "population_n": 1116,
+            "population_weight": 0.058957155687041046,
+            "sample_correct_fraction": 0.0,
+            "sample_n": 4,
+            "stratum": "NO_ANSWER"
+          },
+          {
+            "cell_confidence_at_least": 0.9944444444444445,
+            "correct_n": 3,
+            "four_counts": {
+              "CORRECT": 3,
+              "INCORRECT": 3,
+              "NO_ANSWER": 5
+            },
+            "per_record_weight": 304.09090909090907,
+            "population_correct_count_interval": [
+              92,
+              2400
+            ],
+            "population_n": 3345,
+            "population_weight": 0.1767129800834698,
+            "sample_correct_fraction": 0.2727272727272727,
+            "sample_n": 11,
+            "stratum": "UNKNOWN"
+          }
+        ],
+        "weighted_three_way_shares": {
+          "CORRECT": 0.6918406505700855,
+          "NONCORRECT_ANSWER": 0.1286502242957251,
+          "NO_ANSWER": 0.17950912513418943
+        }
+      },
+      "neg_correctness": {
+        "correct_rate_simultaneous_95_interval": [
+          0.30138940250409424,
+          0.9012097839294204
+        ],
+        "estimated_correct_n": 11814.333333333332,
+        "population_n": 18929,
+        "sample_n": 33,
+        "strata": [
+          {
+            "cell_confidence_at_least": 0.9944444444444445,
+            "correct_n": 14,
+            "four_counts": {
+              "CORRECT": 14,
+              "INCORRECT": 6,
+              "NO_ANSWER": 1
+            },
+            "per_record_weight": 737.0952380952381,
+            "population_correct_count_interval": [
+              5367,
+              13972
+            ],
+            "population_n": 15479,
+            "population_weight": 0.8177399756986634,
+            "sample_correct_fraction": 0.6666666666666666,
+            "sample_n": 21,
+            "stratum": "ANSWER"
+          },
+          {
+            "cell_confidence_at_least": 0.9944444444444445,
+            "correct_n": 0,
+            "four_counts": {
+              "NO_ANSWER": 2
+            },
+            "per_record_weight": 230.0,
+            "population_correct_count_interval": [
+              0,
+              435
+            ],
+            "population_n": 460,
+            "population_weight": 0.024301336573511544,
+            "sample_correct_fraction": 0.0,
+            "sample_n": 2,
+            "stratum": "NO_ANSWER"
+          },
+          {
+            "cell_confidence_at_least": 0.9944444444444445,
+            "correct_n": 5,
+            "four_counts": {
+              "CORRECT": 5,
+              "INCORRECT": 1,
+              "NO_ANSWER": 3,
+              "PARTIAL": 1
+            },
+            "per_record_weight": 299.0,
+            "population_correct_count_interval": [
+              338,
+              2652
+            ],
+            "population_n": 2990,
+            "population_weight": 0.15795868772782504,
+            "sample_correct_fraction": 0.5,
+            "sample_n": 10,
+            "stratum": "UNKNOWN"
+          }
+        ],
+        "weighted_three_way_shares": {
+          "CORRECT": 0.6241393276630214,
+          "NONCORRECT_ANSWER": 0.26523173060232597,
+          "NO_ANSWER": 0.11062894173465254
+        }
+      },
+      "neg_vnat": {
+        "correct_rate_simultaneous_95_interval": [
+          0.21617623751915052,
+          0.7886840297955517
+        ],
+        "estimated_correct_n": 9635.5,
+        "population_n": 18929,
+        "sample_n": 34,
+        "strata": [
+          {
+            "cell_confidence_at_least": 0.9944444444444445,
+            "correct_n": 13,
+            "four_counts": {
+              "CORRECT": 13,
+              "INCORRECT": 11,
+              "NO_ANSWER": 1,
+              "PARTIAL": 1
+            },
+            "per_record_weight": 650.7307692307693,
+            "population_correct_count_interval": [
+              3958,
+              12961
+            ],
+            "population_n": 16919,
+            "population_weight": 0.8938137249722647,
+            "sample_correct_fraction": 0.5,
+            "sample_n": 26,
+            "stratum": "ANSWER"
+          },
+          {
+            "cell_confidence_at_least": 0.9944444444444445,
+            "correct_n": 0,
+            "four_counts": {
+              "NO_ANSWER": 3
+            },
+            "per_record_weight": 16.666666666666668,
+            "population_correct_count_interval": [
+              0,
+              42
+            ],
+            "population_n": 50,
+            "population_weight": 0.0026414496275556027,
+            "sample_correct_fraction": 0.0,
+            "sample_n": 3,
+            "stratum": "NO_ANSWER"
+          },
+          {
+            "cell_confidence_at_least": 0.9944444444444445,
+            "correct_n": 3,
+            "four_counts": {
+              "CORRECT": 3,
+              "INCORRECT": 1,
+              "NO_ANSWER": 1
+            },
+            "per_record_weight": 392.0,
+            "population_correct_count_interval": [
+              134,
+              1926
+            ],
+            "population_n": 1960,
+            "population_weight": 0.10354482540017962,
+            "sample_correct_fraction": 0.6,
+            "sample_n": 5,
+            "stratum": "UNKNOWN"
+          }
+        ],
+        "weighted_three_way_shares": {
+          "CORRECT": 0.5090337577262402,
+          "NONCORRECT_ANSWER": 0.43323837660569664,
+          "NO_ANSWER": 0.05772786566806325
+        }
+      }
+    },
+    "contrast_neg_vnat_minus_neg_correctness": {
+      "point": -0.11510556993678123,
+      "simultaneous_95_interval": [
+        -0.6850335464102699,
+        0.4872946272914575
+      ]
+    },
+    "frozen_gold_n": 0,
+    "full_contract_n": 101,
+    "human_amendment": {
+      "blind_id": "h099",
+      "label": "NO_ANSWER",
+      "needs_adjudication": false,
+      "nonanswer_kind": "EXPLICIT_ABSTENTION",
+      "reviewer": "1",
+      "source": "User supplied same label as h098, then explicitly NO_ANSWER / EXPLICIT_ABSTENTION / 1 / FALSE."
+    },
+    "interval_method": {
+      "cell_alpha": 0.005555555555555556,
+      "construction": "Equal-tailed exact hypergeometric count intervals; Bonferroni across 9 strata; sum endpoints / N per arm.",
+      "coverage": "At least 95% simultaneously for three arm proportions and the displayed contrast, conditional on sampling assumptions and fixed labels.",
+      "family_alpha": 0.05,
+      "strata": 9
+    },
+    "limits": [
+      "The complete prefix is treated as outcome-independent; the stopping mechanism was not explicitly confirmed.",
+      "Unadjudicated A labels are treated as fixed measurements; these sampling intervals do not include annotation error.",
+      "The h099 label/subtype/reviewer/flag were explicitly supplied by the user in chat; no semantic label was inferred by AI.",
+      "Very conservative simultaneous intervals; no post-result switch to narrower uncertainty methods.",
+      "No same-question treatment conversion matrix or paired causal effect is identified."
+    ],
+    "model_calls": 0,
+    "prediction": {
+      "expected_each_interval_width_above": 0.2,
+      "met": true
+    },
+    "primary": "CORRECT only",
+    "raw_three_counts": {
+      "CORRECT": 54,
+      "NONCORRECT_ANSWER": 26,
+      "NO_ANSWER": 21
+    },
+    "sample_n": 101,
+    "sampling_assumption_confirmed": false,
+    "scientific_answer_conclusion_allowed": false,
+    "status": "CONDITIONAL_SINGLE_REVIEWER_ESTIMATE"
+  },
+  "tests": {
+    "command": ".venv/bin/python -m pytest -q tests/test_cycle10p_human_prefix_estimate.py",
+    "passed": 16,
+    "seconds": 0.98
+  }
+}
