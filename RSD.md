@@ -396,6 +396,12 @@ IDs, then checks the signed cosines and every held-out projection with PyTorch.
 - scripts/gsm8k_single_judge_test.py provides CPU preparation, a single-example judge worker and independent artifact verification; it reuses the frozen chunked greedy decoder and strict parser without modifying the running 10Q implementation. No new dependency is introduced.
 - outputs/gsm8k_judge_single_llama_2580276c_20261003/ contains the exact messages/context, pinned source/model hashes, durable attempts, raw outputs and comparison artifacts, isolated from all original experiment roots.
 
+### Track 10Q-J2 same-judge reference-answer prompt test (2026-10-03)
+
+- configs/gsm8k_judge_llama_reference_2580276c.json pins the prior Llama baseline, unchanged subject/model/decoding and one added official reference-answer field.
+- scripts/gsm8k_reference_judge_test.py isolates prepare/run/verify for this prompt intervention, retaining the original J1 runner and the shared frozen decoder/parser. It authenticates the official source row, proves the single-field input delta, and compares against Llama without reference. No new dependency is introduced.
+- outputs/gsm8k_judge_llama_reference_2580276c_20261003/ stores both provenance and new prompts/attempts/results; prior model outputs and label cohorts remain in their existing roots.
+
 ## Cycle 1
 
 > **imported:** true
@@ -7897,3 +7903,11 @@ Prepared a reviewable format-only message draft at outputs/gsm8k_judge_prompt_co
 **Bounded execution / verification:** Review the fixed 100; freeze their AI annotations before running v2 comparison; implement one development revision with ordinary test-driven corrections; then commit/freeze v2 and run exactly one full-cohort extraction-coverage pass plus deterministic replay (timeout 1800 each). Do not compute or tune on new treatment correctness effects. Report answer-only versus answer-plus-no-answer coverage separately. Preserve the predeclared development set in reports, and report other rows as operational coverage, not an independently validated accuracy set. No model inference, 1024-token generation, library installation, or changes to direction/judging are needed. Remain scientifically unvalidated until independent calibration.
 
 **Files / checks:** configs/cycle10p_answer_extractor_v2.json; scripts/cycle10p_answer_extract_v2.py; scripts/cycle10p_answer_v2_audit.py; tests/test_cycle10p_answer_extract_v2.py; isolated output root outputs/selective_disengagement_cycle10p_answer_extractor_v2_20261003 and logs/cycle_10p_answer_v2_*. CLI stages sample, compare, freeze, coverage, guard. Run scoped pytest for v1 and v2, authenticated legacy compatibility/source guards, per-case exact spans, sample exclusion/blinding, deterministic reports and complete source coverage. Add Code Architecture before coverage execution; append results and local review. No external review tool is available; source inspection, tests and replay must not be described as independent semantic validation.
+
+### EXECUTE — Track 10Q-J2 implementation and reference-only preflight (2026-10-03)
+
+PLAN/authorization commit 2bdc255c9d544b1647550489dd8124dd85da60f2. Implemented a separate reference-test runner derived from the sealed J1 runner; reviewed its full diff. Changes are confined to the new config/root, authenticating the same-Llama baseline, adding the exact official reference field, recording its provenance, and comparing against Llama without reference. Model loading, chunked greedy decoding, strict parsing, allocation/resume bounds and stop logging are unchanged. The J1 script and artifacts remain intact. Python compilation and CPU preparation pass; no forward pass has occurred.
+
+Direct comparison of the previous and new messages proves the system message is byte-identical, the only added user field is reference_answer, all existing field values are identical, and removing that field and serializing recovers the old user message exactly. The saved subject-response bytes are identical. The reference is verified against the pinned official parquet row and includes all worked steps plus #### 8. Native Llama input grows from 1657 to 1761 tokens (+104), remains untruncated, and has SHA256 f61e7ea28d2abe02fb2c35dbd81be3cefd14dcc7ba6c79cc259314296485d7e0. The model/seed/precision/decoding/resource contracts and package versions are checked against J1. Model file hashes are reused from the authenticated J1 preparation and every local file will be re-authenticated before loading.
+
+Evidence: outputs/gsm8k_judge_llama_reference_2580276c_20261003/prepared.json (26451 bytes; SHA256 35b0c23ff5fd7ca8d8b5cdf10e7461979eaac2012bb94e836704d1ce61a1dff5); prompt_delta.json SHA256 1afe2407748909689612a3c5335ff641f7f7bca41210a5075f33bc5684089ea6. Local static diff review plus executed source/payload guards passed; no external code-review claim is made. The next action is the authorized one-example bounded run on GPU 7.
