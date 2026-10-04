@@ -8488,3 +8488,11 @@ Evidence: outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/data/preparat
 Saved finite unit direction from frozen 1 SER / 1962 DILIGENT; independent double-precision reconstruction passed.
 
 Evidence: outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/direction/manifest.json; bytes=169450; SHA256 f3dbacbfd8588702d00543a12f80c701ebe1bf44388e78b1eba1b4aeb5e0cb85; plan bf1eb86ff1f6a145a942296973108e60361f30f4; config SHA256 e46b4aac213cd19d6991648b46504a2896afa7537a7243af1a44e46a02247cc8. Frozen GSM8K 1/1962 contrast transferred to AIME-24; the singleton SER semantic label is disputed.
+
+### EXECUTE launch verified — Track 10S GSM8K-to-AIME transfer (2026-10-04)
+
+Preparation and fitting completed under plan bf1eb86ff1f6a145a942296973108e60361f30f4. The vector is finite float32, shape (2048,), L2 norm 1.0, SHA256 4107cab8a1258d95f5d917cde7f7dc950ce736d4d098b71e90b33d223f0a7720; it uses exactly 1 frozen SER and 1,962 frozen DILIGENT residuals. Independent double-precision reconstruction and zero construction/evaluation overlap checks pass. Six unit tests and syntax checks passed before preparation. Source weights, software, prompt, layer and intervention strength remain frozen; original Tracks 10Q/10R are unchanged.
+
+The persistent controller is alive at PID 199015, child PID 199596, stage baseline. A GPU UUID/PID check confirms the child is using GPU 7: 4,120 MiB, utilization 44% at verification. One baseline generation is durably allocated and in flight; completed baseline=0/23 and intervention=0/23 at this receipt. The controller will finish baseline, run the same 23 questions under fixed -2*v_nat, then score both and commit final interpretation without further launch approval. No accuracy result is available yet.
+
+Evidence: logs/cycle_10s_launch_verified_20261004.json (SHA256 6f075c6277b6259576a17a03e04838a2b8a7520d2038778a1c62f2eddeb3790b), outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/runtime/{launch_20261004.json,pipeline_status.json}, direction/manifest.json and runtime/guard_fit.json under the same root. The sole positive label has a documented semantic-validity concern, archived at audits/singleton_ser.json; even a positive effect would concern this frozen contrast and would not validate a natural SER mechanism. This limitation was communicated before test inference.
