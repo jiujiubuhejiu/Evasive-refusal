@@ -8310,3 +8310,9 @@ Evidence: outputs/selective_disengagement_cycle10r_aime24_vnat/construction/judg
 Prospective exploratory support gate: {"passed": false, "ser": 0, "diligent": 8, "excluded": 7, "judgments_sha256": "de70feb56693b67312afbc84f412234e0c5039fee682aae713d8042257e607c4"}.
 
 Evidence: outputs/selective_disengagement_cycle10r_aime24_vnat/direction/construction_gate.json; bytes=158; SHA256 e3590395d450fad873db69e06c392e89b19774ee3431e364943562effefc641b. Plan commit 5733b65479fa777cf4c302f4a60a9b5d5d8d4ec1; config SHA256 7785e4b0bd2477e9b3bb4cc729bc50dfbb632db3b6b86f04ba7db62ee1cef917. This is the declared 15-question exploratory pilot, not the earlier 20-per-class protocol.
+
+### EXECUTE — Track 10R analyze (2026-10-04)
+
+Final guarded result: {"status": "CONSTRUCTION_NO_GO", "passed": true, "stage": "complete", "construction_count": 15, "test_count": 23, "year_counts": {"2024": 7, "2025": 8}, "construction_test_overlap": 0, "exact_author_split": true, "exploratory_small_sample": true, "feasible": false, "ser": 0, "diligent": 8, "excluded": 7, "judge_attempts": 14, "test_generation_count": 0, "accuracy_delta": null, "causal_efficacy_tested": false}.
+
+Evidence: outputs/selective_disengagement_cycle10r_aime24_vnat/analysis/summary.json; bytes=461; SHA256 e3eeec336ebece46e89c95bd4d5dd137f550ca9e3e83d595443ccd57f2dcee0b. Plan commit 5733b65479fa777cf4c302f4a60a9b5d5d8d4ec1; config SHA256 7785e4b0bd2477e9b3bb4cc729bc50dfbb632db3b6b86f04ba7db62ee1cef917. This is the declared 15-question exploratory pilot, not the earlier 20-per-class protocol.
