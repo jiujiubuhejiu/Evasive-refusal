@@ -1,0 +1,40 @@
+{
+  "version": "cycle10p-answer-budget-audit-v1",
+  "root": "outputs/selective_disengagement_cycle10p_answer_budget_audit_20261003",
+  "source_root": "outputs/selective_disengagement_cycle10m_supervision",
+  "raw_snapshot": "/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df",
+  "raw_hashes": {
+    "train": "b1cd998f7e0e2838d6fda024e4ad1eb0e7fc3edefdadb0bd9b5b10b0907f2034",
+    "dev": "8cab31d56a3a1c4ef491b205a8dab3f1ac9c66e472098c6cf1de4e20294f7a4a"
+  },
+  "source_hashes": {
+    "outputs/selective_disengagement_cycle10m_supervision/data/test_records.jsonl": "d77771aac32c843653d12d562c694466bdb1af50c1d35282c7c40cc362cc664e",
+    "outputs/selective_disengagement_cycle10m_supervision/data/reused_private.jsonl": "f2cd5693d86a23dbef889b995d1164cfe0412ada367732f4a82372188ca46e73",
+    "outputs/selective_disengagement_cycle10m_supervision/generations/correctness_merged.jsonl": "5a59989a9b52e5ac6ce2e1475cd33d80fb198e868d4cb43633d5ef68e1ac618f",
+    "outputs/selective_disengagement_cycle10m_supervision/analyses/final_pairs.jsonl": "f6972850bdf373186a752693f3f732b5b290350ef3021c5b88a43b3d6f2b9786",
+    "outputs/selective_disengagement_cycle10m_supervision/analyses/final.json": "0e216dcfd409a3b90d59083a0ca1e6e5599525adda72f0c8722d45802dd077fa"
+  },
+  "official_metric": {
+    "repository": "https://github.com/StonyBrookNLP/musique",
+    "revision": "8b8d8ce102f97f968b259ea587a4482163eed2ff",
+    "url": "https://raw.githubusercontent.com/StonyBrookNLP/musique/8b8d8ce102f97f968b259ea587a4482163eed2ff/metrics/answer.py",
+    "path": "outputs/selective_disengagement_cycle10p_answer_budget_audit_20261003/sources/musique_answer.py",
+    "sha256": "10368f619b4d5ef5d83748c05a96c0afd332a14ab5c010740c98d58dfaefe974"
+  },
+  "seed": 20261003,
+  "expected_questions": 18929,
+  "expected_responses": 56787,
+  "generation_cap": 256,
+  "bootstrap_resamples": 10000,
+  "human_audit_counts": {
+    "baseline": 34,
+    "neg_vnat": 33,
+    "neg_correctness": 33
+  },
+  "primary_contrast": [
+    "neg_vnat",
+    "neg_correctness"
+  ],
+  "human_validation_required": true,
+  "model_calls": 0
+}
