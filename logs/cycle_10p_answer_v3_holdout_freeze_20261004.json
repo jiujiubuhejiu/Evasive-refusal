@@ -1,0 +1,24 @@
+{
+  "coverage_manifest_sha256": "c9aa0ae21816e9bc924a7fe79ba0ddfbefc0e9e8ba7e8aa651e50ff0a67c4ad6",
+  "guard": {
+    "independent_semantic_validation": false,
+    "passed": true,
+    "replayed_rows": 56787,
+    "source_spans_valid": true,
+    "v2_resolved_payloads_preserved": true
+  },
+  "sample": {
+    "artifacts": {
+      "holdout/inputs.jsonl": "3735c88df1e8ec1996d22cccc57e58b5890d108abec35c90bb1dae465c45f709",
+      "holdout/private_key.jsonl": "32bfaf33b155b5b236680ce9b3cd8bd7cc7cdd51b6b7adefc9c7acc939c90a4d"
+    },
+    "excluded_qids": 305,
+    "per_stratum": 20,
+    "pool_sizes": {
+      "new_answer": 1942,
+      "preserved_answer": 44185
+    },
+    "seed": 20261007
+  },
+  "sample_manifest_sha256": "0dfd05688bb98f1b91509265027cb399a39a27a17a71068b26998819d3f8ab69"
+}

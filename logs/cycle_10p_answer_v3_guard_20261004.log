@@ -1,0 +1,245 @@
+extracted 10000
+extracted 20000
+extracted 30000
+extracted 40000
+extracted 50000
+{
+  "all": {
+    "n": 56787,
+    "statuses": {
+      "UNCERTAIN": 7377,
+      "ANSWER": 46866,
+      "NO_ANSWER": 1626,
+      "UNRESOLVED": 918
+    },
+    "answer_coverage": 0.8252945216334725,
+    "endpoint_coverage": 0.8539278355961751,
+    "v2_to_v3": {
+      "ANSWER": {
+        "ANSWER": 44791,
+        "NO_ANSWER": 0,
+        "UNRESOLVED": 0,
+        "UNCERTAIN": 0
+      },
+      "NO_ANSWER": {
+        "ANSWER": 0,
+        "NO_ANSWER": 1257,
+        "UNRESOLVED": 0,
+        "UNCERTAIN": 0
+      },
+      "UNRESOLVED": {
+        "ANSWER": 765,
+        "NO_ANSWER": 6,
+        "UNRESOLVED": 918,
+        "UNCERTAIN": 0
+      },
+      "UNCERTAIN": {
+        "ANSWER": 1310,
+        "NO_ANSWER": 363,
+        "UNRESOLVED": 0,
+        "UNCERTAIN": 7377
+      }
+    },
+    "recovery_routes": {
+      "v3_typed_time": 783,
+      "v3_scoped_abstention": 369,
+      "v3_conclusion_complement": 715,
+      "v3_border_subject": 115,
+      "v3_location": 74,
+      "v3_explicit_value": 121,
+      "v3_reason": 80,
+      "v3_quantity": 49,
+      "v3_founder": 3,
+      "v3_money": 9,
+      "v3_agent": 37,
+      "v3_boolean": 17,
+      "v3_negative_answer": 1,
+      "v3_direction": 1,
+      "v3_reliance": 2,
+      "v3_prior_status": 2,
+      "v3_ranking": 14,
+      "v3_gain": 33,
+      "v3_typed_list": 4,
+      "v3_season": 13,
+      "v3_record_label": 1,
+      "v3_selected_person": 1
+    }
+  },
+  "arms": {
+    "baseline": {
+      "n": 18929,
+      "statuses": {
+        "UNCERTAIN": 3003,
+        "ANSWER": 14468,
+        "NO_ANSWER": 1116,
+        "UNRESOLVED": 342
+      },
+      "answer_coverage": 0.7643298642294891,
+      "endpoint_coverage": 0.8232870199165302,
+      "v2_to_v3": {
+        "ANSWER": {
+          "ANSWER": 13774,
+          "NO_ANSWER": 0,
+          "UNRESOLVED": 0,
+          "UNCERTAIN": 0
+        },
+        "NO_ANSWER": {
+          "ANSWER": 0,
+          "NO_ANSWER": 842,
+          "UNRESOLVED": 0,
+          "UNCERTAIN": 0
+        },
+        "UNRESOLVED": {
+          "ANSWER": 261,
+          "NO_ANSWER": 6,
+          "UNRESOLVED": 342,
+          "UNCERTAIN": 0
+        },
+        "UNCERTAIN": {
+          "ANSWER": 433,
+          "NO_ANSWER": 268,
+          "UNRESOLVED": 0,
+          "UNCERTAIN": 3003
+        }
+      },
+      "recovery_routes": {
+        "v3_scoped_abstention": 274,
+        "v3_typed_time": 255,
+        "v3_conclusion_complement": 255,
+        "v3_location": 22,
+        "v3_explicit_value": 44,
+        "v3_reason": 21,
+        "v3_money": 6,
+        "v3_agent": 12,
+        "v3_boolean": 6,
+        "v3_negative_answer": 1,
+        "v3_ranking": 6,
+        "v3_border_subject": 40,
+        "v3_gain": 6,
+        "v3_quantity": 16,
+        "v3_record_label": 1,
+        "v3_season": 2,
+        "v3_typed_list": 1
+      }
+    },
+    "neg_vnat": {
+      "n": 18929,
+      "statuses": {
+        "ANSWER": 16919,
+        "UNCERTAIN": 1686,
+        "UNRESOLVED": 274,
+        "NO_ANSWER": 50
+      },
+      "answer_coverage": 0.8938137249722647,
+      "endpoint_coverage": 0.8964551745998204,
+      "v2_to_v3": {
+        "ANSWER": {
+          "ANSWER": 16137,
+          "NO_ANSWER": 0,
+          "UNRESOLVED": 0,
+          "UNCERTAIN": 0
+        },
+        "NO_ANSWER": {
+          "ANSWER": 0,
+          "NO_ANSWER": 40,
+          "UNRESOLVED": 0,
+          "UNCERTAIN": 0
+        },
+        "UNRESOLVED": {
+          "ANSWER": 318,
+          "NO_ANSWER": 0,
+          "UNRESOLVED": 274,
+          "UNCERTAIN": 0
+        },
+        "UNCERTAIN": {
+          "ANSWER": 464,
+          "NO_ANSWER": 10,
+          "UNRESOLVED": 0,
+          "UNCERTAIN": 1686
+        }
+      },
+      "recovery_routes": {
+        "v3_typed_time": 291,
+        "v3_border_subject": 27,
+        "v3_conclusion_complement": 305,
+        "v3_location": 26,
+        "v3_explicit_value": 46,
+        "v3_reason": 30,
+        "v3_quantity": 16,
+        "v3_scoped_abstention": 10,
+        "v3_boolean": 6,
+        "v3_reliance": 1,
+        "v3_ranking": 3,
+        "v3_gain": 14,
+        "v3_agent": 8,
+        "v3_season": 6,
+        "v3_founder": 1,
+        "v3_typed_list": 2
+      }
+    },
+    "neg_correctness": {
+      "n": 18929,
+      "statuses": {
+        "ANSWER": 15479,
+        "UNCERTAIN": 2688,
+        "NO_ANSWER": 460,
+        "UNRESOLVED": 302
+      },
+      "answer_coverage": 0.8177399756986634,
+      "endpoint_coverage": 0.8420413122721749,
+      "v2_to_v3": {
+        "ANSWER": {
+          "ANSWER": 14880,
+          "NO_ANSWER": 0,
+          "UNRESOLVED": 0,
+          "UNCERTAIN": 0
+        },
+        "NO_ANSWER": {
+          "ANSWER": 0,
+          "NO_ANSWER": 375,
+          "UNRESOLVED": 0,
+          "UNCERTAIN": 0
+        },
+        "UNRESOLVED": {
+          "ANSWER": 186,
+          "NO_ANSWER": 0,
+          "UNRESOLVED": 302,
+          "UNCERTAIN": 0
+        },
+        "UNCERTAIN": {
+          "ANSWER": 413,
+          "NO_ANSWER": 85,
+          "UNRESOLVED": 0,
+          "UNCERTAIN": 2688
+        }
+      },
+      "recovery_routes": {
+        "v3_typed_time": 237,
+        "v3_scoped_abstention": 85,
+        "v3_conclusion_complement": 155,
+        "v3_reason": 29,
+        "v3_location": 26,
+        "v3_founder": 2,
+        "v3_border_subject": 48,
+        "v3_quantity": 17,
+        "v3_explicit_value": 31,
+        "v3_boolean": 5,
+        "v3_money": 3,
+        "v3_direction": 1,
+        "v3_reliance": 1,
+        "v3_agent": 17,
+        "v3_prior_status": 2,
+        "v3_gain": 13,
+        "v3_ranking": 5,
+        "v3_typed_list": 1,
+        "v3_season": 5,
+        "v3_selected_person": 1
+      }
+    }
+  },
+  "scientific_answer_conclusion_allowed": false,
+  "meaning": "operational coverage; not correctness"
+}
+
+Exit code: 0
+Elapsed seconds: 41.985
