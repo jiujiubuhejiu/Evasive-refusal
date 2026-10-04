@@ -1,0 +1,21 @@
+人工标注初步审计；未仲裁，未冻结金标，未调用模型。
+三分类：正确 / 非正确作答（部分正确+错误）/ 未作答。
+标签统计与严格字段校验分开报告；存在引用格式问题的标签仍显示在临时标签表中。
+A: 有标签 297；严格字段通过 297；三分类 {'CORRECT': 184, 'NONCORRECT_ANSWER': 63, 'NO_ANSWER': 50}
+B: 有标签 300；严格字段通过 300；三分类 {'CORRECT': 188, 'NONCORRECT_ANSWER': 58, 'NO_ANSWER': 54}
+共同样本 four_way: 268/297，一致率 0.9023569023569024，kappa 0.8232541913771522
+共同样本 three_way: 273/297，一致率 0.9191919191919192，kappa 0.8505064910551372
+共同样本 correct_vs_rest: 283/297，一致率 0.9528619528619529，kappa 0.8996670044882004
+B / baseline: 样本 {'CORRECT': 62, 'NONCORRECT_ANSWER': 13, 'NO_ANSWER': 25}；分层加权估计 {'CORRECT': 0.7144804268582596, 'NONCORRECT_ANSWER': 0.13136281191117682, 'NO_ANSWER': 0.15415676123056338}
+B / neg_vnat: 样本 {'CORRECT': 60, 'NONCORRECT_ANSWER': 29, 'NO_ANSWER': 11}；分层加权估计 {'CORRECT': 0.6063746984345015, 'NONCORRECT_ANSWER': 0.3601502104354872, 'NO_ANSWER': 0.033475091130012145}
+B / neg_correctness: 样本 {'CORRECT': 66, 'NONCORRECT_ANSWER': 16, 'NO_ANSWER': 18}；分层加权估计 {'CORRECT': 0.7265694613203731, 'NONCORRECT_ANSWER': 0.17624544349939253, 'NO_ANSWER': 0.09718509518023498}
+共同标注待复核/仲裁：140；引用不同 115。
+A 未完成样本不当作未作答；B 的单人标签不是最终人工金标。
+分层加权结果仅是未仲裁的单人标注估计，没有包含标注误差或抽样不确定性。
+同题跨组配对数 0；没有计算干预转换矩阵。
+详见 summary.json、disagreements.csv 和 validation_issues.csv。
+
+replay_passed: True
+
+exit_code=0
+elapsed_seconds=1.254

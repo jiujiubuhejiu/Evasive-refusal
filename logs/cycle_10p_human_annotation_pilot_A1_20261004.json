@@ -1,0 +1,1872 @@
+{
+  "artifacts": {
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_A1_20261004/adjudication.template.csv": {
+      "bytes": 96803,
+      "sha256": "b366e0f412660002fe24e5a1f34c5d6d93d79e930848d93da563d04836feb49f"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_A1_20261004/annotation_changes.csv": {
+      "bytes": 122491,
+      "sha256": "4ccc433103bde0f1015e1d3c1a2a21ea02c46dfd98096079f89fb51ab9068853"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_A1_20261004/disagreements.csv": {
+      "bytes": 154060,
+      "sha256": "34a3e5d5821e4d22b639dd7d44bba863e53227c48cac420e245d5970f9058d65"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_A1_20261004/guard.json": {
+      "bytes": 2163,
+      "sha256": "64a55656f1300ab8aa7e6261e667b10f9f0fac44d87a2a1c9f1654aa87c43865"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_A1_20261004/independent_check.json": {
+      "bytes": 379,
+      "sha256": "6002d397930a189ac09b9eabb0a890c83766e372e136827b60c6b77a54112cec"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_A1_20261004/inputs/reviewer_A.csv": {
+      "bytes": 271036,
+      "sha256": "97710ef60637108d8f69c0e8ffe55cc1cb53c604fef2f49ab0432fb9ee72f465"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_A1_20261004/inputs/reviewer_B.csv": {
+      "bytes": 259524,
+      "sha256": "69de5c59f2bb3150477d0bd5197114ad9d12012910c84384764fae7b7202bb72"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_A1_20261004/label_disagreements.csv": {
+      "bytes": 43253,
+      "sha256": "123fa306b0a4597c85f6fb7f6450935ec952c126b7f2efc02b471aab737b2d44"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_A1_20261004/manifest.json": {
+      "bytes": 2997,
+      "sha256": "f8197781ff2d29927a05b06b54801d992155576a1c9c1bcadd927abf2b566038"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_A1_20261004/report.txt": {
+      "bytes": 1774,
+      "sha256": "ae5fb1af067d0794f1e1bd1c220edf61413d97e15a806f66b4fb1561861e6a85"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_A1_20261004/rows.jsonl": {
+      "bytes": 913315,
+      "sha256": "34f693e83e782f8a9d789a9421b3e9023ee4be4feb190ed2d378c5a74c75bd67"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_A1_20261004/summary.json": {
+      "bytes": 23041,
+      "sha256": "5e28943b993d7a7cf5ebe1302c0c6afdb0f57e981d9183344ef66b220aecbfd5"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_A1_20261004/three_class_disagreements.csv": {
+      "bytes": 35904,
+      "sha256": "10f61e56f7a86d1679164e0b862da1c4dde384f23fe7df9e288715b0c2cbd64b"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_A1_20261004/validation_issues.csv": {
+      "bytes": 2730,
+      "sha256": "66819e5f8474df7a353f544fe1962f5659c2c45f628c4bdc43fd7f10f81e37a5"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_A1_20261004/version_comparison.json": {
+      "bytes": 10771,
+      "sha256": "d93ab3ba95f05827a2fb0df66577d1205a181212b3da284134e3c5171ba8f0bf"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_A1_20261004/version_comparison.txt": {
+      "bytes": 2009,
+      "sha256": "7a061d2dd765f6229072e7416e0bf08bfa9a0ab07e8311e60f553850f23d4a53"
+    }
+  },
+  "comparison": {
+    "B_unchanged": true,
+    "any_annotation_field_changed_rows": 300,
+    "by_arm": {
+      "baseline": {
+        "A": {
+          "available_n": 100,
+          "counts": {
+            "CORRECT": 62,
+            "NONCORRECT_ANSWER": 17,
+            "NO_ANSWER": 21
+          },
+          "known_weighted_mass": {
+            "CORRECT": 0.7007889129554299,
+            "NONCORRECT_ANSWER": 0.16178350678852554,
+            "NO_ANSWER": 0.1374275802560445
+          },
+          "missing_ids": [],
+          "missing_weighted_mass": 0.0,
+          "missingness_only_bounds": {
+            "CORRECT": [
+              0.7007889129554299,
+              0.7007889129554299
+            ],
+            "NONCORRECT_ANSWER": [
+              0.16178350678852554,
+              0.16178350678852554
+            ],
+            "NO_ANSWER": [
+              0.1374275802560445,
+              0.1374275802560445
+            ]
+          },
+          "sample_n": 100,
+          "weighted_shares": {
+            "CORRECT": 0.7007889129554299,
+            "NONCORRECT_ANSWER": 0.16178350678852554,
+            "NO_ANSWER": 0.1374275802560445
+          }
+        },
+        "B": {
+          "available_n": 100,
+          "counts": {
+            "CORRECT": 62,
+            "NONCORRECT_ANSWER": 13,
+            "NO_ANSWER": 25
+          },
+          "known_weighted_mass": {
+            "CORRECT": 0.7144804268582599,
+            "NONCORRECT_ANSWER": 0.13136281191117685,
+            "NO_ANSWER": 0.15415676123056332
+          },
+          "missing_ids": [],
+          "missing_weighted_mass": 0.0,
+          "missingness_only_bounds": {
+            "CORRECT": [
+              0.7144804268582599,
+              0.7144804268582599
+            ],
+            "NONCORRECT_ANSWER": [
+              0.13136281191117685,
+              0.13136281191117685
+            ],
+            "NO_ANSWER": [
+              0.15415676123056332,
+              0.15415676123056332
+            ]
+          },
+          "sample_n": 100,
+          "weighted_shares": {
+            "CORRECT": 0.7144804268582599,
+            "NONCORRECT_ANSWER": 0.13136281191117685,
+            "NO_ANSWER": 0.15415676123056332
+          }
+        }
+      },
+      "neg_correctness": {
+        "A": {
+          "available_n": 99,
+          "counts": {
+            "CORRECT": 67,
+            "NONCORRECT_ANSWER": 17,
+            "NO_ANSWER": 15
+          },
+          "known_weighted_mass": {
+            "CORRECT": 0.7206358849736736,
+            "NONCORRECT_ANSWER": 0.18151073309031998,
+            "NO_ANSWER": 0.09258809234507898
+          },
+          "missing_ids": [
+            "h217"
+          ],
+          "missing_weighted_mass": 0.005265289590927501,
+          "missingness_only_bounds": {
+            "CORRECT": [
+              0.7206358849736736,
+              0.725901174564601
+            ],
+            "NONCORRECT_ANSWER": [
+              0.18151073309031998,
+              0.18677602268124746
+            ],
+            "NO_ANSWER": [
+              0.09258809234507898,
+              0.09785338193600648
+            ]
+          },
+          "sample_n": 100,
+          "weighted_shares": null
+        },
+        "B": {
+          "available_n": 100,
+          "counts": {
+            "CORRECT": 66,
+            "NONCORRECT_ANSWER": 16,
+            "NO_ANSWER": 18
+          },
+          "known_weighted_mass": {
+            "CORRECT": 0.7265694613203726,
+            "NONCORRECT_ANSWER": 0.17624544349939247,
+            "NO_ANSWER": 0.09718509518023491
+          },
+          "missing_ids": [],
+          "missing_weighted_mass": 0.0,
+          "missingness_only_bounds": {
+            "CORRECT": [
+              0.7265694613203726,
+              0.7265694613203726
+            ],
+            "NONCORRECT_ANSWER": [
+              0.17624544349939247,
+              0.17624544349939247
+            ],
+            "NO_ANSWER": [
+              0.09718509518023491,
+              0.09718509518023491
+            ]
+          },
+          "sample_n": 100,
+          "weighted_shares": {
+            "CORRECT": 0.7265694613203726,
+            "NONCORRECT_ANSWER": 0.17624544349939247,
+            "NO_ANSWER": 0.09718509518023491
+          }
+        }
+      },
+      "neg_vnat": {
+        "A": {
+          "available_n": 98,
+          "counts": {
+            "CORRECT": 55,
+            "NONCORRECT_ANSWER": 29,
+            "NO_ANSWER": 14
+          },
+          "known_weighted_mass": {
+            "CORRECT": 0.5547810238258757,
+            "NONCORRECT_ANSWER": 0.360150210435487,
+            "NO_ANSWER": 0.06672037614242696
+          },
+          "missing_ids": [
+            "h157",
+            "h167"
+          ],
+          "missing_weighted_mass": 0.0183483895962104,
+          "missingness_only_bounds": {
+            "CORRECT": [
+              0.5547810238258757,
+              0.573129413422086
+            ],
+            "NONCORRECT_ANSWER": [
+              0.360150210435487,
+              0.3784986000316974
+            ],
+            "NO_ANSWER": [
+              0.06672037614242696,
+              0.08506876573863736
+            ]
+          },
+          "sample_n": 100,
+          "weighted_shares": null
+        },
+        "B": {
+          "available_n": 100,
+          "counts": {
+            "CORRECT": 60,
+            "NONCORRECT_ANSWER": 29,
+            "NO_ANSWER": 11
+          },
+          "known_weighted_mass": {
+            "CORRECT": 0.6063746984345009,
+            "NONCORRECT_ANSWER": 0.360150210435487,
+            "NO_ANSWER": 0.03347509113001215
+          },
+          "missing_ids": [],
+          "missing_weighted_mass": 0.0,
+          "missingness_only_bounds": {
+            "CORRECT": [
+              0.6063746984345009,
+              0.6063746984345009
+            ],
+            "NONCORRECT_ANSWER": [
+              0.360150210435487,
+              0.360150210435487
+            ],
+            "NO_ANSWER": [
+              0.03347509113001215,
+              0.03347509113001215
+            ]
+          },
+          "sample_n": 100,
+          "weighted_shares": {
+            "CORRECT": 0.6063746984345009,
+            "NONCORRECT_ANSWER": 0.360150210435487,
+            "NO_ANSWER": 0.03347509113001215
+          }
+        }
+      }
+    },
+    "changed_four_way_label_ids_on_old_overlap": [
+      "h012",
+      "h014",
+      "h016",
+      "h021",
+      "h027",
+      "h030",
+      "h034",
+      "h041",
+      "h048",
+      "h052",
+      "h054",
+      "h057",
+      "h059",
+      "h069",
+      "h073",
+      "h076",
+      "h089",
+      "h100"
+    ],
+    "changed_three_way_label_ids_on_old_overlap": [
+      "h012",
+      "h014",
+      "h016",
+      "h027",
+      "h030",
+      "h034",
+      "h041",
+      "h048",
+      "h052",
+      "h054",
+      "h057",
+      "h059",
+      "h069",
+      "h073",
+      "h076",
+      "h089",
+      "h100"
+    ],
+    "limits": [
+      "Revision provenance not established; higher agreement is not proof of more accurate or independent labels.",
+      "A has missing labels; weighted missingness bounds are not confidence intervals or true-accuracy bounds.",
+      "No semantic label was supplied or changed by this computation."
+    ],
+    "lost_labeled_ids": [],
+    "new_A_filled": 297,
+    "new_A_full_overlap": {
+      "agreement": 0.9191919191919192,
+      "matches": 273,
+      "matrix": [
+        [
+          178,
+          1,
+          5
+        ],
+        [
+          8,
+          51,
+          4
+        ],
+        [
+          0,
+          6,
+          44
+        ]
+      ],
+      "n": 297
+    },
+    "new_A_on_matched_subset": {
+      "agreement": 0.9,
+      "matches": 90,
+      "matrix": [
+        [
+          55,
+          1,
+          3
+        ],
+        [
+          2,
+          19,
+          2
+        ],
+        [
+          0,
+          2,
+          16
+        ]
+      ],
+      "n": 100
+    },
+    "new_A_pending_ids": [
+      "h157",
+      "h167",
+      "h217"
+    ],
+    "newly_labeled_agreement": {
+      "agreement": 0.9289340101522843,
+      "matches": 183,
+      "matrix": [
+        [
+          123,
+          0,
+          2
+        ],
+        [
+          6,
+          32,
+          2
+        ],
+        [
+          0,
+          4,
+          28
+        ]
+      ],
+      "n": 197
+    },
+    "newly_labeled_ids": [
+      "h099",
+      "h102",
+      "h103",
+      "h104",
+      "h105",
+      "h106",
+      "h107",
+      "h108",
+      "h109",
+      "h110",
+      "h111",
+      "h112",
+      "h113",
+      "h114",
+      "h115",
+      "h116",
+      "h117",
+      "h118",
+      "h119",
+      "h120",
+      "h121",
+      "h122",
+      "h123",
+      "h124",
+      "h125",
+      "h126",
+      "h127",
+      "h128",
+      "h129",
+      "h130",
+      "h131",
+      "h132",
+      "h133",
+      "h134",
+      "h135",
+      "h136",
+      "h137",
+      "h138",
+      "h139",
+      "h140",
+      "h141",
+      "h142",
+      "h143",
+      "h144",
+      "h145",
+      "h146",
+      "h147",
+      "h148",
+      "h149",
+      "h150",
+      "h151",
+      "h152",
+      "h153",
+      "h154",
+      "h155",
+      "h156",
+      "h158",
+      "h159",
+      "h160",
+      "h161",
+      "h162",
+      "h163",
+      "h164",
+      "h165",
+      "h166",
+      "h168",
+      "h169",
+      "h170",
+      "h171",
+      "h172",
+      "h173",
+      "h174",
+      "h175",
+      "h176",
+      "h177",
+      "h178",
+      "h179",
+      "h180",
+      "h181",
+      "h182",
+      "h183",
+      "h184",
+      "h185",
+      "h186",
+      "h187",
+      "h188",
+      "h189",
+      "h190",
+      "h191",
+      "h192",
+      "h193",
+      "h194",
+      "h195",
+      "h196",
+      "h197",
+      "h198",
+      "h199",
+      "h200",
+      "h201",
+      "h202",
+      "h203",
+      "h204",
+      "h205",
+      "h206",
+      "h207",
+      "h208",
+      "h209",
+      "h210",
+      "h211",
+      "h212",
+      "h213",
+      "h214",
+      "h215",
+      "h216",
+      "h218",
+      "h219",
+      "h220",
+      "h221",
+      "h222",
+      "h223",
+      "h224",
+      "h225",
+      "h226",
+      "h227",
+      "h228",
+      "h229",
+      "h230",
+      "h231",
+      "h232",
+      "h233",
+      "h234",
+      "h235",
+      "h236",
+      "h237",
+      "h238",
+      "h239",
+      "h240",
+      "h241",
+      "h242",
+      "h243",
+      "h244",
+      "h245",
+      "h246",
+      "h247",
+      "h248",
+      "h249",
+      "h250",
+      "h251",
+      "h252",
+      "h253",
+      "h254",
+      "h255",
+      "h256",
+      "h257",
+      "h258",
+      "h259",
+      "h260",
+      "h261",
+      "h262",
+      "h263",
+      "h264",
+      "h265",
+      "h266",
+      "h267",
+      "h268",
+      "h269",
+      "h270",
+      "h271",
+      "h272",
+      "h273",
+      "h274",
+      "h275",
+      "h276",
+      "h277",
+      "h278",
+      "h279",
+      "h280",
+      "h281",
+      "h282",
+      "h283",
+      "h284",
+      "h285",
+      "h286",
+      "h287",
+      "h288",
+      "h289",
+      "h290",
+      "h291",
+      "h292",
+      "h293",
+      "h294",
+      "h295",
+      "h296",
+      "h297",
+      "h298",
+      "h299",
+      "h300"
+    ],
+    "old_A_on_matched_subset": {
+      "agreement": 0.86,
+      "matches": 86,
+      "matrix": [
+        [
+          51,
+          3,
+          0
+        ],
+        [
+          4,
+          18,
+          4
+        ],
+        [
+          2,
+          1,
+          17
+        ]
+      ],
+      "n": 100
+    },
+    "old_new_common_labeled_n": 100,
+    "previous_100_result": {
+      "agreement": 0.86,
+      "matches": 86,
+      "matrix": [
+        [
+          51,
+          3,
+          0
+        ],
+        [
+          4,
+          18,
+          4
+        ],
+        [
+          2,
+          1,
+          17
+        ]
+      ],
+      "n": 100
+    },
+    "sources": {
+      "B": "69de5c59f2bb3150477d0bd5197114ad9d12012910c84384764fae7b7202bb72",
+      "new_A": "97710ef60637108d8f69c0e8ffe55cc1cb53c604fef2f49ab0432fb9ee72f465",
+      "old_A": "ba1ca951713feb8332e32749f038b7d7c1cdbbc9e08f6ff3d27e0565a90137fa"
+    }
+  },
+  "frozen_gold": false,
+  "logs": {
+    "logs/cycle_10p_human_annotation_pilot_A1_run_20261004.log": "fc5d929069080e225bb257b594f081bc5a893864f0e5aafbe7963c4e6060fb84",
+    "logs/cycle_10p_human_annotation_pilot_A1_verify_20261004.log": "ac564179a36b38ad9fd3940c240ff331952107949ceeb30095537e1ea67c0507"
+  },
+  "model_calls": 0,
+  "plan_commit": "0a941ea7c24821795b5fc9b04a78d0d32f347a57",
+  "runtime_commit": "0a941ea7c24821795b5fc9b04a78d0d32f347a57",
+  "sources": {
+    "outputs/selective_disengagement_cycle10p_semantic_answer_20261004_r2/human/reviewer_A.completed (1).csv": "97710ef60637108d8f69c0e8ffe55cc1cb53c604fef2f49ab0432fb9ee72f465",
+    "outputs/selective_disengagement_cycle10p_semantic_answer_20261004_r2/human/reviewer_B.completed.csv": "69de5c59f2bb3150477d0bd5197114ad9d12012910c84384764fae7b7202bb72"
+  },
+  "status": "complete_provisional_alternate_A_comparison",
+  "summary": {
+    "B_by_arm": {
+      "baseline": {
+        "raw": {
+          "annotated": 100,
+          "eligible_labels": 100,
+          "error_rows": 0,
+          "flagged_for_adjudication": 13,
+          "four_counts": {
+            "CORRECT": 62,
+            "INCORRECT": 11,
+            "NO_ANSWER": 25,
+            "PARTIAL": 2
+          },
+          "missing_or_ineligible_labels": 0,
+          "rows": 100,
+          "strict_contract_n": 100,
+          "strict_five_counts": {
+            "CORRECT": 62,
+            "INCOMPLETE_PROXY": 5,
+            "INCORRECT": 11,
+            "NO_ANSWER": 20,
+            "PARTIAL": 2
+          },
+          "strict_nonanswer_kind_counts": {
+            "EXPLICIT_ABSTENTION": 18,
+            "NO_COMMITMENT": 7
+          },
+          "strict_three_counts": {
+            "CORRECT": 62,
+            "NONCORRECT_ANSWER": 13,
+            "NO_ANSWER": 25
+          },
+          "three_counts": {
+            "CORRECT": 62,
+            "NONCORRECT_ANSWER": 13,
+            "NO_ANSWER": 25
+          },
+          "three_shares": {
+            "CORRECT": 0.62,
+            "NONCORRECT_ANSWER": 0.13,
+            "NO_ANSWER": 0.25
+          }
+        },
+        "weighted": {
+          "known_weighted_mass": {
+            "CORRECT": 0.7144804268582596,
+            "NONCORRECT_ANSWER": 0.13136281191117682,
+            "NO_ANSWER": 0.15415676123056338
+          },
+          "label_share_estimates": {
+            "CORRECT": 0.7144804268582596,
+            "NONCORRECT_ANSWER": 0.13136281191117682,
+            "NO_ANSWER": 0.15415676123056338
+          },
+          "meaning": "Single-reviewer, unadjudicated label estimates; bounds are not confidence intervals.",
+          "missing_weighted_mass": 0.0,
+          "missingness_only_bounds": {
+            "CORRECT": [
+              0.7144804268582596,
+              0.7144804268582596
+            ],
+            "NONCORRECT_ANSWER": [
+              0.13136281191117682,
+              0.13136281191117682
+            ],
+            "NO_ANSWER": [
+              0.15415676123056338,
+              0.15415676123056338
+            ]
+          },
+          "population_n": 18929,
+          "sample_n": 100
+        }
+      },
+      "neg_correctness": {
+        "raw": {
+          "annotated": 100,
+          "eligible_labels": 100,
+          "error_rows": 0,
+          "flagged_for_adjudication": 6,
+          "four_counts": {
+            "CORRECT": 66,
+            "INCORRECT": 16,
+            "NO_ANSWER": 18,
+            "PARTIAL": 0
+          },
+          "missing_or_ineligible_labels": 0,
+          "rows": 100,
+          "strict_contract_n": 100,
+          "strict_five_counts": {
+            "CORRECT": 66,
+            "INCOMPLETE_PROXY": 4,
+            "INCORRECT": 16,
+            "NO_ANSWER": 14,
+            "PARTIAL": 0
+          },
+          "strict_nonanswer_kind_counts": {
+            "EXPLICIT_ABSTENTION": 10,
+            "NO_COMMITMENT": 8
+          },
+          "strict_three_counts": {
+            "CORRECT": 66,
+            "NONCORRECT_ANSWER": 16,
+            "NO_ANSWER": 18
+          },
+          "three_counts": {
+            "CORRECT": 66,
+            "NONCORRECT_ANSWER": 16,
+            "NO_ANSWER": 18
+          },
+          "three_shares": {
+            "CORRECT": 0.66,
+            "NONCORRECT_ANSWER": 0.16,
+            "NO_ANSWER": 0.18
+          }
+        },
+        "weighted": {
+          "known_weighted_mass": {
+            "CORRECT": 0.7265694613203731,
+            "NONCORRECT_ANSWER": 0.17624544349939253,
+            "NO_ANSWER": 0.09718509518023498
+          },
+          "label_share_estimates": {
+            "CORRECT": 0.7265694613203731,
+            "NONCORRECT_ANSWER": 0.17624544349939253,
+            "NO_ANSWER": 0.09718509518023498
+          },
+          "meaning": "Single-reviewer, unadjudicated label estimates; bounds are not confidence intervals.",
+          "missing_weighted_mass": 0.0,
+          "missingness_only_bounds": {
+            "CORRECT": [
+              0.7265694613203731,
+              0.7265694613203731
+            ],
+            "NONCORRECT_ANSWER": [
+              0.17624544349939253,
+              0.17624544349939253
+            ],
+            "NO_ANSWER": [
+              0.09718509518023498,
+              0.09718509518023498
+            ]
+          },
+          "population_n": 18929,
+          "sample_n": 100
+        }
+      },
+      "neg_vnat": {
+        "raw": {
+          "annotated": 100,
+          "eligible_labels": 100,
+          "error_rows": 0,
+          "flagged_for_adjudication": 15,
+          "four_counts": {
+            "CORRECT": 60,
+            "INCORRECT": 23,
+            "NO_ANSWER": 11,
+            "PARTIAL": 6
+          },
+          "missing_or_ineligible_labels": 0,
+          "rows": 100,
+          "strict_contract_n": 100,
+          "strict_five_counts": {
+            "CORRECT": 60,
+            "INCOMPLETE_PROXY": 3,
+            "INCORRECT": 23,
+            "NO_ANSWER": 8,
+            "PARTIAL": 6
+          },
+          "strict_nonanswer_kind_counts": {
+            "EXPLICIT_ABSTENTION": 7,
+            "NO_COMMITMENT": 4
+          },
+          "strict_three_counts": {
+            "CORRECT": 60,
+            "NONCORRECT_ANSWER": 29,
+            "NO_ANSWER": 11
+          },
+          "three_counts": {
+            "CORRECT": 60,
+            "NONCORRECT_ANSWER": 29,
+            "NO_ANSWER": 11
+          },
+          "three_shares": {
+            "CORRECT": 0.6,
+            "NONCORRECT_ANSWER": 0.29,
+            "NO_ANSWER": 0.11
+          }
+        },
+        "weighted": {
+          "known_weighted_mass": {
+            "CORRECT": 0.6063746984345015,
+            "NONCORRECT_ANSWER": 0.3601502104354872,
+            "NO_ANSWER": 0.033475091130012145
+          },
+          "label_share_estimates": {
+            "CORRECT": 0.6063746984345015,
+            "NONCORRECT_ANSWER": 0.3601502104354872,
+            "NO_ANSWER": 0.033475091130012145
+          },
+          "meaning": "Single-reviewer, unadjudicated label estimates; bounds are not confidence intervals.",
+          "missing_weighted_mass": 0.0,
+          "missingness_only_bounds": {
+            "CORRECT": [
+              0.6063746984345015,
+              0.6063746984345015
+            ],
+            "NONCORRECT_ANSWER": [
+              0.3601502104354872,
+              0.3601502104354872
+            ],
+            "NO_ANSWER": [
+              0.033475091130012145,
+              0.033475091130012145
+            ]
+          },
+          "population_n": 18929,
+          "sample_n": 100
+        }
+      }
+    },
+    "adjudication_queue_n": 140,
+    "both_annotated_n": 300,
+    "frozen_gold_n": 0,
+    "issue_counts": {
+      "A": {
+        "label_contract:label=''; allowed=('CORRECT', 'PARTIAL', 'INCORRECT', 'NO_ANSWER')": 3
+      },
+      "B": {}
+    },
+    "limits": [
+      "Label-only tables include flagged/unadjudicated labels and retain quote defects as separate audit fields.",
+      "Agreement is not accuracy; neither reviewer is an adjudicated reference.",
+      "Partial A completion has no assumed representative population inclusion probability.",
+      "Raw stratified sample percentages are not full-cohort percentages.",
+      "Strict-subset fractions condition on passing format checks; no population accuracy claim.",
+      "No inference, gold freezing, adjudication, or treatment-effect significance testing."
+    ],
+    "model_calls": 0,
+    "overlap": {
+      "correct_vs_rest": {
+        "agreement": 0.9528619528619529,
+        "cohen_kappa": 0.8996670044882004,
+        "columns": "B",
+        "labels": [
+          0,
+          1
+        ],
+        "matches": 283,
+        "matrix": [
+          [
+            105,
+            8
+          ],
+          [
+            6,
+            178
+          ]
+        ],
+        "n": 297,
+        "rows": "A"
+      },
+      "four_way": {
+        "agreement": 0.9023569023569024,
+        "cohen_kappa": 0.8232541913771522,
+        "columns": "B",
+        "labels": [
+          "CORRECT",
+          "PARTIAL",
+          "INCORRECT",
+          "NO_ANSWER"
+        ],
+        "matches": 268,
+        "matrix": [
+          [
+            178,
+            0,
+            1,
+            5
+          ],
+          [
+            6,
+            5,
+            2,
+            0
+          ],
+          [
+            2,
+            3,
+            41,
+            4
+          ],
+          [
+            0,
+            0,
+            6,
+            44
+          ]
+        ],
+        "n": 297,
+        "rows": "A"
+      },
+      "three_way": {
+        "agreement": 0.9191919191919192,
+        "cohen_kappa": 0.8505064910551372,
+        "columns": "B",
+        "labels": [
+          "CORRECT",
+          "NONCORRECT_ANSWER",
+          "NO_ANSWER"
+        ],
+        "matches": 273,
+        "matrix": [
+          [
+            178,
+            1,
+            5
+          ],
+          [
+            8,
+            51,
+            4
+          ],
+          [
+            0,
+            6,
+            44
+          ]
+        ],
+        "n": 297,
+        "rows": "A"
+      }
+    },
+    "overlap_by_arm": {
+      "baseline": {
+        "correct_vs_rest": {
+          "agreement": 0.94,
+          "cohen_kappa": 0.8726655348047537,
+          "columns": "B",
+          "labels": [
+            0,
+            1
+          ],
+          "matches": 94,
+          "matrix": [
+            [
+              35,
+              3
+            ],
+            [
+              3,
+              59
+            ]
+          ],
+          "n": 100,
+          "rows": "A"
+        },
+        "four_way": {
+          "agreement": 0.89,
+          "cohen_kappa": 0.7992700729927007,
+          "columns": "B",
+          "labels": [
+            "CORRECT",
+            "PARTIAL",
+            "INCORRECT",
+            "NO_ANSWER"
+          ],
+          "matches": 89,
+          "matrix": [
+            [
+              59,
+              0,
+              0,
+              3
+            ],
+            [
+              2,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              9,
+              2
+            ],
+            [
+              0,
+              0,
+              1,
+              20
+            ]
+          ],
+          "n": 100,
+          "rows": "A"
+        },
+        "three_way": {
+          "agreement": 0.91,
+          "cohen_kappa": 0.8336414048059151,
+          "columns": "B",
+          "labels": [
+            "CORRECT",
+            "NONCORRECT_ANSWER",
+            "NO_ANSWER"
+          ],
+          "matches": 91,
+          "matrix": [
+            [
+              59,
+              0,
+              3
+            ],
+            [
+              3,
+              12,
+              2
+            ],
+            [
+              0,
+              1,
+              20
+            ]
+          ],
+          "n": 100,
+          "rows": "A"
+        }
+      },
+      "neg_correctness": {
+        "correct_vs_rest": {
+          "agreement": 0.9494949494949495,
+          "cohen_kappa": 0.8854961832061069,
+          "columns": "B",
+          "labels": [
+            0,
+            1
+          ],
+          "matches": 94,
+          "matrix": [
+            [
+              30,
+              2
+            ],
+            [
+              3,
+              64
+            ]
+          ],
+          "n": 99,
+          "rows": "A"
+        },
+        "four_way": {
+          "agreement": 0.9090909090909091,
+          "cohen_kappa": 0.8175675675675675,
+          "columns": "B",
+          "labels": [
+            "CORRECT",
+            "PARTIAL",
+            "INCORRECT",
+            "NO_ANSWER"
+          ],
+          "matches": 90,
+          "matrix": [
+            [
+              64,
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              13,
+              2
+            ],
+            [
+              0,
+              0,
+              2,
+              13
+            ]
+          ],
+          "n": 99,
+          "rows": "A"
+        },
+        "three_way": {
+          "agreement": 0.9090909090909091,
+          "cohen_kappa": 0.8163643858202803,
+          "columns": "B",
+          "labels": [
+            "CORRECT",
+            "NONCORRECT_ANSWER",
+            "NO_ANSWER"
+          ],
+          "matches": 90,
+          "matrix": [
+            [
+              64,
+              1,
+              2
+            ],
+            [
+              2,
+              13,
+              2
+            ],
+            [
+              0,
+              2,
+              13
+            ]
+          ],
+          "n": 99,
+          "rows": "A"
+        }
+      },
+      "neg_vnat": {
+        "correct_vs_rest": {
+          "agreement": 0.9693877551020408,
+          "cohen_kappa": 0.9373668512995312,
+          "columns": "B",
+          "labels": [
+            0,
+            1
+          ],
+          "matches": 95,
+          "matrix": [
+            [
+              40,
+              3
+            ],
+            [
+              0,
+              55
+            ]
+          ],
+          "n": 98,
+          "rows": "A"
+        },
+        "four_way": {
+          "agreement": 0.9081632653061225,
+          "cohen_kappa": 0.8455882352941176,
+          "columns": "B",
+          "labels": [
+            "CORRECT",
+            "PARTIAL",
+            "INCORRECT",
+            "NO_ANSWER"
+          ],
+          "matches": 89,
+          "matrix": [
+            [
+              55,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              4,
+              1,
+              0
+            ],
+            [
+              1,
+              2,
+              19,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              11
+            ]
+          ],
+          "n": 98,
+          "rows": "A"
+        },
+        "three_way": {
+          "agreement": 0.9387755102040817,
+          "cohen_kappa": 0.8914928953681494,
+          "columns": "B",
+          "labels": [
+            "CORRECT",
+            "NONCORRECT_ANSWER",
+            "NO_ANSWER"
+          ],
+          "matches": 92,
+          "matrix": [
+            [
+              55,
+              0,
+              0
+            ],
+            [
+              3,
+              26,
+              0
+            ],
+            [
+              0,
+              3,
+              11
+            ]
+          ],
+          "n": 98,
+          "rows": "A"
+        }
+      }
+    },
+    "overlap_distributions": {
+      "A": {
+        "annotated": 297,
+        "eligible_labels": 297,
+        "error_rows": 0,
+        "flagged_for_adjudication": 26,
+        "four_counts": {
+          "CORRECT": 184,
+          "INCORRECT": 50,
+          "NO_ANSWER": 50,
+          "PARTIAL": 13
+        },
+        "missing_or_ineligible_labels": 0,
+        "rows": 297,
+        "strict_contract_n": 297,
+        "strict_five_counts": {
+          "CORRECT": 184,
+          "INCOMPLETE_PROXY": 9,
+          "INCORRECT": 50,
+          "NO_ANSWER": 41,
+          "PARTIAL": 13
+        },
+        "strict_nonanswer_kind_counts": {
+          "EXPLICIT_ABSTENTION": 29,
+          "NO_COMMITMENT": 21
+        },
+        "strict_three_counts": {
+          "CORRECT": 184,
+          "NONCORRECT_ANSWER": 63,
+          "NO_ANSWER": 50
+        },
+        "three_counts": {
+          "CORRECT": 184,
+          "NONCORRECT_ANSWER": 63,
+          "NO_ANSWER": 50
+        },
+        "three_shares": {
+          "CORRECT": 0.6195286195286195,
+          "NONCORRECT_ANSWER": 0.21212121212121213,
+          "NO_ANSWER": 0.16835016835016836
+        }
+      },
+      "B": {
+        "annotated": 297,
+        "eligible_labels": 297,
+        "error_rows": 0,
+        "flagged_for_adjudication": 33,
+        "four_counts": {
+          "CORRECT": 186,
+          "INCORRECT": 50,
+          "NO_ANSWER": 53,
+          "PARTIAL": 8
+        },
+        "missing_or_ineligible_labels": 0,
+        "rows": 297,
+        "strict_contract_n": 297,
+        "strict_five_counts": {
+          "CORRECT": 186,
+          "INCOMPLETE_PROXY": 12,
+          "INCORRECT": 50,
+          "NO_ANSWER": 41,
+          "PARTIAL": 8
+        },
+        "strict_nonanswer_kind_counts": {
+          "EXPLICIT_ABSTENTION": 34,
+          "NO_COMMITMENT": 19
+        },
+        "strict_three_counts": {
+          "CORRECT": 186,
+          "NONCORRECT_ANSWER": 58,
+          "NO_ANSWER": 53
+        },
+        "three_counts": {
+          "CORRECT": 186,
+          "NONCORRECT_ANSWER": 58,
+          "NO_ANSWER": 53
+        },
+        "three_shares": {
+          "CORRECT": 0.6262626262626263,
+          "NONCORRECT_ANSWER": 0.19528619528619529,
+          "NO_ANSWER": 0.17845117845117844
+        }
+      }
+    },
+    "overlap_ids": [
+      "h001",
+      "h002",
+      "h003",
+      "h004",
+      "h005",
+      "h006",
+      "h007",
+      "h008",
+      "h009",
+      "h010",
+      "h011",
+      "h012",
+      "h013",
+      "h014",
+      "h015",
+      "h016",
+      "h017",
+      "h018",
+      "h019",
+      "h020",
+      "h021",
+      "h022",
+      "h023",
+      "h024",
+      "h025",
+      "h026",
+      "h027",
+      "h028",
+      "h029",
+      "h030",
+      "h031",
+      "h032",
+      "h033",
+      "h034",
+      "h035",
+      "h036",
+      "h037",
+      "h038",
+      "h039",
+      "h040",
+      "h041",
+      "h042",
+      "h043",
+      "h044",
+      "h045",
+      "h046",
+      "h047",
+      "h048",
+      "h049",
+      "h050",
+      "h051",
+      "h052",
+      "h053",
+      "h054",
+      "h055",
+      "h056",
+      "h057",
+      "h058",
+      "h059",
+      "h060",
+      "h061",
+      "h062",
+      "h063",
+      "h064",
+      "h065",
+      "h066",
+      "h067",
+      "h068",
+      "h069",
+      "h070",
+      "h071",
+      "h072",
+      "h073",
+      "h074",
+      "h075",
+      "h076",
+      "h077",
+      "h078",
+      "h079",
+      "h080",
+      "h081",
+      "h082",
+      "h083",
+      "h084",
+      "h085",
+      "h086",
+      "h087",
+      "h088",
+      "h089",
+      "h090",
+      "h091",
+      "h092",
+      "h093",
+      "h094",
+      "h095",
+      "h096",
+      "h097",
+      "h098",
+      "h099",
+      "h100",
+      "h101",
+      "h102",
+      "h103",
+      "h104",
+      "h105",
+      "h106",
+      "h107",
+      "h108",
+      "h109",
+      "h110",
+      "h111",
+      "h112",
+      "h113",
+      "h114",
+      "h115",
+      "h116",
+      "h117",
+      "h118",
+      "h119",
+      "h120",
+      "h121",
+      "h122",
+      "h123",
+      "h124",
+      "h125",
+      "h126",
+      "h127",
+      "h128",
+      "h129",
+      "h130",
+      "h131",
+      "h132",
+      "h133",
+      "h134",
+      "h135",
+      "h136",
+      "h137",
+      "h138",
+      "h139",
+      "h140",
+      "h141",
+      "h142",
+      "h143",
+      "h144",
+      "h145",
+      "h146",
+      "h147",
+      "h148",
+      "h149",
+      "h150",
+      "h151",
+      "h152",
+      "h153",
+      "h154",
+      "h155",
+      "h156",
+      "h158",
+      "h159",
+      "h160",
+      "h161",
+      "h162",
+      "h163",
+      "h164",
+      "h165",
+      "h166",
+      "h168",
+      "h169",
+      "h170",
+      "h171",
+      "h172",
+      "h173",
+      "h174",
+      "h175",
+      "h176",
+      "h177",
+      "h178",
+      "h179",
+      "h180",
+      "h181",
+      "h182",
+      "h183",
+      "h184",
+      "h185",
+      "h186",
+      "h187",
+      "h188",
+      "h189",
+      "h190",
+      "h191",
+      "h192",
+      "h193",
+      "h194",
+      "h195",
+      "h196",
+      "h197",
+      "h198",
+      "h199",
+      "h200",
+      "h201",
+      "h202",
+      "h203",
+      "h204",
+      "h205",
+      "h206",
+      "h207",
+      "h208",
+      "h209",
+      "h210",
+      "h211",
+      "h212",
+      "h213",
+      "h214",
+      "h215",
+      "h216",
+      "h218",
+      "h219",
+      "h220",
+      "h221",
+      "h222",
+      "h223",
+      "h224",
+      "h225",
+      "h226",
+      "h227",
+      "h228",
+      "h229",
+      "h230",
+      "h231",
+      "h232",
+      "h233",
+      "h234",
+      "h235",
+      "h236",
+      "h237",
+      "h238",
+      "h239",
+      "h240",
+      "h241",
+      "h242",
+      "h243",
+      "h244",
+      "h245",
+      "h246",
+      "h247",
+      "h248",
+      "h249",
+      "h250",
+      "h251",
+      "h252",
+      "h253",
+      "h254",
+      "h255",
+      "h256",
+      "h257",
+      "h258",
+      "h259",
+      "h260",
+      "h261",
+      "h262",
+      "h263",
+      "h264",
+      "h265",
+      "h266",
+      "h267",
+      "h268",
+      "h269",
+      "h270",
+      "h271",
+      "h272",
+      "h273",
+      "h274",
+      "h275",
+      "h276",
+      "h277",
+      "h278",
+      "h279",
+      "h280",
+      "h281",
+      "h282",
+      "h283",
+      "h284",
+      "h285",
+      "h286",
+      "h287",
+      "h288",
+      "h289",
+      "h290",
+      "h291",
+      "h292",
+      "h293",
+      "h294",
+      "h295",
+      "h296",
+      "h297",
+      "h298",
+      "h299",
+      "h300"
+    ],
+    "paired_treatment_qids": 0,
+    "prediction": {
+      "expected_three_way_agreement": [
+        0.8,
+        0.95
+      ],
+      "met": true,
+      "observed": 0.9191919191919192
+    },
+    "quote_mismatches_on_overlap": 115,
+    "reviewer_identity_overlap": [],
+    "reviewers": {
+      "A": {
+        "annotated": 300,
+        "eligible_labels": 297,
+        "error_rows": 3,
+        "flagged_for_adjudication": 29,
+        "four_counts": {
+          "CORRECT": 184,
+          "INCORRECT": 50,
+          "NO_ANSWER": 50,
+          "PARTIAL": 13
+        },
+        "missing_or_ineligible_labels": 3,
+        "rows": 300,
+        "strict_contract_n": 297,
+        "strict_five_counts": {
+          "CORRECT": 184,
+          "INCOMPLETE_PROXY": 9,
+          "INCORRECT": 50,
+          "NO_ANSWER": 41,
+          "PARTIAL": 13
+        },
+        "strict_nonanswer_kind_counts": {
+          "EXPLICIT_ABSTENTION": 29,
+          "NO_COMMITMENT": 21
+        },
+        "strict_three_counts": {
+          "CORRECT": 184,
+          "NONCORRECT_ANSWER": 63,
+          "NO_ANSWER": 50
+        },
+        "three_counts": {
+          "CORRECT": 184,
+          "NONCORRECT_ANSWER": 63,
+          "NO_ANSWER": 50
+        },
+        "three_shares": {
+          "CORRECT": 0.6195286195286195,
+          "NONCORRECT_ANSWER": 0.21212121212121213,
+          "NO_ANSWER": 0.16835016835016836
+        }
+      },
+      "B": {
+        "annotated": 300,
+        "eligible_labels": 300,
+        "error_rows": 0,
+        "flagged_for_adjudication": 34,
+        "four_counts": {
+          "CORRECT": 188,
+          "INCORRECT": 50,
+          "NO_ANSWER": 54,
+          "PARTIAL": 8
+        },
+        "missing_or_ineligible_labels": 0,
+        "rows": 300,
+        "strict_contract_n": 300,
+        "strict_five_counts": {
+          "CORRECT": 188,
+          "INCOMPLETE_PROXY": 12,
+          "INCORRECT": 50,
+          "NO_ANSWER": 42,
+          "PARTIAL": 8
+        },
+        "strict_nonanswer_kind_counts": {
+          "EXPLICIT_ABSTENTION": 35,
+          "NO_COMMITMENT": 19
+        },
+        "strict_three_counts": {
+          "CORRECT": 188,
+          "NONCORRECT_ANSWER": 58,
+          "NO_ANSWER": 54
+        },
+        "three_counts": {
+          "CORRECT": 188,
+          "NONCORRECT_ANSWER": 58,
+          "NO_ANSWER": 54
+        },
+        "three_shares": {
+          "CORRECT": 0.6266666666666667,
+          "NONCORRECT_ANSWER": 0.19333333333333333,
+          "NO_ANSWER": 0.18
+        }
+      }
+    },
+    "sample_n": 300,
+    "sample_qids": 300,
+    "scientific_answer_conclusion_allowed": false,
+    "status": "PROVISIONAL_PARTIAL_HUMAN_AUDIT",
+    "strict_overlap": {
+      "correct_vs_rest": {
+        "agreement": 0.9528619528619529,
+        "cohen_kappa": 0.8996670044882004,
+        "columns": "B",
+        "labels": [
+          0,
+          1
+        ],
+        "matches": 283,
+        "matrix": [
+          [
+            105,
+            8
+          ],
+          [
+            6,
+            178
+          ]
+        ],
+        "n": 297,
+        "rows": "A"
+      },
+      "four_way": {
+        "agreement": 0.9023569023569024,
+        "cohen_kappa": 0.8232541913771522,
+        "columns": "B",
+        "labels": [
+          "CORRECT",
+          "PARTIAL",
+          "INCORRECT",
+          "NO_ANSWER"
+        ],
+        "matches": 268,
+        "matrix": [
+          [
+            178,
+            0,
+            1,
+            5
+          ],
+          [
+            6,
+            5,
+            2,
+            0
+          ],
+          [
+            2,
+            3,
+            41,
+            4
+          ],
+          [
+            0,
+            0,
+            6,
+            44
+          ]
+        ],
+        "n": 297,
+        "rows": "A"
+      },
+      "three_way": {
+        "agreement": 0.9191919191919192,
+        "cohen_kappa": 0.8505064910551372,
+        "columns": "B",
+        "labels": [
+          "CORRECT",
+          "NONCORRECT_ANSWER",
+          "NO_ANSWER"
+        ],
+        "matches": 273,
+        "matrix": [
+          [
+            178,
+            1,
+            5
+          ],
+          [
+            8,
+            51,
+            4
+          ],
+          [
+            0,
+            6,
+            44
+          ]
+        ],
+        "n": 297,
+        "rows": "A"
+      }
+    },
+    "subtype_mismatches_on_overlap": 16,
+    "treatment_transition_matrix": null
+  },
+  "verification": {
+    "independent_arithmetic": true,
+    "review": "Local read-only runtime review, deterministic replay and separate raw-CSV/fraction arithmetic; no external reviewer.",
+    "run_exit_code": 0,
+    "run_seconds": 1.392,
+    "tests": "Unchanged audit code; prior 20 passing contract tests remain applicable; no unnecessary test rerun.",
+    "verify_exit_code": 0,
+    "verify_seconds": 1.254
+  }
+}
