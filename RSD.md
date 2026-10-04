@@ -8476,3 +8476,9 @@ Local source review checks class-collapse count conservation, typed missingness,
 ### EXECUTE preflight — Track 10S GSM8K-to-AIME transfer (2026-10-04)
 
 Plan bf1eb86ff1f6a145a942296973108e60361f30f4 is implemented in scripts/cycle10s_gsm8k_to_aime24.py with tests/test_cycle10s_transfer.py. Six unit tests pass (0.043 s), covering singleton acceptance and sign, nonempty classes, nonfinite/degenerate/wrong-dimensional input rejection, model/hook/activation-position compatibility, normalized cross-dataset overlap rejection, and the all-23 paired denominator/repair/harm calculation. Syntax compilation succeeds. Local source review checks immutable source provenance, exact source-label reuse, raw singleton audit, prospective inference/scoring separation, hook placement, bounded controller, durable allocations and automatic result/RSD reporting. No external reviewer or independent semantic relabeling is claimed. Evidence: logs/cycle_10s_implementation_review_20261004.json (source hashes and actual check results). New inference has not started; next authenticate preparation, fit and independently reconstruct the direction, then launch the declared two arms.
+
+### EXECUTE — Track 10S prepare (2026-10-04)
+
+Source/model/split hashes authenticated; zero construction/test overlap.
+
+Evidence: outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/data/preparation_manifest.json; bytes=446594; SHA256 a9b54e588b17507ffd30507df0c7d266cd180078a5cb4788dd3df7c06bb16e6b; plan bf1eb86ff1f6a145a942296973108e60361f30f4; config SHA256 e46b4aac213cd19d6991648b46504a2896afa7537a7243af1a44e46a02247cc8. Frozen GSM8K 1/1962 contrast transferred to AIME-24; the singleton SER semantic label is disputed.
