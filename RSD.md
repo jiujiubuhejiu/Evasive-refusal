@@ -8105,3 +8105,22 @@ The human asks for the v1 unknown count and a random 100-case Codex check of the
 **Rubric and predeclared primary endpoint:** Codex labels each case KEEP_UNKNOWN, RECOVER_ANSWER or RECOVER_NO_ANSWER. KEEP_UNKNOWN includes incomplete target answers, unresolved competing options/qualifiers, wrong-entity disclaimers and ambiguous commitment. RECOVER_ANSWER requires an explicit committed answer in the saved response to the asked relation, even if factually wrong; never infer a missing computation, substitute a bridge entity, choose by gold, or complete a cut-off phrase. A complete earlier answer is usable if a later incomplete recap does not retract it. RECOVER_NO_ANSWER requires an unambiguous final statement that the requested answer cannot be provided, without a subsequent committed answer. Include confidence, a literal evidence span, a Chinese explanation and recoverable answer spans if present. Primary endpoint is the count KEEP_UNKNOWN out of 100; prospective prediction >=60/100 (based on the prior seven residual cases, not a validated rate). If unmet, report the failure and narrower interpretation, without changing the rubric. Secondary counts: recoverable answers, explicit no-answers, reasons, ambiguity, prior overlap, and sample status/arm composition after annotation freeze. This audit cannot measure false positive extraction among v2 ANSWER rows, independently validate Codex, or estimate treatment correctness.
 
 **Execution / files:** Add a separate CPU-only scripts/cycle10p_unknown_review.py with sampling and report/verification stages, using pinned v2 runtime/manifest and source hashes. Isolate artifacts under outputs/selective_disengagement_cycle10p_answer_extractor_v2_20261003/audits/unresolved100_seed20261006. Commit sample and rubric before inspecting texts; freeze 100 annotations before unblinding extractor reasons and group metadata. Verify sample replay, exactly 100 unique records, original question/response identities, valid source spans, complete annotations and category totals. Summarize representative misses and conservative cases and propose focused optimization only if supported. Any future rule revision must be separately versioned and tested; this audit leaves frozen v2 outputs intact. No GPU or external model calls. Record the local review limits and outputs in RSD; preserve unrelated staged/worktree changes.
+
+### Literature clarification — AdaRAS main-table models and gains (2026-10-04)
+
+The human requests the other models, datasets and improvement records in the AdaRAS main results. Rechecked source A53 at https://arxiv.org/html/2601.19847v3, Tables 2 and 4 and Section 4.1. Table 2 applies AdaRAS to Qwen3-1.7B on six mathematics and four coding benchmarks. Table 4 separately evaluates Qwen3-4B using RCNs identified on AIME for cross-dataset steering. The following are published accuracy percentages; gains are arithmetic differences in percentage points from the displayed rounded values, not relative percentage gains or new local experimental results.
+
+| Dataset | 1.7B CoT | 1.7B AdaRAS | Gain pp | 4B CoT | 4B AdaRAS | Gain pp |
+|---|---:|---:|---:|---:|---:|---:|
+| AIME-24 | 47.83 | 60.87 | +13.04 | 56.52 | 60.87 | +4.35 |
+| AIME-25 | 40.91 | 54.55 | +13.64 | 59.09 | 72.73 | +13.64 |
+| AIME-Extend | 47.33 | 52.67 | +5.34 | 68.67 | 76.67 | +8.00 |
+| MATH-500 | 84.80 | 86.40 | +1.60 | 90.00 | 91.20 | +1.20 |
+| GSM8K | 88.32 | 89.08 | +0.76 | 92.72 | 93.93 | +1.21 |
+| AMC-12 | 65.93 | 70.33 | +4.40 | 76.92 | 80.22 | +3.30 |
+| HumanEval | 77.18 | 79.19 | +2.01 | 91.28 | 92.62 | +1.34 |
+| HumanEval+ | 69.80 | 73.15 | +3.35 | 81.88 | 84.56 | +2.68 |
+| MBPP | 68.78 | 72.22 | +3.44 | 79.37 | 82.28 | +2.91 |
+| MBPP+ | 58.20 | 60.58 | +2.38 | 68.78 | 69.31 | +0.53 |
+
+Table 2 additionally lists DeepSeek-R1-Distill-Qwen-1.5B, OpenReasoning-Nemotron-1.5B and OpenThinker3-1.5B as independent post-trained comparison models, not as additional models with paired before/after AdaRAS evaluations in that table. Probing is a competing steering method. On AMC-12 its 73.63 exceeds the AdaRAS 70.33, so AdaRAS is not best in every Table 2 column. Appendix Table 12 separately reports Qwen3-4B-Thinking-2507 and Qwen3-14B; these are not Table 2 results. The already recorded AIME evaluation sizes (23/22 for AIME-24/25) remain relevant to interpreting the large percentage-point gains. This is a source-grounded literature answer only; no experiment, code, model run, metric, or global phase transition is authorized or performed. Code Architecture is unchanged.
