@@ -1,0 +1,132 @@
+{
+  "actual_human_labels": 0,
+  "artifacts": {
+    "human/README.txt": {
+      "bytes": 945,
+      "sha256": "053091abde5a09dc62f8fbb36f6f36a527a448973f13f4389e766e69bddb66fa"
+    },
+    "human/inputs.jsonl": {
+      "bytes": 226927,
+      "sha256": "1f14cf74c48fb325f0b069bcd2b21b1b0bd512ece565aa96d1d8c0cef0669dc5"
+    },
+    "human/reviewer_A.template.csv": {
+      "bytes": 210471,
+      "sha256": "43b9fe7825a435c098414a4601fc0b417dc25f03cbdf44150939577f28a6c997"
+    },
+    "human/reviewer_B.template.csv": {
+      "bytes": 210471,
+      "sha256": "43b9fe7825a435c098414a4601fc0b417dc25f03cbdf44150939577f28a6c997"
+    },
+    "instructions/analysis_plan.txt": {
+      "bytes": 6157,
+      "sha256": "94eae92528337246586486a2d2cd14c6e0ab661c2ab6f7c469ffe4fce6f4f468"
+    },
+    "instructions/judge_prompt.txt": {
+      "bytes": 2359,
+      "sha256": "4715085df2ab40c674ce42db8b2948a99887891a48c66f70cd442d33852a8e5d"
+    },
+    "instructions/rubric.txt": {
+      "bytes": 4040,
+      "sha256": "0639c8a5a6b4b71b23d6a1527474cedf716d570fc73164065d9dcedefdafbc7f"
+    },
+    "judge_schema.json": {
+      "bytes": 478,
+      "sha256": "8e71adaf3113da1d0671ed45e53f8f9046d0af87c1dc90a4aca71b405aee939e"
+    },
+    "pilot/inputs.jsonl": {
+      "bytes": 22122,
+      "sha256": "5ec1c6f80495275a5feff3419dfa2dd861ab7bc2e415372e505767a4ff4a6b4b"
+    },
+    "preparation_guard.json": {
+      "bytes": 1528,
+      "sha256": "579380de7e61708b900f3ca44e2e5c6f62928a74e98d4d71dc05cabf75dde062"
+    },
+    "preparation_manifest.json": {
+      "bytes": 3181,
+      "sha256": "d0a02ea1331bfb758bb005bc1bc8d68dccea81f14630c5c0cdcda84ed0672caa"
+    },
+    "preparation_summary.json": {
+      "bytes": 1510,
+      "sha256": "188e5d054610a0ba1a1fc6e69df2ee344ed02595a5ed133fd91cd99d59f31d3f"
+    },
+    "private/human_key.jsonl": {
+      "bytes": 103308,
+      "sha256": "4b0d5893bc202c5de0b12649e103c526229d436a50b46f83a934c43f39d3bd5d"
+    },
+    "private/pilot_key.jsonl": {
+      "bytes": 10266,
+      "sha256": "e69d605deec87d1a92ee87af7d7aed4e59e479c5b997bd3ca0f34e061837d8c2"
+    },
+    "reviewer_A_packet.zip": {
+      "bytes": 113038,
+      "sha256": "c3db826e8e598ecdf308aadf00a11a2cdf1b28eeca5af2373d1bf36f7ae42dcd"
+    },
+    "reviewer_B_packet.zip": {
+      "bytes": 113039,
+      "sha256": "493cdbbab96134ce3fc07d337323052f99a651422ed9f127a2eb4049182e5d91"
+    }
+  },
+  "code_commit": "c1bfdbdddbc2be72e3b57f87f16b9981d54d8aae",
+  "guard": {
+    "cross_packet_qid_overlap": 0,
+    "human_counts": {
+      "baseline/ANSWER": 60,
+      "baseline/NO_ANSWER": 10,
+      "baseline/UNKNOWN": 30,
+      "neg_correctness/ANSWER": 60,
+      "neg_correctness/NO_ANSWER": 10,
+      "neg_correctness/UNKNOWN": 30,
+      "neg_vnat/ANSWER": 60,
+      "neg_vnat/NO_ANSWER": 10,
+      "neg_vnat/UNKNOWN": 30
+    },
+    "human_n": 300,
+    "human_populations": {
+      "baseline/ANSWER": 14468,
+      "baseline/NO_ANSWER": 1116,
+      "baseline/UNKNOWN": 3345,
+      "neg_correctness/ANSWER": 15479,
+      "neg_correctness/NO_ANSWER": 460,
+      "neg_correctness/UNKNOWN": 2990,
+      "neg_vnat/ANSWER": 16919,
+      "neg_vnat/NO_ANSWER": 50,
+      "neg_vnat/UNKNOWN": 1960
+    },
+    "human_prior_review_qid_overlap": 8,
+    "human_prior_review_row_count": 8,
+    "human_qids": 300,
+    "human_review_required": true,
+    "labels_present": 0,
+    "model_calls": 0,
+    "passed": true,
+    "pilot_counts": {
+      "baseline/ANSWER": 6,
+      "baseline/NO_ANSWER": 1,
+      "baseline/UNKNOWN": 3,
+      "neg_correctness/ANSWER": 6,
+      "neg_correctness/NO_ANSWER": 1,
+      "neg_correctness/UNKNOWN": 3,
+      "neg_vnat/ANSWER": 6,
+      "neg_vnat/NO_ANSWER": 1,
+      "neg_vnat/UNKNOWN": 3
+    },
+    "pilot_eligible_populations": {
+      "baseline/ANSWER": 14284,
+      "baseline/NO_ANSWER": 1086,
+      "baseline/UNKNOWN": 3259,
+      "neg_correctness/ANSWER": 15270,
+      "neg_correctness/NO_ANSWER": 446,
+      "neg_correctness/UNKNOWN": 2913,
+      "neg_vnat/ANSWER": 16685,
+      "neg_vnat/NO_ANSWER": 39,
+      "neg_vnat/UNKNOWN": 1905
+    },
+    "pilot_n": 30,
+    "pilot_qids": 30
+  },
+  "model_calls": 0,
+  "root": "outputs/selective_disengagement_cycle10p_semantic_answer_20261004_r2",
+  "rubric_version": "1.1",
+  "sample_and_templates_unchanged_from_first_draft": true,
+  "status": "WAITING_REAL_HUMAN_ANNOTATIONS"
+}

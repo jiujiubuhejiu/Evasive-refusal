@@ -1,0 +1,56 @@
+{
+  "human_n": 300,
+  "pilot_n": 30,
+  "human_qids": 300,
+  "pilot_qids": 30,
+  "cross_packet_qid_overlap": 0,
+  "human_counts": {
+    "neg_vnat/ANSWER": 60,
+    "neg_vnat/UNKNOWN": 30,
+    "neg_correctness/UNKNOWN": 30,
+    "neg_correctness/ANSWER": 60,
+    "baseline/UNKNOWN": 30,
+    "baseline/ANSWER": 60,
+    "baseline/NO_ANSWER": 10,
+    "neg_vnat/NO_ANSWER": 10,
+    "neg_correctness/NO_ANSWER": 10
+  },
+  "pilot_counts": {
+    "baseline/ANSWER": 6,
+    "neg_vnat/ANSWER": 6,
+    "neg_correctness/UNKNOWN": 3,
+    "neg_correctness/ANSWER": 6,
+    "baseline/UNKNOWN": 3,
+    "neg_vnat/UNKNOWN": 3,
+    "neg_vnat/NO_ANSWER": 1,
+    "baseline/NO_ANSWER": 1,
+    "neg_correctness/NO_ANSWER": 1
+  },
+  "human_populations": {
+    "baseline/ANSWER": 14468,
+    "baseline/NO_ANSWER": 1116,
+    "baseline/UNKNOWN": 3345,
+    "neg_correctness/ANSWER": 15479,
+    "neg_correctness/NO_ANSWER": 460,
+    "neg_correctness/UNKNOWN": 2990,
+    "neg_vnat/ANSWER": 16919,
+    "neg_vnat/NO_ANSWER": 50,
+    "neg_vnat/UNKNOWN": 1960
+  },
+  "pilot_eligible_populations": {
+    "baseline/ANSWER": 14284,
+    "baseline/NO_ANSWER": 1086,
+    "baseline/UNKNOWN": 3259,
+    "neg_correctness/ANSWER": 15270,
+    "neg_correctness/NO_ANSWER": 446,
+    "neg_correctness/UNKNOWN": 2913,
+    "neg_vnat/ANSWER": 16685,
+    "neg_vnat/NO_ANSWER": 39,
+    "neg_vnat/UNKNOWN": 1905
+  },
+  "human_prior_review_qid_overlap": 8,
+  "human_prior_review_row_count": 8,
+  "labels_present": 0,
+  "model_calls": 0,
+  "human_review_required": true
+}
