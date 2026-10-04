@@ -1,0 +1,19 @@
+{
+  "artifacts": {
+    "annotations.jsonl": "447e9d02d5990f5ae2c74ce0b1d99e7b91bb908a1fe6bc48f7b565399b302ca8",
+    "inputs.jsonl": "84eb87397e78aba350941375f5f3cf65a0bd6df6c219d92406bf1fbb55cf2c6d",
+    "review_draft_001_020.json": "3bcaaca4f78e62c202b5f23abc8d7aa0dd760ffec49851d4b438234b4446084c",
+    "review_draft_021_040.json": "8b83261846844262785f9b59d22bc18101dba5575a00f187b7ec7341425504fa",
+    "review_draft_041_060.json": "5353ced49c64c221b69b0828998c0c9ae9d74c16f0ccf5945ae85d378c51f29b",
+    "review_draft_061_080.json": "78ca7a77c7623046a137dec6002d36afd0f9d5292a8142accbb41904d1c523b9",
+    "review_draft_081_100.json": "d5401a0300abab986eb91ae4ff61cf461e4accc9a36425e513f3943e86b3ba50",
+    "sample_manifest.json": "7a6d0aad5585916738a5a9bf24656fc4524f3edc35ebf033a3e19f02dd533522"
+  },
+  "gold_exposed": false,
+  "known_prior_text_recognized": [
+    "u017"
+  ],
+  "n": 100,
+  "reviewer": "Codex assistant; full question/response review; not human gold",
+  "treatment_and_extractor_reason_exposed": false
+}
