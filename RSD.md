@@ -8164,3 +8164,9 @@ Artifact: outputs/selective_disengagement_cycle10q_gsm8k_expansion/construction/
 Applied the fixed support/coverage gate; direction fitting is conditional on passage.
 
 Artifact: outputs/selective_disengagement_cycle10q_gsm8k_expansion/direction/construction_gate.json; bytes=162; SHA256 ea13df584314df88ba7f841bc771dfffdf0044be8067d31d9e6fdda49c35726b. Config SHA256 42067381cec6d0e804bd88db192a4169d08d3786e829481a1213b82a8222816f. Original 200 artifacts remain immutable; no test inference.
+
+### EXECUTE — Track 10Q verify (2026-10-04)
+
+Independent final provenance, coverage, attempt-budget and direction checks passed.
+
+Artifact: outputs/selective_disengagement_cycle10q_gsm8k_expansion/analysis/construction_summary.json; bytes=1127; SHA256 b433239e5a41ea1e7ade9310604f5e4c237f0aaf045f9fce089435f541ec4d28. Config SHA256 42067381cec6d0e804bd88db192a4169d08d3786e829481a1213b82a8222816f. Original 200 artifacts remain immutable; no test inference.
