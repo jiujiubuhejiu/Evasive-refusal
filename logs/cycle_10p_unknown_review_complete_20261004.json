@@ -1,0 +1,151 @@
+{
+  "annotations_frozen_before_unblinding_commit": "507d8919ab885f7276cc14a8860befb82656f6db",
+  "artifacts": {
+    "annotations.jsonl": {
+      "bytes": 58491,
+      "sha256": "447e9d02d5990f5ae2c74ce0b1d99e7b91bb908a1fe6bc48f7b565399b302ca8"
+    },
+    "audit_summary.txt": {
+      "bytes": 4620,
+      "sha256": "a3ee9178bf7f2cb1ceb186d3d93f257227235ca0a2e414acf5ecfa7579e66a00"
+    },
+    "diagnosis.json": {
+      "bytes": 8762,
+      "sha256": "0c6206c1a88991a4157892ad8a4e908ee43bac6a18fb403bc7b31f9c6bc1d0d9"
+    },
+    "implementation_traces.jsonl": {
+      "bytes": 15409,
+      "sha256": "c0b8359f968b445500876a18bbf71eb3a0f7b75c749d4c1e6868b1eb7887f879"
+    },
+    "inputs.jsonl": {
+      "bytes": 75793,
+      "sha256": "84eb87397e78aba350941375f5f3cf65a0bd6df6c219d92406bf1fbb55cf2c6d"
+    },
+    "inputs.txt": {
+      "bytes": 73098,
+      "sha256": "176822b6c9962d9f4d61c70437b04378fcfc2569c19b19163b79c442e6cf61b0"
+    },
+    "private_key.jsonl": {
+      "bytes": 103050,
+      "sha256": "83fd34ae59fea65055a117389874318681aefe8e7e8f2c616fe43a9efb2daad6"
+    },
+    "report_manifest.json": {
+      "bytes": 760,
+      "sha256": "ed89f8cd2269ae28845799ae18cd4f6d00ae56c9086666f3b73924dfe2c81bff"
+    },
+    "review.txt": {
+      "bytes": 151093,
+      "sha256": "66e3b9a9a4f5a391f39700ebf207a79c0cbcb6d586cb6be43c70a3e5d42a081b"
+    },
+    "review_manifest.json": {
+      "bytes": 1025,
+      "sha256": "9783ff248b3d8f573c0c08e6ca598b8b4609ae405882234381b8e9e2bf13f3ad"
+    },
+    "reviewed_cases.jsonl": {
+      "bytes": 186289,
+      "sha256": "45ed1cac3ba8d2bbba4537db7b8a22f0345d2f1d4a91bf36b21d97de7d6da4db"
+    },
+    "sample_manifest.json": {
+      "bytes": 939,
+      "sha256": "7a6d0aad5585916738a5a9bf24656fc4524f3edc35ebf033a3e19f02dd533522"
+    },
+    "summary.json": {
+      "bytes": 2191,
+      "sha256": "deec03fc3df2ea850a57a60cb221051481004ccf8d9738b507876517d4d03759"
+    },
+    "verification.json": {
+      "bytes": 156,
+      "sha256": "b8432bd363d8dff1b11903e480a0bb0099faa3a9e035aa5c6c42f5c98d0c6135"
+    }
+  },
+  "implementation_commit": "27dcf9544d914af02c6524503179f55cd8eff4de",
+  "root": "outputs/selective_disengagement_cycle10p_answer_extractor_v2_20261003/audits/unresolved100_seed20261006",
+  "sample_commit": "825a91c62f8f0f5a5702ef805295e2b5e00beb01",
+  "summary": {
+    "arm_counts": {
+      "baseline": 40,
+      "neg_correctness": 43,
+      "neg_vnat": 17
+    },
+    "confidence_counts": {
+      "high": 79,
+      "medium": 21
+    },
+    "full_cohort_accuracy_established": false,
+    "n": 100,
+    "population": 10739,
+    "prediction_at_least_60_met": false,
+    "primary_keep_unknown": 20,
+    "prior_development_overlap": [
+      "u017"
+    ],
+    "prior_packet_overlap": {},
+    "provenance": "Gold/arm/reason-blind Codex review frozen before unblinding; not independent human gold",
+    "reason_counts": {
+      "age_as_time": 1,
+      "answer_before_incomplete_suffix": 1,
+      "appositive_agent": 2,
+      "bridge_only": 1,
+      "causal_clause": 1,
+      "coarse_temporal_event": 2,
+      "competing_targets_incomplete": 1,
+      "coordinated_dates": 1,
+      "date_range": 3,
+      "declarative_location": 2,
+      "declarative_relation": 4,
+      "direction_phrase": 1,
+      "disclaimed_entity_unfinished_guess": 1,
+      "earlier_answer_background_suffix": 1,
+      "earlier_answer_incomplete_recap": 2,
+      "earlier_answer_scope": 2,
+      "earlier_list_incomplete_suffix": 1,
+      "event_bound_dates": 3,
+      "explicit_abstention": 6,
+      "explicit_answer_missed": 6,
+      "local_refusal_overreach": 5,
+      "money_relation": 1,
+      "multiclause_list": 3,
+      "multiple_requested_targets": 2,
+      "negative_answer": 3,
+      "negative_scope_correction": 1,
+      "non_year_time": 12,
+      "number_relation": 1,
+      "numeric_range": 1,
+      "parallel_entity_date_binding": 1,
+      "parenthetical_date": 1,
+      "qualified_guess": 4,
+      "qualified_guess_incomplete_answer": 1,
+      "qualified_multiple_dates": 2,
+      "qualified_multiple_values": 1,
+      "ranking_phrase": 1,
+      "retracted_incomplete_replacement": 3,
+      "season_ordinal": 2,
+      "selected_list_member": 1,
+      "target_scope_conflict": 1,
+      "temporal_interval_endpoint": 1,
+      "unfinished_no_target": 2,
+      "unrelated_hedge": 1,
+      "unrelated_negation": 1,
+      "unselected_alternatives": 4,
+      "wrong_relation_only": 2
+    },
+    "seed": 20261006,
+    "unique_question_ids": 100,
+    "v2_status_counts": {
+      "UNCERTAIN": 77,
+      "UNRESOLVED": 23
+    },
+    "verdict_counts": {
+      "KEEP_UNKNOWN": 20,
+      "RECOVER_ANSWER": 74,
+      "RECOVER_NO_ANSWER": 6
+    }
+  },
+  "verification": {
+    "independent_semantic_validation": false,
+    "literal_spans_valid": true,
+    "passed": true,
+    "sample_and_report_replayed": true,
+    "sample_rows": 100
+  }
+}
