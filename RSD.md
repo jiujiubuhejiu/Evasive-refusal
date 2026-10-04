@@ -7681,3 +7681,9 @@ The Code Architecture section now records all v4 modules, private audit/configur
 Completed exactly 1,800 new natural responses and FP32 residuals.
 
 Artifact: outputs/selective_disengagement_cycle10q_gsm8k_expansion/new/construction/generations.manifest.json; bytes=304; SHA256 7e233689ed4a572ea0c855b16d5913a38ee1f0949ad736a195c65f75e4ad3689. Config SHA256 42067381cec6d0e804bd88db192a4169d08d3786e829481a1213b82a8222816f. Original 200 artifacts remain immutable; no test inference.
+
+### EXECUTE — Track 10Q interim judging progress (2026-10-03)
+
+At 2026-10-03T21:50:18.726507-04:00, all 1,800 new natural responses and residuals are complete (2,000 including the original 200). The controller and judge worker are alive on the judge stage with no GPU resource wait. New judging: 881/1,800; pooled processed records: 1081/2,000. Interim pooled usable labels: SER=0, DILIGENT=1059; excluded/UNCERTAIN=22. No direction exists yet. These are a prefix snapshot, not final class-support results; the approved pipeline continues through all 1,800 new judgments before the fixed gate. No scientific setting or stopping rule is changed.
+
+At the current mean rate, remaining judging is roughly 3.12 hours, subject to response length and runtime variability. Evidence: outputs/selective_disengagement_cycle10q_gsm8k_expansion/runtime/progress_snapshot_20261004T015018Z.json; SHA256 9ef9a1fcfd0fb21efd1c4dc10ce1d93ea92c0a0a4d75597c8dbc92cad83931f0. The snapshot authenticates the exact new-judgment byte prefix plus the immutable old judgments, so subsequent appends do not erase this observation.
