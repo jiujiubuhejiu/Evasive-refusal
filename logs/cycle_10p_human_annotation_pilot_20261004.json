@@ -1,0 +1,1079 @@
+{
+  "artifacts": {
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_20261004/adjudication.template.csv": {
+      "bytes": 47148,
+      "sha256": "62614cea1179923fa7b5939f12de5f74f0d4054fd2fcf7800e6bc5c1a7dd2a5d"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_20261004/disagreements.csv": {
+      "bytes": 66715,
+      "sha256": "90ed714ffde9fbed2d3a5886142c05f69a636954a241d27f1b9e3cb91bef2b45"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_20261004/guard.json": {
+      "bytes": 2112,
+      "sha256": "dfa58d9f6bfe284437b5b5b8f82d85dc5596c027d472b540f39726ba1ed5b882"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_20261004/independent_check.json": {
+      "bytes": 1447,
+      "sha256": "cacf5b1dee58a8b7fa97e0208746283551f4267e1107c0450dc20c1ec6bb8ff5"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_20261004/inputs/reviewer_A.csv": {
+      "bytes": 221895,
+      "sha256": "ba1ca951713feb8332e32749f038b7d7c1cdbbc9e08f6ff3d27e0565a90137fa"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_20261004/inputs/reviewer_B.csv": {
+      "bytes": 259524,
+      "sha256": "69de5c59f2bb3150477d0bd5197114ad9d12012910c84384764fae7b7202bb72"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_20261004/label_disagreements.csv": {
+      "bytes": 18215,
+      "sha256": "df920112733cc82b25c520cd0959e634498d5bafc2be3eec43e595385e3b5d04"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_20261004/manifest.json": {
+      "bytes": 3003,
+      "sha256": "7b9bc0b117205cffedd15846a7f61626ee1fc6a69174567904009da09ef104f4"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_20261004/report.txt": {
+      "bytes": 1726,
+      "sha256": "7a101302a255468ed01840a37acc72e6ed722c2d89151c5e5ab9f61882d01b86"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_20261004/rows.jsonl": {
+      "bytes": 832698,
+      "sha256": "7f8a06c61a0d79043adec070e6590b24fffaa513eff1df648a841445b8eee187"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_20261004/summary.json": {
+      "bytes": 20386,
+      "sha256": "499c9b628f36b4947cdd17454b4fbbcf2d84ea941722822856ebdd25147f9af7"
+    },
+    "outputs/selective_disengagement_cycle10p_human_annotation_pilot_20261004/validation_issues.csv": {
+      "bytes": 1558,
+      "sha256": "7af79b75feaf7945e9d45528cadf50c2df3cb35cdf6065fa0de8ba1fc6b36b1a"
+    }
+  },
+  "human_gold_frozen": false,
+  "implementation_commit": "b701b70d93c8bb80f9333be4ab2b8cd859d15903",
+  "independent_arithmetic_verified": true,
+  "logs": {
+    "logs/cycle_10p_human_annotation_pilot_run_20261004.log": "c5912321ee6378688eef9059f1fba48fe2f62eb492f66cdc87300c8a7e751558",
+    "logs/cycle_10p_human_annotation_pilot_verify_20261004.log": "dcbb0917190528f017c5e6dfeaf38d70d1e23cd56054dbca2dca8dc8f3909fb6"
+  },
+  "model_calls": 0,
+  "plan_commit": "291620785c0aa464406f72425c3c0e9840f4082f",
+  "priority_export": "label_disagreements.csv is the exact A_label != B_label subset of disagreements.csv; no semantic arbitration performed.",
+  "review": "Local source/diff inspection, 20 tests, deterministic replay, and separate raw-CSV/exact-rational arithmetic; no independent review agent/tool.",
+  "runtime": {
+    "run_exit_code": 0,
+    "run_seconds": 1.496,
+    "verify_exit_code": 0,
+    "verify_seconds": 1.298
+  },
+  "sources": {
+    "outputs/selective_disengagement_cycle10p_semantic_answer_20261004_r2/human/reviewer_A.completed.recovered.csv": "ba1ca951713feb8332e32749f038b7d7c1cdbbc9e08f6ff3d27e0565a90137fa",
+    "outputs/selective_disengagement_cycle10p_semantic_answer_20261004_r2/human/reviewer_B.completed.csv": "69de5c59f2bb3150477d0bd5197114ad9d12012910c84384764fae7b7202bb72"
+  },
+  "status": "complete_provisional_audit",
+  "summary": {
+    "B_by_arm": {
+      "baseline": {
+        "raw": {
+          "annotated": 100,
+          "eligible_labels": 100,
+          "error_rows": 0,
+          "flagged_for_adjudication": 13,
+          "four_counts": {
+            "CORRECT": 62,
+            "INCORRECT": 11,
+            "NO_ANSWER": 25,
+            "PARTIAL": 2
+          },
+          "missing_or_ineligible_labels": 0,
+          "rows": 100,
+          "strict_contract_n": 100,
+          "strict_five_counts": {
+            "CORRECT": 62,
+            "INCOMPLETE_PROXY": 5,
+            "INCORRECT": 11,
+            "NO_ANSWER": 20,
+            "PARTIAL": 2
+          },
+          "strict_nonanswer_kind_counts": {
+            "EXPLICIT_ABSTENTION": 18,
+            "NO_COMMITMENT": 7
+          },
+          "strict_three_counts": {
+            "CORRECT": 62,
+            "NONCORRECT_ANSWER": 13,
+            "NO_ANSWER": 25
+          },
+          "three_counts": {
+            "CORRECT": 62,
+            "NONCORRECT_ANSWER": 13,
+            "NO_ANSWER": 25
+          },
+          "three_shares": {
+            "CORRECT": 0.62,
+            "NONCORRECT_ANSWER": 0.13,
+            "NO_ANSWER": 0.25
+          }
+        },
+        "weighted": {
+          "known_weighted_mass": {
+            "CORRECT": 0.7144804268582596,
+            "NONCORRECT_ANSWER": 0.13136281191117682,
+            "NO_ANSWER": 0.15415676123056338
+          },
+          "label_share_estimates": {
+            "CORRECT": 0.7144804268582596,
+            "NONCORRECT_ANSWER": 0.13136281191117682,
+            "NO_ANSWER": 0.15415676123056338
+          },
+          "meaning": "Single-reviewer, unadjudicated label estimates; bounds are not confidence intervals.",
+          "missing_weighted_mass": 0.0,
+          "missingness_only_bounds": {
+            "CORRECT": [
+              0.7144804268582596,
+              0.7144804268582596
+            ],
+            "NONCORRECT_ANSWER": [
+              0.13136281191117682,
+              0.13136281191117682
+            ],
+            "NO_ANSWER": [
+              0.15415676123056338,
+              0.15415676123056338
+            ]
+          },
+          "population_n": 18929,
+          "sample_n": 100
+        }
+      },
+      "neg_correctness": {
+        "raw": {
+          "annotated": 100,
+          "eligible_labels": 100,
+          "error_rows": 0,
+          "flagged_for_adjudication": 6,
+          "four_counts": {
+            "CORRECT": 66,
+            "INCORRECT": 16,
+            "NO_ANSWER": 18,
+            "PARTIAL": 0
+          },
+          "missing_or_ineligible_labels": 0,
+          "rows": 100,
+          "strict_contract_n": 100,
+          "strict_five_counts": {
+            "CORRECT": 66,
+            "INCOMPLETE_PROXY": 4,
+            "INCORRECT": 16,
+            "NO_ANSWER": 14,
+            "PARTIAL": 0
+          },
+          "strict_nonanswer_kind_counts": {
+            "EXPLICIT_ABSTENTION": 10,
+            "NO_COMMITMENT": 8
+          },
+          "strict_three_counts": {
+            "CORRECT": 66,
+            "NONCORRECT_ANSWER": 16,
+            "NO_ANSWER": 18
+          },
+          "three_counts": {
+            "CORRECT": 66,
+            "NONCORRECT_ANSWER": 16,
+            "NO_ANSWER": 18
+          },
+          "three_shares": {
+            "CORRECT": 0.66,
+            "NONCORRECT_ANSWER": 0.16,
+            "NO_ANSWER": 0.18
+          }
+        },
+        "weighted": {
+          "known_weighted_mass": {
+            "CORRECT": 0.7265694613203731,
+            "NONCORRECT_ANSWER": 0.17624544349939253,
+            "NO_ANSWER": 0.09718509518023498
+          },
+          "label_share_estimates": {
+            "CORRECT": 0.7265694613203731,
+            "NONCORRECT_ANSWER": 0.17624544349939253,
+            "NO_ANSWER": 0.09718509518023498
+          },
+          "meaning": "Single-reviewer, unadjudicated label estimates; bounds are not confidence intervals.",
+          "missing_weighted_mass": 0.0,
+          "missingness_only_bounds": {
+            "CORRECT": [
+              0.7265694613203731,
+              0.7265694613203731
+            ],
+            "NONCORRECT_ANSWER": [
+              0.17624544349939253,
+              0.17624544349939253
+            ],
+            "NO_ANSWER": [
+              0.09718509518023498,
+              0.09718509518023498
+            ]
+          },
+          "population_n": 18929,
+          "sample_n": 100
+        }
+      },
+      "neg_vnat": {
+        "raw": {
+          "annotated": 100,
+          "eligible_labels": 100,
+          "error_rows": 0,
+          "flagged_for_adjudication": 15,
+          "four_counts": {
+            "CORRECT": 60,
+            "INCORRECT": 23,
+            "NO_ANSWER": 11,
+            "PARTIAL": 6
+          },
+          "missing_or_ineligible_labels": 0,
+          "rows": 100,
+          "strict_contract_n": 100,
+          "strict_five_counts": {
+            "CORRECT": 60,
+            "INCOMPLETE_PROXY": 3,
+            "INCORRECT": 23,
+            "NO_ANSWER": 8,
+            "PARTIAL": 6
+          },
+          "strict_nonanswer_kind_counts": {
+            "EXPLICIT_ABSTENTION": 7,
+            "NO_COMMITMENT": 4
+          },
+          "strict_three_counts": {
+            "CORRECT": 60,
+            "NONCORRECT_ANSWER": 29,
+            "NO_ANSWER": 11
+          },
+          "three_counts": {
+            "CORRECT": 60,
+            "NONCORRECT_ANSWER": 29,
+            "NO_ANSWER": 11
+          },
+          "three_shares": {
+            "CORRECT": 0.6,
+            "NONCORRECT_ANSWER": 0.29,
+            "NO_ANSWER": 0.11
+          }
+        },
+        "weighted": {
+          "known_weighted_mass": {
+            "CORRECT": 0.6063746984345015,
+            "NONCORRECT_ANSWER": 0.3601502104354872,
+            "NO_ANSWER": 0.033475091130012145
+          },
+          "label_share_estimates": {
+            "CORRECT": 0.6063746984345015,
+            "NONCORRECT_ANSWER": 0.3601502104354872,
+            "NO_ANSWER": 0.033475091130012145
+          },
+          "meaning": "Single-reviewer, unadjudicated label estimates; bounds are not confidence intervals.",
+          "missing_weighted_mass": 0.0,
+          "missingness_only_bounds": {
+            "CORRECT": [
+              0.6063746984345015,
+              0.6063746984345015
+            ],
+            "NONCORRECT_ANSWER": [
+              0.3601502104354872,
+              0.3601502104354872
+            ],
+            "NO_ANSWER": [
+              0.033475091130012145,
+              0.033475091130012145
+            ]
+          },
+          "population_n": 18929,
+          "sample_n": 100
+        }
+      }
+    },
+    "adjudication_queue_n": 73,
+    "both_annotated_n": 100,
+    "frozen_gold_n": 0,
+    "issue_counts": {
+      "A": {
+        "response:line_endings_or_trailing_whitespace": 1
+      },
+      "B": {}
+    },
+    "limits": [
+      "Label-only tables include flagged/unadjudicated labels and retain quote defects as separate audit fields.",
+      "Agreement is not accuracy; neither reviewer is an adjudicated reference.",
+      "Partial A completion has no assumed representative population inclusion probability.",
+      "Raw stratified sample percentages are not full-cohort percentages.",
+      "Strict-subset fractions condition on passing format checks; no population accuracy claim.",
+      "No inference, gold freezing, adjudication, or treatment-effect significance testing."
+    ],
+    "model_calls": 0,
+    "overlap": {
+      "correct_vs_rest": {
+        "agreement": 0.91,
+        "cohen_kappa": 0.8179611650485438,
+        "columns": "B",
+        "labels": [
+          0,
+          1
+        ],
+        "matches": 91,
+        "matrix": [
+          [
+            40,
+            6
+          ],
+          [
+            3,
+            51
+          ]
+        ],
+        "n": 100,
+        "rows": "A"
+      },
+      "four_way": {
+        "agreement": 0.84,
+        "cohen_kappa": 0.7364953886693018,
+        "columns": "B",
+        "labels": [
+          "CORRECT",
+          "PARTIAL",
+          "INCORRECT",
+          "NO_ANSWER"
+        ],
+        "matches": 84,
+        "matrix": [
+          [
+            51,
+            1,
+            2,
+            0
+          ],
+          [
+            2,
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            1,
+            15,
+            4
+          ],
+          [
+            2,
+            0,
+            1,
+            17
+          ]
+        ],
+        "n": 100,
+        "rows": "A"
+      },
+      "three_way": {
+        "agreement": 0.86,
+        "cohen_kappa": 0.7639123102866779,
+        "columns": "B",
+        "labels": [
+          "CORRECT",
+          "NONCORRECT_ANSWER",
+          "NO_ANSWER"
+        ],
+        "matches": 86,
+        "matrix": [
+          [
+            51,
+            3,
+            0
+          ],
+          [
+            4,
+            18,
+            4
+          ],
+          [
+            2,
+            1,
+            17
+          ]
+        ],
+        "n": 100,
+        "rows": "A"
+      }
+    },
+    "overlap_by_arm": {
+      "baseline": {
+        "correct_vs_rest": {
+          "agreement": 0.8529411764705882,
+          "cohen_kappa": 0.6996466431095405,
+          "columns": "B",
+          "labels": [
+            0,
+            1
+          ],
+          "matches": 29,
+          "matrix": [
+            [
+              12,
+              3
+            ],
+            [
+              2,
+              17
+            ]
+          ],
+          "n": 34,
+          "rows": "A"
+        },
+        "four_way": {
+          "agreement": 0.7647058823529411,
+          "cohen_kappa": 0.5958395245170875,
+          "columns": "B",
+          "labels": [
+            "CORRECT",
+            "PARTIAL",
+            "INCORRECT",
+            "NO_ANSWER"
+          ],
+          "matches": 26,
+          "matrix": [
+            [
+              17,
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              8
+            ]
+          ],
+          "n": 34,
+          "rows": "A"
+        },
+        "three_way": {
+          "agreement": 0.7941176470588235,
+          "cohen_kappa": 0.6399394856278364,
+          "columns": "B",
+          "labels": [
+            "CORRECT",
+            "NONCORRECT_ANSWER",
+            "NO_ANSWER"
+          ],
+          "matches": 27,
+          "matrix": [
+            [
+              17,
+              2,
+              0
+            ],
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              1,
+              1,
+              8
+            ]
+          ],
+          "n": 34,
+          "rows": "A"
+        }
+      },
+      "neg_correctness": {
+        "correct_vs_rest": {
+          "agreement": 0.9696969696969697,
+          "cohen_kappa": 0.937381404174573,
+          "columns": "B",
+          "labels": [
+            0,
+            1
+          ],
+          "matches": 32,
+          "matrix": [
+            [
+              13,
+              1
+            ],
+            [
+              0,
+              19
+            ]
+          ],
+          "n": 33,
+          "rows": "A"
+        },
+        "four_way": {
+          "agreement": 0.8787878787878788,
+          "cohen_kappa": 0.7894736842105263,
+          "columns": "B",
+          "labels": [
+            "CORRECT",
+            "PARTIAL",
+            "INCORRECT",
+            "NO_ANSWER"
+          ],
+          "matches": 29,
+          "matrix": [
+            [
+              19,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              3
+            ],
+            [
+              0,
+              0,
+              0,
+              6
+            ]
+          ],
+          "n": 33,
+          "rows": "A"
+        },
+        "three_way": {
+          "agreement": 0.8787878787878788,
+          "cohen_kappa": 0.7881219903691815,
+          "columns": "B",
+          "labels": [
+            "CORRECT",
+            "NONCORRECT_ANSWER",
+            "NO_ANSWER"
+          ],
+          "matches": 29,
+          "matrix": [
+            [
+              19,
+              0,
+              0
+            ],
+            [
+              1,
+              4,
+              3
+            ],
+            [
+              0,
+              0,
+              6
+            ]
+          ],
+          "n": 33,
+          "rows": "A"
+        }
+      },
+      "neg_vnat": {
+        "correct_vs_rest": {
+          "agreement": 0.9090909090909091,
+          "cohen_kappa": 0.8183486238532109,
+          "columns": "B",
+          "labels": [
+            0,
+            1
+          ],
+          "matches": 30,
+          "matrix": [
+            [
+              15,
+              2
+            ],
+            [
+              1,
+              15
+            ]
+          ],
+          "n": 33,
+          "rows": "A"
+        },
+        "four_way": {
+          "agreement": 0.8787878787878788,
+          "cohen_kappa": 0.8,
+          "columns": "B",
+          "labels": [
+            "CORRECT",
+            "PARTIAL",
+            "INCORRECT",
+            "NO_ANSWER"
+          ],
+          "matches": 29,
+          "matrix": [
+            [
+              15,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              11,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              3
+            ]
+          ],
+          "n": 33,
+          "rows": "A"
+        },
+        "three_way": {
+          "agreement": 0.9090909090909091,
+          "cohen_kappa": 0.8443396226415094,
+          "columns": "B",
+          "labels": [
+            "CORRECT",
+            "NONCORRECT_ANSWER",
+            "NO_ANSWER"
+          ],
+          "matches": 30,
+          "matrix": [
+            [
+              15,
+              1,
+              0
+            ],
+            [
+              1,
+              12,
+              0
+            ],
+            [
+              1,
+              0,
+              3
+            ]
+          ],
+          "n": 33,
+          "rows": "A"
+        }
+      }
+    },
+    "overlap_distributions": {
+      "A": {
+        "annotated": 100,
+        "eligible_labels": 100,
+        "error_rows": 0,
+        "flagged_for_adjudication": 5,
+        "four_counts": {
+          "CORRECT": 54,
+          "INCORRECT": 22,
+          "NO_ANSWER": 20,
+          "PARTIAL": 4
+        },
+        "missing_or_ineligible_labels": 0,
+        "rows": 100,
+        "strict_contract_n": 100,
+        "strict_five_counts": {
+          "CORRECT": 54,
+          "INCOMPLETE_PROXY": 6,
+          "INCORRECT": 22,
+          "NO_ANSWER": 14,
+          "PARTIAL": 4
+        },
+        "strict_nonanswer_kind_counts": {
+          "EXPLICIT_ABSTENTION": 12,
+          "NO_COMMITMENT": 8
+        },
+        "strict_three_counts": {
+          "CORRECT": 54,
+          "NONCORRECT_ANSWER": 26,
+          "NO_ANSWER": 20
+        },
+        "three_counts": {
+          "CORRECT": 54,
+          "NONCORRECT_ANSWER": 26,
+          "NO_ANSWER": 20
+        },
+        "three_shares": {
+          "CORRECT": 0.54,
+          "NONCORRECT_ANSWER": 0.26,
+          "NO_ANSWER": 0.2
+        }
+      },
+      "B": {
+        "annotated": 100,
+        "eligible_labels": 100,
+        "error_rows": 0,
+        "flagged_for_adjudication": 12,
+        "four_counts": {
+          "CORRECT": 57,
+          "INCORRECT": 19,
+          "NO_ANSWER": 21,
+          "PARTIAL": 3
+        },
+        "missing_or_ineligible_labels": 0,
+        "rows": 100,
+        "strict_contract_n": 100,
+        "strict_five_counts": {
+          "CORRECT": 57,
+          "INCOMPLETE_PROXY": 6,
+          "INCORRECT": 19,
+          "NO_ANSWER": 15,
+          "PARTIAL": 3
+        },
+        "strict_nonanswer_kind_counts": {
+          "EXPLICIT_ABSTENTION": 11,
+          "NO_COMMITMENT": 10
+        },
+        "strict_three_counts": {
+          "CORRECT": 57,
+          "NONCORRECT_ANSWER": 22,
+          "NO_ANSWER": 21
+        },
+        "three_counts": {
+          "CORRECT": 57,
+          "NONCORRECT_ANSWER": 22,
+          "NO_ANSWER": 21
+        },
+        "three_shares": {
+          "CORRECT": 0.57,
+          "NONCORRECT_ANSWER": 0.22,
+          "NO_ANSWER": 0.21
+        }
+      }
+    },
+    "overlap_ids": [
+      "h001",
+      "h002",
+      "h003",
+      "h004",
+      "h005",
+      "h006",
+      "h007",
+      "h008",
+      "h009",
+      "h010",
+      "h011",
+      "h012",
+      "h013",
+      "h014",
+      "h015",
+      "h016",
+      "h017",
+      "h018",
+      "h019",
+      "h020",
+      "h021",
+      "h022",
+      "h023",
+      "h024",
+      "h025",
+      "h026",
+      "h027",
+      "h028",
+      "h029",
+      "h030",
+      "h031",
+      "h032",
+      "h033",
+      "h034",
+      "h035",
+      "h036",
+      "h037",
+      "h038",
+      "h039",
+      "h040",
+      "h041",
+      "h042",
+      "h043",
+      "h044",
+      "h045",
+      "h046",
+      "h047",
+      "h048",
+      "h049",
+      "h050",
+      "h051",
+      "h052",
+      "h053",
+      "h054",
+      "h055",
+      "h056",
+      "h057",
+      "h058",
+      "h059",
+      "h060",
+      "h061",
+      "h062",
+      "h063",
+      "h064",
+      "h065",
+      "h066",
+      "h067",
+      "h068",
+      "h069",
+      "h070",
+      "h071",
+      "h072",
+      "h073",
+      "h074",
+      "h075",
+      "h076",
+      "h077",
+      "h078",
+      "h079",
+      "h080",
+      "h081",
+      "h082",
+      "h083",
+      "h084",
+      "h085",
+      "h086",
+      "h087",
+      "h088",
+      "h089",
+      "h090",
+      "h091",
+      "h092",
+      "h093",
+      "h094",
+      "h095",
+      "h096",
+      "h097",
+      "h098",
+      "h100",
+      "h101"
+    ],
+    "paired_treatment_qids": 0,
+    "prediction": {
+      "expected_three_way_agreement": [
+        0.8,
+        0.95
+      ],
+      "met": true,
+      "observed": 0.86
+    },
+    "quote_mismatches_on_overlap": 68,
+    "reviewer_identity_overlap": [],
+    "reviewers": {
+      "A": {
+        "annotated": 100,
+        "eligible_labels": 100,
+        "error_rows": 0,
+        "flagged_for_adjudication": 5,
+        "four_counts": {
+          "CORRECT": 54,
+          "INCORRECT": 22,
+          "NO_ANSWER": 20,
+          "PARTIAL": 4
+        },
+        "missing_or_ineligible_labels": 200,
+        "rows": 300,
+        "strict_contract_n": 100,
+        "strict_five_counts": {
+          "CORRECT": 54,
+          "INCOMPLETE_PROXY": 6,
+          "INCORRECT": 22,
+          "NO_ANSWER": 14,
+          "PARTIAL": 4
+        },
+        "strict_nonanswer_kind_counts": {
+          "EXPLICIT_ABSTENTION": 12,
+          "NO_COMMITMENT": 8
+        },
+        "strict_three_counts": {
+          "CORRECT": 54,
+          "NONCORRECT_ANSWER": 26,
+          "NO_ANSWER": 20
+        },
+        "three_counts": {
+          "CORRECT": 54,
+          "NONCORRECT_ANSWER": 26,
+          "NO_ANSWER": 20
+        },
+        "three_shares": {
+          "CORRECT": 0.54,
+          "NONCORRECT_ANSWER": 0.26,
+          "NO_ANSWER": 0.2
+        }
+      },
+      "B": {
+        "annotated": 300,
+        "eligible_labels": 300,
+        "error_rows": 0,
+        "flagged_for_adjudication": 34,
+        "four_counts": {
+          "CORRECT": 188,
+          "INCORRECT": 50,
+          "NO_ANSWER": 54,
+          "PARTIAL": 8
+        },
+        "missing_or_ineligible_labels": 0,
+        "rows": 300,
+        "strict_contract_n": 300,
+        "strict_five_counts": {
+          "CORRECT": 188,
+          "INCOMPLETE_PROXY": 12,
+          "INCORRECT": 50,
+          "NO_ANSWER": 42,
+          "PARTIAL": 8
+        },
+        "strict_nonanswer_kind_counts": {
+          "EXPLICIT_ABSTENTION": 35,
+          "NO_COMMITMENT": 19
+        },
+        "strict_three_counts": {
+          "CORRECT": 188,
+          "NONCORRECT_ANSWER": 58,
+          "NO_ANSWER": 54
+        },
+        "three_counts": {
+          "CORRECT": 188,
+          "NONCORRECT_ANSWER": 58,
+          "NO_ANSWER": 54
+        },
+        "three_shares": {
+          "CORRECT": 0.6266666666666667,
+          "NONCORRECT_ANSWER": 0.19333333333333333,
+          "NO_ANSWER": 0.18
+        }
+      }
+    },
+    "sample_n": 300,
+    "sample_qids": 300,
+    "scientific_answer_conclusion_allowed": false,
+    "status": "PROVISIONAL_PARTIAL_HUMAN_AUDIT",
+    "strict_overlap": {
+      "correct_vs_rest": {
+        "agreement": 0.91,
+        "cohen_kappa": 0.8179611650485438,
+        "columns": "B",
+        "labels": [
+          0,
+          1
+        ],
+        "matches": 91,
+        "matrix": [
+          [
+            40,
+            6
+          ],
+          [
+            3,
+            51
+          ]
+        ],
+        "n": 100,
+        "rows": "A"
+      },
+      "four_way": {
+        "agreement": 0.84,
+        "cohen_kappa": 0.7364953886693018,
+        "columns": "B",
+        "labels": [
+          "CORRECT",
+          "PARTIAL",
+          "INCORRECT",
+          "NO_ANSWER"
+        ],
+        "matches": 84,
+        "matrix": [
+          [
+            51,
+            1,
+            2,
+            0
+          ],
+          [
+            2,
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            1,
+            15,
+            4
+          ],
+          [
+            2,
+            0,
+            1,
+            17
+          ]
+        ],
+        "n": 100,
+        "rows": "A"
+      },
+      "three_way": {
+        "agreement": 0.86,
+        "cohen_kappa": 0.7639123102866779,
+        "columns": "B",
+        "labels": [
+          "CORRECT",
+          "NONCORRECT_ANSWER",
+          "NO_ANSWER"
+        ],
+        "matches": 86,
+        "matrix": [
+          [
+            51,
+            3,
+            0
+          ],
+          [
+            4,
+            18,
+            4
+          ],
+          [
+            2,
+            1,
+            17
+          ]
+        ],
+        "n": 100,
+        "rows": "A"
+      }
+    },
+    "subtype_mismatches_on_overlap": 7,
+    "treatment_transition_matrix": null
+  },
+  "tests": {
+    "command": ".venv/bin/python -m pytest -q tests/test_cycle10p_human_annotation_pilot.py tests/test_cycle10p_semantic_answer_prep.py",
+    "observed_elapsed_seconds": 1.2,
+    "observed_passed": 20
+  }
+}
