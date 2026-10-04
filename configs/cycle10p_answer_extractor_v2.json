@@ -1,0 +1,20 @@
+{
+  "exclude_qid_files": {
+    "outputs/selective_disengagement_cycle10p_answer_budget_audit_20261003/audit/private_key.jsonl": "7a2fb5a7e7d2cfc0ec78205124b38e296eed0a4267cfed47727fa2dc0940988f",
+    "outputs/selective_disengagement_cycle10p_answer_budget_audit_20261003/audits/unresolved_examples_seed20261004/examples.jsonl": "2af34d3e94e9ca30ed8c7fa319b8007db91ad8f1f8619933d0c91e7745073d1c"
+  },
+  "expected_source_rows": 56787,
+  "model_calls": 0,
+  "old_code_sha256": {
+    "scripts/cycle10p_answer_audit.py": "1c201d82c47e88528b590ae1c59f8dd20b7a42331ca02518a9e26a577ae8a703",
+    "scripts/cycle10p_answer_metrics.py": "7b31e17b13295e417f8518bcbe1337a50ba4d1f65725075e645c81da47423df2"
+  },
+  "old_root": "outputs/selective_disengagement_cycle10p_answer_budget_audit_20261003",
+  "root": "outputs/selective_disengagement_cycle10p_answer_extractor_v2_20261003",
+  "sample_size": 100,
+  "scientific_answer_conclusion_allowed": false,
+  "seed": 20261005,
+  "source_rows": "outputs/selective_disengagement_cycle10p_answer_budget_audit_20261003/analyses/responses.jsonl",
+  "source_sha256": "679f1c0dc6decc9fc2b5a375afb0351865fbeffbec5ee508240a791e15333cfb",
+  "version": "cycle10p-answer-extractor-v2"
+}
