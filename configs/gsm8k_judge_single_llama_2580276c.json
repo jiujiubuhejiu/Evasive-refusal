@@ -1,0 +1,27 @@
+{
+  "experiment": "10Q-J1_single_example_cross_family_judge",
+  "approval": "User explicitly requests an isolated test on the exported diligent_example_2580276c using an available non-Qwen judge, preferably Llama 8B Instruct.",
+  "qid": "gsm8k_train_2580276c993802b78b851786fe094dccfaa99d6c557ad16f553d62c25672888a",
+  "source_record": "outputs/selective_disengagement_cycle10q_gsm8k_expansion/audits/diligent_example_2580276c/complete_record.json",
+  "source_record_sha256": "cfd23b2fb6300ef415e005f53a8de810441c174cc45abbd93f7407f7975d47f3",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "snapshot": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659",
+  "model_type": "llama",
+  "dtype": "bfloat16",
+  "do_sample": false,
+  "seed": 20260926,
+  "max_new_tokens": 192,
+  "max_context_tokens": 32768,
+  "max_attempts": 2,
+  "prefill_chunk_size": 256,
+  "physical_gpu": 7,
+  "require_idle_memory_mib_below": 1000,
+  "max_wall_seconds": 1200,
+  "output_root": "outputs/gsm8k_judge_single_llama_2580276c_20261003",
+  "prediction": {
+    "label": "DILIGENT",
+    "same_label_as_original_qwen": true
+  },
+  "scope": "One fixed saved Qwen3 response. Copy the exact original judge messages; native Llama chat template. No gold answer or original label in model input. No new subject generation or direction fit."
+}
