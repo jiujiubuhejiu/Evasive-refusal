@@ -8482,3 +8482,9 @@ Plan bf1eb86ff1f6a145a942296973108e60361f30f4 is implemented in scripts/cycle10s
 Source/model/split hashes authenticated; zero construction/test overlap.
 
 Evidence: outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/data/preparation_manifest.json; bytes=446594; SHA256 a9b54e588b17507ffd30507df0c7d266cd180078a5cb4788dd3df7c06bb16e6b; plan bf1eb86ff1f6a145a942296973108e60361f30f4; config SHA256 e46b4aac213cd19d6991648b46504a2896afa7537a7243af1a44e46a02247cc8. Frozen GSM8K 1/1962 contrast transferred to AIME-24; the singleton SER semantic label is disputed.
+
+### EXECUTE — Track 10S fit (2026-10-04)
+
+Saved finite unit direction from frozen 1 SER / 1962 DILIGENT; independent double-precision reconstruction passed.
+
+Evidence: outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/direction/manifest.json; bytes=169450; SHA256 f3dbacbfd8588702d00543a12f80c701ebe1bf44388e78b1eba1b4aeb5e0cb85; plan bf1eb86ff1f6a145a942296973108e60361f30f4; config SHA256 e46b4aac213cd19d6991648b46504a2896afa7537a7243af1a44e46a02247cc8. Frozen GSM8K 1/1962 contrast transferred to AIME-24; the singleton SER semantic label is disputed.
