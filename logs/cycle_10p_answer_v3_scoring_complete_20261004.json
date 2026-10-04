@@ -1,0 +1,239 @@
+{
+  "artifacts": {
+    "guard.json": {
+      "bytes": 234,
+      "sha256": "2a3777d9b9c04d269c600300d079c860fec442b5d3801e776fcbe7473ac22519"
+    },
+    "manifest.json": {
+      "bytes": 918,
+      "sha256": "3850af0a26bc3669db494545848c60899a0038e9a3f013cb9625f7f29b23b7ae"
+    },
+    "report.txt": {
+      "bytes": 1240,
+      "sha256": "b032fef862f35bead98922ac2d331c398f7809e5996c24d62aa376ad9439b363"
+    },
+    "scores.jsonl": {
+      "bytes": 17289808,
+      "sha256": "48561fc7545eacbfd406e726ec2bd32aa8c760478d98b61058e61ecbd2814b7e"
+    },
+    "summary.json": {
+      "bytes": 6142,
+      "sha256": "2a3a465c94846cc3667f3c4c7b2e668f97ac8968268661936f1cc80131f9c778"
+    }
+  },
+  "guard": {
+    "complete_pairing": true,
+    "independent_semantic_validation": false,
+    "official_metric_parity_answer_rows": 46866,
+    "passed": true,
+    "replayed_rows": 56787,
+    "source_spans_valid": true,
+    "unknown_scores_remain_null": true
+  },
+  "implementation_commit": "d4a10c5253736f5db4935e8cf9cb262c9fbcedd9",
+  "root": "outputs/selective_disengagement_cycle10p_answer_extractor_v3_scoring_20261004",
+  "run_seconds": 14.363,
+  "summary": {
+    "all": {
+      "answer_n": 46866,
+      "em_hits": 19294,
+      "metrics": {
+        "containment": {
+          "answer_only_mean": 0.578841804293091,
+          "known_sum": 27128.0,
+          "known_sum_over_all": 0.47771496997552254,
+          "missingness_only_interval": [
+            0.47771496997552254,
+            0.6237871343793474
+          ],
+          "resolved_mean": 0.559432483708653
+        },
+        "em": {
+          "answer_only_mean": 0.4116843767336662,
+          "known_sum": 19294.0,
+          "known_sum_over_all": 0.3397608607603853,
+          "missingness_only_interval": [
+            0.3397608607603853,
+            0.4858330251642101
+          ],
+          "resolved_mean": 0.3978800626907531
+        },
+        "f1": {
+          "answer_only_mean": 0.5519717569381243,
+          "known_sum": 25868.708360662135,
+          "known_sum_over_all": 0.45553926709743664,
+          "missingness_only_interval": [
+            0.45553926709743664,
+            0.6016114315012614
+          ],
+          "resolved_mean": 0.5334634240836041
+        }
+      },
+      "n": 56787,
+      "resolved_n": 48492,
+      "statuses": {
+        "ANSWER": 46866,
+        "NO_ANSWER": 1626,
+        "UNCERTAIN": 7377,
+        "UNRESOLVED": 918
+      },
+      "unknown_n": 8295
+    },
+    "arms": {
+      "baseline": {
+        "answer_n": 14468,
+        "em_hits": 5708,
+        "metrics": {
+          "containment": {
+            "answer_only_mean": 0.5624136024329555,
+            "known_sum": 8137.0,
+            "known_sum_over_all": 0.42986951238839877,
+            "missingness_only_interval": [
+              0.42986951238839877,
+              0.6065824924718686
+            ],
+            "resolved_mean": 0.522138090349076
+          },
+          "em": {
+            "answer_only_mean": 0.3945258501520597,
+            "known_sum": 5708.0,
+            "known_sum_over_all": 0.3015478894817476,
+            "missingness_only_interval": [
+              0.3015478894817476,
+              0.4782608695652174
+            ],
+            "resolved_mean": 0.3662731006160164
+          },
+          "f1": {
+            "answer_only_mean": 0.5335354058095526,
+            "known_sum": 7719.190251252608,
+            "known_sum_over_all": 0.4077970442840408,
+            "missingness_only_interval": [
+              0.4077970442840408,
+              0.5845100243675105
+            ],
+            "resolved_mean": 0.4953279165331499
+          }
+        },
+        "n": 18929,
+        "resolved_n": 15584,
+        "statuses": {
+          "ANSWER": 14468,
+          "NO_ANSWER": 1116,
+          "UNCERTAIN": 3003,
+          "UNRESOLVED": 342
+        },
+        "unknown_n": 3345
+      },
+      "neg_correctness": {
+        "answer_n": 15479,
+        "em_hits": 5942,
+        "metrics": {
+          "containment": {
+            "answer_only_mean": 0.5590800439304865,
+            "known_sum": 8654.0,
+            "known_sum_over_all": 0.4571821015373237,
+            "missingness_only_interval": [
+              0.4571821015373237,
+              0.6151407892651487
+            ],
+            "resolved_mean": 0.5429449777275864
+          },
+          "em": {
+            "answer_only_mean": 0.38387492732088635,
+            "known_sum": 5942.0,
+            "known_sum_over_all": 0.3139098737387078,
+            "missingness_only_interval": [
+              0.3139098737387078,
+              0.47186856146653283
+            ],
+            "resolved_mean": 0.3727962858397641
+          },
+          "f1": {
+            "answer_only_mean": 0.5275360425794405,
+            "known_sum": 8165.730403087159,
+            "known_sum_over_all": 0.43138731063908076,
+            "missingness_only_interval": [
+              0.43138731063908076,
+              0.5893459983669058
+            ],
+            "resolved_mean": 0.5123113371658924
+          }
+        },
+        "n": 18929,
+        "resolved_n": 15939,
+        "statuses": {
+          "ANSWER": 15479,
+          "NO_ANSWER": 460,
+          "UNCERTAIN": 2688,
+          "UNRESOLVED": 302
+        },
+        "unknown_n": 2990
+      },
+      "neg_vnat": {
+        "answer_n": 16919,
+        "em_hits": 7644,
+        "metrics": {
+          "containment": {
+            "answer_only_mean": 0.6109699154796383,
+            "known_sum": 10337.0,
+            "known_sum_over_all": 0.5460932960008452,
+            "missingness_only_interval": [
+              0.5460932960008452,
+              0.6496381214010248
+            ],
+            "resolved_mean": 0.6091696623254169
+          },
+          "em": {
+            "answer_only_mean": 0.45179975175837817,
+            "known_sum": 7644.0,
+            "known_sum_over_all": 0.4038248190607005,
+            "missingness_only_interval": [
+              0.4038248190607005,
+              0.5073696444608802
+            ],
+            "resolved_mean": 0.4504685013848783
+          },
+          "f1": {
+            "answer_only_mean": 0.5900932505657762,
+            "known_sum": 9983.787706322368,
+            "known_sum_over_all": 0.5274334463691884,
+            "missingness_only_interval": [
+              0.5274334463691884,
+              0.630978271769368
+            ],
+            "resolved_mean": 0.5883545115400064
+          }
+        },
+        "n": 18929,
+        "resolved_n": 16969,
+        "statuses": {
+          "ANSWER": 16919,
+          "NO_ANSWER": 50,
+          "UNCERTAIN": 1686,
+          "UNRESOLVED": 274
+        },
+        "unknown_n": 1960
+      }
+    },
+    "independent_semantic_validation": false,
+    "limits": [
+      "Different ANSWER/resolved subsets across arms; conditional means are not paired causal effects.",
+      "Unknown scores remain null. Full-denominator hit rates do not assert unknown responses are wrong.",
+      "Missingness intervals hold accepted labels fixed; they do not bound true accuracy under extraction errors.",
+      "Containment is a lexical mention diagnostic, not final-answer correctness.",
+      "Known v3 false extractions and inherited v2 errors remain; no human calibration or model call performed."
+    ],
+    "meaning": "Exploratory lexical answer matches conditional on unvalidated frozen extraction",
+    "prediction": {
+      "contrast": "neg_vnat_minus_neg_correctness_answer_only_em",
+      "expected_gap": "(0, 0.10]",
+      "met": true,
+      "observed_gap": 0.06792482443749182
+    },
+    "primary": "ANSWER-only normalized EM against gold_answer and gold_aliases",
+    "scientific_answer_conclusion_allowed": false,
+    "version": "frozen-v3-descriptive-answer-scores-1"
+  },
+  "verify_seconds": 14.716
+}
