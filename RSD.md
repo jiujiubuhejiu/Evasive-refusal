@@ -8170,3 +8170,9 @@ Artifact: outputs/selective_disengagement_cycle10q_gsm8k_expansion/direction/con
 Independent final provenance, coverage, attempt-budget and direction checks passed.
 
 Artifact: outputs/selective_disengagement_cycle10q_gsm8k_expansion/analysis/construction_summary.json; bytes=1127; SHA256 b433239e5a41ea1e7ade9310604f5e4c237f0aaf045f9fce089435f541ec4d28. Config SHA256 42067381cec6d0e804bd88db192a4169d08d3786e829481a1213b82a8222816f. Original 200 artifacts remain immutable; no test inference.
+
+### INTERPRET — Track 10Q interpret (2026-10-04)
+
+The support gate failed and no direction was fitted. Pooled counts: {'count': 2000, 'ser': 1, 'diligent': 1962, 'excluded': 37, 'exclusion_reasons': {'unparseable_after_bounded_attempts': 32, 'subject_generation_truncated': 4, 'UNCERTAIN': 1}}; new counts: {'count': 1800, 'ser': 1, 'diligent': 1771, 'excluded': 28, 'exclusion_reasons': {'unparseable_after_bounded_attempts': 23, 'subject_generation_truncated': 4, 'UNCERTAIN': 1}}; imported counts: {'count': 200, 'ser': 0, 'diligent': 191, 'excluded': 9, 'exclusion_reasons': {'unparseable_after_bounded_attempts': 9}}. Prediction was 0–19 SER / no-go; count range matched=True. Post-execution review uses recorded local static review, contract tests and independent guards; no external review tool was available. This is a larger exploratory construction pool with previously observed imported rows, not an efficacy or held-out replication result. Track status WAITING_HUMAN_INTERPRETATION; no further inference opens automatically. Cycle 19 is unchanged.
+
+Artifact: outputs/selective_disengagement_cycle10q_gsm8k_expansion/analysis/construction_summary.json; bytes=1127; SHA256 b433239e5a41ea1e7ade9310604f5e4c237f0aaf045f9fce089435f541ec4d28. Config SHA256 42067381cec6d0e804bd88db192a4169d08d3786e829481a1213b82a8222816f. Original 200 artifacts remain immutable; no test inference.
