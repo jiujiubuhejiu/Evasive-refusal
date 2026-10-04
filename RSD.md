@@ -8152,3 +8152,9 @@ EvalPlus (https://github.com/evalplus/evalplus) supplies HumanEval+ with expande
 Completed bounded judging for all 1,800 new questions.
 
 Artifact: outputs/selective_disengagement_cycle10q_gsm8k_expansion/new/construction/judge_manifest.json; bytes=217; SHA256 f730cd8a4fd0255f20823bb3ecfbc0d26b439438db5f9202f07ccc5a359762fb. Config SHA256 42067381cec6d0e804bd88db192a4169d08d3786e829481a1213b82a8222816f. Original 200 artifacts remain immutable; no test inference.
+
+### EXECUTE — Track 10Q merge (2026-10-04)
+
+Authenticated pooled 2,000 records with original per-record provenance and retained exclusions.
+
+Artifact: outputs/selective_disengagement_cycle10q_gsm8k_expansion/construction/judge_manifest.json; bytes=217; SHA256 763c827a284f416300a3fc633896f3b91bdd1e0b9f8484f4f63860bf4dbb42e0. Config SHA256 42067381cec6d0e804bd88db192a4169d08d3786e829481a1213b82a8222816f. Original 200 artifacts remain immutable; no test inference.
