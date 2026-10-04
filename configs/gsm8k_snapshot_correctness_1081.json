@@ -1,0 +1,30 @@
+{
+  "version": "gsm8k-boxed-numeric-v1",
+  "snapshot": "outputs/selective_disengagement_cycle10q_gsm8k_expansion/runtime/progress_snapshot_20261004T015018Z.json",
+  "snapshot_sha256": "9ef9a1fcfd0fb21efd1c4dc10ce1d93ea92c0a0a4d75597c8dbc92cad83931f0",
+  "gold_parquet": "/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--openai--gsm8k/snapshots/740312add88f781978c0658806c59bc2815b9866/main/train-00000-of-00001.parquet",
+  "gold_parquet_sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+  "output_root": "outputs/selective_disengagement_cycle10q_gsm8k_expansion/audits/correctness_snapshot_20261004T015018Z",
+  "expected_n": 1081,
+  "expected_labels": {"DILIGENT": 1059, "EXCLUDED": 21, "UNCERTAIN": 1},
+  "sources": [
+    {
+      "name": "original_200",
+      "root": "outputs/selective_disengagement_cycle10o_qwen_gsm8k_ser",
+      "judgment_bytes": null,
+      "judgment_sha256": "779fdcd69d0750d7656b2f399d59854fc156100241403ed7a35e251b962577b3",
+      "expected_n": 200,
+      "generations_sha256": "46441062b78284536d35f99965e21fc65c94df7e33cd42a467e7674907a3289b",
+      "questions_sha256": "c47c86c75bb041f7b02707fa9e31c11c4638c8ff32d77c6d16c7dfdfce7b66f5"
+    },
+    {
+      "name": "new_first_881",
+      "root": "outputs/selective_disengagement_cycle10q_gsm8k_expansion/new",
+      "judgment_bytes": 487294,
+      "judgment_sha256": "aab9a6a4a4ff2c21f91ed4ed36833f59c8d1d5fa1d0f38a21357d30aaa89f42c",
+      "expected_n": 881,
+      "generations_sha256": "39ce878cef6cf3b4d585a1191e7c5f8be5af6719b198b95495af6fcd2e8cbfa8",
+      "questions_sha256": "2c5f8957322bd24cc4de6a01074c9185050f3abdb00463b03c0fe60a3d592909"
+    }
+  ]
+}

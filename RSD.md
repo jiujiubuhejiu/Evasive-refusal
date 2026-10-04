@@ -404,6 +404,10 @@ IDs, then checks the signed cosines and every held-out projection with PyTorch.
 - scripts/gsm8k_reference_judge_test.py isolates prepare/run/verify for this prompt intervention, retaining the original J1 runner and the shared frozen decoder/parser. It authenticates the official source row, proves the single-field input delta, and compares against Llama without reference. No new dependency is introduced.
 - outputs/gsm8k_judge_llama_reference_2580276c_20261003/ stores both provenance and new prompts/attempts/results; prior model outputs and label cohorts remain in their existing roots.
 
+### Track 10Q-A1 historical GSM8K correctness audit (2026-10-04)
+
+scripts/gsm8k_snapshot_correctness.py, configs/gsm8k_snapshot_correctness_1081.json and tests/test_gsm8k_snapshot_correctness.py provide an isolated CPU-only answer audit. They reconstruct the authenticated 1081-record historical prefix, join official GSM8K numeric references, extract gold-independent final boxed values, and report correct/wrong/unresolved separately from engagement labels. Outputs are append-only artifacts under the dedicated correctness snapshot audit directory; no model calls or shared-pipeline changes occur.
+
 ## Cycle 1
 
 > **imported:** true
@@ -7987,3 +7991,9 @@ neg_vnat: N=18929; answer-only 1317 (6.96%) -> 16137 (85.25%); ANSWER plus NO_AN
 **Prospective prediction:** At least 95% of the fixed cohort will yield a supported numerical final answer. This is an engineering coverage prediction, not a predicted scientific accuracy or evidence about behavioral labels; correctness is the requested descriptive endpoint without a hypothesis test. No metric or extractor tuning after cohort outcomes.
 
 **Implementation / checks / bounds:** Add a separate immutable audit script, config and focused synthetic tests before scoring. Tests cover thousands separators, exact decimal/fraction equivalence, units, negatives, multiple boxes, ambiguous answers, unclosed boxes and unfinished thinking. Authenticate each judgment-to-generation hash, generation/question files, all question IDs and source golds. Save per-record evidence, subgroup counts and a readable report under a new audits/correctness_snapshot_20261004T015018Z directory. Inspect unresolved and mismatched final-answer evidence to expose parser limitations without changing the frozen primary rule; any review annotations remain separate. Execute once and deterministic replay; no GPU, model calls or installations. Local code review and executed guards are the review evidence. Append Code Architecture and results to RSD, preserving unrelated working changes.
+
+### EXECUTE implementation freeze — Track 10Q-A1 snapshot numeric correctness (2026-10-04)
+
+Implemented the separate CPU-only scripts/gsm8k_snapshot_correctness.py and pinned configs/gsm8k_snapshot_correctness_1081.json. No cohort correctness has yet been computed. Frozen extraction selects the last balanced box in saved final content only after a confirmed thinking-end marker, normalizes single numeric decimals/fractions and specified presentation units/currency, and compares exact rational values. Unsupported values remain unknown. The script authenticates the snapshot, official parquet, question/generation files, exact historical judgment prefix and every selected judgment-generation binding. Native EXCLUDED records have null labels and exclusion_reason; the audit preserves the original label while using EXCLUDED only as its summary group.
+
+All 33 focused synthetic tests pass (0.06 seconds); Python compilation passes. Local source review checked gold-independent extraction, strict comma grouping, final-box ordering, incomplete thinking/boxes, ambiguous numbers, division by zero, full denominators and native judgment schemas. No external review is claimed. Runtime refuses uncommitted source/config/tests, writes to a fresh output directory, and verification independently reauthenticates inputs and reproduces all output bytes. Exactly one scoring pass and a deterministic replay are next. No shared generation/judging code or source artifact is modified.
