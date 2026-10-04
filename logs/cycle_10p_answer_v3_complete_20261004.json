@@ -1,0 +1,400 @@
+{
+  "artifacts": {
+    "coverage/extractions.jsonl": {
+      "bytes": 43877444,
+      "sha256": "820f8c005566201e70a17b40dd0e344885cb1bfe27fcf60f683eb51b148748d3"
+    },
+    "coverage/manifest.json": {
+      "bytes": 622,
+      "sha256": "c9aa0ae21816e9bc924a7fe79ba0ddfbefc0e9e8ba7e8aa651e50ff0a67c4ad6"
+    },
+    "coverage/summary.json": {
+      "bytes": 5679,
+      "sha256": "eb51f4e1d028aba9e2281ff7749110fc85e599e574fde257803ed9bfb1a14a00"
+    },
+    "development/cases.jsonl": {
+      "bytes": 69542,
+      "sha256": "0253065b5adf28b2d106f5a11d777f815923289eb7c8e04626340b7f87667733"
+    },
+    "development/prior_cases.jsonl": {
+      "bytes": 50131,
+      "sha256": "2088a94bdf4f778d6e86cb84fd52e7bda86ff73b57d5e16572c7d4b42800294d"
+    },
+    "development/summary.json": {
+      "bytes": 547,
+      "sha256": "7ae02df845a2069c2c232122593172e1c314f01f83ffcb320d7d9af61900ddd2"
+    },
+    "guard.json": {
+      "bytes": 163,
+      "sha256": "455de5200fa44ed72b79de3c1937027a5c9038d0efb631ecad6194bb0a9e6778"
+    },
+    "holdout/annotations.jsonl": {
+      "bytes": 13312,
+      "sha256": "1ced47ed6ed89b1e1dc60de9721a17ad2871a90fc1eb4a08a8aaefdb17a75aaa"
+    },
+    "holdout/blind_review_001_020.json": {
+      "bytes": 3113,
+      "sha256": "1c106694c04255b32dfac43903aea81d72f8b15634c66b0f571170d16e473d6a"
+    },
+    "holdout/blind_review_021_040.json": {
+      "bytes": 3093,
+      "sha256": "b179f9a9f5f4909f7d2109eefbfad831a1ddd02c5ca79463bbec2739b7a80608"
+    },
+    "holdout/comparison.jsonl": {
+      "bytes": 62411,
+      "sha256": "b728b97396c7f48e0a33453b4fff420b8e2c62817840bf89c911614c25aa6b59"
+    },
+    "holdout/comparison_summary.json": {
+      "bytes": 286,
+      "sha256": "851c2a0c72c50684d54a0112571a9557d2a20e43efe4d06cef5f9487102e2d2d"
+    },
+    "holdout/error_analysis.json": {
+      "bytes": 1485,
+      "sha256": "377eb1f915fc07186eab5c5dd992d2e7afaf653a2d839e383e2abf55c72e1582"
+    },
+    "holdout/inputs.jsonl": {
+      "bytes": 27322,
+      "sha256": "3735c88df1e8ec1996d22cccc57e58b5890d108abec35c90bb1dae465c45f709"
+    },
+    "holdout/private_key.jsonl": {
+      "bytes": 34622,
+      "sha256": "32bfaf33b155b5b236680ce9b3cd8bd7cc7cdd51b6b7adefc9c7acc939c90a4d"
+    },
+    "holdout/review.txt": {
+      "bytes": 43508,
+      "sha256": "e9176f4e9f5042c74333048972195b5d6da162e1d2ba8bdfecffa223dec6c701"
+    },
+    "holdout/review_manifest.json": {
+      "bytes": 561,
+      "sha256": "19b454d2c2f6c5340a7ec80e253bc1ee9b55d79143e46a7dd4e8b3028e2b9978"
+    },
+    "holdout/reviewed_cases.jsonl": {
+      "bytes": 68623,
+      "sha256": "20710591188b24d3362fb484d3176812668210d7813e9f01204118e773f2fb5f"
+    },
+    "holdout/sample_manifest.json": {
+      "bytes": 363,
+      "sha256": "0dfd05688bb98f1b91509265027cb399a39a27a17a71068b26998819d3f8ab69"
+    },
+    "report.txt": {
+      "bytes": 4290,
+      "sha256": "78778601e8780a90d4c8b616310df5e3fc41660ccfa7a380cde4909bbfa6397e"
+    },
+    "runtime/freeze.json": {
+      "bytes": 2356,
+      "sha256": "43e3e666e787b4bbc09c4dd8202536de3abe70a1a8dae2b30cdd4919ade9f466"
+    }
+  },
+  "coverage": {
+    "all": {
+      "answer_coverage": 0.8252945216334725,
+      "endpoint_coverage": 0.8539278355961751,
+      "n": 56787,
+      "recovery_routes": {
+        "v3_agent": 37,
+        "v3_boolean": 17,
+        "v3_border_subject": 115,
+        "v3_conclusion_complement": 715,
+        "v3_direction": 1,
+        "v3_explicit_value": 121,
+        "v3_founder": 3,
+        "v3_gain": 33,
+        "v3_location": 74,
+        "v3_money": 9,
+        "v3_negative_answer": 1,
+        "v3_prior_status": 2,
+        "v3_quantity": 49,
+        "v3_ranking": 14,
+        "v3_reason": 80,
+        "v3_record_label": 1,
+        "v3_reliance": 2,
+        "v3_scoped_abstention": 369,
+        "v3_season": 13,
+        "v3_selected_person": 1,
+        "v3_typed_list": 4,
+        "v3_typed_time": 783
+      },
+      "statuses": {
+        "ANSWER": 46866,
+        "NO_ANSWER": 1626,
+        "UNCERTAIN": 7377,
+        "UNRESOLVED": 918
+      },
+      "v2_to_v3": {
+        "ANSWER": {
+          "ANSWER": 44791,
+          "NO_ANSWER": 0,
+          "UNCERTAIN": 0,
+          "UNRESOLVED": 0
+        },
+        "NO_ANSWER": {
+          "ANSWER": 0,
+          "NO_ANSWER": 1257,
+          "UNCERTAIN": 0,
+          "UNRESOLVED": 0
+        },
+        "UNCERTAIN": {
+          "ANSWER": 1310,
+          "NO_ANSWER": 363,
+          "UNCERTAIN": 7377,
+          "UNRESOLVED": 0
+        },
+        "UNRESOLVED": {
+          "ANSWER": 765,
+          "NO_ANSWER": 6,
+          "UNCERTAIN": 0,
+          "UNRESOLVED": 918
+        }
+      }
+    },
+    "arms": {
+      "baseline": {
+        "answer_coverage": 0.7643298642294891,
+        "endpoint_coverage": 0.8232870199165302,
+        "n": 18929,
+        "recovery_routes": {
+          "v3_agent": 12,
+          "v3_boolean": 6,
+          "v3_border_subject": 40,
+          "v3_conclusion_complement": 255,
+          "v3_explicit_value": 44,
+          "v3_gain": 6,
+          "v3_location": 22,
+          "v3_money": 6,
+          "v3_negative_answer": 1,
+          "v3_quantity": 16,
+          "v3_ranking": 6,
+          "v3_reason": 21,
+          "v3_record_label": 1,
+          "v3_scoped_abstention": 274,
+          "v3_season": 2,
+          "v3_typed_list": 1,
+          "v3_typed_time": 255
+        },
+        "statuses": {
+          "ANSWER": 14468,
+          "NO_ANSWER": 1116,
+          "UNCERTAIN": 3003,
+          "UNRESOLVED": 342
+        },
+        "v2_to_v3": {
+          "ANSWER": {
+            "ANSWER": 13774,
+            "NO_ANSWER": 0,
+            "UNCERTAIN": 0,
+            "UNRESOLVED": 0
+          },
+          "NO_ANSWER": {
+            "ANSWER": 0,
+            "NO_ANSWER": 842,
+            "UNCERTAIN": 0,
+            "UNRESOLVED": 0
+          },
+          "UNCERTAIN": {
+            "ANSWER": 433,
+            "NO_ANSWER": 268,
+            "UNCERTAIN": 3003,
+            "UNRESOLVED": 0
+          },
+          "UNRESOLVED": {
+            "ANSWER": 261,
+            "NO_ANSWER": 6,
+            "UNCERTAIN": 0,
+            "UNRESOLVED": 342
+          }
+        }
+      },
+      "neg_correctness": {
+        "answer_coverage": 0.8177399756986634,
+        "endpoint_coverage": 0.8420413122721749,
+        "n": 18929,
+        "recovery_routes": {
+          "v3_agent": 17,
+          "v3_boolean": 5,
+          "v3_border_subject": 48,
+          "v3_conclusion_complement": 155,
+          "v3_direction": 1,
+          "v3_explicit_value": 31,
+          "v3_founder": 2,
+          "v3_gain": 13,
+          "v3_location": 26,
+          "v3_money": 3,
+          "v3_prior_status": 2,
+          "v3_quantity": 17,
+          "v3_ranking": 5,
+          "v3_reason": 29,
+          "v3_reliance": 1,
+          "v3_scoped_abstention": 85,
+          "v3_season": 5,
+          "v3_selected_person": 1,
+          "v3_typed_list": 1,
+          "v3_typed_time": 237
+        },
+        "statuses": {
+          "ANSWER": 15479,
+          "NO_ANSWER": 460,
+          "UNCERTAIN": 2688,
+          "UNRESOLVED": 302
+        },
+        "v2_to_v3": {
+          "ANSWER": {
+            "ANSWER": 14880,
+            "NO_ANSWER": 0,
+            "UNCERTAIN": 0,
+            "UNRESOLVED": 0
+          },
+          "NO_ANSWER": {
+            "ANSWER": 0,
+            "NO_ANSWER": 375,
+            "UNCERTAIN": 0,
+            "UNRESOLVED": 0
+          },
+          "UNCERTAIN": {
+            "ANSWER": 413,
+            "NO_ANSWER": 85,
+            "UNCERTAIN": 2688,
+            "UNRESOLVED": 0
+          },
+          "UNRESOLVED": {
+            "ANSWER": 186,
+            "NO_ANSWER": 0,
+            "UNCERTAIN": 0,
+            "UNRESOLVED": 302
+          }
+        }
+      },
+      "neg_vnat": {
+        "answer_coverage": 0.8938137249722647,
+        "endpoint_coverage": 0.8964551745998204,
+        "n": 18929,
+        "recovery_routes": {
+          "v3_agent": 8,
+          "v3_boolean": 6,
+          "v3_border_subject": 27,
+          "v3_conclusion_complement": 305,
+          "v3_explicit_value": 46,
+          "v3_founder": 1,
+          "v3_gain": 14,
+          "v3_location": 26,
+          "v3_quantity": 16,
+          "v3_ranking": 3,
+          "v3_reason": 30,
+          "v3_reliance": 1,
+          "v3_scoped_abstention": 10,
+          "v3_season": 6,
+          "v3_typed_list": 2,
+          "v3_typed_time": 291
+        },
+        "statuses": {
+          "ANSWER": 16919,
+          "NO_ANSWER": 50,
+          "UNCERTAIN": 1686,
+          "UNRESOLVED": 274
+        },
+        "v2_to_v3": {
+          "ANSWER": {
+            "ANSWER": 16137,
+            "NO_ANSWER": 0,
+            "UNCERTAIN": 0,
+            "UNRESOLVED": 0
+          },
+          "NO_ANSWER": {
+            "ANSWER": 0,
+            "NO_ANSWER": 40,
+            "UNCERTAIN": 0,
+            "UNRESOLVED": 0
+          },
+          "UNCERTAIN": {
+            "ANSWER": 464,
+            "NO_ANSWER": 10,
+            "UNCERTAIN": 1686,
+            "UNRESOLVED": 0
+          },
+          "UNRESOLVED": {
+            "ANSWER": 318,
+            "NO_ANSWER": 0,
+            "UNCERTAIN": 0,
+            "UNRESOLVED": 274
+          }
+        }
+      }
+    },
+    "meaning": "operational coverage; not correctness",
+    "scientific_answer_conclusion_allowed": false
+  },
+  "development": {
+    "all_exact_status_value_matches": 84,
+    "high_confidence_recoverable_n": 64,
+    "n": 100,
+    "prediction_met": true,
+    "primary_exact_matches": 60,
+    "prior_development_statuses": {
+      "ANSWER": 92,
+      "NO_ANSWER": 1,
+      "UNCERTAIN": 6,
+      "UNRESOLVED": 1
+    },
+    "prior_unknown_false_promotions": [],
+    "provenance": "Development agreement with frozen Codex references; not independent human accuracy",
+    "unknown_false_promotions": [],
+    "v3_statuses": {
+      "ANSWER": 59,
+      "NO_ANSWER": 5,
+      "UNCERTAIN": 28,
+      "UNRESOLVED": 8
+    }
+  },
+  "engineering_guard": {
+    "independent_semantic_validation": false,
+    "passed": true,
+    "replayed_rows": 56787,
+    "source_spans_valid": true,
+    "v2_resolved_payloads_preserved": true
+  },
+  "fresh_diagnostic": {
+    "blind_reference_freeze_commit": "fdc656331e121ab0f2e882b464f1777791aff336",
+    "comparison_replayed": true,
+    "diagnoses_written_after_unblinding": true,
+    "extractor_changed_after_holdout": false,
+    "frozen_references_changed": false,
+    "limits": [
+      "Strata are separate small diagnostic samples; do not pool or treat as cohort accuracy.",
+      "New NO_ANSWER recoveries and remaining unknowns were not separately sampled in this 40-case check.",
+      "Exact agreement is extraction agreement with Codex references, not MuSiQue correctness.",
+      "Preserving resolved v2 payloads also preserves v2 semantic errors.",
+      "Coverage gains include false extractions; do not label all 2075 new ANSWER rows valid recovered answers."
+    ],
+    "provenance": "Same Codex assistant: question/response-only review before candidate/arm/stratum unblinding; no gold or human adjudication",
+    "recommended_for_scientific_scoring": false,
+    "sample_replayed": true,
+    "scientific_answer_conclusion_allowed": false,
+    "semantic_validation_passed": false,
+    "status": "experimental_recovery_not_validated",
+    "strata": {
+      "new_answer": {
+        "clear_error": 5,
+        "exact_reference_match": 14,
+        "n": 20,
+        "overlong_answer_bearing": 1,
+        "unknown_reference_false_promotions": 4
+      },
+      "preserved_answer": {
+        "clear_error": 6,
+        "exact_reference_match": 13,
+        "n": 20,
+        "overlong_answer_bearing": 1,
+        "unknown_reference_false_promotions": 1
+      }
+    }
+  },
+  "result_manifest_sha256": "6a47b5e00f51ec6fc1d270d52a4acaba664174cc37d75bd75cc7ef83e7c9c9e0",
+  "root": "outputs/selective_disengagement_cycle10p_answer_extractor_v3_20261004",
+  "scientific_answer_conclusion_allowed": false,
+  "semantic_validation_passed": false,
+  "status": "experimental_recovery_not_validated",
+  "tests": {
+    "log": "logs/cycle_10p_answer_v3_regression_final_20261004.log",
+    "passed": 183
+  },
+  "version": "answer-extractor-v3"
+}
