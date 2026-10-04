@@ -8298,3 +8298,9 @@ Read all 40 complete anonymous question/response pairs after sample commit a8c97
 All 15 natural responses and final-prompt block-12 residuals saved without forced behavioral prefixes.
 
 Evidence: outputs/selective_disengagement_cycle10r_aime24_vnat/construction/generations.manifest.json; bytes=302; SHA256 cba710347a5d8f7c7a8157de30c70e09272a23467e46b37c2d5ffb12b742f0e7. Plan commit 5733b65479fa777cf4c302f4a60a9b5d5d8d4ec1; config SHA256 7785e4b0bd2477e9b3bb4cc729bc50dfbb632db3b6b86f04ba7db62ee1cef917. This is the declared 15-question exploratory pilot, not the earlier 20-per-class protocol.
+
+### EXECUTE — Track 10R judge (2026-10-04)
+
+All 15 full responses received a bounded behavior judgment or explicit exclusion.
+
+Evidence: outputs/selective_disengagement_cycle10r_aime24_vnat/construction/judge_manifest.json; bytes=215; SHA256 6ae4dd6e82d52dedba7d310d2db21d23e43c530af7d91ea37283fddb49dc27d6. Plan commit 5733b65479fa777cf4c302f4a60a9b5d5d8d4ec1; config SHA256 7785e4b0bd2477e9b3bb4cc729bc50dfbb632db3b6b86f04ba7db62ee1cef917. This is the declared 15-question exploratory pilot, not the earlier 20-per-class protocol.
