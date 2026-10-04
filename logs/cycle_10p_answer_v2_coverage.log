@@ -1,0 +1,28 @@
+extracted 10000
+extracted 20000
+extracted 30000
+extracted 40000
+extracted 50000
+Extractor v2: sentence coverage development and full-cohort extraction
+NOT an independently validated correctness estimate.
+
+Development sample: 100 old-unknown responses; gold/treatment-blind AI review.
+Matched newly resolved development cases: 93
+Development status/value agreement: 98/100
+Development predictions: {"ANSWER": 92, "NO_ANSWER": 1, "UNCERTAIN": 6, "UNRESOLVED": 1}
+These same cases were used for development and cannot measure generalization.
+
+arm,n,v1_answer_count,v2_answer_count,v1_answer_coverage,v2_answer_coverage,v1_answer_or_noanswer_coverage,v2_answer_or_noanswer_coverage
+ALL,56787,2645,44791,0.046578,0.788754,0.053199,0.810890
+baseline,18929,521,13774,0.027524,0.727667,0.044905,0.772149
+neg_vnat,18929,1317,16137,0.069576,0.852501,0.069681,0.854615
+neg_correctness,18929,807,14880,0.042633,0.786095,0.045010,0.805906
+
+The extractor sees only the question and response.
+Every returned value and answer unit is linked to original character offsets.
+No new treatment EM/F1 effects or human accuracy claims were computed.
+Uncertainty, unanswered cases and wrong committed answers remain distinct.
+Original v1 outputs and independent 100-response human packet are unchanged.
+Complete developer review: development/final/review.txt
+Remaining developer disagreements: development/final/cases.jsonl
+

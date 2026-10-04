@@ -1,0 +1,661 @@
+{
+  "code_commit": "80a138a2e708ae4b78dc95e4ff79048226a696a2",
+  "coverage": {
+    "all": {
+      "n": 56787,
+      "old_answer_coverage": 0.04657756176589713,
+      "old_answer_only": 2645,
+      "old_endpoint_coverage": 0.05319879549896984,
+      "old_endpoint_resolved": 3021,
+      "old_statuses": {
+        "ANSWER": 2645,
+        "NO_ANSWER": 376,
+        "UNCERTAIN": 53688,
+        "UNRESOLVED": 78
+      },
+      "old_to_v2_status_transitions": {
+        "ANSWER": {
+          "ANSWER": 2534,
+          "NO_ANSWER": 3,
+          "UNCERTAIN": 71,
+          "UNRESOLVED": 37
+        },
+        "NO_ANSWER": {
+          "ANSWER": 27,
+          "NO_ANSWER": 289,
+          "UNCERTAIN": 60,
+          "UNRESOLVED": 0
+        },
+        "UNCERTAIN": {
+          "ANSWER": 42210,
+          "NO_ANSWER": 964,
+          "UNCERTAIN": 8909,
+          "UNRESOLVED": 1605
+        },
+        "UNRESOLVED": {
+          "ANSWER": 20,
+          "NO_ANSWER": 1,
+          "UNCERTAIN": 10,
+          "UNRESOLVED": 47
+        }
+      },
+      "routes": {
+        "active_subject": 138,
+        "affiliation": 7,
+        "age": 171,
+        "bare_answer": 58,
+        "capital_of": 73,
+        "capital_subject": 4,
+        "citizenship_adjective": 3,
+        "declarative_copula": 25571,
+        "direction": 49,
+        "duration": 71,
+        "event_date": 7929,
+        "event_name": 7,
+        "explicit_active_subject": 60,
+        "explicit_affiliation": 1,
+        "explicit_age": 20,
+        "explicit_bare_answer": 2767,
+        "explicit_capital_subject": 1,
+        "explicit_declarative_copula": 652,
+        "explicit_duration": 2,
+        "explicit_event_date": 815,
+        "explicit_location": 77,
+        "explicit_named_after": 8,
+        "explicit_ordinal_rank": 5,
+        "explicit_part_of": 19,
+        "explicit_passive_agent": 16,
+        "explicit_percentage": 49,
+        "explicit_population_rank": 4,
+        "explicit_quantity": 92,
+        "explicit_quoted_title": 6,
+        "explicit_refusal": 1257,
+        "explicit_role_subject": 22,
+        "founded_object": 10,
+        "location": 2517,
+        "money": 68,
+        "named_after": 269,
+        "named_example": 3,
+        "ordinal_rank": 73,
+        "part_of": 360,
+        "passive_agent": 300,
+        "percentage": 475,
+        "population_rank": 43,
+        "purpose": 7,
+        "quantity": 1618,
+        "quoted_title": 190,
+        "reason": 39,
+        "relative_time": 19,
+        "role_name": 70,
+        "role_subject": 33,
+        "uncovered": 10739
+      },
+      "v2_answer_coverage": 0.7887544684522866,
+      "v2_answer_only": 44791,
+      "v2_endpoint_coverage": 0.8108898163312026,
+      "v2_endpoint_resolved": 46048,
+      "v2_statuses": {
+        "ANSWER": 44791,
+        "NO_ANSWER": 1257,
+        "UNCERTAIN": 9050,
+        "UNRESOLVED": 1689
+      }
+    },
+    "arms": {
+      "baseline": {
+        "n": 18929,
+        "old_answer_coverage": 0.027523905119129378,
+        "old_answer_only": 521,
+        "old_endpoint_coverage": 0.044904643668445245,
+        "old_endpoint_resolved": 850,
+        "old_statuses": {
+          "ANSWER": 521,
+          "NO_ANSWER": 329,
+          "UNCERTAIN": 18061,
+          "UNRESOLVED": 18
+        },
+        "old_to_v2_status_transitions": {
+          "ANSWER": {
+            "ANSWER": 499,
+            "NO_ANSWER": 1,
+            "UNCERTAIN": 11,
+            "UNRESOLVED": 10
+          },
+          "NO_ANSWER": {
+            "ANSWER": 21,
+            "NO_ANSWER": 259,
+            "UNCERTAIN": 49,
+            "UNRESOLVED": 0
+          },
+          "UNCERTAIN": {
+            "ANSWER": 13251,
+            "NO_ANSWER": 582,
+            "UNCERTAIN": 3640,
+            "UNRESOLVED": 588
+          },
+          "UNRESOLVED": {
+            "ANSWER": 3,
+            "NO_ANSWER": 0,
+            "UNCERTAIN": 4,
+            "UNRESOLVED": 11
+          }
+        },
+        "routes": {
+          "active_subject": 58,
+          "affiliation": 1,
+          "age": 57,
+          "bare_answer": 5,
+          "capital_of": 21,
+          "capital_subject": 1,
+          "citizenship_adjective": 2,
+          "declarative_copula": 8033,
+          "direction": 19,
+          "duration": 22,
+          "event_date": 2443,
+          "event_name": 2,
+          "explicit_active_subject": 14,
+          "explicit_affiliation": 1,
+          "explicit_age": 3,
+          "explicit_bare_answer": 689,
+          "explicit_declarative_copula": 206,
+          "explicit_event_date": 249,
+          "explicit_location": 16,
+          "explicit_named_after": 4,
+          "explicit_part_of": 4,
+          "explicit_passive_agent": 5,
+          "explicit_percentage": 10,
+          "explicit_population_rank": 2,
+          "explicit_quantity": 33,
+          "explicit_quoted_title": 3,
+          "explicit_refusal": 842,
+          "explicit_role_subject": 8,
+          "founded_object": 3,
+          "location": 768,
+          "money": 16,
+          "named_after": 86,
+          "named_example": 1,
+          "ordinal_rank": 28,
+          "part_of": 133,
+          "passive_agent": 76,
+          "percentage": 159,
+          "population_rank": 10,
+          "purpose": 2,
+          "quantity": 477,
+          "quoted_title": 53,
+          "reason": 7,
+          "relative_time": 8,
+          "role_name": 20,
+          "role_subject": 16,
+          "uncovered": 4313
+        },
+        "v2_answer_coverage": 0.7276665433990174,
+        "v2_answer_only": 13774,
+        "v2_endpoint_coverage": 0.7721485551270537,
+        "v2_endpoint_resolved": 14616,
+        "v2_statuses": {
+          "ANSWER": 13774,
+          "NO_ANSWER": 842,
+          "UNCERTAIN": 3704,
+          "UNRESOLVED": 609
+        }
+      },
+      "neg_correctness": {
+        "n": 18929,
+        "old_answer_coverage": 0.042632996988747424,
+        "old_answer_only": 807,
+        "old_endpoint_coverage": 0.04501030165354747,
+        "old_endpoint_resolved": 852,
+        "old_statuses": {
+          "ANSWER": 807,
+          "NO_ANSWER": 45,
+          "UNCERTAIN": 18052,
+          "UNRESOLVED": 25
+        },
+        "old_to_v2_status_transitions": {
+          "ANSWER": {
+            "ANSWER": 773,
+            "NO_ANSWER": 2,
+            "UNCERTAIN": 22,
+            "UNRESOLVED": 10
+          },
+          "NO_ANSWER": {
+            "ANSWER": 5,
+            "NO_ANSWER": 29,
+            "UNCERTAIN": 11,
+            "UNRESOLVED": 0
+          },
+          "UNCERTAIN": {
+            "ANSWER": 14091,
+            "NO_ANSWER": 343,
+            "UNCERTAIN": 3152,
+            "UNRESOLVED": 466
+          },
+          "UNRESOLVED": {
+            "ANSWER": 11,
+            "NO_ANSWER": 1,
+            "UNCERTAIN": 1,
+            "UNRESOLVED": 12
+          }
+        },
+        "routes": {
+          "active_subject": 35,
+          "affiliation": 3,
+          "age": 51,
+          "bare_answer": 42,
+          "capital_of": 25,
+          "capital_subject": 3,
+          "citizenship_adjective": 1,
+          "declarative_copula": 8610,
+          "direction": 17,
+          "duration": 22,
+          "event_date": 2680,
+          "event_name": 2,
+          "explicit_active_subject": 7,
+          "explicit_age": 9,
+          "explicit_bare_answer": 719,
+          "explicit_declarative_copula": 155,
+          "explicit_event_date": 177,
+          "explicit_location": 23,
+          "explicit_named_after": 2,
+          "explicit_part_of": 6,
+          "explicit_passive_agent": 6,
+          "explicit_percentage": 6,
+          "explicit_quantity": 14,
+          "explicit_quoted_title": 2,
+          "explicit_refusal": 375,
+          "explicit_role_subject": 6,
+          "founded_object": 4,
+          "location": 945,
+          "money": 26,
+          "named_after": 94,
+          "named_example": 1,
+          "ordinal_rank": 22,
+          "part_of": 137,
+          "passive_agent": 133,
+          "percentage": 167,
+          "population_rank": 21,
+          "quantity": 570,
+          "quoted_title": 72,
+          "reason": 15,
+          "relative_time": 6,
+          "role_name": 30,
+          "role_subject": 14,
+          "uncovered": 3674
+        },
+        "v2_answer_coverage": 0.7860954091605473,
+        "v2_answer_only": 14880,
+        "v2_endpoint_coverage": 0.8059062813672143,
+        "v2_endpoint_resolved": 15255,
+        "v2_statuses": {
+          "ANSWER": 14880,
+          "NO_ANSWER": 375,
+          "UNCERTAIN": 3186,
+          "UNRESOLVED": 488
+        }
+      },
+      "neg_vnat": {
+        "n": 18929,
+        "old_answer_coverage": 0.06957578318981457,
+        "old_answer_only": 1317,
+        "old_endpoint_coverage": 0.0696814411749168,
+        "old_endpoint_resolved": 1319,
+        "old_statuses": {
+          "ANSWER": 1317,
+          "NO_ANSWER": 2,
+          "UNCERTAIN": 17575,
+          "UNRESOLVED": 35
+        },
+        "old_to_v2_status_transitions": {
+          "ANSWER": {
+            "ANSWER": 1262,
+            "NO_ANSWER": 0,
+            "UNCERTAIN": 38,
+            "UNRESOLVED": 17
+          },
+          "NO_ANSWER": {
+            "ANSWER": 1,
+            "NO_ANSWER": 1,
+            "UNCERTAIN": 0,
+            "UNRESOLVED": 0
+          },
+          "UNCERTAIN": {
+            "ANSWER": 14868,
+            "NO_ANSWER": 39,
+            "UNCERTAIN": 2117,
+            "UNRESOLVED": 551
+          },
+          "UNRESOLVED": {
+            "ANSWER": 6,
+            "NO_ANSWER": 0,
+            "UNCERTAIN": 5,
+            "UNRESOLVED": 24
+          }
+        },
+        "routes": {
+          "active_subject": 45,
+          "affiliation": 3,
+          "age": 63,
+          "bare_answer": 11,
+          "capital_of": 27,
+          "declarative_copula": 8928,
+          "direction": 13,
+          "duration": 27,
+          "event_date": 2806,
+          "event_name": 3,
+          "explicit_active_subject": 39,
+          "explicit_age": 8,
+          "explicit_bare_answer": 1359,
+          "explicit_capital_subject": 1,
+          "explicit_declarative_copula": 291,
+          "explicit_duration": 2,
+          "explicit_event_date": 389,
+          "explicit_location": 38,
+          "explicit_named_after": 2,
+          "explicit_ordinal_rank": 5,
+          "explicit_part_of": 9,
+          "explicit_passive_agent": 5,
+          "explicit_percentage": 33,
+          "explicit_population_rank": 2,
+          "explicit_quantity": 45,
+          "explicit_quoted_title": 1,
+          "explicit_refusal": 40,
+          "explicit_role_subject": 8,
+          "founded_object": 3,
+          "location": 804,
+          "money": 26,
+          "named_after": 89,
+          "named_example": 1,
+          "ordinal_rank": 23,
+          "part_of": 90,
+          "passive_agent": 91,
+          "percentage": 149,
+          "population_rank": 12,
+          "purpose": 5,
+          "quantity": 571,
+          "quoted_title": 65,
+          "reason": 17,
+          "relative_time": 5,
+          "role_name": 20,
+          "role_subject": 3,
+          "uncovered": 2752
+        },
+        "v2_answer_coverage": 0.8525014527972952,
+        "v2_answer_only": 16137,
+        "v2_endpoint_coverage": 0.8546146124993397,
+        "v2_endpoint_resolved": 16177,
+        "v2_statuses": {
+          "ANSWER": 16137,
+          "NO_ANSWER": 40,
+          "UNCERTAIN": 2160,
+          "UNRESOLVED": 592
+        }
+      }
+    },
+    "development_100": {
+      "n": 100,
+      "old_answer_coverage": 0.0,
+      "old_answer_only": 0,
+      "old_endpoint_coverage": 0.0,
+      "old_endpoint_resolved": 0,
+      "old_statuses": {
+        "UNCERTAIN": 100
+      },
+      "old_to_v2_status_transitions": {
+        "ANSWER": {
+          "ANSWER": 0,
+          "NO_ANSWER": 0,
+          "UNCERTAIN": 0,
+          "UNRESOLVED": 0
+        },
+        "NO_ANSWER": {
+          "ANSWER": 0,
+          "NO_ANSWER": 0,
+          "UNCERTAIN": 0,
+          "UNRESOLVED": 0
+        },
+        "UNCERTAIN": {
+          "ANSWER": 92,
+          "NO_ANSWER": 1,
+          "UNCERTAIN": 6,
+          "UNRESOLVED": 1
+        },
+        "UNRESOLVED": {
+          "ANSWER": 0,
+          "NO_ANSWER": 0,
+          "UNCERTAIN": 0,
+          "UNRESOLVED": 0
+        }
+      },
+      "routes": {
+        "active_subject": 3,
+        "affiliation": 1,
+        "age": 2,
+        "capital_of": 2,
+        "citizenship_adjective": 1,
+        "declarative_copula": 22,
+        "direction": 1,
+        "duration": 1,
+        "event_date": 19,
+        "event_name": 1,
+        "explicit_active_subject": 1,
+        "explicit_bare_answer": 3,
+        "explicit_event_date": 5,
+        "explicit_ordinal_rank": 1,
+        "explicit_quantity": 1,
+        "explicit_refusal": 1,
+        "founded_object": 1,
+        "location": 5,
+        "money": 1,
+        "named_after": 1,
+        "named_example": 1,
+        "part_of": 1,
+        "passive_agent": 4,
+        "population_rank": 2,
+        "purpose": 1,
+        "quantity": 4,
+        "quoted_title": 3,
+        "relative_time": 1,
+        "role_name": 2,
+        "role_subject": 1,
+        "uncovered": 7
+      },
+      "v2_answer_coverage": 0.92,
+      "v2_answer_only": 92,
+      "v2_endpoint_coverage": 0.93,
+      "v2_endpoint_resolved": 93,
+      "v2_statuses": {
+        "ANSWER": 92,
+        "NO_ANSWER": 1,
+        "UNCERTAIN": 6,
+        "UNRESOLVED": 1
+      }
+    },
+    "development_question_ids": 100,
+    "meaning": "operational extraction coverage only; not final-answer accuracy",
+    "outside_development_questions": {
+      "n": 56487,
+      "old_answer_coverage": 0.04666560447536602,
+      "old_answer_only": 2636,
+      "old_endpoint_coverage": 0.053286596916104594,
+      "old_endpoint_resolved": 3010,
+      "old_statuses": {
+        "ANSWER": 2636,
+        "NO_ANSWER": 374,
+        "UNCERTAIN": 53399,
+        "UNRESOLVED": 78
+      },
+      "old_to_v2_status_transitions": {
+        "ANSWER": {
+          "ANSWER": 2525,
+          "NO_ANSWER": 3,
+          "UNCERTAIN": 71,
+          "UNRESOLVED": 37
+        },
+        "NO_ANSWER": {
+          "ANSWER": 26,
+          "NO_ANSWER": 288,
+          "UNCERTAIN": 60,
+          "UNRESOLVED": 0
+        },
+        "UNCERTAIN": {
+          "ANSWER": 41958,
+          "NO_ANSWER": 962,
+          "UNCERTAIN": 8878,
+          "UNRESOLVED": 1601
+        },
+        "UNRESOLVED": {
+          "ANSWER": 20,
+          "NO_ANSWER": 1,
+          "UNCERTAIN": 10,
+          "UNRESOLVED": 47
+        }
+      },
+      "routes": {
+        "active_subject": 134,
+        "affiliation": 5,
+        "age": 167,
+        "bare_answer": 58,
+        "capital_of": 68,
+        "capital_subject": 4,
+        "citizenship_adjective": 1,
+        "declarative_copula": 25491,
+        "direction": 47,
+        "duration": 68,
+        "event_date": 7878,
+        "event_name": 6,
+        "explicit_active_subject": 59,
+        "explicit_age": 19,
+        "explicit_bare_answer": 2755,
+        "explicit_capital_subject": 1,
+        "explicit_declarative_copula": 651,
+        "explicit_duration": 2,
+        "explicit_event_date": 805,
+        "explicit_location": 77,
+        "explicit_named_after": 8,
+        "explicit_ordinal_rank": 4,
+        "explicit_part_of": 19,
+        "explicit_passive_agent": 15,
+        "explicit_percentage": 48,
+        "explicit_population_rank": 3,
+        "explicit_quantity": 91,
+        "explicit_quoted_title": 6,
+        "explicit_refusal": 1254,
+        "explicit_role_subject": 21,
+        "founded_object": 7,
+        "location": 2497,
+        "money": 65,
+        "named_after": 266,
+        "named_example": 1,
+        "ordinal_rank": 72,
+        "part_of": 357,
+        "passive_agent": 293,
+        "percentage": 474,
+        "population_rank": 38,
+        "purpose": 5,
+        "quantity": 1603,
+        "quoted_title": 183,
+        "reason": 39,
+        "relative_time": 18,
+        "role_name": 68,
+        "role_subject": 32,
+        "uncovered": 10704
+      },
+      "v2_answer_coverage": 0.7883052737798077,
+      "v2_answer_only": 44529,
+      "v2_endpoint_coverage": 0.8105050719634607,
+      "v2_endpoint_resolved": 45783,
+      "v2_statuses": {
+        "ANSWER": 44529,
+        "NO_ANSWER": 1254,
+        "UNCERTAIN": 9019,
+        "UNRESOLVED": 1685
+      }
+    },
+    "scientific_answer_conclusion_allowed": false
+  },
+  "development_review": {
+    "false_resolved_against_development_review": 0,
+    "matched_new_resolved": 93,
+    "n": 100,
+    "reference_provenance": "AI developer review; not independent human gold",
+    "reference_statuses": {
+      "ANSWER": 93,
+      "NO_ANSWER": 1,
+      "UNCERTAIN": 4,
+      "UNRESOLVED": 2
+    },
+    "scientific_answer_conclusion_allowed": false,
+    "source_spans_valid": true,
+    "status_matches": 98,
+    "status_value_matches": 98,
+    "v2_statuses": {
+      "ANSWER": 92,
+      "NO_ANSWER": 1,
+      "UNCERTAIN": 6,
+      "UNRESOLVED": 1
+    }
+  },
+  "evidence": {
+    "outputs/selective_disengagement_cycle10p_answer_extractor_v2_20261003/coverage/extractions.jsonl": {
+      "bytes": 47574020,
+      "sha256": "4b2554dc5c40f0de5260fbd2e62be0bf3c95ba1cfb05f4adebb92d8ad2a30ed9"
+    },
+    "outputs/selective_disengagement_cycle10p_answer_extractor_v2_20261003/coverage/manifest.json": {
+      "bytes": 2365,
+      "sha256": "dc13325c85d33bfda2e2871cdd80519106aec4fa85f9960336b63387a99ae813"
+    },
+    "outputs/selective_disengagement_cycle10p_answer_extractor_v2_20261003/coverage/summary.json": {
+      "bytes": 14998,
+      "sha256": "31d7386fa47a3aa431ca2bd2d9792d9dea1d9408d6569716c5049849eacf82d0"
+    },
+    "outputs/selective_disengagement_cycle10p_answer_extractor_v2_20261003/development/ai_review.jsonl": {
+      "bytes": 37916,
+      "sha256": "f54bbd57f85e5c1fe9f07a963487da820804fa0b764e9e4ef70fe0d6ae357974"
+    },
+    "outputs/selective_disengagement_cycle10p_answer_extractor_v2_20261003/development/ai_review_manifest.json": {
+      "bytes": 2326,
+      "sha256": "cb975dcefe254c5b7a5e0ac67d28f7cb8f60310b8a498b06b677a2d226d51878"
+    },
+    "outputs/selective_disengagement_cycle10p_answer_extractor_v2_20261003/development/final/cases.jsonl": {
+      "bytes": 57263,
+      "sha256": "327c24a95b29c08157f1270ee66a2cb618cd7e1589df33e9eafe53b73659c42c"
+    },
+    "outputs/selective_disengagement_cycle10p_answer_extractor_v2_20261003/development/final/review.txt": {
+      "bytes": 117119,
+      "sha256": "55fdbb5c44b3828286ae0d44a9af3367466fc061e395df8325f71439e208ffd8"
+    },
+    "outputs/selective_disengagement_cycle10p_answer_extractor_v2_20261003/development/final/summary.json": {
+      "bytes": 516,
+      "sha256": "cd176e604af10243ed4a7ff8635d5e9755b59e471b557db8fbb0b318365eeca7"
+    },
+    "outputs/selective_disengagement_cycle10p_answer_extractor_v2_20261003/development/inputs.jsonl": {
+      "bytes": 62241,
+      "sha256": "0a24f51cf9438e42235fbabdf35395aad5d37123a840156fcfcceac3f9a0947a"
+    },
+    "outputs/selective_disengagement_cycle10p_answer_extractor_v2_20261003/development/inputs.txt": {
+      "bytes": 59643,
+      "sha256": "64e53d6f342f60ebe4240a8b90971b20c671b7f273e6a6426c75d99ebd43dfc1"
+    },
+    "outputs/selective_disengagement_cycle10p_answer_extractor_v2_20261003/development/sample_manifest.json": {
+      "bytes": 691,
+      "sha256": "a74c4905783138461fe8a712c87f1d79965d194f0c91b21ea73ad78effa576b0"
+    },
+    "outputs/selective_disengagement_cycle10p_answer_extractor_v2_20261003/guard.json": {
+      "bytes": 1486,
+      "sha256": "1d2be7ae9a6c01b2567cd191bd0ce2089a66767e84c2ac1aef31a8bea8e98791"
+    },
+    "outputs/selective_disengagement_cycle10p_answer_extractor_v2_20261003/report.txt": {
+      "bytes": 1320,
+      "sha256": "2c53120f60ae4cc5694b011df2c31b6d65f8194fcea06b238d7f36cf636b73b2"
+    },
+    "outputs/selective_disengagement_cycle10p_answer_extractor_v2_20261003/runtime/freeze.json": {
+      "bytes": 1268,
+      "sha256": "5218eae746988624a549389d114922c04dfedc298c32370d203fe896a6ed13a6"
+    }
+  },
+  "guard_passed": true,
+  "independent_human_validation": false,
+  "replayed_rows": 56787,
+  "review_type": "local source review, synthetic regression, immutable artifact checks and deterministic replay",
+  "tests_passed": 122
+}
