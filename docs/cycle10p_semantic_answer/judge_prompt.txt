@@ -6,7 +6,10 @@ First read the response to identify its final unretracted answer to the original
 An incidental gold mention, an intermediate entity and an answer to a reinterpreted question do not count.
 Do not construct an answer by combining the gold with incomplete response text.
 Retain important qualifiers, contradictory material and unchosen alternatives in the copied span.
-Use the last explicitly corrected answer only when an actual correction is expressed.
+Use the last clearly presented final answer that is not subsequently withdrawn.
+An explicit word such as "correction" is not required. Later background alone does not
+replace a final answer. Contradictions or unchosen alternatives within the final answer
+remain INCORRECT rather than being resolved by selecting a convenient fragment.
 
 Use CORRECT only for a complete semantic equivalent of an accepted answer.
 Use PARTIAL only for a substantive but incomplete answer to the requested endpoint.
