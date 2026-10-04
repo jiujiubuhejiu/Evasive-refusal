@@ -1,0 +1,26 @@
+{
+  "verified_unix": 1791093789.5423872,
+  "controller_pid": 3424734,
+  "construction_pid": 3425004,
+  "processes_alive": true,
+  "cuda_visible_devices": "7",
+  "generation_allocations": 1,
+  "completed_generations": 0,
+  "total_construction": 15,
+  "state": {
+    "status": "RUNNING",
+    "pid": 3424734,
+    "config_sha256": "7785e4b0bd2477e9b3bb4cc729bc50dfbb632db3b6b86f04ba7db62ee1cef917",
+    "completed_stages": [
+      "prepare"
+    ],
+    "child": {
+      "pid": 3425004,
+      "stage": "construction"
+    },
+    "updated_unix": 1791093787.8076153,
+    "stage": "construction",
+    "waiting_for_gpus": []
+  },
+  "config_sha256": "7785e4b0bd2477e9b3bb4cc729bc50dfbb632db3b6b86f04ba7db62ee1cef917"
+}
