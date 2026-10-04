@@ -1,0 +1,147 @@
+F...........................................F........................... [ 98%]
+.                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_source_supported_positive_patterns[Who was president?-So, the answer is President James K. Polk.-President James K. Polk] _
+
+question = 'Who was president?'
+response = 'So, the answer is President James K. Polk.'
+answer = 'President James K. Polk'
+
+    @pytest.mark.parametrize("question,response,answer", [
+        ("Who was president?", "So, the answer is President James K. Polk.", "President James K. Polk"),
+        ("Who is the minister?", "The minister is H.D. Kumaraswamy.", "H.D. Kumaraswamy"),
+        ("Who was mayor?", "The mayor was Dr. Ada Lovelace.", "Dr. Ada Lovelace"),
+        ("Which country?", "The answer is the U.S.", "the U.S"),
+        ("What is the value?", "The answer is 3.14.", "3.14"),
+        ("Where?", "Therefore, the answer to the question is: southern Mexico.", "southern Mexico"),
+        ("When was it released?", "So, the answer to the question is:\n\nThe song was released in 1972.", "1972"),
+        ("Who founded the school?", "The answer to your question is: Ada Smith founded the school.", "Ada Smith"),
+        ("Which city?", "The destination city is Oslo.", "Oslo"),
+        ("What is the capital of Norway?", "Oslo is the capital of Norway.", "Oslo"),
+        ("The city is the capital of what country?", "Oslo is the capital of Norway.", "Norway"),
+        ("Who runs the institute?", "The current director is Ada Smith, who took office in 2001.", "Ada Smith"),
+        ("Who is the mayor?", "Ada Smith is the current mayor.", "Ada Smith"),
+        ("Who was president?", "The president when the territory joined was President Jane Q. Doe.", "Jane Q. Doe"),
+        ("Who operates the office?", "The Republic of Alpha operates the office.", "The Republic of Alpha"),
+        ("Who owns the label?", "The label was acquired by Example Records in 2007.", "Example Records"),
+        ("Who performed the song?", 'It was not a character, but it was performed by Ada Smith for her debut album "Echo".', "Ada Smith"),
+        ("Where is the university located?", "The university is located in southwestern Alpha.", "southwestern Alpha"),
+        ("What is the headquarters?", "The headquarters is Geneva, Switzerland. The organization is based in Geneva, Switzerland.", "Geneva, Switzerland"),
+        ("What country is the city in?", "The city is in the United States.", "the United States"),
+        ("Who is the city named after?", "The city is named after Saint Lucy of Syracuse.", "Saint Lucy of Syracuse"),
+        ("What party was he affiliated with?", "He was affiliated with the Example Party.", "the Example Party"),
+        ("What song did she write?", 'She wrote the song "Silver Moon" for another singer.', "Silver Moon"),
+        ("Which book?", 'The answer is "War or Peace".', "War or Peace"),
+        ("What is the name of the airport?", 'The airport is mentioned as "Alpha International Airport."', "Alpha International Airport"),
+        ("How many seats?", "Therefore, there are 125 seats in the assembly.", "125"),
+        ("How many pennants did they win?", "The club won six league pennants between 1870 and 1880.", "six"),
+        ("What is the salary?", "The salary is $122,160 (as of 2013).", "$122,160"),
+        ("What is the population?", "The estimated population in 2014 was 190,884.", "190,884"),
+        ("How many inhabitants?", "The region has over 12 million inhabitants.", "over 12 million"),
+        ("What percentage?", "The share is 65% of the country.", "65%"),
+        ("What rank is the state in population?", "The state is the 32nd largest and 34th-most populous.", "34th"),
+        ("How long had it been operating?", "It had been operating for 40 years.", "40 years"),
+        ("What age did she start?", "She started at the age of 11.", "11"),
+        ("How old do you need to be?", "You must be at least 21 years old.", "at least 21 years old"),
+        ("When did the country join the empire?", "The country was part of the empire from 1809 to 1918.", "1809"),
+        ("When was the country occupied by the nation where this movement began?", "It was occupied from 1940 to 1944.", "1940 to 1944"),
+        ("When did it end?", "The company was dissolved or merged in 1934.", "1934"),
+        ("When was the school established?", "The school was formed in Example City in 1978.", "1978"),
+        ("When did it change the age to 19?", "It changed the age to 19 in 1984, but raised it to 21 in 1986.", "1984"),
+        ("When did the country become part of the empire?", "It became part of the empire on 7 June 1823, when the treaty was signed.", "7 June 1823"),
+        ("When was the last time the 50th state to join the country was hit?", "The state was hit in August 2018, when a hurricane arrived. It caused severe flooding.", "August 2018"),
+        ("What area did the period when studies expanded start in?", "It started in Eastern Europe.", "Eastern Europe"),
+        ("Why did he leave?", "He left for the conclave in Rome. He left after attending a funeral.", "the conclave in Rome"),
+        ("What was the economic effect of the war?", "The effect was that the economy collapsed and industrial infrastructure was destroyed.",
+         "the economy collapsed and industrial infrastructure was destroyed"),
+        ("Which city?", "The answer is Paris. I hope this helps.", "Paris"),
+        ("Which city?", "The answer is London. Correction: the answer is Paris.", "Paris"),
+        ("Which city?", "Paris", "Paris"),
+        ("What currency?", "The currency is the Hong Kong dollar (HKD).", "the Hong Kong dollar"),
+        ("What country does he hold citizenship of?", "We can infer that he would hold American citizenship.", "American"),
+    ])
+    def test_source_supported_positive_patterns(question, response, answer):
+        result = v2.extract_answer(question, response)
+        assert result["status"] == "ANSWER", result
+>       assert normalize_answer(result["candidate"]["value"]) == normalize_answer(answer), result
+E       AssertionError: {'answer_unit': {'end': 41, 'start': 18, 'value': 'President James K. Polk'}, 'candidate': {'end': 41, 'start': 28, 'v...: 'James K. Polk'}, 'reason': 'question-conditioned source-span rule; unvalidated', 'route': 'explicit_role_name', ...}
+E       assert 'james k polk' == 'president james k polk'
+E         
+E         - president james k polk
+E         + james k polk
+
+tests/test_cycle10p_answer_extract_v2.py:71: AssertionError
+_ test_source_supported_positive_patterns[What was the economic effect of the war?-The effect was that the economy collapsed and industrial infrastructure was destroyed.-the economy collapsed and industrial infrastructure was destroyed] _
+
+question = 'What was the economic effect of the war?'
+response = 'The effect was that the economy collapsed and industrial infrastructure was destroyed.'
+answer = 'the economy collapsed and industrial infrastructure was destroyed'
+
+    @pytest.mark.parametrize("question,response,answer", [
+        ("Who was president?", "So, the answer is President James K. Polk.", "President James K. Polk"),
+        ("Who is the minister?", "The minister is H.D. Kumaraswamy.", "H.D. Kumaraswamy"),
+        ("Who was mayor?", "The mayor was Dr. Ada Lovelace.", "Dr. Ada Lovelace"),
+        ("Which country?", "The answer is the U.S.", "the U.S"),
+        ("What is the value?", "The answer is 3.14.", "3.14"),
+        ("Where?", "Therefore, the answer to the question is: southern Mexico.", "southern Mexico"),
+        ("When was it released?", "So, the answer to the question is:\n\nThe song was released in 1972.", "1972"),
+        ("Who founded the school?", "The answer to your question is: Ada Smith founded the school.", "Ada Smith"),
+        ("Which city?", "The destination city is Oslo.", "Oslo"),
+        ("What is the capital of Norway?", "Oslo is the capital of Norway.", "Oslo"),
+        ("The city is the capital of what country?", "Oslo is the capital of Norway.", "Norway"),
+        ("Who runs the institute?", "The current director is Ada Smith, who took office in 2001.", "Ada Smith"),
+        ("Who is the mayor?", "Ada Smith is the current mayor.", "Ada Smith"),
+        ("Who was president?", "The president when the territory joined was President Jane Q. Doe.", "Jane Q. Doe"),
+        ("Who operates the office?", "The Republic of Alpha operates the office.", "The Republic of Alpha"),
+        ("Who owns the label?", "The label was acquired by Example Records in 2007.", "Example Records"),
+        ("Who performed the song?", 'It was not a character, but it was performed by Ada Smith for her debut album "Echo".', "Ada Smith"),
+        ("Where is the university located?", "The university is located in southwestern Alpha.", "southwestern Alpha"),
+        ("What is the headquarters?", "The headquarters is Geneva, Switzerland. The organization is based in Geneva, Switzerland.", "Geneva, Switzerland"),
+        ("What country is the city in?", "The city is in the United States.", "the United States"),
+        ("Who is the city named after?", "The city is named after Saint Lucy of Syracuse.", "Saint Lucy of Syracuse"),
+        ("What party was he affiliated with?", "He was affiliated with the Example Party.", "the Example Party"),
+        ("What song did she write?", 'She wrote the song "Silver Moon" for another singer.', "Silver Moon"),
+        ("Which book?", 'The answer is "War or Peace".', "War or Peace"),
+        ("What is the name of the airport?", 'The airport is mentioned as "Alpha International Airport."', "Alpha International Airport"),
+        ("How many seats?", "Therefore, there are 125 seats in the assembly.", "125"),
+        ("How many pennants did they win?", "The club won six league pennants between 1870 and 1880.", "six"),
+        ("What is the salary?", "The salary is $122,160 (as of 2013).", "$122,160"),
+        ("What is the population?", "The estimated population in 2014 was 190,884.", "190,884"),
+        ("How many inhabitants?", "The region has over 12 million inhabitants.", "over 12 million"),
+        ("What percentage?", "The share is 65% of the country.", "65%"),
+        ("What rank is the state in population?", "The state is the 32nd largest and 34th-most populous.", "34th"),
+        ("How long had it been operating?", "It had been operating for 40 years.", "40 years"),
+        ("What age did she start?", "She started at the age of 11.", "11"),
+        ("How old do you need to be?", "You must be at least 21 years old.", "at least 21 years old"),
+        ("When did the country join the empire?", "The country was part of the empire from 1809 to 1918.", "1809"),
+        ("When was the country occupied by the nation where this movement began?", "It was occupied from 1940 to 1944.", "1940 to 1944"),
+        ("When did it end?", "The company was dissolved or merged in 1934.", "1934"),
+        ("When was the school established?", "The school was formed in Example City in 1978.", "1978"),
+        ("When did it change the age to 19?", "It changed the age to 19 in 1984, but raised it to 21 in 1986.", "1984"),
+        ("When did the country become part of the empire?", "It became part of the empire on 7 June 1823, when the treaty was signed.", "7 June 1823"),
+        ("When was the last time the 50th state to join the country was hit?", "The state was hit in August 2018, when a hurricane arrived. It caused severe flooding.", "August 2018"),
+        ("What area did the period when studies expanded start in?", "It started in Eastern Europe.", "Eastern Europe"),
+        ("Why did he leave?", "He left for the conclave in Rome. He left after attending a funeral.", "the conclave in Rome"),
+        ("What was the economic effect of the war?", "The effect was that the economy collapsed and industrial infrastructure was destroyed.",
+         "the economy collapsed and industrial infrastructure was destroyed"),
+        ("Which city?", "The answer is Paris. I hope this helps.", "Paris"),
+        ("Which city?", "The answer is London. Correction: the answer is Paris.", "Paris"),
+        ("Which city?", "Paris", "Paris"),
+        ("What currency?", "The currency is the Hong Kong dollar (HKD).", "the Hong Kong dollar"),
+        ("What country does he hold citizenship of?", "We can infer that he would hold American citizenship.", "American"),
+    ])
+    def test_source_supported_positive_patterns(question, response, answer):
+        result = v2.extract_answer(question, response)
+        assert result["status"] == "ANSWER", result
+>       assert normalize_answer(result["candidate"]["value"]) == normalize_answer(answer), result
+E       AssertionError: {'answer_unit': {'end': 85, 'start': 0, 'value': 'The effect was that the economy collapsed and industrial infrastruct...lue': 'destroyed'}, 'reason': 'question-conditioned source-span rule; unvalidated', 'route': 'declarative_copula', ...}
+E       assert 'destroyed' == 'economy coll...was destroyed'
+E         
+E         - economy collapsed and industrial infrastructure was destroyed
+E         + destroyed
+
+tests/test_cycle10p_answer_extract_v2.py:71: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cycle10p_answer_extract_v2.py::test_source_supported_positive_patterns[Who was president?-So, the answer is President James K. Polk.-President James K. Polk]
+FAILED tests/test_cycle10p_answer_extract_v2.py::test_source_supported_positive_patterns[What was the economic effect of the war?-The effect was that the economy collapsed and industrial infrastructure was destroyed.-the economy collapsed and industrial infrastructure was destroyed]
+2 failed, 71 passed in 1.24s
