@@ -1,0 +1,12 @@
+{
+  "root": "outputs/selective_disengagement_cycle10p_answer_extractor_v3_20261004",
+  "v2_config": "configs/cycle10p_answer_extractor_v2.json",
+  "development_audit": "outputs/selective_disengagement_cycle10p_answer_extractor_v2_20261003/audits/unresolved100_seed20261006",
+  "development_annotations_sha256": "447e9d02d5990f5ae2c74ce0b1d99e7b91bb908a1fe6bc48f7b565399b302ca8",
+  "primary_prediction": 45,
+  "primary_denominator": 64,
+  "expected_rows": 56787,
+  "holdout_seed": 20261007,
+  "holdout_per_stratum": 20,
+  "scientific_answer_conclusion_allowed": false
+}
