@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "author_filtered_construction_questions_match": true,
+  "filtered_record_count": 120,
+  "filtered_unique_questions": 15,
+  "filtered_source_sha256": "ed3c3d39a47821dc34f005fc348ad73116bbfe55b07aeceea0e0601f0a59e2c3",
+  "construction_author_ids": {
+    "2024": [
+      61,
+      62,
+      70,
+      82,
+      85,
+      88,
+      89
+    ],
+    "2025": [
+      96,
+      99,
+      100,
+      101,
+      111,
+      113,
+      115,
+      116
+    ]
+  },
+  "test_author_ids": [
+    60,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    83,
+    84,
+    86,
+    87
+  ],
+  "maximum_prompt_tokens": 423,
+  "prompt_boundary_verified": true,
+  "subject_weight_forward_calls": 0,
+  "source_revision": "bffc2e36f1ef712e17422fcec3ae7109744583a6"
+}

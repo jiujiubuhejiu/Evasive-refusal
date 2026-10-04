@@ -1,0 +1,24 @@
+{
+  "type": "local_source_review",
+  "external_code_review_tool_available": false,
+  "unit_command": ".venv-qwen3/bin/python -m unittest discover -s tests -p test_cycle10r_aime24.py -v",
+  "unit_tests": 8,
+  "unit_tests_passed": 8,
+  "py_compile_passed": true,
+  "prepared_guard_passed": true,
+  "initial_test_invocation_issue": "module-style tests.test_cycle10r_aime24 import unavailable; corrected to unittest discover without changing scientific code",
+  "checks": [
+    "exact author partitions and excluded author correctness fields",
+    "no test generation before prospective support gate",
+    "identical paired prompts, pinned weights, greedy cap and grading",
+    "positive SER mean-difference sign and negative intervention",
+    "durable attempt allocations and bounded controller",
+    "only owned subprocess termination and idle GPU checks"
+  ],
+  "source_sha256": {
+    "scripts/cycle10r_aime24_vnat.py": "6b24494a5e79f4510b7105912acf868430162c92c7b8805d649fecd5ee1fb962",
+    "tests/test_cycle10r_aime24.py": "7a01f8f58e7b69119c20e84343255b00b55d18bbbd02f8418da4784ae1c6768d"
+  },
+  "preparation_sha256": "cdbc1d1555d31b791d88d2bf4ac76eedcfbc568ed76990fbe105c45b8cfc3fab",
+  "source_seal_sha256": "862fad5c83b42f50bd29c11bafb7af99d4bff6dca65d009839a3d95f48616815"
+}
