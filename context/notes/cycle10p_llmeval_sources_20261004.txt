@@ -1,0 +1,25 @@
+Primary sources checked for semantic-answer evaluation preparation, 2026-10-04
+
+Joren et al., Sufficient Context, ICLR 2025, arXiv:2411.06037v3.
+https://arxiv.org/pdf/2411.06037v3
+Section 4.2 uses answer matching followed by zero-shot LLM evaluation of remaining cases.
+Appendix C.3, PDF page 23, presents four decisions: perfect, acceptable, incorrect, missing.
+The prompt requests an explanation before the decision. Its partial class mapping is not fully
+specified in the inspected discussion; the local study must declare its own mapping.
+Appendix C.4, PDF page 24, extracts the text after a designated answer marker.
+Appendix B.3 distinguishes lexical matching failures from semantic answer assessment.
+The 93% accuracy in Table 1 evaluates context sufficiency, not local answer-correctness labels.
+Official companion repository: https://github.com/hljoren/sufficientcontext
+
+Cited antecedent: Satyapriya Krishna et al., Fact, Fetch, and Reason: A Unified Evaluation
+of Retrieval-Augmented Generation. https://arxiv.org/abs/2409.12941
+The paper is cited as 2024 by Joren; the revised publication is listed as NAACL 2025.
+The abstract introduces FRAMES. No reliability number from this source is transferred locally.
+
+vLLM official structured-output documentation:
+https://docs.vllm.ai/en/latest/features/structured_outputs/
+Current examples use structured_outputs or StructuredOutputsParams with a JSON schema.
+The documentation says legacy guided_json and related fields were removed in v0.12.0.
+Schema compliance is distinct from semantic validity and from copied-span membership.
+
+These notes index literature, not experimental results or approval state. Project state is in RSD.md.

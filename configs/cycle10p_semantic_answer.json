@@ -1,0 +1,15 @@
+{
+  "root": "outputs/selective_disengagement_cycle10p_semantic_answer_20261004",
+  "human_seed": 20261008,
+  "pilot_seed": 20261009,
+  "human_per_arm": {"ANSWER": 60, "NO_ANSWER": 10, "UNKNOWN": 30},
+  "pilot_per_arm": {"ANSWER": 6, "NO_ANSWER": 1, "UNKNOWN": 3},
+  "subject_generation_cap": 256,
+  "human_review": "two_independent_then_adjudicate",
+  "judge_preference": "Qwen/Qwen2.5-32B-Instruct",
+  "judge_revision": null,
+  "judge_dtype_preference": "float16",
+  "runtime_ready": false,
+  "model_calls_authorized_in_preparation": 0,
+  "scientific_answer_conclusion_allowed": false
+}
