@@ -9475,3 +9475,9 @@ The essential first comparisons are no steering, matched -v_nat, v_C, sign-rever
 **Open dependency / scope:** The blinded 480-output review package exists; qualified human references and reliable semantic labels do not. The current cycle therefore ends at INTERPRET / WAITING_HUMAN with a specific measurement dependency. This does not revoke the user's earlier implementation/execution authorization, and no repeated permission request is needed merely to inspect the saved artifacts. A label file alone is not sufficient unless the format-coverage issue is also resolved under a reviewed prospective contract. Optional symbolic and external-benchmark extensions remain unexecuted.
 
 **Commits:** 9b7e4f5 (prospective PLAN), b39e223 (implementation), 38cd61d (execution evidence and review), followed by this interpretation commit. No unrelated staged or unstaged project changes were included.
+
+### EXECUTE — Track 10S neg_vnat (2026-10-05)
+
+Completed all 23 neg_vnat responses before aggregate scoring.
+
+Evidence: outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/test/neg_vnat/generations.manifest.json; bytes=302; SHA256 9f25c8f66876c5ca940321e8c8c1355ee6c3fb25e4314451f6ec45e5ca15b3dd; plan bf1eb86ff1f6a145a942296973108e60361f30f4; config SHA256 e46b4aac213cd19d6991648b46504a2896afa7537a7243af1a44e46a02247cc8. Frozen GSM8K 1/1962 contrast transferred to AIME-24; the singleton SER semantic label is disputed.
