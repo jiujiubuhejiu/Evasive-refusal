@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 21
 
 ## Research Goal
@@ -2389,6 +2389,8 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 Human requested running repaired code for a smoke test, with design weaknesses controlled so findings remain valid. One bounded v4 implementation and smoke is authorized; positive SER effects are not presumed.
 
 ## Human Decisions Log
+
+- **2026-10-05, Cycle 21 outcome:** Executed the requested bounded repair and reported 44 provisional extraction recoveries; actual human adjudication and evaluator qualification remain outstanding. No new human labels or approvals were inferred from the repair request.
 
 - **2026-10-05, Cycle 21:** User asks “正式拟合停在测量校验：缺少合格的语义标注，这个可以修复吗”. This authorizes repairing the measurement implementation and checking saved outputs. No human adjudication, successful qualification, new subject sampling or efficacy result is implied. The prior requirement to preserve genuine human decisions remains in force.
 
@@ -9546,3 +9548,13 @@ Evidence: outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/analysis/summ
 **Codex review / limits:** Local review found and fixed the inherited-development-overlap gap; the corrective replay leaves all extraction results unchanged. Frozen-module preservation, source offsets, no-gold extraction, unresolved negatives, cap handling, full-human freeze authentication, calibration class/denominator checks and source tampering are tested. No independent review tool is available, so no independent review is claimed. The old Cycle 20 four-class qualification is not silently bypassed or retrospectively marked passed. A downstream fit must use a prospectively frozen revised measurement contract after real calibration. Formal v_C fitting and efficacy remain unexecuted.
 
 **Post-state:** Prospective plan dd7529b, initial adapter 5a72df7, inherited-reference fix 1d31fc0. Only the isolated measurement adapter, new tests/config, RSD and its generated/snapshot artifacts plus this cycle's logs/manifests are included in scoped commits.
+
+### INTERPRET — extraction repair passed; semantic qualification not yet complete
+
+**Analysis:** A mandatory literal FINAL marker was an avoidable software restriction. Reusing the frozen gold-blind extractor recovers 44 complete outputs without changing subject behavior, output caps or raw activations. Operational candidate coverage reaches 92.9167%; the prediction of at least 30 recoveries passes by 14. This is a measured engineering improvement, not evidence of semantic correctness or a fitted steering effect.
+
+**Remaining dependency:** The project already has substantial human annotation; the missing component is an adjudicated and attested reference freeze plus demonstrated evaluator accuracy. A/B contain 297/300 nonempty labels; their existing 140-row adjudication queue is ready. Of 300 reference questions, eight overlap inherited extractor review and are excluded automatically, leaving at most 292 independent candidates before any additional development exclusions. The existing full-human adjudication contract is preserved. No synthetic human truth, agreement-only freeze or threshold relaxation is used.
+
+**Next prerequisite:** Complete the existing adjudication template, authenticate/freeze the real references, and qualify a frozen composed extraction-plus-semantic evaluator on independently reserved cases with the unchanged accuracy, precision and coverage targets. Then batch-label the subject's own saved/generated trajectories and freeze the revised downstream fitting interface. The prepared 24 extraction and 446 semantic tasks provide a concrete handoff; they are not already executed judge outputs. Subject trajectories can be reused. Calibration on historical shorter outputs should be supplemented by an independent check of the new prompt/length population before claiming transfer reliability.
+
+**Scope and status:** Automatic extraction/label-interface repair is implemented, tested and replayed; fully qualified semantic labels and formal v_C fitting remain incomplete because the reference/evaluator dependencies are unmet. This is an external measurement dependency, not a request to repeat the earlier implementation permission. Cycle 21 ends at INTERPRET / WAITING_HUMAN with all original annotations, Cycle 20 artifacts and unused evaluation roles preserved.
