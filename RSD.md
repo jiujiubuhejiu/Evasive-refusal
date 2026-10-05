@@ -1,8 +1,8 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: INTERPRET
-## Cycle: 20
+## Status: EXECUTING
+## Phase: EXECUTE
+## Cycle: 21
 
 ## Research Goal
 [auto-imported, please review] Characterize natural soft evasive refusal (SER) in Llama-3.1-8B-Instruct and determine whether the Layer-12 natural direction v_nat is a behaviorally meaningful and causally useful axis of unwarranted reasoning disengagement. The imported project builds a chain from natural behavior labels to representation, bidirectional intervention, cognitive-load recruitment, and early-generation mechanism. The principal unresolved goal is to test whether suppressing v_nat selectively improves grounded reasoning on answerable hard tasks while preserving epistemically warranted and safety-motivated refusal.
@@ -2387,6 +2387,8 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 Human requested running repaired code for a smoke test, with design weaknesses controlled so findings remain valid. One bounded v4 implementation and smoke is authorized; positive SER effects are not presumed.
 
 ## Human Decisions Log
+
+- **2026-10-05, Cycle 21:** User asks “正式拟合停在测量校验：缺少合格的语义标注，这个可以修复吗”. This authorizes repairing the measurement implementation and checking saved outputs. No human adjudication, successful qualification, new subject sampling or efficacy result is implied. The prior requirement to preserve genuine human decisions remains in force.
 
 - **2026-10-05, Cycle 20 execution outcome:** The authorized bounded pilot finished at its declared measurement guard. No additional human approval or adjudicated semantic reference was supplied during execution. Existing authorization was not requested again; the next dependency is a qualified measurement contract/reference, with the observed formatting shortfall explicitly recorded. No permission to relax scientific thresholds is inferred.
 
@@ -9493,3 +9495,24 @@ Evidence: outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/analysis/summ
 Accuracy delta=0.130435; repairs=6, harms=3; prediction in [-3/23,+3/23]: True. This tests the frozen singleton contrast, not a validated natural SER mechanism; no direction specificity, robust class mean or broad generalization claim. No automatic retuning.
 
 Evidence: outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/analysis/summary.json; bytes=1476; SHA256 2e02366417c184ac1d5da1fa43eade568e13492ff94759d43c065da72b2101d4; plan bf1eb86ff1f6a145a942296973108e60361f30f4; config SHA256 e46b4aac213cd19d6991648b46504a2896afa7537a7243af1a44e46a02247cc8. Frozen GSM8K 1/1962 contrast transferred to AIME-24; the singleton SER semantic label is disputed.
+
+
+## Cycle 21 — Repair the answer-measurement interface
+
+### PLAN — bounded repair on saved outputs (2026-10-05)
+
+**Authorization / mode:** The user's repair request revises the Cycle 20 measurement dependency. Manual mode; one bounded CPU-only repair experiment on the 480 immutable pilot outputs. No subject generation, judge model call, human-label substitution, behavior fitting or sealed-test use. Existing annotation and full-cohort judging approvals remain conditional on actual adjudication/freeze.
+
+**Sources:** Current context files are unchanged since the prior read (checked by git diff). A43 official MuSiQue answer/alias metadata, the frozen Track 10P gold-blind v3 span extractor and `context/notes/cycle10p_llmeval_sources_20261004.txt` motivate extracting a final commitment before semantic comparison. Cycle 20 supplies the observed format limitation; Track 10P's human/EM disagreements prohibit treating mismatch as incorrect. No new prior-work claim is made.
+
+**Repair:** Add an isolated adapter, entry point, config and tests outside the frozen Cycle 20 source identity. Preserve all complete strict-marker extractions. For complete marker-missing outputs only, call the existing frozen gold-blind v3 extractor with question and response; retain literal source offsets, retraction/uncertainty checks and extraction provenance. Incomplete outputs remain unresolved. Recover pre-answer activation-window counts from the already saved token IDs and state archives; no regeneration. Emit semantic-judge tasks separately from extraction, with reference answers introduced only after the expressed answer is selected. All automated outputs remain candidate labels until independent qualification; no negative is inferred from EM mismatch.
+
+**Qualification architecture correction:** UNSUPPORTED_COMMITMENT combines a native insufficient-input label with an observed commitment; it is not a fourth independent semantic-equivalence target. A prospectively separated adapter will qualify CORRECT_COMMITTED / WRONG_COMMITTED / NO_ANSWER with the existing >=100-item / >=20-per-class / >=95%-accuracy-and-precision / >=90%-coverage requirements. Test insufficient-context commitment handling separately. This does not retroactively pass Cycle 20's four-class guard or lower its accuracy standards. Calibration must cover extraction plus semantic decision, including failures and unknowns in the denominator. Human reference imports must authenticate an actual complete `human/freeze.json`; partial agreement or unadjudicated A/B tables cannot be frozen as gold. Development and qualification family inventories must be disjoint, with labels and evidence bound to original text hashes. Qualified supervision remains required before any fitted direction.
+
+**Primary metric / prediction:** Count additional complete Cycle 20 outputs recovered from strict UNRESOLVED to a provisional ANSWER or explicit NO_ANSWER by the fixed v3 fallback. Prediction: at least 30 recoveries, enough for operational coverage >=90% from the original 402/480. This is a format/extraction coverage hypothesis, not a semantic-accuracy or qualification claim. If it fails, report it and leave remaining cases for qualified semantic extraction rather than adding response-specific regexes or relaxing the threshold.
+
+**Frozen budget / checks:** One extraction replay of 480 stored responses plus one deterministic verification, each <=600 CPU seconds and zero model calls. Preserve all Cycle 20 files and all human annotations. Tests cover gold blindness, literal offsets, intact explicit markers, partial/truncated/retracted answers, reference tampering, missing/partial human freeze, independent qualification denominators and the absence of automatic wrong labels. First read/validate available A/B provenance and reuse the existing arbitration handoff; do not AI-adjudicate its protected rows.
+
+**Files / verification:** `lazymode/evidence_measurement.py`, `scripts/repair_evidence_measurement.py`, `configs/evidence_measurement_cycle21.json`, `tests/test_evidence_measurement.py`; root `outputs/evidence_measurement_cycle21`. Commands: `.venv/bin/python scripts/repair_evidence_measurement.py prepare`, `verify`, and `.venv/bin/python -m pytest -q tests/test_evidence_measurement.py`. The prepared manifest binds the new adapter, frozen extractor dependencies and all parent artifacts. Measurements and remaining prerequisites are appended to RSD, compiled and committed. A ready-to-run semantic task queue is not represented as a qualified judge.
+
+**Pre-state:** HEAD c1b3195 includes a separate completed Track 10S. Cycle 20 output artifacts are unchanged. Authoritative old human tables contain 297 A labels / 300 B labels, three A blanks and an existing 140-row arbitration handoff; the human freeze is absent. These are existing-source inventory facts, not newly adjudicated references. No new extraction has been run before this prediction commit.

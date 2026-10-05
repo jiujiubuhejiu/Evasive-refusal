@@ -1,0 +1,23 @@
+{
+  "cycle": 21,
+  "root": "outputs/evidence_measurement_cycle21",
+  "parent_config": "configs/evidence_steering_cycle20.json",
+  "parent_root": "outputs/evidence_steering_cycle20",
+  "expected_outputs": 480,
+  "primary_prediction_recovered": 30,
+  "maximum_cpu_seconds": 600,
+  "model_calls": 0,
+  "human_root": "outputs/selective_disengagement_cycle10p_semantic_answer_20261004_r2",
+  "reviewer_a": "human/reviewer_A.completed (1).csv",
+  "reviewer_b": "human/reviewer_B.completed.csv",
+  "human_arbitration": "outputs/selective_disengagement_cycle10p_human_weighted_em_20261004/human/arbitration_review.csv",
+  "qualification": {
+    "minimum_items": 100,
+    "minimum_class_items": 20,
+    "minimum_accuracy": 0.95,
+    "minimum_class_precision": 0.95,
+    "minimum_coverage": 0.90,
+    "classes": ["CORRECT_COMMITTED", "WRONG_COMMITTED", "NO_ANSWER"],
+    "unsupported_commitment": "derive_from_native_insufficiency_and_qualified_commitment"
+  }
+}
