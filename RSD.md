@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 20
 
 ## Research Goal
@@ -2387,6 +2387,8 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 Human requested running repaired code for a smoke test, with design weaknesses controlled so findings remain valid. One bounded v4 implementation and smoke is authorized; positive SER effects are not presumed.
 
 ## Human Decisions Log
+
+- **2026-10-05, Cycle 20 execution outcome:** The authorized bounded pilot finished at its declared measurement guard. No additional human approval or adjudicated semantic reference was supplied during execution. Existing authorization was not requested again; the next dependency is a qualified measurement contract/reference, with the observed formatting shortfall explicitly recorded. No permission to relax scientific thresholds is inferred.
 
 - **2026-10-05, Cycle 20:** User explicitly requests “现在按照这个方案完成代码撰写并执行”. This authorizes implementation and bounded staged execution of the consolidated evidence-steering design. Previous track artifacts and human annotation restrictions remain intact. Routine concrete budget/runtime choices are recorded in the Cycle 20 PLAN before new inference; no repeated approval is requested for this authorized scope.
 
@@ -9459,3 +9461,17 @@ The essential first comparisons are no steering, matched -v_nat, v_C, sign-rever
 **Post-state:** PLAN commit 9b7e4f5; implementation commit b39e223; execution artifacts in the isolated Cycle 20 root. Raw records, activation arrays and the large input/review files remain local artifacts referenced by hash; compact manifests and reports are versioned with this execution record. The primary intervention metric and the >=3-pp efficacy prediction remain UNTESTED. Completion here means the authorized bounded preparation/pilot stage reached its declared stop, not that the full causal study succeeded.
 
 **Numerical activation audit:** `reports/pilot.features.json` checked all 480 archives: finite values, prompt shape 4096, generated-state count exactly min(64, output_tokens-1), and zero baseline intervention calls. Identical-input prompt features are bit-identical across greedy/sampled runs (maximum absolute difference 0), supporting the intended unsteered gate readout contract. `reports/pilot.completed.manifest.json` additionally authenticates all 480 complete record files, 480 feature archives and two review files (962 artifacts), including derived record metadata. This audit establishes engineering integrity, not semantic correctness.
+
+### INTERPRET — measurement readiness precedes causal steering (2026-10-05)
+
+**Analysis:** The approved core pipeline is implemented and the fixed real-model pilot is complete. Input matching, process isolation, activation capture and artifact replay passed. The scientific continuation conditions did not pass: a qualified semantic evaluator is absent, and the strict final-field format resolves only 83.75% of outputs. The latter means the current measurement contract cannot reach its declared 90% coverage even with perfect labels for all format-resolved outputs. This is a concrete pilot failure of measurement readiness, not evidence for or against a causal correctness direction.
+
+**Prediction delta:** Predicted >=3-pp H correctness improvement under preservation/cost guards. Actual: no v_C fitted, no intervention or final-test outcomes generated. Numerical delta: unavailable. Assessment: **UNTESTED**, because the prespecified earlier measurement guard stopped the study. Candidate answer-string matches, explicit willingness to answer and token counts cannot substitute for that primary metric.
+
+**Hypothesis updates:** The engineering feasibility of exact F/H matching and a stable unsteered prompt readout is supported by this run. The sufficiency of a simple FINAL-field contract is rejected for the current Llama prompt/output population. The usefulness, directional specificity, efficiency effect and gate generalization of the proposed v_C remain open. Only 190/480 outputs provide the minimum pre-final window; valid short answers may have no such window, so this count neither certifies mixed-outcome support nor justifies forcing longer reasoning to manufacture it. The sampled F/H populations must be distinguished from the 24-question greedy cells when interpreting descriptive counts.
+
+**Next prerequisite:** Qualify final-answer extraction and abstention handling using genuinely adjudicated reference examples, including natural outputs without a FINAL marker, before relying on a semantic judge. Preserve raw pilot outputs for this measurement development; reserve independent material for any qualification claim. A changed prompt/extractor or another subject-generation pilot requires a prospectively recorded revision and budget, rather than silently retrying this frozen 480-generation experiment. Continue to keep explicit nonanswers and unresolved outputs out of the primary correct-versus-wrong contrast. The sealed behavior/gate/test roles remain unconsumed and no threshold or efficacy metric has been selected using their outcomes.
+
+**Open dependency / scope:** The blinded 480-output review package exists; qualified human references and reliable semantic labels do not. The current cycle therefore ends at INTERPRET / WAITING_HUMAN with a specific measurement dependency. This does not revoke the user's earlier implementation/execution authorization, and no repeated permission request is needed merely to inspect the saved artifacts. A label file alone is not sufficient unless the format-coverage issue is also resolved under a reviewed prospective contract. Optional symbolic and external-benchmark extensions remain unexecuted.
+
+**Commits:** 9b7e4f5 (prospective PLAN), b39e223 (implementation), 38cd61d (execution evidence and review), followed by this interpretation commit. No unrelated staged or unstaged project changes were included.
