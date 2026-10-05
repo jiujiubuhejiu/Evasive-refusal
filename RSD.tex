@@ -10772,4 +10772,25 @@ Evidence: outputs/selective\_disengagement\_cycle10s\_gsm8k\_to\_aime24/analysis
 
 
 
+\subsection*{EXECUTE — completed provisional judge pass and verified report}
+
+\noindent \textbf{Actual result:} All three workers completed the frozen 470 initial tasks and 11 permitted followups: 481 local judge calls, 4715 generated judge tokens, all 481 stopped at EOS. The longest worker ran 160.37 seconds including model loading; summed generation time was 371.73 seconds. No subject generation, protected-human-row judging or fitted intervention occurred. GPUs 1–6 were released; GPU 0's preexisting process remained unchanged and GPU 7 was unused. Evidence: \texttt{outputs/evidence\_judge\_cycle22/summary.json}, \texttt{runtime/worker\_*.json}, \texttt{logs/cycle22\_run.log}, and \texttt{logs/cycle22\_completed\_audit.json}.
+
+
+\noindent \textbf{Frozen primary metric:} 450/470 initial tasks (95.7447\%) yielded a valid compatible decision, versus the prespecified >=95\% prediction. This passes by 0.7447 percentage points. Valid UNRESOLVED decisions are deliberately counted as interface completion, not semantic resolution or accuracy. There was no prompt change, retry or label-threshold change after launch.
+
+
+\noindent \textbf{Candidate outcomes, full 480 denominator:} 128 CORRECT\_COMMITTED, 89 WRONG\_COMMITTED, 185 NO\_ANSWER, 2 UNSUPPORTED\_COMMITMENT and 76 UNRESOLVED. These are unqualified model decisions, not human truth or an accuracy result for the subject model. Resolved candidate coverage is 404/480=84.1667\%, below the existing 90\% semantic-coverage requirement. The earlier 446/480 extraction coverage cannot be substituted for this downstream result. All 480 rows in \texttt{candidate\_labels.jsonl} explicitly retain qualified=false.
+
+
+\noindent \textbf{Failure decomposition:} Of 24 extraction requests, 6 returned an answer, 5 an explicit nonanswer, 12 UNRESOLVED and 1 a nonmatching/ambiguous quote. The 11 recoveries each received a semantic followup. Across 457 semantic requests, 34 were explicitly UNRESOLVED and 19 violated the selected-state contract: 14 declined to score a reference-backed answer, 2 disagreed with a selected answer, and 3 disagreed with a selected nonanswer. Together with 10 originally capped subject responses and 13 unresolved/invalid extractions, these account for all 76 unresolved outputs. Failures were retained; no label was forced to correct/wrong/nonanswer.
+
+
+\noindent \textbf{Verification:} \texttt{.venv/bin/python scripts/run\_evidence\_judge.py report} reauthenticated all source/task identities and replayed each raw judge decision, reproducing the immutable report (\texttt{logs/cycle22\_verify.log}). \texttt{completed.manifest.json} binds the candidate labels, all 481 judge records and attempt records, 11 followup tasks and method metadata. The final contract suite passes 63 tests (\texttt{logs/cycle22\_final\_tests.log}); \texttt{git diff --check} passes. The shared Cycle 20/21 source identity remains intact. Local review confirms that semantic disagreement and invalid output reduce coverage rather than becoming convenient negatives. The SDPA loader warning was checked against the pinned model config/local implementation: use\_sliding\_window=false, and active attention checks this flag; no configuration was changed. No independent reviewer was available.
+
+
+\noindent \textbf{Post-state / limits:} PLAN c15e5f5, runtime 7b68038, verified launch 3ebee8f. Compact manifests/reports and logs are versioned; large raw outputs remain local and hash-bound. This completes the bounded provisional measurement pass. Human calibration remains unperformed and actual human/freeze.json remains absent. Formal v\_C fitting, causal efficacy, process grounding and end-to-end reliability remain untested.
+
+
+
 \end{document}
