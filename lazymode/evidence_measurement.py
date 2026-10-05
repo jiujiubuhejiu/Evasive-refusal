@@ -139,6 +139,17 @@ def human_inventory(c):
             "arbitration_sha256": sha(arbitration), "import_allowed": (root / "human/freeze.json").exists()}
 
 
+def inherited_development_families(manifest):
+    """Exclude prior extractor reviews using their preexisting hash-bound inventory."""
+    families = set()
+    for path, expected in manifest.get("identity", {}).get("prior_packet_hashes", {}).items():
+        require(sha(path) == expected, "Inherited extractor development inventory changed")
+        for row in rows(path):
+            require("qid" in row, "Inherited development row lacks family ID")
+            families.add(row["qid"])
+    return families
+
+
 def load_parent(c):
     root = Path(c["parent_root"])
     # Frozen Cycle 20 execution code is preserved; new measurement is a sidecar.
@@ -239,15 +250,19 @@ def import_human(c, development_families=()):
     labels = unique(rows(root / "human/final_labels.jsonl"), "blind_id")
     require(set(public) == set(key) == set(labels) and len(labels) == freeze["n"], "Human denominator incomplete")
     study = unique(rows(Path(c["parent_root"]) / "data/families.jsonl"), "family_id")
-    forbidden = set(study) | set(development_families)
+    developed = set(development_families) | inherited_development_families(manifest)
     output = []
     mapping = {"CORRECT": "CORRECT_COMMITTED", "PARTIAL": "WRONG_COMMITTED", "INCORRECT": "WRONG_COMMITTED", "NO_ANSWER": "NO_ANSWER"}
     for identifier, label in labels.items():
         raw, meta = public[identifier], key[identifier]
-        require(meta["qid"] not in forbidden, "Qualification family overlaps development/study")
+        require(meta["qid"] not in study, "Qualification family overlaps study")
         require(meta["response_sha256"] == legacy_io.digest(raw["response"]), "Human response identity differs")
         require(label["reviewer_a"] and label["reviewer_b"] and label["reviewer_a"] != label["reviewer_b"], "Independent reviewers required")
         validate_label({k: label[k] for k in ("final_answer", "label", "nonanswer_kind")}, raw["response"])
+        # Validate the full freeze first; reserve only prospectively independent rows.
+        # These exclusions use existing development identities, never judge outcomes.
+        if meta["qid"] in developed:
+            continue
         output.append({"request_id": "human-" + identifier, "family_id": meta["qid"],
             "response_sha256": digest(raw["response"]), "label": mapping[label["label"]],
             "question": raw["question"], "response": raw["response"], "references": raw["gold_answers"],

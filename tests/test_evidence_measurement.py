@@ -100,9 +100,20 @@ def test_complete_synthetic_human_freeze_import_and_tamper(tmp_path):
     imported = m.import_human(c)
     assert imported[0]["label"] == "CORRECT_COMMITTED"
     assert imported[0]["response_sha256"] == digest("Ada won.")
+    assert m.import_human(c, ["held-out-human-family"]) == []
     write(source, {"modified": True})
     with pytest.raises(GuardError, match="annotation source changed"):
         m.import_human(c)
+
+
+def test_inherited_development_inventory_is_authenticated(tmp_path):
+    path = tmp_path / "dev.jsonl"
+    write_rows(path, [{"qid": "already-reviewed"}])
+    manifest = {"identity": {"prior_packet_hashes": {str(path): sha(path)}}}
+    assert m.inherited_development_families(manifest) == {"already-reviewed"}
+    write_rows(path, [{"qid": "changed"}])
+    with pytest.raises(GuardError, match="inventory changed"):
+        m.inherited_development_families(manifest)
 
 
 def fixture_rows():

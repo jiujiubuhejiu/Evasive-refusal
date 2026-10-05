@@ -10668,5 +10668,16 @@ Evidence: outputs/selective\_disengagement\_cycle10s\_gsm8k\_to\_aime24/analysis
 \noindent \textbf{Review scope:} The adapter exposes preparation, replay, attested-human import and qualification from supplied evaluator predictions. It does not launch a judge or manufacture those predictions. Source texts awaiting independent human adjudication are not sent to an LLM. Main behavior fitting remains closed pending actual reference/evaluator qualification and a prospective downstream method freeze. The operational coverage check to follow is not semantic validation.
 
 
+\subsection*{EXECUTE — fixed extractor replay and qualification-independence correction}
+
+\noindent \textbf{Initial replay:} Under implementation 5a72df7, the one prepared extraction pass recovered 44 additional complete outputs, increasing provisional coverage from 402/480 (83.75\%) to 446/480 (92.9167\%). The 30-recovery prediction passed. There are 256 candidate answers, 190 candidate nonanswers and 34 unresolved outputs (24 complete extraction cases plus 10 truncated outputs); pre-answer-window availability rose to 232. Exact-answer candidate matches rose to 104; none of the remaining mismatches became automatic negatives. Preparation and deterministic replay passed. Import of human references correctly exited 2 because the actual human freeze is absent. Initial artifacts remain immutable under \texttt{outputs/evidence\_measurement\_cycle21/}.
+
+
+\noindent \textbf{Code-review finding / bounded correction before qualification:} The preexisting r2 preparation summary declares eight human-reference questions overlapping earlier extractor review material. A caller-declared development list alone is insufficient protection for the reused v3 extractor. The import now automatically authenticates and excludes the inherited prior-review inventories, in addition to caller-declared development families; the full 300-row human freeze must still be validated before exclusion. Independent qualification retains the unchanged minimum of 100 rows and 20 per semantic class. No labels or judge outcomes select exclusions. This corrects qualification provenance, not extraction rules or metrics.
+
+
+\noindent \textbf{Correction scope:} Preserve the initial output root and freeze a separate \texttt{outputs/evidence\_measurement\_cycle21\_v2/} replay under the same config filename, with its own new hashes. Permit one additional <=600-second CPU preparation and deterministic verification to confirm unchanged extraction outputs after this necessary guard correction; zero model calls. The 44 recoveries remain the original prediction result, not a second attempt to improve it. Original Cycle 20 files and all human labels remain untouched.
+
+
 
 \end{document}
