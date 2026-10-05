@@ -205,6 +205,9 @@ H18 & At the fixed Cycle 16 site and magnitude, reversing the RUF mean displacem
 
 \section*{Code Architecture}
 
+\noindent \textbf{Cycle 22 provisional local judge:} \texttt{lazymode/evidence\_judge.py} supplies frozen gold-blind extraction and selected-answer semantic prompts, unique literal-span validation, finite authenticated task inventories, isolated two-GPU fp16 workers, durable no-retry attempts, source-bound candidate labels and full-denominator replay. Entry point \texttt{scripts/run\_evidence\_judge.py}, config \texttt{configs/evidence\_judge\_cycle22.json}, tests \texttt{tests/test\_evidence\_judge.py}, outputs \texttt{outputs/evidence\_judge\_cycle22/}. It never creates a human or evaluator qualification freeze and leaves all original source modules unchanged. Cached weight identity is pinned by snapshot/blob path, size and mtime; configuration and tokenizer files are content-hashed. This is not a fresh full-weight checksum audit.
+
+
 \noindent \textbf{Cycle 21 answer-measurement repair:} \texttt{lazymode/evidence\_measurement.py} adds a separate measurement adapter over the immutable Cycle 20 outputs: explicit-field preservation, frozen gold-blind v3 fallback, literal-span/task validation, independent extraction/semantic task queues, regenerated pre-answer window metadata from saved states, authenticated human-reference import and three-target composed-evaluator qualification. Entry point \texttt{scripts/repair\_evidence\_measurement.py}; config \texttt{configs/evidence\_measurement\_cycle21.json}; tests \texttt{tests/test\_evidence\_measurement.py}; current outputs \texttt{outputs/evidence\_measurement\_cycle21\_v2/} (initial replay retained under \texttt{outputs/evidence\_measurement\_cycle21/}). It does not mutate Cycle 20 code/hashes or manufacture labels, human attestations or qualification success.
 
 
@@ -10748,6 +10751,15 @@ Evidence: outputs/selective\_disengagement\_cycle10s\_gsm8k\_to\_aime24/analysis
 
 
 \noindent \textbf{Pre-state:} HEAD 0402893; Cycle 21 candidate queues are prepared but unexecuted. Actual human freeze remains absent and the 140-row adjudication handoff remains unfilled. No model call for this cycle has occurred before this prediction commit. Formal human-reference import, end-to-end qualification and v\_C fitting remain conditional on actual evidence; user start authorization is not relabeled as human attestation.
+
+
+
+\subsection*{EXECUTE — implementation frozen before local judging}
+
+\noindent \textbf{Pre-state:} PLAN c15e5f5. Added the isolated runtime and 27 contract tests; combined judge/measurement/steering suite passes 63 tests (\texttt{logs/cycle22\_contract\_tests.log}). Tests include an end-to-end synthetic report with a capped subject output retained in the denominator, immutable completed-run replay, source/task tampering, literal source spans, no-gold extraction, native-I commitment composition and no conversion of parser failure into wrong/nonanswer labels. These synthetic results validate software contracts only.
+
+
+\noindent \textbf{Local review:} The worker sends no family/treatment identifiers to the judge and introduces references only after answer extraction. Each task permits one call with an on-disk attempt record; interrupted attempts cannot be silently retried. Controller and shard locks prevent duplicate execution. Prompt caps fail closed without truncation; generated EOS is required even for otherwise valid JSON. GPU occupancy is checked immediately before launch, and only this controller's own workers are terminated on a failure/time limit. All derived labels retain qualified=false. No independent review tool is available, so this is local review, not an independent review claim. No model call has occurred at this implementation checkpoint.
 
 
 
