@@ -882,6 +882,287 @@ central antecedents; A46 supplies a useful alternative mechanism; A47 supplies
 peripheral background. Project-specific novelty and outcome boundaries are
 recorded in the appended Cycle 19 literature audit in RSD.md.
 
+## Mixed-failure steering: resources and nearest methods (2026-09-25)
+
+Questions with verifiable answers, annotations on generated traces, and
+activation interventions are three different resources. An error label on a
+saved trace does not automatically describe another model answering the same
+question. Project-specific recommendations are recorded in RSD.md.
+
+### Methods landscape
+
+| Resource / method | Available evidence | Strength | Limitation |
+|---|---|---|---|
+| GRACE [A20, A48] | Four grounding and four inference error categories | Direct taxonomy with human evaluation labels | Training labels are LLM consensus; human test traces are selected difficult cases; labels belong to recorded outputs |
+| GSM-DC [A39, A49] | Symbolic graph, path, numerical answer and step evaluator | Separates path and arithmetic errors under controlled distraction | Synthetic arithmetic; structured output/parser contract needs checking |
+| DeltaBench [A50] | Long traces with correctness, usefulness and reflection annotations | Several domains and detailed error analyses | Long generation cost; intermediate errors may be self-corrected |
+| MR-Ben [A51] | Questions, supplied solutions and error analyses | Examples of substantive reasoning mistakes | Native task is evaluating another solution, not generating one's own |
+| Weakest Link [A40, A54] | Controlled multi-hop evidence positions and oracle cues | Direct overlap with MuSiQue and Llama-3.1-8B | Recognition/synthesis are intervention-based interpretations, not a universal label taxonomy |
+| SEAL [A52] | Thought-category contrasts and thought-boundary steering | Reasoning control and cross-task precedent | Execution versus reflection/transition, not outcome correctness |
+| AdaRAS [A53] | Correct/incorrect trajectory contrasts, neuron selection and gating | Closest mean-difference and cross-dataset precedent | Sparse MLP intervention with a trained gate; inspected transfer evaluation does not hold out a named error type |
+| SOPHIA [A55] | State-pair vector bank and self-loop controller | Failure-process intervention | More complex dynamic method; only abstract reviewed here |
+| SPARK [A56] | Length-adjusted susceptibility and coordinated-layer anchors | Highlights input-length confounds | Different selection signal; only abstract reviewed here |
+| Pre-CoT answer steering [A57] | Prediction and intervention before visible reasoning | Early signals can change subsequent answers | Answer changes alone do not establish valid reasoning |
+
+### Artifact checks
+
+GRACE's schema contains original question identity, generator model, full
+context, reference/final answers and step annotations. An in-memory inspection
+of its public MuSiQue test JSONL confirmed 106 records and multiple generator
+families including Llama-3.1-8B-Instruct. This verifies source availability,
+not compatibility with our exact prompts, decoding or natural trajectories.
+The schema does not supply cached hidden states.
+
+GSM-DC's public API confirms the JSON artifact indexed in A49; its repository
+documents generation and evaluation. No evaluator was executed. Weakest Link
+documents a roughly 37 MB preprocessed release and separate response links;
+these archives were not downloaded. MR-Ben and DeltaBench expose official data
+endpoints, but supplied critiques and solutions must be separated from inputs
+when studying task solving rather than error detection.
+
+### Closest method comparisons
+
+SEAL [A52, Section 4] constructs execution-minus-reflection/transition thought
+directions and intervenes at thought boundaries. AdaRAS [A53, Sections 3–4]
+uses mean MLP activations over same-input successful/failed trajectories,
+selects neurons and learns a gate. Its ablations report damage from
+indiscriminate intervention, and its transfer evaluation applies AIME-derived
+features to other mathematics/code datasets. A dense residual vector is a
+simpler operator, not the same method.
+
+Correct/incorrect steering and cross-task transfer therefore already have close
+priors. A deliberate error-type-held-out evaluation answers a different
+question from transfer between datasets. No such experiment was identified in
+the inspected SEAL/AdaRAS sections; this is not an exhaustive novelty claim.
+SOPHIA, SPARK and pre-CoT steering provide additional process-control and
+interpretation precedents, without establishing a universal failure mechanism.
+
+### Implications for scoping
+
+Pool binary failures only after defining a common endpoint, while retaining
+original category, generator, source, question identity and annotation level.
+An unfaithful step and an incorrect final answer are not interchangeable.
+Success controls within each source and matched input conditions help reduce
+dataset imbalance. The remaining question is whether a fixed intervention
+benefits an error type excluded from fitting and tuning, beyond retry or
+generic perturbation. Specific project choices remain prospective in RSD.md.
+
+## Failure repair: overlap, citation edges and remaining questions (2026-09-25)
+
+This audit extends the preceding abstract-level search with primary methods,
+appendices and bibliographies. It concerns a separate possible research line;
+project decisions and prospective scope are recorded in RSD.md.
+
+### Verified citation relations
+
+SEAL [A52] is cited by Manifold Steering [A58, reference 7], RankGuide [A59,
+Sections 2.3/4.2 and Appendix A.2], and SOPHIA [A55, Section 2/Figure 1].
+RankGuide explicitly adopts its thought-category contrast and compares against
+SEAL. TALAN [A60, Section 2/reference 6] cites AdaRAS [A53] as related work,
+but develops a co-trained latent adapter rather than extending its algorithm.
+TACT, PRISMS, StepFlow, DynaSteer and the medical failure-regime study [A61-A65]
+are relevant adjacent work; an edge to either seed was not found in their
+inspected bibliographies. OpenAlex returned zero citation counts for the
+arXiv seed records despite the verified references, and Semantic Scholar's
+public API was rate-limited. Neither index result establishes an exhaustive
+forward-citation list or an absence of later work.
+
+### Methods landscape
+
+| Work | Contrast or intervention | Established overlap | Remaining distinction |
+|---|---|---|---|
+| SEAL [A52, v3] | Execution vs reflection/transition at thought boundaries | Behavioral direction, reasoning gains, cross-task transfer | Does not contrast named failure outcomes or hold out an error category |
+| AdaRAS [A53, v3] | Correct/incorrect trace means, sparse polarity-selected MLP neurons, learned gate | Direct predecessor of binary pooled-failure correction and dataset transfer | Its correctness-risk gate is not an estimate of the benefit of a particular intervention |
+| Manifold Steering [A58] | PCA projection of an overthinking direction | Denoising/subspace and cross-domain extensions | PCA projection alone is an established method, not an unexplored extension |
+| RankGuide [A59] | Rank-filtered SEAL-like contrast plus small/large-model routing | Selection of calibration examples and multiple behavioral failure analyses | Larger-model routing supplies an additional source of capability |
+| SOPHIA [A55, full text] | Per-cluster crosser-minus-stayer directions, self-loop gate | Local state-conditioned intervention | Main endpoint is cluster exit, not proof of final-answer repair |
+| TALAN [A60] | Sequence-conditioned latent side path co-trained with an adapter | Input-conditioned activation intervention | Requires supervised post-training and addresses a different engineering objective |
+| TACT [A61] | Two failure-vs-calibrated directions, Gram-Schmidt, conditional correction | Failure-specific axes and interference mitigation | Both target behaviors are known during extraction; no inspected strict held-out-type repair study |
+| PRISMS [A62] | Sparse failure-specific detection/control, bidirectional tool-call intervention | Typed failure monitoring and selective repair, cross-corpus transfer | Call suppression and elicitation are opposite actions; shared readout/control basis is not a universal failure basis |
+| StepFlow [A63] | Shallow attention redistribution and deep step momentum | Correctness repair with post-hoc error analysis | Counts of repaired error types need all baseline errors as denominators to establish selective efficacy |
+| DynaSteer [A64] | Clustered contrastive forks, Fisher-LDA, entropy/early-time gating, rollback | Pattern-dependent correctness steering, timing, math/code/QA evaluation | Latent reasoning clusters are not a strict held-out semantic error category |
+| Medical failure regimes [A65] | Shared/per-mode contrasts, decomposition, probes, rank-k, gating | Direct precedent for comparing pooled and typed failure directions | Finds null/harm under tested operators; does not establish universal non-correctability |
+
+### Corrections to the initial novelty assessment
+
+The closest obstacle is broader than AdaRAS. A65, Sections 4.2/4.6/5 and
+Appendices E/I, already studies both shared and type-specific directions,
+shared/specific geometry, and unsuccessful correction. Its three descriptive
+groups are overthinking, knowledge deficit and reasoning-chain break; the
+last two have weaker annotation agreement. TACT already tests interference
+between two failure axes, and DynaSteer already learns cluster-conditioned
+directions. Therefore none of pooling, a category breakdown, orthogonalization,
+adding rank, adding a gate, or moving to multi-hop QA is sufficient novelty.
+
+AdaRAS v3 Section 3.4 describes same-input, opposite-outcome self-sampling;
+Appendix A.1 separately specifies Qwen3-32B as the generator for the preliminary
+probe dataset. Do not equate that appendix dataset with all natural outputs of
+the intervened model. Section 3.3 and Appendix C.1 train an attention classifier,
+so frozen base weights do not mean an entirely untrained pipeline. Its
+larger-model evaluation applies the method again; it does not establish direct
+reuse of an unaligned vector between model coordinate systems.
+
+SOPHIA's abstract is broader than its inspected endpoint: Section 4 constructs
+one leave-cluster direction per cluster rather than conditioning every pool on
+both a source and a specified destination. Section 5 measures next-step exit
+from held-out incorrect stayer prefixes; its checklist acknowledges pending
+end-to-end and transfer results. This establishes a local control precedent,
+not a confirmed final-answer recovery result.
+
+### Research opportunity and strength of evidence
+
+A strict error-type-held-out intervention study remains a plausible extension
+of the inspected work, but a new split alone would be a limited contribution.
+Its stronger question is whether correction learned from some failure types
+transfers functionally to another type, and whether that transfer has stable,
+explainable boundaries. Different domains can share the same error types, so
+existing cross-domain transfer does not answer this question. Conversely,
+geometrically aligned failure vectors can be causally ineffective or harmful
+[A65], so cosine similarities do not suffice.
+
+A useful causal comparison would hold the intervention operator fixed while
+varying which labeled failures determine its direction. Compare per-type,
+pooled and target-type-excluded source pools at equal calibration budgets;
+evaluate their effects on every predeclared baseline failure category and on
+baseline-correct controls. The functional response pattern, rather than label
+names alone, could reveal which errors share a useful correction. This is a
+hypothesis requiring new evidence, not an observed common failure mechanism.
+
+One possible method extension targets expected intervention benefit rather
+than failure risk. A failure-risk detector estimates how likely an unsteered
+answer is to be wrong; a benefit predictor would estimate whether the fixed
+intervention improves success probability relative to unsteered continuation.
+The inspected AdaRAS/PRISMS gates use the former, and DynaSteer uses entropy
+and trajectory position. Learning a benefit signal requires paired or
+randomized development interventions, budget-matched decoding and sealed
+evaluation. Its novelty beyond this inspected set needs a dedicated search
+before a method claim, and it is not the minimum initial study.
+
+### Single-layer SER intervention versus reasoning-steering baselines
+
+Primary methods were rechecked for the user's proposed efficacy comparison.
+SEAL [A52, v3 Section 4.2] itself adds one fixed vector at a selected layer,
+at thought delimiters. Thus single-layer vector addition does not distinguish
+the SER operator from all reasoning-steering methods. AdaRAS [A53, v3 Sections
+3.1-3.3] adds sparse MLP offsets and learns a failure gate. Its offline neuron
+selection/gate training is additional machinery, but the MLP addition itself
+is inexpensive. Layer location alone does not establish lower runtime cost.
+The current SER intervention operates at all prompt and generated positions;
+SEAL's boundary-only intervention has a different frequency.
+
+For a fixed offset before a linear MLP down-projection, the added output is
+W_down times that offset. This is a linear-algebra consequence of AdaRAS Eq. 3,
+not a claim that its multi-layer selection, gating and temporal policy equal
+the current single-layer residual intervention. Sparse internal additions
+should not be assumed slower than a dense residual addition without measuring
+the implementations and generated sequence lengths.
+
+A matched-operator correctness-contrast baseline can isolate direction
+construction from intervention placement. A separate faithful AdaRAS/SEAL
+comparison addresses end-to-end utility. Those are different comparisons:
+restricting every method to the SER hook would no longer evaluate the native
+AdaRAS algorithm. Same dataset alone is insufficient; subject weights,
+evaluation questions, decoding budget and scoring must be aligned, with
+method-specific development tuning and calibration costs reported. SEAL also
+requires a meaningful population of reflection/transition thoughts; failure
+to instantiate that contrast in short-answer outputs is not evidence that its
+original reasoning setting has been beaten.
+
+### Quantitative verification of SEAL and AdaRAS (2026-09-26)
+
+| Method | Empirical strength | Qualification for comparison |
+|---|---|---|
+| [SEAL, A52 v3](https://arxiv.org/html/2504.07986v3) | Tables 1–2 evaluate three subject sizes and transfer a MATH-derived direction to GSM8K and code. | Gains depend on model and task; QwQ MATH-Hard declines. Main Table 2 and ablation Table 4 disagree on the 7B GSM8K score (88.4 versus 88.9). Use Table 2 for the main comparison. |
+| [AdaRAS, A53 v3](https://arxiv.org/html/2601.19847v3) | Tables 2–4 include correctness steering, cross-task transfer and a larger subject; Appendix E adds stronger controls and models. | Main AIME denominators are only 23 and 22. Probing exceeds AdaRAS on AMC-12. Post-training baselines are different checkpoints, while CoT and Probing provide within-subject comparisons. |
+
+The exact model/baseline/result audit is recorded in the appended RSD
+Knowledge Sources entry. All reported differences are absolute accuracy
+percentage points. Main greedy accuracy and appendix maj@4/pass@4 remain
+separate metrics; the current SER matched-operator comparison remains a
+supervision comparison rather than a faithful implementation of either paper.
+
+### Selecting an initial shared AdaRAS evaluation (2026-09-26)
+
+For comparison in AdaRAS's reported model/task setting, Qwen3-1.7B plus
+MATH-500 is a reasonable initial candidate [A53, A67]: 500 fixed evaluation
+questions, mathematical answer checking and a published within-model control.
+The scientific feasibility of a SER-derived direction remains unestablished:
+natural SER must be observed in disjoint construction data without redefining
+ordinary errors or token-limit truncation as SER. The existing Llama vector
+cannot be transplanted numerically into Qwen's representation space.
+
+If reusing the exact existing vector is the priority, retain
+Llama-3.1-8B-Instruct. Evaluation on MATH-500 then tests transfer from the
+original multi-hop construction distribution; AdaRAS must be reconstructed
+on that same subject model, and calibration-domain/budget differences must be
+explicit. A matched-supervision comparison requires shared construction
+questions, while a comparison of native methods retains AdaRAS's sparse MLP
+interventions and learned gate. Fix prompts, model/mode, evaluation IDs,
+generation budget, answer checker and development tuning opportunities.
+
+Qwen's recommended sampling protocol [A66] differs from AdaRAS's main greedy
+protocol [A53]; choose and report the intended protocol before evaluation.
+The inspected repository has AIME quickstart configurations, not a ready-made
+MATH recipe. This entry supports scope discussion only; no new run is started.
+
+### Using reported AdaRAS results (2026-09-26 clarification)
+
+A literature-score comparison does not require rebuilding AdaRAS. For
+Qwen3-1.7B/MATH-500, report both 86.40 (in-domain RCNs, A53 Table 2) and
+87.40 (AIME-derived RCNs, Table 3), alongside the paper baseline 84.80.
+Mark these as reported results and separately measure our own unsteered
+baseline and SER intervention under a documented common evaluation protocol.
+A similar baseline score is a useful check, not proof that protocols match.
+Our intervention gain uses our measured baseline, not the paper's baseline.
+Aggregate literature scores alone neither isolate the supervision signal
+nor supply per-question outcomes for a paired SER-versus-AdaRAS test.
+
+### SER-first evaluation order (2026-09-26)
+
+The human prefers evaluating SER steering before a local test-set baseline.
+That order is compatible with a reported-score screen. Unsteered generations
+on disjoint construction questions remain necessary to identify natural SER;
+they are not a measured unsteered MATH-500 comparator. The reported 84.80 accuracy
+cannot be entered as the outcome of our unrun control. No theory guarantees
+that separate deployments share the same score.
+
+The inspected AdaRAS grader extracts the last boxed final answer and applies
+its own normalization/numeric comparison rather than a general symbolic
+solver. Its prompt/thinking/parser choices should be pinned together when
+using the paper as an external reference [A53]. MATH training subsets [A68]
+provide a disjoint construction candidate; natural SER support remains a
+feasibility condition and cannot be obtained by relabeling mathematical errors.
+
+## Tools for paired response and reasoning-process analysis (2026-10-02)
+
+The human asks for existing tools and papers for explaining before/after SER response changes. This is a literature/resource audit, not an experiment proposal or execution. Sources A69-A71 supplement existing A20/A43/A48/A50. Earlier context remains unchanged.
+
+| Method / source | Core idea | Strength for our question | Limitation | Verified artifact or evaluation scope |
+|---|---|---|---|---|
+| [GRACE, A20/A48](https://github.com/pvhoang14/GRACE-benchmark) | Annotate evidence faithfulness and error type per step | Direct MuSiQue task match; evidence neglect and entity/relation confusion are useful repair descriptors | Benchmark/schema, with no standalone evaluator found in the inspected tree; faithful statements need not advance the question | Human test set: 437 traces / 2,044 steps across four tasks; training labels are LLM consensus |
+| [ReCEval, A69](https://arxiv.org/html/2304.10703v2) | Separate correctness from informativeness | Direct framework for distinguishing valid progress from repetition | Information gain targets the generated answer; high gain toward a wrong answer is not gold-verified progress. Code is labelled preliminary | Meta-evaluation on Entailment Bank, GSM8K and DROP; evaluation and PVI-training code published |
+| [ROSCOE, A70](https://github.com/facebookresearch/ParlAI/tree/main/projects/roscoe) | Score semantic, logical and linguistic properties automatically | Published custom-data interface suitable for auxiliary before/after scoring | Embedding/NLI proxies need task-specific validation; cannot certify completed dependency links | Paper evaluates five human-annotated and six programmatically perturbed diagnostic datasets |
+| [DeltaBench, A50](https://aclanthology.org/2025.acl-long.905/) | Evaluate long traces and error-detecting critics | Useful annotation dimensions: first error, usefulness, strategy shifts and reflection | Long mathematics/code/general traces differ from our short context-grounded responses | 1,236 traces; repository exposes dataset links, critic prompt and evaluation entrypoint |
+| [Overthinking, A71](https://github.com/galaxyChen/overthinking) | Measure correctness and diversity contributed by successive solutions | Public splitting, solution scoring, clustering and token-efficiency code | Process efficiency intentionally excludes correctness and is degenerate at 100% for a single solution | Paper Table 1 reports both accuracy and outcome/process efficiency; code functions inspected |
+
+**Synthesis:** GRACE supplies the closest error labels; ReCEval supplies the correctness-versus-new-information distinction; official MuSiQue decomposition [A43] supplies project-specific intermediate targets and dependency structure. This combination is a recommended adaptation, not a published complete SER evaluation tool. ROSCOE can provide secondary batch diagnostics; DeltaBench contributes first-error and usefulness annotation examples. The efficiency pipeline should be adapted only where responses actually contain multiple solution attempts.
+
+**Measurement boundaries:** Preserve separate scores for valid claims, dependency-supported question progress, redundant text and answer correctness. ReCEval's conditional information gain and the overthinking paper's diversity metric cannot replace gold-grounded progress. Missing explicit steps in concise answers remain unobserved. Four paired outcome groups and the existing correctness-direction arm are project-specific comparison logic, not capabilities automatically supplied by these repositories. No reviewed resource is claimed to measure latent causal computation from response text alone.
+
+**Per-paper borrowing notes:** GRACE's taxonomy supports distinguishing newly used evidence from new hallucinations. ReCEval's Sections 4.1-4.4 explain local/global checks, information gain and minimum-over-steps aggregation; that aggregation need not answer our question about additional completed subgoals. ROSCOE exposes reference-free and reference-based scoring rather than a single universal reasoning score. DeltaBench's README specifies section-level usefulness and first-error annotations, which may inspire a concise evidence-linked rubric. Overthinking's Section 2.3 defines process efficiency as token allocation to distinct solutions, explicitly independent of correctness; applying it unchanged to single-answer traces would be uninformative.
+
+No package was installed, no model called, and no new score was computed on project responses. Runtime compatibility and local judge reliability remain untested. Any implementation will need a separately frozen protocol; this audit does not change Cycle 19 or the completed Track 10M endpoint.
+
+### Feasibility of combining these components (2026-10-02)
+
+The recommended implementation is a task-specific response evaluator informed by A20/A48, A43 and A69, with optional A70 diagnostics. It is not a concatenation or average of the published metric scores. GRACE supplies error categories, MuSiQue supplies fixed subgoals and evidence, and ReCEval motivates checking correctness separately from useful new information. An LLM judge that implements these ideas is an adaptation and must not be reported as a reproduced ReCEval metric.
+
+Directly deploying ReCEval requires resolving its old dependency pins, a machine-specific dependency path, required PVI model artifacts and the 512-token entailment-input truncation policy. ROSCOE's full-context bidirectional alignment can reward covering distractor sentences; using that score as gold-verified progress would be unjustified. These concerns follow from inspected official code [A69/A70], not from running either package. Selected repetition or contradiction diagnostics are more defensible auxiliary candidates after local validation.
+
+The central measurement problem is differential observability: an intervention that shortens explanations can change how much reasoning is expressed. Use fixed question-subgoal IDs and distinguish supported completion, explicit error, unexpressed and uncertain states. Keep observable coverage, correctness conditional on expression, dependency-supported coverage over all subgoals, and final-answer correctness separate. A correct bridge entity used in the wrong relation is not a completed dependency link. Accept equivalent valid derivations; record self-corrections rather than treating every earlier retracted error as terminal failure. Text alone supports claims about expressed evidence use and reasoning, not hidden computational progress.
+
+The local structural audit and its literal-name parsing exceptions are recorded in the appended RSD feasibility entry. No judge reliability or process-effect estimate has been produced. A future bounded calibration can use GRACE's existing human annotations, cross-judge agreement, evidence-span checks and controlled wording/repetition checks; agreement alone is not accuracy. A fixed paired sample can then evaluate baseline, SER and correctness-direction responses under the same rubric. Sampling across outcome transitions requires weights for cohort estimates, and both-wrong summaries remain conditional descriptive analyses.
+
 ### Why the current measurement failures require separate evaluators (2026-10-03)
 
 This is a primary-source clarification and design discussion, not an approved new experiment. Local execution status and results remain in RSD.md. The original combination borrowed research concepts; it did not reproduce ReCEval's NLI/PVI pipeline, ROSCOE's embedding metrics, or Overthinking's solution splitting/clustering.
@@ -900,3 +1181,59 @@ This is a primary-source clarification and design discussion, not an approved ne
 **Endpoint adaptation:** Preserve the inherited strict endpoint as a versioned legacy measure. Introduce a separate final committed-answer match endpoint, an evidence-grounding endpoint, visible intermediate progress and efficiency measures. Regroup answer transitions only after independently validating the new answer labels. No answer, wrong answer and unresolved alternatives should be distinguishable. A correct answer with improved grounding is a grounding repair, even if the legacy strict label switches from false to true. Do not silently overwrite past labels or reinterpret prior cohorts.
 
 **Validation lesson:** Separate development examples from held-out validation; prior smoke failures become regression cases, not fresh test evidence. Use task-specific independent human adjudication where available and report step/event precision, recall, unsupported-completion false positives, first-occurrence accuracy and abstention coverage. Exact duplicates and earlier repeated answers need deterministic controls. Agreement between two judges is supplementary, not ground truth. GRACE labels can calibrate evidence-faithfulness but cannot supply gold directness/repetition/subgoal labels that it never annotated. A stronger verifier or task-specific training is a candidate only after local calibration; no current paper guarantees this combination's reliability.
+
+
+### Correctness-conditioned efficiency steering (2026-10-04)
+
+| Method / source | Construction | Strength | Limitation |
+|---|---|---|---|
+| AdaRAS [A53, v3 Sections 3.1-3.4] | Same-input correct-minus-incorrect trajectory means in MLP coordinates, sparse selection, failure-risk gating | Direct outcome-supervised intervention precedent | Correctness and useful computation are distinct; Appendix E.3/Table 13 does not establish universal shortening or an online stagnation detector |
+| SEAL [A52, v3 Sections 4.1-4.2] | Execution-minus-reflection/transition thought states | Direct accuracy-and-token-efficiency intervention precedent | Thought categories are not correctness-verified useful/redundant labels; some settings lose accuracy |
+
+**Synthesis:** Retaining natural behavioral contrasts while conditioning on successful outcomes is a plausible design hypothesis. Correct/incorrect comparisons with within-question length control and efficient/redundant comparisons restricted to correct traces address different supervision targets. Same-question pairing reduces question-content confounding but does not remove trace-content, position or style differences. Identical prompt/prefix activations cancel in a deterministic causal model, so paired outcome contrasts must use diverged generated states. Full-trace token means are a simple candidate; aligned reasoning-stage windows are another candidate, with separate measurement/selection requirements. A completed-answer token can encode the answer or formatting rather than a useful control state.
+
+**Boundary:** A fixed linear mixture of separately constructed correctness and efficiency directions is implementable, but no cited source guarantees compatible causal effects. Length alone does not certify redundancy, correctness alone does not certify valid reasoning, and a failed trajectory may contain useful local steps. Changing a failed approach and abandoning an answerable task have different objectives. Accuracy, total generated tokens including thinking, redundant steps, and answer coverage must remain separate; reported shortening can otherwise reflect premature refusal. Project-specific conceptual choices are recorded in RSD, with no new experiment authorized by this discussion.
+
+
+### SEAL versus the proposed natural-efficiency contrast (2026-10-04)
+
+The established A52 method segments generated thoughts, labels execution/reflection/transition, computes their boundary-state mean difference and applies a fixed offset at decoding thought boundaries. Correctness is an analysis/evaluation endpoint, while the steering contrast is defined by thought category; the official constructor pools both correct and incorrect source trajectories. Appendix B.3 already compares GPT-4o category labels against keyword labels. A52 therefore overlaps with both the proposed joint accuracy/token objective and its basic mean-difference/additive-control mechanism.
+
+The proposed within-question correctness-conditioned contrast changes supervision, but that change alone does not establish a strong contribution beyond A52/A53. Distinguishing useful self-correction from repeated non-progress is a more specific question than distinguishing reflection from execution. Correct final outcomes and short traces remain imperfect evidence for local progress. Any claimed advantage would need calibrated process labels and matched accuracy/cost comparisons with relevant existing methods; a fixed sum of correctness and efficiency vectors is a feasible baseline, not established novelty. State-dependent continuation/termination remains a hypothesis requiring a separate related-work audit.
+
+
+### Controlled load as construction supervision (2026-10-04)
+
+A39's symbolic distractor intervention separates path and execution failures, while A52/A53 supply efficiency and correctness-steering baselines and A1 supplies conditional steering. Together they motivate treating semantic load as a controlled input manipulation rather than equating prompt length, residual projection or generated-token count with cognitive effort. Same-question real-versus-neutral-filler comparisons can be made at prompt-final states because the actual inputs differ; same-input sampled-success/failure contrasts require diverged generated states.
+
+A conceptual difference-of-differences contrast can subtract load-induced state change in robust successful questions from that in load-fragile questions, with prompt-length/position controls. This may reduce shared context-change effects, but outcome-conditioned groups still differ in question fragility and the resulting direction is not automatically a causal mediator. Utility supervision should retain correct necessary long reasoning, penalize unsupported confident answering as well as disengagement, and measure total computation with independent answer validity. Detection, intervention benefit and stopping are separate questions; a load-associated scalar does not automatically solve any of them. Project-specific evidence, prior signed-control failures and candidate constructions are appended in RSD. No new experiment or novelty claim follows from this synthesis.
+
+
+### Condition detection versus intervention-benefit routing (2026-10-05)
+
+A1 CAST provides a lightweight separation between a condition detector and a behavior intervention. Its demonstrated conditions are input categories, with a prompt-time check and later behavior addition. Moving this architecture to reasoning requires specifying whether the condition means interference presence, failure susceptibility or benefit from the particular fixed steering operation. These targets are not interchangeable. A paired high-interference/neutral-filler prompt contrast can decode input properties without predicting who benefits. Benefit supervision requires paired or randomized intervention outcomes on separate development questions, freezing the behavior operator first and retaining damaged as well as rescued cases. Condition construction from unsteered prompt states across differently labeled inputs is compatible with trajectory-based behavior fitting; identical prompt states of the same sampled input cannot supply a nonzero outcome contrast.
+
+For a faithful baseline bind PCA centering, pooling, projected-state similarity/nonlinearity, condition layer, comparator and threshold. Mean-difference or signed-projection alternatives should be identified as adaptations. Native prompt gating is distinct from online detection of later repetition or useful self-correction. Comparing always-on and gated copies of the same behavior operator, including matched-coverage random gates and sealed paired outcomes, tests selection value beyond reduced intervention frequency. Adding a condition vector is established prior work; useful novelty would require improved selection and quality/cost preservation for the proposed reasoning intervention, with no current superiority claim.
+
+
+### Outcome supervision with explicit insufficiency and proxy boundaries (2026-10-05)
+
+A43 motivates explicit matched answerable/insufficient-context evaluation and dependency-aware interpretation of intermediate answers. Outcome-steering construction can separate correct-versus-wrong committed answers from correct-versus-nonanswer and insufficient-context answer-versus-abstention diagnostics. A lexical path-coverage filter is reproducible but may reward entity listing, penalize valid concise reasoning and impose an invalid order on independent branches; validate it separately and name the resulting claim accordingly. Geometric alignment with a commitment direction is a diagnostic, not proof of a causal nuisance or a guarantee that orthogonalization is beneficial. For identical input prefixes, pre-divergence hidden states are identical before the sampled token differs; post-divergence differences can still encode lexical content. Sampling/greedy comparisons and larger generation caps need declared protocols, complete denominators and stop-reason records. These are methodological implications, not new experimental results.
+
+### Reusable labels versus new-trajectory judgments (2026-10-05)
+
+Input construction labels and reference answers can survive replacing the answering model when the question, context and task contract remain unchanged. A43 MuSiQue-Full and A72 FaithEval therefore reduce answerability/context-condition annotation. They do not annotate whether a new response actually abstains, or establish why it does so. A49 GSM-DC goes further by supplying symbolic evaluation of newly generated, format-compatible steps; parser coverage and semantic correctness must remain separate. Its first-error PRM targets do not automatically recognize successful self-correction. A76 CogniLoad supplies tunable inputs and final-answer scoring, not equivalent step supervision.
+
+A48 GRACE and A74 RAGTruth provide labeled fixed responses for detector development and evaluation under their split contracts. GRACE training labels are LLM-consensus, while its human test serves a different evidential role. A73 REVEAL explicitly restricts use to testing: freeze a verifier before evaluating on it, and do not use its Eval or low-confidence Open split to fit directions or judges. Performance on these sources does not certify transfer to newly generated Llama trajectories. Structured references in A44 2Wiki and A77 HotpotQA permit reference-based evaluation but do not solve arbitrary natural-language entailment.
+
+Static labeled trajectories can technically be replayed through an accessible model to obtain teacher-forced activations where dataset usage permits; this is a distinct construction from that model's own sampled behavior. Thus the defensible principle is that output labels cannot be copied to different generated text, not that all static labeled text is mechanically unusable for activation extraction. None of these datasets prelabels benefit from our particular steering operator or semantically avoidable computation in our new traces. Those targets require separate outcomes or qualified process measurements. Project selection and status are recorded only in RSD.
+
+### Structure-preserving analogy and backward claim audit (2026-10-05)
+
+A78 motivates transferring connected relations with explicit mappings and checking where the mapping fails. For reasoning interventions, describe a source method by input/task semantics, contrast labels, representation site and pooling, intervention operator, gate target and evaluation endpoint. AdaRAS A53 closely matches same-input outcome contrasts, but its MLP polarity criterion does not carry unchanged to residual coordinates. SEAL A52 matches the quality/cost objective and thought-boundary intervention idea, while thought category is not verified utility. CAST A1 matches the condition/behavior architecture, while category membership and treatment benefit require different labels. These are partial analogies, not method equivalences or additive guarantees.
+
+A49 arithmetic DAGs, A43 multihop evidence dependencies and A76 ordered state updates have different relation semantics. Shared graph appearance is insufficient for typed semantic isomorphism. GSM-DC's documented Background assistance changes which dependencies the model must discover. CogniLoad sequence order cannot be permuted as neutral filler, and changing rho at fixed N changes the necessary-statement count. For an adapted irrelevant-context comparison preserve the answer-relevant dependency core, operations/facts, support locations and prompt budget while changing only designated irrelevant slots. A40's weakest-link finding motivates support-position control, not a universal mathematical bottleneck law.
+
+Within a validated world, consistent bijective entity renaming can preserve typed relations and transform the reference answer predictably. Distractor injection preserves the relevant core but changes the full graph; missing-evidence and answer-changing edits intentionally alter the inference contract. These transformations should be represented separately. Averaging within-input correct/wrong activation contrasts across renamed worlds may reduce dependence on particular content, but the language model has no established equivariant hidden-state action that makes this a guaranteed invariant estimator. A fixed-budget comparison and held-out lexical/template transformations are required.
+
+Work backward from each claim: efficacy needs matched intervention outcomes; interference-specific construction value needs equally budgeted neutral versus distractor construction; content robustness needs held-out transformations; appropriate abstention needs genuine insufficiency; efficiency needs all-cohort cost with quality constraints; preservation of self-correction needs defined correction opportunities. Verifier benchmarks alone cannot supply the last claim on new trajectories. Source-specific reproduction and matched-operator adaptation answer different questions and should be reported separately. The project-specific proposed data contract, construction estimator and scope decisions are appended in RSD.

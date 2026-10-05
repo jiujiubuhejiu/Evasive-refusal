@@ -1,0 +1,93 @@
+{
+  "cycle": 20,
+  "seed": 20261005,
+  "root": "outputs/evidence_steering_cycle20",
+  "mode": "manual",
+  "model": {
+    "name": "meta-llama/Llama-3.1-8B-Instruct",
+    "snapshot": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "dtype": "float16",
+    "layer": 12,
+    "hidden_size": 4096,
+    "max_prompt_tokens": 7168,
+    "max_new_tokens": 1024,
+    "attention_implementation": "sdpa"
+  },
+  "data": {
+    "snapshot": "/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df",
+    "splits": ["train", "dev"],
+    "family_counts": {"pilot": 24, "construct": 300, "behavior_dev": 64, "gate_fit": 80, "gate_dev": 64, "test": 128},
+    "history_roots": ["outputs"],
+    "conditions": ["C", "F", "H", "I"],
+    "support_order": "native_paragraph_order",
+    "filler_max_token_mismatch": 0,
+    "maximum_candidates": 22355
+  },
+  "generation": {
+    "construction_conditions": ["H", "F"],
+    "samples_per_input": 8,
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "capture_tokens": 64,
+    "summary_windows": [32, 64],
+    "primary_window": 32,
+    "minimum_summary_tokens": 8,
+    "min_mixed_questions": 60,
+    "minimum_split_cosine": 0.25,
+    "cap_trajectories_ineligible_for_fit": true
+  },
+  "intervention": {
+    "alphas": [0.5, 1.0, 2.0],
+    "positions": "generated_only",
+    "old_direction": "outputs/extraction_natural.pt",
+    "random_seeds": [3101, 3102, 3103, 3104, 3105],
+    "normalization": "unit_l2"
+  },
+  "measurement": {
+    "final_prefix": "FINAL:",
+    "insufficient_token": "INSUFFICIENT",
+    "wrong_answer_policy": "unresolved_without_qualified_semantic_label",
+    "annotation_file": "outputs/evidence_steering_cycle20/labels/semantic.jsonl",
+    "qualification_file": "outputs/evidence_steering_cycle20/labels/qualification.json",
+    "minimum_qualification_items": 100,
+    "minimum_class_items": 20,
+    "minimum_class_precision": 0.95,
+    "minimum_accuracy": 0.95,
+    "minimum_label_coverage": 0.90,
+    "allow_unqualified_fit": false
+  },
+  "selection": {
+    "minimum_h_accuracy_gain": 0.03,
+    "maximum_cf_accuracy_loss": 0.02,
+    "maximum_i_commitment_increase": 0.02,
+    "maximum_h_token_ratio": 1.0,
+    "minimum_efficiency_saving_fraction": 0.05,
+    "primary_decoding": "greedy",
+    "sampling_evaluation_seeds": [9101, 9102],
+    "bootstrap_resamples": 5000
+  },
+  "gate": {
+    "regularization_c": 0.1,
+    "thresholds": [0.25, 0.5, 0.75],
+    "minimum_positive_families": 20,
+    "minimum_negative_families": 20,
+    "random_seed": 6105,
+    "feature_scaling": "training_standardization"
+  },
+  "runtime": {
+    "gpu_candidates": [1, 2, 3, 4, 5, 6],
+    "idle_memory_mib": 1000,
+    "worker_timeout_seconds": 43200,
+    "overall_timeout_seconds": 86400,
+    "torch_threads": 2,
+    "batch_size": 1,
+    "preserve_gpus": [0, 7]
+  },
+  "optional_extensions": {
+    "family_average_fit": false,
+    "dynamic_stopping": false,
+    "gsmdc_requires_pinned_adapter": true,
+    "faitheval_only_after_method_freeze": true
+  }
+}

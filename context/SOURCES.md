@@ -121,6 +121,102 @@ by the human, already indexed above.
 | A46 | [Thoughts Are All Over the Place: On the Underthinking of Long Reasoning Models](https://papers.nips.cc/paper_files/paper/2025/hash/2bfc4acb2e5c4af1576d14b0df9a664c-Abstract-Conference.html) | Primary paper / NeurIPS 2025 | Effective reasoning allocation and intervention precedent | Wang et al. analyze abandoned promising thoughts and improve performance with a thought-switching decoding penalty. Incorrect responses can be longer; underthinking here does not mean less total computation. |
 | A47 | [Sparse Brains are Also Adaptive Brains: Cognitive-Load-Aware Dynamic Activation for LLMs](https://aclanthology.org/2026.findings-eacl.270/) | Primary paper / Findings EACL 2026 | Peripheral activation-adaptation background | CLADA relates activation-pattern changes to surprisal/entropy and designs adaptive sparse inference. These signals differ from distractor count, and its efficiency results do not establish a load-induced reasoning-suppression direction. |
 
+## Mixed-failure steering and dataset interfaces (2026-09-25)
+
+Official papers, repository documentation and public schemas were checked.
+These sources support a separate research discussion; no new experiment was run.
+
+| ID | Source | Type | Relevance | Status / notes |
+|---|---|---|---|---|
+| A48 | [GRACE repository](https://github.com/pvhoang14/GRACE-benchmark), [schema](https://raw.githubusercontent.com/pvhoang14/GRACE-benchmark/main/dataset/README.md), [metadata](https://raw.githubusercontent.com/pvhoang14/GRACE-benchmark/main/dataset/metadata.json) | Official artifacts accompanying A20 | Typed natural reasoning errors | 6,915 training traces with LLM-consensus supervision and 437 human-annotated test traces, across four datasets and eight error categories; labels describe generated steps rather than questions intrinsically. |
+| A49 | [GSM-DC code](https://github.com/yminglai/GSM-DC), [sample data](https://huggingface.co/datasets/YMinglai/GSM-DC-Dataset-Sample) | Official artifacts accompanying A39 | Controlled path and arithmetic evaluation | Repository documents 6,300 sample problems and a symbolic evaluator; the dataset API confirms all_problems.json at revision 0d17630d006a593ab65d026ed916841ce059f386. The parser contract still needs validation for any new subject model. |
+| A50 | [DeltaBench paper](https://aclanthology.org/2025.acl-long.905/), [dataset](https://huggingface.co/datasets/OpenStellarTeam/DeltaBench) | Primary paper and artifact | Long-trace error diagnosis | Can Large Language Models Detect Errors in Long Chain-of-Thought Reasoning? provides 1,236 annotated traces across mathematics, programming, science and general reasoning; process errors and final-answer errors are distinct endpoints. |
+| A51 | [MR-Ben repository](https://github.com/JIA-Lab-research/Mr-Ben), [dataset](https://huggingface.co/datasets/Randolphzeng/Mr-Ben), [paper](https://arxiv.org/abs/2406.13975) | Primary benchmark and artifact | Questions, candidate chains and error analyses | Native task evaluates assessment of another solution; ordinary solving must omit the supplied solution and critique from the model input. |
+| A52 | [SEAL paper](https://arxiv.org/abs/2504.07986), [method](https://arxiv.org/html/2504.07986v1), [code](https://github.com/VITA-Group/SEAL) | Primary method / COLM 2025 per official repository | Reasoning steering and task transfer | SEAL: Steerable Reasoning Calibration of Large Language Models for Free contrasts execution with reflection/transition thoughts, intervenes at thought boundaries, and evaluates mathematics/code reasoning. |
+| A53 | [AdaRAS paper](https://arxiv.org/abs/2601.19847), [method](https://arxiv.org/html/2601.19847v1), [code](https://github.com/cat-sk/AdaRAS) | Primary method / 2026 | Closest correctness-contrast steering precedent | Identifying and Transferring Reasoning-Critical Neurons: Improving LLM Inference Reliability via Activation Steering uses paired correct/incorrect trajectories, mean MLP differences, polarity filtering and learned intervention gating; evaluates mathematics/code and cross-dataset transfer. |
+| A54 | [Weakest Link repository](https://github.com/cambridgeltl/weakest-link-effect), [data release](https://github.com/cambridgeltl/weakest-link-effect/releases/tag/v1.0.0) | Official artifacts accompanying A40 | Multi-hop evidence position and recognition | Documentation links preprocessed data and responses; oracle cue effects do not give definitive per-response recognition-versus-synthesis causal labels. |
+| A55 | [SOPHIA](https://arxiv.org/abs/2607.18100) | Primary preprint; abstract checked | Dynamic reasoning-state intervention | Can We Break LLMs Out of Self-Loops? Fine-Grained Reasoning Control with Activation Steering uses state-pair vector banks and an online controller, rather than one pooled failure direction. |
+| A56 | [SPARK](https://arxiv.org/abs/2607.10296) | Primary preprint; abstract checked | Conditional repair and length confounds | SPARK: Susceptibility-Guided Profiling and Steering of Latent Reasoning States in Large Language Models uses length-controlled susceptibility and cross-layer coordination to guide intervention. |
+| A57 | [Post-Hoc Reasoning in Chain of Thought: Decoding and Steering Pre-Committed Answers](https://arxiv.org/abs/2603.01437) | Primary preprint; current abstract/title checked | Answer changes versus valid reasoning | Earlier indexed title was Decoding Answers Before Chain-of-Thought: Evidence from Pre-CoT Probes and Activation Steering; answer steering can change outputs while introducing unsupported premises or conclusions. |
+
+## Forward-citation and novelty audit (2026-09-25)
+
+Citation edges below were checked in primary full-text bibliographies, not
+inferred from topic similarity. This is a targeted search, not a complete
+citation census. SEAL [A52] was rechecked at
+[v3](https://arxiv.org/html/2504.07986v3), and AdaRAS [A53] at
+[v3](https://arxiv.org/html/2601.19847v3), dated 12 September 2026.
+
+| ID | Source | Type | Relevance | Status / notes |
+|---|---|---|---|---|
+| A58 | [Mitigating Overthinking in Large Reasoning Models via Manifold Steering](https://arxiv.org/html/2505.22411v1) | Primary full text; cites SEAL, reference 7 | Steering purification and transfer precedent | Projects an overthinking direction into a PCA activation subspace before intervention. Cross-domain reasoning transfer and application of the method to another behavior are distinct evaluations; the latter does not reuse one universal vector. |
+| A59 | [RankGuide: Tensor-Rank-Guided Routing and Steering for Efficient Reasoning](https://arxiv.org/html/2604.16694v2) | Primary full text; cites and compares with SEAL | Calibration-sample selection and model routing | Filters execution/validation calibration states using tensor rank and steers at step boundaries; combines this with routing to a larger model. Steering-only and collaborative-system gains must be separated. |
+| A60 | [TALAN: Task-Aligned Latent Adaptation Networks for Targeted Post-Training of Large Language Models](https://arxiv.org/html/2606.06902v1) | Primary full text; cites AdaRAS, reference 6 | Confirmed forward citation with different training setting | Co-trains a sequence-conditioned latent side path with LoRA/DoRA. AdaRAS is a related-work comparison, not a reused failure-vector algorithm. |
+| A61 | [TACT: Mitigating Overthinking and Overacting in Coding Agents via Activation Steering](https://arxiv.org/html/2605.05980v1) | Primary full text; adjacent work | Multiple failure axes and interference controls | Contrasts two failure types against calibrated steps, orthogonalizes axes, and applies conditional steering. Separate failure vectors and orthogonalization already have a direct precedent. |
+| A62 | [A Few Neurons Reveal When LLMs Misuse Tools: Sparse Detection and Selective Steering for Reliable Tool Use](https://arxiv.org/html/2608.00218v1) | Primary full text; PRISMS; adjacent work | Failure-specific sparse bases and selective intervention | Studies three tool-use errors, sparse monitoring, suppress/elicitation control and cross-corpus transfer. Shared basis means shared by detection and steering for a failure, not one basis common to all failures. |
+| A63 | [Reasoning Fails Where Step Flow Breaks](https://arxiv.org/html/2604.06695v1) | Primary full text; StepFlow; adjacent work | Information-flow repair and error-category analysis | Modifies shallow attention allocation and deep step residuals. Its error taxonomy is applied to repaired cases; proportions among repairs do not alone estimate category-specific repair probabilities. |
+| A64 | [Search for Truth from Reasoning: A Dynamic Representation Editing Framework for Steering LLM Trajectories](https://arxiv.org/html/2606.28589v2) | Primary full text; DynaSteer; adjacent work | Cluster-conditioned correct/incorrect directions and timing | Clusters same-context contrastive differences, uses Fisher-LDA within clusters, and steers at uncertain early reasoning forks with rollback. Also evaluates multi-hop QA; merely adding QA or clustering is not a new contribution. |
+| A65 | [Decodable but Not Corrected by Fixed Residual-Stream Linear Steering: Evidence from Medical LLM Failure Regimes](https://arxiv.org/html/2605.05715v1) | Primary full text; adjacent negative result | Closest pooled/type-specific failure-vector and geometry precedent | Compares shared correctness and mode-specific directions, shared/specific decomposition, probes, multiple layers, rank-k and gating. Reports no reliable repair under tested interventions; its scope is not an impossibility claim for all steering. |
+
+Full-text qualifications to earlier abstract-only notes: SOPHIA [A55,
+[v1](https://arxiv.org/html/2607.18100v1)] cites SEAL in Section 2 and Figure 1.
+Its implemented contrast is per-cluster crosser minus stayer, without
+correctness-conditioned pools. The principal reported causal endpoint is
+next-step cluster exit; the checklist marks end-to-end and transfer evaluation
+as pending. Thus the earlier abstract description should not be read as a
+verified demonstration of task repair or held-out failure-type transfer.
+SPARK [A56, [v1](https://arxiv.org/html/2607.10296v1)] uses calibration correctness
+labels despite not training a task predictor. No SEAL/AdaRAS citation was
+identified in the inspected bibliographies of A61-A65 or SPARK; these are
+adjacent methods, not asserted forward citations of the two seed papers.
+
+### Quantitative primary-source audit, 2026-09-26
+
+| Existing ID | Version checked | Verified scope and qualification |
+|---|---|---|
+| A52 | [SEAL v3](https://arxiv.org/html/2504.07986v3), Sections 4.2–5.3, Tables 1–4 | Subject models are R1-Distill-Qwen 1.5B/7B and QwQ-32B-Preview; controls are unsteered inference and three logit-penalty variants. Table 2 gives 7B GSM8K 88.4, but Table 4 gives 88.9; retain the main-table value and flag the discrepancy. QwQ MATH-Hard falls 1.1 percentage points. |
+| A53 | [AdaRAS v3](https://arxiv.org/html/2601.19847v3), Tables 2–5, 8, 10–14 | Main subject Qwen3-1.7B; expansion models Qwen3-4B, Qwen3-4B-Thinking-2507 and Qwen3-14B. Controls include CoT, probing steering, three post-trained models and appendix sampling/verifier/few-shot methods. AIME test sets contain 23/22 questions; AMC-12 favors probing over AdaRAS. |
+
+### Dataset/model selection sources, 2026-09-26
+
+| ID | Source | Type | Relevance | Status / notes |
+|---|---|---|---|---|
+| A66 | [Qwen3-1.7B model card](https://huggingface.co/Qwen/Qwen3-1.7B) | Official model documentation | Mode and decoding controls | Thinking is enabled by default; the card recommends sampling rather than greedy decoding in thinking mode. Distinguish that protocol from AdaRAS's main greedy evaluation. |
+| A67 | [MATH-500 dataset](https://huggingface.co/datasets/HuggingFaceH4/MATH-500) | Public benchmark artifact | Fixed mathematics evaluation set | Contains 500 test rows with answers, subjects, levels and unique IDs; this artifact itself supplies no training split. |
+
+A53 repository checked at bffc2e36f1ef712e17422fcec3ae7109744583a6:
+the inspected configs directory contains six AIME YAML files and no ready-made
+MATH YAML. AIME-24 configs use Qwen3-1.7B, greedy decoding and a 32,768 output
+cap; the steering config enables the adaptive classifier. These settings are
+not asserted to be a published MATH configuration.
+
+| ID | Source | Type | Relevance | Status / notes |
+|---|---|---|---|---|
+| A68 | [MATH training data](https://huggingface.co/datasets/EleutherAI/hendrycks_math) | Public dataset artifact | Disjoint SER construction source | Seven subject subsets expose train/test splits. Inspected revision: 21a5633873b6a120296cce3e2df9d5550074f4a3. Verify normalized-question disjointness against MATH-500 before any fitting. |
+
+A53 code-level follow-up: at the pinned repository revision, Src/generation.py
+uses a user-only step-by-step prompt, enable_thinking=True, the final content
+after the last thinking-end token and its last boxed answer; mathematical
+grading calls the repository's normalization/numeric equivalence routine.
+These are inspected implementation choices, not a verified reconstruction of
+every setting underlying the reported MATH-500 scores.
+
+## Paired response and process evaluation resources (2026-10-02)
+
+Primary papers, official READMEs and repository trees were checked. Availability below means inspected artifacts, not a successful local installation or benchmark run.
+
+| ID | Source | Type | Relevance | Status / notes |
+|---|---|---|---|---|
+| A69 | [ReCEval paper](https://arxiv.org/html/2304.10703v2), [official code](https://github.com/archiki/ReCEval) | EMNLP 2023 / evaluation implementation | Correctness and useful progress are separate properties | Sections 4.1-4.3 measure intra-step entailment, inter-step consistency and conditional information gain toward the generated answer. The last quantity alone cannot establish progress toward the gold answer. README still calls the code preliminary; evaluation and PVI-training scripts are present. |
+| A70 | [ROSCOE paper](https://arxiv.org/abs/2212.07919), [official code](https://github.com/facebookresearch/ParlAI/tree/main/projects/roscoe) | Reasoning evaluation suite | Automatic diagnostic scores for saved responses | Provides semantic alignment/similarity, logical inference and language-coherence scoring, custom dataset input, and a public embedding checkpoint. These are proxy diagnostics, not a verified MuSiQue hop-completion oracle. |
+| A71 | [Overthinking paper](https://arxiv.org/html/2412.21187v1), [official code](https://github.com/galaxyChen/overthinking) | ICML 2025 per official repository / efficiency pipeline | Accuracy, repeated solutions and token use | Splits responses into solutions, evaluates correctness, clusters solution approaches and computes outcome/process efficiency. Process efficiency measures diversity independently of correctness; single-solution outputs can saturate it. Direct transfer to short MuSiQue answers is not established. |
+| A20/A48 update | [GRACE official repository](https://github.com/pvhoang14/GRACE-benchmark), [schema](https://github.com/pvhoang14/GRACE-benchmark/blob/main/dataset/README.md) | Benchmark / annotation schema | Closest task match: MuSiQue and 2WikiMHQA | Supplies faithfulness, error-category and explanation labels; distinguishes unsupported claims, contradiction, entity/relation confusion and evidence neglect. Inspected tree has datasets/assets/docs and no Python, shell or notebook evaluator; do not describe it as a ready-made automatic scoring package. |
+| A50 update | [DeltaBench paper](https://aclanthology.org/2025.acl-long.905/), [official repository](https://github.com/LivingFutureLab/DeltaBench) | ACL 2025 / dataset and critic evaluation | First-error location, usefulness, strategy change and reflection | 1,236 long reasoning traces. Official README describes section-level tags and first-error step/explanation/correction; evaluation.py and utils/prompt.py are present. Their local compatibility has not been tested. |
+
+Repository-tree snapshots inspected through the GitHub API: GRACE 63b6b2d57839bf4a44e9f74572b2f8c5898e3f39; ReCEval bc023421f4f8c748111643c1772693cd33686032; ParlAI a29567f7ce76992fd1f03c51ba9e3b155a37ea51; DeltaBench 6b67c64ad177553ec73f85ff98b18b0e6627341f; overthinking 89da2e51fd96ec4da2f0fca7ed285baa1a7bfb53. These are tree identifiers, not asserted commit IDs. All five API trees were non-truncated.
+
+Implementation follow-up for the combined feasibility assessment (2026-10-02): A69's [requirements](https://github.com/archiki/ReCEval/blob/main/requirements.txt) pin Torch 1.10.0, Transformers 4.20.1 and AllenNLP 2.10.1 and contain a machine-specific Graphviz file URL. Its [evaluation script](https://github.com/archiki/ReCEval/blob/main/evaluate_receval.py) expects local PVI models and truncates entailment-model inputs to 512 tokens. This establishes adaptation work, not a tested installation failure. A70's [score implementation](https://github.com/facebookresearch/ParlAI/blob/main/projects/roscoe/score.py) defines informativeness_step as bidirectional mean alignment of context sentences and response steps. On our distractor-containing inputs, rewarding irrelevant context coverage is therefore a plausible measurement failure, not an observed project result.
+
 ## Measurement reliability follow-up (2026-10-03)
 
 Primary papers were re-opened after the v3 smoke. These are clarifications of existing sources, not new experimental results or a claim that their evaluators have been reproduced locally.
@@ -131,3 +227,54 @@ Primary papers were re-opened after the v3 smoke. These are clarifications of ex
 | A69 | [ReCEval v2, Sections 4.1-4.4 and 5.1](https://arxiv.org/html/2304.10703v2) | Extracts reasoning content units, uses entailment and contradiction models for correctness, and conditional PVI for information gain toward the generated answer. Its challenge set separately injects literal repetition, paraphrase and irrelevant information; a minimum-over-steps score is not a completed-subgoal count. |
 | A70 | [ROSCOE, Tables 2-4 and Appendix H Table 40](https://arxiv.org/html/2212.07919) | Separates unnecessary information from repeated information; token/step embedding metrics detect repetitions. Table 40 documents false positives on similar but non-repeating arithmetic steps and a high Info-Step score for irrelevant context copying. Similarity or context coverage alone does not certify useful progress. |
 | A71 | [Overthinking v1, Sections 2.1-2.4](https://arxiv.org/html/2412.21187v1) | Uses Llama-3.3-70B to split answer-bearing solutions and GPT-4o to cluster perspectives. Outcome efficiency concerns the first correct solution; process efficiency excludes correctness. A single solution saturates process efficiency, and any correct solution is distinct from the final unretracted answer. |
+
+
+### Correctness and reasoning-efficiency clarification (2026-10-04)
+
+| Existing ID | Source rechecked | Finding and boundary |
+|---|---|---|
+| A53 | [AdaRAS v3](https://arxiv.org/html/2601.19847v3), Sections 3.1-3.4, Tables 2/13 and Appendix E.3 | Same-input opposite-outcome sampled traces supply token-averaged MLP mean differences, followed by polarity/top-K selection and an input-state failure gate. Table 13 reports character/word/sentence statistics, not a universal token reduction: HumanEval length increases. Correctness improvement does not establish one universally correct-and-short direction. |
+| A52 | [SEAL v3](https://arxiv.org/html/2504.07986v3), Sections 4.1-4.2, Table 1 | Execution-minus-reflection/transition directions and thought-boundary steering already target accuracy plus efficiency. On R1-Distill-Qwen-1.5B MATH-500, accuracy is 67.0 to 78.0 and mean tokens 4,526 to 3,154; QwQ MATH-Hard accuracy declines. Joint improvement is plausible, not guaranteed or itself novel. |
+
+
+### SEAL overlap clarification (2026-10-04)
+
+A52 [v3 Sections 4.1-4.2 and Appendix B.3](https://arxiv.org/html/2504.07986v3) and the [official vector constructor](https://github.com/VITA-Group/SEAL/blob/main/vector_generation.py) were rechecked. The constructor pools thoughts from correct and incorrect source files and contrasts thought categories, not outcome groups. The paper writes execution-minus-reflection/transition; the constructor stores the opposite sign, so a reproduction must bind the intervention coefficient convention too. Appendix B.3 already replaces heuristic thought labels with GPT-4o labels (7B MATH-500: keyword 89.4, LLM 88.6, baseline 85.8). Replacing keywords with an LLM is therefore an existing variant, not an independent novelty claim.
+
+
+### Controlled load and efficient reasoning follow-up (2026-10-04)
+
+Existing A39 [GSM-DC](https://aclanthology.org/2025.emnlp-main.674/) was reopened: irrelevant-context manipulations can affect both reasoning-path selection and arithmetic execution, and the source reports distractor-aware training and process-reward-guided search. Existing A1 [CAST](https://arxiv.org/abs/2409.05907) supplies conditional-steering precedent. A52 [SEAL v3](https://arxiv.org/html/2504.07986v3) and A53 [AdaRAS v3](https://arxiv.org/html/2601.19847v3) remain direct accuracy/efficiency and correctness-contrast baselines. These sources justify controlled-load and conditional-intervention hypotheses; adding load, a gate or an accuracy/token objective alone is not a verified novel contribution.
+
+
+### CAST condition-vector implementation clarification (2026-10-05)
+
+A1 [CAST v3](https://arxiv.org/html/2409.05907), Sections 3.1–3.3 and Appendix A.2, separates prompt-condition readout from behavior addition, permits different layers and logical conditions, and uses centered PCA with prompt-mean versus response-suffix pooling. The paper thresholds cosine with the projected state (tanh transformation in practice), rather than necessarily a signed cosine with the condition vector. Its documented prompt-conditioned implementation checks once at prefill and persists steering through subsequent generation. The [official README](https://github.com/IBM/activation-steering) records the PCA-centering fix and recommends the newer pca_pairwise method for closer reproduction. These details establish implementation choices, not intervention-benefit detection or a validated dynamic stopping policy.
+
+
+### MuSiQue-Full and path-coverage clarification (2026-10-05)
+
+A43 [official repository](https://github.com/StonyBrookNLP/musique) and [primary paper](https://aclanthology.org/2022.tacl-1.31.pdf) were rechecked. MuSiQue-Full includes answerable/unanswerable contrasts; potential support removal uses bridge information, so an arbitrary single-paragraph deletion is not equivalent to every official twin. The reasoning structure is a DAG, permitting independent branches rather than requiring one total textual order. Gold intermediate-answer mentions therefore offer lexical coverage diagnostics, not sufficient evidence of correct relation binding or grounded inference. Custom length-matched missing-evidence contexts require their own answerability checks.
+
+## Dataset label reuse audit (2026-10-05)
+
+| ID | Source | Type | Reusable supervision | Boundary |
+|---|---|---|---|---|
+| A72 | [FaithEval paper](https://arxiv.org/abs/2410.03727), [official artifacts](https://github.com/SalesforceAIResearch/FaithEval) | ICLR 2025 / dataset and demonstration | Context-level unanswerable, inconsistent and counterfactual conditions; reference outputs | Public Salesforce/FaithEval-{unanswerable,inconsistent,counterfactual}-v1.0 datasets are evaluation resources. New responses still require answer/abstention extraction; README's relaxed substring matching includes `not`, which is not a qualified abstention detector for full reasoning traces. |
+| A73 | [REVEAL paper](https://arxiv.org/abs/2402.00559), [official data card](https://huggingface.co/datasets/google/reveal/blob/main/README.md) | ACL 2024 / verifier evaluation | Relevance, evidence attribution and logical correctness of fixed annotated steps | Explicitly test-only, not training data. Eval is the ordinary evaluation split; Open contains low-confidence hard cases, not a training split. Use for frozen-verifier assessment, not fitting a verifier or steering direction. Dataset access is gated. |
+| A74 | [RAGTruth paper](https://aclanthology.org/2024.acl-long.585/), [official artifacts](https://github.com/ParticleMedia/RAGTruth) | ACL 2024 / hallucination corpus | Human response/span labels, train/test partitions, QA task filter; quality flags include incorrect_refusal and truncated | Labels belong to original responses. Training partition can support detector development; new Llama traces require new predictions and transfer validation. |
+| A75 | [AbstentionBench paper](https://arxiv.org/abs/2506.09038), [official artifacts](https://github.com/facebookresearch/AbstentionBench) | Abstention benchmark / evaluation pipeline | Twenty underlying datasets with task-specific abstention conditions and references | Public code includes separate LLM-judge configurations for abstention and correctness. Reusable references do not remove measurement error on new outputs. Includes context-bearing datasets such as MuSiQue, QASPER and SQuAD2; not uniformly context-free. |
+| A76 | [CogniLoad paper](https://arxiv.org/html/2509.18458), [official dataset](https://huggingface.co/datasets/cogniloadteam/cogniload), [paper-linked code](https://anonymous.4open.science/r/cogniload-292B/) | ICLR 2026 / synthetic reasoning benchmark | Tunable length, intrinsic difficulty and distractor density; automatically derived final answers | Final-state matching is not a universal step verifier. An unrelated same-name CogniLoad repository must not be substituted. Difficulty suitability for our model remains unmeasured. |
+| A77 | [HotpotQA official site](https://hotpotqa.github.io/) | EMNLP 2018 / multihop QA | Answer and sentence-level supporting-fact references; official answer/support scoring | Reference sentence IDs permit support-selection evaluation, not deterministic entailment of arbitrary new reasoning prose. |
+
+**Existing-source artifact recheck:** A49 GSM-DC main tree 55c11188563021621f2b055536d5288966151d3e was inspected read-only, including evaluate.py, format/format.py, tools/sol_parser.py and tools/irr_tools_test.py. The symbolic evaluator expects structured definitions and arithmetic; parse failures are not independent semantic-error judgments. README describes PRM targets that mark steps after the first mistake incorrect, so these targets do not themselves encode successful later self-correction. Its benchmarked models include Llama-3.1-8B. A48 GRACE retains 6,915 LLM-consensus training traces versus 437 human-labeled test traces; these supervision sources must not be conflated. A72 FaithEval master tree 58d35840e3fbc7bf4b7672582a417b3b3a327dec and A75 AbstentionBench main tree e29184174c69bc95139b8c33dcca09aacab9442a were also inspected. No external code or model evaluation was executed.
+
+## Relational mapping audit (2026-10-05)
+
+| ID | Source | Type | Relevance | Limit |
+|---|---|---|---|---|
+| A78 | [Gentner, Structure-Mapping: A Theoretical Framework for Analogy](https://groups.psych.northwestern.edu/gentner/papers/Gentner83.2b.pdf), [publication](https://doi.org/10.1207/s15516709cog0702_3) | Cognitive Science 1983 / original theoretical paper | Relational systems and connected higher-order structure supply a disciplined basis for source-to-target analogy | A design framework, not evidence for neural-coordinate equivalence, causal transfer, or efficacy of our steering method |
+
+**A49 protocol detail:** The official GSM-DC README describes five-shot evaluation with a structured Background that highlights necessary dependencies. A task with such assistance and an unaided evidence-selection task are different contracts; a no-Background variant is an adaptation, not automatically the published evaluation. Pin the actual prompt and code revision before use.
+
+**A76 protocol detail:** CogniLoad Sections 2.1–2.2 define sequential state updates; statement order is semantically meaningful. At fixed N, changing rho changes the number of relevant needle statements as well as distractor share. Consequently tunable input parameters do not automatically hold necessary computation fixed for our causal distractor contrast. d simultaneously changes people/attributes/value domains and rule complexity. Borrow factorized measurement, not the assumption of independent latent cognitive mechanisms.
