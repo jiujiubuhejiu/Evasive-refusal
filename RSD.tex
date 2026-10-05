@@ -205,6 +205,9 @@ H18 & At the fixed Cycle 16 site and magnitude, reversing the RUF mean displacem
 
 \section*{Code Architecture}
 
+\noindent \textbf{Cycle 21 answer-measurement repair:} \texttt{lazymode/evidence\_measurement.py} adds a separate measurement adapter over the immutable Cycle 20 outputs: explicit-field preservation, frozen gold-blind v3 fallback, literal-span/task validation, independent extraction/semantic task queues, regenerated pre-answer window metadata from saved states, authenticated human-reference import and three-target composed-evaluator qualification. Entry point \texttt{scripts/repair\_evidence\_measurement.py}; config \texttt{configs/evidence\_measurement\_cycle21.json}; tests \texttt{tests/test\_evidence\_measurement.py}; outputs \texttt{outputs/evidence\_measurement\_cycle21/}. It does not mutate Cycle 20 code/hashes or manufacture labels, human attestations or qualification success.
+
+
 \noindent \textbf{Cycle 20 evidence-sensitive steering:} \texttt{lazymode/evidence\_steering/} separates immutable identities and answer contracts (\texttt{contracts.py}), history-disjoint native C/F/H/I inputs (\texttt{data.py}), cached generated-only residual steering and bounded GPU workers (\texttt{runtime.py}), qualified supervision / H-F contrasts / independent benefit gates / paired uncertainty (\texttt{analysis.py}), and resumable guarded stages (\texttt{cli.py}). Entry point: \texttt{scripts/run\_evidence\_steering.py}; frozen configuration: \texttt{configs/evidence\_steering\_cycle20.json}; contract tests: \texttt{tests/test\_evidence\_steering.py}; isolated artifacts: \texttt{outputs/evidence\_steering\_cycle20/}. No existing generation worker or shared environment is changed. Missing qualified annotation is an explicit execution guard, never inferred from EM mismatch.
 
 
@@ -10655,6 +10658,14 @@ Evidence: outputs/selective\_disengagement\_cycle10s\_gsm8k\_to\_aime24/analysis
 
 
 \noindent \textbf{Pre-state:} HEAD c1b3195 includes a separate completed Track 10S. Cycle 20 output artifacts are unchanged. Authoritative old human tables contain 297 A labels / 300 B labels, three A blanks and an existing 140-row arbitration handoff; the human freeze is absent. These are existing-source inventory facts, not newly adjudicated references. No new extraction has been run before this prediction commit.
+
+
+\subsection*{EXECUTE — implementation before extraction replay}
+
+\noindent \textbf{Pre-state / implementation:} PLAN commit dd7529b. The new adapter keeps all frozen Cycle 20 modules and outputs unchanged, and stores derived measurement fields separately. It reuses the existing v3 extractor without per-response rule changes. Task generation separates gold-blind commitment extraction from reference-aware semantic evaluation; literal-span membership and task/source hashes are checked. Mismatches stay unresolved. Native-I commitment remains a composed input/output label. Human import requires the original attested freeze and authenticates both annotations and input text; it refuses agreement-only substitutes. Qualification covers the complete declared reference denominator, including omitted predictions as unresolved, checks all three semantic target classes, method identity and disjoint development families. No evaluator is marked qualified merely by passing JSON validation.
+
+
+\noindent \textbf{Review scope:} The adapter exposes preparation, replay, attested-human import and qualification from supplied evaluator predictions. It does not launch a judge or manufacture those predictions. Source texts awaiting independent human adjudication are not sent to an LLM. Main behavior fitting remains closed pending actual reference/evaluator qualification and a prospective downstream method freeze. The operational coverage check to follow is not semantic validation.
 
 
 
