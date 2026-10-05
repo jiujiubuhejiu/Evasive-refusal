@@ -1,0 +1,34 @@
+[cycle20] prepare
+[prepare] 25/660 families; scanned 571
+[prepare] 50/660 families; scanned 1027
+[prepare] 75/660 families; scanned 1632
+[prepare] 100/660 families; scanned 2084
+[prepare] 125/660 families; scanned 2763
+[prepare] 150/660 families; scanned 3552
+[prepare] 175/660 families; scanned 4366
+[prepare] 200/660 families; scanned 4796
+[prepare] 225/660 families; scanned 5321
+[prepare] 250/660 families; scanned 5899
+[prepare] 275/660 families; scanned 6503
+[prepare] 300/660 families; scanned 7089
+[prepare] 325/660 families; scanned 7766
+[prepare] 350/660 families; scanned 8288
+[prepare] 375/660 families; scanned 8892
+[prepare] 400/660 families; scanned 9627
+[prepare] 425/660 families; scanned 10206
+[prepare] 450/660 families; scanned 10781
+[prepare] 475/660 families; scanned 11169
+[prepare] 500/660 families; scanned 11684
+[prepare] 525/660 families; scanned 12139
+[prepare] 550/660 families; scanned 12794
+[prepare] 575/660 families; scanned 13387
+[prepare] 600/660 families; scanned 14188
+[prepare] 625/660 families; scanned 14869
+[prepare] 650/660 families; scanned 15361
+{"artifacts":{"outputs/evidence_steering_cycle20/data/families.jsonl":"aa49f5cbb524957776270d846d0890c7dc8b4c865e311d18c9cc15d25b2a6113","outputs/evidence_steering_cycle20/data/history.json":"b76441bd8feb7058afa440a85c7690e337b313433e89b2a910c367e4839bceed","outputs/evidence_steering_cycle20/data/inputs.jsonl":"0da64e2d032674cb5cc0837dc220940e4dd0d8740e90b5ffe6b00046ef97e41f"},"code_sha256":{"lazymode/evidence_steering/__init__.py":"310ca77a775e829fb7f8017ef7219c428be18be48b06ede99d9074c648289741","lazymode/evidence_steering/analysis.py":"e36f286412a8685c79acd3b20067d6e090ff1322b1899e34c0f87f2d7b14e929","lazymode/evidence_steering/cli.py":"aec9d1dbeae799c70b389970bf31186bdedb6a6ac2512cbf436b552f6fa9f9c1","lazymode/evidence_steering/contracts.py":"387121594580f39c43e108ec1130b776c14cedf4e27bcb17873270c61993ea95","lazymode/evidence_steering/data.py":"e53349378b83e87e58e190b27c4bb7f14af413836a019273790f431cac5fa77e","lazymode/evidence_steering/runtime.py":"5b1b7a0a7aadbc92beb37b28a94b15b902bdddc89435f6123bb9fd0ada9b4e28","scripts/run_evidence_steering.py":"7bb05c30bd65fec6ec4950661ff4d9e50fb4fca4b61da7aefa82b09a96c35d89"},"config_sha256":"4dd83bde12515cdd739badb88ca2d3d7983c1fe0eca922c4a1376371c202a77b","exclusions":{"duplicate_question":1,"historically_consumed":14808},"families":660,"inputs":2640,"prompt_contract_sha256":"9611cc1abb2c9de71d508089a14525912cd1ced23d2837bb0bbd8ec1aa9ab707","role_counts":{"behavior_dev":64,"construct":300,"gate_dev":64,"gate_fit":80,"pilot":24,"test":128},"source_sha256":{"/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_dev.jsonl":"8cab31d56a3a1c4ef491b205a8dab3f1ac9c66e472098c6cf1de4e20294f7a4a","/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_train.jsonl":"b1cd998f7e0e2838d6fda024e4ad1eb0e7fc3edefdadb0bd9b5b10b0907f2034"},"status":"COMPLETE"}
+[cycle20] verify
+{"code_sha256":{"lazymode/evidence_steering/__init__.py":"310ca77a775e829fb7f8017ef7219c428be18be48b06ede99d9074c648289741","lazymode/evidence_steering/analysis.py":"e36f286412a8685c79acd3b20067d6e090ff1322b1899e34c0f87f2d7b14e929","lazymode/evidence_steering/cli.py":"aec9d1dbeae799c70b389970bf31186bdedb6a6ac2512cbf436b552f6fa9f9c1","lazymode/evidence_steering/contracts.py":"387121594580f39c43e108ec1130b776c14cedf4e27bcb17873270c61993ea95","lazymode/evidence_steering/data.py":"e53349378b83e87e58e190b27c4bb7f14af413836a019273790f431cac5fa77e","lazymode/evidence_steering/runtime.py":"5b1b7a0a7aadbc92beb37b28a94b15b902bdddc89435f6123bb9fd0ada9b4e28","scripts/run_evidence_steering.py":"7bb05c30bd65fec6ec4950661ff4d9e50fb4fca4b61da7aefa82b09a96c35d89"},"families":660,"inputs":2640,"stage_completed_counts":{},"verified":true}
+[cycle20] pilot
+{"by_condition":{"C":{"candidate_counts":{"CORRECT_COMMITTED":10,"NO_ANSWER":4,"UNRESOLVED":10},"mean_tokens":213.20833333333334,"n":24},"F":{"candidate_counts":{"CORRECT_COMMITTED":64,"NO_ANSWER":68,"UNRESOLVED":84},"mean_tokens":90.20833333333333,"n":216},"H":{"candidate_counts":{"CORRECT_COMMITTED":24,"NO_ANSWER":90,"UNRESOLVED":102},"mean_tokens":124.39351851851852,"n":216},"I":{"candidate_counts":{"NO_ANSWER":20,"UNRESOLVED":3,"UNSUPPORTED_COMMITMENT":1},"mean_tokens":182.08333333333334,"n":24}},"candidate_labels_not_gold":{"CORRECT_COMMITTED":98,"NO_ANSWER":182,"UNRESOLVED":199,"UNSUPPORTED_COMMITMENT":1},"cap_contacts":10,"efficacy":"UNTESTED: candidate labels are not qualified semantic judgments","generated_tokens":55841,"generation_seconds_sum":2730.240857426077,"outputs":480,"stage":"pilot","stop_reasons":{"eos":470,"length":10},"valid_prefinal_window":190}
+[cycle20] qualify
+{"primary_efficacy":"UNTESTED","reason":"MEASUREMENT: qualified semantic evaluator missing: outputs/evidence_steering_cycle20/labels/qualification.json","stage":"qualify","started_unix":1791182347.420108,"status":"STOPPED_AT_GUARD","updated_unix":1791183207.677728}

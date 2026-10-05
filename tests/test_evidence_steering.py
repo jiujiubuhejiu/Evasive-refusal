@@ -251,3 +251,88 @@ def test_qualification_recomputes_four_class_metrics(tmp_path, monkeypatch):
     write(c["measurement"]["qualification_file"], manifest)
     with pytest.raises(GuardError, match="failed qualification"):
         qualification(CONFIG)
+
+
+def test_synthetic_frozen_pipeline_fit_select_gate_and_final(tmp_path):
+    """Synthetic CPU-only integration; no subject inference or human evidence."""
+    from lazymode.evidence_steering.contracts import write_rows, canonical
+    from lazymode.evidence_steering.runtime import request_manifest
+    from lazymode.evidence_steering.analysis import (fit_directions, comparison_requests, select_operator,
+        fit_gate, select_gate, final_gate_requests, final_report)
+    c = read(CONFIG)
+    c["root"] = str(tmp_path / "run")
+    root = Path(c["root"])
+    c["model"]["hidden_size"] = 2
+    c["generation"]["min_mixed_questions"] = 2
+    c["selection"]["bootstrap_resamples"] = 10
+    c["gate"]["minimum_positive_families"] = 1
+    c["gate"]["minimum_negative_families"] = 1
+    c["measurement"]["qualification_file"] = str(root / "labels/qualification.json")
+    c["measurement"]["annotation_file"] = str(root / "labels/semantic.jsonl")
+    c["intervention"]["old_direction"] = str(tmp_path / "old.pt")
+    torch.save({"vectors": torch.ones(32, 2)}, c["intervention"]["old_direction"])
+    config = tmp_path / "config.json"
+    write(config, c)
+    items = []
+    for role in ("construct", "behavior_dev", "gate_fit", "gate_dev", "test"):
+        for i in range(2):
+            for condition in ("C", "F", "H", "I"):
+                family = f"{role}-{i}"
+                items.append(dict(item_id=f"{family}:{condition}", family_id=family, role=role, condition=condition,
+                    prompt_sha256="unused", answerable=condition != "I"))
+    write_rows(root / "data/inputs.jsonl", items)
+    write(root / "data/manifest.json", dict(config_sha256=sha(config), code_sha256=source_identity(),
+        artifacts={str(root / "data/inputs.jsonl"): sha(root / "data/inputs.jsonl")}))
+    classes = ["CORRECT_COMMITTED", "WRONG_COMMITTED", "NO_ANSWER", "UNSUPPORTED_COMMITMENT"]
+    refs = [dict(request_id=f"ref-{i}", family_id="external-synthetic", response_sha256=str(i),
+                 reviewers=["synthetic-1", "synthetic-2"], adjudicated=True, label=classes[i % 4]) for i in range(100)]
+    rp, pp = root / "labels/refs.jsonl", root / "labels/preds.jsonl"
+    write_rows(rp, refs)
+    write_rows(pp, [{**r, "evaluator_id": "synthetic-only"} for r in refs])
+    write(c["measurement"]["qualification_file"], dict(frozen=True, evaluator_id="synthetic-only",
+        reference_kind="two_independent_adjudicated", reference_file=str(rp), reference_sha256=sha(rp),
+        predictions_file=str(pp), predictions_sha256=sha(pp)))
+    annotations = []
+
+    def collect(stage, requests):
+        manifest = request_manifest(config, stage, requests)
+        for req in requests:
+            condition = req["condition"]
+            baseline_wrong = condition == "H" and req["arm"] == "baseline"
+            wrong = (req["sample"] == 1) if stage == "construct" else baseline_wrong
+            label = "NO_ANSWER" if condition == "I" else ("WRONG_COMMITTED" if wrong else "CORRECT_COMMITTED")
+            key = req["request_id"]
+            vector = ([0., 0.] if wrong else [2., 1.])
+            record = rec(tmp_path, key, req["family_id"], label, vector, 100 if req["arm"] == "baseline" else 90)
+            save_npz(record["features_path"], states=np.tile(vector, (32, 1)),
+                     prompt=np.array([2. if condition == "H" else -2., 0.], dtype=np.float32))
+            record.update(request=req, response="synthetic", response_sha256=digest("synthetic"),
+                          parsed={"status": "NO_ANSWER" if condition == "I" else "COMMITTED"},
+                          features_sha256=sha(record["features_path"]), stage_manifest_sha256=digest(manifest))
+            write(root / f"records/{stage}/{key}.json", record)
+            annotations.append(dict(request_id=key, family_id=req["family_id"], response_sha256=digest("synthetic"),
+                                    evaluator_id="synthetic-only", label=label))
+        write_rows(c["measurement"]["annotation_file"], annotations)
+
+    reqs = [make_request(c, item, "construct", regime="sample", sample=s) for item in items
+            if item["role"] == "construct" and item["condition"] in ("H", "F") for s in (0, 1)]
+    collect("construct", reqs)
+    fitted = fit_directions(config)
+    assert fitted["diagnostics"]["H_32"]["mixed_families"] == 2
+    collect("behavior_dev", comparison_requests(config, "behavior_dev"))
+    assert select_operator(config)["alpha"] == .5
+    collect("gate_fit", comparison_requests(config, "gate_fit"))
+    fit_gate(config)
+    collect("gate_dev", comparison_requests(config, "gate_dev"))
+    select_gate(config)
+    collect("test", comparison_requests(config, "test"))
+    gate_requests = final_gate_requests(config)
+    assert len(gate_requests) == 2 * 4 * 3 * 2
+    collect("test_gates", gate_requests)
+    report = final_report(config)
+    assert report["primary"]["accuracy_delta_bounds"] == [1., 1.]
+    # Re-reading is allowed; tampering with an already frozen stage label is not.
+    annotations[0]["label"] = "WRONG_COMMITTED" if annotations[0]["label"] == "CORRECT_COMMITTED" else "CORRECT_COMMITTED"
+    write_rows(c["measurement"]["annotation_file"], annotations)
+    with pytest.raises(GuardError, match="Immutable artifact"):
+        fit_directions(config)

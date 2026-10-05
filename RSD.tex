@@ -10535,5 +10535,45 @@ The essential first comparisons are no steering, matched -v\_nat, v\_C, sign-rev
 \noindent \textbf{Scope limits:} R/S transformations, a symbolic GSM-DC adapter, FaithEval transfer, native AdaRAS/SEAL reproductions and dynamic stopping remain later extensions as declared. Native I contexts are preserved; exact length/position equality applies to F/H. Natural MuSiQue labels certify dataset answerability, not a fully formal proof of every distractor's irrelevance. No process-grounding or preserved self-correction conclusion is produced by this first implementation.
 
 
+\subsection*{EXECUTE — completed preparation and pilot; measurement guard stop (2026-10-05)}
+
+\noindent \textbf{Actual execution:} Command \texttt{.venv/bin/python scripts/run\_evidence\_steering.py --config configs/evidence\_steering\_cycle20.json run}, log \texttt{logs/cycle20\_execution.log}, completed preparation and all 480 prescribed subject generations, then exited 2 at the declared semantic qualification guard. This is a controlled scientific stop, not a worker failure. All six worker processes completed their 80 assigned requests. GPUs 1–6 returned to idle; GPUs 0 and 7 and their existing jobs were left untouched. No construction, behavior fitting, gate fitting or sealed-test inference was launched.
+
+
+\noindent \textbf{Data evidence:} \texttt{outputs/evidence\_steering\_cycle20/data/manifest.json} and \texttt{data/preparation\_audit.json} authenticate 660 families / 2640 inputs, with the exact planned role counts. The history inventory covers 205 consumed JSONL sources (21,331 identifier matches and 23,955 normalized historical question strings, including other-domain history). During candidate traversal, 14,808 historically consumed roots and one duplicate question were excluded before accepting the target cohort. These numbers are traversal exclusions, not the complete universe of excluded dataset roots. All accepted F/H inputs match total tokenizer length, every support-token offset and the support tokens themselves. Prompt token medians/maxima: C 411/1468, F=H 2530.5/6352, I 2418.5/6453; no input truncation. Native I was not forcibly length-matched to H. The resulting history-disjoint cohort is mostly native dev material; it is not a claim of benchmark-representative sampling.
+
+
+\noindent \textbf{Pilot evidence:} \texttt{reports/pilot.collection.json}, 480 atomic files under \texttt{records/pilot/}, 480 activation archives under \texttt{features/pilot/}, and \texttt{requests/pilot.manifest.json}. Total generated tokens: 55,841. Summed per-request generation time: 2730.24 seconds across six GPUs (not wall time). 470 outputs ended at EOS, 10 hit the 1024-token cap. 190/480 outputs have at least eight pre-final captured states and complete, non-capped output; this is only a window-availability count, not qualified contrast support. The candidate string-match labels are 98 CORRECT\_COMMITTED, 182 explicit NO\_ANSWER, 1 native-I committed answer and 199 UNRESOLVED. Candidate labels are not semantic ground truth, and no mismatching answer was automatically labeled wrong.
+
+
+\begin{longtable}{llllll}
+\toprule
+\textbf{Pilot condition / decoding} & \textbf{Outputs} & \textbf{Explicit committed field} & \textbf{Explicit nonanswer} & \textbf{Missing final field} & \textbf{Available early window} \\
+\midrule
+\endhead
+C / greedy & 24 & 16 & 4 & 4 & 20 \\
+F / greedy & 24 & 13 & 10 & 1 & 11 \\
+F / sample & 192 & 100 & 58 & 34 & 81 \\
+H / greedy & 24 & 10 & 12 & 2 & 9 \\
+H / sample & 192 & 80 & 78 & 34 & 63 \\
+I / greedy & 24 & 1 & 20 & 3 & 6 \\
+\bottomrule
+\end{longtable}
+
+\noindent \textbf{Measurement findings:} \texttt{reports/pilot.audit.json} reports 220 committed fields + 182 explicit nonanswers = 402/480 format-resolved outputs (83.75\%). The other 78 lack the prescribed FINAL field. Under the current strict parser, even a perfect downstream semantic judge cannot exceed 83.75\% resolved labels on this pilot, below the frozen 90\% requirement. In addition, \texttt{labels/qualification.json} remains absent, so the actual controller stopped at \texttt{qualify}; \texttt{logs/cycle20\_measurement\_guard.log} and \texttt{status.json} preserve that reason. Providing a judge manifest alone will not repair the observed formatting-coverage shortfall. No labels, threshold, prompt, window or fitting rule was relaxed after seeing the pilot.
+
+
+\noindent \textbf{Review materials:} \texttt{review/pilot.blinded.jsonl} contains all 480 arm-blinded outputs with their supplied context and offline references. \texttt{review/pilot.mapping\_template.jsonl} separately binds review IDs, response hashes and required semantic-label fields. No completed human reference or successful qualification manifest was fabricated. A reliable final-answer extraction/abstention contract and its calibration remain the concrete next prerequisites.
+
+
+\noindent \textbf{Verification and review:} The frozen verify command passed for all 660 families, 2640 inputs and 480 response/activation identities (\texttt{logs/cycle20\_verify.log}, \texttt{reports/verification.json}). The contract suite now has 20 passing tests; the added synthetic-only integration test exercises direction extraction, behavior selection, gate fitting/selection, final request construction, paired reporting and frozen-label tampering rejection. It provides no human evidence and no subject-model efficacy evidence. Local code review confirms that unqualified semantic negatives, nonanswers in the main correctness contrast, capped fitting traces and cross-role qualification families are rejected. The requested independent review tool is unavailable in this session; this local review is explicitly not an independent second review.
+
+
+\noindent \textbf{Post-state:} PLAN commit 9b7e4f5; implementation commit b39e223; execution artifacts in the isolated Cycle 20 root. Raw records, activation arrays and the large input/review files remain local artifacts referenced by hash; compact manifests and reports are versioned with this execution record. The primary intervention metric and the >=3-pp efficacy prediction remain UNTESTED. Completion here means the authorized bounded preparation/pilot stage reached its declared stop, not that the full causal study succeeded.
+
+
+\noindent \textbf{Numerical activation audit:} \texttt{reports/pilot.features.json} checked all 480 archives: finite values, prompt shape 4096, generated-state count exactly min(64, output\_tokens-1), and zero baseline intervention calls. Identical-input prompt features are bit-identical across greedy/sampled runs (maximum absolute difference 0), supporting the intended unsteered gate readout contract. \texttt{reports/pilot.completed.manifest.json} additionally authenticates all 480 complete record files, 480 feature archives and two review files (962 artifacts), including derived record metadata. This audit establishes engineering integrity, not semantic correctness.
+
+
 
 \end{document}
