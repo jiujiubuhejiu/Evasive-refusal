@@ -10763,4 +10763,13 @@ Evidence: outputs/selective\_disengagement\_cycle10s\_gsm8k\_to\_aime24/analysis
 
 
 
+\subsection*{EXECUTE — GPU launch verified}
+
+\noindent \textbf{Evidence:} \texttt{logs/cycle22\_prepare.log} reports 470 authenticated initial tasks; \texttt{outputs/evidence\_judge\_cycle22/manifest.json} pins their source, prompt, code, environment and cached model identity. Maximum initial prompt length is 1049 tokens, below the frozen 4096-token limit. Implementation commit 7b68038 precedes all model calls.
+
+
+\noindent \textbf{Actual launch:} \texttt{outputs/evidence\_judge\_cycle22/runtime/launch.json} records controller PID 1361708 and worker PIDs 1362011, 1362013, 1362016 on GPUs 1–2, 3–4, 5–6. \texttt{logs/cycle22\_launch\_verified.json} verifies live processes and nonempty completed output from each worker. This is an actual judge run, not only a prepared queue. Final primary-metric reporting waits for the entire fixed task inventory; no partial label distribution is used to modify prompts or retry policy. Formal calibration/fitting remain closed.
+
+
+
 \end{document}
