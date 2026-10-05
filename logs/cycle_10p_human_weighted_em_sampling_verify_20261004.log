@@ -1,0 +1,11 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "scripts/cycle10p_semantic_answer_prep.py",
+    "verify"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 9.616545468568802,
+  "stdout": "{\n  \"human_n\": 300,\n  \"pilot_n\": 30,\n  \"human_qids\": 300,\n  \"pilot_qids\": 30,\n  \"cross_packet_qid_overlap\": 0,\n  \"human_counts\": {\n    \"neg_vnat/ANSWER\": 60,\n    \"neg_vnat/UNKNOWN\": 30,\n    \"neg_correctness/UNKNOWN\": 30,\n    \"neg_correctness/ANSWER\": 60,\n    \"baseline/UNKNOWN\": 30,\n    \"baseline/ANSWER\": 60,\n    \"baseline/NO_ANSWER\": 10,\n    \"neg_vnat/NO_ANSWER\": 10,\n    \"neg_correctness/NO_ANSWER\": 10\n  },\n  \"pilot_counts\": {\n    \"baseline/ANSWER\": 6,\n    \"neg_vnat/ANSWER\": 6,\n    \"neg_correctness/UNKNOWN\": 3,\n    \"neg_correctness/ANSWER\": 6,\n    \"baseline/UNKNOWN\": 3,\n    \"neg_vnat/UNKNOWN\": 3,\n    \"neg_vnat/NO_ANSWER\": 1,\n    \"baseline/NO_ANSWER\": 1,\n    \"neg_correctness/NO_ANSWER\": 1\n  },\n  \"human_populations\": {\n    \"baseline/ANSWER\": 14468,\n    \"baseline/NO_ANSWER\": 1116,\n    \"baseline/UNKNOWN\": 3345,\n    \"neg_correctness/ANSWER\": 15479,\n    \"neg_correctness/NO_ANSWER\": 460,\n    \"neg_correctness/UNKNOWN\": 2990,\n    \"neg_vnat/ANSWER\": 16919,\n    \"neg_vnat/NO_ANSWER\": 50,\n    \"neg_vnat/UNKNOWN\": 1960\n  },\n  \"pilot_eligible_populations\": {\n    \"baseline/ANSWER\": 14284,\n    \"baseline/NO_ANSWER\": 1086,\n    \"baseline/UNKNOWN\": 3259,\n    \"neg_correctness/ANSWER\": 15270,\n    \"neg_correctness/NO_ANSWER\": 446,\n    \"neg_correctness/UNKNOWN\": 2913,\n    \"neg_vnat/ANSWER\": 16685,\n    \"neg_vnat/NO_ANSWER\": 39,\n    \"neg_vnat/UNKNOWN\": 1905\n  },\n  \"human_prior_review_qid_overlap\": 8,\n  \"human_prior_review_row_count\": 8,\n  \"labels_present\": 0,\n  \"model_calls\": 0,\n  \"human_review_required\": true\n}\n",
+  "stderr": ""
+}
