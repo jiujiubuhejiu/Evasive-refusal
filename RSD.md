@@ -8602,3 +8602,7 @@ Plan ae99c77491d85a4e51c43d2cdf218ec813512456 is implemented by scripts/cycle10p
 Completed all 23 baseline responses before aggregate scoring.
 
 Evidence: outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/test/baseline/generations.manifest.json; bytes=302; SHA256 58f47d16876b1d12e945a6638427acb8e4b6561860bb8117dece080a4d2177fe; plan bf1eb86ff1f6a145a942296973108e60361f30f4; config SHA256 e46b4aac213cd19d6991648b46504a2896afa7537a7243af1a44e46a02247cc8. Frozen GSM8K 1/1962 contrast transferred to AIME-24; the singleton SER semantic label is disputed.
+
+### Status audit — Track 10S intervention started (20261005T032555Z)
+
+The human asks for current results. Baseline generation is complete at 23/23, with 402,284 output tokens and 5 responses truncated at the fixed 32,768-token cap. The controller automatically started neg_vnat on GPU 7: completed=0/23, allocated=1, first response in flight; child PID 612861 alive for 3 minutes at inspection. Controller PID 199015 is alive, total elapsed 5 h 16 min 48 s. GPU 7 reports 4,162 MiB and 56% utilization. analysis/summary.json does not yet exist, so no baseline accuracy, intervention accuracy or improvement result has been calculated. Both arms will be scored together under the frozen all-23 denominator. Evidence: logs/cycle_10s_status_20261005T032555Z.json (SHA256 162c4caa2a34d769eddf44db1cca98b2061707b0b2541b0bd06443b47544c7ac) and the source artifacts recorded therein. No new experiment, early scoring or configuration changes were performed.
