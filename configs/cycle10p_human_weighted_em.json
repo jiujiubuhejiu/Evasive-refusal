@@ -1,0 +1,15 @@
+{
+  "root": "outputs/selective_disengagement_cycle10p_human_weighted_em_20261004",
+  "packet": "outputs/selective_disengagement_cycle10p_semantic_answer_20261004_r2",
+  "score_root": "outputs/selective_disengagement_cycle10p_answer_extractor_v3_scoring_20261004",
+  "reviewers": {
+    "A": {"filename": "reviewer_A.completed (1).csv", "sha256": "97710ef60637108d8f69c0e8ffe55cc1cb53c604fef2f49ab0432fb9ee72f465"},
+    "B": {"filename": "reviewer_B.completed.csv", "sha256": "69de5c59f2bb3150477d0bd5197114ad9d12012910c84384764fae7b7202bb72"}
+  },
+  "scores_sha256": "48561fc7545eacbfd406e726ec2bd32aa8c760478d98b61058e61ecbd2814b7e",
+  "bootstrap_replicates": 20000,
+  "seed": 20261004,
+  "interval": "pointwise percentile 95%, conditional on selected IDs and current labels",
+  "variants": ["main", "unflagged_union", "agreement_only"],
+  "model_calls": 0
+}
