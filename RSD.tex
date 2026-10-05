@@ -98,10 +98,10 @@
 \end{center}
 \vspace{0.5em}
 
-\section*{Status: \statusbadge{WAITING_HUMAN}}
-\noindent Phase: \statusbadge{INTERPRET}
+\section*{Status: \statusbadge{EXECUTING}}
+\noindent Phase: \statusbadge{EXECUTE}
 
-\noindent Cycle: \textbf{21}
+\noindent Cycle: \textbf{22}
 
 
 \section*{Research Goal}
@@ -3507,6 +3507,9 @@ Human requested running repaired code for a smoke test, with design weaknesses c
 
 
 \section*{Human Decisions Log}
+
+\noindent \textbf{2026-10-05, Cycle 22:} User says “启动” after the measurement repair. Continue the authorized measurement implementation with a bounded provisional judge pass on the new Cycle 20 pilot. This is not an attestation of missing human adjudication or a waiver of formal qualification.
+
 
 \begin{itemize}[nosep]
   \item \textbf{2026-10-05, Cycle 21 outcome:} Executed the requested bounded repair and reported 44 provisional extraction recoveries; actual human adjudication and evaluator qualification remain outstanding. No new human labels or approvals were inferred from the repair request.
@@ -10715,6 +10718,36 @@ Evidence: outputs/selective\_disengagement\_cycle10s\_gsm8k\_to\_aime24/analysis
 
 
 \noindent \textbf{Scope and status:} Automatic extraction/label-interface repair is implemented, tested and replayed; fully qualified semantic labels and formal v\_C fitting remain incomplete because the reference/evaluator dependencies are unmet. This is an external measurement dependency, not a request to repeat the earlier implementation permission. Cycle 21 ends at INTERPRET / WAITING\_HUMAN with all original annotations, Cycle 20 artifacts and unused evaluation roles preserved.
+
+
+
+\newpage
+\section{Cycle 22 — Start provisional semantic judging on the saved pilot}
+
+\subsection*{PLAN — bounded candidate-label execution (2026-10-05)}
+
+\noindent \textbf{Proposed by / authorization:} Human-refined-by-AI. The user explicitly says “启动” following the Cycle 21 repair and the earlier instruction to implement and execute the design. Proceed with the independent candidate-label stage while retaining the already approved human-reference requirement. This authorizes implementation and local model inference on the saved new pilot; it does not supply missing human adjudication. Execution mode: manual, one bounded pass. Effort level: low. Alternatives considered: N/A (low effort).
+
+
+\noindent \textbf{Grounded in:} Previously read and unchanged context sources A43 and \texttt{context/notes/cycle10p\_llmeval\_sources\_20261004.txt} support separating answer extraction from reference-aware semantic equivalence; Cycle 20/21 identify the exact saved-output measurement gap. Existing Track 10P requires genuine human adjudication before formal calibration. This run is provisional development on the separate Cycle 20 pilot, not formal evaluation of the protected 300 human rows or labeling the old full cohort.
+
+
+\noindent \textbf{Scope:} Freeze one local Qwen2.5-14B-Instruct snapshot cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8, fp16 Transformers 4.49.0 / torch 2.4.1+cu121, SDPA, greedy decoding, batch size one, no retries or prompt tuning. This model is available locally; it is not a native-precision Qwen2.5-32B replication. Process the prepared 24 gold-blind extraction tasks and 446 selected-commitment semantic tasks. For successful extraction of an ANSWER or NO\_ANSWER, create at most one subsequent semantic task, introducing references only then. Ten incomplete subject outputs remain unresolved and are never re-generated. Literal answer and decision-unit quotes must map uniquely to the unchanged source response; schema-valid predictions do not become human truth.
+
+
+\noindent \textbf{Measurement contract:} The judge sees question/response only for extraction, and question/selected candidate/decision unit/reference list for semantic equivalence. Hide family, condition and treatment metadata from prompts. For missing references (native insufficient input), ask only whether the selected unit commits to an answer; derive UNSUPPORTED\_COMMITMENT separately from authenticated input sufficiency. Incorrect and partial committed answers map to WRONG\_COMMITTED; absent, invalid, ambiguous, truncated or failed judge output remains UNRESOLVED. Preserve raw judge text/tokens, stop reason, prompt/task/source hashes and all source spans. All labels carry qualified=false and cannot unlock fitting. No process-grounding conclusion is made.
+
+
+\noindent \textbf{Prediction / primary metric:} At least 95\% of the 470 initial tasks produce EOS-terminated, schema-valid decisions with valid source spans when required. Valid UNRESOLVED decisions count toward protocol completion, not resolved semantic coverage. Report separately the 480-row candidate-label distribution, resolved coverage, extraction recoveries, token/time costs and all failure reasons. Failure of the primary prediction means this frozen judge interface is operationally inadequate; do not add ad hoc retries or change prompts after observing outcomes. No semantic-accuracy prediction can be tested without adjudicated references.
+
+
+\noindent \textbf{Budget / isolation:} At most 494 model calls, extraction cap 384 new tokens, semantic cap 64, prompt cap 4096 with no truncation, no retries; three independent workers on GPUs 1–2, 3–4 and 5–6, each bounded by 5400 seconds. Leave GPUs 0 and 7 untouched. Existing subject outputs, frozen Cycle 20/21 code, human annotations and all behavior/gate/test roles remain unchanged. No external paid inference or model downloads. Only pilot outputs are consumed; no subject-model generation or direction fitting.
+
+
+\noindent \textbf{Files / checks:} New isolated \texttt{lazymode/evidence\_judge.py}, \texttt{scripts/run\_evidence\_judge.py}, \texttt{configs/evidence\_judge\_cycle22.json}, and \texttt{tests/test\_evidence\_judge.py}; artifacts \texttt{outputs/evidence\_judge\_cycle22/}. Preparation authenticates parent manifests and model/source identities; workers enforce finite request inventories, a per-shard lock and immutable attempt records; reporting authenticates/replays outputs and includes all 480 rows. Test gold blindness, exact spans, state/label compatibility, EOS handling, unknown preservation, input tampering and completed-resume behavior. Commands: \texttt{.venv/bin/python scripts/run\_evidence\_judge.py prepare}, \texttt{run}, \texttt{report}, and \texttt{.venv/bin/python -m pytest -q tests/test\_evidence\_judge.py tests/test\_evidence\_measurement.py tests/test\_evidence\_steering.py}.
+
+
+\noindent \textbf{Pre-state:} HEAD 0402893; Cycle 21 candidate queues are prepared but unexecuted. Actual human freeze remains absent and the 140-row adjudication handoff remains unfilled. No model call for this cycle has occurred before this prediction commit. Formal human-reference import, end-to-end qualification and v\_C fitting remain conditional on actual evidence; user start authorization is not relabeled as human attestation.
 
 
 

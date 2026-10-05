@@ -1,8 +1,8 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: INTERPRET
-## Cycle: 21
+## Status: EXECUTING
+## Phase: EXECUTE
+## Cycle: 22
 
 ## Research Goal
 [auto-imported, please review] Characterize natural soft evasive refusal (SER) in Llama-3.1-8B-Instruct and determine whether the Layer-12 natural direction v_nat is a behaviorally meaningful and causally useful axis of unwarranted reasoning disengagement. The imported project builds a chain from natural behavior labels to representation, bidirectional intervention, cognitive-load recruitment, and early-generation mechanism. The principal unresolved goal is to test whether suppressing v_nat selectively improves grounded reasoning on answerable hard tasks while preserving epistemically warranted and safety-motivated refusal.
@@ -2389,6 +2389,8 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 Human requested running repaired code for a smoke test, with design weaknesses controlled so findings remain valid. One bounded v4 implementation and smoke is authorized; positive SER effects are not presumed.
 
 ## Human Decisions Log
+
+**2026-10-05, Cycle 22:** User says “启动” after the measurement repair. Continue the authorized measurement implementation with a bounded provisional judge pass on the new Cycle 20 pilot. This is not an attestation of missing human adjudication or a waiver of formal qualification.
 
 - **2026-10-05, Cycle 21 outcome:** Executed the requested bounded repair and reported 44 provisional extraction recoveries; actual human adjudication and evaluator qualification remain outstanding. No new human labels or approvals were inferred from the repair request.
 
@@ -9558,3 +9560,24 @@ Evidence: outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/analysis/summ
 **Next prerequisite:** Complete the existing adjudication template, authenticate/freeze the real references, and qualify a frozen composed extraction-plus-semantic evaluator on independently reserved cases with the unchanged accuracy, precision and coverage targets. Then batch-label the subject's own saved/generated trajectories and freeze the revised downstream fitting interface. The prepared 24 extraction and 446 semantic tasks provide a concrete handoff; they are not already executed judge outputs. Subject trajectories can be reused. Calibration on historical shorter outputs should be supplemented by an independent check of the new prompt/length population before claiming transfer reliability.
 
 **Scope and status:** Automatic extraction/label-interface repair is implemented, tested and replayed; fully qualified semantic labels and formal v_C fitting remain incomplete because the reference/evaluator dependencies are unmet. This is an external measurement dependency, not a request to repeat the earlier implementation permission. Cycle 21 ends at INTERPRET / WAITING_HUMAN with all original annotations, Cycle 20 artifacts and unused evaluation roles preserved.
+
+
+## Cycle 22 — Start provisional semantic judging on the saved pilot
+
+### PLAN — bounded candidate-label execution (2026-10-05)
+
+**Proposed by / authorization:** Human-refined-by-AI. The user explicitly says “启动” following the Cycle 21 repair and the earlier instruction to implement and execute the design. Proceed with the independent candidate-label stage while retaining the already approved human-reference requirement. This authorizes implementation and local model inference on the saved new pilot; it does not supply missing human adjudication. Execution mode: manual, one bounded pass. Effort level: low. Alternatives considered: N/A (low effort).
+
+**Grounded in:** Previously read and unchanged context sources A43 and `context/notes/cycle10p_llmeval_sources_20261004.txt` support separating answer extraction from reference-aware semantic equivalence; Cycle 20/21 identify the exact saved-output measurement gap. Existing Track 10P requires genuine human adjudication before formal calibration. This run is provisional development on the separate Cycle 20 pilot, not formal evaluation of the protected 300 human rows or labeling the old full cohort.
+
+**Scope:** Freeze one local Qwen2.5-14B-Instruct snapshot cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8, fp16 Transformers 4.49.0 / torch 2.4.1+cu121, SDPA, greedy decoding, batch size one, no retries or prompt tuning. This model is available locally; it is not a native-precision Qwen2.5-32B replication. Process the prepared 24 gold-blind extraction tasks and 446 selected-commitment semantic tasks. For successful extraction of an ANSWER or NO_ANSWER, create at most one subsequent semantic task, introducing references only then. Ten incomplete subject outputs remain unresolved and are never re-generated. Literal answer and decision-unit quotes must map uniquely to the unchanged source response; schema-valid predictions do not become human truth.
+
+**Measurement contract:** The judge sees question/response only for extraction, and question/selected candidate/decision unit/reference list for semantic equivalence. Hide family, condition and treatment metadata from prompts. For missing references (native insufficient input), ask only whether the selected unit commits to an answer; derive UNSUPPORTED_COMMITMENT separately from authenticated input sufficiency. Incorrect and partial committed answers map to WRONG_COMMITTED; absent, invalid, ambiguous, truncated or failed judge output remains UNRESOLVED. Preserve raw judge text/tokens, stop reason, prompt/task/source hashes and all source spans. All labels carry qualified=false and cannot unlock fitting. No process-grounding conclusion is made.
+
+**Prediction / primary metric:** At least 95% of the 470 initial tasks produce EOS-terminated, schema-valid decisions with valid source spans when required. Valid UNRESOLVED decisions count toward protocol completion, not resolved semantic coverage. Report separately the 480-row candidate-label distribution, resolved coverage, extraction recoveries, token/time costs and all failure reasons. Failure of the primary prediction means this frozen judge interface is operationally inadequate; do not add ad hoc retries or change prompts after observing outcomes. No semantic-accuracy prediction can be tested without adjudicated references.
+
+**Budget / isolation:** At most 494 model calls, extraction cap 384 new tokens, semantic cap 64, prompt cap 4096 with no truncation, no retries; three independent workers on GPUs 1–2, 3–4 and 5–6, each bounded by 5400 seconds. Leave GPUs 0 and 7 untouched. Existing subject outputs, frozen Cycle 20/21 code, human annotations and all behavior/gate/test roles remain unchanged. No external paid inference or model downloads. Only pilot outputs are consumed; no subject-model generation or direction fitting.
+
+**Files / checks:** New isolated `lazymode/evidence_judge.py`, `scripts/run_evidence_judge.py`, `configs/evidence_judge_cycle22.json`, and `tests/test_evidence_judge.py`; artifacts `outputs/evidence_judge_cycle22/`. Preparation authenticates parent manifests and model/source identities; workers enforce finite request inventories, a per-shard lock and immutable attempt records; reporting authenticates/replays outputs and includes all 480 rows. Test gold blindness, exact spans, state/label compatibility, EOS handling, unknown preservation, input tampering and completed-resume behavior. Commands: `.venv/bin/python scripts/run_evidence_judge.py prepare`, `run`, `report`, and `.venv/bin/python -m pytest -q tests/test_evidence_judge.py tests/test_evidence_measurement.py tests/test_evidence_steering.py`.
+
+**Pre-state:** HEAD 0402893; Cycle 21 candidate queues are prepared but unexecuted. Actual human freeze remains absent and the 140-row adjudication handoff remains unfilled. No model call for this cycle has occurred before this prediction commit. Formal human-reference import, end-to-end qualification and v_C fitting remain conditional on actual evidence; user start authorization is not relabeled as human attestation.

@@ -1,0 +1,22 @@
+{
+  "cycle": 22,
+  "root": "outputs/evidence_judge_cycle22",
+  "measurement_config": "configs/evidence_measurement_cycle21.json",
+  "measurement_root": "outputs/evidence_measurement_cycle21_v2",
+  "model_snapshot": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--Qwen--Qwen2.5-14B-Instruct/snapshots/cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+  "dtype": "float16",
+  "attention": "sdpa",
+  "gpu_groups": ["1,2", "3,4", "5,6"],
+  "max_memory_gib_per_gpu": 18,
+  "max_input_tokens": 4096,
+  "extraction_max_new_tokens": 384,
+  "semantic_max_new_tokens": 64,
+  "maximum_model_calls": 494,
+  "maximum_worker_seconds": 5400,
+  "retries": 0,
+  "expected_outputs": 480,
+  "expected_extraction_tasks": 24,
+  "expected_semantic_tasks": 446,
+  "prediction_minimum_valid_initial_fraction": 0.95,
+  "qualified_for_fitting": false
+}
