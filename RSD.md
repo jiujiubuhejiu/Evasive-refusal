@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 22
 
 ## Research Goal
@@ -9612,3 +9612,14 @@ Evidence: outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/analysis/summ
 **Verification:** `.venv/bin/python scripts/run_evidence_judge.py report` reauthenticated all source/task identities and replayed each raw judge decision, reproducing the immutable report (`logs/cycle22_verify.log`). `completed.manifest.json` binds the candidate labels, all 481 judge records and attempt records, 11 followup tasks and method metadata. The final contract suite passes 63 tests (`logs/cycle22_final_tests.log`); `git diff --check` passes. The shared Cycle 20/21 source identity remains intact. Local review confirms that semantic disagreement and invalid output reduce coverage rather than becoming convenient negatives. The SDPA loader warning was checked against the pinned model config/local implementation: use_sliding_window=false, and active attention checks this flag; no configuration was changed. No independent reviewer was available.
 
 **Post-state / limits:** PLAN c15e5f5, runtime 7b68038, verified launch 3ebee8f. Compact manifests/reports and logs are versioned; large raw outputs remain local and hash-bound. This completes the bounded provisional measurement pass. Human calibration remains unperformed and actual human/freeze.json remains absent. Formal v_C fitting, causal efficacy, process grounding and end-to-end reliability remain untested.
+
+
+### INTERPRET — automatic candidates are available; qualified supervision is still missing
+
+**Analysis:** The previously missing automatic runtime now executes the saved task queues and produces reproducible candidate decisions. The operational prediction passes: 95.7447% valid compatible initial decisions versus >=95% predicted, a +0.7447-pp margin. This is a schema/state-completion result. It does not demonstrate 95% semantic accuracy or precision; valid unresolved decisions were included as preregistered.
+
+**Measurement consequence:** Full-denominator resolved coverage is only 84.1667%, 5.8333 pp below the existing 90% requirement. Some literal candidate spans cannot be confidently classified, so extraction coverage overstates usable semantic supervision. The 20 invalid initial decisions and 34 unresolved semantic decisions identify a concrete remaining measurement gap. None is reassigned merely to satisfy the coverage target. Candidate correct-versus-wrong counts must not be interpreted as qualified training labels or evidence that the proposed steering direction works.
+
+**Remaining dependencies:** The 140-row genuine-human adjudication handoff is still pending at `outputs/selective_disengagement_cycle10p_human_weighted_em_20261004/human/adjudication.template.csv`. Completing and authenticating those references is necessary for independent qualification; it alone cannot repair the observed coverage shortfall. A subsequent evaluator revision needs its own frozen contract and independent assessment, including transfer to these newer, longer outputs. Keep pilot-derived evaluator development separate from protected qualification rows. All candidate decisions and failures are available for review without regenerating subject trajectories.
+
+**Scope and stopping point:** The user's start request was carried out as actual bounded local inference, and the provisional batch is complete. Formal semantic qualification, v_C fitting and intervention testing remain incomplete. No permission was invented, no human label attestation was synthesized, and no sealed test was consumed. Cycle 22 ends at INTERPRET / WAITING_HUMAN because required reference evidence and measurement adequacy remain unresolved, not because another general implementation permission is needed.
