@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 27
 
 ## Research Goal
@@ -2588,6 +2588,9 @@ Human requested running repaired code for a smoke test, with design weaknesses c
 - 2026-10-03: Human explicitly requested the isolated Track 10Q-J1 one-example cross-family judge test on diligent_example_2580276c, preferring locally available Llama 8B Instruct. Execute that bounded test; preserve the main Qwen judge and all original data.
 
 - 2026-10-03: Human selected adding the exact GSM8K official worked reference answer for Track 10Q-J2, retaining the same saved Qwen3 output and Llama judge. This authorizes the isolated one-example prompt test; the earlier format-only draft is not selected.
+
+**2026-10-06, Cycle 27 execution outcome:** The user's independent-replication then fixed-direction causal instruction was implemented as one frozen bounded pipeline. All 2400 replication outputs and exact verification completed; all five geometric/support screens pass, while label coverage 89.3333% fails the prespecified 90% gate. The causal stage was therefore not launched, and the 60 test questions remain ungenerated. Results and a targeted measurement-contract successor proposal are presented for review; no threshold waiver or approval of a revised protocol is inferred.
+
 
 ## Open Questions
 
@@ -10416,6 +10419,19 @@ While checking dependencies for the P1 revision, outputs/gsm8k_steering_cycle24/
 **Failed gate / preserved evaluation:** Coverage is 0.6667 percentage points below the frozen minimum. The existing parser marks 240 EOS responses as “Not a single exact numeric value”; another 16 are incomplete outputs. The inventory audit preserves deterministic example selections without consulting references or assigning new labels: examples include `FINAL: $11` and a symbolic `FINAL: 4*sqrt(2)`. These examples do not establish that all unresolved answers are correct or safely recoverable. No old label, grammar, cutoff or direction was changed. All five noncoverage screens pass, but the conjunction does not. There are zero causal attempts, zero causal records and no causal request inventory; the 60 selected official-test questions remain ungenerated. Neither the +3-point/-5% working prediction nor any causal confidence interval has been tested.
 
 **Post-execute review / bounds:** `logs/cycle27_post_execute_review.json` records local source and artifact review: frozen source hashes remain identical to the pre-inference implementation; the 74 passing contract/regression tests remain applicable and were not needlessly rerun. Question independence, fixed-vector identity, token alignment, complete denominators, gate suppression and exact report replay were checked. No independent automated code-review tool is available, so this is a local review with executable contracts. The primary limitation is measurement coverage and the selected labeled subset, not a runtime failure. Total run artifacts are 1,186,237,844 bytes; 2400 requests and 444515 generated tokens are within all frozen bounds. Raw records, attempts and activations are retained locally and hash-bound by the committed completed-stage seal. No additional experiment, reclassification, gate fit or efficiency-vector fit was performed.
+
+
+### INTERPRET — Cycle 27 confirms late outcome alignment, withholds causal qualification
+
+**Evidence / prediction delta:** Execution closure 8d54c5e preserves the authenticated independent report and exact verification. The fixed candidate's cosine to the new mean is 0.741812 (0.491812 above the 0.25 gate); the tail32 split median is 0.541334 (0.291334 above its gate), the deterministic split is 0.505663, and the within-question permutation p is 0.001949. Support is 70 mixed questions, ten above the minimum. All five noncoverage criteria pass. Coverage is 0.893333, 0.006667 below 0.90, so the declared conjunction fails. The primary working prediction of >=3 accuracy points and <=0.95 token ratio is **not evaluated**, rather than confirmed or refuted: the protected causal stage has zero requests.
+
+**Hypothesis update:** The late-window outcome association now has independent-question support within the declared exact-label subset, beyond Cycle 26 development evidence. The same independent data again show unstable early32 contrasts, strengthening the temporal-alignment observation. The original direction was never replaced by the independent estimate. This supports retaining the current Llama subject and frozen tail32 candidate; it does not establish a universally valid reasoning direction or a useful actuator. Tail32 may encode numeric/content/style differences near completion, and final-answer labels do not certify intermediate reasoning, evidence use or preservation of self-correction. The observed association can coexist with no benefit or harm when the vector is injected earlier.
+
+**Measurement interpretation:** The complete baseline has verified accuracy 80.9583% and mean cost 185.214583 generated tokens, including unknowns/caps. These cannot be presented as an accuracy gain or token saving. The 240 EOS parse failures and 16 caps explain why coverage is below the predetermined guard; the deterministic examples demonstrate at least one presentation mismatch (`$11`) and at least one nonnumeric symbolic answer. They do not justify relabeling every unknown or lowering the threshold. The coverage requirement failed by a small numerical margin, but that does not waive the gate after results are known. This is a completed scientific/measurement no-go with successful technical execution and verification.
+
+**Next dependency / targeted proposal:** Address the demonstrated numeric-answer contract gap before using the unopened 60-question causal allocation. Grounded in A79's public exact-answer supervision and A85's separation of development from confirmation, a successor should define a gold-blind conservative presentation normalizer, test currency/format wrappers and ambiguous/adversarial endings, and audit saved unknowns as development evidence only. Preserve wrong as well as correct recoveries; do not execute arbitrary expressions, infer omitted units, choose a gold-matching number or accept incomplete responses. Freeze any new grammar and then qualify it on fresh responses, without retroactively turning this failed Cycle 27 gate into a pass. Keep the original v_C bytes, layer, magnitude, timing, sign/random controls and the full-cohort joint accuracy/token endpoint fixed when resuming causal evaluation (A53/A52). No new candidate fitting, condition vector or separate efficiency vector is justified by the present result.
+
+**Open question / review state:** Can a narrowly specified answer-format repair reach the existing coverage requirement on fresh outputs without creating false commitments? After that qualification, does the unchanged online operator actually improve both accuracy and cost? Cycle 27's bounded execution and interpretation are complete; the causal objective remains pending measurement qualification. Root status is WAITING_HUMAN / INTERPRET / Cycle 27, with all original predictions, failed-gate evidence and sealed test inputs preserved. This state applies to the main track only; the separately authorized P1/Qwen work keeps its own state and resources.
 
 
 ### EXECUTE COMPLETE — P1 Qwen v3 stopped at answer-measurement qualification (2026-10-06)
