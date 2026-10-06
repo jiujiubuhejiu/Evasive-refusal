@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 30
 
 ## Research Goal
@@ -2614,6 +2614,8 @@ Human requested running repaired code for a smoke test, with design weaknesses c
 
 
 - 2026-10-06, Cycle 30: Human says "启动新实验", approving the frozen Cycle 30 manual prefix-control PLAN (f836429). Proceed with implementation, input freeze, bounded execution and verification; no new model/vector/gate search authorized.
+
+- 2026-10-06, Cycle 30: User asks whether execution is still running. Inspection finds all generations completed and a final JSON report-comparison failure. Existing execution authorization covers the isolated zero-model-call verifier repair; all original stage artifacts replay byte-exactly. Cycle 30 is complete and interpreted; no follow-on experiment is launched.
 
 ## Open Questions
 
@@ -10884,3 +10886,16 @@ The user's status inquiry found all 240 native, 40 replay and 3,360 logical fork
 **Post-execute Codex review:** The 192 scoped tests pass. Source review and complete artifact replay confirm full-cohort/no-op retention, unchanged question/GPU/RNG blocking, fixed primary and five-random comparator, and no outcome-dependent refit or metric selection. The serialization recovery changes only how an already frozen report is compared to its persisted form. The original frozen `verify` entrypoint retains its historical integer-key bug; `scripts/verify_gsm8k_prefix_control.py` and its sealed recovery audit document the completed correction. No independent automated code-review tool was available; this is direct Codex review plus deterministic tests/audits, not a separate-agent review.
 
 **Commit range / evidence:** Implementation 508d0b5, input freeze f990ad9, live launch 803795e, opportunity gate c9e8c5a, replay gate fd49fb9, verification recovery ceb369e. Raw generations/attempts remain on disk, with all paths and hashes bound by the completed stage seals. Logs: `logs/cycle30_run.log`, `logs/cycle30_tests.log`, `logs/cycle30_recovery_tests.log`, `logs/cycle30_verification_recovery.log`.
+
+
+### INTERPRET — Cycle 30: locality preserves a small point estimate, not direction-specific control
+
+**Prediction delta:** The frozen expectation was a primary effect within [-3,+3] pp, centered at zero. Actual checkpoint-128 +v_C effect is +1.25 pp, CI [0,+2.9167] pp, consistent with the skeptical magnitude prediction. It does not contradict that prediction with a strictly positive lower bound, and its +0.4167 pp advantage over the five-random mean has CI [-0.75,+1.6667] pp. The primary specificity conjunction fails. This is an inconclusive efficacy result at the tested operator/dose, not an equivalence test or proof that all forms of activation control fail.
+
+**Interpretation of efficiency:** Net primary savings are 840 tokens across 240 paired responses. The prespecified descriptive transition decomposition shows that correct-to-correct pairs use 48 more tokens, and the three known wrong-to-correct repairs use 68 more. The two correct-to-nonanswer transitions save 241 tokens; the two unresolved-to-wrong transitions save 365. Together these latter two categories contribute 606/840 = 72.1429% of signed net savings. These post-treatment categories are descriptive, not causally valid deployment subgroups, and an unresolved baseline cannot be treated as a known error or known correct response. The full-cohort token interval includes no reduction. Consequently, the observed -1.8995% token point estimate does not establish more efficient correct reasoning.
+
+**Hypothesis update / limitations:** The original tail32 mean direction remains an outcome-associated representation with no established direction-specific correctness-and-cost intervention benefit. This same-prefix test removes prefix/RNG/cache mismatch as an explanation within its matched comparisons; applying a short local pulse still does not meet the predeclared promotion criteria. It does not uniquely compare timing versus cumulative exposure against Cycle 29, and the earlier and current cohorts/decoding primaries differ. Reverse and random directions also produce small positive correctness changes; reverse and random_3104 each yield 221 correct at checkpoint 128 versus 219 for +v_C, descriptively. The baseline's 90% correctness and only 17 known wrong parents also limit available known-error repair opportunities. The 100-question prefix-eligibility guard measures whether action is reachable, not whether it can improve the outcome. The secondary 64-token result cannot replace the frozen primary.
+
+**Decision and next-step boundary:** Close this bounded test without promoting the candidate and stop expanding the same frozen dense direction within this branch. Do not initiate a layer/dose sweep, v_E or CAST-style gate merely to rescue the observed point estimate. Before another experiment, review the completed parallel model/behavior feasibility evidence and choose a separately preregistered construction or action-benefit study. A future method must distinguish reachable reasoning state, probability of a baseline error and causal benefit from the proposed action; none of those alone supplies the other labels. Independent question splits, repeated matched-prefix outcomes, known-wrong repairs and lost-correct cases must remain explicit. Evidence-insufficient preservation and grounded reasoning still require their planned contextual tests; this arithmetic experiment does not establish them. No subsequent experiment is authorized or launched by this interpretation.
+
+**State:** COMPLETE / verified=true for Cycle 30 artifacts, with the original controller failure and exact-byte recovery audit preserved. Root WAITING_HUMAN / INTERPRET / Cycle 30. Execution completion commit and the recovery seal bind the final result; the original frozen direction, labels and endpoint definitions remain unchanged.
