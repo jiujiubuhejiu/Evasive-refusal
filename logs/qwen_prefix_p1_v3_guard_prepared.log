@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "manifest_sha256": "2f8582bac71c86fc5918f878393e03903a7f899ac802d06f17debfd0f5753bd1",
+  "summary": {
+    "eligible_train_roots": 5038,
+    "excluded_historical_keys": 2495,
+    "excluded_prior_p1_roots": 204,
+    "historical_files_audited": 166,
+    "max_prompt_tokens": 170,
+    "model_calls": 0,
+    "role_overlap": 0,
+    "roles": {
+      "calibration": 24,
+      "fit": 48,
+      "pilot": 12,
+      "test": 120
+    },
+    "roots": 204
+  }
+}

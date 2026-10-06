@@ -1,0 +1,20 @@
+{
+  "supervisor_pid": 2300153,
+  "time": 1791267878.642648,
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=30",
+    "86430",
+    "/common/users/wx139/code/LazyMode/.venv-qwen3/bin/python",
+    "-u",
+    "scripts/run_qwen_prefix_p1.py",
+    "run"
+  ],
+  "log": "logs/qwen_prefix_p1_v3_run_qwenenv.log",
+  "implementation_commit": "3ce412a",
+  "gpu": 7,
+  "prior_launcher_failed_before_run_started": true,
+  "prior_model_attempts": 0,
+  "source_config_data_changes": false
+}

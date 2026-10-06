@@ -1,0 +1,28 @@
+{
+  "time_utc": "2026-10-06T06:27:04Z",
+  "controller_pid": 2300154,
+  "status": {
+    "active_name": "512:F",
+    "active_request": "cf8f286715bb86b0e788671d",
+    "calls_started": 5,
+    "completed_charged_tokens": 4585,
+    "pid": 2300154,
+    "stage": "pilot",
+    "state": "RUNNING"
+  },
+  "budget": {
+    "calls": 4,
+    "charged_tokens": 4585,
+    "elapsed_seconds": 135.80543123185635
+  },
+  "completed_pilot_records": 4,
+  "replays": [
+    {
+      "passed": true,
+      "request_id": "72f8c8582e8d2e451c2ebaf4",
+      "root_id": "1b7f97367e68178a896f1cbe9faf52df3dffed895b469a67363b59bf3dfe6721"
+    }
+  ],
+  "gpu_state": "7, 9206 MiB, 80 %",
+  "manifest_identity": "2f8582bac71c86fc5918f878393e03903a7f899ac802d06f17debfd0f5753bd1"
+}

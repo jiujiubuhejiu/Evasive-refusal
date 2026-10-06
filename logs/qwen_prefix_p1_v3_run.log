@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 397, in from_name
+    return next(cls.discover(name=name))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/run_qwen_prefix_p1.py", line 15, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/common/users/wx139/code/LazyMode/lazymode/qwen_prefix_p1.py", line 601, in main
+    result = {"prepare": prepare, "verify": verify, "run": run}[args.command](args.config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/lazymode/qwen_prefix_p1.py", line 526, in run
+    c, root, m = authenticate(path)
+                 ^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/lazymode/qwen_prefix_p1.py", line 115, in authenticate
+    require(m["versions"] == versions(), "Environment changed")
+                             ^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/lazymode/gsm8k_steering.py", line 32, in versions
+    return {k: importlib.metadata.version(k) for k in ("torch", "transformers", "numpy", "pyarrow")}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 889, in version
+    return distribution(distribution_name).version
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 862, in distribution
+    return Distribution.from_name(distribution_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 399, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: No package metadata was found for torch

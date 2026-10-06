@@ -1,0 +1,41 @@
+{
+  "time_utc": "2026-10-06T06:25:53Z",
+  "controller_pid": 2300154,
+  "controller_process": "    PID STAT COMMAND\n2300154 Rl   /common/users/wx139/code/LazyMode/.venv-qwen3/bin/python -u scripts/run_qwen_prefix_p1.py run\n",
+  "gpu_state": "7, 9206 MiB, 96 %",
+  "status": {
+    "active_name": "replay-128",
+    "active_request": "72f8c8582e8d2e451c2ebaf4",
+    "calls_started": 2,
+    "completed_charged_tokens": 1533,
+    "pid": 2300154,
+    "stage": "pilot",
+    "state": "RUNNING"
+  },
+  "budget": {
+    "calls": 1,
+    "charged_tokens": 1533,
+    "elapsed_seconds": 49.62710918858647
+  },
+  "completed_pilot_records": 1,
+  "completed_record_summary": [
+    {
+      "request": "N",
+      "label": "UNRESOLVED",
+      "tokens": 1533,
+      "phases": {
+        "answer_tokens": 306,
+        "close_count": 1,
+        "control_tokens": 0,
+        "first_close_index": 1226,
+        "open_count": 1,
+        "reopened_thinking": false,
+        "thinking_tokens": 1227
+      },
+      "seconds": 39.61302327737212
+    }
+  ],
+  "manifest_file_sha256": "76de86ded1def019101105af3409733736c9b0523878d3ff1de03bd3e0398ca6",
+  "manifest_identity": "2f8582bac71c86fc5918f878393e03903a7f899ac802d06f17debfd0f5753bd1",
+  "real_replays": []
+}

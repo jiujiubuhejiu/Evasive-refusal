@@ -1,0 +1,18 @@
+{
+  "supervisor_pid": 2299344,
+  "time": 1791267851.0019922,
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=30",
+    "86430",
+    "/usr/bin/python3.12",
+    "-u",
+    "scripts/run_qwen_prefix_p1.py",
+    "run"
+  ],
+  "log": "logs/qwen_prefix_p1_v3_run.log",
+  "implementation_commit": "3ce412a",
+  "manifest_sha256": "76de86ded1def019101105af3409733736c9b0523878d3ff1de03bd3e0398ca6",
+  "gpu": 7
+}

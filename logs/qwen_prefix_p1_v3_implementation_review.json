@@ -1,0 +1,38 @@
+{
+  "implementation_commit": "3ce412a",
+  "tests_passed": 118,
+  "test_log": "logs/qwen_prefix_p1_v3_tests.log",
+  "code_review_kind": "local_review_and_contract_tests",
+  "independent_code_review_tool_available": false,
+  "protected_runtime_files_edited": false,
+  "new_data_summary": {
+    "eligible_train_roots": 5038,
+    "excluded_historical_keys": 2495,
+    "excluded_prior_p1_roots": 204,
+    "historical_files_audited": 166,
+    "max_prompt_tokens": 170,
+    "model_calls": 0,
+    "role_overlap": 0,
+    "roles": {
+      "calibration": 24,
+      "fit": 48,
+      "pilot": 12,
+      "test": 120
+    },
+    "roots": 204
+  },
+  "scientific_gate_waivers": 0,
+  "pre_model_launcher_correction": {
+    "cause": "Resolving the venv Python symlink selected system Python without the pinned packages.",
+    "evidence": "logs/qwen_prefix_p1_v3_run.log",
+    "run_started_at_failure": false,
+    "allocated_model_requests_at_failure": 0,
+    "resolution": "Invoke the absolute venv/bin/python path without resolving the symlink; preserve the first launch/log.",
+    "frozen_source_config_changes": false
+  },
+  "remaining_limits": [
+    "Passing the delimiter/interface gate does not establish semantic correctness or an internal vector.",
+    "Mechanical phase-token conservation cannot certify absence of unmarked reasoning after the delimiter.",
+    "All policy claims require the complete independent test; no interim selection is allowed."
+  ]
+}
