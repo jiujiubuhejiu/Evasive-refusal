@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 28
 
 ## Research Goal
@@ -2596,6 +2596,9 @@ Human requested running repaired code for a smoke test, with design weaknesses c
 
 
 **2026-10-06, Cycle 28:** User explicitly requests inspecting the 240 numerical-format failures and improving parsing coverage. This authorizes a bounded saved-output audit and conservative isolated parser repair with tests; the old Cycle 27 gate and labels remain preserved. No additional inference or scientific threshold waiver is implied.
+
+
+**2026-10-06, Cycle 28 outcome:** Completed the user-requested format inspection and isolated parser repair. Saved-cohort coverage rises from 89.3333% to 98.50% through 220 dollar-prefix recoveries (203 correct, 17 wrong); original labels and v_C are preserved, and no new model inference occurs. The repair is presented as corrected development measurement, not a retroactive pass or a causal gain.
 
 
 ## Open Questions
@@ -10557,3 +10560,14 @@ While checking dependencies for the P1 revision, outputs/gsm8k_steering_cycle24/
 **Recovered and remaining cases:** `recovered.jsonl` contains all 220 newly parsed answers with literal spans, exact values and old/new labels (157837 bytes). Of these, 203 match the reference and 17 do not; an increase in parse coverage is not equivalent to making every recovered response correct. Every one of the original 2144 resolved labels/values remains unchanged. `remaining.jsonl` preserves all 36 unresolved responses (108843 bytes): 19 lack an explicit terminal field, one contains the symbolic expression and 16 are truncated. All caps and unknowns remain in the 2400-response denominator. Total generated tokens remain 444515; neither answers nor model behavior changed.
 
 **Review / engineering checks:** `logs/cycle28_post_execute_review.json` records local review and unchanged frozen hashes. The pre-audit suite passed 150 tests; full extraction, reference grading, outcomes, recovered/remaining rows and report replay also pass. Source artifacts and original v_C are authenticated unchanged; no old source module, stage label, gate or test input was rewritten. All new artifacts total 2,874,606 bytes, under the 32 MiB CPU-only budget. No independent automated code-review tool is available. Remaining limits are the deliberately narrow extension, inherited legacy semantics and absence of fresh confirmation; the new report explicitly keeps causal_test_unlocked=false and old_gate_changed=false.
+
+
+### INTERPRET — Cycle 28 fixes a currency-format omission without changing model outcomes
+
+**Prediction / evidence:** Execution closure 9e9306b authenticates 220 recoveries and exact replay of all 2400 rows. Revised development coverage is 98.50%, 3.50 percentage points above the >=95% working prediction and 9.1667 points above the old 89.3333%. The prediction is supported on this saved cohort. All 2144 previously resolved answers keep their labels/values; 150 tests and the complete artifact verifier pass. The 220 recoveries account for 91.6667% of the original 240 EOS numeric-format failures.
+
+**Cause and interpretation:** The old numeric normalizer strips a dollar sign only as part of a paired math delimiter (`$11$`); a currency prefix (`$11`) remains outside its numeric grammar. A narrow explicit-terminal currency rule fixes that observable defect. Exact reference comparison recovers 203 correct and 17 wrong answers, increasing the measured verified-correct proportion from 80.9583% to 89.4167%. This is a correction to measurement of unchanged outputs, not improved mathematical reasoning or a steering effect. No generated token was added or removed. The 36 remaining unknowns are retained because this repair does not infer an unstated final commitment, evaluate symbolic expressions or treat truncated responses as complete.
+
+**Scope / next dependency:** The user's requested inspection, implementation and saved-output validation are complete. New consumers can explicitly import the versioned parser; frozen prior experiments still use their original source. The old Cycle 27 no-go is preserved, with the corrected development results alongside it. A successor can freeze this parser for fresh qualification and the still-unopened fixed-direction causal evaluation. Any reuse of the saved activations under repaired labels is a measurement-sensitivity analysis, not an additional independent confirmation and not permission to refit the original candidate. No model switch, threshold relaxation, new semantic judge or broader last-number rule is needed to explain the present recovered coverage. The unresolved causal accuracy/token question and any fresh qualification remain separate from this completed CPU-only repair.
+
+**Completion / state:** Zero subject/API calls, unchanged original vector and records, 2400-row exact verification and complete recovered/remaining case inventories. Main-track root state is WAITING_HUMAN / INTERPRET / Cycle 28. Independent P1/Qwen state and resources remain untouched.
