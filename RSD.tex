@@ -12138,4 +12138,16 @@ Mean generated tokens & 185.214583 & 185.214583 \\
 
 
 
+\subsection*{INTERPRET ADDENDUM — user-requested qualitative extraction review: selection contract}
+
+\noindent \textbf{Authorization / scope:} The user asks what the requirements are and requests Codex analysis of several extracted examples. This is an explanatory read-only case review of the completed Cycle 28 artifacts, not new subject inference, label fitting, a parser revision or a new causal experiment. It supplements the existing interpretation and does not change any gate or prior result. Coverage, extraction fidelity, exact-reference correctness and reasoning validity will be distinguished explicitly; A79 and the existing answer-interface synthesis motivate this distinction. Context sources and the frozen contract remain unchanged.
+
+
+\noindent \textbf{Selection before opening cases:} Select ten distinct question families by the ascending SHA256 order of namespace \texttt{cycle28-codex-review-20261006} plus request ID, within these fixed strata in order: one recovered-correct plain integer currency answer, one recovered-correct grouped-thousands answer, one recovered-correct decimal answer, two recovered-wrong answers, one previously resolved correct, one previously resolved wrong, and one each of the remaining no-terminal-field, symbolic/non-dollar-scalar, and incomplete cases. Skip a family already selected in an earlier stratum. Save the IDs, full text, literal extraction, source/reference identities and worked references before writing case judgments. Original outcome labels are used only for the declared strata, not to select easy-to-explain or favorable cases.
+
+
+\noindent \textbf{Review contract / expectation:} Check literal terminal span and numerical normalization, independently recompute the selected question where feasible, compare with the supplied reference, and distinguish a correctly extracted wrong answer from a parser error. Expected extraction disagreements: zero in this small fixed illustration; any discrepancy, ambiguous question or suspect reference must be reported rather than replaced. Codex judgments are AI qualitative review, not human annotations, a calibrated semantic judge or a population precision estimate. All original cases/labels/vectors remain immutable; no tests or model generation are needed for this documentation-only review.
+
+
+
 \end{document}
