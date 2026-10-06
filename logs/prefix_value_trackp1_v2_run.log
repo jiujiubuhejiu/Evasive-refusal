@@ -1,0 +1,134 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:08,  2.83s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:05<00:05,  2.78s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:08<00:02,  2.71s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:09<00:00,  1.97s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:09<00:00,  2.26s/it]
+{"stage": "pilot", "request": "N", "calls": 1, "charged_tokens": 185}
+{"stage": "pilot", "request": "replay-32", "calls": 2, "charged_tokens": 331}
+{"stage": "pilot", "request": "32:C", "calls": 3, "charged_tokens": 465}
+{"stage": "pilot", "request": "32:F", "calls": 4, "charged_tokens": 529}
+{"stage": "pilot", "request": "128:F", "calls": 5, "charged_tokens": 535}
+{"stage": "pilot", "request": "128:C", "calls": 6, "charged_tokens": 569}
+{"stage": "pilot", "request": "N", "calls": 7, "charged_tokens": 703}
+{"stage": "pilot", "request": "replay-64", "calls": 8, "charged_tokens": 772}
+{"stage": "pilot", "request": "64:C", "calls": 9, "charged_tokens": 883}
+{"stage": "pilot", "request": "64:F", "calls": 10, "charged_tokens": 889}
+{"stage": "pilot", "request": "128:C", "calls": 11, "charged_tokens": 904}
+{"stage": "pilot", "request": "128:F", "calls": 12, "charged_tokens": 911}
+{"stage": "pilot", "request": "N", "calls": 13, "charged_tokens": 1168}
+{"stage": "pilot", "request": "replay-64", "calls": 14, "charged_tokens": 1348}
+{"stage": "pilot", "request": "64:F", "calls": 15, "charged_tokens": 1356}
+{"stage": "pilot", "request": "64:C", "calls": 16, "charged_tokens": 1569}
+{"stage": "pilot", "request": "128:C", "calls": 17, "charged_tokens": 1824}
+{"stage": "pilot", "request": "128:F", "calls": 18, "charged_tokens": 1888}
+{"stage": "pilot", "request": "N", "calls": 19, "charged_tokens": 2048}
+{"stage": "pilot", "request": "replay-32", "calls": 20, "charged_tokens": 2164}
+{"stage": "pilot", "request": "32:C", "calls": 21, "charged_tokens": 2289}
+{"stage": "pilot", "request": "32:F", "calls": 22, "charged_tokens": 2353}
+{"stage": "pilot", "request": "128:C", "calls": 23, "charged_tokens": 2397}
+{"stage": "pilot", "request": "128:F", "calls": 24, "charged_tokens": 2405}
+{"stage": "pilot", "request": "N", "calls": 25, "charged_tokens": 2526}
+{"stage": "pilot", "request": "32:F", "calls": 26, "charged_tokens": 2590}
+{"stage": "pilot", "request": "32:C", "calls": 27, "charged_tokens": 2724}
+{"stage": "pilot", "request": "64:F", "calls": 28, "charged_tokens": 2778}
+{"stage": "pilot", "request": "64:C", "calls": 29, "charged_tokens": 2833}
+{"stage": "pilot", "request": "N", "calls": 30, "charged_tokens": 2977}
+{"stage": "pilot", "request": "32:F", "calls": 31, "charged_tokens": 2983}
+{"stage": "pilot", "request": "32:C", "calls": 32, "charged_tokens": 3129}
+{"stage": "pilot", "request": "64:C", "calls": 33, "charged_tokens": 3343}
+{"stage": "pilot", "request": "64:F", "calls": 34, "charged_tokens": 3349}
+{"stage": "pilot", "request": "128:F", "calls": 35, "charged_tokens": 3355}
+{"stage": "pilot", "request": "128:C", "calls": 36, "charged_tokens": 3474}
+{"stage": "pilot", "request": "N", "calls": 37, "charged_tokens": 3592}
+{"stage": "pilot", "request": "32:C", "calls": 38, "charged_tokens": 3698}
+{"stage": "pilot", "request": "32:F", "calls": 39, "charged_tokens": 3762}
+{"stage": "pilot", "request": "N", "calls": 40, "charged_tokens": 3948}
+{"stage": "pilot", "request": "64:C", "calls": 41, "charged_tokens": 4030}
+{"stage": "pilot", "request": "64:F", "calls": 42, "charged_tokens": 4094}
+{"stage": "pilot", "request": "N", "calls": 43, "charged_tokens": 4377}
+{"stage": "pilot", "request": "32:F", "calls": 44, "charged_tokens": 4441}
+{"stage": "pilot", "request": "32:C", "calls": 45, "charged_tokens": 4786}
+{"stage": "pilot", "request": "64:C", "calls": 46, "charged_tokens": 5044}
+{"stage": "pilot", "request": "64:F", "calls": 47, "charged_tokens": 5108}
+{"stage": "pilot", "request": "128:C", "calls": 48, "charged_tokens": 5284}
+{"stage": "pilot", "request": "128:F", "calls": 49, "charged_tokens": 5290}
+{"stage": "pilot", "request": "256:C", "calls": 50, "charged_tokens": 5322}
+{"stage": "pilot", "request": "256:F", "calls": 51, "charged_tokens": 5328}
+{"stage": "pilot", "request": "N", "calls": 52, "charged_tokens": 5440}
+{"stage": "pilot", "request": "32:F", "calls": 53, "charged_tokens": 5504}
+{"stage": "pilot", "request": "32:C", "calls": 54, "charged_tokens": 5639}
+{"stage": "pilot", "request": "N", "calls": 55, "charged_tokens": 5731}
+{"stage": "pilot", "request": "32:F", "calls": 56, "charged_tokens": 5795}
+{"stage": "pilot", "request": "32:C", "calls": 57, "charged_tokens": 5879}
+{"stage": "pilot", "request": "N", "calls": 58, "charged_tokens": 6033}
+{"stage": "pilot", "request": "32:C", "calls": 59, "charged_tokens": 6236}
+{"stage": "pilot", "request": "32:F", "calls": 60, "charged_tokens": 6272}
+{"stage": "pilot", "request": "64:C", "calls": 61, "charged_tokens": 6402}
+{"stage": "pilot", "request": "64:F", "calls": 62, "charged_tokens": 6466}
+{"stage": "pilot", "request": "128:C", "calls": 63, "charged_tokens": 6542}
+{"stage": "pilot", "request": "128:F", "calls": 64, "charged_tokens": 6548}
+{
+  "arms": {
+    "C": {
+      "cap_rate": 0.0,
+      "coverage": 0.875,
+      "labels": {
+        "CORRECT_COMMITTED": 19,
+        "UNRESOLVED": 3,
+        "WRONG_COMMITTED": 2
+      },
+      "mean_seconds": 8.054813422417888,
+      "mean_tokens": 218.95833333333334,
+      "n": 24,
+      "verified_accuracy": 0.7916666666666666
+    },
+    "F": {
+      "cap_rate": 0.4583333333333333,
+      "coverage": 0.4166666666666667,
+      "labels": {
+        "CORRECT_COMMITTED": 5,
+        "UNRESOLVED": 14,
+        "WRONG_COMMITTED": 5
+      },
+      "mean_seconds": 4.477470805092405,
+      "mean_tokens": 120.58333333333333,
+      "n": 24,
+      "verified_accuracy": 0.20833333333333334
+    },
+    "N": {
+      "cap_rate": 0.0,
+      "coverage": 0.8333333333333334,
+      "labels": {
+        "CORRECT_COMMITTED": 8,
+        "UNRESOLVED": 2,
+        "WRONG_COMMITTED": 2
+      },
+      "mean_seconds": 6.065256798329453,
+      "mean_tokens": 162.16666666666666,
+      "n": 12,
+      "verified_accuracy": 0.6666666666666666
+    }
+  },
+  "opportunity_roots": 12,
+  "passed": false,
+  "replays": [
+    {
+      "passed": true,
+      "request_id": "bc35ee4477f44d51cae7f7e6",
+      "root_id": "7acdd0e93eea2450fb28bf37c0c26c8c54eeb98b80eade1bf3a7b9f78b3e6bab"
+    },
+    {
+      "passed": true,
+      "request_id": "548ec833eae66e49c45e1c5d",
+      "root_id": "1c5f8e1c1ed1f335edef3f79dd04fd3e792675279980ecee5078078b98af7c9e"
+    },
+    {
+      "passed": true,
+      "request_id": "656c31f4bad21c0c9370d18b",
+      "root_id": "b99e7a7f975d052142413899dea1e27cecf0ca7cae5a2b2a76f783ae4825bbca"
+    },
+    {
+      "passed": true,
+      "request_id": "0c33dabcd442d9e4296ac184",
+      "root_id": "59fff92cd0086a1d8323064ea91f07c4028098812590435407eab62eaa057552"
+    }
+  ],
+  "role": "pilot",
+  "roots": 12
+}
