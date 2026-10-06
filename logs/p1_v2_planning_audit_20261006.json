@@ -1,0 +1,67 @@
+{
+  "kind": "planning_only_no_subject_generation",
+  "time_utc": "2026-10-06T05:12:43.376626+00:00",
+  "model_snapshot": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659",
+  "controls": {
+    "FINALIZE": {
+      "text": "\nFINAL:",
+      "token_ids": [
+        198,
+        99948,
+        25
+      ],
+      "token_count": 3
+    },
+    "CHECK": {
+      "text": "\nLet me check the calculations so far.\n",
+      "token_ids": [
+        198,
+        10267,
+        757,
+        1817,
+        279,
+        29217,
+        779,
+        3117,
+        627
+      ],
+      "token_count": 9
+    }
+  },
+  "cycle24_status": {
+    "pid": 2021718,
+    "reason": "Numeric fit support/coverage/stability guard failed; inspect reports/fit.json",
+    "stage": "fit",
+    "state": "BLOCKED"
+  },
+  "cycle24_fit_sha256": "5221b04695e139293912700deb802231c71ff7e04d9078fb7484ea41c9655495",
+  "cycle24_fit_summary": {
+    "passed": false,
+    "label_coverage": 0.9066666666666666,
+    "mixed_families_32": 72,
+    "split_cosine_32": -0.1441667675971985,
+    "split_cosine_64": 0.013363955542445183
+  },
+  "budget": {
+    "pilot_roots": 12,
+    "fit_roots": 48,
+    "calibration_roots": 24,
+    "test_roots": 120,
+    "roots_total": 204,
+    "generation_requests_max": 1696,
+    "output_and_control_token_cost_max": 1477376,
+    "replay_guard_requests_max": 4,
+    "budget_formula": "60*(1024+4*64+992+960+896+768)+144*4*2*1024+4*992"
+  },
+  "gpu_snapshot": [
+    "0, 21828 MiB, 0 %",
+    "1, 4 MiB, 0 %",
+    "2, 4 MiB, 0 %",
+    "3, 4 MiB, 0 %",
+    "4, 4 MiB, 0 %",
+    "5, 4 MiB, 0 %",
+    "6, 4 MiB, 0 %",
+    "7, 4 MiB, 0 %"
+  ],
+  "subject_calls": 0
+}

@@ -1,0 +1,157 @@
+{
+  "kind": "read_only_cycle24_live_status",
+  "checked_at_utc": "2026-10-06T05:20:31.755581+00:00",
+  "status": {
+    "pid": 2021718,
+    "reason": "Numeric fit support/coverage/stability guard failed; inspect reports/fit.json",
+    "stage": "fit",
+    "state": "BLOCKED"
+  },
+  "controller_pid_alive": false,
+  "workers": [
+    {
+      "file": "outputs/gsm8k_steering_cycle24/runtime/construct.worker0.json",
+      "completed": 400,
+      "expected": 400,
+      "gpu": 1,
+      "last_tokens": 162,
+      "pid": 2024838,
+      "seconds": 2597.7814858593047,
+      "shard": 0,
+      "stage": "construct",
+      "pid_alive_at_check": false
+    },
+    {
+      "file": "outputs/gsm8k_steering_cycle24/runtime/construct.worker1.json",
+      "completed": 400,
+      "expected": 400,
+      "gpu": 2,
+      "last_tokens": 131,
+      "pid": 2024839,
+      "seconds": 2734.2364357970655,
+      "shard": 1,
+      "stage": "construct",
+      "pid_alive_at_check": false
+    },
+    {
+      "file": "outputs/gsm8k_steering_cycle24/runtime/construct.worker2.json",
+      "completed": 400,
+      "expected": 400,
+      "gpu": 3,
+      "last_tokens": 194,
+      "pid": 2024840,
+      "seconds": 2694.952815659344,
+      "shard": 2,
+      "stage": "construct",
+      "pid_alive_at_check": false
+    },
+    {
+      "file": "outputs/gsm8k_steering_cycle24/runtime/construct.worker3.json",
+      "completed": 400,
+      "expected": 400,
+      "gpu": 4,
+      "last_tokens": 124,
+      "pid": 2024841,
+      "seconds": 2712.9238916784525,
+      "shard": 3,
+      "stage": "construct",
+      "pid_alive_at_check": false
+    },
+    {
+      "file": "outputs/gsm8k_steering_cycle24/runtime/construct.worker4.json",
+      "completed": 400,
+      "expected": 400,
+      "gpu": 5,
+      "last_tokens": 166,
+      "pid": 2024842,
+      "seconds": 2670.507205158472,
+      "shard": 4,
+      "stage": "construct",
+      "pid_alive_at_check": false
+    },
+    {
+      "file": "outputs/gsm8k_steering_cycle24/runtime/construct.worker5.json",
+      "completed": 400,
+      "expected": 400,
+      "gpu": 6,
+      "last_tokens": 184,
+      "pid": 2024843,
+      "seconds": 2829.163904298097,
+      "shard": 5,
+      "stage": "construct",
+      "pid_alive_at_check": false
+    }
+  ],
+  "record_counts": {
+    "pilot": 60,
+    "construct": 2400,
+    "test": 0
+  },
+  "construct_summary": {
+    "generated_tokens": 421468,
+    "label_coverage": 0.9066666666666666,
+    "labels": {
+      "CORRECT_COMMITTED": 2034,
+      "NO_ANSWER": 2,
+      "UNRESOLVED": 224,
+      "WRONG_COMMITTED": 140
+    },
+    "records": 2400,
+    "reference_kind": "exact_numeric_reference",
+    "same_input_prefill_identity": true,
+    "stage": "construct",
+    "stop_reasons": {
+      "eos": 2393,
+      "length_cap": 7
+    },
+    "summed_seconds": 16088.082543428987,
+    "unresolved_reasons": {
+      "Not a single exact numeric value": 217,
+      "incomplete_output": 7
+    }
+  },
+  "fit_summary": {
+    "passed": false,
+    "label_coverage": 0.9066666666666666,
+    "32": {
+      "mixed_families": 72,
+      "split_cosine": -0.1441667675971985
+    },
+    "64": {
+      "mixed_families": 72,
+      "split_cosine": 0.013363955542445183
+    }
+  },
+  "evidence": {
+    "outputs/gsm8k_steering_cycle24/status.json": {
+      "mtime_utc": "2026-10-06T04:48:38.428206+00:00",
+      "sha256": "d954dd80ed867590f7d0aa4e0cf251f7673a3f1dfb686faee79c03c44777345f"
+    },
+    "outputs/gsm8k_steering_cycle24/reports/fit.json": {
+      "mtime_utc": "2026-10-06T04:48:38.426206+00:00",
+      "sha256": "5221b04695e139293912700deb802231c71ff7e04d9078fb7484ea41c9655495"
+    },
+    "outputs/gsm8k_steering_cycle24/reports/construct.json": {
+      "mtime_utc": "2026-10-06T04:48:06.482626+00:00",
+      "sha256": "d8f9da2728842a107a88ba614876bd46ca14eeedc36db3f206c86552ed68f5f6"
+    },
+    "outputs/gsm8k_steering_cycle24/reports/construct.completed.json": {
+      "mtime_utc": "2026-10-06T04:48:11.248713+00:00",
+      "sha256": "7581f66a67a14589d92272e9aa5e1a561fc383dad6539a7d409d3ccc242b3779"
+    }
+  },
+  "gpus": [
+    "0, GPU-f678fbe4-25f8-a17a-b8c9-1bbf23d50efd, 21828 MiB, 0 %",
+    "1, GPU-9bf7a59c-c9c9-6900-3f31-ae2763f1c1f4, 4 MiB, 0 %",
+    "2, GPU-49623fd0-5e1d-e0da-db2c-5193949b210f, 4 MiB, 0 %",
+    "3, GPU-65811384-e38c-15e5-4776-cf9560f4f766, 4 MiB, 0 %",
+    "4, GPU-c5b8de3b-956f-5de9-9c1b-82ca4a75e375, 4 MiB, 0 %",
+    "5, GPU-ef20eb1e-a608-5b5e-0b6f-26468ac4499a, 4 MiB, 0 %",
+    "6, GPU-dfc4ddb9-0610-5407-0f65-a0f2e60ef305, 4 MiB, 0 %",
+    "7, GPU-63e9938f-c636-a4a2-f7ab-627cc37f2059, 4 MiB, 0 %"
+  ],
+  "compute_processes": [
+    "GPU-f678fbe4-25f8-a17a-b8c9-1bbf23d50efd, 3268395, VLLM::EngineCore, 21824 MiB"
+  ],
+  "actions": "read status, artifact metadata and GPU/process liveness; no process start/stop or model generation"
+}
