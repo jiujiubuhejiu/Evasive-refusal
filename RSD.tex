@@ -208,6 +208,9 @@ H18 & At the fixed Cycle 16 site and magnitude, reversing the RUF mean displacem
 
 \section*{Code Architecture}
 
+\noindent \textbf{Cycle 30 verification recovery:} \texttt{lazymode/gsm8k\_prefix\_verification.py} reuses every frozen input/record/metric/budget check while comparing recomputed stage reports and seals to their exact original serialized bytes. It intercepts attempted stage writes with read-only comparisons, records a separate recovery audit, and preserves the original controller failure. CLI \texttt{scripts/verify\_gsm8k\_prefix\_control.py}; tests \texttt{tests/test\_gsm8k\_prefix\_verification.py}. This CPU-only adapter does not alter the frozen subject runtime, trajectories, reports, parser, vectors or endpoints.
+
+
 \noindent \textbf{Cycle 30 same-prefix local control:} \texttt{lazymode/gsm8k\_prefix\_decoder.py} implements gold-blind cached decoding, private RNG snapshots, byte-hashed KV/logit reconstruction and the observable 32-update residual pulse. \texttt{lazymode/gsm8k\_prefix\_control.py} freezes fresh inputs, runs native/replay/fork stages under global gates, retains no-op cases, verifies sealed records and reports question-clustered effects against baseline and all five random controls. CLI \texttt{scripts/run\_gsm8k\_prefix\_control.py}; config \texttt{configs/gsm8k\_prefix\_control\_cycle30.json}; tests \texttt{tests/test\_gsm8k\_prefix\_control.py}; root \texttt{outputs/gsm8k\_prefix\_control\_cycle30/}. Original runtime/vector/parser files and the parallel P1 branch are read-only dependencies.
 
 
@@ -12508,6 +12511,21 @@ All 40 baseline continuations reproduce their native suffixes token-for-token, w
 
 
 The controller opened the frozen fork inventory at 2026-10-06T20:45:09.766151+00:00. It contains all 3,360 logical arms: 2,919 physical continuations and 441 unchanged no-ops. Worker PIDs [3291101, 3291102, 3291103, 3291104, 3291105, 3291106] run on the same question-to-GPU assignment across GPUs 1–6. The primary remains +v\_C at token 128 against the complete native cohort, with the fixed mean-of-five-random specificity conjunction; token 64 remains secondary. No outcome-based adjustments or model/vector changes have been made. Intervention results are pending.
+
+
+
+\subsection*{EXECUTE — Cycle 30 controller completion-check failure and serialization diagnosis}
+
+The user's status inquiry found all 240 native, 40 replay and 3,360 logical fork records complete, with all six subject workers exited and GPUs 1–6 released. The original controller stopped at \texttt{Report replay differs} after 4,697.886 seconds, while replaying the completed fork report for its final CPU verification. The original status is BLOCKED; the inference stages and their completed seals all exist. Root EXECUTE remains active for necessary verification recovery.
+
+
+\noindent \textbf{Cause and scope:} The fork report stores \texttt{applied\_updates} as an integer-keyed Counter dictionary. JSON serializes these keys as strings, making the loaded Python object unequal to the recomputed object at all 14 checkpoint/arm histogram fields. CPU reconstruction from the frozen request order found that these are the only differing fields, and the complete report's original serialized bytes match exactly, including every outcome, confidence interval and cost. This was a verifier serialization bug, not a failed model continuation or a changed statistical result. The regression suite had not exercised this production JSON round trip.
+
+
+\noindent \textbf{Repair before verification:} Add an isolated CPU verifier adapter rather than change any source covered by the subject manifest. It reruns the original input/model/vector identity, native-source/prompt/reference, per-record/attempt/token/label/prefix/pulse, complete-cohort, metric and budget checks. Its two stage-write operations are intercepted by comparisons against the exact original serialization bytes of the saved report and its seal; any changed metric, count, byte, missing file or unexpected write still fails. The original BLOCKED status and preflight verification are preserved in a separate recovery audit before updating only the operational completion/status slots. No new model calls, direction fitting, endpoint changes or stage retries are involved.
+
+
+\noindent \textbf{Pre-recovery tests / review:} 192 scoped tests pass (\texttt{logs/cycle30\_recovery\_tests.log}), including four new tests reproducing the integer-key failure, rejecting count/metric/byte tampering and missing files, requiring both report and seal comparisons, and restoring scoped bindings after errors. Codex direct source review found no metric relaxation; no independent automated code-review tool is available.
 
 
 
