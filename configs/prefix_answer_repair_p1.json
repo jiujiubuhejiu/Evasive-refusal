@@ -1,0 +1,13 @@
+{
+  "track": "P1-R0",
+  "plan_commit": "5b2242d",
+  "parent_config": "configs/prefix_value_trackp1_v2.json",
+  "output": "outputs/prefix_answer_repair_p1",
+  "expected_records": 64,
+  "expected_primary_arms": {"N": 12, "F": 24, "C": 24},
+  "expected_replays": 4,
+  "maximum_seconds": 600,
+  "maximum_artifact_bytes": 10485760,
+  "model_calls": 0,
+  "interpretation": "development_only_no_retrospective_pilot_rescue"
+}

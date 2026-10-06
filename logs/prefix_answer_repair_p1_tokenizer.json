@@ -1,0 +1,22 @@
+{
+  "snapshot": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "expected_ids": {
+    "<think>": [
+      151667
+    ],
+    "</think>": [
+      151668
+    ],
+    "\n</think>\n\n": [
+      198,
+      151668,
+      271
+    ]
+  },
+  "prefix_preserved": true,
+  "model_forward_calls": 0,
+  "model_behavior_qualified": false,
+  "adapter": "native_close_only_unqualified",
+  "official_two_stage_reproduction": false
+}
