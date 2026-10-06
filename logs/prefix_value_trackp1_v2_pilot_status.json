@@ -1,0 +1,93 @@
+{
+  "time_utc": "2026-10-06T05:49:10.135537+00:00",
+  "status": {
+    "pid": 2221251,
+    "reason": "Frozen opportunity/coverage/cap/replay guard failed",
+    "stage": "pilot",
+    "state": "FEASIBILITY_NO_GO"
+  },
+  "pid_alive": false,
+  "finished_pilot_roots": 12,
+  "finished_fit_roots": 0,
+  "pilot_report": {
+    "arms": {
+      "C": {
+        "cap_rate": 0.0,
+        "coverage": 0.875,
+        "labels": {
+          "CORRECT_COMMITTED": 19,
+          "UNRESOLVED": 3,
+          "WRONG_COMMITTED": 2
+        },
+        "mean_seconds": 8.054813422417888,
+        "mean_tokens": 218.95833333333334,
+        "n": 24,
+        "verified_accuracy": 0.7916666666666666
+      },
+      "F": {
+        "cap_rate": 0.4583333333333333,
+        "coverage": 0.4166666666666667,
+        "labels": {
+          "CORRECT_COMMITTED": 5,
+          "UNRESOLVED": 14,
+          "WRONG_COMMITTED": 5
+        },
+        "mean_seconds": 4.477470805092405,
+        "mean_tokens": 120.58333333333333,
+        "n": 24,
+        "verified_accuracy": 0.20833333333333334
+      },
+      "N": {
+        "cap_rate": 0.0,
+        "coverage": 0.8333333333333334,
+        "labels": {
+          "CORRECT_COMMITTED": 8,
+          "UNRESOLVED": 2,
+          "WRONG_COMMITTED": 2
+        },
+        "mean_seconds": 6.065256798329453,
+        "mean_tokens": 162.16666666666666,
+        "n": 12,
+        "verified_accuracy": 0.6666666666666666
+      }
+    },
+    "opportunity_roots": 12,
+    "passed": false,
+    "replays": [
+      {
+        "passed": true,
+        "request_id": "bc35ee4477f44d51cae7f7e6",
+        "root_id": "7acdd0e93eea2450fb28bf37c0c26c8c54eeb98b80eade1bf3a7b9f78b3e6bab"
+      },
+      {
+        "passed": true,
+        "request_id": "548ec833eae66e49c45e1c5d",
+        "root_id": "1c5f8e1c1ed1f335edef3f79dd04fd3e792675279980ecee5078078b98af7c9e"
+      },
+      {
+        "passed": true,
+        "request_id": "656c31f4bad21c0c9370d18b",
+        "root_id": "b99e7a7f975d052142413899dea1e27cecf0ca7cae5a2b2a76f783ae4825bbca"
+      },
+      {
+        "passed": true,
+        "request_id": "0c33dabcd442d9e4296ac184",
+        "root_id": "59fff92cd0086a1d8323064ea91f07c4028098812590435407eab62eaa057552"
+      }
+    ],
+    "role": "pilot",
+    "roots": 12
+  },
+  "completion_watch": {
+    "state": "AUDIT_COMPLETE",
+    "returncode": 0,
+    "controller_status": {
+      "pid": 2221251,
+      "reason": "Frozen opportunity/coverage/cap/replay guard failed",
+      "stage": "pilot",
+      "state": "FEASIBILITY_NO_GO"
+    },
+    "finished_time": 1791265730.6936972,
+    "analysis_log": "logs/prefix_value_trackp1_v2_completed_analysis.log"
+  }
+}

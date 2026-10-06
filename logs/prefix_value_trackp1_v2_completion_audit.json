@@ -1,0 +1,132 @@
+{
+  "time_utc": "2026-10-06T05:50:51.139058+00:00",
+  "implementation_commit": "c95bbe4",
+  "status": {
+    "pid": 2221251,
+    "reason": "Frozen opportunity/coverage/cap/replay guard failed",
+    "stage": "pilot",
+    "state": "FEASIBILITY_NO_GO"
+  },
+  "budget": {
+    "calls": 64,
+    "charged_tokens": 6548,
+    "elapsed_seconds": 433.6709245480597
+  },
+  "verification": {
+    "attempts": 64,
+    "charged_tokens": 6548,
+    "completed_records": 64,
+    "manifest_sha256": "f8b28c59e9934b88c0551ca874ed4648cb9728a5f703e19955d6e3369d7a161b",
+    "verified": true
+  },
+  "pilot": {
+    "arms": {
+      "C": {
+        "cap_rate": 0.0,
+        "coverage": 0.875,
+        "labels": {
+          "CORRECT_COMMITTED": 19,
+          "UNRESOLVED": 3,
+          "WRONG_COMMITTED": 2
+        },
+        "mean_seconds": 8.054813422417888,
+        "mean_tokens": 218.95833333333334,
+        "n": 24,
+        "verified_accuracy": 0.7916666666666666
+      },
+      "F": {
+        "cap_rate": 0.4583333333333333,
+        "coverage": 0.4166666666666667,
+        "labels": {
+          "CORRECT_COMMITTED": 5,
+          "UNRESOLVED": 14,
+          "WRONG_COMMITTED": 5
+        },
+        "mean_seconds": 4.477470805092405,
+        "mean_tokens": 120.58333333333333,
+        "n": 24,
+        "verified_accuracy": 0.20833333333333334
+      },
+      "N": {
+        "cap_rate": 0.0,
+        "coverage": 0.8333333333333334,
+        "labels": {
+          "CORRECT_COMMITTED": 8,
+          "UNRESOLVED": 2,
+          "WRONG_COMMITTED": 2
+        },
+        "mean_seconds": 6.065256798329453,
+        "mean_tokens": 162.16666666666666,
+        "n": 12,
+        "verified_accuracy": 0.6666666666666666
+      }
+    },
+    "opportunity_roots": 12,
+    "passed": false,
+    "replays": [
+      {
+        "passed": true,
+        "request_id": "bc35ee4477f44d51cae7f7e6",
+        "root_id": "7acdd0e93eea2450fb28bf37c0c26c8c54eeb98b80eade1bf3a7b9f78b3e6bab"
+      },
+      {
+        "passed": true,
+        "request_id": "548ec833eae66e49c45e1c5d",
+        "root_id": "1c5f8e1c1ed1f335edef3f79dd04fd3e792675279980ecee5078078b98af7c9e"
+      },
+      {
+        "passed": true,
+        "request_id": "656c31f4bad21c0c9370d18b",
+        "root_id": "b99e7a7f975d052142413899dea1e27cecf0ca7cae5a2b2a76f783ae4825bbca"
+      },
+      {
+        "passed": true,
+        "request_id": "0c33dabcd442d9e4296ac184",
+        "root_id": "59fff92cd0086a1d8323064ea91f07c4028098812590435407eab62eaa057552"
+      }
+    ],
+    "role": "pilot",
+    "roots": 12
+  },
+  "unresolved_reasons": {
+    "N": {
+      "Not a single exact numeric value": 2
+    },
+    "F": {
+      "incomplete_output": 11,
+      "Not a single exact numeric value": 2,
+      "trailing_text_after_answer": 1
+    },
+    "C": {
+      "Not a single exact numeric value": 3
+    }
+  },
+  "later_stage_record_counts": {
+    "fit": 0,
+    "calibration": 0,
+    "test": 0
+  },
+  "first_three_F_cap_examples": [
+    "012ad8c4543b228019ad05de",
+    "01904069bd8124eb50e4a2a6",
+    "060e9ca7f3c0b42d4ddc3e55"
+  ],
+  "artifact_hashes": {
+    "outputs/prefix_value_trackp1_v2/reports/pilot.json": "ad94fed4d2a61bca7ca7d5f82ce8eda4500014fd70678831bfea4c090889173b",
+    "outputs/prefix_value_trackp1_v2/reports/pilot.completed.json": "4a5861093fe4d77aead12212fd8b4f061a3542a4548bdba9938bc8be7b199578",
+    "outputs/prefix_value_trackp1_v2/reports/verification.json": "9a7560723aa73232550663038a151514e3f5afefe5bf31f30d28a2a9d0f9b854",
+    "outputs/prefix_value_trackp1_v2/runtime/budget.json": "6071ac3fdda8b974838e5231155f253546323aa6e51215f23a83e606bdea0eb9",
+    "outputs/prefix_value_trackp1_v2/status.json": "3e725f56bcc7f889d8c802e46f0b73b5eee69310d490aa011bb378a62bb2edd3"
+  },
+  "gpu_state": [
+    "0, 21828 MiB, 0 %",
+    "1, 4 MiB, 0 %",
+    "2, 4 MiB, 0 %",
+    "3, 4 MiB, 0 %",
+    "4, 4 MiB, 0 %",
+    "5, 4 MiB, 0 %",
+    "6, 4 MiB, 0 %",
+    "7, 4 MiB, 0 %"
+  ],
+  "post_execution_review": "No code changes since c95bbe4; all 64 attempts have completed records, replay/identity/label/cost verification passed. This is a scientific measurement/action-feasibility stop, not model crash or evidence of a joint policy effect."
+}
