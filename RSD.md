@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: PLAN
+## Status: EXECUTING
+## Phase: EXECUTE
 ## Cycle: 30
 
 ## Research Goal
@@ -2608,6 +2608,8 @@ Human requested running repaired code for a smoke test, with design weaknesses c
 
 **2026-10-06, Cycle 28 outcome:** Completed the user-requested format inspection and isolated parser repair. Saved-cohort coverage rises from 89.3333% to 98.50% through 220 dollar-prefix recoveries (203 correct, 17 wrong); original labels and v_C are preserved, and no new model inference occurs. The repair is presented as corrected development measurement, not a retroactive pass or a causal gain.
 
+
+- 2026-10-06, Cycle 30: Human says "启动新实验", approving the frozen Cycle 30 manual prefix-control PLAN (f836429). Proceed with implementation, input freeze, bounded execution and verification; no new model/vector/gate search authorized.
 
 ## Open Questions
 
@@ -10795,3 +10797,12 @@ The two transitions into explicit nonanswer contribute +384 tokens, 67.9646% of 
 **Planned implementation / verify commands (not yet implemented or run):** isolated `lazymode/gsm8k_prefix_control.py`, `scripts/run_gsm8k_prefix_control.py`, config `configs/gsm8k_prefix_control_cycle30.json`, tests `tests/test_gsm8k_prefix_control.py`, root `outputs/gsm8k_prefix_control_cycle30/`. First freeze config/source/model/vector identities and input-only selection, then run scoped pytest plus planned `prepare`, `run`, `verify` commands under `.venv/bin/python`. Required checks: token-exact unsteered suffix/RNG replay, no mutation of prior artifacts, identical prefixes across each blocked comparison, no lookahead in checkpoint/no-op selection, exact 32-update pulse bounds, no steering after observed terminal markers, total-budget accounting, no-op/full-cohort denominators, deterministic question-cluster statistics, complete artifact/attempt seals and zero literal-audit discrepancies among resolved outputs. For primary checkpoint baseline/+v_C require >=90% resolved coverage; every other arm's missingness and worst-case outcome bounds remain visible. Any replay or identity failure stops forks; opportunity failure stops after the native cohort; measurement failure prevents benefit claims. Code Architecture will be updated when implementation is actually introduced.
 
 **Planning completion:** Design reflection, signed token accounting, primary-source recheck and the next bounded plan are complete. No Cycle 30 input selection, model generation, new direction or gate has been created. Root status is WAITING_HUMAN / PLAN / Cycle 30.
+
+
+### EXECUTE — Cycle 30 authorization and pre-inference operational contract
+
+**Authorization:** The user says "启动新实验", approving the Cycle 30 PLAN frozen at f836429. Root advances to EXECUTING / EXECUTE; no subject inference or input selection has yet occurred. Preserve the existing prediction, complete cohort, primary checkpoint and specificity conjunction.
+
+**Implementation details fixed before inference:** Use an isolated manual cached decoder with the installed Transformers temperature/top-p sampler and a private saved CUDA generator. Reconstruct each prefix by original prompt prefill followed by one-token cached forwards; restore saved RNG only after reconstruction. Bind the reconstructed next-token logits and KV cache to the native checkpoint with byte hashes. Run up to 40 token-exact baseline suffix replays (20 per checkpoint, deterministic input/request hashes) before any steered fork. The first resumed sampled token remains unsteered. Check the terminal marker after every sampled token before deciding whether its consuming forward receives the pulse. No-op branches are logical records with zero additional inference and unchanged parent outcome/cost.
+
+**Accounting:** Deployment latency is native time to the consumed checkpoint plus actual continuation time; reconstruction and integrity-check time are separately charged as experimental overhead. Native checkpoint hashing overhead is excluded from deployment latency and included in wall time. All physical requests have immutable attempt records; all logical forks, including no-ops, receive sealed records. Six workers retain a deterministic question-to-GPU assignment across all stages; GPU 0/7 and the parallel P1 branch remain untouched.

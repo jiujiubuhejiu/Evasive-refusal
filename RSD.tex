@@ -98,8 +98,8 @@
 \end{center}
 \vspace{0.5em}
 
-\section*{Status: \statusbadge{WAITING_HUMAN}}
-\noindent Phase: \statusbadge{PLAN}
+\section*{Status: \statusbadge{EXECUTING}}
+\noindent Phase: \statusbadge{EXECUTE}
 
 \noindent Cycle: \textbf{30}
 
@@ -3799,6 +3799,10 @@ Zhang Appendix A.4 and Cycle 12 infrastructure: RUF/ROBUST, k0/k4, layers 9/12. 
 \noindent \textbf{2026-10-06, Cycle 28 outcome:} Completed the user-requested format inspection and isolated parser repair. Saved-cohort coverage rises from 89.3333\% to 98.50\% through 220 dollar-prefix recoveries (203 correct, 17 wrong); original labels and v\_C are preserved, and no new model inference occurs. The repair is presented as corrected development measurement, not a retroactive pass or a causal gain.
 
 
+
+\begin{itemize}[nosep]
+  \item 2026-10-06, Cycle 30: Human says "启动新实验", approving the frozen Cycle 30 manual prefix-control PLAN (f836429). Proceed with implementation, input freeze, bounded execution and verification; no new model/vector/gate search authorized.
+\end{itemize}
 
 \section*{Open Questions}
 
@@ -12444,6 +12448,18 @@ The two transitions into explicit nonanswer contribute +384 tokens, 67.9646\% of
 
 
 \noindent \textbf{Planning completion:} Design reflection, signed token accounting, primary-source recheck and the next bounded plan are complete. No Cycle 30 input selection, model generation, new direction or gate has been created. Root status is WAITING\_HUMAN / PLAN / Cycle 30.
+
+
+
+\subsection*{EXECUTE — Cycle 30 authorization and pre-inference operational contract}
+
+\noindent \textbf{Authorization:} The user says "启动新实验", approving the Cycle 30 PLAN frozen at f836429. Root advances to EXECUTING / EXECUTE; no subject inference or input selection has yet occurred. Preserve the existing prediction, complete cohort, primary checkpoint and specificity conjunction.
+
+
+\noindent \textbf{Implementation details fixed before inference:} Use an isolated manual cached decoder with the installed Transformers temperature/top-p sampler and a private saved CUDA generator. Reconstruct each prefix by original prompt prefill followed by one-token cached forwards; restore saved RNG only after reconstruction. Bind the reconstructed next-token logits and KV cache to the native checkpoint with byte hashes. Run up to 40 token-exact baseline suffix replays (20 per checkpoint, deterministic input/request hashes) before any steered fork. The first resumed sampled token remains unsteered. Check the terminal marker after every sampled token before deciding whether its consuming forward receives the pulse. No-op branches are logical records with zero additional inference and unchanged parent outcome/cost.
+
+
+\noindent \textbf{Accounting:} Deployment latency is native time to the consumed checkpoint plus actual continuation time; reconstruction and integrity-check time are separately charged as experimental overhead. Native checkpoint hashing overhead is excluded from deployment latency and included in wall time. All physical requests have immutable attempt records; all logical forks, including no-ops, receive sealed records. Six workers retain a deterministic question-to-GPU assignment across all stages; GPU 0/7 and the parallel P1 branch remain untouched.
 
 
 
