@@ -1,0 +1,39 @@
+{
+  "timestamp_utc": "2026-10-06T04:45:13.209050+00:00",
+  "kind": "read_only_planning_metadata_no_subject_outcome_analysis",
+  "official_source_sha256": "1a31a62145dee956c8a8aa26516b16956c246d0a51d8419c0b39a4e7b5f8dd42",
+  "official_train_rows": 7473,
+  "official_test_rows": 1319,
+  "excluded_question_inventory": [
+    {
+      "path": "outputs/gsm8k_steering_cycle24/data/items.jsonl",
+      "sha256": "fca2424a9ea05d381687e12a21e0fe49b34d732ea4b055854b7970d423c544b6",
+      "questions": 390
+    },
+    {
+      "path": "outputs/selective_disengagement_cycle10q_gsm8k_expansion/data/construction.jsonl",
+      "sha256": "ab39d875aa10ecccb850bac7a85c4ea74f268a987cdcf07d291ce2b29a434cfb",
+      "questions": 2000
+    }
+  ],
+  "eligible_unique_train_after_named_exclusions": 5242,
+  "normalization": "NFKC, collapsed whitespace, casefold",
+  "additional_preflight_requirement": "audit every applicable GSM8K input inventory before freeze; counts here cover the named inventories only",
+  "cycle24_status": {
+    "pid": 2021718,
+    "stage": "construct",
+    "state": "RUNNING"
+  },
+  "cycle24_config_sha256": "b913d690d877284753dcc21dc96df81553b27c7902cd84aed819c69f318581eb",
+  "gpu_snapshot": [
+    "0, Quadro RTX 6000, 23040 MiB, 21828 MiB, 0 %",
+    "1, Quadro RTX 6000, 23040 MiB, 4 MiB, 0 %",
+    "2, Quadro RTX 6000, 23040 MiB, 15766 MiB, 96 %",
+    "3, Quadro RTX 6000, 23040 MiB, 4 MiB, 0 %",
+    "4, Quadro RTX 6000, 23040 MiB, 15846 MiB, 96 %",
+    "5, Quadro RTX 6000, 23040 MiB, 4 MiB, 0 %",
+    "6, Quadro RTX 6000, 23040 MiB, 15846 MiB, 95 %",
+    "7, Quadro RTX 6000, 23040 MiB, 4 MiB, 0 %"
+  ],
+  "subject_model_calls": 0
+}
