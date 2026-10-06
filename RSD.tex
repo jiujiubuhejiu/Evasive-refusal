@@ -10889,4 +10889,16 @@ Evidence: outputs/selective\_disengagement\_cycle10s\_gsm8k\_to\_aime24/analysis
 
 
 
+\subsection*{EXECUTE — complete GSM-DC pilot; downstream stage stopped}
+
+\noindent \textbf{Actual result:} All 60 subject outputs completed under implementation ad061e2. \texttt{outputs/numeric\_steering\_cycle23/reports/pilot.json} reports 23 checked correct, 14 checked wrong, 1 explicit nonanswer and 22 unresolved: exact-label coverage 38/60=63.3333\%. There are 42 EOS outputs and 18 length-capped outputs, with four additional nonnumeric/unparseable terminal values. Total generated tokens 34111; summed generation time 1313.64 seconds. \texttt{runtime/pilot.launch.json} binds six actual GPU workers and \texttt{reports/pilot.completed.json} hashes all responses, attempts and activation archives. No LLM judge or manual response label was used.
+
+
+\noindent \textbf{Guard and verification:} The >=90\% pilot-coverage requirement failed, so the finite controller exited 2 before any construction or test generation (\texttt{status.json}, \texttt{logs/cycle23\_run.log}). Saved states are finite and token-aligned, same-input prefill representations are bit-identical, and generated-only baseline intervention counts are zero. The independent verify replay exited 0 (\texttt{logs/cycle23\_verify.log}). There is no v\_C\_GSMDC fit or held-out efficacy result. Frozen parser, cap, prompt and cohort were not changed after outcomes; truncation did not become an incorrect-answer label.
+
+
+\noindent \textbf{Review / scope:} Preparation/reference authentication and automatic numeric scoring worked, while the adapted zero-shot modulo-5 task produced excessive long unfinished responses. This local result does not invalidate the public references or the native published GSM-DC setup. Runtime resources were released and prior jobs were untouched. New GSM8K adapter work is outside these frozen modules and has made no subject-model call.
+
+
+
 \end{document}
