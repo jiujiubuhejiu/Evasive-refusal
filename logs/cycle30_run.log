@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/run_gsm8k_prefix_control.py", line 17, in <module>
+    main()
+  File "/common/users/wx139/code/LazyMode/lazymode/gsm8k_prefix_control.py", line 577, in main
+    result = worker(a.config, a.stage, a.shard, a.gpu, a.deadline_unix) if a.command == "worker" else globals()[a.command](a.config)
+                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/lazymode/gsm8k_prefix_control.py", line 558, in run
+    verified = verify(config)
+               ^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/lazymode/gsm8k_prefix_control.py", line 520, in verify
+    completed[stage] = process_stage(config, stage, verify=True)["compute"]
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/lazymode/gsm8k_prefix_control.py", line 490, in process_stage
+    require(read(rp) == report, "Report replay differs")
+  File "/common/users/wx139/code/LazyMode/lazymode/evidence_steering/contracts.py", line 19, in require
+    raise GuardError(message)
+lazymode.evidence_steering.contracts.GuardError: Report replay differs

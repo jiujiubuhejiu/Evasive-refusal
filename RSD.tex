@@ -12529,4 +12529,44 @@ The user's status inquiry found all 240 native, 40 replay and 3,360 logical fork
 
 
 
+\subsection*{EXECUTE COMPLETE — Cycle 30 local pulse finishes; integrity passes after JSON comparison recovery}
+
+\noindent \textbf{Completed scope and verification:} 240 native parents, 40 exact replays and all 3,360 logical fork records completed. The latter contain 2,919 physical continuations and 441 unchanged no-ops. Total physical generation requests: 3,199; newly generated tokens: 355,224; separately charged prompt tokens: 534,238 and reconstructed-prefix tokens: 269,952. These remain below the frozen 3,640-request / 3,727,360-token / four-hour / 8-GiB limits. The original controller stopped after 4,697.886 seconds at its JSON comparison error; the isolated CPU recovery took 77.788 seconds with zero new model calls. All six subject workers exited and GPUs 1–6 were released.
+
+
+\noindent \textbf{Recovery result / provenance:} \texttt{recovery/verification.json} independently reruns the frozen CPU checks over every input, source, reference, record, attempt, response, checkpoint, pulse and statistic. All three recomputed stage reports and completed seals match their original serialized bytes exactly. The original source hashes, direction files, labels and report bytes are unchanged. \texttt{recovery/controller\_failure.json} retains the original BLOCKED status; \texttt{recovery/preflight\_verification.json} retains the earlier zero-call preflight. \texttt{reports/verification.json} now contains the full verified result, and \texttt{runtime/completion.json} binds it to \texttt{recovery/completed.json}. Operational status is COMPLETE / verified=true; \texttt{local\_correctness\_control=false}. No generation retry or restaging occurred.
+
+
+\noindent \textbf{Primary result (checkpoint 128; 120 question clusters, two native seeds each):} Baseline has 216/240 verified correct answers (90.00\%); +v\_C has 219/240 (91.25\%). The full-cohort change is +1.2500 pp, question-bootstrap 95\% CI [0.0000, +2.9167] pp. The prespecified rule requires the lower bound strictly greater than zero, so this fails the primary efficacy condition. Against the mean of all five frozen random directions, +v\_C improves by +0.4167 pp, CI [-0.7500, +1.6667] pp, failing specificity. Mean output tokens are 184.2583 baseline versus 180.7583 with +v\_C: ratio 0.98100493 (observed -1.8995\%), CI [0.94889106, 1.00378899]. The token upper bound exceeds one; joint verified benefit is false. Latency ratio is 0.9809583, CI [0.9460640, 1.0051685], a descriptive shared-server result.
+
+
+\begin{longtable}{llll}
+\toprule
+\textbf{Primary checkpoint arm} & \textbf{Verified correct / 240} & \textbf{Verified accuracy} & \textbf{Mean token ratio vs baseline} \\
+\midrule
+\endhead
+Baseline & 216 & 90.0000\% & 1.000000 \\
+v\_C & 219 & 91.2500\% & 0.981005 \\
+reverse & 221 & 92.0833\% & 1.015196 \\
+random\_3101 & 216 & 90.0000\% & 1.011058 \\
+random\_3102 & 218 & 90.8333\% & 0.995749 \\
+random\_3103 & 218 & 90.8333\% & 1.024422 \\
+random\_3104 & 221 & 92.0833\% & 1.013930 \\
+random\_3105 & 217 & 90.4167\% & 1.035887 \\
+\bottomrule
+\end{longtable}
+
+\noindent \textbf{Measurement, exposure and preservation:} Baseline resolved coverage is 233/240 (97.0833\%); primary +v\_C coverage is 237/240 (98.7500\%). Every arm exceeds 90\% coverage, and every resolved literal audit agrees. The primary has 63 no-op parents; four additional eligible parents emit a terminal marker on the fixed first resumed draw and receive zero pulse updates. Thus 173 parents actually receive a pulse, including 134 with all 32 updates. All 240 cases remain in the primary denominator. +v\_C repairs three known wrong answers and changes two unresolved outputs into verified-correct answers, but converts two originally correct outputs into explicit INSUFFICIENT nonanswers. There are no correct-to-known-wrong primary transitions; the two nonanswers still count as lost correct answers. Baseline has one capped output and +v\_C has zero. Unresolved-outcome bounds on the primary accuracy change are [-1.6667, +2.5000] pp. Numeric-reference correctness does not certify a grounded or valid reasoning process.
+
+
+\noindent \textbf{Secondary timing, not a replacement primary:} At checkpoint 64, +v\_C produces 220/240 correct (91.6667\%), delta +1.6667 pp, CI [-0.4167, +4.1667] pp. Token ratio is 0.9818416, CI [0.9529330, 1.0073848]. Difference from the mean random control is +1.3333 pp, CI [-0.5000, +3.2500] pp. It loses four initially correct responses (three wrong, one unresolved) and does not establish the joint effect or specificity. All seven arms at both checkpoints remain visible in the sealed \texttt{reports/fork.json}.
+
+
+\noindent \textbf{Post-execute Codex review:} The 192 scoped tests pass. Source review and complete artifact replay confirm full-cohort/no-op retention, unchanged question/GPU/RNG blocking, fixed primary and five-random comparator, and no outcome-dependent refit or metric selection. The serialization recovery changes only how an already frozen report is compared to its persisted form. The original frozen \texttt{verify} entrypoint retains its historical integer-key bug; \texttt{scripts/verify\_gsm8k\_prefix\_control.py} and its sealed recovery audit document the completed correction. No independent automated code-review tool was available; this is direct Codex review plus deterministic tests/audits, not a separate-agent review.
+
+
+\noindent \textbf{Commit range / evidence:} Implementation 508d0b5, input freeze f990ad9, live launch 803795e, opportunity gate c9e8c5a, replay gate fd49fb9, verification recovery ceb369e. Raw generations/attempts remain on disk, with all paths and hashes bound by the completed stage seals. Logs: \texttt{logs/cycle30\_run.log}, \texttt{logs/cycle30\_tests.log}, \texttt{logs/cycle30\_recovery\_tests.log}, \texttt{logs/cycle30\_verification\_recovery.log}.
+
+
+
 \end{document}
