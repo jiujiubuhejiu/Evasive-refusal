@@ -10808,4 +10808,25 @@ Evidence: outputs/selective\_disengagement\_cycle10s\_gsm8k\_to\_aime24/analysis
 
 
 
+\subsection*{DISCUSSION — v\_C does not require locally authored human labels (2026-10-05)}
+
+\noindent \textbf{Question / scope:} The user asks whether public datasets can replace local annotation for v\_C construction. This is a source/code audit and design clarification, with no new experiment or changed qualification result. Cycle 22 remains INTERPRET / WAITING\_HUMAN. Relevant primary sources were reopened; GSM8K and PRM800K are indexed as A79/A80 alongside the existing GSM-DC A49 and REVEAL A73. Code Architecture is unchanged.
+
+
+\noindent \textbf{Clarification:} The mathematical contrast needs appropriate trustworthy outcome labels and activations in the target model's coordinates; the label author need not be this project. The currently pending 140-row human adjudication requirement belongs to the frozen natural-language MuSiQue semantic-evaluator route. It is not a universal prerequisite for every correctness direction. MuSiQue itself is already a public dataset; its questions/reference answers do not automatically classify every newly generated free-text answer. Existing Cycle 22 candidates remain unqualified under their original contract.
+
+
+\noindent \textbf{Public questions plus exact-task validation:} GSM8K training questions provide numeric reference answers. A target Llama can self-sample multiple continuations per unchanged input, with committed final values compared under a declared numeric/unit/format contract. Parse failures, truncations and nonanswers stay separate. For the specific load/interference hypothesis, GSM-DC supplies controlled distractors, final references and structured symbolic evaluation; final-answer scoring is the simpler first interface. Validate parser behavior and distinguish parsing failure from a checked wrong value. This route can avoid new per-trajectory human annotation while retaining the same-input self-generated correctness contrast. It is a proposed separate construction route, not an already implemented or qualified adapter. Successful cross-domain transfer to MuSiQue is untested, and arithmetic outcome accuracy alone does not prove grounded efficient natural-language reasoning.
+
+
+\noindent \textbf{Existing labeled trajectories:} The earlier blanket statement that static other-model traces cannot provide internal states is too strong. Where permitted, replay the exact labeled continuation through Llama under the correct question/context/assistant prefix, without weight updates, to extract target-coordinate states. PRM800K has exact-text human step labels and some alternative continuations at a shared prefix. They can support a supplied-trajectory or local-step correctness contrast, with actual paired support, alignment and splits checked. The labels must stay attached to the original text. Replaying those traces does not make them Llama's naturally sampled successes/failures, and a wrong step need not mean a wrong final answer after correction. A supplied-trace direction therefore needs a distinct name/claim and intervention validation on fresh target-model outputs. REVEAL's test-only restriction rules it out as a fitting corpus.
+
+
+\noindent \textbf{Recommended separation:} For the full interference question, prioritize a separately frozen GSM-DC construction/within-domain evaluation branch, with GSM8K as a simpler final-outcome check if needed. Reuse public reference answers rather than waiting for the MuSiQue human packet to construct every possible direction. Keep MuSiQue as the original natural-domain branch/transfer evaluation with its measurement dependency intact. Neither public references nor a correct-versus-wrong direction guarantee shorter responses, preserved self-correction or appropriate abstention; those remain separate outcomes. Existing project GSM8K configs for Tracks 10Q/10S use Qwen3-1.7B, so their saved hidden states cannot be inserted as Llama-3.1-8B directions.
+
+
+\noindent \textbf{Implementation finding:} \texttt{lazymode/evidence\_steering/analysis.py} currently hardcodes reference\_kind=two\_independent\_adjudicated and reviewer/adjudication checks in qualification(), then qualified\_labels() applies that semantic-evaluator route before fitting. This is the present adapter's scope, not a mathematical limitation of contrast(). A future exact-task backend should authenticate dataset/reference versions, a validated deterministic evaluator, output/parser identities and split boundaries under its own contract; it must not fabricate a human reference type or retroactively pass Cycle 22. No code, guard, annotation or fit was changed in this discussion.
+
+
+
 \end{document}
