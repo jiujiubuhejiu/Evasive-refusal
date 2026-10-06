@@ -1,7 +1,7 @@
 # Research State Document
 
 ## Status: EXECUTING
-## Phase: PLAN
+## Phase: EXECUTE
 ## Cycle: 31
 
 ## Research Goal
@@ -90,6 +90,8 @@
 ---
 
 ## Code Architecture
+
+**Cycle 31 natural sparse correctness:** `scripts/audit_steering_revisions.py` pairs old records read-only. `lazymode/boxed_field_contract.py` provides the new gold-blind designated-box endpoint. `lazymode/sparse_correctness.py` implements input-only disjoint allocation, token-aligned post-SwiGLU collection/offsets, question-weighted polarity/top50 construction, matched random controls, sealed qualification/construction/native/replay/validation stages, global resource reservations, record replay and clustered effects. CLI `scripts/run_sparse_correctness.py`; config `configs/sparse_correctness_cycle31.json`; tests `tests/test_boxed_field_contract.py` and `tests/test_sparse_correctness.py`; new root `outputs/sparse_correctness_cycle31/`. Old parsers, source runtimes, vectors and reports remain immutable.
 
 **Cycle 30 verification recovery:** `lazymode/gsm8k_prefix_verification.py` reuses every frozen input/record/metric/budget check while comparing recomputed stage reports and seals to their exact original serialized bytes. It intercepts attempted stage writes with read-only comparisons, records a separate recovery audit, and preserves the original controller failure. CLI `scripts/verify_gsm8k_prefix_control.py`; tests `tests/test_gsm8k_prefix_verification.py`. This CPU-only adapter does not alter the frozen subject runtime, trajectories, reports, parser, vectors or endpoints.
 
@@ -10982,3 +10984,10 @@ The audit will retain all paired outcomes for Cycle 29 baseline/+v_C, Cycle 30 b
 **Bounds / model:** Qwen/Qwen3-1.7B snapshot70d244cc86ccca08cf5af4e1e306ecf908b1ad5e, float32SDPA on available RTX6000, unchanged native question plus step-by-step/boxed suffix. Total context and new-token ceilings32768, answer allowance1024 after first closure; this increases the older512 allowance prospectively. Six workers on idleGPUs1–6, preserve0/7, twoCPUthreads each, no retries or automatic restart. At most4056 subject requests(48qualification+2560construction+1440validation+8replay),12million generated tokens,12hours total subject-runtime and12GiB new artifacts; prompt/replay cost reported separately. Each stage reserves the per-request maximum before starting. Resource/integrity failures stop and are not scientific negatives.
 
 **Implementation / verification:** new isolated `lazymode/sparse_correctness.py`, `lazymode/boxed_field_contract.py`, CLI `scripts/run_sparse_correctness.py`, config `configs/sparse_correctness_cycle31.json`, focused tests; root `outputs/sparse_correctness_cycle31/`. Reuse immutable token sampler, reference normalization, input-exclusion and hash utilities only. Commands: `.venv-qwen3/bin/python -m pytest` on new tests and affected parser/control regressions; CLI `prepare`, `qualify`, `audit`, `run`, `verify`. Freeze source/config/model/input identities before subject calls. Test exact sparse-hook coordinate/sign/timing behavior on a tiny model, no mutation of incoming activation tensors, field/cap/ambiguity rules, within-question weights, polarity/topK, matched controls, train-validation separation, no-op denominators, replay and token-budget accounting. Complete output/artifact replay and local code review precede interpretation. No independent code-review tool is exposed; do not represent self-review as independent review.
+
+
+### EXECUTE — Cycle 31 implementation and pre-inference review
+
+PLAN commit cad0986 fixes the candidate and stage gates before inference. The isolated implementation is complete;97 scoped tests pass (`logs/cycle31_tests.log`), including tiny Qwen3 cached decoding/replay, precise hook coordinate/sign/window checks, caller-tensor preservation, polarity/tie selection, matched layer-wise control geometry, paired seed/GPU allocation, clustered denominators, atomic token reservations and refusal to retry. The parser fixtures cover the observed operand/unit/duplicate/wrapper failures plus conflicting boxes, retractions, unsupported values and incomplete outputs. No subject model has been loaded.
+
+Local Codex review confirms that references are used only after generation for outcome comparison; no gold number enters the sampler, hook or field extractor. The new endpoint explicitly measures a numeric boxed field, not all surrounding prose semantics. Runtime gates require a separate reference-hidden review of every qualification output. Generation uses private seeded sampling, omits prefill intervention, stops offsets at observed thinking closure and preserves first64 generated tokens across arms. The validation-native stage additionally stops before steering if its measurement guard fails. Scientific construction/validation stops receive completion seals; runtime errors remain distinct. Independent automated code review is unavailable. Next operations are CPU-only input preparation and48 bounded native qualification generations; full construction remains behind the declared literal-audit gate.
