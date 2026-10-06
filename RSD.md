@@ -10836,3 +10836,10 @@ Input freeze commit f990ad9; controller PID 3278306 started at 2026-10-06T20:37:
 All 240 native parents completed and passed CPU token/text/checkpoint/attempt validation. The 128-token primary checkpoint has 177 eligible parents covering 100 distinct questions, exceeding the frozen minimum of 60; 63 parent/checkpoint cases remain no-ops in every primary arm. The secondary 64-token checkpoint has 240 eligible parents covering all 120 questions. The cohort is not replaced or filtered.
 
 Native extraction resolves 233/240 responses (97.0833%); all 233 independently audited literal extractions agree. The narrow dollar repair recovers 33 responses over the frozen legacy rule. Native generation used 44,222 output tokens. The controller has entered the 40-request baseline replay stage; steered forks remain closed until all selected suffixes reproduce token-for-token. Evidence: `reports/native.json`, `reports/native.completed.json` and `runtime/replay.launch.json` under the Cycle 30 root.
+
+
+### EXECUTE — Cycle 30 exact replay passes; fixed local intervention starts
+
+All 40 baseline continuations reproduce their native suffixes token-for-token, with no KV/logit identity or RNG replay failures (`reports/replay.json` and its completed seal). Replay validation charged 4,536 newly sampled output tokens and 3,840 reconstructed prefix tokens, separately from deployment cost.
+
+The controller opened the frozen fork inventory at 2026-10-06T20:45:09.766151+00:00. It contains all 3,360 logical arms: 2,919 physical continuations and 441 unchanged no-ops. Worker PIDs [3291101, 3291102, 3291103, 3291104, 3291105, 3291106] run on the same question-to-GPU assignment across GPUs 1–6. The primary remains +v_C at token 128 against the complete native cohort, with the fixed mean-of-five-random specificity conjunction; token 64 remains secondary. No outcome-based adjustments or model/vector changes have been made. Intervention results are pending.
