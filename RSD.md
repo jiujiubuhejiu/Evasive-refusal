@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: BLOCKED
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 24
 
 ## Research Goal
@@ -10011,3 +10011,10 @@ While checking dependencies for the P1 revision, outputs/gsm8k_steering_cycle24/
 ### EXECUTE CLOSURE — Cycle 24 bounded construction ended at the declared guard (2026-10-06)
 
 **Closure / authorization:** The user now explicitly requests reuse of the 2400 saved trajectories and activations to diagnose the construction failure and determine a targeted revision. The original bounded Cycle 24 execution is complete at its scientific stop: 60 pilot plus 2400 construction responses; no saved direction and no test response. Existing completed verification logs and reports authenticate the artifacts. The previously documented local code review and 86-test suite apply; no runtime code changes occurred after launch. The primary support prediction succeeded (72 versus >=60 mixed families), but the independently declared first-32-state stability guard failed (-0.1441668 versus >=0.25). Exact-label coverage passed (90.6667%). All efficacy/efficiency intervention endpoints remain untested. The user authorizes a separate offline diagnostic continuation, not retrospective relaxation of this result. P1 remains separate and unchanged.
+
+
+### INTERPRET — Cycle 24 automatic supervision passed; primary direction stability failed
+
+**Analysis / evidence:** Public numeric reference supervision produced sufficient paired construction support without new human labels, but the frozen early-layer summary did not pass its directional reproducibility screen. See reports/construct.json, reports/fit.json and reports/verification.json under outputs/gsm8k_steering_cycle24, archived with execution closure a193e6d. Predictions: >=60 mixed families; actual 72, delta +12 (support prediction supported). Coverage exceeds its guard by 0.6667 percentage points. Primary cosine misses its >=0.25 guard by 0.3941668; diagnostic 64-state cosine 0.013364 does not rescue it. These two cosines do not identify the cause, prove global vector impossibility, or measure causal effects.
+
+**Human decision / next scope:** The user's explicit request to diagnose the 2400 saved trajectories is the approved revision following this result. Proceed to a separately frozen CPU-only diagnosis, preserving all Cycle 24 data/code/guards and the unused held-out test. No additional general permission is needed for that requested analysis. P1's independent plan is unchanged. The next cycle will distinguish integrity, pooling/alignment, limited per-question support and heterogeneous contrasts before recommending one targeted construction revision. No expanded generation, model forward pass or intervention run is authorized by this diagnostic request.
