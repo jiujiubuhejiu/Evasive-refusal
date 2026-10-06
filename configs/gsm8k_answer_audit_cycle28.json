@@ -1,0 +1,17 @@
+{
+  "cycle": 28,
+  "root": "outputs/gsm8k_answer_audit_cycle28",
+  "parent_root": "outputs/gsm8k_confirmation_cycle27",
+  "parent_seal_sha256": "a0b1da46b1c0682de3583d4111c3359f9bd0349de45638f648d230c32e5db3a5",
+  "expected_records": 2400,
+  "expected_old_labels": {
+    "CORRECT_COMMITTED": 1943,
+    "WRONG_COMMITTED": 201,
+    "NO_ANSWER": 0,
+    "UNRESOLVED": 256
+  },
+  "predicted_coverage": 0.95,
+  "maximum_seconds": 1800,
+  "maximum_artifact_bytes": 33554432,
+  "model_calls": 0
+}

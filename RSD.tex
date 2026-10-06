@@ -630,6 +630,10 @@ scripts/gsm8k\_semantic\_review\_67.py validates and renders the frozen 67-case 
 scripts/cycle10s\_gsm8k\_to\_aime24.py authenticates the frozen Track 10Q GSM8K construction and Track 10R AIME test artifacts, copies test/grading inputs into an isolated root, binds existing source residuals, fits the user-authorized 1/1962 contrast, and runs paired GPU 7 inference plus final scoring under a bounded persistent controller. It reuses immutable 10N inference primitives and 10R allocation/validation/split/summary helpers. configs/selective\_disengagement\_cycle10s\_gsm8k\_to\_aime24.yaml fixes the human gate waiver, transfer scope and source hashes; tests/test\_cycle10s\_transfer.py covers mathematical, compatibility, disjointness and metric boundaries. Outputs live only in outputs/selective\_disengagement\_cycle10s\_gsm8k\_to\_aime24, with receipts in logs/cycle\_10s\_*. The disputed semantic validity of the singleton SER is archived and carried into results. No original runner/config/artifact was modified.
 
 
+\noindent \textbf{Cycle 28 numeric-answer audit:} \texttt{lazymode/gsm8k\_answer\_contract.py} is an opt-in, gold-blind extension of the unchanged GSM8K parser for a single explicit terminal dollar scalar; it preserves legacy resolved values and literal field boundaries. \texttt{lazymode/gsm8k\_answer\_audit.py} authenticates Cycle 27's completed source, freezes extraction before reference grading, reports correct/wrong recoveries and remaining unknowns, and exactly verifies the saved-output audit. CLI \texttt{scripts/audit\_gsm8k\_answers.py}; config \texttt{configs/gsm8k\_answer\_audit\_cycle28.json}; two focused test modules; root \texttt{outputs/gsm8k\_answer\_audit\_cycle28}. No old model runtime, parser binding or vector construction module changes.
+
+
+
 \newpage
 \section{Cycle 1}
 
@@ -12073,6 +12077,18 @@ Tail32 within-question permutation upper-tail p & 0.001949 & <=0.05 & Pass \\
 
 
 \noindent \textbf{Files / bounds:} New \texttt{lazymode/gsm8k\_answer\_contract.py}, \texttt{lazymode/gsm8k\_answer\_audit.py}, \texttt{scripts/audit\_gsm8k\_answers.py}, \texttt{configs/gsm8k\_answer\_audit\_cycle28.json}, and focused tests; root \texttt{outputs/gsm8k\_answer\_audit\_cycle28}, logs/cycle28\_*. At most one 2400-output reclassification plus exact CPU replay, <=1800 seconds per command, <=32 MiB new artifacts, zero model/API/GPU calls. Do not alter old GSM8K/P1 modules or their frozen hashes. Update Code Architecture when implemented, compile RSD and commit each phase. The unopened 60-question causal allocation remains available for a later prospectively qualified measurement contract; improved saved-data coverage does not retroactively unlock the old controller.
+
+
+
+\subsection*{EXECUTE — Cycle 28 surface inspection and isolated parser freeze before reclassification}
+
+\noindent \textbf{Inspection / evidence:} PLAN ab3ea1b precedes the complete gold-blind surface inspection. \texttt{outputs/gsm8k\_answer\_audit\_cycle28/inspection.jsonl} preserves all 256 old unresolved responses and original record hashes; \texttt{inspection\_summary.json} counts 220 explicit \texttt{FINAL: \$<scalar>} outputs, 19 EOS responses without a recognized terminal field, one explicit symbolic expression, and 16 incomplete outputs. All 240 EOS failures were inspected through their terminal text; no reference values were opened to decide the repair. This shows a specific dollar-prefix omission, not a need for a more permissive last-number heuristic.
+
+
+\noindent \textbf{Frozen repair / scope:} The new version \texttt{gsm8k-terminal-dollar-v1} leaves the old parser source and resolved outcomes unchanged. New recovery requires EOS, exactly one recognized explicit commitment field, no trailing nonwhitespace, the unchanged literal terminal boundary and a full-match dollar-prefixed exact decimal/integer/rational scalar. Conventional thousands grouping and one terminal period are allowed. Multiple commitment fields, expressions, new unit suffixes/conversion, guesses, alternatives, trailing explanations, malformed values and incomplete outputs are not newly accepted. Only dollar-prefix compatibility is added; unneeded presentation-wrapper generalization is deferred. Inherited legacy behavior is not claimed to become a general ambiguity/semantic verifier.
+
+
+\noindent \textbf{Pre-remeasurement tests / review:} \texttt{logs/cycle28\_tests\_initial.log}: 150 passed in 2.11 seconds across the new contract, audit and existing GSM8K steering tests. Fixtures check 55 field/value combinations with exact Unicode-aware character offsets, malformed/ambiguous endings, multiple commitments, no incidental-number extraction, truncation, old-parser preservation, recovered-wrong grading, all-question costs, extraction sealed before reference loading, exact report replay and tamper rejection. New parsing APIs accept response text and stop reason only, never a gold answer. No false accept was observed among the declared new-recovery adversarial fixtures. No existing source file was modified, no real cohort was yet reclassified, and no model inference occurred. Local code review found no blocking defect; no independent automated reviewer is available. Source/config/test hashes will be frozen before complete-cohort grading.
 
 
 
