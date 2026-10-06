@@ -1,8 +1,8 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: INTERPRET
-## Cycle: 28
+## Status: EXECUTING
+## Phase: EXECUTE
+## Cycle: 29
 
 ## Research Goal
 [auto-imported, please review] Characterize natural soft evasive refusal (SER) in Llama-3.1-8B-Instruct and determine whether the Layer-12 natural direction v_nat is a behaviorally meaningful and causally useful axis of unwarranted reasoning disengagement. The imported project builds a chain from natural behavior labels to representation, bidirectional intervention, cognitive-load recruitment, and early-generation mechanism. The principal unresolved goal is to test whether suppressing v_nat selectively improves grounded reasoning on answerable hard tasks while preserving epistemically warranted and safety-motivated refusal.
@@ -2415,6 +2415,8 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 Human requested running repaired code for a smoke test, with design weaknesses controlled so findings remain valid. One bounded v4 implementation and smoke is authorized; positive SER effects are not presumed.
 
 ## Human Decisions Log
+
+**2026-10-06, Cycle 29 authorization:** User explicitly requests repairing and independently validating answer extraction, then continuing with the originally frozen direction. This authorizes the bounded qualification-then-causal sequence and automatic transition on a passing gate, without refitting or changing the fixed causal cohort.
 
 **2026-10-06, P1 v2 execution outcome:** The approved bounded run completed at its frozen pilot stop: 64 requests / 6548 charged tokens, 12/12 eligible roots and 4/4 exact replay checks, but N/F/C label coverage below 90% and F cap rate above 10%. Full artifact verification passed. No fitting/calibration/test or unapproved repair run occurred. Results are presented for review; no approval of a successor protocol is inferred.
 
@@ -10604,3 +10606,28 @@ While checking dependencies for the P1 revision, outputs/gsm8k_steering_cycle24/
 **Important caveats found:** Case 6's supplied worked reference also has a typo: after 53-B=8 it says 52=B+8, which should be 53=B+8. The final gold 45 is nevertheless independently correct. Case 3 follows a 52-week approximation, rather than an exact 365-day calendar specification. Case 9's wording “folding over in half” is imprecise; the value 7 follows the reference's intended fold-down interpretation, not a claim that this wording has only one possible reading. These qualifications are retained with the chosen cases; none was replaced after inspection.
 
 **Terminology correction / implications:** Earlier shorthand saying the 19 responses “have no clear final answer” is too broad: they have no parser-recognized explicit terminal field. Case 8 clearly expresses nine jars in natural language. UNRESOLVED therefore means unavailable under this measurement contract, not necessarily nonanswer, refusal or absence of an expressed candidate. The observed currency recoveries support the narrow parsing repair, while the correct-final/inconsistent-process example shows why current v_C labels must remain final-outcome labels. No process-correctness or effective-steering conclusion follows from this review. The requested case inspection is complete with zero new subject calls and no new experiment; the main track remains in Cycle 28 interpretation.
+
+
+## Cycle 29 — independent extraction qualification and fixed-vector causal evaluation
+
+### PLAN — frozen before fresh subject inference
+
+**Authorization / execution mode:** Manual bounded sequence, explicitly authorized by “先修复并独立校验答案抽取，再继续使用原先冻结的方向做因果干”. Cycle 28 completed the dollar-prefix repair; freeze its exact parser bytes and preserve all previous results.
+
+**Knowledge / pre-state:** All local context sources reviewed. A79 motivates separating literal extraction and reference grading; A53 AdaRAS motivates correctness-contrast intervention; A52 SEAL motivates joint correctness/token measurement; A85 motivates question-blocked comparisons. The unchanged Cycle 26 tail32 candidate independently passed all five noncoverage geometry screens in Cycle 27, but its legacy coverage was 89.3333%. Cycle 28's saved-cohort repair reached 98.50%; that is development measurement, not independent qualification. Original Cycle 27 NO_GO remains intact.
+
+**Q: independent qualification:** Select 60 fresh official GSM8K train questions by fixed input-only hash order, excluding all indexed historical question inventories and official test questions. Generate one greedy plus four sampled baselines per question (300 requests). Preserve Llama-3.1-8B-Instruct, prompt, fp16 SDPA, sample temperature 0.8/top_p 0.95/top_k 0, cap 1024. Freeze gsm8k-terminal-dollar-v1. Require >=90% resolved coverage separately for greedy (60) and sampling (240), and zero discrepancies among resolved cases under a separately implemented, reference-blind literal auditor. Auditor reads the terminal line, removes declared marker/formatting only, and compares an independently parsed exact rational or explicit INSUFFICIENT; it cannot infer answers from reasoning or consult gold. Unknowns/caps remain in denominators. Report old/new coverage, repair counts, outcomes, stops and costs. No correctness or contrast-support criterion determines Q selection or the gate. This qualifies independent data and literal fidelity, not human annotation precision or reasoning validity.
+
+**C: only after Q passes:** Reuse the exact 60 still-unattempted, frozen Cycle 27 official test questions, vector paths/bytes, request seed 20261008 and ordering. Nine greedy arms: baseline, +v_C, -v_C, -v_nat, five fixed unit randoms (3101–3105). Two sampled seeds (9101,9102), baseline/+v_C: 13 requests/question, 780 total. Fixed layer 12 residual addition, unit alpha 1, cached consumed-token states only; prefill and first-token prediction unsteered. No activations selected, no direction refit, model/layer/dose search, efficiency vector or conditional gate. Successor causal requests must exactly equal the original prospective requests.
+
+**Metrics:** Original primary greedy +v_C versus baseline; all 60 questions retained. Verified final-answer correctness, mean/total generated tokens, caps/stops, unresolved rates, synchronized generation latency, repairs/harms/lost-correct and all controls. Sampling is secondary. Retain 5000 question-block bootstrap and unresolved correctness bounds. Joint verified benefit requires accuracy-delta 95% CI lower >0 and token-ratio 95% CI upper <1; stronger robustness also requires worst-case correctness-delta lower bound >0. Audit every causal extraction by arm; any primary-arm literal discrepancy blocks a qualified benefit claim without discarding raw fixed-parser metrics. No process-grounding, self-correction, insufficient-evidence or conditional-repair claim is tested.
+
+**Predictions:** Q coverage >=95% in each regime, zero literal discrepancies, hence Q passes. Preserve causal working prediction >=+3 percentage points correctness and token ratio <=0.95; uncertainty is high with 60 questions. Failed Q ends before causal attempts. Null/harmful C is reported without tuning.
+
+**Bounds:** <=1080 requests, <=1,105,920 generated tokens, 10,800 seconds, 1 GiB new artifacts, six workers GPUs 1–6, two CPU threads each, preserve GPUs 0/7 and parallel P1 work. No retries or automatic restart.
+
+**Verify / guard:** Freeze configs/sources, prior seals, model/runtime and vector hashes. Unit tests cover literal fidelity, failed-gate closure, isolated parser bindings, independent selection and original causal inventory equality. Scoped pytest, then `.venv/bin/python scripts/run_gsm8k_qualified_causal.py prepare`, `run`, `verify`. CPU verification replays selection, reference grading, token decoding, stop/hook counts, request/attempt inventory, reports/bootstrap and seals. Historical parser, labels, vectors and NO_GO stay unchanged.
+
+### EXECUTE — pre-state
+
+Plan recorded before fresh subject calls. Implement isolated successor using unchanged Cycle 27 operator/statistics through temporary process-local bindings and the already frozen Cycle 28 parser.
