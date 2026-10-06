@@ -1,8 +1,8 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: INTERPRET
-## Cycle: 23
+## Status: EXECUTING
+## Phase: EXECUTE
+## Cycle: 24
 
 ## Research Goal
 [auto-imported, please review] Characterize natural soft evasive refusal (SER) in Llama-3.1-8B-Instruct and determine whether the Layer-12 natural direction v_nat is a behaviorally meaningful and causally useful axis of unwarranted reasoning disengagement. The imported project builds a chain from natural behavior labels to representation, bidirectional intervention, cognitive-load recruitment, and early-generation mechanism. The principal unresolved goal is to test whether suppressing v_nat selectively improves grounded reasoning on answerable hard tasks while preserving epistemically warranted and safety-motivated refusal.
@@ -2393,6 +2393,8 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 Human requested running repaired code for a smoke test, with design weaknesses controlled so findings remain valid. One bounded v4 implementation and smoke is authorized; positive SER effects are not presumed.
 
 ## Human Decisions Log
+
+**2026-10-05, Cycle 24:** Continue the user-selected public-questions/reference-answers + Llama self-sampling + automatic-grading method with the previously discussed GSM8K alternative after the separately retained GSM-DC pilot failed coverage. No additional user instruction or approval is invented; this implements the existing method choice. No human-reference waiver or successful GSM-DC claim is made.
 
 **2026-10-05, Cycle 23:** User explicitly selects “使用现成题目和标准答案，让 Llama 自己生成，再自动判分”. Implement and execute a separate public-data / exact-outcome construction route, following the previously recommended GSM-DC priority. The prior MuSiQue semantic judge and human-reference requirements are not waived or retroactively passed.
 
@@ -9698,3 +9700,26 @@ Evidence: outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/analysis/summ
 **Next action within user scope:** The user's selected method was public questions/reference answers plus Llama self-sampling and automatic grading. The preceding discussion already identified GSM8K as the simpler supported alternative. Continue that authorized method using a separate, prospectively frozen ordinary-arithmetic GSM8K branch, preserving this failed run and all guards. Do not tune GSM-DC on these outcomes, extend its cap or relabel its truncated trajectories. The follow-on branch will have its own references, parser, split manifest, prediction and provenance; it cannot be reported as a successful GSM-DC run or as controlled-interference evidence.
 
 **Limits:** No direction, test intervention, native-prompt replication or MuSiQue transfer was performed in Cycle 23. The original MuSiQue annotation dependency remains separate. Source-grounded automatic supervision is available; target-task generation suitability also needs to pass. Continue under the existing explicit method authorization rather than requesting the same general permission again.
+
+
+## Cycle 24 — GSM8K self-generated exact-outcome correctness direction
+
+### PLAN — ordinary-arithmetic continuation of the authorized method (2026-10-05)
+
+**Authorization / proposal:** Human-refined-by-AI under the user's explicit choice of public questions and standard answers with Llama self-generation and automatic grading. GSM8K was the simpler alternative in the discussion the user selected. Cycle 23's adapted GSM-DC task failed its pilot and is retained unchanged. This is a separately frozen task branch, not tuning or relabeling that failed experiment. Execution mode: manual, one finite pipeline. Effort level: low. Alternatives considered: N/A (low effort).
+
+**Sources:** A79 official GSM8K questions, worked references, numeric-answer format and scoring precedent; A53 outcome-contrast construction. Existing sources A39/A49 informed the distinct failed symbolic branch, which does not justify claims of interference-specific efficacy here. Context sources have already been read. Local official dataset revision 740312add88f781978c0658806c59bc2815b9866 contains 7473 train and 1319 test rows. Original parquet SHA256s and an exact normalized copy are pinned; no Llama inference for this branch has occurred.
+
+**Task / supervision:** Ordinary mathematical word problems with their native requested units; no modulo rule, synthetic distractors, hidden solution or reference answer in the subject prompt. Ask for necessary calculations followed by FINAL: <number>, or explicit INSUFFICIENT. A gold-blind frozen terminal parser supports declared final/answer fields, native ####, a terminal standalone boxed answer, explicit final-answer-is statements and bare numeric responses. Normalize integers, exact decimals, valid thousands separators and simple rational values using Fraction; do not use floating-point tolerances, an incidental first number, unit guessing or an LLM judge. Numeric-value equality to the pinned public reference defines task correctness; mismatch of a valid numeric commitment defines task incorrectness. Ambiguous extraction, units/prose inside the value, cap stops and invalid arithmetic notation remain UNRESOLVED; explicit nonanswer stays separate. Existing public reference labels are trusted benchmark annotations, not an independently proved solution to every problem and not our new human labels. Reference parsing/provenance is validated separately from free-form process correctness.
+
+**Frozen split/budget:** Hash-select 30 pilot and 300 disjoint construction questions from the official training split; select 60 questions from the official test split without consulting subject outcomes. Exclude normalized-question duplicates and all train/test identity overlap. Each pilot question gets two samples (60 outputs); construction gets eight samples (2400). No repeated subject outcome selection, extra samples, prompt tuning or threshold change. Pilot and construction each require >=90% deterministic label coverage. Prior Qwen3-1.7B GSM8K hidden states/labels are not used; all target trajectories/states are newly produced by Llama-3.1-8B.
+
+**Model / contrast:** Preserve the fixed Llama snapshot, fp16/SDPA, residual post-layer 12, 4096 hidden size, 4096 prompt cap, 1024 output cap, temperature .8/top_p .95 and first-64 generated-state capture from the preceding numeric infrastructure. No prompt truncation. Equal-family averages of same-input correct-minus-wrong committed trajectories produce v_C_GSM8K; cap-contact, nonanswers, unresolved outputs and fewer than eight pre-final states are excluded from fitting with attrition reported. Primary summary window 32; window 64 is descriptive only. Minimum split-half cosine .25. No change to the old MuSiQue contracts or frozen source modules.
+
+**Primary prediction / failure:** At least 60 of the 300 construction questions will provide both eligible correct and eligible wrong trajectories. If coverage, support or primary-window stability fails, stop without declaring a qualified vector or tuning on the test set. This is a construction-feasibility prediction; improved accuracy, shorter answers and generalized evidence use are not guaranteed by the mean difference.
+
+**Fixed held-out evaluation after successful fit:** Alpha=1, generated-only steering with unmodified prefill. All 60 test questions receive greedy baseline, v_C, reverse v_C, matched negative-v_nat and five fixed random unit directions (540 outputs). Baseline/v_C additionally receive two paired sampled seeds each (240 outputs). Exact finite total 3240 generations, at most 3,317,760 generated tokens; no model calls are inherited from or charged as successes in the GSM-DC branch. Report paired verified correctness, unresolved-aware accuracy bounds, genuine checked wrong-to-correct repairs/correct-to-wrong harms, generated tokens, EOS/caps and family-bootstrap intervals. Greedy direction controls and sampled main comparisons are distinct. This is a small exploratory held-out check, not a definitive benchmark or universal direction claim. No MuSiQue transfer, abstention-preservation benchmark, benefit gate or process-grounding assertion is included.
+
+**Implementation / verification:** Add isolated `lazymode/gsm8k_tasks.py`, `lazymode/gsm8k_steering.py`, `scripts/run_gsm8k_steering.py`, `configs/gsm8k_steering_cycle24.json`, and `tests/test_gsm8k_steering.py`. The numeric runtime is an isolated adaptation of the frozen Cycle 23 engine so earlier artifact identities remain reproducible. New provenance exact_numeric_reference binds public source hashes, parser/code/model identities, exact response bytes and numeric labels without claiming two-human adjudication. Tests cover reference parsing, rational equivalence, malformed/ambiguous/capped answers, no-gold prompts, disjoint native splits, same-input contrasts and guard/replay behavior. Commands: `.venv/bin/python scripts/run_gsm8k_steering.py prepare`, `run`, `verify`, and `.venv/bin/python -m pytest -q tests/test_gsm8k_steering.py tests/test_numeric_steering.py tests/test_evidence_steering.py`.
+
+**Isolation / budget:** Root outputs/gsm8k_steering_cycle24; six idle GPUs 1–6 at most, preserve 0/7, no retries, four-hour worker and six-hour overall limit, existing environment and local weights only. Record sources/prediction before execution, local code review, scoped commits and compiled RSD. No subject-model output has been inspected or generated for this branch before this PLAN commit.
