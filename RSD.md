@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 23
 
 ## Research Goal
@@ -9689,3 +9689,12 @@ Evidence: outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/analysis/summ
 **Guard and verification:** The >=90% pilot-coverage requirement failed, so the finite controller exited 2 before any construction or test generation (`status.json`, `logs/cycle23_run.log`). Saved states are finite and token-aligned, same-input prefill representations are bit-identical, and generated-only baseline intervention counts are zero. The independent verify replay exited 0 (`logs/cycle23_verify.log`). There is no v_C_GSMDC fit or held-out efficacy result. Frozen parser, cap, prompt and cohort were not changed after outcomes; truncation did not become an incorrect-answer label.
 
 **Review / scope:** Preparation/reference authentication and automatic numeric scoring worked, while the adapted zero-shot modulo-5 task produced excessive long unfinished responses. This local result does not invalidate the public references or the native published GSM-DC setup. Runtime resources were released and prior jobs were untouched. New GSM8K adapter work is outside these frozen modules and has made no subject-model call.
+
+
+### INTERPRET — the task adaptation failed its pilot; continue the authorized public-data route
+
+**Prediction delta:** The >=60 mixed construction-family prediction is UNTESTED because the earlier pilot coverage guard stopped generation before construction. Pilot coverage 63.3333% is 26.6667 pp below the frozen 90% threshold. The leading loss is 18/60 output truncations under the 1024-token budget; four other terminal-value formats are unresolved. This is a feasibility failure for this particular zero-shot modulo-5 adaptation, not evidence against the existence of an outcome direction or against exact reference supervision.
+
+**Next action within user scope:** The user's selected method was public questions/reference answers plus Llama self-sampling and automatic grading. The preceding discussion already identified GSM8K as the simpler supported alternative. Continue that authorized method using a separate, prospectively frozen ordinary-arithmetic GSM8K branch, preserving this failed run and all guards. Do not tune GSM-DC on these outcomes, extend its cap or relabel its truncated trajectories. The follow-on branch will have its own references, parser, split manifest, prediction and provenance; it cannot be reported as a successful GSM-DC run or as controlled-interference evidence.
+
+**Limits:** No direction, test intervention, native-prompt replication or MuSiQue transfer was performed in Cycle 23. The original MuSiQue annotation dependency remains separate. Source-grounded automatic supervision is available; target-task generation suitability also needs to pass. Continue under the existing explicit method authorization rather than requesting the same general permission again.
