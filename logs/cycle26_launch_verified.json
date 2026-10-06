@@ -1,0 +1,81 @@
+{
+  "timestamp_utc": "2026-10-06T06:02:23.682196+00:00",
+  "launch": {
+    "controller_pid": 2261276,
+    "gpus": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "replays": 533,
+    "started_unix": 1791266451.3488815,
+    "worker_pids": [
+      2261313,
+      2261316,
+      2261317,
+      2261320,
+      2261321,
+      2261324
+    ]
+  },
+  "status": {
+    "expected": 533,
+    "status": "RUNNING"
+  },
+  "workers": [
+    {
+      "completed": 9,
+      "expected": 89,
+      "gpu": 1,
+      "pid": 2261313,
+      "seconds": 76.25531144067645,
+      "shard": 0
+    },
+    {
+      "completed": 7,
+      "expected": 89,
+      "gpu": 2,
+      "pid": 2261316,
+      "seconds": 83.93021843209863,
+      "shard": 1
+    },
+    {
+      "completed": 9,
+      "expected": 89,
+      "gpu": 3,
+      "pid": 2261317,
+      "seconds": 83.19702630862594,
+      "shard": 2
+    },
+    {
+      "completed": 9,
+      "expected": 89,
+      "gpu": 4,
+      "pid": 2261320,
+      "seconds": 80.26576629653573,
+      "shard": 3
+    },
+    {
+      "completed": 8,
+      "expected": 89,
+      "gpu": 5,
+      "pid": 2261321,
+      "seconds": 76.81376219913363,
+      "shard": 4
+    },
+    {
+      "completed": 9,
+      "expected": 88,
+      "gpu": 6,
+      "pid": 2261324,
+      "seconds": 84.57393270730972,
+      "shard": 5
+    }
+  ],
+  "completed": 51,
+  "attempts": 57,
+  "gpu_inventory": "0, 21828\n1, 15760\n2, 15764\n3, 15760\n4, 15760\n5, 15762\n6, 15762\n7, 4\n"
+}
