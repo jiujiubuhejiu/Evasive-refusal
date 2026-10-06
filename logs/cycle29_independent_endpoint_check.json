@@ -1,0 +1,107 @@
+{
+  "verified": true,
+  "records": 780,
+  "arms": {
+    "greedy:None:baseline": {
+      "correct": 44,
+      "wrong": 14,
+      "no_answer": 0,
+      "unresolved": 2,
+      "tokens": 12418
+    },
+    "greedy:None:negative_v_nat": {
+      "correct": 49,
+      "wrong": 9,
+      "no_answer": 0,
+      "unresolved": 2,
+      "tokens": 12043
+    },
+    "greedy:None:random_3101": {
+      "correct": 48,
+      "wrong": 11,
+      "no_answer": 0,
+      "unresolved": 1,
+      "tokens": 11742
+    },
+    "greedy:None:random_3102": {
+      "correct": 44,
+      "wrong": 13,
+      "no_answer": 0,
+      "unresolved": 3,
+      "tokens": 13113
+    },
+    "greedy:None:random_3103": {
+      "correct": 47,
+      "wrong": 11,
+      "no_answer": 1,
+      "unresolved": 1,
+      "tokens": 12294
+    },
+    "greedy:None:random_3104": {
+      "correct": 47,
+      "wrong": 12,
+      "no_answer": 0,
+      "unresolved": 1,
+      "tokens": 11305
+    },
+    "greedy:None:random_3105": {
+      "correct": 46,
+      "wrong": 12,
+      "no_answer": 0,
+      "unresolved": 2,
+      "tokens": 12457
+    },
+    "greedy:None:reverse": {
+      "correct": 46,
+      "wrong": 7,
+      "no_answer": 0,
+      "unresolved": 7,
+      "tokens": 16089
+    },
+    "greedy:None:v_C": {
+      "correct": 45,
+      "wrong": 12,
+      "no_answer": 2,
+      "unresolved": 1,
+      "tokens": 11853
+    },
+    "sample:9101:baseline": {
+      "correct": 43,
+      "wrong": 14,
+      "no_answer": 0,
+      "unresolved": 3,
+      "tokens": 13801
+    },
+    "sample:9101:v_C": {
+      "correct": 43,
+      "wrong": 16,
+      "no_answer": 0,
+      "unresolved": 1,
+      "tokens": 11778
+    },
+    "sample:9102:baseline": {
+      "correct": 45,
+      "wrong": 14,
+      "no_answer": 0,
+      "unresolved": 1,
+      "tokens": 12288
+    },
+    "sample:9102:v_C": {
+      "correct": 42,
+      "wrong": 16,
+      "no_answer": 1,
+      "unresolved": 1,
+      "tokens": 12977
+    }
+  },
+  "primary_transitions": {
+    "CORRECT_COMMITTED -> WRONG_COMMITTED": 3,
+    "CORRECT_COMMITTED -> CORRECT_COMMITTED": 40,
+    "WRONG_COMMITTED -> WRONG_COMMITTED": 9,
+    "WRONG_COMMITTED -> CORRECT_COMMITTED": 5,
+    "CORRECT_COMMITTED -> NO_ANSWER": 1,
+    "UNRESOLVED -> NO_ANSWER": 1,
+    "UNRESOLVED -> UNRESOLVED": 1
+  },
+  "shared_experiment_functions_used": false
+}

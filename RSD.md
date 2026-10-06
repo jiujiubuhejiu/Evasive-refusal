@@ -1,7 +1,7 @@
 # Research State Document
 
 ## Status: EXECUTING
-## Phase: EXECUTE
+## Phase: INTERPRET
 ## Cycle: 29
 
 ## Research Goal
@@ -10656,3 +10656,43 @@ All 300 fresh qualification requests completed and the sealed report replayed ex
 The complete qualification cohort is 270 correct, 27 wrong, 3 unresolved, zero explicit nonanswers; 56,136 tokens (187.12 mean), 298 EOS and 2 length caps. Greedy final-answer correctness is 56/60; sampled correctness is 214/240. These are baseline measurement outcomes, not causal improvement or process verification. In particular, correctly extracting a wrong answer is required behavior.
 
 All four measurement gates pass. The controller automatically starts the original 780-request causal stage under the user's existing authorization. `runtime/causal.launch.json` records its six workers; `requests/causal.json` preserves the original 60 questions, all 13 arms/seed cells, vector paths, alpha, ordering and request IDs. No direction refit or outcome-based selection occurs. Main track remains EXECUTING until the full causal cohort and final verification complete.
+
+
+### EXECUTE COMPLETE — frozen v_C causal test completes without established joint benefit
+
+**Completion / integrity:** `outputs/gsm8k_qualified_causal_cycle29/status.json` and `runtime/completion.json` report COMPLETE, verified=true. All 300 qualification and 780 causal requests completed once; 220,294 generated tokens in 1830.528 seconds, within all bounds. `reports/verification.json` confirms source/reference/prompt replay, literal extraction, exact grading, request/attempt inventory, token decoding, stop causes, cached-hook counts, deterministic reports/bootstrap, unchanged original causal inventory and unchanged vector. The causal stage uses 164,158 tokens, with 758 EOS and 22 length caps; labels are 589 correct, 161 wrong, 4 explicit nonanswers and 26 unresolved. All 754 resolved causal outputs pass the separate literal auditor; qualification had already passed all 297 resolved cases. No source/parser/vector modification, new fitting, retries or changed test questions occurred.
+
+**Primary, greedy +v_C versus baseline, 60 paired test questions:**
+
+| Metric | Baseline | +v_C | Paired result |
+|--------|----------|------|---------------|
+| Verified final correctness | 44/60 = 73.3333% | 45/60 = 75.0000% | +1.6667 pp; question-bootstrap 95% CI [-8.3333, +11.6667] pp |
+| Mean generated tokens | 206.9667 | 197.5500 | ratio 0.9545015; 95% CI [0.8938473, 1.0175733] |
+| Mean synchronized generation seconds | 7.7030 | 7.3303 | ratio 0.9516093; 95% CI [0.8917955, 1.0138750] |
+| Resolved coverage | 58/60 | 59/60 | Unknowns remain in all denominators |
+| Explicit nonanswer | 0 | 2 | One previously correct response becomes a nonanswer |
+| Length caps | 1 | 1 | Recorded separately from correct/incorrect extraction |
+
+Five wrong responses become correct; three correct responses become wrong and one becomes an explicit nonanswer, so four previously correct answers are lost and the net correct count rises by only one. Worst-case unresolved correctness-delta bounds for this finite cohort are [-1.6667, +3.3333] pp. Both joint_verified_benefit and joint_benefit_with_unresolved_robustness are false. The working prediction (>=+3 pp and token ratio <=0.95) is not met. Literal integrity passes, so the lack of confirmed benefit is not an extraction-fidelity failure.
+
+**All preregistered greedy arms, each 60 questions:**
+
+| Arm | Correct | Accuracy | Mean tokens | Unresolved | Caps |
+|-----|---------|----------|-------------|------------|------|
+| baseline | 44 | 73.3333% | 206.9667 | 2 | 1 |
+| +v_C | 45 | 75.0000% | 197.5500 | 1 | 1 |
+| -v_C | 46 | 76.6667% | 268.1500 | 7 | 7 |
+| -v_nat | 49 | 81.6667% | 200.7167 | 2 | 2 |
+| random_3101 | 48 | 80.0000% | 195.7000 | 1 | 1 |
+| random_3102 | 44 | 73.3333% | 218.5500 | 3 | 3 |
+| random_3103 | 47 | 78.3333% | 204.9000 | 1 | 1 |
+| random_3104 | 47 | 78.3333% | 188.4167 | 1 | 0 |
+| random_3105 | 46 | 76.6667% | 207.6167 | 2 | 2 |
+
+All declared comparison intervals and transitions are in `reports/causal.json`; none of the eight nonbaseline greedy comparisons establishes joint benefit. Four of five random controls have more correct answers than +v_C, descriptively; this is not a post-hoc selected replacement direction or a powered specificity test. The -v_C token ratio is 1.2956193 [1.0614049, 1.5712825], with seven caps, so reverse steering lengthens outputs in this cohort without establishing improved correctness. -v_nat's correctness delta is +8.3333 pp [-1.6667,+18.3333], and its token ratio is 0.9698019 [0.8069094,1.1610323]; its larger point estimate alone does not certify benefit.
+
+**Secondary sampling, two seeds combined and clustered by 60 questions:** Baseline 88/120=73.3333% versus +v_C 85/120=70.8333%; delta -2.5000 pp [95% CI -8.3333,+2.5000]. Mean tokens 217.4083 versus 206.2917, ratio 0.9488673 [0.8012284,1.1094149]; latency ratio 0.9474128 [0.7997940,1.1083759]. Three wrong-to-correct repairs plus two unresolved-to-correct transitions are offset by eight correct-to-wrong harms. Finite-cohort unresolved allocation bounds are [-5.8333,-0.8333] pp; these are not population confidence intervals, and the clustered statistical interval still crosses zero. Seed 9101 has zero correctness change and token ratio 0.8534164; seed 9102 has -5 pp and ratio 1.0560710. No sampled joint-benefit conclusion is supported.
+
+**Measurement sensitivity, descriptive:** The repaired parser recovers two correct greedy baseline outputs and zero greedy +v_C outputs. The old parser would therefore have reported 42/60 versus 45/60 (+5 pp), whereas the repaired comparison is 44/60 versus 45/60 (+1.6667 pp). In combined sampling, recoveries contribute 10 baseline correct answers versus five +v_C correct answers: the old-rule apparent +1.6667 pp becomes -2.5000 pp under the faithful repaired measurement. These arithmetic sensitivities are derived from the prespecified per-arm repair counts; they do not replace the frozen primary endpoint or change any labels to favor a direction. They demonstrate why extraction repair had to precede causal interpretation.
+
+**Independent endpoint cross-check / review:** A separate standard-library-only recount reads all 780 raw records, compares parsed values to pinned references, recomputes every arm's correct/wrong/nonanswer/unknown counts and token totals, and verifies primary paired transitions and ratios without importing experimental functions (`logs/cycle29_independent_endpoint_check.json`: verified=true). All agree with the sealed report. The prelaunch 212-test suite passed. Final Codex source/artifact review found no material mismatch in the frozen question, vector, parser, arm, seed, resource or denominator contracts. No callable automatic local code-review tool is available; this is direct Codex review plus the explicit regression and independent arithmetic checks, not an external reviewer certification. GPU workers ended normally and the bounded controller completed.

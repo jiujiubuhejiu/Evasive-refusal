@@ -1,0 +1,56 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:08,  3.00s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:05<00:05,  3.00s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:09<00:03,  3.07s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:10<00:00,  2.25s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:10<00:00,  2.53s/it]
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 1, "expected": 50, "seconds": 8.856130864471197}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 2, "expected": 50, "seconds": 17.281973142176867}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 3, "expected": 50, "seconds": 23.83028582856059}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 4, "expected": 50, "seconds": 33.757745675742626}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 5, "expected": 50, "seconds": 42.962039813399315}
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 6, "expected": 50, "seconds": 51.794565446674824}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 7, "expected": 50, "seconds": 59.3249376937747}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 8, "expected": 50, "seconds": 65.74645813927054}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 9, "expected": 50, "seconds": 74.61520888283849}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 10, "expected": 50, "seconds": 82.08974418789148}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 11, "expected": 50, "seconds": 89.78638795390725}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 12, "expected": 50, "seconds": 100.40418775752187}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 13, "expected": 50, "seconds": 110.58649608120322}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 14, "expected": 50, "seconds": 120.29017346352339}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 15, "expected": 50, "seconds": 130.28515196591616}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 16, "expected": 50, "seconds": 154.53992130607367}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 17, "expected": 50, "seconds": 166.3593355640769}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 18, "expected": 50, "seconds": 177.48799188435078}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 19, "expected": 50, "seconds": 216.14847798272967}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 20, "expected": 50, "seconds": 227.40739955753088}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 21, "expected": 50, "seconds": 236.15063297376037}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 22, "expected": 50, "seconds": 246.03631191328168}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 23, "expected": 50, "seconds": 256.37837712466717}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 24, "expected": 50, "seconds": 266.5965832769871}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 25, "expected": 50, "seconds": 277.0712808854878}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 26, "expected": 50, "seconds": 284.4132453687489}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 27, "expected": 50, "seconds": 292.1628724485636}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 28, "expected": 50, "seconds": 297.5404496155679}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 29, "expected": 50, "seconds": 307.0445322468877}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 30, "expected": 50, "seconds": 316.44752026349306}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 31, "expected": 50, "seconds": 322.5252827629447}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 32, "expected": 50, "seconds": 328.9035794362426}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 33, "expected": 50, "seconds": 337.5274960882962}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 34, "expected": 50, "seconds": 344.2763489894569}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 35, "expected": 50, "seconds": 349.79923137277365}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 36, "expected": 50, "seconds": 359.10734709724784}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 37, "expected": 50, "seconds": 367.70780899748206}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 38, "expected": 50, "seconds": 378.39656680077314}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 39, "expected": 50, "seconds": 389.681846126914}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 40, "expected": 50, "seconds": 399.88752176240087}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 41, "expected": 50, "seconds": 406.06525822356343}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 42, "expected": 50, "seconds": 418.99452754855156}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 43, "expected": 50, "seconds": 430.7772415801883}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 44, "expected": 50, "seconds": 436.92433938756585}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 45, "expected": 50, "seconds": 445.2077706903219}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 46, "expected": 50, "seconds": 455.71654573082924}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 47, "expected": 50, "seconds": 465.39969320222735}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 48, "expected": 50, "seconds": 475.58478911966085}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 49, "expected": 50, "seconds": 486.27134496346116}
+{"stage": "qualification", "gpu": 5, "pid": 3100612, "completed": 50, "expected": 50, "seconds": 495.2774921692908}
+{"completed": 50, "expected": 50, "gpu": 5, "pid": 3100612, "seconds": 495.2774921692908, "stage": "qualification"}
