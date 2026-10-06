@@ -205,6 +205,9 @@ H18 & At the fixed Cycle 16 site and magnitude, reversing the RUF mean displacem
 
 \section*{Code Architecture}
 
+\noindent \textbf{Cycle 23 exact-task correctness steering:} \texttt{lazymode/numeric\_tasks.py} defines gold-blind native-problem rendering, modulo-5 reference verification, deterministic family splits and strict terminal-value parsing. \texttt{lazymode/numeric\_steering.py} supplies authenticated finite generation stages, the reused generated-only residual controller, deterministic outcome labels, equal-family same-input contrasts, fit guards, fixed held-out controls and paired uncertainty. Entrypoint \texttt{scripts/run\_numeric\_steering.py}, config \texttt{configs/numeric\_steering\_cycle23.json}, tests \texttt{tests/test\_numeric\_steering.py}, outputs \texttt{outputs/numeric\_steering\_cycle23/}. The new exact\_modular\_task provenance does not modify the historical semantic-judge qualification path.
+
+
 \noindent \textbf{Cycle 22 provisional local judge:} \texttt{lazymode/evidence\_judge.py} supplies frozen gold-blind extraction and selected-answer semantic prompts, unique literal-span validation, finite authenticated task inventories, isolated two-GPU fp16 workers, durable no-retry attempts, source-bound candidate labels and full-denominator replay. Entry point \texttt{scripts/run\_evidence\_judge.py}, config \texttt{configs/evidence\_judge\_cycle22.json}, tests \texttt{tests/test\_evidence\_judge.py}, outputs \texttt{outputs/evidence\_judge\_cycle22/}. It never creates a human or evaluator qualification freeze and leaves all original source modules unchanged. Cached weight identity is pinned by snapshot/blob path, size and mtime; configuration and tokenizer files are content-hashed. This is not a fresh full-weight checksum audit.
 
 
@@ -10868,6 +10871,21 @@ Evidence: outputs/selective\_disengagement\_cycle10s\_gsm8k\_to\_aime24/analysis
 
 
 \noindent \textbf{Pre-state:} HEAD f85ed01. No Llama call or direction fit for this branch has occurred before this prediction commit. The source file and pinned source snippets were inspected for schema/task rules only. Cycle 22's 84.17\% semantic candidate coverage is not used as evidence for this exact-task verifier.
+
+
+
+\subsection*{EXECUTE — exact-task implementation and source preparation}
+
+\noindent \textbf{Pre-state / scope:} PLAN 12ba633 precedes this branch's preparation and every subject-model call. Implemented a separate numeric backend with no changes inside the frozen evidence\_steering package or previous measurement/judge modules. A successful numeric label certifies only the declared final-value task. Reference and parser failures remain separate from wrong committed values; missing human calibration does not block this exact-task route.
+
+
+\noindent \textbf{Preparation evidence:} \texttt{logs/cycle23\_prepare.log} and \texttt{outputs/numeric\_steering\_cycle23/data/summary.json} report 6300 checked reference expressions with zero disagreements, 390 selected families (30 pilot / 300 construction / 60 test), zero role overlap, and maximum prompt length 711 tokens. \texttt{data/manifest.json} binds the downloaded dataset, source snippets, visible inputs, references, source code, package versions and pinned model cache inventory. Config/tokenizer files are content-hashed; large model weights use immutable snapshot/blob paths plus file size/mtime, not a fresh full-weight checksum audit. No reference solution/target expression/noise class is included in model prompts.
+
+
+\noindent \textbf{Arithmetic clarification before inference:} The enumerated fixed inventory is 60 pilot + 2400 construction + 780 held-out generations = 3240, or at most 3,317,760 generated tokens. The config's 3300-request ceiling is a loose safety ceiling; it does not authorize 60 additional outputs. No budget is reallocated after outcomes.
+
+
+\noindent \textbf{Verification / local review:} \texttt{logs/cycle23\_tests.log}: 57 passing tests across the new numeric contracts and inherited steering tests. Verified modular arithmetic including negative differences/empty sums, public-gold disagreement rejection, gold-blind prompt/parser behavior, explicit nonanswer and parse/cap failure separation, family-disjoint selection, equal-family contrast weighting, paired seeds, failed-support vector prevention, source-state tampering and immutable fit replay. Local review added strict completed-stage inventory checks and authentication of all fit dependencies before test requests. No independent review tool is available, so no independent review is claimed. Syntax and whitespace checks pass. There have been no Llama calls at this implementation checkpoint.
 
 
 
