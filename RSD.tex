@@ -12606,4 +12606,61 @@ random\_3105 & 217 & 90.4167\% & 1.035887 \\
 
 
 
+\subsection*{Parallel P1 Qwen v4 — EXECUTE COMPLETE: independent calibration stops the policy (2026-10-06)}
+
+\noindent \textbf{Actual completion / verification:} The user requests a runtime check. The bounded controller completed at 2026-10-06T21:13:18.180290+00:00 (17:13 local EDT) with CALIBRATION\_NO\_GO, rather than an unfinished request or resource failure. All 422/422 attempts have records: pilot 44, fit 186 and calibration 192; full-test attempts and records are both zero. Total charged sampled/control cost is 569424 tokens, with 19699.6084 seconds through the last completed request. Full response accounting, including replayed prefixes, sums to 505330 thinking + 120960 answer + 1230 inserted-control = 627520 tokens; this differs from incremental compute charges because preserved prefixes are not resampled. Both supervisor 2827023 and controller 2827024 exited; GPU 7 is idle at 4 MiB. The separately completed main track and GPU 0 are unchanged.
+
+
+\noindent \textbf{Artifact integrity:} outputs/qwen\_prefix\_p1\_v4/runtime/completion.json authenticates the final status and verification. The planned analyze command independently exits 0 and reproduces all 422 records, grading, phase accounting, discovery/evaluation reports, exact native replays and stage seals (logs/qwen\_prefix\_p1\_v4\_completed\_analysis.log). logs/qwen\_prefix\_p1\_v4\_completion\_audit.json additionally recounts every calibration arm and paired transition using only the standard library, checks phase sums across all records, confirms no test execution and hashes the final reports. Source c99a529, prepared allocation 5361f7f, launch 56a5941 and live verification 46c99a8 remain the audit chain. No decoding, parser, policy, threshold, reference or allocation changed after the registered freeze.
+
+
+\noindent \textbf{Complete independent calibration:} All 24 roots x two seeds x four arms completed, with 48 generations per arm. Unknowns remain in each denominator. reports/calibration.json and calibration.completed.json seal the following fixed endpoints:
+
+
+\begin{longtable}{llllll}
+\toprule
+\textbf{Arm} & \textbf{Verified correct / 48} & \textbf{Verified accuracy} & \textbf{Mean total tokens} & \textbf{Unresolved} & \textbf{Caps} \\
+\midrule
+\endhead
+N native & 44 & 91.6667\% & 1836.5833 & 2 & 0 \\
+P fitted policy & 41 & 85.4167\% & 1303.7083 & 4 & 0 \\
+U fixed checkpoint F & 41 & 85.4167\% & 1355.2708 & 4 & 0 \\
+R randomized action control & 42 & 87.5000\% & 1488.8542 & 3 & 0 \\
+\bottomrule
+\end{longtable}
+
+\noindent \textbf{Frozen gate decision:} Measurement passes in all arms (coverage 91.6667\%–95.8333\%, no caps). P versus N saves 29.0145\% total tokens, passing the <=0.98 cost-ratio gate, but verified accuracy changes by -6.25 pp instead of the required nonnegative change. Four of 24 roots lose at least one previously verified-correct answer (16.6667\%, above the <=5\% harm ceiling). These two failed conditions deterministically produce CALIBRATION\_NO\_GO. Root-bootstrap 95\% intervals are [-14.5833,+2.0833] pp for verified correctness and [-40.6356,-16.4605]\% for relative token change. The former does not establish population-level harm with this sample, but the prespecified calibration guard fails without requiring statistical significance. The unresolved worst-case delta is -10.4167 pp, with interval [-20.8333,-2.0833] pp; this is a conservative sensitivity endpoint, not a relabeling of unknowns as errors.
+
+
+\noindent \textbf{Paired outcome evidence / action scope:} Forty native-correct generations remain correct; one becomes known wrong and three become unresolved. Two known-wrong native generations stay wrong; there are zero verified wrong-to-correct repairs. One native-unresolved response becomes verified correct and one remains unresolved, giving net -3 verified-correct outputs. P executes F in 30/48 generations and leaves 18 native; it never executes C. Its F actions occur seven times at checkpoint 128 and 23 times at 512. All total costs include inserted controls. P and the fixed U control have the same verified-correct count; P saves another 3.8046\% tokens relative to U, but no comparison supports the joint correctness-and-cost criterion.
+
+
+\noindent \textbf{Post-execute review / closure:} The frozen 184-test synthetic/regression suite remains applicable; completed-stage replay and the separate arithmetic recount agree. Local review confirms complete question/seed/arm denominators, immutable candidate selection, honest unknown handling, exact costs and suppression of the untouched test when calibration fails. No independent automated code-review tool is available. The requested bounded run is complete at its declared scientific stop; no rerun, extra fitting, evaluator relaxation or full-test generation is initiated. This closes P1 execution independently of the main Cycle 30 state.
+
+
+
+\subsection*{Parallel P1 Qwen v4 — INTERPRET: finalization works, selected policy does not preserve correctness}
+
+\noindent \textbf{Prediction delta / evidence:} Execute closure 23387d7 binds the final reports and full replay. The fresh interface prediction F finalization >=90\% is met at 92.8571\%, with four exact native replays, no caps/reopening and reduced total thinking/answer/control cost. The fitting screen selects a candidate with +2.0833 pp verified accuracy and -32.6487\% total tokens, but the independent calibration has -6.25 pp and -29.0145\%, with lost-correct roots exceeding the frozen harm ceiling. Hence in-sample selection did not transfer to the mandatory validation gate. The inherited complete-test +3 pp/-5\% working prediction remains untested because the complete test was correctly kept closed; it must not be reported as a failed measured test result.
+
+
+\noindent \textbf{What is established:} Qwen's trained thinking boundary supports a reproducible finalization actuator under this protocol, and the conservative repaired numeric interface passes its fresh readiness thresholds. Counting answer and control tokens confirms a real token reduction rather than a complete displacement of generated work into the answer segment. Numerical answer correctness is nevertheless not preserved by the fitted stopping rule on the independent calibration sample. A shorter tagged thinking segment still does not prove that reasoning has semantically ended.
+
+
+\noindent \textbf{What remains unsupported:} The selected policy only uses F or no intervention; identical F/C predicates with F priority leave C unused. Thus it cannot demonstrate the full intended behavior of continuing when useful, correcting errors effectively and stopping when finished. Its only calibration gain is an unresolved-to-correct transition; there are no known-wrong repairs, while one correct answer becomes known wrong and three become unresolved. This evidence does not justify calling it a correct-and-diligent vector or treating uncertainty/format recoveries as proof of error correction. The observed verification-rate loss and unresolved cases should also not be collapsed into a claim that every lost label is a mathematical error. The accuracy interval spans zero; the valid conclusion is failure of this fixed candidate's promotion criterion, not impossibility of useful resource allocation.
+
+
+\noindent \textbf{State / boundary:} P1 Qwen v4 is COMPLETE at CALIBRATION\_NO\_GO and WAITING\_HUMAN / INTERPRET for this parallel branch. The 120-root complete-test allocation remains ungenerated and unchanged. Preserve the failed candidate, all correct-to-wrong/unresolved cases and the successful interface qualification. No parser adjustment, threshold search, new policy fitting or additional generation follows automatically. The main Cycle 30 header and independently completed artifacts are unchanged.
+
+
+
+\subsection*{INTERPRET ADDENDUM — authorized trajectory review and targeted successor (2026-10-06)}
+
+The user explicitly requests retrospective trajectory diagnosis grounded in related papers, selection of a construction revision and subject model, and independent-question validation of a new candidate. Controlled-interference/evidence-insufficient tests are conditional on candidate success; condition-vector work follows those prerequisites. This authorizes necessary diagnosis, implementation and bounded verification within that sequence without repeated permission requests. A concrete successor PLAN, prediction, role split and resource bounds will be committed before any new subject inference. The current retrospective audit is descriptive analysis of existing generations, not a new efficacy endpoint or a refit on the final test.
+
+
+The audit will retain all paired outcomes for Cycle 29 baseline/+v\_C, Cycle 30 both fixed checkpoints and P1 Qwen fit/calibration. Manual trace review will cover every known-error repair and lost-correct transition, with unresolved cases kept separate from mathematical errors; unchanged trajectories and token totals remain in the full-cohort accounting. No past labels, parser or scientific stop is revised by case interpretation.
+
+
+
 \end{document}
