@@ -10829,3 +10829,10 @@ The CPU-only `verify` preflight passed native-source/question/reference/prompt r
 ### EXECUTE — Cycle 30 authenticated live launch
 
 Input freeze commit f990ad9; controller PID 3278306 started at 2026-10-06T20:37:33.665416+00:00, with immutable deadline 2026-10-07T00:37:33.665416+00:00. Native worker PIDs [3278328, 3278329, 3278330, 3278331, 3278332, 3278333] are assigned to GPUs [1, 2, 3, 4, 5, 6]; all six worker logs confirm loading the pinned model. Request inventory contains exactly 240 parents. Logs: `logs/cycle30_run.log` and `outputs/gsm8k_prefix_control_cycle30/runtime/native.worker*.log`. Root status is RUNNING/native. No result or intervention-effect conclusion is available at launch. GPUs 0 and 7 retain their existing workloads.
+
+
+### EXECUTE — Cycle 30 native opportunity gate passes
+
+All 240 native parents completed and passed CPU token/text/checkpoint/attempt validation. The 128-token primary checkpoint has 177 eligible parents covering 100 distinct questions, exceeding the frozen minimum of 60; 63 parent/checkpoint cases remain no-ops in every primary arm. The secondary 64-token checkpoint has 240 eligible parents covering all 120 questions. The cohort is not replaced or filtered.
+
+Native extraction resolves 233/240 responses (97.0833%); all 233 independently audited literal extractions agree. The narrow dollar repair recovers 33 responses over the frozen legacy rule. Native generation used 44,222 output tokens. The controller has entered the 40-request baseline replay stage; steered forks remain closed until all selected suffixes reproduce token-for-token. Evidence: `reports/native.json`, `reports/native.completed.json` and `runtime/replay.launch.json` under the Cycle 30 root.
