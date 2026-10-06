@@ -1,0 +1,41 @@
+{
+  "time_utc": "2026-10-06T15:44:51.224274+00:00",
+  "scope": "P1 Qwen v4 boxed-answer repair and scoped runtime adapter",
+  "source_commit": "c99a529",
+  "plan_commit": "329274f",
+  "prepared_commit": "5361f7f",
+  "review_type": "local code inspection plus executable synthetic and regression contracts",
+  "independent_automated_review_available": false,
+  "checks": [
+    "Gold-blind numeric extraction is separate from exact reference comparison; wrong synthetic values remain wrong.",
+    "EOS, thinking boundaries, ambiguity and presentation wrappers have positive and adversarial fixtures.",
+    "Old source files and reports remain immutable; runtime bindings restore after success or exception.",
+    "Development identity is frozen before all 62 reclassifications and independently replayed.",
+    "Failed readiness stops GPU progression; executed downstream allocations are refused.",
+    "New pilot excludes historical allocations; downstream inputs and references match parent bytes.",
+    "Generation, policy selection, complete-cohort evaluation and resource gates retain frozen v3 implementation.",
+    "Only GPU 7 is visible; both existing GPU leases are inherited."
+  ],
+  "initial_tests": {
+    "passed": 182,
+    "failed": 2,
+    "log": "logs/qwen_prefix_p1_v4_tests_initial.log"
+  },
+  "final_tests": {
+    "passed": 184,
+    "failed": 0,
+    "seconds": 7.76,
+    "log": "logs/qwen_prefix_p1_v4_tests.log"
+  },
+  "resolved_before_development_audit": [
+    "Single-dollar bookkeeping created a spurious double-dollar wrapper.",
+    "Thinking-region boxes incorrectly disabled unboxed-final fallback."
+  ],
+  "limitations": [
+    "Conservative lexical boxed-answer grammar is not a general semantic verifier.",
+    "Development outputs informed the repair and cannot qualify the fresh interface.",
+    "A final numeric answer does not certify every reasoning step.",
+    "Delimiters mark output phases but mathematical work may remain in the answer region.",
+    "Only a qualified complete test can establish the joint correctness and total-cost hypothesis."
+  ]
+}

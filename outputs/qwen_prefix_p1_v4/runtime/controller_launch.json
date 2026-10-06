@@ -1,0 +1,20 @@
+{
+  "supervisor_pid": 2827023,
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=30",
+    "86430",
+    "/common/users/wx139/code/LazyMode/.venv-qwen3/bin/python",
+    "-u",
+    "scripts/run_qwen_prefix_p1_v4.py",
+    "run"
+  ],
+  "cwd": "/common/users/wx139/code/LazyMode",
+  "gpu": 7,
+  "launched_utc": "2026-10-06T15:43:58.891455+00:00",
+  "source_commit": "c99a529",
+  "prepared_commit": "5361f7f",
+  "plan_commit": "329274f",
+  "log": "/common/users/wx139/code/LazyMode/logs/qwen_prefix_p1_v4_run.log"
+}
