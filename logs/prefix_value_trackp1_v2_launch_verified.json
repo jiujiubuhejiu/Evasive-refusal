@@ -1,0 +1,52 @@
+{
+  "checked_at_utc": "2026-10-06T05:42:23.179918+00:00",
+  "implementation_commit": "c95bbe4",
+  "controller_pid": 2221251,
+  "pid_alive": true,
+  "gpu7_process_verified": true,
+  "gpu_processes": [
+    "GPU-f678fbe4-25f8-a17a-b8c9-1bbf23d50efd, 3268395, VLLM::EngineCore, 21824 MiB",
+    "GPU-63e9938f-c636-a4a2-f7ab-627cc37f2059, 2221251, /common/users/wx139/code/LazyMode/.venv/bin/python, 15796 MiB"
+  ],
+  "status": {
+    "calls": 5,
+    "charged_tokens": 535,
+    "last_request": "ac2e8e404914e610e79689bd",
+    "pid": 2221251,
+    "stage": "pilot",
+    "state": "RUNNING"
+  },
+  "counts": {
+    "pilot": 5,
+    "fit": 0,
+    "calibration": 0,
+    "test": 0
+  },
+  "replays": [
+    {
+      "passed": true,
+      "request_id": "bc35ee4477f44d51cae7f7e6",
+      "root_id": "7acdd0e93eea2450fb28bf37c0c26c8c54eeb98b80eade1bf3a7b9f78b3e6bab"
+    }
+  ],
+  "launch": {
+    "supervisor_pid": 2221250,
+    "time_unix": 1791265288.9129283,
+    "command": [
+      "timeout",
+      "--signal=TERM",
+      "--kill-after=60s",
+      "86400s",
+      "/common/users/wx139/code/LazyMode/.venv/bin/python",
+      "scripts/run_prefix_value_v2.py",
+      "run",
+      "--config",
+      "configs/prefix_value_trackp1_v2.json"
+    ],
+    "implementation_commit": "c95bbe4",
+    "gpu": 7,
+    "cuda_device_order": "PCI_BUS_ID",
+    "outer_timeout_seconds": 86400,
+    "restart_permitted": false
+  }
+}
