@@ -205,6 +205,9 @@ H18 & At the fixed Cycle 16 site and magnitude, reversing the RUF mean displacem
 
 \section*{Code Architecture}
 
+\noindent \textbf{Cycle 24 GSM8K exact-reference branch:} \texttt{lazymode/gsm8k\_tasks.py} supplies pinned-public-answer parsing, ordinary rational-number grading, gold-blind prompt/answer extraction and native train/test family splits. \texttt{lazymode/gsm8k\_steering.py} is an isolated adaptation of the Cycle 23 finite runner, preserving that failed experiment’s source identity. Entrypoint \texttt{scripts/run\_gsm8k\_steering.py}, config \texttt{configs/gsm8k\_steering\_cycle24.json}, tests \texttt{tests/test\_gsm8k\_steering.py}, root \texttt{outputs/gsm8k\_steering\_cycle24/}. The label source is exact\_numeric\_reference; no Qwen activation, new manual annotation or semantic-judge output is substituted for Llama self-generated outcomes.
+
+
 \noindent \textbf{Cycle 23 exact-task correctness steering:} \texttt{lazymode/numeric\_tasks.py} defines gold-blind native-problem rendering, modulo-5 reference verification, deterministic family splits and strict terminal-value parsing. \texttt{lazymode/numeric\_steering.py} supplies authenticated finite generation stages, the reused generated-only residual controller, deterministic outcome labels, equal-family same-input contrasts, fit guards, fixed held-out controls and paired uncertainty. Entrypoint \texttt{scripts/run\_numeric\_steering.py}, config \texttt{configs/numeric\_steering\_cycle23.json}, tests \texttt{tests/test\_numeric\_steering.py}, outputs \texttt{outputs/numeric\_steering\_cycle23/}. The new exact\_modular\_task provenance does not modify the historical semantic-judge qualification path.
 
 
@@ -10946,6 +10949,18 @@ Evidence: outputs/selective\_disengagement\_cycle10s\_gsm8k\_to\_aime24/analysis
 
 
 \noindent \textbf{Isolation / budget:} Root outputs/gsm8k\_steering\_cycle24; six idle GPUs 1–6 at most, preserve 0/7, no retries, four-hour worker and six-hour overall limit, existing environment and local weights only. Record sources/prediction before execution, local code review, scoped commits and compiled RSD. No subject-model output has been inspected or generated for this branch before this PLAN commit.
+
+
+
+\subsection*{EXECUTE — public-reference adapter verified before GSM8K inference}
+
+\noindent \textbf{Pre-state:} PLAN c18d07b. New adapter files leave all Cycle 20–23 source/outputs unchanged. Local public data normalization preserves every original row and split marker, and preparation authenticates both original parquet files as well as the normalized copy. References are publicly supplied benchmark labels with validated numeric extraction, not newly machine-proved full solutions.
+
+
+\noindent \textbf{Preparation / tests:} \texttt{logs/cycle24\_prepare.log} and \texttt{outputs/gsm8k\_steering\_cycle24/data/summary.json}: all 8792 native reference values parsed, 390 selected disjoint families (30 pilot / 300 construction from train; 60 from test), maximum prompt 255 tokens. \texttt{logs/cycle24\_verify\_prepared.log} reproduces native sources, selected prompts and references with zero model calls. \texttt{logs/cycle24\_tests.log}: 86 passing tests covering GSM8K, modular-task preservation and inherited steering. One copied test expectation was corrected from the old modular provenance name to the new numeric-reference name; no inference output prompted a method change.
+
+
+\noindent \textbf{Review / identity:} The ordinary-arithmetic parser distinguishes malformed/missing/capped output from checked numeric mismatch, uses exact rational comparison rather than floating tolerances, and never consults gold during extraction. Prompt rendering reads the question only; references and original solutions remain offline. Same-input contrast, support/cosine guard, immutable artifacts, paired seeds and generated-only interventions retain the tested implementation. Source snapshots, parser/code hashes, original dataset hashes and versions (including PyArrow for source replay) are frozen in data/manifest.json. No independent review tool is available; this is local review. No GSM8K subject-model calls have occurred at this implementation checkpoint.
 
 
 
