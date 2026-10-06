@@ -1,0 +1,26 @@
+{
+  "cycle": 25,
+  "root": "outputs/gsm8k_diagnosis_cycle25",
+  "parent_config": "configs/gsm8k_steering_cycle24.json",
+  "expected_records": 2400,
+  "seed": 20261007,
+  "split_repetitions": 256,
+  "permutations": 512,
+  "within_family_repetitions": 128,
+  "minimum_states": 8,
+  "postdivergence_window": 32,
+  "length_ratio_limit": 1.25,
+  "stability_reference": 0.25,
+  "variants": [
+    "early32",
+    "early64",
+    "full32",
+    "postdiv32",
+    "length_matched32",
+    "unit_question32"
+  ],
+  "maximum_seconds": 1800,
+  "maximum_memory_gib": 4,
+  "model_calls": 0,
+  "threads": 2
+}
