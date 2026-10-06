@@ -1,0 +1,22 @@
+{
+  "verified": true,
+  "records": 62,
+  "attempts": 62,
+  "charged_tokens": 77987,
+  "summed_complete_response_phases": {
+    "thinking_tokens": 75576,
+    "answer_tokens": 19051,
+    "control_tokens": 276
+  },
+  "manifest_sha256": "2f8582bac71c86fc5918f878393e03903a7f899ac802d06f17debfd0f5753bd1",
+  "status": {
+    "failed_gates": [
+      "measurement",
+      "F_finalization"
+    ],
+    "pid": 2300154,
+    "stage": "pilot",
+    "state": "FEASIBILITY_NO_GO"
+  },
+  "final_test_available": false
+}
