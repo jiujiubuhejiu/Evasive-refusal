@@ -1,0 +1,74 @@
+{
+  "timestamp_utc": "2026-10-06T06:17:24.914367+00:00",
+  "status": {
+    "promising_development_candidate": true,
+    "replays": 533,
+    "screen": {
+      "median_cosine": true,
+      "original_split_cosine": true,
+      "permutation": true,
+      "support": true
+    },
+    "status": "COMPLETE"
+  },
+  "verification": {
+    "model_calls": 0,
+    "replays": 533,
+    "report_manifest_sha256": "98b7b552537cd837add212f836dac60e2ba9496dd972c2645320e158990788a8",
+    "verified": true
+  },
+  "records": 533,
+  "attempts": 533,
+  "artifact_bytes": 394228270,
+  "worker_statuses": [
+    {
+      "completed": 89,
+      "expected": 89,
+      "gpu": 1,
+      "pid": 2261313,
+      "seconds": 706.5163734592497,
+      "shard": 0
+    },
+    {
+      "completed": 89,
+      "expected": 89,
+      "gpu": 2,
+      "pid": 2261316,
+      "seconds": 702.3641180731356,
+      "shard": 1
+    },
+    {
+      "completed": 89,
+      "expected": 89,
+      "gpu": 3,
+      "pid": 2261317,
+      "seconds": 670.2963428199291,
+      "shard": 2
+    },
+    {
+      "completed": 89,
+      "expected": 89,
+      "gpu": 4,
+      "pid": 2261320,
+      "seconds": 696.2374062500894,
+      "shard": 3
+    },
+    {
+      "completed": 89,
+      "expected": 89,
+      "gpu": 5,
+      "pid": 2261321,
+      "seconds": 754.8708330988884,
+      "shard": 4
+    },
+    {
+      "completed": 88,
+      "expected": 88,
+      "gpu": 6,
+      "pid": 2261324,
+      "seconds": 762.6250317469239,
+      "shard": 5
+    }
+  ],
+  "gpu_inventory": "0, 21828\n1, 4\n2, 4\n3, 4\n4, 4\n5, 4\n6, 4\n7, 4\n"
+}

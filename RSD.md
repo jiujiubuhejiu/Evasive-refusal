@@ -1,7 +1,7 @@
 # Research State Document
 
 ## Status: EXECUTING
-## Phase: EXECUTE
+## Phase: INTERPRET
 ## Cycle: 26
 
 ## Research Goal
@@ -10288,3 +10288,24 @@ While checking dependencies for the P1 revision, outputs/gsm8k_steering_cycle24/
 **Bound / isolation:** GPU 7 only, shared lease and idle/process checks; preserve GPU 0 and main-track resources on 1–6. Two CPU threads; <=1456 total requests, <=2,000,000 newly generated/control tokens, <=24 hours controller wall time, <=2 GiB artifacts, zero retries. Pilot alone is bounded by 64 calls, 500000 charged tokens and 7200 seconds; unused budget is not permission to add samples. Each request is durably attempted before inference; an interrupted attempt is never silently regenerated. Resource, identity or numerical failure stops with a recorded reason. The controller automatically proceeds only along the authorized guard-passing path.
 
 **Files / verify / review:** New `lazymode/qwen_prefix_p1.py`, `scripts/run_qwen_prefix_p1.py`, `configs/qwen_prefix_p1_v3.json`, `tests/test_qwen_prefix_p1.py`, `outputs/qwen_prefix_p1_v3/`, logs/qwen_prefix_p1_v3_*. Reuse old selection/statistics helpers and P1-R0 parser read-only; freeze all imported local source hashes. Run new contract tests plus P1-R0/P1 v2 regressions in the isolated Qwen environment, including tiny random Qwen cached no-op replay, one-action prefix preservation, answer reservation, top-k/top-p sampling, phase-cost conservation, migration guards, historical-root exclusion and artifact tamper rejection. CLI prepare/guard/run/verify/analyze. Commit PLAN and implementation before real inference; append Code Architecture, execution evidence and local review, compile RSD and preserve old outputs.
+
+
+### EXECUTE COMPLETE — exact late-state replay passes the frozen development screen
+
+**Execution / artifacts:** All 533/533 saved histories completed, consuming the fixed 108229 forced completion tokens (107696 completion-state forwards plus 90091 prompt tokens) with zero newly sampled answers, judge calls, protected-test outputs or interventions. Controller replay time including worker loading was 771.7522 seconds. All six workers exited; GPUs 1–6 returned to 4 MiB idle allocation, and the separate GPU 0 process remained untouched. The completion audit is logs/cycle26_completion_audit.json. New artifacts total approximately 394.23 MB, below the 4 GiB ceiling. There are 533 immutable attempts, 533 complete records and 533 feature files; zero retries and zero sample/family attrition.
+
+**Exactness / verification:** Every original prompt state and stored early state is bit-identical after forced cached replay. Forced token histories, consumed-state counts, source/output hashes, parser boundaries and available early/tail overlap checks pass. The first32 control reproduces Cycle 25 geometry, permutations and trace-half summaries exactly. logs/cycle26_run.log records completed analysis; logs/cycle26_verify.log exits 0 and exactly reproduces report JSON, numerical arrays and trace CSV bytes with zero additional model calls. The verified manifest is outputs/gsm8k_tail_replay_cycle26/report_manifest.json; report.json, traces.csv, diagnostics.npz and diagnostics.png provide the frozen outputs. Tail windows begin at median consumed-token index 154 (range 27–704; zero-based), so most late observations were absent from the original first64 capture.
+
+| Prespecified diagnostic | Early32 control | Pre-final tail32 candidate |
+|---|---:|---:|
+| Mixed questions / eligible traces | 72 / 533 | 72 / 533 |
+| Median cosine, 256 balanced question splits | -0.088256 | 0.423626 |
+| Original Cycle 24 hash-split cosine | -0.144167 | 0.387596 |
+| Splits with cosine >=0.25 | 0/256 | 245/256 |
+| Split cosine 5th / 95th percentiles | -0.333019 / 0.060711 | 0.254426 / 0.529913 |
+| Mean-difference norm | 0.144227 | 0.325905 |
+| Permutation-null median norm | 0.150290 | 0.177284 |
+| Within-question permutation upper-tail p | 0.653021 | 0.001949 |
+| Disjoint-trace-half median cosine, 36 questions / 128 repeats | -0.120610 | 0.349907 |
+
+**Frozen decision / review:** Tail32 passes all four development screens: support >=60, median cosine >=0.25, original hash-split cosine >=0.25 and permutation p<=0.05. The mean early/tail directions have cosine 0.160676. No split, layer, window, labels or thresholds were changed after replay began. The 256 partitions and 128 trace splits reuse data and are not independent experiments or confidence intervals. The permutation p-value is the finite-resolution value 1/513; it measures outcome association under the declared within-question null, not causal reasoning improvement. The code remains the frozen 5e9e99c implementation, with the 60 passing pre-inference tests still applicable. Post-execute local review checks alignment, complete denominators, equal-question weighting, bounded resource use, source isolation and exact numerical replay; no independent automated code-review tool is available. No deployable direction is exported and no efficacy/efficiency estimate exists.
