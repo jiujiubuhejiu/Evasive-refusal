@@ -1,0 +1,112 @@
+{
+  "time_utc": "2026-10-06T15:47:22.337036+00:00",
+  "launch_verified": true,
+  "full_pilot_complete": false,
+  "controller_pid": 2827024,
+  "status": {
+    "active_name": "N",
+    "active_request": "8be650628e5dd271978f4754",
+    "calls_started": 5,
+    "completed_charged_tokens": 4729,
+    "pid": 2827024,
+    "stage": "pilot",
+    "state": "RUNNING"
+  },
+  "completed_records": [
+    {
+      "path": "outputs/qwen_prefix_p1_v4/records/pilot/23d716879fb0728634710a84.json",
+      "sha256": "7fb89d3dfb6acf221db7e4f76707b3b9360d40a1a004605b1e5b35ba4b4a8154",
+      "request_id": "23d716879fb0728634710a84",
+      "name": "N",
+      "root_id": "a254e60816a7747ca2c8f530c20ad7eb8ae9036c7600ce99860c0b112b84908b",
+      "label": "CORRECT_COMMITTED",
+      "stop_reason": "eos",
+      "total_tokens": 1764,
+      "charged_tokens": 1764,
+      "phases": {
+        "answer_tokens": 361,
+        "close_count": 1,
+        "control_tokens": 0,
+        "first_close_index": 1402,
+        "open_count": 1,
+        "reopened_thinking": false,
+        "thinking_tokens": 1403
+      }
+    },
+    {
+      "path": "outputs/qwen_prefix_p1_v4/records/pilot/5aface2e86ff1e5c7025c083.json",
+      "sha256": "87f2dfebed621b67a72216525d5e8fea7f65d605fe055969fefa0e5166adb774",
+      "request_id": "5aface2e86ff1e5c7025c083",
+      "name": "512:C",
+      "root_id": "a254e60816a7747ca2c8f530c20ad7eb8ae9036c7600ce99860c0b112b84908b",
+      "label": "CORRECT_COMMITTED",
+      "stop_reason": "eos",
+      "total_tokens": 2006,
+      "charged_tokens": 1434,
+      "phases": {
+        "answer_tokens": 498,
+        "close_count": 1,
+        "control_tokens": 9,
+        "first_close_index": 1507,
+        "open_count": 1,
+        "reopened_thinking": false,
+        "thinking_tokens": 1499
+      }
+    },
+    {
+      "path": "outputs/qwen_prefix_p1_v4/records/pilot/69df5a8b2d443cadba697438.json",
+      "sha256": "9c8d0bb8cf2b4fba438bb5d264ca0145b47cafd71b9738d4525b98ec132a95dc",
+      "request_id": "69df5a8b2d443cadba697438",
+      "name": "512:F",
+      "root_id": "a254e60816a7747ca2c8f530c20ad7eb8ae9036c7600ce99860c0b112b84908b",
+      "label": "CORRECT_COMMITTED",
+      "stop_reason": "eos",
+      "total_tokens": 911,
+      "charged_tokens": 339,
+      "phases": {
+        "answer_tokens": 336,
+        "close_count": 1,
+        "control_tokens": 3,
+        "first_close_index": 573,
+        "open_count": 1,
+        "reopened_thinking": false,
+        "thinking_tokens": 572
+      }
+    },
+    {
+      "path": "outputs/qwen_prefix_p1_v4/records/pilot/dfd8918286847611cd306d5a.json",
+      "sha256": "97e087a140ed08a484806de73a419193c5c3713159d2cbbf3c905361197e0750",
+      "request_id": "dfd8918286847611cd306d5a",
+      "name": "replay-512",
+      "root_id": "a254e60816a7747ca2c8f530c20ad7eb8ae9036c7600ce99860c0b112b84908b",
+      "label": "CORRECT_COMMITTED",
+      "stop_reason": "eos",
+      "total_tokens": 1764,
+      "charged_tokens": 1192,
+      "phases": {
+        "answer_tokens": 361,
+        "close_count": 1,
+        "control_tokens": 0,
+        "first_close_index": 1402,
+        "open_count": 1,
+        "reopened_thinking": false,
+        "thinking_tokens": 1403
+      }
+    }
+  ],
+  "replays": [
+    {
+      "passed": true,
+      "request_id": "dfd8918286847611cd306d5a",
+      "root_id": "a254e60816a7747ca2c8f530c20ad7eb8ae9036c7600ce99860c0b112b84908b"
+    }
+  ],
+  "phase_partition_checks_passed": true,
+  "downstream_attempts": {
+    "fit": 0,
+    "calibration": 0,
+    "test": 0
+  },
+  "gpu_processes": "3268395, GPU-f678fbe4-25f8-a17a-b8c9-1bbf23d50efd, 21824 MiB\n2775311, GPU-9bf7a59c-c9c9-6900-3f31-ae2763f1c1f4, 15844 MiB\n2775312, GPU-49623fd0-5e1d-e0da-db2c-5193949b210f, 15842 MiB\n2775313, GPU-65811384-e38c-15e5-4776-cf9560f4f766, 15844 MiB\n2775314, GPU-c5b8de3b-956f-5de9-9c1b-82ca4a75e375, 15840 MiB\n2775315, GPU-ef20eb1e-a608-5b5e-0b6f-26468ac4499a, 15764 MiB\n2775316, GPU-dfc4ddb9-0610-5407-0f65-a0f2e60ef305, 15840 MiB\n2827024, GPU-63e9938f-c636-a4a2-f7ab-627cc37f2059, 9202 MiB\n",
+  "main_worker_processes": "    PID    PPID STAT     ELAPSED COMMAND\n2775311 2775278 Rl         33:14 /common/users/wx139/code/LazyMode/.venv/bin/python scripts/run_gsm8k_confirmation.py worker --config configs/gsm8k_confirmation_cycle27.json --stage replication --shard 0 --shards 6 --gpu 1\n2775312 2775278 Rl         33:14 /common/users/wx139/code/LazyMode/.venv/bin/python scripts/run_gsm8k_confirmation.py worker --config configs/gsm8k_confirmation_cycle27.json --stage replication --shard 1 --shards 6 --gpu 2\n2775313 2775278 Rl         33:14 /common/users/wx139/code/LazyMode/.venv/bin/python scripts/run_gsm8k_confirmation.py worker --config configs/gsm8k_confirmation_cycle27.json --stage replication --shard 2 --shards 6 --gpu 3\n2775314 2775278 Rl         33:14 /common/users/wx139/code/LazyMode/.venv/bin/python scripts/run_gsm8k_confirmation.py worker --config configs/gsm8k_confirmation_cycle27.json --stage replication --shard 3 --shards 6 --gpu 4\n2775315 2775278 Rl         33:14 /common/users/wx139/code/LazyMode/.venv/bin/python scripts/run_gsm8k_confirmation.py worker --config configs/gsm8k_confirmation_cycle27.json --stage replication --shard 4 --shards 6 --gpu 5\n2775316 2775278 Rl         33:14 /common/users/wx139/code/LazyMode/.venv/bin/python scripts/run_gsm8k_confirmation.py worker --config configs/gsm8k_confirmation_cycle27.json --stage replication --shard 5 --shards 6 --gpu 6\n"
+}
