@@ -1,0 +1,9 @@
+Authenticated 2400 construction records; checking aligned states
+Aligned 50/300 questions
+Aligned 100/300 questions
+Aligned 150/300 questions
+Aligned 200/300 questions
+Aligned 250/300 questions
+Aligned 300/300 questions
+Original failed fit reproduced; computing fixed permutation and support diagnostics
+{"primary": {"metric": "median of 256 early32 balanced question-half cosines", "predicted_below": 0.25, "actual": -0.08825603947135463, "supported": true}, "integrity": {"token_text_labels_boundaries_and_hashes_verified": true, "prompt_identity": true, "shared_prefix_pairs_checked": 6042, "shared_prefix_states_checked": 47469, "shared_prefix_mismatch_pairs": 0, "max_shared_prefix_abs_error": 0.0}, "support": {"mixed_families": 72, "wrong_counts_per_mixed_family": {"n": 72, "mean": 1.8472222222222223, "min": 1.0, "p05": 1.0, "median": 2.0, "p95": 4.0, "max": 5.0}, "singleton_wrong_families": 35, "at_least_two_each": 36}, "permutation": {"observed_mean_norm": 0.14422696526613868, "null_mean_norms": {"n": 512, "mean": 0.153253302089788, "min": 0.12017422436206093, "p05": 0.12744436721197372, "median": 0.15029047523270905, "p95": 0.19039009428925477, "max": 0.23988741849467365}, "p_upper": 0.6530214424951267, "exchangeability": "Shuffle outcome labels only within each question; preserve class counts.", "causal_evidence": false}}
