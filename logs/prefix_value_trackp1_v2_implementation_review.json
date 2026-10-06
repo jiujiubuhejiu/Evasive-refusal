@@ -1,0 +1,28 @@
+{
+  "time_utc": "2026-10-06T05:40:32.350672+00:00",
+  "review_kind": "local_review_no_independent_code_review_tool_available",
+  "plan": "54f6533",
+  "files": [
+    "lazymode/prefix_value_v2.py",
+    "scripts/run_prefix_value_v2.py",
+    "configs/prefix_value_trackp1_v2.json",
+    "tests/test_prefix_value_v2.py"
+  ],
+  "checks": {
+    "tests_passed": 49,
+    "subject_calls_before_launch": 0,
+    "native_prefix": "Immutable IDs; identical sequential cached replay and saved dedicated CUDA generator state; four real pilot replay requests still required",
+    "single_intervention": "N may defer; F/C disables all subsequent actions; no post-marker/EOS action",
+    "cost": "Forced and sampled response tokens charged; 1024 total; F <=64 including cue; actual per-request and global ledgers",
+    "selection": "1800 rules maximum plus native; only fit outcomes; calibration cannot retune; test all roots and two nested seeds",
+    "controls": "Fixed schedule and preselected random schedule frozen from fit only",
+    "evaluation": "Verified and unresolved-worst-case differences; paired root bootstrap; all caps/failures retained; degeneration disallows positive decision",
+    "resources": "GPU 7 only, local immutable weights/environment; no retries; 24h outer timeout; foreign-process checks each request"
+  },
+  "pre_generation_implementation_fix": "Preparation initially rejected a >100MiB historical JSONL. Replaced this local read-size restriction with streaming JSONL; no experiment metric, source selection rule, model attempt or frozen gate changed. All 160 prior input files then audited.",
+  "limitations": [
+    "Single-shot exploratory textual intervention; no activation-vector claim",
+    "Small fitting/calibration cohorts and sparse opportunities may yield a scientific no-go",
+    "Exact pilot suffix replay is a required device-level gate despite passing tiny random CPU-model tests"
+  ]
+}

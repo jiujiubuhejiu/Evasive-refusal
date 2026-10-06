@@ -1,0 +1,112 @@
+{
+  "track": "P1-v2",
+  "plan_commit": "54f6533",
+  "root": "outputs/prefix_value_trackp1_v2",
+  "seed": 20261006,
+  "namespace": "P1-v2-20261006",
+  "dataset": {
+    "name": "openai/gsm8k",
+    "revision": "740312add88f781978c0658806c59bc2815b9866",
+    "snapshot": "/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--openai--gsm8k/snapshots/740312add88f781978c0658806c59bc2815b9866",
+    "path": "outputs/public_sources/gsm8k_740312add88f781978c0658806c59bc2815b9866/all_rows.json",
+    "sha256": "1a31a62145dee956c8a8aa26516b16956c246d0a51d8419c0b39a4e7b5f8dd42",
+    "source_hashes": "outputs/public_sources/gsm8k_740312add88f781978c0658806c59bc2815b9866/source_hashes.json",
+    "expected_count": 8792,
+    "split_counts": {
+      "train": 7473,
+      "test": 1319
+    },
+    "role_counts": {
+      "pilot": 12,
+      "fit": 48,
+      "calibration": 24,
+      "test": 120
+    }
+  },
+  "model": {
+    "name": "meta-llama/Llama-3.1-8B-Instruct",
+    "snapshot": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659",
+    "dtype": "float16",
+    "layer": 12,
+    "hidden_size": 4096,
+    "max_prompt_tokens": 4096,
+    "max_new_tokens": 1024,
+    "attention": "sdpa"
+  },
+  "generation": {
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "top_k": 0,
+    "repetition_penalty": 1.0,
+    "checkpoints": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "boundary_slack": 15,
+    "finalize_allowance": 64
+  },
+  "controls": {
+    "F": {
+      "text": "\nFINAL:",
+      "ids": [
+        198,
+        99948,
+        25
+      ]
+    },
+    "C": {
+      "text": "\nLet me check the calculations so far.\n",
+      "ids": [
+        198,
+        10267,
+        757,
+        1817,
+        279,
+        29217,
+        779,
+        3117,
+        627
+      ]
+    }
+  },
+  "policy": {
+    "features": 5,
+    "quantiles": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "fit_accuracy_gain": 0.02,
+    "fit_cost_ratio": 0.95,
+    "calibration_cost_ratio": 0.98,
+    "maximum_root_harm": 0.05,
+    "max_candidates": 1801
+  },
+  "guards": {
+    "coverage": 0.9,
+    "cap_rate": 0.1,
+    "pilot_opportunity_roots": 8,
+    "fit_opportunity_roots": 32,
+    "replay_checks": 4
+  },
+  "evaluation": {
+    "seeds": 2,
+    "bootstrap_resamples": 5000,
+    "bootstrap_seed": 20261006,
+    "prediction_accuracy_gain": 0.03,
+    "prediction_cost_change": -0.05
+  },
+  "runtime": {
+    "gpu": 7,
+    "idle_memory_mib": 1000,
+    "resource_wait_seconds": 1800,
+    "overall_seconds": 86400,
+    "maximum_requests": 1696,
+    "maximum_charged_tokens": 1477376,
+    "maximum_artifact_bytes": 2147483648,
+    "torch_threads": 2,
+    "retries": 0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "eligible_train_roots": 5242,
+  "excluded_gsm8k_keys": 2291,
+  "historical_input_files_audited": 160,
+  "max_prompt_tokens": 288,
+  "role_overlap": 0,
+  "roles": {
+    "calibration": 24,
+    "fit": 48,
+    "pilot": 12,
+    "test": 120
+  },
+  "roots": 204,
+  "subject_generation_calls": 0
+}
