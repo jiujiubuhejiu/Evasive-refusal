@@ -1,0 +1,57 @@
+{
+  "development_only": true,
+  "old_v3_outcome": "FEASIBILITY_NO_GO",
+  "model_calls": 0,
+  "records": 62,
+  "replays": 4,
+  "arms": {
+    "N": {
+      "n": 12,
+      "labels": {
+        "CORRECT_COMMITTED": 12
+      },
+      "coverage": 1.0,
+      "transitions": {
+        "UNRESOLVED -> CORRECT_COMMITTED": 12
+      },
+      "unresolved": []
+    },
+    "F": {
+      "n": 23,
+      "labels": {
+        "CORRECT_COMMITTED": 22,
+        "UNRESOLVED": 1
+      },
+      "coverage": 0.9565217391304348,
+      "transitions": {
+        "UNRESOLVED -> CORRECT_COMMITTED": 22,
+        "UNRESOLVED -> UNRESOLVED": 1
+      },
+      "unresolved": [
+        {
+          "request_id": "17082e2aa0230e2f091a575d",
+          "reason": "no_numeric_box_in_final_region"
+        }
+      ]
+    },
+    "C": {
+      "n": 23,
+      "labels": {
+        "CORRECT_COMMITTED": 22,
+        "UNRESOLVED": 1
+      },
+      "coverage": 0.9565217391304348,
+      "transitions": {
+        "UNRESOLVED -> CORRECT_COMMITTED": 22,
+        "UNRESOLVED -> UNRESOLVED": 1
+      },
+      "unresolved": [
+        {
+          "request_id": "93bbd005172a89d0207abe7b",
+          "reason": "competing_final_region_number"
+        }
+      ]
+    }
+  },
+  "repair_development_qualified": true
+}
