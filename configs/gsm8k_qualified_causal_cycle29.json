@@ -1,0 +1,22 @@
+{
+  "cycle": 29,
+  "root": "outputs/gsm8k_qualified_causal_cycle29",
+  "namespace": "cycle29-independent-extraction-20261006",
+  "original_config": "configs/gsm8k_confirmation_cycle27.json",
+  "original_seal_sha256": "a0b1da46b1c0682de3583d4111c3359f9bd0349de45638f648d230c32e5db3a5",
+  "audit_root": "outputs/gsm8k_answer_audit_cycle28",
+  "audit_seal_sha256": "8d1d06464f7ce861cfa19a71fe07661975e63dbdc0077d5a8d74c65132874b94",
+  "qualification_questions": 60,
+  "qualification_samples": 4,
+  "qualification_seed": 20261010,
+  "minimum_label_coverage": 0.90,
+  "gpus": [1, 2, 3, 4, 5, 6],
+  "preserve_gpus": [0, 7],
+  "idle_memory_mib": 1000,
+  "threads": 2,
+  "maximum_requests": 1080,
+  "maximum_generated_tokens": 1105920,
+  "maximum_seconds": 10800,
+  "maximum_artifact_bytes": 1073741824,
+  "retries": 0
+}

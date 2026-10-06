@@ -91,6 +91,8 @@
 
 ## Code Architecture
 
+**Cycle 29 independent extraction qualification / fixed causal successor:** `lazymode/gsm8k_qualified_causal.py` freezes fresh qualification inputs, checks literal terminal values independently, and conditionally reuses the unchanged Cycle 27 generation hook and statistical comparisons via scoped process-local bindings. It uses Cycle 28's frozen parser without editing legacy sources, preserves all original causal inputs/vectors/seeds, and verifies record/report replay. CLI `scripts/run_gsm8k_qualified_causal.py`; config `configs/gsm8k_qualified_causal_cycle29.json`; tests `tests/test_gsm8k_qualified_causal.py`; root `outputs/gsm8k_qualified_causal_cycle29/`.
+
 **Parallel P1 Qwen v4:** `lazymode/qwen_boxed_answer.py` adds literal-span final-section/boxed-answer extraction with numeric consistency and wrapper/ambiguity checks. `lazymode/qwen_prefix_p1_v4.py` supplies a sealed CPU development audit, disjoint fresh-pilot selection, byte-identical inheritance of unexecuted downstream roles, and scoped grading/configuration bindings over the unchanged v3 decoder/controller; bindings restore on exit. CLI `scripts/run_qwen_prefix_p1_v4.py`; config `configs/qwen_prefix_p1_v4.json`; tests `tests/test_qwen_boxed_answer.py` and `tests/test_qwen_prefix_p1_v4.py`; roots `outputs/qwen_prefix_p1_v4_development/` and `outputs/qwen_prefix_p1_v4/`. All prior source files, labels and no-go outcomes remain unchanged.
 
 **Cycle 27 independent confirmation and causal test:** `lazymode/gsm8k_confirmation.py` freezes historical-question exclusions, fresh native train/test roles and the normalized Cycle 26 candidate; generates independent unsteered tail32 contrasts; verifies a six-part replication gate; and conditionally evaluates the unchanged direction against fixed sign/v_nat/random controls. It reports full-cohort accuracy/token/latency effects with paired question bootstrap and clustered sampled seeds. CLI `scripts/run_gsm8k_confirmation.py`; config `configs/gsm8k_confirmation_cycle27.json`; tests `tests/test_gsm8k_confirmation.py`; root `outputs/gsm8k_confirmation_cycle27/`. Existing Cycle 24–26/P1 modules are immutable dependencies; no replication-mean refit, parser tuning or gate fitting occurs.
@@ -10631,3 +10633,10 @@ While checking dependencies for the P1 revision, outputs/gsm8k_steering_cycle24/
 ### EXECUTE — pre-state
 
 Plan recorded before fresh subject calls. Implement isolated successor using unchanged Cycle 27 operator/statistics through temporary process-local bindings and the already frozen Cycle 28 parser.
+
+
+### EXECUTE — implementation review before fresh qualification
+
+New isolated successor implements the approved 300-request Q -> gate -> 780-request C sequence with immutable request inventories, no retries, leased GPUs and complete artifact verification. Its literal auditor independently reads the last line and normalizes only declared numeric formatting; inherited last-terminal-field semantics remain explicit. Temporary bindings restore even on exceptions and never alter the imported legacy parser. Historical candidate and controls retain the original file paths and bytes.
+
+**Verification:** 212 scoped tests pass (`logs/cycle29_tests.log`), including adversarial extraction, accepted wrong answers, per-regime rather than pooled coverage, exception-safe bindings, source/answer-blind independent selection, exact original causal requests, and inherited cached-hook/replay/statistical contracts. One inherited Transformers warning concerns unused top_k under greedy decoding. No subject inference has run. No callable automated local code-review tool is available; Codex reviewed the new source directly and the tests cover the critical isolation and gate invariants.
