@@ -1,0 +1,58 @@
+{
+  "utc": "2026-10-06T20:01:26.024719+00:00",
+  "status": {
+    "active_name": "R:0",
+    "active_request": "a0d0174725713deabe69efe9",
+    "calls_started": 306,
+    "completed_charged_tokens": 429794,
+    "pid": 2827024,
+    "stage": "calibration",
+    "state": "RUNNING"
+  },
+  "completed_records": {
+    "pilot": 44,
+    "fit": 186,
+    "calibration": 75,
+    "test": 0
+  },
+  "calibration_expected": 192,
+  "calibration_percent": 39.0625,
+  "budget": {
+    "calls": 305,
+    "charged_tokens": 429794,
+    "elapsed_seconds": 15422.192589566112
+  },
+  "completed_stage_seals_verified": [
+    "pilot",
+    "fit",
+    "policy"
+  ],
+  "source_environment_input_authentication_passed": true,
+  "pilot_gates": {
+    "F_finalization": true,
+    "F_no_reopening": true,
+    "exact_replay": true,
+    "measurement": true,
+    "net_cost_not_displaced": true,
+    "opportunity_support": true
+  },
+  "pilot_F_finalization": 0.9285714285714286,
+  "pilot_paired_total_cost_ratio": 0.4017917895214334,
+  "fit_policy_score": {
+    "accuracy": 0.9166666666666666,
+    "baseline_accuracy": 0.8958333333333334,
+    "baseline_tokens": 2160.375,
+    "harms": 0,
+    "interventions": 35,
+    "n": 48,
+    "tokens": 1455.0416666666667
+  },
+  "main_track_status": {
+    "qualified_joint_benefit": false,
+    "seconds": 1830.5283551998436,
+    "stage": "causal",
+    "status": "COMPLETE",
+    "verified": true
+  },
+  "gpu_state": "0, 21828 MiB, 0 %\n1, 4 MiB, 0 %\n2, 4 MiB, 0 %\n3, 4 MiB, 0 %\n4, 4 MiB, 0 %\n5, 4 MiB, 0 %\n6, 4 MiB, 0 %\n7, 9210 MiB, 85 %\n"
+}
