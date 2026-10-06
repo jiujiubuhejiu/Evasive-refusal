@@ -1,0 +1,82 @@
+{
+  "checked_utc": "2026-10-06T22:45:08.404658+00:00",
+  "completion_utc": "2026-10-06T21:13:18.180290+00:00",
+  "independent_standard_library_recount_passed": true,
+  "process_alive": {
+    "2827023": false,
+    "2827024": false
+  },
+  "records": 422,
+  "charged_tokens": 569424,
+  "summed_complete_response_phases": {
+    "thinking_tokens": 505330,
+    "answer_tokens": 120960,
+    "control_tokens": 1230
+  },
+  "calibration_summaries": {
+    "N": {
+      "n": 48,
+      "labels": {
+        "CORRECT_COMMITTED": 44,
+        "WRONG_COMMITTED": 2,
+        "UNRESOLVED": 2
+      },
+      "total_tokens": 88156,
+      "mean_tokens": 1836.5833333333333,
+      "verified_accuracy": 0.9166666666666666
+    },
+    "P": {
+      "n": 48,
+      "labels": {
+        "UNRESOLVED": 4,
+        "CORRECT_COMMITTED": 41,
+        "WRONG_COMMITTED": 3
+      },
+      "total_tokens": 62578,
+      "mean_tokens": 1303.7083333333333,
+      "verified_accuracy": 0.8541666666666666
+    },
+    "U": {
+      "n": 48,
+      "labels": {
+        "CORRECT_COMMITTED": 41,
+        "WRONG_COMMITTED": 3,
+        "UNRESOLVED": 4
+      },
+      "total_tokens": 65053,
+      "mean_tokens": 1355.2708333333333,
+      "verified_accuracy": 0.8541666666666666
+    },
+    "R": {
+      "n": 48,
+      "labels": {
+        "UNRESOLVED": 3,
+        "CORRECT_COMMITTED": 42,
+        "WRONG_COMMITTED": 3
+      },
+      "total_tokens": 71465,
+      "mean_tokens": 1488.8541666666667,
+      "verified_accuracy": 0.875
+    }
+  },
+  "paired_N_to_P_transitions": {
+    "CORRECT_COMMITTED -> CORRECT_COMMITTED": 40,
+    "CORRECT_COMMITTED -> UNRESOLVED": 3,
+    "CORRECT_COMMITTED -> WRONG_COMMITTED": 1,
+    "WRONG_COMMITTED -> WRONG_COMMITTED": 2,
+    "UNRESOLVED -> UNRESOLVED": 1,
+    "UNRESOLVED -> CORRECT_COMMITTED": 1
+  },
+  "harm_roots": 4,
+  "test_records": 0,
+  "test_attempts": 0,
+  "artifact_sha256": {
+    "reports/pilot.json": "a791a2ac162c5e8375586af420578b2dc9a71336d043f680235eced242407f72",
+    "reports/fit.json": "a50576e37a16561a3e45da2760d7fb58eaf898ad5ad916be8dfddd79f62f8b84",
+    "reports/policy.json": "0e5ee4a6f7defd19944d9d047dca177f0af1d92020f8e2176e6bd0ec59abe9d1",
+    "reports/calibration.json": "26b3ca51d2d2135d90208602429006db44301327626457a3f6a97f69a49bec21",
+    "reports/calibration.completed.json": "bdcaab43a611c4690bd95d3fa74dbed2f2ec3a77480c08aca52615e8683278d4",
+    "runtime/completion.json": "496e77c4af83cf7e96ddbfaf4a097a8af9406eaf3feac1b4656fd2f9fa6aa941",
+    "status.json": "abbd39eebdedaeac968f91ee9956b1d54ceb5a34ef8948b97abd44feb6a3fc3c"
+  }
+}
