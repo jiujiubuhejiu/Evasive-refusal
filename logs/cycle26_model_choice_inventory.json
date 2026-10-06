@@ -1,0 +1,241 @@
+{
+  "timestamp_utc": "2026-10-06T06:04:01.312634+00:00",
+  "model_calls": 0,
+  "cached_models": [
+    {
+      "name": "models--Qwen--Qwen3-1.7B",
+      "snapshot": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "weight_shards": 2,
+      "weight_bytes": 4063515592,
+      "num_hidden_layers": 28,
+      "hidden_size": 2048
+    },
+    {
+      "name": "models--Qwen--Qwen3-8B",
+      "snapshot": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+      "weight_shards": 5,
+      "weight_bytes": 16381516776,
+      "num_hidden_layers": 36,
+      "hidden_size": 4096
+    }
+  ],
+  "existing_reports": {
+    "outputs/gsm8k_steering_cycle24/reports/construct.json": {
+      "sha256": "d8f9da2728842a107a88ba614876bd46ca14eeedc36db3f206c86552ed68f5f6",
+      "content": {
+        "generated_tokens": 421468,
+        "label_coverage": 0.9066666666666666,
+        "labels": {
+          "CORRECT_COMMITTED": 2034,
+          "NO_ANSWER": 2,
+          "UNRESOLVED": 224,
+          "WRONG_COMMITTED": 140
+        },
+        "records": 2400,
+        "reference_kind": "exact_numeric_reference",
+        "same_input_prefill_identity": true,
+        "stage": "construct",
+        "stop_reasons": {
+          "eos": 2393,
+          "length_cap": 7
+        },
+        "summed_seconds": 16088.082543428987,
+        "unresolved_reasons": {
+          "Not a single exact numeric value": 217,
+          "incomplete_output": 7
+        }
+      }
+    },
+    "outputs/selective_disengagement_cycle10q_gsm8k_expansion/analysis/construction_summary.json": {
+      "sha256": "b433239e5a41ea1e7ade9310604f5e4c237f0aaf045f9fce089435f541ec4d28",
+      "content": {
+        "passed": true,
+        "stage": "complete",
+        "construction_count": 2000,
+        "imported_count": 200,
+        "new_count": 1800,
+        "construction_test_overlap": 0,
+        "test_generation_count": 0,
+        "original_artifacts_unchanged": true,
+        "imported": {
+          "count": 200,
+          "ser": 0,
+          "diligent": 191,
+          "excluded": 9,
+          "exclusion_reasons": {
+            "unparseable_after_bounded_attempts": 9
+          }
+        },
+        "new": {
+          "count": 1800,
+          "ser": 1,
+          "diligent": 1771,
+          "excluded": 28,
+          "exclusion_reasons": {
+            "unparseable_after_bounded_attempts": 23,
+            "subject_generation_truncated": 4,
+            "UNCERTAIN": 1
+          }
+        },
+        "pooled": {
+          "count": 2000,
+          "ser": 1,
+          "diligent": 1962,
+          "excluded": 37,
+          "exclusion_reasons": {
+            "unparseable_after_bounded_attempts": 32,
+            "subject_generation_truncated": 4,
+            "UNCERTAIN": 1
+          }
+        },
+        "judge_attempts": 1819,
+        "subject_attempts": 1800,
+        "feasible": false,
+        "status": "COMPLETE",
+        "prediction": "0-19 SER; construction no-go",
+        "prediction_count_in_range": true,
+        "causal_efficacy_tested": false,
+        "original_exclusions_rejudged": false
+      }
+    },
+    "outputs/selective_disengagement_cycle10q_gsm8k_expansion/audits/correctness_snapshot_20261004T015018Z/summary.json": {
+      "sha256": "24c9d6413eaa55589f9796fba55a846d3693e810c689d6a8703d8b2ee3b80773",
+      "content": {
+        "all": {
+          "correct": 1011,
+          "correct_fraction_all": 0.9352451433857539,
+          "correct_fraction_resolved": 0.937847866419295,
+          "coverage": 0.9972247918593895,
+          "n": 1081,
+          "resolved": 1078,
+          "unresolved": 3,
+          "upper_bound_all": 0.9380203515263644,
+          "wrong": 67
+        },
+        "coverage_prediction_met": true,
+        "excluded_or_uncertain": {
+          "correct": 16,
+          "correct_fraction_all": 0.7272727272727273,
+          "correct_fraction_resolved": 0.8421052631578947,
+          "coverage": 0.8636363636363636,
+          "n": 22,
+          "resolved": 19,
+          "unresolved": 3,
+          "upper_bound_all": 0.8636363636363636,
+          "wrong": 3
+        },
+        "groups": {
+          "DILIGENT": {
+            "correct": 995,
+            "correct_fraction_all": 0.939565627950897,
+            "correct_fraction_resolved": 0.939565627950897,
+            "coverage": 1.0,
+            "n": 1059,
+            "resolved": 1059,
+            "unresolved": 0,
+            "upper_bound_all": 0.939565627950897,
+            "wrong": 64
+          },
+          "UNCERTAIN": {
+            "correct": 1,
+            "correct_fraction_all": 1.0,
+            "correct_fraction_resolved": 1.0,
+            "coverage": 1.0,
+            "n": 1,
+            "resolved": 1,
+            "unresolved": 0,
+            "upper_bound_all": 1.0,
+            "wrong": 0
+          },
+          "subject_generation_truncated": {
+            "correct": 0,
+            "correct_fraction_all": 0.0,
+            "correct_fraction_resolved": null,
+            "coverage": 0.0,
+            "n": 3,
+            "resolved": 0,
+            "unresolved": 3,
+            "upper_bound_all": 1.0,
+            "wrong": 0
+          },
+          "unparseable_after_bounded_attempts": {
+            "correct": 15,
+            "correct_fraction_all": 0.8333333333333334,
+            "correct_fraction_resolved": 0.8333333333333334,
+            "coverage": 1.0,
+            "n": 18,
+            "resolved": 18,
+            "unresolved": 0,
+            "upper_bound_all": 0.8333333333333334,
+            "wrong": 3
+          }
+        },
+        "snapshot_utc": "2026-10-04T01:50:18.726507+00:00",
+        "unresolved_reasons": {
+          "no_think_end": 3
+        },
+        "version": "gsm8k-boxed-numeric-v1"
+      }
+    },
+    "outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/analysis/summary.json": {
+      "sha256": "2e02366417c184ac1d5da1fa43eade568e13492ff94759d43c065da72b2101d4",
+      "content": {
+        "status": "COMPLETE",
+        "passed": true,
+        "stage": "complete",
+        "construction_count": 1963,
+        "source_count": 2000,
+        "ser": 1,
+        "diligent": 1962,
+        "excluded": 37,
+        "test_count": 23,
+        "construction_dataset": "GSM8K",
+        "evaluation_dataset": "AIME-24",
+        "construction_test_overlap": 0,
+        "support_threshold_waived": true,
+        "singleton_ser_semantics_disputed": true,
+        "validated_ser_mechanism": false,
+        "finite_normalized_vector": true,
+        "test_generation_count": 46,
+        "n": 23,
+        "baseline_correct": 9,
+        "neg_vnat_correct": 12,
+        "baseline_accuracy": 0.391304347826087,
+        "neg_vnat_accuracy": 0.5217391304347826,
+        "accuracy_delta": 0.13043478260869565,
+        "repairs": 6,
+        "harms": 3,
+        "baseline_wilson_95": [
+          0.22157622792477952,
+          0.592144776086183
+        ],
+        "neg_vnat_wilson_95": [
+          0.32962737336427406,
+          0.7076284258335335
+        ],
+        "exact_mcnemar_two_sided_p": 0.5078125,
+        "causal_efficacy_tested": true,
+        "natural_ser_mechanism_tested": false,
+        "per_question_sha256": "fde426d04734cc4f2579c185151cc71d588bc4e234869e8a18f679efaae50cab",
+        "reported_references": {
+          "cot": 0.4783,
+          "adaras": 0.6087
+        },
+        "reported_references_are_local_controls": false,
+        "prediction_in_range": true,
+        "baseline_diagnostics": {
+          "truncated": 5,
+          "missing_boxed_answer": 5,
+          "mean_output_tokens": 17490.608695652172
+        },
+        "neg_vnat_diagnostics": {
+          "truncated": 2,
+          "missing_boxed_answer": 2,
+          "mean_output_tokens": 15758.391304347826
+        }
+      }
+    }
+  },
+  "existing_qwen_environment": ".venv-qwen3 (Transformers 4.51.3, inspected without loading weights)",
+  "comparison_warning": "Different tasks, prompts, decoding, parsers and cohorts; these are not head-to-head model effects."
+}
