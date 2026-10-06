@@ -1,0 +1,57 @@
+{
+  "cycle": 23,
+  "root": "outputs/numeric_steering_cycle23",
+  "seed": 20261006,
+  "dataset": {
+    "name": "YMinglai/GSM-DC-Dataset-Sample",
+    "revision": "0d17630d006a593ab65d026ed916841ce059f386",
+    "path": "outputs/public_sources/gsmdc_0d17630d006a593ab65d026ed916841ce059f386/all_problems.json",
+    "sha256": "087a50c9631c826cdcef4ea84b7352df291fa8d14b47da1fa2e11fe7f358a505",
+    "expected_count": 6300,
+    "modulus": 5,
+    "operations": [2, 3, 4, 5, 6],
+    "conditions": ["Condition_1", "Condition_2", "Condition_3"],
+    "per_cell": {"pilot": 2, "construct": 20, "test": 4},
+    "source_code_root": "outputs/public_sources/gsmdc_code_55c11188563021621f2b055536d5288966151d3e"
+  },
+  "model": {
+    "name": "meta-llama/Llama-3.1-8B-Instruct",
+    "snapshot": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659",
+    "dtype": "float16",
+    "layer": 12,
+    "hidden_size": 4096,
+    "max_prompt_tokens": 4096,
+    "max_new_tokens": 1024,
+    "attention": "sdpa"
+  },
+  "generation": {
+    "pilot_samples": 2,
+    "construction_samples": 8,
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "capture_tokens": 64,
+    "windows": [32, 64],
+    "primary_window": 32,
+    "minimum_states": 8,
+    "minimum_mixed_questions": 60,
+    "minimum_split_cosine": 0.25,
+    "minimum_label_coverage": 0.90
+  },
+  "evaluation": {
+    "alpha": 1.0,
+    "random_seeds": [3101, 3102, 3103, 3104, 3105],
+    "sample_seeds": [9101, 9102],
+    "old_direction": "outputs/extraction_natural.pt",
+    "bootstrap_resamples": 2000
+  },
+  "runtime": {
+    "gpus": [1, 2, 3, 4, 5, 6],
+    "preserve_gpus": [0, 7],
+    "idle_memory_mib": 1000,
+    "worker_seconds": 14400,
+    "overall_seconds": 21600,
+    "maximum_requests": 3300,
+    "retries": 0,
+    "torch_threads": 2
+  }
+}

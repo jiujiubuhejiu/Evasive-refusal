@@ -98,10 +98,10 @@
 \end{center}
 \vspace{0.5em}
 
-\section*{Status: \statusbadge{WAITING_HUMAN}}
-\noindent Phase: \statusbadge{INTERPRET}
+\section*{Status: \statusbadge{EXECUTING}}
+\noindent Phase: \statusbadge{EXECUTE}
 
-\noindent Cycle: \textbf{22}
+\noindent Cycle: \textbf{23}
 
 
 \section*{Research Goal}
@@ -3510,6 +3510,9 @@ Human requested running repaired code for a smoke test, with design weaknesses c
 
 
 \section*{Human Decisions Log}
+
+\noindent \textbf{2026-10-05, Cycle 23:} User explicitly selects “使用现成题目和标准答案，让 Llama 自己生成，再自动判分”. Implement and execute a separate public-data / exact-outcome construction route, following the previously recommended GSM-DC priority. The prior MuSiQue semantic judge and human-reference requirements are not waived or retroactively passed.
+
 
 \noindent \textbf{2026-10-05, Cycle 22:} User says “启动” after the measurement repair. Continue the authorized measurement implementation with a bounded provisional judge pass on the new Cycle 20 pilot. This is not an attestation of missing human adjudication or a waiver of formal qualification.
 
@@ -10826,6 +10829,45 @@ Evidence: outputs/selective\_disengagement\_cycle10s\_gsm8k\_to\_aime24/analysis
 
 
 \noindent \textbf{Implementation finding:} \texttt{lazymode/evidence\_steering/analysis.py} currently hardcodes reference\_kind=two\_independent\_adjudicated and reviewer/adjudication checks in qualification(), then qualified\_labels() applies that semantic-evaluator route before fitting. This is the present adapter's scope, not a mathematical limitation of contrast(). A future exact-task backend should authenticate dataset/reference versions, a validated deterministic evaluator, output/parser identities and split boundaries under its own contract; it must not fabricate a human reference type or retroactively pass Cycle 22. No code, guard, annotation or fit was changed in this discussion.
+
+
+
+\newpage
+\section{Cycle 23 — Public GSM-DC questions, Llama self-sampling and exact outcome labels}
+
+\subsection*{PLAN — user-authorized deterministic-supervision branch (2026-10-05)}
+
+\noindent \textbf{Proposed by / authorization:} Human-refined-by-AI. User explicitly selects public questions/reference answers with Llama self-generation and automatic grading after the Cycle 22 clarification. This authorizes the separate exact-task implementation, bounded collection, correctness-vector construction and a fixed small held-out intervention check. Execution mode: manual, one finite pipeline. Effort level: low. Alternatives considered: N/A (low effort); retain the recommended GSM-DC route. No repeated general permission is required and no human attestation is inferred.
+
+
+\noindent \textbf{Sources / preflight:} All context sources were read in preceding reviews and are unchanged. A39/A49 GSM-DC supplies controlled distractors, target expressions and public references; A53 AdaRAS motivates within-input correct/wrong contrasts, and A79 motivates task-defined exact outcome evaluation. Reopened GSM-DC's official README, evaluate.py and pinned code tree 55c11188563021621f2b055536d5288966151d3e. Downloaded the existing public 6,300-row JSON at dataset revision 0d17630d006a593ab65d026ed916841ce059f386 (85,160,100 bytes, LFS SHA256 087a50c9631c826cdcef4ea84b7352df291fa8d14b47da1fa2e11fe7f358a505). This is source inspection, not a subject-model experiment. A critical task rule is modulo-5 arithmetic: the reference 4+4=3 is intentional. The rule must be supplied in every model prompt. Native metadata uses Condition\_1/2/3; do not silently map row order to light/medium/hard.
+
+
+\noindent \textbf{Task / label contract:} Use the public problem text plus the full object-category inventory to resolve category membership, with the native closed-world/entity-uniformity rules and explicit modulo-5 arithmetic. Zero-shot instruction adaptation, not a reproduction of the published five-shot/necessary-dependency Background setting. No target expression, reference answer, solution, gold path, condition label or graph edge is supplied to the subject. Reference validation independently evaluates each selected target expression via bottom-up modular arithmetic and an integer-arithmetic tree evaluation followed by modulo, checks agreement with the stored final answer and the final value of the supplied solution. Audit all source references and fail preparation on inconsistency; never label using an unverified arbitrary gold value.
+
+
+\noindent \textbf{Output contract:} Ask for necessary calculations followed by FINAL: <integer 0..4>, or FINAL: INSUFFICIENT for explicit nonanswer. Before generation freeze a gold-blind deterministic parser accepting the final declared field, native <<integer>> final form, a terminal boxed answer, \#\#\#\# field, or an otherwise bare numeric answer. Equivalent integral decimal/fraction notation can be normalized exactly. Require a single final numeric value in 0..4; out-of-domain values, ambiguity, trailing contradictory prose, missing fields or truncation stay UNRESOLVED. Explicit nonanswer stays separate. Never use the first number in a reasoning trace as its answer. A parsed value differing from the authenticated numeric reference is a checked WRONG\_COMMITTED under this task contract. No LLM judge or new per-output human label is needed. This does not certify process grounding, beneficial self-correction or semantic redundancy.
+
+
+\noindent \textbf{Frozen data/splits:} Select OP 2–6, all three native conditions, deterministically by a seed/hash before any generation. Each of 15 cells supplies 2 pilot, 20 construction and 4 test unique problem families: 30/300/60 questions. Keep duplicate normalized problem/fact-order variants together and exclude duplicate families; no cross-role reuse. The sample is a task-adapted low-operation regime, not the published benchmark score or a held-out-template evaluation. Native noise cells are not assumed to be matched clean/distracted twins. No new dataset generation, relabeling, prompt tuning, resampling-until-success or test-based selection.
+
+
+\noindent \textbf{Generation / bounded stages:} Fixed Llama-3.1-8B-Instruct snapshot 0e9e39f249a16976918f6564b8830bc894c89659, fp16, SDPA, zero-based residual post-layer 12, 4096-dimensional states. Maximum prompt 4096, generation 1024, no prompt truncation. Pilot 30x2 sampled outputs (60); require >=90\% deterministic label coverage before the 300x8 construction outputs (2400). Sampling temperature .8/top\_p .95; save seeds, exact tokens, EOS/cap status, prompt states and first 64 consumed generated-token states. Same-input samples use identical unsteered prompts. Construction requires >=90\% label coverage; only complete correct/wrong committed outputs with at least 8 pre-final captured states enter the contrast. All failures remain in denominator reports.
+
+
+\noindent \textbf{Primary metric / prediction:} At least 60 of 300 construction families will have both an eligible correct and eligible incorrect self-sampled answer. If this support prediction fails, stop without manufacturing a vector or changing the cohort/sampling budget. Additional frozen fit guard: split-half cosine >=.25 for the primary first-32-state summary. Report first-64-state geometry only as a secondary diagnostic; do not switch windows after failure. Compute an equal-family mean of within-input correct-minus-wrong means and L2-normalize. This is v\_C\_GSMDC, not the old v\_nat or a demonstrated universal reasoning direction. Early pre-final states are not guaranteed free of intermediate answer content; preserve this limitation and answer/length diagnostics.
+
+
+\noindent \textbf{Fixed held-out check, conditional on fit:} No development tuning; use alpha=1, generated-only addition, with untouched prefill. All 60 test questions receive greedy baseline, +v\_C, -v\_C, matched -v\_nat and five fixed unit-random directions (540 outputs). Baseline and +v\_C additionally receive two paired sampled seeds per question (240 outputs). Total maximum: 3300 generations / 3,379,200 generated tokens across all stages. Report paired verified-correct fractions, unresolved-aware accuracy bounds, repairs/harms, tokens, EOS/caps and family-bootstrap uncertainty; random/sign specificity comparisons apply to greedy only. Sampled evaluation separately addresses the construction/evaluation decoding difference. No evidence-insufficient condition exists in this bounded source task, so warranted-abstention preservation, MuSiQue transfer, gate fitting and complete quality/efficiency claims remain separate later tests. Vector creation is the primary endpoint, not guaranteed efficacy.
+
+
+\noindent \textbf{Isolation / architecture:} Add a separate numeric-task adapter and numeric-steering runner outside the frozen evidence\_steering package, plus entrypoint/config/tests. Reuse the existing generated-only ResidualController without editing historical source code. Use a deterministic-verifier provenance type rather than impersonating two-human-adjudicated semantic labels. New artifacts under outputs/numeric\_steering\_cycle23. Code/model/data/parser identities, immutable per-request outputs/features, no-repeat attempt records, finite task manifests and source replay are mandatory. Original Cycle 20–22 outputs, pending human files and unrelated staged work remain unchanged.
+
+
+\noindent \textbf{Resources / checks:} GPUs 1–6 only if idle <1000 MiB; preserve GPUs 0/7. One worker per GPU, batch one, no retries, worker limit four hours, total six hours. Existing environment only; no model download or paid API. Tests cover modular reference evaluation, exact answer extraction without gold, unknown/abstention separation, split disjointness, same-input contrast, activation boundaries, cap exclusion, immutable resume, replay and direction guards. Commands: \texttt{.venv/bin/python scripts/run\_numeric\_steering.py prepare}, \texttt{run}, \texttt{verify}; \texttt{.venv/bin/python -m pytest -q tests/test\_numeric\_steering.py tests/test\_evidence\_steering.py}. Code review and compiled RSD evidence precede final interpretation.
+
+
+\noindent \textbf{Pre-state:} HEAD f85ed01. No Llama call or direction fit for this branch has occurred before this prediction commit. The source file and pinned source snippets were inspected for schema/task rules only. Cycle 22's 84.17\% semantic candidate coverage is not used as evidence for this exact-task verifier.
 
 
 
