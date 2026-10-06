@@ -1,0 +1,61 @@
+{
+  "causal_attempts": 0,
+  "causal_records": 0,
+  "completed_seal_sha256": "a0b1da46b1c0682de3583d4111c3359f9bd0349de45638f648d230c32e5db3a5",
+  "created_utc": "2026-10-06T16:15:05.806552+00:00",
+  "eligible_contrast_questions": 70,
+  "eligible_contrast_records": 507,
+  "eligible_labels": {
+    "CORRECT_COMMITTED": 349,
+    "WRONG_COMMITTED": 158
+  },
+  "gate_or_vector_changed": false,
+  "mode": "read_only_completed_replication_inventory_audit",
+  "new_model_calls": 0,
+  "relabeling_performed": false,
+  "replication_attempts": 2400,
+  "replication_feature_files": 2400,
+  "replication_records": 2400,
+  "report_sha256": "314b8a2648e1ff2f13925113c380ca7594f5857570d43bcb058b7a38a29bd622",
+  "unresolved_examples": [
+    {
+      "reason": "Not a single exact numeric value",
+      "record": "outputs/gsm8k_confirmation_cycle27/records/replication/006b1b96b27afa0e3a8a9a6d.json",
+      "response_tail": "the part of the pole above the ground is 12 - 2 = 10 feet (since 2 feet is dangling below the break point).\n\nUsing the Pythagorean theorem, we can set up the equation:\n\nx^2 + 2^2 = (12/2)^2\nx^2 + 4 = 6^2\nx^2 + 4 = 36\nx^2 = 32\nx = sqrt(32)\nx = sqrt(16 * 2)\nx = 4 * sqrt(2)\nx \u2248 5.657 feet (rounded to three decimal places)\n\nHowever, since we're looking for an exact answer and not an approximation, we'll leave it in terms of sqrt(2).\n\nFINAL: 4*sqrt(2)"
+    },
+    {
+      "reason": "Not a single exact numeric value",
+      "record": "outputs/gsm8k_confirmation_cycle27/records/replication/0096228e6a5ac288f0a6e017.json",
+      "response_tail": "lculate the cost of the first two lines and the cost of the additional lines. \n\nCost of the first two lines: $45\nNumber of additional lines: 5 - 2 = 3\nCost of each additional line: $14\nCost of the additional lines: 3 * $14 = $42\nTotal cost of the M-Mobile plan: $45 + $42 = $87\n\nTo find out how much cheaper M-Mobile is than T-Mobile, we need to subtract the cost of the M-Mobile plan from the cost of the T-Mobile plan. \n\n$98 - $87 = $11\n\nFINAL: $11"
+    },
+    {
+      "reason": "Not a single exact numeric value",
+      "record": "outputs/gsm8k_confirmation_cycle27/records/replication/01c2d1a7cd9b6633647ba8ac.json",
+      "response_tail": "$120 - $100 = $20\n\nNow, we can calculate the discount:\n\nDiscount = 10% of $20\n= 0.10 * $20\n= $2\n\nNow, we subtract the discount from the amount exceeding $100:\n\nAmount to be discounted from total charge = $20 - $2 = $18 \n\nFinally, we subtract the amount exceeding $100 from the total cost to find the amount below $100 and then add the discount to the total cost to find the final price:\n\nFinal cost = ($120 - $18) + $2\n= $104 + $2\n= $106\n\nFINAL: $106"
+    },
+    {
+      "reason": "incomplete_output",
+      "record": "outputs/gsm8k_confirmation_cycle27/records/replication/06aeeb01b0c232b895957bdd.json",
+      "response_tail": "ade. So we have to go back and solve the problem again.\n\nThis time, let's start with the fact that she drank the last cup of lemonade herself, so she had 1 cup of lemonade left after giving away to her friends.\n\nWe know that before giving away to her friends, she had 18 + 1 cups of lemonade. \n\nHowever, this time, let's go back to the point where she gave away to her friends. Before that, she sold 18 cups to kids on bikes. \n\nBefore selling 18 cups"
+    },
+    {
+      "reason": "incomplete_output",
+      "record": "outputs/gsm8k_confirmation_cycle27/records/replication/20c905b4324fbb754176bdf5.json",
+      "response_tail": "at change is equal to $14.506.\n\nWe also know that $14.506 is the total cost of the 9 cans before the coupon.\n\n$14.506 / 9 = $1.61 per can.\n\nBut we also know that he got a $2.25 discount from the 9 coupons, and we know that he had 5 coupons.\n\nLet's assume he got 4 more coupons of 25 cents each.\n\nSince we know he got 4 more coupons of 25 cents each and each coupon is worth $0.25, it means the 4 coupons are worth $1.\n\nThe total number of coupons is "
+    },
+    {
+      "reason": "incomplete_output",
+      "record": "outputs/gsm8k_confirmation_cycle27/records/replication/35420c07fc52ef562b442cae.json",
+      "response_tail": "s is 180 - 540 = -360 minutes. However, since time can't be negative, we'll add 25 minutes (one block) to 18 blocks.\n\nThe total number of 25-minute blocks is 19.\n\n19 blocks * 30 minutes = 570 minutes.\n\nThe remaining time for 3 hours is 180 - 570 = -390 minutes. However, since time can't be negative, we should add 25 minutes (one block) to 19 blocks.\n\nThe total number of 25-minute blocks is 20.\n\n20 blocks * 30 minutes = 600 minutes.\n\nThe remaining"
+    }
+  ],
+  "unresolved_examples_rule": "first_three_request_ids_lexicographically_per_existing_reason",
+  "unresolved_reasons": {
+    "Not a single exact numeric value": 240,
+    "incomplete_output": 16
+  },
+  "unresolved_stop_reasons": {
+    "eos": 240,
+    "length_cap": 16
+  }
+}

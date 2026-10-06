@@ -1,0 +1,85 @@
+{
+  "artifact_sizes": {
+    "logs/cycle27_replication_inventory_audit.json": {
+      "bytes": 4906,
+      "lines": 61
+    },
+    "outputs/gsm8k_confirmation_cycle27/reports/replication.completed.json": {
+      "bytes": 1111757,
+      "lines": 1
+    },
+    "outputs/gsm8k_confirmation_cycle27/reports/replication.json": {
+      "bytes": 18596,
+      "lines": 1
+    },
+    "outputs/gsm8k_confirmation_cycle27/reports/replication.npz": {
+      "bytes": 2081516
+    },
+    "outputs/gsm8k_confirmation_cycle27/reports/verification.json": {
+      "bytes": 124,
+      "lines": 1
+    },
+    "outputs/gsm8k_confirmation_cycle27/runtime/completion.json": {
+      "bytes": 379,
+      "lines": 1
+    }
+  },
+  "checks": [
+    "original_candidate_frozen_before_new_generation_and_never_refitted",
+    "question_selection_gold_blind_and_history_disjoint",
+    "within_question_contrasts_and_equal_question_weighting",
+    "consumed_token_prefinal_window_alignment",
+    "all_outcomes_in_coverage_and_cost_denominators",
+    "fixed_gate_blocks_causal_inventory_before_any_subject_call",
+    "complete_report_and_arrays_exactly_recomputed_by_controller",
+    "no_inference_retry_or_metric_or_threshold_change",
+    "paired_question_statistics_and_random_controls_remain_untested_on_real_causal_cohort"
+  ],
+  "findings": [
+    {
+      "kind": "measurement_limitation",
+      "text": "Label coverage 0.8933333333333333 is below the frozen 0.90 gate; 240 EOS answers are not single exact numeric values under the unchanged grammar and 16 are incomplete."
+    },
+    {
+      "kind": "claim_boundary",
+      "text": "Geometric replication applies to 70 mixed eligible questions / 507 trajectories; no causal efficacy, token savings or process grounding established."
+    }
+  ],
+  "implementation_commit": "5e9bd05",
+  "implementation_hashes_unchanged": true,
+  "independent_automated_reviewer_available": false,
+  "launch_commit": "c87abec",
+  "new_experiments_or_relabeling": false,
+  "plan_commit": "d3a5ab7",
+  "prior_test_evidence": {
+    "passed": 74,
+    "path": "logs/cycle27_tests.log",
+    "rerun_after_unchanged_source": false
+  },
+  "review_kind": "local_code_and_artifact_review",
+  "reviewed_utc": "2026-10-06T16:22:18.573886+00:00",
+  "stage_outcome": {
+    "screen": {
+      "candidate_alignment": true,
+      "coverage": false,
+      "median_split": true,
+      "original_split": true,
+      "permutation": true,
+      "support": true
+    },
+    "seconds": 3995.4528439082205,
+    "stage": "replication",
+    "status": "REPLICATION_NO_GO",
+    "verified": true
+  },
+  "technical_verification": {
+    "frozen_direction_unchanged": true,
+    "generated_tokens": 444515,
+    "model_calls": 0,
+    "stages": {
+      "replication": 2400
+    },
+    "verified": true
+  },
+  "total_root_artifact_bytes": 1186237844
+}
