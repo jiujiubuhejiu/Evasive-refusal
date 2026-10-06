@@ -1,6 +1,6 @@
 # Research State Document
 
-## Status: EXECUTING
+## Status: WAITING_HUMAN
 ## Phase: INTERPRET
 ## Cycle: 29
 
@@ -2417,6 +2417,8 @@ The three shard-manifest SHA-256 values are `889f93b16156853b35c939974a3ddc1801e
 Human requested running repaired code for a smoke test, with design weaknesses controlled so findings remain valid. One bounded v4 implementation and smoke is authorized; positive SER effects are not presumed.
 
 ## Human Decisions Log
+
+**2026-10-06, Cycle 29 outcome:** The user's requested repair -> independent qualification -> original fixed-direction causal sequence is complete. Fresh measurement passes (greedy 100%, sampled 98.75%, 297/297 resolved literal checks); all 780 causal requests complete with unchanged v_C and verified artifacts. Greedy accuracy +1.6667 pp and token ratio 0.9545 do not meet the joint confidence criterion; sampling accuracy changes -2.5 pp. No further experiment or refit is started.
 
 **2026-10-06, Cycle 29 authorization:** User explicitly requests repairing and independently validating answer extraction, then continuing with the originally frozen direction. This authorizes the bounded qualification-then-causal sequence and automatic transition on a passing gate, without refitting or changing the fixed causal cohort.
 
@@ -10696,3 +10698,18 @@ All declared comparison intervals and transitions are in `reports/causal.json`; 
 **Measurement sensitivity, descriptive:** The repaired parser recovers two correct greedy baseline outputs and zero greedy +v_C outputs. The old parser would therefore have reported 42/60 versus 45/60 (+5 pp), whereas the repaired comparison is 44/60 versus 45/60 (+1.6667 pp). In combined sampling, recoveries contribute 10 baseline correct answers versus five +v_C correct answers: the old-rule apparent +1.6667 pp becomes -2.5000 pp under the faithful repaired measurement. These arithmetic sensitivities are derived from the prespecified per-arm repair counts; they do not replace the frozen primary endpoint or change any labels to favor a direction. They demonstrate why extraction repair had to precede causal interpretation.
 
 **Independent endpoint cross-check / review:** A separate standard-library-only recount reads all 780 raw records, compares parsed values to pinned references, recomputes every arm's correct/wrong/nonanswer/unknown counts and token totals, and verifies primary paired transitions and ratios without importing experimental functions (`logs/cycle29_independent_endpoint_check.json`: verified=true). All agree with the sealed report. The prelaunch 212-test suite passed. Final Codex source/artifact review found no material mismatch in the frozen question, vector, parser, arm, seed, resource or denominator contracts. No callable automatic local code-review tool is available; this is direct Codex review plus the explicit regression and independent arithmetic checks, not an external reviewer certification. GPU workers ended normally and the bounded controller completed.
+
+
+### INTERPRET — measurement is qualified; reproducible geometry has not established causal utility
+
+**Analysis:** The parser repair transfers to independent Llama outputs under both greedy and sampled decoding. It faithfully preserves correct and incorrect numeric commitments, while unresolved formats and caps remain visible. This resolves the current measurement gate for this numeric contract; it does not establish process correctness, human-rated semantic precision or universal extraction coverage. The original frozen direction can now be evaluated without selectively losing dollar-formatted baseline answers.
+
+The tested layer-12, unit-alpha, cached-decode +v_C intervention has a small favorable greedy point estimate, but both correctness and token confidence intervals cross the null, and sampling does not reproduce a correctness gain. Repairs and losses nearly cancel in greedy decoding. Most random controls have higher correct counts descriptively, and the reverse direction substantially lengthens generation. Thus the previous independent geometric stability is insufficient evidence that adding this vector reliably yields correct, shorter answers. No all-model or all-dose impossibility claim follows from a 60-question fixed-operator test.
+
+**Prediction delta:** Qualification predictions (>=95% in each regime; zero literal discrepancies) are met by 100% and 98.75%, with zero failures. The causal working prediction >=+3 pp and ratio <=0.95 is missed: greedy +1.6667 pp and 0.9545015, with uncertainty spanning no effect. The preregistered statistical conjunction and unresolved-robust conjunction both fail. Secondary sampling gives -2.5 pp and 0.9488673, so a somewhat shorter point estimate accompanies fewer verified correct answers.
+
+**Hypothesis updates:** The narrow dollar-format measurement omission is repaired and independently qualified for the current protocol. A reproducible tail32 correctness-associated direction remains an observational result from Cycles 26–27. Reliable joint causal improvement from the frozen +v_C operator is not supported here. Specificity relative to generic perturbation is also not established. Grounded necessary reasoning, self-correction, evidence-insufficient abstention and conditional gating remain untested.
+
+**Next-step proposal, not executed:** Review the saved question-paired repair, damage, abstention and cap cases before deciding whether to revise intervention timing/coordinates or the subject model. Keep process-grounding and controlled evidence tests distinct from numeric outcome extraction. No conditional gate, v_E, dose sweep or replacement direction is trained from these test outcomes. Any further causal confirmation needs a separately frozen design and fresh evaluation questions; these 60 questions are now opened.
+
+**Completion / evidence:** Both requested stages and the independent endpoint recount are complete; 212 scoped tests passed, full verification is true, and all six workers terminated normally. GPUs 1–6 returned to 4 MiB idle, while the pre-existing workloads on GPUs 0 and 7 remain present. Plan 18afaa5, implementation 43e3701, launch e00fe42, qualified transition 64f3ff3 and execute-complete 003eff5 provide the audit chain. Main track ends WAITING_HUMAN / INTERPRET / Cycle 29 with no outstanding work in this authorized sequence; parallel P1 state is unchanged.
