@@ -1,0 +1,83 @@
+{
+  "checks": [
+    "narrow_explicit_terminal_dollar_scalar_only",
+    "no_reference_input_to_parser",
+    "extraction_sealed_before_reference_grading",
+    "literal_spans_and_original_terminal_boundaries_preserved",
+    "existing_resolved_labels_unchanged",
+    "caps_and_unknowns_kept_in_denominators",
+    "recovered_wrong_answers_reported",
+    "source_and_completed_artifact_tamper_guards",
+    "no_model_calls_or_causal_unlock"
+  ],
+  "created_utc": "2026-10-06T17:27:24.347545+00:00",
+  "frozen_source_hashes_unchanged": true,
+  "implementation_commit": "1e76865",
+  "independent_automated_reviewer_available": false,
+  "limitations": [
+    "legacy resolved parsing semantics intentionally preserved",
+    "missing terminal fields and symbolic expressions remain unresolved",
+    "saved-cohort reclassification is development evidence, not independent confirmation or a behavior improvement"
+  ],
+  "plan_commit": "ab3ea1b",
+  "review_kind": "local_code_and_artifact_review",
+  "sizes": {
+    "completed.json": {
+      "bytes": 891,
+      "lines": 1
+    },
+    "extraction.completed.json": {
+      "bytes": 305,
+      "lines": 1
+    },
+    "extraction.jsonl": {
+      "bytes": 726227,
+      "lines": 2400
+    },
+    "inspection.jsonl": {
+      "bytes": 333432,
+      "lines": 256
+    },
+    "inspection_summary.json": {
+      "bytes": 268,
+      "lines": 11
+    },
+    "manifest.json": {
+      "bytes": 2041,
+      "lines": 1
+    },
+    "outcomes.jsonl": {
+      "bytes": 1543346,
+      "lines": 2400
+    },
+    "recovered.jsonl": {
+      "bytes": 157837,
+      "lines": 220
+    },
+    "remaining.jsonl": {
+      "bytes": 108843,
+      "lines": 36
+    },
+    "report.json": {
+      "bytes": 1218,
+      "lines": 1
+    },
+    "verification.json": {
+      "bytes": 198,
+      "lines": 1
+    }
+  },
+  "tests": {
+    "passed": 150,
+    "path": "logs/cycle28_tests_initial.log"
+  },
+  "total_artifact_bytes": 2874606,
+  "verification": {
+    "completed_sha256": "8d1d06464f7ce861cfa19a71fe07661975e63dbdc0077d5a8d74c65132874b94",
+    "model_calls": 0,
+    "records": 2400,
+    "recovered": 220,
+    "source_and_original_direction_unchanged": true,
+    "verified": true
+  }
+}

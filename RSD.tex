@@ -12092,4 +12092,31 @@ Tail32 within-question permutation upper-tail p & 0.001949 & <=0.05 & Pass \\
 
 
 
+\subsection*{EXECUTE COMPLETE — Cycle 28 restores 220 explicit dollar answers with exact audit replay}
+
+\noindent \textbf{DONE / provenance:} PLAN ab3ea1b and parser/audit implementation 1e76865 precede complete-cohort reclassification. \texttt{logs/cycle28\_prepare.log} verifies the original 2400 records and unchanged frozen sources/inputs. New \texttt{outputs/gsm8k\_answer\_audit\_cycle28/manifest.json} freezes the method before \texttt{extraction.jsonl} (2400 lines, 726227 bytes) is saved and sealed without reference-value access. Only then are extracted values compared exactly with the pinned references. \texttt{report.json} (1218 bytes), \texttt{outcomes.jsonl} (2400 lines, 1543346 bytes), \texttt{completed.json} and \texttt{verification.json} record exact independent CPU replay, zero model calls and unchanged original artifacts/direction. Full command output is \texttt{logs/cycle28\_run.log}.
+
+
+\begin{longtable}{lll}
+\toprule
+\textbf{Saved-output measurement} & \textbf{Original parser} & \textbf{Dollar-format extension} \\
+\midrule
+\endhead
+Correct committed & 1943 & 2146 \\
+Wrong committed & 201 & 218 \\
+Explicit nonanswer & 0 & 0 \\
+Unresolved & 256 & 36 \\
+Label coverage, all 2400 outputs & 89.3333\% & 98.5000\% \\
+Verified-correct proportion & 80.9583\% & 89.4167\% \\
+Mean generated tokens & 185.214583 & 185.214583 \\
+\bottomrule
+\end{longtable}
+
+\noindent \textbf{Recovered and remaining cases:} \texttt{recovered.jsonl} contains all 220 newly parsed answers with literal spans, exact values and old/new labels (157837 bytes). Of these, 203 match the reference and 17 do not; an increase in parse coverage is not equivalent to making every recovered response correct. Every one of the original 2144 resolved labels/values remains unchanged. \texttt{remaining.jsonl} preserves all 36 unresolved responses (108843 bytes): 19 lack an explicit terminal field, one contains the symbolic expression and 16 are truncated. All caps and unknowns remain in the 2400-response denominator. Total generated tokens remain 444515; neither answers nor model behavior changed.
+
+
+\noindent \textbf{Review / engineering checks:} \texttt{logs/cycle28\_post\_execute\_review.json} records local review and unchanged frozen hashes. The pre-audit suite passed 150 tests; full extraction, reference grading, outcomes, recovered/remaining rows and report replay also pass. Source artifacts and original v\_C are authenticated unchanged; no old source module, stage label, gate or test input was rewritten. All new artifacts total 2,874,606 bytes, under the 32 MiB CPU-only budget. No independent automated code-review tool is available. Remaining limits are the deliberately narrow extension, inherited legacy semantics and absence of fresh confirmation; the new report explicitly keeps causal\_test\_unlocked=false and old\_gate\_changed=false.
+
+
+
 \end{document}

@@ -10538,3 +10538,22 @@ While checking dependencies for the P1 revision, outputs/gsm8k_steering_cycle24/
 **Frozen repair / scope:** The new version `gsm8k-terminal-dollar-v1` leaves the old parser source and resolved outcomes unchanged. New recovery requires EOS, exactly one recognized explicit commitment field, no trailing nonwhitespace, the unchanged literal terminal boundary and a full-match dollar-prefixed exact decimal/integer/rational scalar. Conventional thousands grouping and one terminal period are allowed. Multiple commitment fields, expressions, new unit suffixes/conversion, guesses, alternatives, trailing explanations, malformed values and incomplete outputs are not newly accepted. Only dollar-prefix compatibility is added; unneeded presentation-wrapper generalization is deferred. Inherited legacy behavior is not claimed to become a general ambiguity/semantic verifier.
 
 **Pre-remeasurement tests / review:** `logs/cycle28_tests_initial.log`: 150 passed in 2.11 seconds across the new contract, audit and existing GSM8K steering tests. Fixtures check 55 field/value combinations with exact Unicode-aware character offsets, malformed/ambiguous endings, multiple commitments, no incidental-number extraction, truncation, old-parser preservation, recovered-wrong grading, all-question costs, extraction sealed before reference loading, exact report replay and tamper rejection. New parsing APIs accept response text and stop reason only, never a gold answer. No false accept was observed among the declared new-recovery adversarial fixtures. No existing source file was modified, no real cohort was yet reclassified, and no model inference occurred. Local code review found no blocking defect; no independent automated reviewer is available. Source/config/test hashes will be frozen before complete-cohort grading.
+
+
+### EXECUTE COMPLETE — Cycle 28 restores 220 explicit dollar answers with exact audit replay
+
+**DONE / provenance:** PLAN ab3ea1b and parser/audit implementation 1e76865 precede complete-cohort reclassification. `logs/cycle28_prepare.log` verifies the original 2400 records and unchanged frozen sources/inputs. New `outputs/gsm8k_answer_audit_cycle28/manifest.json` freezes the method before `extraction.jsonl` (2400 lines, 726227 bytes) is saved and sealed without reference-value access. Only then are extracted values compared exactly with the pinned references. `report.json` (1218 bytes), `outcomes.jsonl` (2400 lines, 1543346 bytes), `completed.json` and `verification.json` record exact independent CPU replay, zero model calls and unchanged original artifacts/direction. Full command output is `logs/cycle28_run.log`.
+
+| Saved-output measurement | Original parser | Dollar-format extension |
+|---|---:|---:|
+| Correct committed | 1943 | 2146 |
+| Wrong committed | 201 | 218 |
+| Explicit nonanswer | 0 | 0 |
+| Unresolved | 256 | 36 |
+| Label coverage, all 2400 outputs | 89.3333% | 98.5000% |
+| Verified-correct proportion | 80.9583% | 89.4167% |
+| Mean generated tokens | 185.214583 | 185.214583 |
+
+**Recovered and remaining cases:** `recovered.jsonl` contains all 220 newly parsed answers with literal spans, exact values and old/new labels (157837 bytes). Of these, 203 match the reference and 17 do not; an increase in parse coverage is not equivalent to making every recovered response correct. Every one of the original 2144 resolved labels/values remains unchanged. `remaining.jsonl` preserves all 36 unresolved responses (108843 bytes): 19 lack an explicit terminal field, one contains the symbolic expression and 16 are truncated. All caps and unknowns remain in the 2400-response denominator. Total generated tokens remain 444515; neither answers nor model behavior changed.
+
+**Review / engineering checks:** `logs/cycle28_post_execute_review.json` records local review and unchanged frozen hashes. The pre-audit suite passed 150 tests; full extraction, reference grading, outcomes, recovered/remaining rows and report replay also pass. Source artifacts and original v_C are authenticated unchanged; no old source module, stage label, gate or test input was rewritten. All new artifacts total 2,874,606 bytes, under the 32 MiB CPU-only budget. No independent automated code-review tool is available. Remaining limits are the deliberately narrow extension, inherited legacy semantics and absence of fresh confirmation; the new report explicitly keeps causal_test_unlocked=false and old_gate_changed=false.

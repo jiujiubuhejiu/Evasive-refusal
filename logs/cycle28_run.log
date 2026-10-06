@@ -1,0 +1,63 @@
+{
+  "report": {
+    "causal_test_unlocked": false,
+    "coverage_delta": 0.09166666666666666,
+    "generated_tokens": 444515,
+    "mean_generated_tokens": 185.21458333333334,
+    "model_calls": 0,
+    "new_independent_confirmation": false,
+    "old_gate_changed": false,
+    "old_resolved_labels_changed": 0,
+    "original_coverage": 0.8933333333333333,
+    "original_labels": {
+      "CORRECT_COMMITTED": 1943,
+      "NO_ANSWER": 0,
+      "UNRESOLVED": 256,
+      "WRONG_COMMITTED": 201
+    },
+    "original_verified_accuracy": 0.8095833333333333,
+    "prediction_met": true,
+    "records": 2400,
+    "recovered_labels": {
+      "CORRECT_COMMITTED": 203,
+      "NO_ANSWER": 0,
+      "UNRESOLVED": 0,
+      "WRONG_COMMITTED": 17
+    },
+    "recovered_records": 220,
+    "remaining_repair_decisions": {
+      "incomplete_output": 16,
+      "no_explicit_terminal_field": 19,
+      "not_single_dollar_scalar": 1
+    },
+    "remaining_stop_reasons": {
+      "eos": 20,
+      "length_cap": 16
+    },
+    "revised_coverage": 0.985,
+    "revised_labels": {
+      "CORRECT_COMMITTED": 2146,
+      "NO_ANSWER": 0,
+      "UNRESOLVED": 36,
+      "WRONG_COMMITTED": 218
+    },
+    "revised_verified_accuracy": 0.8941666666666667,
+    "scope": "saved_output_development_reclassification",
+    "transitions": {
+      "CORRECT_COMMITTED -> CORRECT_COMMITTED": 1943,
+      "UNRESOLVED -> CORRECT_COMMITTED": 203,
+      "UNRESOLVED -> UNRESOLVED": 36,
+      "UNRESOLVED -> WRONG_COMMITTED": 17,
+      "WRONG_COMMITTED -> WRONG_COMMITTED": 201
+    },
+    "version": "gsm8k-terminal-dollar-v1"
+  },
+  "verification": {
+    "completed_sha256": "8d1d06464f7ce861cfa19a71fe07661975e63dbdc0077d5a8d74c65132874b94",
+    "model_calls": 0,
+    "records": 2400,
+    "recovered": 220,
+    "source_and_original_direction_unchanged": true,
+    "verified": true
+  }
+}
