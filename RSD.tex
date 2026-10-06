@@ -12242,4 +12242,16 @@ Bounded controller launched as PID 3100581 (timeout parent 3100579), six qualifi
 
 
 
+\subsection*{EXECUTE — independent measurement gate passes; fixed causal stage opens}
+
+All 300 fresh qualification requests completed and the sealed report replayed exactly before causal inventory creation (\texttt{outputs/gsm8k\_qualified\_causal\_cycle29/reports/qualification.json}, \texttt{qualification.completed.json}). Greedy coverage is 60/60=100\%; sampling is 237/240=98.75\%; all 297 resolved cases pass the independent reference-blind literal audit with zero discrepancies. The repair recovers 18 dollar fields (15 correct, 3 wrong); legacy coverage on this new cohort would be 279/300=93\%. Two caps and one other unsupported answer remain unresolved, retained in denominators. Predictions >=95\% in each regime and zero literal discrepancies are met.
+
+
+The complete qualification cohort is 270 correct, 27 wrong, 3 unresolved, zero explicit nonanswers; 56,136 tokens (187.12 mean), 298 EOS and 2 length caps. Greedy final-answer correctness is 56/60; sampled correctness is 214/240. These are baseline measurement outcomes, not causal improvement or process verification. In particular, correctly extracting a wrong answer is required behavior.
+
+
+All four measurement gates pass. The controller automatically starts the original 780-request causal stage under the user's existing authorization. \texttt{runtime/causal.launch.json} records its six workers; \texttt{requests/causal.json} preserves the original 60 questions, all 13 arms/seed cells, vector paths, alpha, ordering and request IDs. No direction refit or outcome-based selection occurs. Main track remains EXECUTING until the full causal cohort and final verification complete.
+
+
+
 \end{document}
