@@ -98,10 +98,10 @@
 \end{center}
 \vspace{0.5em}
 
-\section*{Status: \statusbadge{WAITING_HUMAN}}
-\noindent Phase: \statusbadge{INTERPRET}
+\section*{Status: \statusbadge{EXECUTING}}
+\noindent Phase: \statusbadge{EXECUTE}
 
-\noindent Cycle: \textbf{27}
+\noindent Cycle: \textbf{28}
 
 
 \section*{Research Goal}
@@ -3773,6 +3773,10 @@ Zhang Appendix A.4 and Cycle 12 infrastructure: RUF/ROBUST, k0/k4, layers 9/12. 
 \end{itemize}
 
 \noindent \textbf{2026-10-06, Cycle 27 execution outcome:} The user's independent-replication then fixed-direction causal instruction was implemented as one frozen bounded pipeline. All 2400 replication outputs and exact verification completed; all five geometric/support screens pass, while label coverage 89.3333\% fails the prespecified 90\% gate. The causal stage was therefore not launched, and the 60 test questions remain ungenerated. Results and a targeted measurement-contract successor proposal are presented for review; no threshold waiver or approval of a revised protocol is inferred.
+
+
+
+\noindent \textbf{2026-10-06, Cycle 28:} User explicitly requests inspecting the 240 numerical-format failures and improving parsing coverage. This authorizes a bounded saved-output audit and conservative isolated parser repair with tests; the old Cycle 27 gate and labels remain preserved. No additional inference or scientific threshold waiver is implied.
 
 
 
@@ -12042,6 +12046,33 @@ Tail32 within-question permutation upper-tail p & 0.001949 & <=0.05 & Pass \\
 
 
 \noindent \textbf{Verified first requests:} logs/qwen\_prefix\_p1\_v4\_launch\_verified.json records the live completed-request snapshot and source-record hashes. The first N response and its no-action prefix/RNG replay match exactly (1764 total tokens: 1403 thinking / 361 answer / 0 control). The first F branch from the same prefix reaches EOS, has one closed thinking block, is numerically committed and correct under the frozen adapter, and uses 911 total tokens (572 thinking / 336 answer / 3 inserted control). Phase partitions sum exactly to response cost. This confirms actual sampling, replay and intervention execution for one question; it is not the 12-root qualification or an aggregate effectiveness result. The live guard reauthenticates frozen sources/inputs. At this snapshot fit/calibration/test attempts remain zero, controller 2827024 is running and all six main-track worker processes remain live. The durable controller continues without needing another start command and will stop dependent work if any gate fails.
+
+
+
+\newpage
+\section{Cycle 28 — conservative numeric-answer parsing repair on saved replication outputs}
+
+\subsection*{PLAN — inspect format failures, freeze a narrow repair, audit all saved responses}
+
+\noindent \textbf{Proposed by:} human-refined-by-AI. \textbf{Effort level:} low. \textbf{Alternatives considered:} N/A (low effort). \textbf{Execution mode:} manual, one bounded CPU-only development audit.
+
+
+\noindent \textbf{Human authorization:} The user asks to inspect the 240 numeric-format failures and improve correct parsing coverage. This explicitly authorizes source/output inspection, a conservative parser repair, tests and remeasurement of the saved cohort. No repeated approval is needed. Preserve Cycle 27's failed original gate and all old source/artifact bytes. This cycle performs no model generation, vector fitting, fresh causal evaluation or threshold change.
+
+
+\noindent \textbf{Grounded in / pre-state:} All three context sources remain reviewed and unchanged since Cycle 26's source update; A79 separates public-reference numeric comparison from parsing, and the answer-interface synthesis in context/SURVEY.md requires gold-blind normalization with ambiguity/truncation preserved. Cycle 27 closure 8d54c5e / df161e9 authenticates 2400 outputs: 1943 correct, 201 wrong, 240 EOS numeric-format failures and 16 incomplete outputs. Known examples before this PLAN include \texttt{FINAL: \$11}, \texttt{FINAL: \$106} and \texttt{FINAL: 4*sqrt(2)}. No complete format taxonomy or revised coverage has yet been computed. The saved data are development evidence for this repair, not a fresh confirmation set.
+
+
+\noindent \textbf{Scope / method:} First inventory all 240 unresolved EOS responses using their text and existing parser reasons, without opening reference values for repair decisions. Preserve every example and literal final-answer span in an audit artifact. Implement a separate versioned answer contract that imports the original parser read-only: retain previously resolved commitments, and recover only explicit terminal single-numeric commitments with an unambiguous currency/presentation wrapper. Freeze exact supported syntax and adversarial fixtures before applying the new parser to all 2400 responses. Do not choose a number by matching gold, extract an incidental intermediate number, evaluate arbitrary symbolic expressions, convert units, relax incomplete-output handling, or accept alternatives/retractions/trailing prose. Unsupported suffixes and ambiguous formats may remain unresolved. Existing legacy semantics are not claimed to become a general semantic verifier.
+
+
+\noindent \textbf{Single primary metric / prediction:} Resolved-label coverage across all 2400 original responses, with caps retained in the denominator; working prediction is >=95\% after the narrow repair. It is a descriptive development measurement, not a changed Cycle 27 success rule. Mandatory engineering guards: zero false accepts on specified new-recovery ambiguity fixtures, no change to old resolved labels/values, exact literal span offsets, no recovered non-EOS output, parser independence from reference answers, and exact replay of the audit report. If coverage remains below the prediction, record the residual categories rather than adding outcome-guided exceptions or changing the target.
+
+
+\noindent \textbf{Reporting / verification:} Report original-to-new transition counts, recovered correct AND wrong answers, unresolved reasons and complete unresolved examples, baseline verified accuracy and unchanged token totals. Parse every output and seal the gold-blind extraction artifact before reading references for exact outcome comparison. Authenticate the original completed seal, records, old parser labels and references; seal the new source/config/tests and input identities before remeasurement. A separate CPU verify command must reproduce all extracted spans, outcomes and summary with zero model calls. Synthetic/metamorphic/adversarial and old-parser regression tests run before the audit. Local review is explicit; no independent code-review tool is available.
+
+
+\noindent \textbf{Files / bounds:} New \texttt{lazymode/gsm8k\_answer\_contract.py}, \texttt{lazymode/gsm8k\_answer\_audit.py}, \texttt{scripts/audit\_gsm8k\_answers.py}, \texttt{configs/gsm8k\_answer\_audit\_cycle28.json}, and focused tests; root \texttt{outputs/gsm8k\_answer\_audit\_cycle28}, logs/cycle28\_*. At most one 2400-output reclassification plus exact CPU replay, <=1800 seconds per command, <=32 MiB new artifacts, zero model/API/GPU calls. Do not alter old GSM8K/P1 modules or their frozen hashes. Update Code Architecture when implemented, compile RSD and commit each phase. The unopened 60-question causal allocation remains available for a later prospectively qualified measurement contract; improved saved-data coverage does not retroactively unlock the old controller.
 
 
 

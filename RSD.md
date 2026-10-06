@@ -1,8 +1,8 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: INTERPRET
-## Cycle: 27
+## Status: EXECUTING
+## Phase: EXECUTE
+## Cycle: 28
 
 ## Research Goal
 [auto-imported, please review] Characterize natural soft evasive refusal (SER) in Llama-3.1-8B-Instruct and determine whether the Layer-12 natural direction v_nat is a behaviorally meaningful and causally useful axis of unwarranted reasoning disengagement. The imported project builds a chain from natural behavior labels to representation, bidirectional intervention, cognitive-load recruitment, and early-generation mechanism. The principal unresolved goal is to test whether suppressing v_nat selectively improves grounded reasoning on answerable hard tasks while preserving epistemically warranted and safety-motivated refusal.
@@ -2590,6 +2590,9 @@ Human requested running repaired code for a smoke test, with design weaknesses c
 - 2026-10-03: Human selected adding the exact GSM8K official worked reference answer for Track 10Q-J2, retaining the same saved Qwen3 output and Llama judge. This authorizes the isolated one-example prompt test; the earlier format-only draft is not selected.
 
 **2026-10-06, Cycle 27 execution outcome:** The user's independent-replication then fixed-direction causal instruction was implemented as one frozen bounded pipeline. All 2400 replication outputs and exact verification completed; all five geometric/support screens pass, while label coverage 89.3333% fails the prespecified 90% gate. The causal stage was therefore not launched, and the 60 test questions remain ungenerated. Results and a targeted measurement-contract successor proposal are presented for review; no threshold waiver or approval of a revised protocol is inferred.
+
+
+**2026-10-06, Cycle 28:** User explicitly requests inspecting the 240 numerical-format failures and improving parsing coverage. This authorizes a bounded saved-output audit and conservative isolated parser repair with tests; the old Cycle 27 gate and labels remain preserved. No additional inference or scientific threshold waiver is implied.
 
 
 ## Open Questions
@@ -10504,3 +10507,22 @@ While checking dependencies for the P1 revision, outputs/gsm8k_steering_cycle24/
 **Continuation / review:** The controller runs the fixed 12-root fresh pilot, then automatically permits fitting, calibration and the complete test only when all preceding declared gates pass. Every stage retains thinking, answer and inserted-control costs, unresolved and cap denominators, replay checks, no retries and finite resource limits. It seals and verifies completed stages, and writes runtime/completion.json on exit. Local review is recorded in logs/qwen_prefix_p1_v4_implementation_review.json; independent automated review is unavailable. P1 Qwen v4 is EXECUTING / EXECUTE. This launch is not a completed interface validation or evidence of improved accuracy; first completed-request verification follows separately. Global Cycle 27 remains unchanged.
 
 **Verified first requests:** logs/qwen_prefix_p1_v4_launch_verified.json records the live completed-request snapshot and source-record hashes. The first N response and its no-action prefix/RNG replay match exactly (1764 total tokens: 1403 thinking / 361 answer / 0 control). The first F branch from the same prefix reaches EOS, has one closed thinking block, is numerically committed and correct under the frozen adapter, and uses 911 total tokens (572 thinking / 336 answer / 3 inserted control). Phase partitions sum exactly to response cost. This confirms actual sampling, replay and intervention execution for one question; it is not the 12-root qualification or an aggregate effectiveness result. The live guard reauthenticates frozen sources/inputs. At this snapshot fit/calibration/test attempts remain zero, controller 2827024 is running and all six main-track worker processes remain live. The durable controller continues without needing another start command and will stop dependent work if any gate fails.
+
+
+## Cycle 28 — conservative numeric-answer parsing repair on saved replication outputs
+
+### PLAN — inspect format failures, freeze a narrow repair, audit all saved responses
+
+**Proposed by:** human-refined-by-AI. **Effort level:** low. **Alternatives considered:** N/A (low effort). **Execution mode:** manual, one bounded CPU-only development audit.
+
+**Human authorization:** The user asks to inspect the 240 numeric-format failures and improve correct parsing coverage. This explicitly authorizes source/output inspection, a conservative parser repair, tests and remeasurement of the saved cohort. No repeated approval is needed. Preserve Cycle 27's failed original gate and all old source/artifact bytes. This cycle performs no model generation, vector fitting, fresh causal evaluation or threshold change.
+
+**Grounded in / pre-state:** All three context sources remain reviewed and unchanged since Cycle 26's source update; A79 separates public-reference numeric comparison from parsing, and the answer-interface synthesis in context/SURVEY.md requires gold-blind normalization with ambiguity/truncation preserved. Cycle 27 closure 8d54c5e / df161e9 authenticates 2400 outputs: 1943 correct, 201 wrong, 240 EOS numeric-format failures and 16 incomplete outputs. Known examples before this PLAN include `FINAL: $11`, `FINAL: $106` and `FINAL: 4*sqrt(2)`. No complete format taxonomy or revised coverage has yet been computed. The saved data are development evidence for this repair, not a fresh confirmation set.
+
+**Scope / method:** First inventory all 240 unresolved EOS responses using their text and existing parser reasons, without opening reference values for repair decisions. Preserve every example and literal final-answer span in an audit artifact. Implement a separate versioned answer contract that imports the original parser read-only: retain previously resolved commitments, and recover only explicit terminal single-numeric commitments with an unambiguous currency/presentation wrapper. Freeze exact supported syntax and adversarial fixtures before applying the new parser to all 2400 responses. Do not choose a number by matching gold, extract an incidental intermediate number, evaluate arbitrary symbolic expressions, convert units, relax incomplete-output handling, or accept alternatives/retractions/trailing prose. Unsupported suffixes and ambiguous formats may remain unresolved. Existing legacy semantics are not claimed to become a general semantic verifier.
+
+**Single primary metric / prediction:** Resolved-label coverage across all 2400 original responses, with caps retained in the denominator; working prediction is >=95% after the narrow repair. It is a descriptive development measurement, not a changed Cycle 27 success rule. Mandatory engineering guards: zero false accepts on specified new-recovery ambiguity fixtures, no change to old resolved labels/values, exact literal span offsets, no recovered non-EOS output, parser independence from reference answers, and exact replay of the audit report. If coverage remains below the prediction, record the residual categories rather than adding outcome-guided exceptions or changing the target.
+
+**Reporting / verification:** Report original-to-new transition counts, recovered correct AND wrong answers, unresolved reasons and complete unresolved examples, baseline verified accuracy and unchanged token totals. Parse every output and seal the gold-blind extraction artifact before reading references for exact outcome comparison. Authenticate the original completed seal, records, old parser labels and references; seal the new source/config/tests and input identities before remeasurement. A separate CPU verify command must reproduce all extracted spans, outcomes and summary with zero model calls. Synthetic/metamorphic/adversarial and old-parser regression tests run before the audit. Local review is explicit; no independent code-review tool is available.
+
+**Files / bounds:** New `lazymode/gsm8k_answer_contract.py`, `lazymode/gsm8k_answer_audit.py`, `scripts/audit_gsm8k_answers.py`, `configs/gsm8k_answer_audit_cycle28.json`, and focused tests; root `outputs/gsm8k_answer_audit_cycle28`, logs/cycle28_*. At most one 2400-output reclassification plus exact CPU replay, <=1800 seconds per command, <=32 MiB new artifacts, zero model/API/GPU calls. Do not alter old GSM8K/P1 modules or their frozen hashes. Update Code Architecture when implemented, compile RSD and commit each phase. The unopened 60-question causal allocation remains available for a later prospectively qualified measurement contract; improved saved-data coverage does not retroactively unlock the old controller.
