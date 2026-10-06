@@ -1,0 +1,40 @@
+{
+  "implementation_commit": "cce84ef",
+  "review_kind": "local_code_review_and_executable_contracts",
+  "independent_code_review_tool_available": false,
+  "tests": {
+    "passed": 128,
+    "log": "logs/prefix_answer_repair_p1_tests.log"
+  },
+  "saved_record_replay": {
+    "records": 64,
+    "protected_files": 170,
+    "verified": true,
+    "log": "logs/prefix_answer_repair_p1_verify.log"
+  },
+  "findings": [
+    {
+      "severity": "fixed_before_audit",
+      "detail": "Replay requests use replay-<checkpoint>; corrected detection and added synthetic end-to-end denominator test."
+    },
+    {
+      "severity": "fixed_before_audit",
+      "detail": "Native-close adapter requires a leading single thinking-open token and reserves answer tokens after inserting the close control."
+    }
+  ],
+  "limitations": [
+    "Synthetic/development parser qualification is not independent semantic annotation or general parser precision.",
+    "Thinking-end adapter has token-level checks only; no real-model behavioral qualification.",
+    "Native-close-only differs from the official Qwen two-stage verbal-cue/context-rebuild example.",
+    "Dollar normalization handles benchmark numeric syntax, not general unit or currency equivalence.",
+    "Old pilot no-go and all frozen parent source/result files remain unchanged."
+  ],
+  "evidence_hashes": {
+    "outputs/prefix_answer_repair_p1/report.json": "b244c9b40d1430c1664d5a398159e6ba82b013477200c303ee1348563d546364",
+    "outputs/prefix_answer_repair_p1/manifest.json": "11a13767bd47e5fd50c12c1564a06262bf11b8af8ddbccf4b07e354116af9664",
+    "logs/prefix_answer_repair_p1_verify.log": "4f82d672675b8d5804074744d3c084e5255893fc48db5389ae588f0a40ae1ff7",
+    "logs/prefix_answer_repair_p1_tests.log": "440e643ba915baa6ecf8f1d0d926f45cb1b626aec2fe0013e23445f56a2bbf17",
+    "logs/prefix_answer_repair_p1_tokenizer.json": "835c61eb9c3bfdfdb5efd706ea9eb2342f501c4dffe185b032093e9c837354ea"
+  },
+  "new_model_calls": 0
+}

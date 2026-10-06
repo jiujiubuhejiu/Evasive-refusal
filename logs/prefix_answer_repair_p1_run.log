@@ -1,0 +1,78 @@
+{
+  "verified": true,
+  "mode": "run",
+  "records": 64,
+  "changed_nonreplay": 6,
+  "arms": {
+    "N": {
+      "n": 12,
+      "old_labels": {
+        "CORRECT_COMMITTED": 8,
+        "UNRESOLVED": 2,
+        "WRONG_COMMITTED": 2
+      },
+      "new_labels": {
+        "CORRECT_COMMITTED": 10,
+        "WRONG_COMMITTED": 2
+      },
+      "old_coverage": 0.8333333333333334,
+      "new_coverage": 1.0,
+      "caps": 0,
+      "cap_rate": 0.0,
+      "transitions": {
+        "CORRECT_COMMITTED -> CORRECT_COMMITTED": 8,
+        "UNRESOLVED -> CORRECT_COMMITTED": 2,
+        "WRONG_COMMITTED -> WRONG_COMMITTED": 2
+      }
+    },
+    "F": {
+      "n": 24,
+      "old_labels": {
+        "CORRECT_COMMITTED": 5,
+        "UNRESOLVED": 14,
+        "WRONG_COMMITTED": 5
+      },
+      "new_labels": {
+        "CORRECT_COMMITTED": 6,
+        "UNRESOLVED": 12,
+        "WRONG_COMMITTED": 6
+      },
+      "old_coverage": 0.41666666666666663,
+      "new_coverage": 0.5,
+      "caps": 11,
+      "cap_rate": 0.4583333333333333,
+      "transitions": {
+        "CORRECT_COMMITTED -> CORRECT_COMMITTED": 5,
+        "UNRESOLVED -> CORRECT_COMMITTED": 1,
+        "UNRESOLVED -> UNRESOLVED": 12,
+        "UNRESOLVED -> WRONG_COMMITTED": 1,
+        "WRONG_COMMITTED -> WRONG_COMMITTED": 5
+      }
+    },
+    "C": {
+      "n": 24,
+      "old_labels": {
+        "CORRECT_COMMITTED": 19,
+        "UNRESOLVED": 3,
+        "WRONG_COMMITTED": 2
+      },
+      "new_labels": {
+        "CORRECT_COMMITTED": 21,
+        "UNRESOLVED": 1,
+        "WRONG_COMMITTED": 2
+      },
+      "old_coverage": 0.875,
+      "new_coverage": 0.9583333333333334,
+      "caps": 0,
+      "cap_rate": 0.0,
+      "transitions": {
+        "CORRECT_COMMITTED -> CORRECT_COMMITTED": 19,
+        "UNRESOLVED -> CORRECT_COMMITTED": 2,
+        "UNRESOLVED -> UNRESOLVED": 1,
+        "WRONG_COMMITTED -> WRONG_COMMITTED": 2
+      }
+    }
+  },
+  "old_pilot_outcome": "FEASIBILITY_NO_GO",
+  "new_model_calls": 0
+}
