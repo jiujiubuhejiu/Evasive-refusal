@@ -1,0 +1,53 @@
+..........................F...F......................................... [ 39%]
+........................................................................ [ 78%]
+........................................                                 [100%]
+=================================== FAILURES ===================================
+_ test_numeric_commitment_roles[### Final Answer\nAlice needs **$\\boxed{18.00}$** more to get free delivery.-18] _
+
+body = '### Final Answer\nAlice needs **$\\boxed{18.00}$** more to get free delivery.'
+value = '18'
+
+    @pytest.mark.parametrize("body,value", [
+        (r"\boxed{18} then repeated below:" + "\n\n" + r"$$\boxed{18}$$", "18"),
+        (r"\boxed{2} is intermediate." + "\n### Final Answer\n" + r"$$\boxed{18}$$", "18"),
+        ("### Final Answer\nAlice needs **$" + r"\boxed{18.00}" + "$** more to get free delivery.", "18"),
+        ("### Final Answer\nThe quantity is " + r"\boxed{\frac{3}{4}}" + " kilograms.", "3/4"),
+        ("### Final Answer\n" + r"$$ x=\boxed{-18} $$", "-18"),
+        (r"The answer is \boxed{18} apples.", "18"),
+        ("FINAL: $18", "18"),
+    ])
+    def test_numeric_commitment_roles(body, value):
+        parsed = extract_answer(wrap(body), "eos")
+>       assert parsed["status"] == "COMMITTED" and parsed["value"] == value
+E       AssertionError: assert ('UNRESOLVED' == 'COMMITTED'
+E         
+E         - COMMITTED
+E         + UNRESOLVED)
+
+tests/test_qwen_boxed_answer.py:36: AssertionError
+_________________ test_numeric_commitment_roles[FINAL: $18-18] _________________
+
+body = 'FINAL: $18', value = '18'
+
+    @pytest.mark.parametrize("body,value", [
+        (r"\boxed{18} then repeated below:" + "\n\n" + r"$$\boxed{18}$$", "18"),
+        (r"\boxed{2} is intermediate." + "\n### Final Answer\n" + r"$$\boxed{18}$$", "18"),
+        ("### Final Answer\nAlice needs **$" + r"\boxed{18.00}" + "$** more to get free delivery.", "18"),
+        ("### Final Answer\nThe quantity is " + r"\boxed{\frac{3}{4}}" + " kilograms.", "3/4"),
+        ("### Final Answer\n" + r"$$ x=\boxed{-18} $$", "-18"),
+        (r"The answer is \boxed{18} apples.", "18"),
+        ("FINAL: $18", "18"),
+    ])
+    def test_numeric_commitment_roles(body, value):
+        parsed = extract_answer(wrap(body), "eos")
+>       assert parsed["status"] == "COMMITTED" and parsed["value"] == value
+E       AssertionError: assert ('UNRESOLVED' == 'COMMITTED'
+E         
+E         - COMMITTED
+E         + UNRESOLVED)
+
+tests/test_qwen_boxed_answer.py:36: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_qwen_boxed_answer.py::test_numeric_commitment_roles[### Final Answer\nAlice needs **$\\boxed{18.00}$** more to get free delivery.-18]
+FAILED tests/test_qwen_boxed_answer.py::test_numeric_commitment_roles[FINAL: $18-18]
+2 failed, 182 passed in 7.05s
