@@ -5,7 +5,7 @@ import pytest
 from lazymode.gsm8k_diagnosis import (
     balanced_cosines, common_prefix, grouped_contrast, pair_after_divergence,
     permutation_coefficients, geometry, describe, unit_rows, within_family_halves,
-    authenticate_report,
+    authenticate_report, verify_text_artifact, csv_text,
 )
 from lazymode.evidence_steering.contracts import sha
 
@@ -109,3 +109,15 @@ def test_saved_diagnostic_tampering_is_rejected(tmp_path):
     f.write_text('{"x": 2}')
     with pytest.raises(RuntimeError, match="artifact changed"):
         authenticate_report(tmp_path, prov)
+
+
+def test_csv_replay_preserves_crlf_bytes(tmp_path):
+    value = csv_text([{"family_id": "q1", "value": 2}])
+    assert "\r\n" in value
+    f = tmp_path/"family.csv"
+    f.write_text(value)
+    assert f.read_text() != value
+    verify_text_artifact(f, value)
+    f.write_text(value.replace("\r\n", "\n"))
+    with pytest.raises(RuntimeError, match="table replay"):
+        verify_text_artifact(f, value)

@@ -16,7 +16,7 @@ from lazymode.evidence_steering.contracts import require, read, digest, sha
 from lazymode.evidence_steering.runtime import prefinal_state_count
 from lazymode.gsm8k_steering import stage_records, authenticate_completed, split_cosine, identity
 
-CONFIG = "configs/gsm8k_diagnosis_cycle25.json"
+CONFIG = "configs/gsm8k_diagnosis_cycle25_v2.json"
 SOURCES = ["lazymode/gsm8k_diagnosis.py", "scripts/diagnose_gsm8k_direction.py"]
 CORRECT, WRONG = "CORRECT_COMMITTED", "WRONG_COMMITTED"
 
@@ -407,6 +407,11 @@ def authenticate_report(root, prov):
         require(sha(path) == expected, "Diagnostic artifact changed")
 
 
+def verify_text_artifact(path, text):
+    # read_text() performs universal-newline normalization, unlike stored CSV bytes.
+    require(path.read_bytes() == text.encode("utf-8"), "Diagnostic table replay differs: "+path.name)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("command", choices=["run", "verify"])
@@ -434,7 +439,7 @@ def main():
             for k, v in arrays.items():
                 require(np.array_equal(z[k], v, equal_nan=True), "Diagnostic numeric replay differs: "+k)
         for name, value in texts.items():
-            require((root/name).read_text() == value, "Diagnostic table replay differs: "+name)
+            verify_text_artifact(root/name, value)
         print(json.dumps({"verified": True, "records": report["records"], "model_calls": 0}), flush=True)
     else:
         (root/"report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False)+"\n")

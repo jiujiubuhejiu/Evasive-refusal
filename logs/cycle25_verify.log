@@ -1,0 +1,17 @@
+Authenticated 2400 construction records; checking aligned states
+Aligned 50/300 questions
+Aligned 100/300 questions
+Aligned 150/300 questions
+Aligned 200/300 questions
+Aligned 250/300 questions
+Aligned 300/300 questions
+Original failed fit reproduced; computing fixed permutation and support diagnostics
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/diagnose_gsm8k_direction.py", line 15, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/common/users/wx139/code/LazyMode/lazymode/gsm8k_diagnosis.py", line 437, in main
+    require((root/name).read_text() == value, "Diagnostic table replay differs: "+name)
+  File "/common/users/wx139/code/LazyMode/lazymode/evidence_steering/contracts.py", line 19, in require
+    raise GuardError(message)
+lazymode.evidence_steering.contracts.GuardError: Diagnostic table replay differs: families.csv
