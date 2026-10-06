@@ -1,0 +1,82 @@
+{
+  "utc": "2026-10-06T15:15:53.009369+00:00",
+  "status": {
+    "expected": 2400,
+    "stage": "replication",
+    "status": "RUNNING"
+  },
+  "launch": {
+    "controller_pid": 2775278,
+    "gpus": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "pids": [
+      2775311,
+      2775312,
+      2775313,
+      2775314,
+      2775315,
+      2775316
+    ],
+    "requests": 2400,
+    "started_unix": 1791299647.9544969
+  },
+  "records": 64,
+  "attempts": 70,
+  "workers": [
+    {
+      "completed": 10,
+      "expected": 400,
+      "gpu": 1,
+      "pid": 2775311,
+      "seconds": 77.33709851652384,
+      "stage": "replication"
+    },
+    {
+      "completed": 11,
+      "expected": 400,
+      "gpu": 2,
+      "pid": 2775312,
+      "seconds": 82.38172032311559,
+      "stage": "replication"
+    },
+    {
+      "completed": 11,
+      "expected": 400,
+      "gpu": 3,
+      "pid": 2775313,
+      "seconds": 74.35823090746999,
+      "stage": "replication"
+    },
+    {
+      "completed": 12,
+      "expected": 400,
+      "gpu": 4,
+      "pid": 2775314,
+      "seconds": 66.80276818946004,
+      "stage": "replication"
+    },
+    {
+      "completed": 11,
+      "expected": 400,
+      "gpu": 5,
+      "pid": 2775315,
+      "seconds": 73.22735777124763,
+      "stage": "replication"
+    },
+    {
+      "completed": 9,
+      "expected": 400,
+      "gpu": 6,
+      "pid": 2775316,
+      "seconds": 77.04448282718658,
+      "stage": "replication"
+    }
+  ],
+  "gpu_inventory": "0, 21828\n1, 15764\n2, 15762\n3, 15762\n4, 15762\n5, 15764\n6, 15762\n7, 4\n"
+}
