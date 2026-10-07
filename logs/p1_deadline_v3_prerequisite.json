@@ -1,0 +1,45 @@
+{
+  "scope": "Authorized P1 deadline v3 preflight; read-only parent prerequisite verification",
+  "utc": "2026-10-07T19:16:06.209873+00:00",
+  "plan_commit": "93e35dc",
+  "authorization": "User: 按照这个方案执行",
+  "parent_artifacts": {
+    "outputs/sparse_correctness_cycle31/reports/fit.json": "3638871fa6d901b5c82a757fc2895b16a297b31bacd0a1ded5b3b441e7c5e700",
+    "outputs/sparse_correctness_cycle31/reports/construction.json": "f3bd5d31497576ab044a16377ca73a62391f10d8f2cfbbaea514cb334b00a22a",
+    "outputs/sparse_correctness_cycle31/reports/construction.completed.json": "c82c2bd1f0eebfd58152482e98216bf8db7641950a0b5a84d9bfcc5ac261cf53",
+    "outputs/sparse_correctness_cycle31/runtime/completion.json": "24af265599be6d403f877684956ec535ce8ce18015e7306c62e649d9d4e4f272",
+    "outputs/sparse_correctness_cycle31/status.json": "d38ae1d0df368bbe1607453c0247d80ba6a12cf1b08af43a39ea1b8e402c0058"
+  },
+  "fit_summary": {
+    "minimum": 40,
+    "mixed_questions": 36,
+    "passed": false,
+    "reason": "insufficient_mixed_questions"
+  },
+  "parent_status": {
+    "joint_passed": false,
+    "state": "CONSTRUCTION_NO_GO",
+    "time": 1791366485.707954,
+    "verified": true
+  },
+  "candidate_vector_exists": false,
+  "candidate_seal_exists": false,
+  "comparison_samples_generated": 0,
+  "subject_calls": 0,
+  "decision": "PREREQUISITE_NO_GO",
+  "reason": "No frozen v_C exists after the parent construction support gate failed; approved plan disallows replacement inside this run.",
+  "parent_source_hashes_unchanged": {
+    "lazymode/sparse_correctness.py": true,
+    "lazymode/boxed_field_contract.py": true,
+    "configs/sparse_correctness_cycle31.json": true
+  },
+  "parent_verify_command": ".venv-qwen3/bin/python scripts/run_sparse_correctness.py verify",
+  "parent_verify_result": {
+    "verified": true,
+    "complete_stages": {
+      "qualification": 48,
+      "construction": 2560
+    },
+    "generated_tokens_in_sealed_stages": 5400729
+  }
+}
