@@ -1,0 +1,34 @@
+{
+  "utc": "2026-10-07T04:24:06.543200+00:00",
+  "scope": "read-only planning preflight; no subject inference or input selection",
+  "available_fresh_training_questions": 3878,
+  "historical_input_files": 220,
+  "cycle31_status": {
+    "pid": 3533141,
+    "stage": "construction",
+    "state": "RUNNING",
+    "time": 1791329042.0272686
+  },
+  "cycle31_completed_construction_records": 1410,
+  "cycle31_reports": [
+    "literal_audit.completed.json",
+    "literal_audit.json",
+    "qualification.completed.json",
+    "qualification.json"
+  ],
+  "cycle31_process": "    PID     ELAPSED STAT COMMAND\n3533141    05:00:05 Ssl  .venv-qwen3/bin/python scripts/run_sparse_correctness.py run\n",
+  "gpu_status": "0, 0 %, 21828 MiB\n1, 90 %, 20110 MiB\n2, 98 %, 9596 MiB\n3, 97 %, 10788 MiB\n4, 70 %, 9596 MiB\n5, 82 %, 10584 MiB\n6, 96 %, 9206 MiB\n7, 0 %, 4 MiB\n",
+  "active_source_hashes": {
+    "lazymode/sparse_correctness.py": "41a77e0a3d2709d5c680dc4c27ddacbf743dc37a103d87540bdcdf66735ffb65",
+    "lazymode/boxed_field_contract.py": "dd4567b0225eb1176f0825f4672070a9679ee4138af13061dc9eaf1a1e6d2016",
+    "configs/sparse_correctness_cycle31.json": "3bbe56e0b9e766ab86b3ed9ac89424ff5137aaf14db7c4bb1003c361fd023967"
+  },
+  "proposed_role_counts": {
+    "qualification": 16,
+    "construction": 128,
+    "replication": 64
+  },
+  "maximum_calls": 3352,
+  "maximum_generated_tokens": 6000000,
+  "exact_one_sided_95_lower_if_8_of_8_correct": 0.6876560219336321
+}
