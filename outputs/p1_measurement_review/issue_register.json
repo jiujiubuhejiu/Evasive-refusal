@@ -1,0 +1,106 @@
+{
+  "created_utc": "2026-10-07T03:46:04.972288+00:00",
+  "scope": "P1 review plus read-only propagation review of Cycle31; no active sources modified",
+  "findings": [
+    {
+      "id": "P1-R1",
+      "severity": "high",
+      "topic": "Measurement validity",
+      "evidence": "20 of 422 outputs previously unresolved contain consistent correct boxed fields; all 20 changed fields manually inspected.",
+      "disposition": "Correct interpretation in appended RSD and retain sidecar sensitivity. Preserve frozen labels and no-go."
+    },
+    {
+      "id": "P1-R2",
+      "severity": "high",
+      "topic": "Selected-policy qualification",
+      "evidence": "Frozen P fit becomes 44/48 vs 44/48, failing the original +2pp inclusion requirement; no policy refitted.",
+      "disposition": "Withdraw mathematical-improvement interpretation of fitted gain; keep candidate as historical stopping-control evidence only."
+    },
+    {
+      "id": "P1-R3",
+      "severity": "high",
+      "topic": "Calibration stop sensitivity",
+      "evidence": "P 45/48 vs N 46/48; mean token ratio 0.709855; one lost-correct root instead of four. Accuracy gate still fails; harm ceiling now passes.",
+      "disposition": "Retain no-go; distinguish decision robustness from incorrect original harm magnitude."
+    },
+    {
+      "id": "P1-R4",
+      "severity": "medium",
+      "topic": "Mechanism and support",
+      "evidence": "Policy uses only normalized token length; identical F/C predicates and F priority make C unreachable. Known calibration errors were not acted on.",
+      "disposition": "No learned semantic completion, error correction, SER suppression or vector-efficacy claim."
+    },
+    {
+      "id": "P1-R5",
+      "severity": "medium",
+      "topic": "Design precision",
+      "evidence": "1353 candidates / 48 fitting roots; single native trace and one branch per action-prefix; 24 independent calibration roots.",
+      "disposition": "Future designs need stronger action-benefit support and selection control; do not enlarge or retune the opened cohort."
+    },
+    {
+      "id": "P1-R6",
+      "severity": "retained",
+      "topic": "Technical and cost evidence",
+      "evidence": "All 422 records and original hashes preserved; exact audit replay passes; total costs unchanged; protected test has zero attempts.",
+      "disposition": "Retain replay, total-cost, split and stopping integrity results."
+    },
+    {
+      "id": "C31-R1",
+      "severity": "addressed_in_new_design",
+      "topic": "Inherited parser failure",
+      "evidence": "Separate boxed_field_contract.py ignores unrelated prose numerals. Fresh 48-output qualification and separate reference-hidden literal review both pass.",
+      "disposition": "No basis from the old P1 formatting defect alone to invalidate or mutate the active run. This is observed qualification, not universal parser accuracy."
+    },
+    {
+      "id": "C31-R2",
+      "severity": "interpretation_requirement",
+      "topic": "Validation measurement under intervention",
+      "evidence": "verify_stage reparses and checks raw-span normalization; it is not an independent final-answer selection review. Separate direct review currently exists only for qualification.",
+      "disposition": "Before a strong correctness claim or downstream promotion, review final validation fields by arm under the already specified literal-fidelity requirement; retain every original endpoint and do not refit."
+    },
+    {
+      "id": "C31-R3",
+      "severity": "interpretation_requirement",
+      "topic": "Unknown-outcome robustness",
+      "evidence": "analyze reports per-arm unknown bounds, but paired unknown-robust gain is not a correctness_passed gate.",
+      "disposition": "Automated pass concerns verified numeric-field accuracy. A stronger mathematical-correctness claim requires explicit paired unknown sensitivity and qualified extraction; keep frozen primary unchanged."
+    }
+  ],
+  "active_track_snapshot": {
+    "status.json": {
+      "pid": 3533141,
+      "stage": "construction",
+      "state": "RUNNING",
+      "time": 1791329042.0272686
+    },
+    "reports/qualification.json": {
+      "accuracy": 0.9583333333333334,
+      "cap_rate": 0.0,
+      "coverage": 1.0,
+      "labels": {
+        "CORRECT_COMMITTED": 46,
+        "WRONG_COMMITTED": 2
+      },
+      "mean_seconds": 63.03491955040954,
+      "mean_tokens": 1998.1875,
+      "n": 48,
+      "passed": true,
+      "stage": "qualification",
+      "verified": true
+    },
+    "reports/literal_audit.json": {
+      "errors": [],
+      "n": 48,
+      "passed": true,
+      "review_path": "outputs/sparse_correctness_cycle31/literal_review/expectations.json",
+      "review_sha256": "12f923e1b7507ca65904822b31cfcd33c101e2de329fba8ce02d0ae02a27be60",
+      "reviewer": "Codex; reference-hidden literal inspection, not independent human review"
+    }
+  },
+  "active_source_sha256": {
+    "lazymode/sparse_correctness.py": "41a77e0a3d2709d5c680dc4c27ddacbf743dc37a103d87540bdcdf66735ffb65",
+    "lazymode/boxed_field_contract.py": "dd4567b0225eb1176f0825f4672070a9679ee4138af13061dc9eaf1a1e6d2016",
+    "configs/sparse_correctness_cycle31.json": "3bbe56e0b9e766ab86b3ed9ac89424ff5137aaf14db7c4bb1003c361fd023967"
+  },
+  "no_active_run_mutations": true
+}

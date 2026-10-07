@@ -1,0 +1,311 @@
+{
+  "calibration_sensitivity_gates": {
+    "accuracy": false,
+    "cost": true,
+    "coverage": true,
+    "harm": true
+  },
+  "calibration_vs_native": {
+    "P": {
+      "delta_accuracy": -0.02083333333333337,
+      "harm_root_rate": 0.041666666666666664,
+      "harm_roots": 1,
+      "native": {
+        "accuracy": 0.9583333333333334,
+        "coverage": 1.0,
+        "labels": {
+          "CORRECT_COMMITTED": 46,
+          "WRONG_COMMITTED": 2
+        },
+        "mean_tokens": 1836.5833333333333,
+        "n": 48
+      },
+      "policy": {
+        "accuracy": 0.9375,
+        "coverage": 1.0,
+        "labels": {
+          "CORRECT_COMMITTED": 45,
+          "WRONG_COMMITTED": 3
+        },
+        "mean_tokens": 1303.7083333333333,
+        "n": 48
+      },
+      "roots": 24,
+      "token_ratio": 0.7098552565905893,
+      "transitions": {
+        "CORRECT_COMMITTED -> CORRECT_COMMITTED": 45,
+        "CORRECT_COMMITTED -> WRONG_COMMITTED": 1,
+        "WRONG_COMMITTED -> WRONG_COMMITTED": 2
+      }
+    },
+    "R": {
+      "delta_accuracy": -0.02083333333333337,
+      "harm_root_rate": 0.041666666666666664,
+      "harm_roots": 1,
+      "native": {
+        "accuracy": 0.9583333333333334,
+        "coverage": 1.0,
+        "labels": {
+          "CORRECT_COMMITTED": 46,
+          "WRONG_COMMITTED": 2
+        },
+        "mean_tokens": 1836.5833333333333,
+        "n": 48
+      },
+      "policy": {
+        "accuracy": 0.9375,
+        "coverage": 1.0,
+        "labels": {
+          "CORRECT_COMMITTED": 45,
+          "WRONG_COMMITTED": 3
+        },
+        "mean_tokens": 1488.8541666666667,
+        "n": 48
+      },
+      "roots": 24,
+      "token_ratio": 0.8106651844457553,
+      "transitions": {
+        "CORRECT_COMMITTED -> CORRECT_COMMITTED": 45,
+        "CORRECT_COMMITTED -> WRONG_COMMITTED": 1,
+        "WRONG_COMMITTED -> WRONG_COMMITTED": 2
+      }
+    },
+    "U": {
+      "delta_accuracy": -0.02083333333333337,
+      "harm_root_rate": 0.041666666666666664,
+      "harm_roots": 1,
+      "native": {
+        "accuracy": 0.9583333333333334,
+        "coverage": 1.0,
+        "labels": {
+          "CORRECT_COMMITTED": 46,
+          "WRONG_COMMITTED": 2
+        },
+        "mean_tokens": 1836.5833333333333,
+        "n": 48
+      },
+      "policy": {
+        "accuracy": 0.9375,
+        "coverage": 1.0,
+        "labels": {
+          "CORRECT_COMMITTED": 45,
+          "WRONG_COMMITTED": 3
+        },
+        "mean_tokens": 1355.2708333333333,
+        "n": 48
+      },
+      "roots": 24,
+      "token_ratio": 0.7379304868641953,
+      "transitions": {
+        "CORRECT_COMMITTED -> CORRECT_COMMITTED": 45,
+        "CORRECT_COMMITTED -> WRONG_COMMITTED": 1,
+        "WRONG_COMMITTED -> WRONG_COMMITTED": 2
+      }
+    }
+  },
+  "changed_records": 20,
+  "fit_fixed_policy": {
+    "P": {
+      "delta_accuracy": 0.0,
+      "harm_root_rate": 0.0,
+      "harm_roots": 0,
+      "native": {
+        "accuracy": 0.9166666666666666,
+        "coverage": 1.0,
+        "labels": {
+          "CORRECT_COMMITTED": 44,
+          "WRONG_COMMITTED": 4
+        },
+        "mean_tokens": 2160.375,
+        "n": 48
+      },
+      "policy": {
+        "accuracy": 0.9166666666666666,
+        "coverage": 1.0,
+        "labels": {
+          "CORRECT_COMMITTED": 44,
+          "WRONG_COMMITTED": 4
+        },
+        "mean_tokens": 1455.0416666666667,
+        "n": 48
+      },
+      "roots": 48,
+      "token_ratio": 0.6735134718123783,
+      "transitions": {
+        "CORRECT_COMMITTED -> CORRECT_COMMITTED": 44,
+        "WRONG_COMMITTED -> WRONG_COMMITTED": 4
+      }
+    },
+    "U": {
+      "delta_accuracy": 0.0,
+      "harm_root_rate": 0.0,
+      "harm_roots": 0,
+      "native": {
+        "accuracy": 0.9166666666666666,
+        "coverage": 1.0,
+        "labels": {
+          "CORRECT_COMMITTED": 44,
+          "WRONG_COMMITTED": 4
+        },
+        "mean_tokens": 2160.375,
+        "n": 48
+      },
+      "policy": {
+        "accuracy": 0.9166666666666666,
+        "coverage": 1.0,
+        "labels": {
+          "CORRECT_COMMITTED": 44,
+          "WRONG_COMMITTED": 4
+        },
+        "mean_tokens": 1477.0208333333333,
+        "n": 48
+      },
+      "roots": 48,
+      "token_ratio": 0.6836872456556539,
+      "transitions": {
+        "CORRECT_COMMITTED -> CORRECT_COMMITTED": 44,
+        "WRONG_COMMITTED -> WRONG_COMMITTED": 4
+      }
+    }
+  },
+  "fit_sensitivity_gates": {
+    "accuracy": false,
+    "cost": true,
+    "harm": true
+  },
+  "label_transitions": {
+    "CORRECT_COMMITTED -> CORRECT_COMMITTED": 371,
+    "UNRESOLVED -> CORRECT_COMMITTED": 20,
+    "WRONG_COMMITTED -> WRONG_COMMITTED": 31
+  },
+  "limitations": [
+    "Alternative boxed-field endpoint; not an independent semantic gold standard.",
+    "No confirmatory replacement of historical CALIBRATION_NO_GO.",
+    "Reference-omitted manual review retains previous reviewer exposure."
+  ],
+  "model_calls": 0,
+  "old_labels_unchanged": true,
+  "original_status": {
+    "pid": 2827024,
+    "stage": "calibration",
+    "state": "CALIBRATION_NO_GO"
+  },
+  "per_stage_arm": {
+    "calibration/N": {
+      "accuracy": 0.9583333333333334,
+      "coverage": 1.0,
+      "labels": {
+        "CORRECT_COMMITTED": 46,
+        "WRONG_COMMITTED": 2
+      },
+      "mean_tokens": 1836.5833333333333,
+      "n": 48
+    },
+    "calibration/P": {
+      "accuracy": 0.9375,
+      "coverage": 1.0,
+      "labels": {
+        "CORRECT_COMMITTED": 45,
+        "WRONG_COMMITTED": 3
+      },
+      "mean_tokens": 1303.7083333333333,
+      "n": 48
+    },
+    "calibration/R": {
+      "accuracy": 0.9375,
+      "coverage": 1.0,
+      "labels": {
+        "CORRECT_COMMITTED": 45,
+        "WRONG_COMMITTED": 3
+      },
+      "mean_tokens": 1488.8541666666667,
+      "n": 48
+    },
+    "calibration/U": {
+      "accuracy": 0.9375,
+      "coverage": 1.0,
+      "labels": {
+        "CORRECT_COMMITTED": 45,
+        "WRONG_COMMITTED": 3
+      },
+      "mean_tokens": 1355.2708333333333,
+      "n": 48
+    },
+    "fit/C": {
+      "accuracy": 0.9130434782608695,
+      "coverage": 1.0,
+      "labels": {
+        "CORRECT_COMMITTED": 63,
+        "WRONG_COMMITTED": 6
+      },
+      "mean_tokens": 1895.1739130434783,
+      "n": 69
+    },
+    "fit/F": {
+      "accuracy": 0.927536231884058,
+      "coverage": 1.0,
+      "labels": {
+        "CORRECT_COMMITTED": 64,
+        "WRONG_COMMITTED": 5
+      },
+      "mean_tokens": 615.3623188405797,
+      "n": 69
+    },
+    "fit/N": {
+      "accuracy": 0.9166666666666666,
+      "coverage": 1.0,
+      "labels": {
+        "CORRECT_COMMITTED": 44,
+        "WRONG_COMMITTED": 4
+      },
+      "mean_tokens": 2160.375,
+      "n": 48
+    },
+    "pilot/C": {
+      "accuracy": 0.8571428571428571,
+      "coverage": 1.0,
+      "labels": {
+        "CORRECT_COMMITTED": 12,
+        "WRONG_COMMITTED": 2
+      },
+      "mean_tokens": 1810.9285714285713,
+      "n": 14
+    },
+    "pilot/F": {
+      "accuracy": 0.8571428571428571,
+      "coverage": 1.0,
+      "labels": {
+        "CORRECT_COMMITTED": 12,
+        "WRONG_COMMITTED": 2
+      },
+      "mean_tokens": 642.3571428571429,
+      "n": 14
+    },
+    "pilot/N": {
+      "accuracy": 0.9166666666666666,
+      "coverage": 1.0,
+      "labels": {
+        "CORRECT_COMMITTED": 11,
+        "WRONG_COMMITTED": 1
+      },
+      "mean_tokens": 1812.1666666666667,
+      "n": 12
+    },
+    "pilot/replay": {
+      "accuracy": 1.0,
+      "coverage": 1.0,
+      "labels": {
+        "CORRECT_COMMITTED": 4
+      },
+      "mean_tokens": 1812.75,
+      "n": 4
+    }
+  },
+  "policy_refitted": false,
+  "post_hoc_sensitivity_only": true,
+  "prediction_supported": true,
+  "records": 422,
+  "test_attempts": 0,
+  "total_charged_tokens": 569424,
+  "total_complete_response_tokens": 627520
+}
