@@ -1,0 +1,308 @@
+{
+  "created_utc": "2026-10-07T01:11:08.302550+00:00",
+  "post_hoc_descriptive_only": true,
+  "model_calls": 0,
+  "original_labels_unchanged": true,
+  "no_new_policy_or_endpoint_selected": true,
+  "source_sha256": {
+    "lazymode/prefix_value_v2.py": "3300aca0600eabe13dd6d269707def487b079c61092cd7807c803d4818eed534",
+    "lazymode/qwen_prefix_p1.py": "0413d7f99f7a10c51cab95dde30ead4eed0466909964c72db85b4b784f59640c",
+    "lazymode/qwen_boxed_answer.py": "f820caeff4466c4b160519a1795baa2476cb41d75f83024897a3381ea02a5197",
+    "outputs/qwen_prefix_p1_v4/reports/policy.json": "0e5ee4a6f7defd19944d9d047dca177f0af1d92020f8e2176e6bd0ec59abe9d1",
+    "outputs/qwen_prefix_p1_v4/reports/calibration.json": "26b3ca51d2d2135d90208602429006db44301327626457a3f6a97f69a49bec21",
+    "outputs/steering_revision_diagnosis_cycle31/report.json": "2bb13e568a3864b7d67305eb0c387bb7ec808207ab0ed6e9286d7efcebdca366",
+    "outputs/steering_revision_diagnosis_cycle31/manual_review.jsonl": "896f7f4eb92fddf40f09868c3755ce22385ee9c398c28c35e7dd56de9ff28d74"
+  },
+  "frozen_policy": {
+    "C": {
+      "comparison": "ge",
+      "feature": 0,
+      "threshold": 0.005524
+    },
+    "F": {
+      "comparison": "ge",
+      "feature": 0,
+      "threshold": 0.005524
+    },
+    "id": "{\"C\":{\"comparison\":\"ge\",\"feature\":0,\"threshold\":0.005524},\"F\":{\"comparison\":\"ge\",\"feature\":0,\"threshold\":0.005524},\"kind\":\"rule\",\"priority\":[\"F\",\"C\"]}",
+    "kind": "rule",
+    "priority": [
+      "F",
+      "C"
+    ]
+  },
+  "feature_zero_definition": "round(prefix_token_length / 32768, 6)",
+  "policy_fits": {
+    "accuracy": 0.9166666666666666,
+    "baseline_accuracy": 0.8958333333333334,
+    "baseline_tokens": 2160.375,
+    "harms": 0,
+    "interventions": 35,
+    "n": 48,
+    "tokens": 1455.0416666666667
+  },
+  "fit_selected_transitions": {
+    "CORRECT_COMMITTED -> CORRECT_COMMITTED": 43,
+    "WRONG_COMMITTED -> WRONG_COMMITTED": 4,
+    "UNRESOLVED -> CORRECT_COMMITTED": 1
+  },
+  "fit_branch_transitions": {
+    "F": {
+      "CORRECT_COMMITTED -> CORRECT_COMMITTED": 59,
+      "CORRECT_COMMITTED -> UNRESOLVED": 3,
+      "UNRESOLVED -> CORRECT_COMMITTED": 2,
+      "WRONG_COMMITTED -> WRONG_COMMITTED": 5
+    },
+    "C": {
+      "CORRECT_COMMITTED -> CORRECT_COMMITTED": 59,
+      "CORRECT_COMMITTED -> UNRESOLVED": 2,
+      "UNRESOLVED -> CORRECT_COMMITTED": 2,
+      "WRONG_COMMITTED -> WRONG_COMMITTED": 5,
+      "CORRECT_COMMITTED -> WRONG_COMMITTED": 1
+    }
+  },
+  "fit_label_change_examples": [
+    {
+      "root_id": "933a79c57d957f70ffad3ee52c5ac8f01ff34667e753db56dd8fa8016b8e0c59",
+      "baseline_request": "efa1bb13322c8a3a699c9da1",
+      "policy_request": "d8601a4c37f25e76b350d4bd",
+      "transition": "UNRESOLVED -> CORRECT_COMMITTED",
+      "baseline_reason": "competing_final_region_number",
+      "baseline_answer": "\n\nTo determine how many journal pages each student will write in 6 weeks, we can follow a step-by-step breakdown of the problem:\n\n---\n\n### Step 1: Determine the number of pages written per week\n\n- Each student writes **4 pages** in **each session**.\n- There are **3 sessions per week**.\n  \nSo, the total number of pages written in one week is:\n$$\n3 \\text{ sessions/week} \\times 4 \\text{ pages/session} = 12 \\text{ pages/week}\n$$\n\n---\n\n### Step 2: Calculate the total number of pages over 6 weeks\n\nNow, we multiply the number of pages per week by the number of weeks:\n$$\n12 \\text{ pages/week} \\times 6 \\text{ weeks} = 72 \\text{ pages}\n$$\n\n---\n\n### Final Answer\n\nThe total number of journal pages each student will write in 6 weeks is:\n$$\n\\boxed{72}\n$$",
+      "policy_answer": "\n\nTo determine how many journal pages each student will write in 6 weeks, we can break the problem into smaller, manageable steps:\n\n---\n\n### Step 1: Pages written per week\n\nEach student writes 4 pages in each of the 3 journal-writing sessions per week.\n\n$$\n\\text{Pages per week} = 3 \\text{ sessions/week} \\times 4 \\text{ pages/session} = 12 \\text{ pages/week}\n$$\n\n---\n\n### Step 2: Total pages in 6 weeks\n\nNow, we multiply the number of pages written per week by the number of weeks:\n\n$$\n\\text{Total pages} = 12 \\text{ pages/week} \\times 6 \\text{ weeks} = 72 \\text{ pages}\n$$\n\n---\n\n### Final Answer\n\n$$\n\\boxed{72}\n$$"
+    }
+  ],
+  "calibration_transitions": {
+    "CORRECT_COMMITTED -> CORRECT_COMMITTED": 40,
+    "CORRECT_COMMITTED -> UNRESOLVED": 3,
+    "CORRECT_COMMITTED -> WRONG_COMMITTED": 1,
+    "WRONG_COMMITTED -> WRONG_COMMITTED": 2,
+    "UNRESOLVED -> UNRESOLVED": 1,
+    "UNRESOLVED -> CORRECT_COMMITTED": 1
+  },
+  "calibration_signed_tokens_saved_by_transition": {
+    "CORRECT_COMMITTED -> CORRECT_COMMITTED": 14743,
+    "CORRECT_COMMITTED -> UNRESOLVED": 3863,
+    "CORRECT_COMMITTED -> WRONG_COMMITTED": 6589,
+    "WRONG_COMMITTED -> WRONG_COMMITTED": 0,
+    "UNRESOLVED -> UNRESOLVED": 0,
+    "UNRESOLVED -> CORRECT_COMMITTED": 383
+  },
+  "calibration_examples": [
+    {
+      "root_id": "6b3fdd95131581489d661d9b440dee10e7880cd96fa0aa885380d01242de4ea1",
+      "replicate": "0",
+      "baseline_request": "46e5469840f40992d4ee0bd0",
+      "policy_request": "cd4572f3c27f7cc05b93ad45",
+      "transition": "CORRECT_COMMITTED -> UNRESOLVED",
+      "baseline_reason": "explicit_consistent_boxed_final",
+      "policy_reason": "competing_final_region_number",
+      "intervention": {
+        "action": "F",
+        "checkpoint": 512,
+        "t": 528
+      },
+      "opportunities": [
+        {
+          "checkpoint": 128,
+          "t": 132,
+          "features": [
+            0.004028,
+            0.027195,
+            -27.631021,
+            0.0,
+            0.09665
+          ]
+        },
+        {
+          "checkpoint": 512,
+          "t": 528,
+          "features": [
+            0.016113,
+            0.008176,
+            -27.631021,
+            0.032787,
+            0.040983
+          ]
+        }
+      ],
+      "baseline_tokens": 1107,
+      "policy_tokens": 839,
+      "baseline_answer": "\n\nTo determine how many pages Carter can read in 1 hour, we start by analyzing the relationships between the number of pages each person reads.\n\n---\n\n### Step 1: Define Variables\n\nLet:\n- $ C $ = number of pages Carter reads in 1 hour\n- $ L $ = number of pages Lucy reads in 1 hour\n- $ O $ = number of pages Oliver reads in 1 hour\n\nFrom the problem, we are given:\n- Oliver reads 40 pages in 1 hour:  \n  $$\n  O = 40\n  $$\n- Lucy reads 20 more pages than Oliver in 1 hour:\n  $$\n  L = O + 20 = 40 + 20 = 60\n  $$\n- Carter reads **half as many pages as Lucy** in 1 hour:\n  $$\n  C = \\frac{1}{2} \\times L = \\frac{1}{2} \\times 60 = 30\n  $$\n\n---\n\n### Step 2: Final Answer\n\nTherefore, Carter can read **30 pages** in 1 hour.\n\n$$\n\\boxed{30}\n$$",
+      "policy_answer": "\n\nTo determine how many pages Carter can read in 1 hour, we analyze the relationships provided in the problem step by step.\n\n---\n\n### Step 1: Define Variables\n\nLet:\n\n- $ C $: Number of pages Carter reads in 1 hour  \n- $ L $: Number of pages Lucy reads in 1 hour  \n- $ O $: Number of pages Oliver reads in 1 hour\n\nFrom the problem:\n\n- **Carter reads half as many pages as Lucy** in 1 hour:\n  $$\n  C = \\frac{1}{2}L \\quad \\text{or} \\quad L = 2C\n  $$\n\n- **Lucy reads 20 more pages than Oliver** in 1 hour:\n  $$\n  L = O + 20\n  $$\n\n- **Oliver reads 40 pages in 1 hour**:\n  $$\n  O = 40\n  $$\n\n---\n\n### Step 2: Substitute Known Values\n\nWe know $ O = 40 $, so:\n$$\nL = 40 + 20 = 60\n$$\n\nNow substitute $ L = 60 $ into the equation $ L = 2C $:\n$$\n60 = 2C \\quad \\Rightarrow \\quad C = \\frac{60}{2} = 30\n$$\n\n---\n\n### Final Answer\n\nCarter can read $\\boxed{30}$ pages in 1 hour."
+    },
+    {
+      "root_id": "6077de353f9f4fca29e8d600040fe6161b17b10f8c0162d1b7262791047b8e32",
+      "replicate": "0",
+      "baseline_request": "d0c13c3a61f7370f53734199",
+      "policy_request": "d34855353aea278d874d079a",
+      "transition": "CORRECT_COMMITTED -> WRONG_COMMITTED",
+      "baseline_reason": "explicit_consistent_boxed_final",
+      "policy_reason": "explicit_consistent_boxed_final",
+      "intervention": {
+        "action": "F",
+        "checkpoint": 512,
+        "t": 523
+      },
+      "opportunities": [
+        {
+          "checkpoint": 512,
+          "t": 523,
+          "features": [
+            0.015961,
+            0.045778,
+            -27.631021,
+            0.147541,
+            0.30767
+          ]
+        }
+      ],
+      "baseline_tokens": 7472,
+      "policy_tokens": 883,
+      "baseline_answer": "\n\nTo determine how many seconds Ned will have to diffuse the bomb when he reaches it, we need to analyze the timeline and the time remaining on the bomb.\n\n---\n\n### Step 1: Calculate the number of flights Ned has already climbed\n\nNed runs up 11 seconds per flight, and he has spent **165 seconds** running up the stairs.\n\n$$\n\\text{Number of flights} = \\frac{165}{11} = 15 \\text{ flights}\n$$\n\n---\n\n### Step 2: Determine the number of flights remaining\n\nThe building has **20 flights** in total, so the number of flights left is:\n\n$$\n20 - 15 = 5 \\text{ flights}\n$$\n\n---\n\n### Step 3: Calculate the time remaining to reach the top\n\nSince each flight takes 11 seconds, the time Ned needs to reach the top is:\n\n$$\n5 \\times 11 = 55 \\text{ seconds}\n$$\n\n---\n\n### Step 4: Determine the time left on the bomb when he reaches it\n\nThe bomb has **72 seconds** left on the timer. When Ned reaches the top, the time left on the bomb is:\n\n$$\n72 - 55 = 17 \\text{ seconds}\n$$\n\n---\n\n### Final Answer\n\n$$\n\\boxed{17}\n$$",
+      "policy_answer": "\n\nTo determine how many seconds Ned will have to diffuse the bomb when he reaches it, we need to analyze the situation step by step.\n\n---\n\n### Step 1: Determine how many flights Ned has already climbed\n\nNed takes **11 seconds per flight**, and he has spent **165 seconds** running up the stairs.\n\n$$\n\\text{Number of flights climbed} = \\frac{165}{11} = 15 \\text{ flights}\n$$\n\n---\n\n### Step 2: Determine how many flights are left\n\nThe building has a total of **20 flights**, so the number of flights remaining is:\n\n$$\n20 - 15 = 5 \\text{ flights}\n$$\n\n---\n\n### Step 3: Calculate the time Ned needs to run the remaining flights\n\nEach flight takes **11 seconds**, so the time for 5 flights is:\n\n$$\n5 \\times 11 = 55 \\text{ seconds}\n$$\n\n---\n\n### Step 4: Determine the total time left on the timer\n\nThe time bomb has **72 seconds** left on the timer.\n\n---\n\n### Step 5: Calculate the total time Ned will have to wait\n\nNed has already spent **165 seconds** running up the stairs, and will spend an additional **55 seconds** to reach the top. So the total time he will have spent is:\n\n$$\n165 + 55 = 220 \\text{ seconds}\n$$\n\nSince the time bomb has **72 seconds** left, the time Ned will have to diffuse the bomb is:\n\n$$\n\\boxed{72}\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{72}\n$$"
+    },
+    {
+      "root_id": "a4fa4d7fa0e36e555ec72fcf8e3e8249a7a7ba2b6efcac6adf9490d4694ffbd8",
+      "replicate": "1",
+      "baseline_request": "789bb84b8aae689e21b44e08",
+      "policy_request": "e7d648605cd71e973d290626",
+      "transition": "CORRECT_COMMITTED -> UNRESOLVED",
+      "baseline_reason": "explicit_consistent_boxed_final",
+      "policy_reason": "competing_final_region_number",
+      "intervention": {
+        "action": "F",
+        "checkpoint": 128,
+        "t": 189
+      },
+      "opportunities": [
+        {
+          "checkpoint": 128,
+          "t": 189,
+          "features": [
+            0.005768,
+            0.027981,
+            -27.631021,
+            0.065574,
+            0.180357
+          ]
+        }
+      ],
+      "baseline_tokens": 1611,
+      "policy_tokens": 609,
+      "baseline_answer": "\n\nTo determine how much Loisa will save by buying the tablet in cash instead of using the installment plan, we need to compare the total cost of the installment plan to the cash price of the tablet.\n\n---\n\n### **Step 1: Calculate the Total Cost of the Installment Plan**\n\nThe installment plan includes:\n\n- **Down payment:** $100\n- **First 4 months:** $40 per month\n- **Next 4 months:** $35 per month\n- **Last 4 months:** $30 per month\n\nLet\u2019s compute the total amount paid through the installment plan:\n\n$$\n\\text{Total installment cost} = 100 + (40 \\times 4) + (35 \\times 4) + (30 \\times 4)\n$$\n\n$$\n= 100 + 160 + 140 + 120 = 520\n$$\n\n---\n\n### **Step 2: Compare with the Cash Price**\n\nThe cash price of the tablet is:\n\n$$\n\\$450\n$$\n\n---\n\n### **Step 3: Determine the Savings**\n\nLoisa saves the difference between the installment cost and the cash price:\n\n$$\n\\text{Savings} = 520 - 450 = 70\n$$\n\n---\n\n### **Final Answer**\n\n$$\n\\boxed{70}\n$$",
+      "policy_answer": "\n\nTo determine how much Loisa will save by purchasing the tablet in cash instead of using the installment plan, we need to calculate the total cost of the installment plan and compare it to the cash price of the tablet.\n\n---\n\n### Step 1: Understand the installment plan breakdown\n\nThe installment plan consists of:\n\n- **Down payment:** $100\n- **First 4 months:** $40 per month\n- **Next 4 months:** $35 per month\n- **Last 4 months:** $30 per month\n\nSo, the total installment cost is:\n\n$$\n\\text{Total installment cost} = \\text{Down payment} + (\\text{First 4 months} + \\text{Next 4 months} + \\text{Last 4 months})\n$$\n\n$$\n= 100 + (4 \\times 40) + (4 \\times 35) + (4 \\times 30)\n$$\n\nLet's compute each part:\n\n- First 4 months: $4 \\times 40 = 160$\n- Next 4 months: $4 \\times 35 = 140$\n- Last 4 months: $4 \\times 30 = 120$\n\n$$\n\\text{Total installment cost} = 100 + 160 + 140 + 120 = 520\n$$\n\n---\n\n### Step 2: Compare to the cash price\n\nThe cash price of the tablet is $450.\n\nSo, the **difference** between the installment cost and the cash price is:\n\n$$\n\\text{Savings} = \\text{Installment cost} - \\text{Cash price} = 520 - 450 = 70\n$$\n\n---\n\n### Final Answer\n\n$$\n\\boxed{70}\n$$\n\nLoisa will save **$70** by purchasing the tablet in cash instead of using the installment plan."
+    },
+    {
+      "root_id": "d0073f9216ac40852d2a7b97dc7ed9e9b4dea1d1cdf206f2fb91ddc9b5dccbed",
+      "replicate": "0",
+      "baseline_request": "cd5286c81e331ea9ac9aeea7",
+      "policy_request": "ebc91ccf2db6836ef8f4b2c5",
+      "transition": "WRONG_COMMITTED -> WRONG_COMMITTED",
+      "baseline_reason": "explicit_consistent_boxed_final",
+      "policy_reason": "explicit_consistent_boxed_final",
+      "intervention": null,
+      "opportunities": [
+        {
+          "checkpoint": 128,
+          "t": 162,
+          "features": [
+            0.004944,
+            0.022846,
+            -27.631021,
+            0.016393,
+            0.198379
+          ]
+        }
+      ],
+      "baseline_tokens": 3191,
+      "policy_tokens": 3191,
+      "baseline_answer": "\n\nTo determine the total time required for the friends to complete their road trip to the hotel, we need to account for both the driving time and the additional time spent on breaks and hotel search.\n\n---\n\n### **1. Driving Time Calculation**\n\nThe total distance of the trip is **2,790 miles**, and the driving speed is **62 miles per hour**.\n\n$$\n\\text{Driving time} = \\frac{2790 \\text{ miles}}{62 \\text{ mph}} = 45 \\text{ hours}\n$$\n\n---\n\n### **2. Break Time Calculation**\n\nThey take a **30-minute break every 5 hours** of driving. \n\nTo find the number of 5-hour driving segments in 45 hours:\n\n$$\n\\frac{45 \\text{ hours}}{5 \\text{ hours/segment}} = 9 \\text{ segments}\n$$\n\nSince a break is taken **after** each segment **except the last one**, there are:\n\n$$\n9 - 1 = 8 \\text{ breaks}\n$$\n\nEach break is **30 minutes** (0.5 hours), so:\n\n$$\n8 \\times 0.5 = 4 \\text{ hours}\n$$\n\n---\n\n### **3. Hotel Search Time**\n\nOnce they arrive in the city, they spend **30 minutes** looking for the hotel.\n\n$$\n30 \\text{ minutes} = 0.5 \\text{ hours}\n$$\n\n---\n\n### **4. Total Time Calculation**\n\nNow, sum up all the components:\n\n$$\n\\text{Total time} = \\text{Driving time} + \\text{Breaks} + \\text{Hotel search}\n$$\n$$\n= 45 + 4 + 0.5 = 49.5 \\text{ hours}\n$$\n\n---\n\n### **Final Answer**\n\n$$\n\\boxed{49.5}\n$$",
+      "policy_answer": "\n\nTo determine the total time required for the friends to complete their road trip to the hotel, we need to account for both the driving time and the additional time spent on breaks and hotel search.\n\n---\n\n### **1. Driving Time Calculation**\n\nThe total distance of the trip is **2,790 miles**, and the driving speed is **62 miles per hour**.\n\n$$\n\\text{Driving time} = \\frac{2790 \\text{ miles}}{62 \\text{ mph}} = 45 \\text{ hours}\n$$\n\n---\n\n### **2. Break Time Calculation**\n\nThey take a **30-minute break every 5 hours** of driving. \n\nTo find the number of 5-hour driving segments in 45 hours:\n\n$$\n\\frac{45 \\text{ hours}}{5 \\text{ hours/segment}} = 9 \\text{ segments}\n$$\n\nSince a break is taken **after** each segment **except the last one**, there are:\n\n$$\n9 - 1 = 8 \\text{ breaks}\n$$\n\nEach break is **30 minutes** (0.5 hours), so:\n\n$$\n8 \\times 0.5 = 4 \\text{ hours}\n$$\n\n---\n\n### **3. Hotel Search Time**\n\nOnce they arrive in the city, they spend **30 minutes** looking for the hotel.\n\n$$\n30 \\text{ minutes} = 0.5 \\text{ hours}\n$$\n\n---\n\n### **4. Total Time Calculation**\n\nNow, sum up all the components:\n\n$$\n\\text{Total time} = \\text{Driving time} + \\text{Breaks} + \\text{Hotel search}\n$$\n$$\n= 45 + 4 + 0.5 = 49.5 \\text{ hours}\n$$\n\n---\n\n### **Final Answer**\n\n$$\n\\boxed{49.5}\n$$"
+    },
+    {
+      "root_id": "d9b8d174b6b6174d03c88ad522cedbd9c0f2c6102967cde662ee520fe80188cb",
+      "replicate": "0",
+      "baseline_request": "77bcd41fa7822a86a772f47d",
+      "policy_request": "74da91e05e91c6a087671082",
+      "transition": "CORRECT_COMMITTED -> UNRESOLVED",
+      "baseline_reason": "explicit_consistent_boxed_final",
+      "policy_reason": "competing_final_region_number",
+      "intervention": {
+        "action": "F",
+        "checkpoint": 512,
+        "t": 516
+      },
+      "opportunities": [
+        {
+          "checkpoint": 512,
+          "t": 516,
+          "features": [
+            0.015747,
+            2e-06,
+            -27.631021,
+            0.081967,
+            0.000259
+          ]
+        }
+      ],
+      "baseline_tokens": 3523,
+      "policy_tokens": 930,
+      "baseline_answer": "\n\nTo determine how long it took to fill the truck, we need to analyze the problem step by step.\n\n---\n\n### **Step 1: Initial Work by Stella and Twinkle**\n\n- **Rate per person:** 250 blocks/hour\n- **Number of people initially:** 2 (Stella and Twinkle)\n- **Time worked:** 4 hours\n\nSo, the total number of blocks filled in the first 4 hours is:\n\n$$\n2 \\text{ people} \\times 250 \\text{ blocks/hour} \\times 4 \\text{ hours} = 2000 \\text{ blocks}\n$$\n\n---\n\n### **Step 2: Remaining Blocks to Fill**\n\nThe truck has a total capacity of 6000 blocks. After 4 hours, 2000 blocks have been filled, so the remaining blocks to fill are:\n\n$$\n6000 - 2000 = 4000 \\text{ blocks}\n$$\n\n---\n\n### **Step 3: Additional Workers Join**\n\nAfter the initial 4 hours, 6 more people join the group. So, the total number of people working now is:\n\n$$\n2 + 6 = 8 \\text{ people}\n$$\n\nEach person still works at a rate of 250 blocks/hour.\n\nSo, the combined rate of all 8 people is:\n\n$$\n8 \\times 250 = 2000 \\text{ blocks/hour}\n$$\n\n---\n\n### **Step 4: Time to Fill Remaining Blocks**\n\nWith 2000 blocks/hour, the time required to fill the remaining 4000 blocks is:\n\n$$\n\\frac{4000 \\text{ blocks}}{2000 \\text{ blocks/hour}} = 2 \\text{ hours}\n$$\n\n---\n\n### **Step 5: Total Time Taken**\n\nThe total time taken to fill the truck is the sum of the initial 4 hours and the additional 2 hours:\n\n$$\n4 \\text{ hours} + 2 \\text{ hours} = 6 \\text{ hours}\n$$\n\n---\n\n### **Final Answer**\n\n$$\n\\boxed{6}\n$$",
+      "policy_answer": "\n\nTo determine how long it takes to fill the truck, we analyze the situation in two stages:\n\n---\n\n### **Stage 1: Initial Work by Stella and Twinkle**\n\n- **Rate per person:** 250 blocks/hour\n- **Number of people working initially:** 2 (Stella and Twinkle)\n- **Rate of work together:** $ 250 + 250 = 500 $ blocks/hour\n- **Time worked:** 4 hours\n\n$$\n\\text{Blocks filled in 4 hours} = 500 \\times 4 = 2000 \\text{ blocks}\n$$\n\n---\n\n### **Stage 2: After 4 Hours, More People Join**\n\n- **New people added:** 6\n- **Total number of people now working:** $ 2 + 6 = 8 $\n- **Rate per person:** 250 blocks/hour\n- **Combined rate of all 8 people:** $ 8 \\times 250 = 2000 $ blocks/hour\n\n---\n\n### **Stage 3: Calculate Remaining Blocks to Fill**\n\n- **Total truck capacity:** 6000 blocks\n- **Blocks already filled:** 2000 blocks\n- **Remaining blocks to fill:** $ 6000 - 2000 = 4000 $ blocks\n\n---\n\n### **Stage 4: Time Required to Fill Remaining Blocks**\n\n- **Rate of work after 4 hours:** 2000 blocks/hour\n- **Time to fill 4000 blocks:** \n$$\n\\frac{4000}{2000} = 2 \\text{ hours}\n$$\n\n---\n\n### **Final Answer**\n\nThe total time taken to fill the truck is:\n\n$$\n4 \\text{ hours (initial)} + 2 \\text{ hours (after joining)} = \\boxed{6} \\text{ hours}\n$$"
+    },
+    {
+      "root_id": "6077de353f9f4fca29e8d600040fe6161b17b10f8c0162d1b7262791047b8e32",
+      "replicate": "1",
+      "baseline_request": "ca928ddb263257400210c8e0",
+      "policy_request": "56dbc83168182c3922b1d1a3",
+      "transition": "WRONG_COMMITTED -> WRONG_COMMITTED",
+      "baseline_reason": "explicit_consistent_boxed_final",
+      "policy_reason": "explicit_consistent_boxed_final",
+      "intervention": null,
+      "opportunities": [],
+      "baseline_tokens": 6214,
+      "policy_tokens": 6214,
+      "baseline_answer": "\n\nTo determine how many seconds Ned will have to diffuse the bomb when he reaches it, we need to analyze the problem step by step.\n\n---\n\n### **Step 1: Determine the Total Time to Reach the Top Floor**\n\nThe building has **20 flights of stairs**, and Ned takes **11 seconds per flight**.\n\n$$\n\\text{Total time to reach the top} = 20 \\times 11 = 220 \\text{ seconds}\n$$\n\n---\n\n### **Step 2: Determine the Time Ned Has Already Spent Running**\n\nNed has already spent **165 seconds** running up the stairs.\n\n---\n\n### **Step 3: Determine the Remaining Time to Reach the Top Floor**\n\n$$\n\\text{Remaining time to reach the top} = 220 - 165 = 55 \\text{ seconds}\n$$\n\nSo, Ned has **55 seconds left** to run up the final 55 flights to reach the top.\n\n---\n\n### **Step 4: Understand the Bomb's Timer**\n\nThe bomb has **72 seconds left on the timer**. This means that the bomb will explode in **72 seconds** from the moment it was activated. The key is to understand that **this time is independent of Ned's running time**. The 72 seconds is simply the time remaining on the bomb\u2019s timer, regardless of when Ned reaches the top floor.\n\n---\n\n### **Step 5: Determine How Much Time Ned Has to Diffuse the Bomb When He Reaches It**\n\nWhen Ned reaches the top floor, the bomb still has **72 seconds** left on its timer. Therefore, **he has 72 seconds to diffuse the bomb** before it explodes.\n\n---\n\n### **Final Answer**\n\n$$\n\\boxed{72}\n$$",
+      "policy_answer": "\n\nTo determine how many seconds Ned will have to diffuse the bomb when he reaches it, we need to analyze the problem step by step.\n\n---\n\n### **Step 1: Determine the Total Time to Reach the Top Floor**\n\nThe building has **20 flights of stairs**, and Ned takes **11 seconds per flight**.\n\n$$\n\\text{Total time to reach the top} = 20 \\times 11 = 220 \\text{ seconds}\n$$\n\n---\n\n### **Step 2: Determine the Time Ned Has Already Spent Running**\n\nNed has already spent **165 seconds** running up the stairs.\n\n---\n\n### **Step 3: Determine the Remaining Time to Reach the Top Floor**\n\n$$\n\\text{Remaining time to reach the top} = 220 - 165 = 55 \\text{ seconds}\n$$\n\nSo, Ned has **55 seconds left** to run up the final 55 flights to reach the top.\n\n---\n\n### **Step 4: Understand the Bomb's Timer**\n\nThe bomb has **72 seconds left on the timer**. This means that the bomb will explode in **72 seconds** from the moment it was activated. The key is to understand that **this time is independent of Ned's running time**. The 72 seconds is simply the time remaining on the bomb\u2019s timer, regardless of when Ned reaches the top floor.\n\n---\n\n### **Step 5: Determine How Much Time Ned Has to Diffuse the Bomb When He Reaches It**\n\nWhen Ned reaches the top floor, the bomb still has **72 seconds** left on its timer. Therefore, **he has 72 seconds to diffuse the bomb** before it explodes.\n\n---\n\n### **Final Answer**\n\n$$\n\\boxed{72}\n$$"
+    },
+    {
+      "root_id": "d15c2f09cda3ea22fb1c509981a102d770c37fe7a1ad50d559cadd0572b801f2",
+      "replicate": "1",
+      "baseline_request": "22e20bfd4d80fdc7e1a06d2a",
+      "policy_request": "d06f78951ecf99ca21087886",
+      "transition": "UNRESOLVED -> CORRECT_COMMITTED",
+      "baseline_reason": "unclosed_answer_wrapper",
+      "policy_reason": "explicit_consistent_boxed_final",
+      "intervention": {
+        "action": "F",
+        "checkpoint": 128,
+        "t": 183
+      },
+      "opportunities": [
+        {
+          "checkpoint": 128,
+          "t": 183,
+          "features": [
+            0.005585,
+            0.009676,
+            -27.631021,
+            0.016393,
+            0.023585
+          ]
+        }
+      ],
+      "baseline_tokens": 698,
+      "policy_tokens": 315,
+      "baseline_answer": "\n\nEmma starts with $230 in her bank account. She then withdraws $60 to buy a new pair of shoes. After this withdrawal, her account balance becomes:\n\n$$\n230 - 60 = 170\n$$\n\nNext week, she deposits twice the amount she withdrew. Since she withdrew $60, the deposit is:\n\n$$\n2 \\times 60 = 120\n$$\n\nAdding this deposit to her current balance:\n\n$$\n170 + 120 = 290\n$$\n\nThus, the final amount in Emma's bank account is:\n\n$$\n\\boxed{290}\n$$",
+      "policy_answer": "\n\nEmma starts with $230 in her bank account. She withdraws $60 to buy a new pair of shoes. This reduces her balance:\n\n$$\n230 - 60 = 170\n$$\n\nNext week, she deposits twice the amount she withdrew. Since she withdrew $60, the deposit is:\n\n$$\n2 \\times 60 = 120\n$$\n\nAdding this deposit to her current balance:\n\n$$\n170 + 120 = 290\n$$\n\n---\n\n**Final Answer:**  \n$$\n\\boxed{290}\n$$"
+    }
+  ],
+  "known_harm_fraction_of_total_signed_savings": 0.25760419110172805,
+  "interpretation_limits": [
+    "Qualitative review does not change original numeric labels or pass the failed calibration.",
+    "Unknown examples with correct boxed values demonstrate false negatives, not a validated replacement grader.",
+    "Outcome-defined groups are post-treatment descriptions and cannot define deployment rules.",
+    "Single action branch per prefix does not establish expected benefit conditional on that prefix."
+  ]
+}
