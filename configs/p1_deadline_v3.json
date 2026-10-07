@@ -1,0 +1,74 @@
+{
+  "model": {
+    "answer_tokens": 1024,
+    "attention": "sdpa",
+    "context_limit": 32768,
+    "dtype": "float32",
+    "hidden_size": 2048,
+    "layer": null,
+    "max_new_tokens": 32768,
+    "max_prompt_tokens": 4096,
+    "name": "Qwen/Qwen3-1.7B",
+    "snapshot": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+  },
+  "generation": {
+    "temperature": 0.6,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "thinking": {
+    "close_id": 151668,
+    "eos_ids": [
+      151645,
+      151643
+    ],
+    "open_id": 151667
+  },
+  "prompt_suffix": "\nPlease reason step by step, and put your final numeric answer within \\boxed{}.",
+  "dataset": {
+    "expected_count": 8792,
+    "name": "openai/gsm8k",
+    "path": "outputs/public_sources/gsm8k_740312add88f781978c0658806c59bc2815b9866/all_rows.json",
+    "revision": "740312add88f781978c0658806c59bc2815b9866",
+    "role_counts": {
+      "qualification": 8,
+      "comparison": 128
+    },
+    "sha256": "1a31a62145dee956c8a8aa26516b16956c246d0a51d8419c0b39a4e7b5f8dd42",
+    "snapshot": "/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--openai--gsm8k/snapshots/740312add88f781978c0658806c59bc2815b9866",
+    "source_hashes": "outputs/public_sources/gsm8k_740312add88f781978c0658806c59bc2815b9866/source_hashes.json",
+    "split_counts": {
+      "test": 1319,
+      "train": 7473
+    }
+  },
+  "window": [
+    64,
+    127
+  ],
+  "alpha": 0.3,
+  "top_k_neurons": 50,
+  "track": "P1-deadline-v3a-C36",
+  "root": "outputs/p1_deadline_v3a",
+  "namespace": "P1-deadline-v3-20261007",
+  "parent_config": "configs/sparse_correctness_cycle31.json",
+  "plan_commit": "c936c96",
+  "approval_commit": "4ce0e05",
+  "gpu": 7,
+  "threads": 2,
+  "controls": [
+    198,
+    151668,
+    271
+  ],
+  "checkpoint": 512,
+  "forced_full_limit": 1539,
+  "max_requests": 552,
+  "max_generated_tokens": 2000000,
+  "max_seconds": 86400,
+  "max_artifact_bytes": 4294967296,
+  "retries": 0,
+  "min_qualification_coverage": 0.95,
+  "deadline_utc": "2026-10-09T05:50:00+00:00",
+  "interpretation_reserve_seconds": 14400
+}
