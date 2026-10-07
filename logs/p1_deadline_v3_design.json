@@ -1,0 +1,41 @@
+{
+  "utc": "2026-10-07T05:55:46.761711+00:00",
+  "scope": "Deterministic deadline planning, no generation or outcome reanalysis",
+  "deadline_days": [
+    2,
+    3
+  ],
+  "n_qualification": 8,
+  "n_comparison": 128,
+  "arms": 4,
+  "max_requests": 552,
+  "comparison_calls": 512,
+  "fraction_calls_removed_vs_v2": 0.94067067927773,
+  "design_sensitivity": {
+    "assumptions": "iid paired question outcomes, one-sided exact McNemar alpha=.05, no unknowns; not measured rates",
+    "power_delta02_r10": 0.11309358183313512,
+    "power_delta05_r10": 0.4600498752514571,
+    "power_delta08_r10": 0.8863760874325395,
+    "power_delta08_r20": 0.5908143936524174,
+    "paired_normal_95_halfwidth_if_r10_delta0": 0.054782658786036345,
+    "cost_bounded_95_radius_tokens": 332.96618635311467,
+    "zero_harms_128_roots_one_sided_95_upper": 0.023132405251746757,
+    "cost_extra_bound_tokens": 1539,
+    "cost_extra_bound_reason": "CF hard total-output ceiling1539; C changes the prefix, so the v2 same-prefix N/F bound1027 does not apply"
+  },
+  "native_main_joint_decision_already_implemented": "lazymode/sparse_correctness.py:523-550",
+  "parent_process": "PID     ELAPSED STAT \n3533141    06:31:45 Ssl  .venv-qwen3/bin/python scripts/run_sparse_correctness.py run",
+  "parent_source_hashes_preserved": {
+    "lazymode/sparse_correctness.py": true,
+    "lazymode/boxed_field_contract.py": true,
+    "configs/sparse_correctness_cycle31.json": true
+  },
+  "max_generated_tokens": 2000000,
+  "max_subject_wall_hours": 24,
+  "checks": {
+    "past_rsd_unchanged": true,
+    "pdf_new_plan_and_corrected_cost_radius_present": true,
+    "frozen_plan_sha256": "ff4d976eddfe5441e9b7f56df76337a13c58d782bb545951a7a41865805bdb75",
+    "no_subject_calls": true
+  }
+}
