@@ -215,7 +215,68 @@ def verify():
     print('PASS: parent inventory unchanged')
 
 
+def report():
+    from fractions import Fraction
+    cases = read(OUT/'cases.json')
+    reviews = read(OUT/'semantic_review.json')
+    literal = read(OUT/'literal_review.json')
+    assert {r['root_id'] for r in cases} == {r['root_id'] for r in reviews}
+    unresolved_ids = {r['request_id'] for r in read(OUT/'unresolved_blind.json')}
+    assert {r['request_id'] for r in literal} == unresolved_ids and len(literal) == 14
+    case_map = {r['root_id']: r for r in cases}
+    recovered = []
+    for r in literal:
+        if r['category'] == 'recoverable_literal_field':
+            c = case_map[r['root_id']]
+            gold = Fraction(c['reference_solution'].split('####')[-1].strip().replace(',', ''))
+            assert Fraction(r['literal_value']) == gold
+            recovered.append(r['request_id'])
+    groups = records()
+    recovered_set = set(recovered)
+    mixed_before = mixed_after = 0
+    for rows in groups.values():
+        before = [r['label'] for r in rows]
+        after = [C if r['request']['request_id'] in recovered_set else r['label'] for r in rows]
+        mixed_before += C in before and W in before
+        mixed_after += C in after and W in after
+    review_counts = {category: dict(Counter(r['reference_quality'] for r in reviews if r['category'] == category))
+                    for category in ('all_wrong','mixed','unresolved_nonmixed')}
+    brief = {}
+    for name in ('original','clean'):
+        geo = read(OUT/f'geometry_{name}.json')
+        s = geo['summary']
+        brief[name] = {'n_questions': s['n_questions'], 'polarity_coordinates': s['sparse']['polarity_coordinates'],
+            'split_half': s['split_half'], 'leave_one_out': s['leave_one_out'], 'bootstrap': s['bootstrap'],
+            'median_shared_coordinates': float(np.median([round(100*r['jaccard']/(1+r['jaccard'])) for r in geo['split_half'] if r['jaccard'] is not None])),
+            'full_coordinates_retained_in_at_least_half_bootstraps': sum(v>=.5 for v in s['full_coordinate_bootstrap_retention'].values())}
+    sampling = read(OUT/'sampling.json')['expected_mixed_from_existing_eight']
+    reviewed = [r['root_id'] for r in reviews if r['category']=='mixed' and r['reference_quality']!='valid']
+    save('report.json', {'literal_review_counts': dict(Counter(r['category'] for r in literal)),
+        'recoverable_request_ids': recovered, 'literal_recovery_sensitivity': {
+            'original_coverage': 2546/2560, 'new_coverage': (2546+len(recovered))/2560,
+            'mixed_questions_before': mixed_before, 'mixed_questions_after': mixed_after,
+            'not_an_executed_parser_fix': True},
+        'semantic_review_counts': review_counts, 'mixed_roots_flagged_for_sensitivity': reviewed,
+        'geometry': brief, 'sampling_subsets': sampling,
+        'sampling_planning_arithmetic': {
+            'relative_mixed_per_call_four_vs_eight': (sampling['4']/1280)/(sampling['8']/2560),
+            'conditional_same_yield_512_questions_four_samples': sampling['4']/320*512,
+            'new_proposal_max_calls_512x4_plus_128x4': 512*4+128*4,
+            'iid_standard_error_ratio_36_vs_40': math.sqrt(40/36),
+            'scope': 'Arithmetic under unchanged yield/variance assumptions; not a prospective model-effect estimate or sample-size guarantee.'},
+        'predictions': {'recoverable_literal_field': bool(recovered),
+            'at_least_one_all_wrong_reference_issue': any(r['category']=='all_wrong' and r['reference_quality']!='valid' for r in reviews),
+            'median_original_half_jaccard_below_point5': brief['original']['split_half']['jaccard']['quantiles_05_50_95'][1]<.5},
+        'provenance': {str(p): hashfile(p) for p in [OUT/'parent_before.json', OUT/'literal_review.json', OUT/'semantic_review.json', OUT/'geometry_original.json', OUT/'geometry_clean.json', OUT/'sampling.json',Path(__file__)]},
+        'limitations': ['Same-Codex targeted semantic review, not independent human gold.',
+            '268 all-correct roots were not semantically audited; no population reference-error rate or corrected overall mathematical accuracy.',
+            'Clean geometry excludes seven flagged mixed roots and retains frozen labels/weights of other roots; recoverable shop output not added to geometry.',
+            'Repeated partitions/bootstrap overlap and are descriptive; no new independent replication or causal model calls.',
+            'Reference-clean is a conservative sensitivity subset, not proof that every retained reasoning step is valid.']})
+    print('Report written; 52 question reviews and all14 unresolved inventory verified')
+
+
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(); parser.add_argument('action', choices=['prepare','analyze','clean','selftest','verify'])
+    parser = argparse.ArgumentParser(); parser.add_argument('action', choices=['prepare','analyze','clean','selftest','verify','report'])
     action = parser.parse_args().action
-    {'prepare': prepare, 'analyze': analyze, 'clean': lambda: analyze(True), 'selftest': selftest, 'verify': verify}[action]()
+    {'prepare': prepare, 'analyze': analyze, 'clean': lambda: analyze(True), 'selftest': selftest, 'verify': verify, 'report': report}[action]()

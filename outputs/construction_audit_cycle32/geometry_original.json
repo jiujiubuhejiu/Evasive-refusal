@@ -1,0 +1,3687 @@
+{
+  "summary": {
+    "n_questions": 36,
+    "excluded": [],
+    "raw_norm": 17.895254135131836,
+    "sparse": {
+      "polarity_coordinates": 5872,
+      "selected_flat_indices": [
+        145833,
+        144485,
+        137722,
+        159605,
+        115288,
+        123857,
+        119463,
+        168501,
+        168748,
+        112617,
+        125612,
+        168499,
+        159465,
+        165929,
+        138213,
+        137256,
+        142577,
+        137243,
+        146080,
+        133049,
+        171342,
+        110757,
+        141516,
+        142390,
+        138314,
+        157552,
+        107267,
+        140396,
+        136658,
+        157421,
+        169473,
+        165284,
+        168888,
+        117683,
+        137870,
+        149968,
+        164972,
+        150707,
+        140339,
+        134022,
+        111864,
+        135708,
+        114725,
+        119080,
+        137058,
+        168167,
+        118721,
+        132232,
+        163103,
+        135582
+      ],
+      "raw_norm": 1.8725440502166748
+    },
+    "leave_one_out": {
+      "raw_cosine": {
+        "n": 36,
+        "missing": 0,
+        "min": 0.9053419828414917,
+        "quantiles_05_50_95": [
+          0.9442673921585083,
+          0.9843973517417908,
+          0.9950810521841049
+        ]
+      },
+      "sparse_cosine": {
+        "n": 36,
+        "missing": 0,
+        "min": 0.7777414321899414,
+        "quantiles_05_50_95": [
+          0.791625440120697,
+          0.8793308138847351,
+          0.9276756644248962
+        ]
+      },
+      "jaccard": {
+        "n": 36,
+        "missing": 0,
+        "min": 0.5384615384615384,
+        "quantiles_05_50_95": [
+          0.5564903846153846,
+          0.7543859649122807,
+          0.8181818181818182
+        ]
+      }
+    },
+    "split_half": {
+      "raw_cosine": {
+        "n": 200,
+        "missing": 0,
+        "min": -0.7098686695098877,
+        "quantiles_05_50_95": [
+          -0.5515547156333923,
+          -0.19455527514219284,
+          0.020321934390813017
+        ]
+      },
+      "sparse_cosine": {
+        "n": 200,
+        "missing": 0,
+        "min": -0.13433843851089478,
+        "quantiles_05_50_95": [
+          -0.0690882708877325,
+          0.0,
+          0.029976578801870313
+        ]
+      },
+      "jaccard": {
+        "n": 200,
+        "missing": 0,
+        "min": 0.0,
+        "quantiles_05_50_95": [
+          0.0,
+          0.02040816326530612,
+          0.041666666666666664
+        ]
+      }
+    },
+    "bootstrap": {
+      "raw_cosine": {
+        "n": 200,
+        "missing": 0,
+        "min": 0.25419849157333374,
+        "quantiles_05_50_95": [
+          0.398771645128727,
+          0.6537080109119415,
+          0.7804077327251434
+        ]
+      },
+      "sparse_cosine": {
+        "n": 200,
+        "missing": 0,
+        "min": 0.06986153870820999,
+        "quantiles_05_50_95": [
+          0.1403052181005478,
+          0.25560425221920013,
+          0.375070983171463
+        ]
+      },
+      "jaccard": {
+        "n": 200,
+        "missing": 0,
+        "min": 0.041666666666666664,
+        "quantiles_05_50_95": [
+          0.06382978723404255,
+          0.12359550561797752,
+          0.20481927710843373
+        ]
+      }
+    },
+    "full_coordinate_bootstrap_retention": {
+      "145833": 0.78,
+      "144485": 0.2,
+      "137722": 0.39,
+      "159605": 0.515,
+      "115288": 0.465,
+      "123857": 0.305,
+      "119463": 0.265,
+      "168501": 0.18,
+      "168748": 0.555,
+      "112617": 0.225,
+      "125612": 0.22,
+      "168499": 0.255,
+      "159465": 0.23,
+      "165929": 0.405,
+      "138213": 0.285,
+      "137256": 0.26,
+      "142577": 0.225,
+      "137243": 0.285,
+      "146080": 0.275,
+      "133049": 0.23,
+      "171342": 0.125,
+      "110757": 0.265,
+      "141516": 0.22,
+      "142390": 0.235,
+      "138314": 0.35,
+      "157552": 0.145,
+      "107267": 0.14,
+      "140396": 0.085,
+      "136658": 0.21,
+      "157421": 0.205,
+      "169473": 0.19,
+      "165284": 0.18,
+      "168888": 0.32,
+      "117683": 0.1,
+      "137870": 0.215,
+      "149968": 0.175,
+      "164972": 0.085,
+      "150707": 0.21,
+      "140339": 0.205,
+      "134022": 0.195,
+      "111864": 0.125,
+      "135708": 0.135,
+      "114725": 0.065,
+      "119080": 0.0,
+      "137058": 0.09,
+      "168167": 0.135,
+      "118721": 0.005,
+      "132232": 0.125,
+      "163103": 0.06,
+      "135582": 0.095
+    }
+  },
+  "contributions": [
+    {
+      "root_id": "057de2edf2a2b4ecd218e56a331e37bfe7c084881f110669b701190592d245cd",
+      "contrast_norm": 77.5905532836914,
+      "cosine_to_full_raw": 0.3210119903087616,
+      "projection_fraction": 0.03866247639970365
+    },
+    {
+      "root_id": "081a4816384da1d2ae080af52666d8a3a136270b9e1e52da276e7e3c1ec0e635",
+      "contrast_norm": 69.52901458740234,
+      "cosine_to_full_raw": 0.05775897949934006,
+      "projection_fraction": 0.0062336891788425716
+    },
+    {
+      "root_id": "0c54d40578526fb59068e2ca812521403ef8f487f9871163ce582223920aa505",
+      "contrast_norm": 274.89569091796875,
+      "cosine_to_full_raw": 0.33465173840522766,
+      "projection_fraction": 0.14279748761867914
+    },
+    {
+      "root_id": "142829b110efec91f17ca0258d0661f22f176d6d883f856fe96feb182251a442",
+      "contrast_norm": 104.45333099365234,
+      "cosine_to_full_raw": 0.043052952736616135,
+      "projection_fraction": 0.006980472253696343
+    },
+    {
+      "root_id": "193d4b0ff5ede06bf1fef446095e15cd26489006346d2cc6aba37d3b50c84910",
+      "contrast_norm": 124.14662170410156,
+      "cosine_to_full_raw": -0.13002900779247284,
+      "projection_fraction": -0.025057323135824094
+    },
+    {
+      "root_id": "1ca31d22b67ae0b579a855b3c5ce49f9f5f96ebf4088f0324db4a8991c90d238",
+      "contrast_norm": 187.40065002441406,
+      "cosine_to_full_raw": 0.0024067482445389032,
+      "projection_fraction": 0.0007001019772100895
+    },
+    {
+      "root_id": "1ea3e228745fb163a962384c9de230ed3cff11ecb2be82f3acf122ef150fc524",
+      "contrast_norm": 93.52489471435547,
+      "cosine_to_full_raw": 0.1406613439321518,
+      "projection_fraction": 0.020420273219721553
+    },
+    {
+      "root_id": "2b37b671b77f1e1f6dc1616a6e3781cfe8e9533d68f43b6b87621720eb98169d",
+      "contrast_norm": 70.46648406982422,
+      "cosine_to_full_raw": -0.013200292363762856,
+      "projection_fraction": -0.0014438620540905926
+    },
+    {
+      "root_id": "5eb45657dbc2a54b28a52fa71523fe0bb3a3b6904c167f57f0469be39aac4c84",
+      "contrast_norm": 202.9290313720703,
+      "cosine_to_full_raw": 0.3639666736125946,
+      "projection_fraction": 0.11464770108680748
+    },
+    {
+      "root_id": "838ad5b5a110b03c99f218f75718f407db43000b46f8a610203eb966c0061b5f",
+      "contrast_norm": 159.33734130859375,
+      "cosine_to_full_raw": 0.3005170524120331,
+      "projection_fraction": 0.07432694353092728
+    },
+    {
+      "root_id": "87e2ff6274dca2fbc26785ee3794f31052eb3c66da7d994f93896476b2b74eeb",
+      "contrast_norm": 110.46539306640625,
+      "cosine_to_full_raw": 0.06908980011940002,
+      "projection_fraction": 0.011846763756255515
+    },
+    {
+      "root_id": "88b504674418956d429af61a5e78bd9fb5725d300890baf68e3120378195636b",
+      "contrast_norm": 112.91001892089844,
+      "cosine_to_full_raw": 0.17805078625679016,
+      "projection_fraction": 0.031205844243920675
+    },
+    {
+      "root_id": "894f0a86ed050963521caedd34237981a8953fbe494f87e7c86b4c8b89c5c65e",
+      "contrast_norm": 129.7344207763672,
+      "cosine_to_full_raw": 0.14861960709095,
+      "projection_fraction": 0.02992890819372218
+    },
+    {
+      "root_id": "8a74412a3e9ec3a2683c0feddb2ed089e2979cb2afe9d1d1d05f05e440b480e5",
+      "contrast_norm": 210.05160522460938,
+      "cosine_to_full_raw": 0.09239396452903748,
+      "projection_fraction": 0.03012514629245446
+    },
+    {
+      "root_id": "8e933eaf0678142064852fc3f0c3f6dbb024b14ec1f95bd4db86ea7fef037729",
+      "contrast_norm": 81.24408721923828,
+      "cosine_to_full_raw": 0.21534143388271332,
+      "projection_fraction": 0.027156819052235603
+    },
+    {
+      "root_id": "8f39cbd2e759118acd85903f98cc28dadbd3479cf058a5ec76133d4cd019fa5b",
+      "contrast_norm": 92.58909606933594,
+      "cosine_to_full_raw": 0.00525452196598053,
+      "projection_fraction": 0.0007551836738626725
+    },
+    {
+      "root_id": "98ea4824f5ae1b38a97a7a6849df4cce832b392f3826a2103153d50ede2e8b20",
+      "contrast_norm": 163.1468963623047,
+      "cosine_to_full_raw": 0.2984834909439087,
+      "projection_fraction": 0.07558901606657245
+    },
+    {
+      "root_id": "98f27a77f85a85e32f0d1eade841e25ccd3d187c1ab419b09d9f26ae719f0798",
+      "contrast_norm": 143.8438262939453,
+      "cosine_to_full_raw": 0.28178367018699646,
+      "projection_fraction": 0.06291679915444999
+    },
+    {
+      "root_id": "99c45344d046b59f9aafbe5acb0e4c708931ce198e2b963e55a78b8faf7d5e62",
+      "contrast_norm": 113.87080383300781,
+      "cosine_to_full_raw": 0.20979836583137512,
+      "projection_fraction": 0.037082930840477084
+    },
+    {
+      "root_id": "a27f9bbe272fe6a6bed9e247f4f205eb7a31e6269b5cfa5e273b622a753e6a62",
+      "contrast_norm": 65.32789611816406,
+      "cosine_to_full_raw": 0.1331593245267868,
+      "projection_fraction": 0.013502985461973914
+    },
+    {
+      "root_id": "a8aa5231d92a3105f4693576dfc7dfdd0db73b526ca97cb21c0cba55953013b8",
+      "contrast_norm": 117.23096466064453,
+      "cosine_to_full_raw": 0.2675607204437256,
+      "projection_fraction": 0.04868826241358911
+    },
+    {
+      "root_id": "b264d046fe6c6a8507e795b4e5a1f83e8c7f00179d7ec7fb59075a6236871f2c",
+      "contrast_norm": 118.04458618164062,
+      "cosine_to_full_raw": 0.03837655857205391,
+      "projection_fraction": 0.00703188373433322
+    },
+    {
+      "root_id": "be9edcfc58c95fdf6a85341d3360555fac10b001277ee374451631a7fed37407",
+      "contrast_norm": 109.6238021850586,
+      "cosine_to_full_raw": -0.07033797353506088,
+      "projection_fraction": -0.01196890134512292
+    },
+    {
+      "root_id": "bf19dbc0f917520a13f02054575e29411ea35dff4f3604f92e00850ca9f28895",
+      "contrast_norm": 150.85101318359375,
+      "cosine_to_full_raw": 0.06874287873506546,
+      "projection_fraction": 0.01609665154532374
+    },
+    {
+      "root_id": "c2f1fcc7146cf1cbcd99c7b2baa31bece405bac8778ea16f2f0cb1b0b04d37fe",
+      "contrast_norm": 140.41302490234375,
+      "cosine_to_full_raw": 0.20007938146591187,
+      "projection_fraction": 0.043608315499762976
+    },
+    {
+      "root_id": "c44b4d4d24f5d1630a8d03fa6fb814b6cb78a3cfacd097504355b9ffdeb741fe",
+      "contrast_norm": 100.42041778564453,
+      "cosine_to_full_raw": 0.16532357037067413,
+      "projection_fraction": 0.025770115351461367
+    },
+    {
+      "root_id": "c80d354b0a761df4f6666660a1daa51cf03ae62d719e1280600adfc951e8ecb6",
+      "contrast_norm": 159.44395446777344,
+      "cosine_to_full_raw": 0.024437308311462402,
+      "projection_fraction": 0.0060481281924790985
+    },
+    {
+      "root_id": "d07f6e690fc8e7796b918127e053bebecf39528189b6473517740386980cd25d",
+      "contrast_norm": 165.6064453125,
+      "cosine_to_full_raw": 0.22971004247665405,
+      "projection_fraction": 0.059049574731421715
+    },
+    {
+      "root_id": "e49e5077d0607ad951dbcee430cc6a0d9a2f6a5698a06fa2d021b11ce03ed268",
+      "contrast_norm": 72.45848083496094,
+      "cosine_to_full_raw": 0.23901332914829254,
+      "projection_fraction": 0.02688257860562392
+    },
+    {
+      "root_id": "ee9ef4beab8bfafc1f2bfd7d7c2db5af87daa98073b27f8a137028b7a7cd44d4",
+      "contrast_norm": 108.29243469238281,
+      "cosine_to_full_raw": 0.3379073143005371,
+      "projection_fraction": 0.056800908953548224
+    },
+    {
+      "root_id": "f0ace478f72209d71a60e16df9ff848ccd1edf714c34be32cf960f6d569f0cae",
+      "contrast_norm": 59.184696197509766,
+      "cosine_to_full_raw": 0.07604911923408508,
+      "projection_fraction": 0.0069865559709398305
+    },
+    {
+      "root_id": "f22125e6363c5bc2d82ab05e38749e6d47f7de0cf760326d0a963ad5d6a99b13",
+      "contrast_norm": 96.30665588378906,
+      "cosine_to_full_raw": 0.15471723675727844,
+      "projection_fraction": 0.023128878080215225
+    },
+    {
+      "root_id": "f9a482d3c5f014dc1f12fde89b900364e04558cea70f66c622e3111bc27f9b26",
+      "contrast_norm": 39.464866638183594,
+      "cosine_to_full_raw": 0.2214410901069641,
+      "projection_fraction": 0.013565269279235752
+    },
+    {
+      "root_id": "fb898d26177f1a5527831ff587c0bb4488304d0046d31474a2647b76eacc8cfd",
+      "contrast_norm": 137.55076599121094,
+      "cosine_to_full_raw": 0.14045149087905884,
+      "projection_fraction": 0.029988097541079683
+    },
+    {
+      "root_id": "fb9f887c8cf88a5ca7089b72f07686d77230bf72a07eb1ce18d3f83b2daee8f7",
+      "contrast_norm": 264.17706298828125,
+      "cosine_to_full_raw": -0.11905588954687119,
+      "projection_fraction": -0.04882087196391208
+    },
+    {
+      "root_id": "fd32a34514ee236631fff542375503e6ccf8ccbe5fa032896591142769711814",
+      "contrast_norm": 102.93815612792969,
+      "cosine_to_full_raw": -0.007715169806033373,
+      "projection_fraction": -0.001232768216686377
+    }
+  ],
+  "leave_one_out": [
+    {
+      "removed": "057de2edf2a2b4ecd218e56a331e37bfe7c084881f110669b701190592d245cd",
+      "raw_cosine": 0.9930342435836792,
+      "sparse_cosine": 0.9376632571220398,
+      "jaccard": 0.8181818181818182,
+      "polarity_coordinates": 5991
+    },
+    {
+      "removed": "081a4816384da1d2ae080af52666d8a3a136270b9e1e52da276e7e3c1ec0e635",
+      "raw_cosine": 0.9941738843917847,
+      "sparse_cosine": 0.9303557276725769,
+      "jaccard": 0.8181818181818182,
+      "polarity_coordinates": 5919
+    },
+    {
+      "removed": "0c54d40578526fb59068e2ca812521403ef8f487f9871163ce582223920aa505",
+      "raw_cosine": 0.9053419828414917,
+      "sparse_cosine": 0.7961593270301819,
+      "jaccard": 0.5625,
+      "polarity_coordinates": 5948
+    },
+    {
+      "removed": "142829b110efec91f17ca0258d0661f22f176d6d883f856fe96feb182251a442",
+      "raw_cosine": 0.9869549870491028,
+      "sparse_cosine": 0.8938846588134766,
+      "jaccard": 0.8181818181818182,
+      "polarity_coordinates": 5979
+    },
+    {
+      "removed": "193d4b0ff5ede06bf1fef446095e15cd26489006346d2cc6aba37d3b50c84910",
+      "raw_cosine": 0.9830679297447205,
+      "sparse_cosine": 0.9064715504646301,
+      "jaccard": 0.7543859649122807,
+      "polarity_coordinates": 5975
+    },
+    {
+      "removed": "1ca31d22b67ae0b579a855b3c5ce49f9f5f96ebf4088f0324db4a8991c90d238",
+      "raw_cosine": 0.9601477384567261,
+      "sparse_cosine": 0.8394989371299744,
+      "jaccard": 0.6949152542372882,
+      "polarity_coordinates": 5861
+    },
+    {
+      "removed": "1ea3e228745fb163a962384c9de230ed3cff11ecb2be82f3acf122ef150fc524",
+      "raw_cosine": 0.989406406879425,
+      "sparse_cosine": 0.8161318302154541,
+      "jaccard": 0.639344262295082,
+      "polarity_coordinates": 5837
+    },
+    {
+      "removed": "2b37b671b77f1e1f6dc1616a6e3781cfe8e9533d68f43b6b87621720eb98169d",
+      "raw_cosine": 0.9940891861915588,
+      "sparse_cosine": 0.9127281904220581,
+      "jaccard": 0.8181818181818182,
+      "polarity_coordinates": 5965
+    },
+    {
+      "removed": "5eb45657dbc2a54b28a52fa71523fe0bb3a3b6904c167f57f0469be39aac4c84",
+      "raw_cosine": 0.9492374062538147,
+      "sparse_cosine": 0.8529165983200073,
+      "jaccard": 0.639344262295082,
+      "polarity_coordinates": 5769
+    },
+    {
+      "removed": "838ad5b5a110b03c99f218f75718f407db43000b46f8a610203eb966c0061b5f",
+      "raw_cosine": 0.969029426574707,
+      "sparse_cosine": 0.7777414321899414,
+      "jaccard": 0.5384615384615384,
+      "polarity_coordinates": 5771
+    },
+    {
+      "removed": "87e2ff6274dca2fbc26785ee3794f31052eb3c66da7d994f93896476b2b74eeb",
+      "raw_cosine": 0.9853450655937195,
+      "sparse_cosine": 0.9113449454307556,
+      "jaccard": 0.7857142857142857,
+      "polarity_coordinates": 5845
+    },
+    {
+      "removed": "88b504674418956d429af61a5e78bd9fb5725d300890baf68e3120378195636b",
+      "raw_cosine": 0.9845216274261475,
+      "sparse_cosine": 0.9161136150360107,
+      "jaccard": 0.7857142857142857,
+      "polarity_coordinates": 5862
+    },
+    {
+      "removed": "894f0a86ed050963521caedd34237981a8953fbe494f87e7c86b4c8b89c5c65e",
+      "raw_cosine": 0.9795722961425781,
+      "sparse_cosine": 0.8399569988250732,
+      "jaccard": 0.6666666666666666,
+      "polarity_coordinates": 5904
+    },
+    {
+      "removed": "8a74412a3e9ec3a2683c0feddb2ed089e2979cb2afe9d1d1d05f05e440b480e5",
+      "raw_cosine": 0.9482825398445129,
+      "sparse_cosine": 0.8817262649536133,
+      "jaccard": 0.7543859649122807,
+      "polarity_coordinates": 5767
+    },
+    {
+      "removed": "8e933eaf0678142064852fc3f0c3f6dbb024b14ec1f95bd4db86ea7fef037729",
+      "raw_cosine": 0.9920827746391296,
+      "sparse_cosine": 0.869373619556427,
+      "jaccard": 0.6949152542372882,
+      "polarity_coordinates": 5953
+    },
+    {
+      "removed": "8f39cbd2e759118acd85903f98cc28dadbd3479cf058a5ec76133d4cd019fa5b",
+      "raw_cosine": 0.9898146986961365,
+      "sparse_cosine": 0.868022620677948,
+      "jaccard": 0.6949152542372882,
+      "polarity_coordinates": 5961
+    },
+    {
+      "removed": "98ea4824f5ae1b38a97a7a6849df4cce832b392f3826a2103153d50ede2e8b20",
+      "raw_cosine": 0.9674769639968872,
+      "sparse_cosine": 0.839239776134491,
+      "jaccard": 0.639344262295082,
+      "polarity_coordinates": 5812
+    },
+    {
+      "removed": "98f27a77f85a85e32f0d1eade841e25ccd3d187c1ab419b09d9f26ae719f0798",
+      "raw_cosine": 0.9748490452766418,
+      "sparse_cosine": 0.8926118016242981,
+      "jaccard": 0.7543859649122807,
+      "polarity_coordinates": 5912
+    },
+    {
+      "removed": "99c45344d046b59f9aafbe5acb0e4c708931ce198e2b963e55a78b8faf7d5e62",
+      "raw_cosine": 0.9842730760574341,
+      "sparse_cosine": 0.8603447079658508,
+      "jaccard": 0.6949152542372882,
+      "polarity_coordinates": 5824
+    },
+    {
+      "removed": "a27f9bbe272fe6a6bed9e247f4f205eb7a31e6269b5cfa5e273b622a753e6a62",
+      "raw_cosine": 0.9948506951332092,
+      "sparse_cosine": 0.8997471928596497,
+      "jaccard": 0.7543859649122807,
+      "polarity_coordinates": 6001
+    },
+    {
+      "removed": "a8aa5231d92a3105f4693576dfc7dfdd0db73b526ca97cb21c0cba55953013b8",
+      "raw_cosine": 0.9834355711936951,
+      "sparse_cosine": 0.8481864333152771,
+      "jaccard": 0.7241379310344828,
+      "polarity_coordinates": 6016
+    },
+    {
+      "removed": "b264d046fe6c6a8507e795b4e5a1f83e8c7f00179d7ec7fb59075a6236871f2c",
+      "raw_cosine": 0.9834209084510803,
+      "sparse_cosine": 0.8672966957092285,
+      "jaccard": 0.6949152542372882,
+      "polarity_coordinates": 5971
+    },
+    {
+      "removed": "be9edcfc58c95fdf6a85341d3360555fac10b001277ee374451631a7fed37407",
+      "raw_cosine": 0.986223042011261,
+      "sparse_cosine": 0.8908868432044983,
+      "jaccard": 0.7543859649122807,
+      "polarity_coordinates": 5901
+    },
+    {
+      "removed": "bf19dbc0f917520a13f02054575e29411ea35dff4f3604f92e00850ca9f28895",
+      "raw_cosine": 0.9729529023170471,
+      "sparse_cosine": 0.8769353628158569,
+      "jaccard": 0.7543859649122807,
+      "polarity_coordinates": 5882
+    },
+    {
+      "removed": "c2f1fcc7146cf1cbcd99c7b2baa31bece405bac8778ea16f2f0cb1b0b04d37fe",
+      "raw_cosine": 0.9759670495986938,
+      "sparse_cosine": 0.9052850008010864,
+      "jaccard": 0.7543859649122807,
+      "polarity_coordinates": 5912
+    },
+    {
+      "removed": "c44b4d4d24f5d1630a8d03fa6fb814b6cb78a3cfacd097504355b9ffdeb741fe",
+      "raw_cosine": 0.9877775311470032,
+      "sparse_cosine": 0.9097113013267517,
+      "jaccard": 0.7857142857142857,
+      "polarity_coordinates": 5974
+    },
+    {
+      "removed": "c80d354b0a761df4f6666660a1daa51cf03ae62d719e1280600adfc951e8ecb6",
+      "raw_cosine": 0.9703871011734009,
+      "sparse_cosine": 0.8615918755531311,
+      "jaccard": 0.6949152542372882,
+      "polarity_coordinates": 5951
+    },
+    {
+      "removed": "d07f6e690fc8e7796b918127e053bebecf39528189b6473517740386980cd25d",
+      "raw_cosine": 0.9664223790168762,
+      "sparse_cosine": 0.8246365785598755,
+      "jaccard": 0.5625,
+      "polarity_coordinates": 5767
+    },
+    {
+      "removed": "e49e5077d0607ad951dbcee430cc6a0d9a2f6a5698a06fa2d021b11ce03ed268",
+      "raw_cosine": 0.9937612414360046,
+      "sparse_cosine": 0.9267823100090027,
+      "jaccard": 0.8181818181818182,
+      "polarity_coordinates": 5957
+    },
+    {
+      "removed": "ee9ef4beab8bfafc1f2bfd7d7c2db5af87daa98073b27f8a137028b7a7cd44d4",
+      "raw_cosine": 0.9862223267555237,
+      "sparse_cosine": 0.8640462756156921,
+      "jaccard": 0.6949152542372882,
+      "polarity_coordinates": 6029
+    },
+    {
+      "removed": "f0ace478f72209d71a60e16df9ff848ccd1edf714c34be32cf960f6d569f0cae",
+      "raw_cosine": 0.995772123336792,
+      "sparse_cosine": 0.8504037261009216,
+      "jaccard": 0.6949152542372882,
+      "polarity_coordinates": 5964
+    },
+    {
+      "removed": "f22125e6363c5bc2d82ab05e38749e6d47f7de0cf760326d0a963ad5d6a99b13",
+      "raw_cosine": 0.9887632727622986,
+      "sparse_cosine": 0.8895343542098999,
+      "jaccard": 0.7543859649122807,
+      "polarity_coordinates": 5974
+    },
+    {
+      "removed": "f9a482d3c5f014dc1f12fde89b900364e04558cea70f66c622e3111bc27f9b26",
+      "raw_cosine": 0.9981712698936462,
+      "sparse_cosine": 0.9163437485694885,
+      "jaccard": 0.7857142857142857,
+      "polarity_coordinates": 5913
+    },
+    {
+      "removed": "fb898d26177f1a5527831ff587c0bb4488304d0046d31474a2647b76eacc8cfd",
+      "raw_cosine": 0.9770668745040894,
+      "sparse_cosine": 0.9034862518310547,
+      "jaccard": 0.7543859649122807,
+      "polarity_coordinates": 5888
+    },
+    {
+      "removed": "fb9f887c8cf88a5ca7089b72f07686d77230bf72a07eb1ce18d3f83b2daee8f7",
+      "raw_cosine": 0.9322219491004944,
+      "sparse_cosine": 0.7780237793922424,
+      "jaccard": 0.5384615384615384,
+      "polarity_coordinates": 5991
+    },
+    {
+      "removed": "fd32a34514ee236631fff542375503e6ccf8ccbe5fa032896591142769711814",
+      "raw_cosine": 0.9875048398971558,
+      "sparse_cosine": 0.9019904136657715,
+      "jaccard": 0.7543859649122807,
+      "polarity_coordinates": 5973
+    }
+  ],
+  "split_half": [
+    {
+      "replicate": 0,
+      "raw_cosine": -0.23756466805934906,
+      "sparse_cosine": -0.01093378383666277,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8272,
+      "right_polarity": 8426
+    },
+    {
+      "replicate": 1,
+      "raw_cosine": -0.09829486161470413,
+      "sparse_cosine": -0.13433843851089478,
+      "jaccard": 0.041666666666666664,
+      "left_polarity": 8737,
+      "right_polarity": 7187
+    },
+    {
+      "replicate": 2,
+      "raw_cosine": -0.13553903996944427,
+      "sparse_cosine": 0.008969907648861408,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8147,
+      "right_polarity": 8400
+    },
+    {
+      "replicate": 3,
+      "raw_cosine": -0.16227462887763977,
+      "sparse_cosine": -0.046274930238723755,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 8711,
+      "right_polarity": 8248
+    },
+    {
+      "replicate": 4,
+      "raw_cosine": -0.521604597568512,
+      "sparse_cosine": -0.11577685922384262,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8117,
+      "right_polarity": 8319
+    },
+    {
+      "replicate": 5,
+      "raw_cosine": -0.10061196982860565,
+      "sparse_cosine": 0.020504707470536232,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 9034,
+      "right_polarity": 7470
+    },
+    {
+      "replicate": 6,
+      "raw_cosine": -0.1561133861541748,
+      "sparse_cosine": 0.00444489810615778,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8319,
+      "right_polarity": 7937
+    },
+    {
+      "replicate": 7,
+      "raw_cosine": -0.35450083017349243,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 7422,
+      "right_polarity": 8743
+    },
+    {
+      "replicate": 8,
+      "raw_cosine": -0.6758690476417542,
+      "sparse_cosine": -0.08452972024679184,
+      "jaccard": 0.05263157894736842,
+      "left_polarity": 9502,
+      "right_polarity": 8969
+    },
+    {
+      "replicate": 9,
+      "raw_cosine": -0.10205767303705215,
+      "sparse_cosine": -0.020655175670981407,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8459,
+      "right_polarity": 7876
+    },
+    {
+      "replicate": 10,
+      "raw_cosine": 0.046742089092731476,
+      "sparse_cosine": -0.012758856639266014,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8362,
+      "right_polarity": 7434
+    },
+    {
+      "replicate": 11,
+      "raw_cosine": -0.19005398452281952,
+      "sparse_cosine": 0.0106498459354043,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8700,
+      "right_polarity": 7627
+    },
+    {
+      "replicate": 12,
+      "raw_cosine": -0.09026297926902771,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 8055,
+      "right_polarity": 7964
+    },
+    {
+      "replicate": 13,
+      "raw_cosine": -0.05665005370974541,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 7951,
+      "right_polarity": 8191
+    },
+    {
+      "replicate": 14,
+      "raw_cosine": -0.30834659934043884,
+      "sparse_cosine": -0.007647479884326458,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 7540,
+      "right_polarity": 8592
+    },
+    {
+      "replicate": 15,
+      "raw_cosine": -0.3942682445049286,
+      "sparse_cosine": -0.0378580167889595,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8425,
+      "right_polarity": 7902
+    },
+    {
+      "replicate": 16,
+      "raw_cosine": -0.23822303116321564,
+      "sparse_cosine": 0.014269019477069378,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 7978,
+      "right_polarity": 8531
+    },
+    {
+      "replicate": 17,
+      "raw_cosine": -0.056487105786800385,
+      "sparse_cosine": 0.011464700102806091,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8067,
+      "right_polarity": 7765
+    },
+    {
+      "replicate": 18,
+      "raw_cosine": -0.12945200502872467,
+      "sparse_cosine": -0.01753847487270832,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 7899,
+      "right_polarity": 8390
+    },
+    {
+      "replicate": 19,
+      "raw_cosine": -0.5552507042884827,
+      "sparse_cosine": -0.07498602569103241,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8551,
+      "right_polarity": 8620
+    },
+    {
+      "replicate": 20,
+      "raw_cosine": -0.4452342092990875,
+      "sparse_cosine": -0.015738341957330704,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 8344,
+      "right_polarity": 8167
+    },
+    {
+      "replicate": 21,
+      "raw_cosine": -0.15846477448940277,
+      "sparse_cosine": -0.05812133103609085,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 7917,
+      "right_polarity": 8338
+    },
+    {
+      "replicate": 22,
+      "raw_cosine": 0.016109410673379898,
+      "sparse_cosine": -0.011684638448059559,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 7960,
+      "right_polarity": 7645
+    },
+    {
+      "replicate": 23,
+      "raw_cosine": -0.44645917415618896,
+      "sparse_cosine": -0.037383757531642914,
+      "jaccard": 0.041666666666666664,
+      "left_polarity": 8370,
+      "right_polarity": 7727
+    },
+    {
+      "replicate": 24,
+      "raw_cosine": -0.06457596272230148,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 8233,
+      "right_polarity": 7980
+    },
+    {
+      "replicate": 25,
+      "raw_cosine": -0.16254140436649323,
+      "sparse_cosine": 0.00030371948378160596,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8673,
+      "right_polarity": 7459
+    },
+    {
+      "replicate": 26,
+      "raw_cosine": -0.6207002401351929,
+      "sparse_cosine": -0.0022613515611737967,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8719,
+      "right_polarity": 8281
+    },
+    {
+      "replicate": 27,
+      "raw_cosine": -0.3156619668006897,
+      "sparse_cosine": -0.033042896538972855,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 8610,
+      "right_polarity": 8044
+    },
+    {
+      "replicate": 28,
+      "raw_cosine": -0.14606431126594543,
+      "sparse_cosine": 0.022887203842401505,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8711,
+      "right_polarity": 7526
+    },
+    {
+      "replicate": 29,
+      "raw_cosine": -0.17536228895187378,
+      "sparse_cosine": -0.01970525085926056,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 7932,
+      "right_polarity": 8615
+    },
+    {
+      "replicate": 30,
+      "raw_cosine": -0.20879009366035461,
+      "sparse_cosine": 0.018415948376059532,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8090,
+      "right_polarity": 8729
+    },
+    {
+      "replicate": 31,
+      "raw_cosine": -0.2341400384902954,
+      "sparse_cosine": -0.055158305913209915,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8427,
+      "right_polarity": 8128
+    },
+    {
+      "replicate": 32,
+      "raw_cosine": -0.13843460381031036,
+      "sparse_cosine": 0.03795487433671951,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8416,
+      "right_polarity": 7559
+    },
+    {
+      "replicate": 33,
+      "raw_cosine": -0.2873203158378601,
+      "sparse_cosine": -0.04740946739912033,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8620,
+      "right_polarity": 8323
+    },
+    {
+      "replicate": 34,
+      "raw_cosine": -0.34528884291648865,
+      "sparse_cosine": -0.011755913496017456,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 7935,
+      "right_polarity": 8281
+    },
+    {
+      "replicate": 35,
+      "raw_cosine": -0.16761255264282227,
+      "sparse_cosine": 0.0026355739682912827,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8062,
+      "right_polarity": 7799
+    },
+    {
+      "replicate": 36,
+      "raw_cosine": -0.29199913144111633,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 7616,
+      "right_polarity": 8609
+    },
+    {
+      "replicate": 37,
+      "raw_cosine": -0.04263753443956375,
+      "sparse_cosine": -0.054506149142980576,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 8281,
+      "right_polarity": 8151
+    },
+    {
+      "replicate": 38,
+      "raw_cosine": -0.564452052116394,
+      "sparse_cosine": -0.009736940264701843,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8340,
+      "right_polarity": 8019
+    },
+    {
+      "replicate": 39,
+      "raw_cosine": -0.12047289311885834,
+      "sparse_cosine": 0.004918024409562349,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 9258,
+      "right_polarity": 7286
+    },
+    {
+      "replicate": 40,
+      "raw_cosine": -0.7098686695098877,
+      "sparse_cosine": -0.06900881975889206,
+      "jaccard": 0.041666666666666664,
+      "left_polarity": 8527,
+      "right_polarity": 8496
+    },
+    {
+      "replicate": 41,
+      "raw_cosine": -0.6239302158355713,
+      "sparse_cosine": -0.023339059203863144,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8120,
+      "right_polarity": 7985
+    },
+    {
+      "replicate": 42,
+      "raw_cosine": -0.4585207402706146,
+      "sparse_cosine": -0.023436473682522774,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8080,
+      "right_polarity": 8602
+    },
+    {
+      "replicate": 43,
+      "raw_cosine": -0.6099039316177368,
+      "sparse_cosine": 0.010612516663968563,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8766,
+      "right_polarity": 8094
+    },
+    {
+      "replicate": 44,
+      "raw_cosine": -0.33658769726753235,
+      "sparse_cosine": 0.01842826046049595,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 7099,
+      "right_polarity": 8972
+    },
+    {
+      "replicate": 45,
+      "raw_cosine": -0.11850371956825256,
+      "sparse_cosine": -0.024394307285547256,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 7618,
+      "right_polarity": 8909
+    },
+    {
+      "replicate": 46,
+      "raw_cosine": -0.346665620803833,
+      "sparse_cosine": -0.014675094746053219,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8249,
+      "right_polarity": 8940
+    },
+    {
+      "replicate": 47,
+      "raw_cosine": 0.001795895048417151,
+      "sparse_cosine": 0.04114585742354393,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8280,
+      "right_polarity": 7685
+    },
+    {
+      "replicate": 48,
+      "raw_cosine": -0.3672824800014496,
+      "sparse_cosine": -0.017397204414010048,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8914,
+      "right_polarity": 8725
+    },
+    {
+      "replicate": 49,
+      "raw_cosine": -0.24505600333213806,
+      "sparse_cosine": 0.013429945334792137,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8708,
+      "right_polarity": 8550
+    },
+    {
+      "replicate": 50,
+      "raw_cosine": -0.05189879238605499,
+      "sparse_cosine": -0.015640567988157272,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8294,
+      "right_polarity": 7669
+    },
+    {
+      "replicate": 51,
+      "raw_cosine": -0.05208487808704376,
+      "sparse_cosine": 0.016741372644901276,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 8305,
+      "right_polarity": 8189
+    },
+    {
+      "replicate": 52,
+      "raw_cosine": -0.29045113921165466,
+      "sparse_cosine": 0.013881828635931015,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8800,
+      "right_polarity": 7019
+    },
+    {
+      "replicate": 53,
+      "raw_cosine": 0.09266894310712814,
+      "sparse_cosine": 0.014325781725347042,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8575,
+      "right_polarity": 7025
+    },
+    {
+      "replicate": 54,
+      "raw_cosine": -0.26733335852622986,
+      "sparse_cosine": -0.029255572706460953,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 7938,
+      "right_polarity": 8041
+    },
+    {
+      "replicate": 55,
+      "raw_cosine": -0.16607767343521118,
+      "sparse_cosine": -0.012294755317270756,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8495,
+      "right_polarity": 7751
+    },
+    {
+      "replicate": 56,
+      "raw_cosine": -0.4059332609176636,
+      "sparse_cosine": -0.028750112280249596,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8386,
+      "right_polarity": 8261
+    },
+    {
+      "replicate": 57,
+      "raw_cosine": -0.16471922397613525,
+      "sparse_cosine": 0.0180526040494442,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 6930,
+      "right_polarity": 8783
+    },
+    {
+      "replicate": 58,
+      "raw_cosine": 0.13301852345466614,
+      "sparse_cosine": 0.02346908301115036,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8472,
+      "right_polarity": 7268
+    },
+    {
+      "replicate": 59,
+      "raw_cosine": -0.06851647049188614,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 6910,
+      "right_polarity": 9143
+    },
+    {
+      "replicate": 60,
+      "raw_cosine": -0.21435250341892242,
+      "sparse_cosine": -0.019105447456240654,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 7347,
+      "right_polarity": 8434
+    },
+    {
+      "replicate": 61,
+      "raw_cosine": -0.11570267379283905,
+      "sparse_cosine": 0.024784058332443237,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 8255,
+      "right_polarity": 7524
+    },
+    {
+      "replicate": 62,
+      "raw_cosine": -0.2995348870754242,
+      "sparse_cosine": -0.0023853611201047897,
+      "jaccard": 0.041666666666666664,
+      "left_polarity": 8760,
+      "right_polarity": 7650
+    },
+    {
+      "replicate": 63,
+      "raw_cosine": -0.29265153408050537,
+      "sparse_cosine": 0.045082371681928635,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 8392,
+      "right_polarity": 7892
+    },
+    {
+      "replicate": 64,
+      "raw_cosine": -0.257316917181015,
+      "sparse_cosine": -0.02138702943921089,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 7956,
+      "right_polarity": 8503
+    },
+    {
+      "replicate": 65,
+      "raw_cosine": -0.02990432269871235,
+      "sparse_cosine": -0.014086593873798847,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8047,
+      "right_polarity": 7877
+    },
+    {
+      "replicate": 66,
+      "raw_cosine": 0.043111659586429596,
+      "sparse_cosine": 0.021231412887573242,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8285,
+      "right_polarity": 7698
+    },
+    {
+      "replicate": 67,
+      "raw_cosine": -0.35496342182159424,
+      "sparse_cosine": -0.043590471148490906,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8610,
+      "right_polarity": 7781
+    },
+    {
+      "replicate": 68,
+      "raw_cosine": 0.006398533005267382,
+      "sparse_cosine": -0.02978168986737728,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 7755,
+      "right_polarity": 8130
+    },
+    {
+      "replicate": 69,
+      "raw_cosine": 0.025525450706481934,
+      "sparse_cosine": 0.022803261876106262,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 8189,
+      "right_polarity": 7872
+    },
+    {
+      "replicate": 70,
+      "raw_cosine": -0.41952022910118103,
+      "sparse_cosine": 0.016008593142032623,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8639,
+      "right_polarity": 7357
+    },
+    {
+      "replicate": 71,
+      "raw_cosine": -0.28245848417282104,
+      "sparse_cosine": -0.04503154009580612,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 7912,
+      "right_polarity": 9106
+    },
+    {
+      "replicate": 72,
+      "raw_cosine": 0.04541211575269699,
+      "sparse_cosine": -0.06176375970244408,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 7874,
+      "right_polarity": 8015
+    },
+    {
+      "replicate": 73,
+      "raw_cosine": -0.07998336851596832,
+      "sparse_cosine": -0.011265285313129425,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 7774,
+      "right_polarity": 8627
+    },
+    {
+      "replicate": 74,
+      "raw_cosine": 0.013702813535928726,
+      "sparse_cosine": -0.011748315766453743,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 6846,
+      "right_polarity": 8812
+    },
+    {
+      "replicate": 75,
+      "raw_cosine": -0.32707735896110535,
+      "sparse_cosine": -0.004612683318555355,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 8441,
+      "right_polarity": 8384
+    },
+    {
+      "replicate": 76,
+      "raw_cosine": -0.13615405559539795,
+      "sparse_cosine": -0.028059402480721474,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 7769,
+      "right_polarity": 8701
+    },
+    {
+      "replicate": 77,
+      "raw_cosine": -0.04611482471227646,
+      "sparse_cosine": 0.018044302240014076,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8501,
+      "right_polarity": 7814
+    },
+    {
+      "replicate": 78,
+      "raw_cosine": -0.10292506217956543,
+      "sparse_cosine": 0.018664922565221786,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8210,
+      "right_polarity": 7615
+    },
+    {
+      "replicate": 79,
+      "raw_cosine": -0.36288121342658997,
+      "sparse_cosine": -0.02561536803841591,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8681,
+      "right_polarity": 7594
+    },
+    {
+      "replicate": 80,
+      "raw_cosine": -0.22390185296535492,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 7933,
+      "right_polarity": 8162
+    },
+    {
+      "replicate": 81,
+      "raw_cosine": -0.08289577066898346,
+      "sparse_cosine": -0.016183145344257355,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 7135,
+      "right_polarity": 8752
+    },
+    {
+      "replicate": 82,
+      "raw_cosine": -0.20439942181110382,
+      "sparse_cosine": -0.024325231090188026,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 7173,
+      "right_polarity": 8683
+    },
+    {
+      "replicate": 83,
+      "raw_cosine": -0.27656492590904236,
+      "sparse_cosine": -0.10740794241428375,
+      "jaccard": 0.06382978723404255,
+      "left_polarity": 8826,
+      "right_polarity": 8427
+    },
+    {
+      "replicate": 84,
+      "raw_cosine": -0.16663698852062225,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 8850,
+      "right_polarity": 7374
+    },
+    {
+      "replicate": 85,
+      "raw_cosine": -0.5733727812767029,
+      "sparse_cosine": 0.0071363081224262714,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8958,
+      "right_polarity": 8735
+    },
+    {
+      "replicate": 86,
+      "raw_cosine": -0.3039376139640808,
+      "sparse_cosine": -0.03025158867239952,
+      "jaccard": 0.041666666666666664,
+      "left_polarity": 9376,
+      "right_polarity": 7418
+    },
+    {
+      "replicate": 87,
+      "raw_cosine": -0.03378152847290039,
+      "sparse_cosine": 0.010178393684327602,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8501,
+      "right_polarity": 8266
+    },
+    {
+      "replicate": 88,
+      "raw_cosine": -0.12229122221469879,
+      "sparse_cosine": 0.01615891233086586,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8615,
+      "right_polarity": 7876
+    },
+    {
+      "replicate": 89,
+      "raw_cosine": -0.4006185531616211,
+      "sparse_cosine": 0.02108055166900158,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 9054,
+      "right_polarity": 7121
+    },
+    {
+      "replicate": 90,
+      "raw_cosine": -0.2290382832288742,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 7759,
+      "right_polarity": 8602
+    },
+    {
+      "replicate": 91,
+      "raw_cosine": -0.16096317768096924,
+      "sparse_cosine": -0.011703732423484325,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8623,
+      "right_polarity": 8066
+    },
+    {
+      "replicate": 92,
+      "raw_cosine": -0.29586338996887207,
+      "sparse_cosine": -0.0006973714334890246,
+      "jaccard": 0.05263157894736842,
+      "left_polarity": 7891,
+      "right_polarity": 8499
+    },
+    {
+      "replicate": 93,
+      "raw_cosine": -0.5445584058761597,
+      "sparse_cosine": 0.0006475092377513647,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8531,
+      "right_polarity": 8030
+    },
+    {
+      "replicate": 94,
+      "raw_cosine": -0.10749132186174393,
+      "sparse_cosine": 0.013791394419968128,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8060,
+      "right_polarity": 8169
+    },
+    {
+      "replicate": 95,
+      "raw_cosine": -0.4626629948616028,
+      "sparse_cosine": -0.027036091312766075,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8860,
+      "right_polarity": 7285
+    },
+    {
+      "replicate": 96,
+      "raw_cosine": -0.05923191457986832,
+      "sparse_cosine": 0.0205471720546484,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 7874,
+      "right_polarity": 8040
+    },
+    {
+      "replicate": 97,
+      "raw_cosine": -0.01718023419380188,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 8407,
+      "right_polarity": 8177
+    },
+    {
+      "replicate": 98,
+      "raw_cosine": -0.02279459312558174,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 7610,
+      "right_polarity": 8409
+    },
+    {
+      "replicate": 99,
+      "raw_cosine": -0.19983452558517456,
+      "sparse_cosine": -0.009504970163106918,
+      "jaccard": 0.041666666666666664,
+      "left_polarity": 8135,
+      "right_polarity": 7564
+    },
+    {
+      "replicate": 100,
+      "raw_cosine": -0.2331097573041916,
+      "sparse_cosine": 0.05004451051354408,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 7158,
+      "right_polarity": 8790
+    },
+    {
+      "replicate": 101,
+      "raw_cosine": -0.22599364817142487,
+      "sparse_cosine": 0.0031763699371367693,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8159,
+      "right_polarity": 7793
+    },
+    {
+      "replicate": 102,
+      "raw_cosine": -0.25147882103919983,
+      "sparse_cosine": 0.008677680976688862,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8281,
+      "right_polarity": 8100
+    },
+    {
+      "replicate": 103,
+      "raw_cosine": -0.125559464097023,
+      "sparse_cosine": -0.022538818418979645,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 7923,
+      "right_polarity": 8475
+    },
+    {
+      "replicate": 104,
+      "raw_cosine": -0.4120384454727173,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 7943,
+      "right_polarity": 8891
+    },
+    {
+      "replicate": 105,
+      "raw_cosine": -0.09112704545259476,
+      "sparse_cosine": 0.007550602778792381,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 7852,
+      "right_polarity": 8221
+    },
+    {
+      "replicate": 106,
+      "raw_cosine": -0.18699677288532257,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 8002,
+      "right_polarity": 8672
+    },
+    {
+      "replicate": 107,
+      "raw_cosine": -0.4773652255535126,
+      "sparse_cosine": -0.05945965275168419,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 7664,
+      "right_polarity": 8514
+    },
+    {
+      "replicate": 108,
+      "raw_cosine": -0.07079458236694336,
+      "sparse_cosine": -0.025950539857149124,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8768,
+      "right_polarity": 7013
+    },
+    {
+      "replicate": 109,
+      "raw_cosine": -0.43028008937835693,
+      "sparse_cosine": 0.01698782853782177,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8136,
+      "right_polarity": 8022
+    },
+    {
+      "replicate": 110,
+      "raw_cosine": 0.007142569404095411,
+      "sparse_cosine": 0.012753081507980824,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8290,
+      "right_polarity": 7713
+    },
+    {
+      "replicate": 111,
+      "raw_cosine": -0.38943395018577576,
+      "sparse_cosine": 0.061694297939538956,
+      "jaccard": 0.041666666666666664,
+      "left_polarity": 8589,
+      "right_polarity": 7983
+    },
+    {
+      "replicate": 112,
+      "raw_cosine": -0.016560666263103485,
+      "sparse_cosine": 0.03812119737267494,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8841,
+      "right_polarity": 7228
+    },
+    {
+      "replicate": 113,
+      "raw_cosine": -0.1748584508895874,
+      "sparse_cosine": 0.024384327232837677,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 8256,
+      "right_polarity": 7683
+    },
+    {
+      "replicate": 114,
+      "raw_cosine": -0.1709461808204651,
+      "sparse_cosine": -0.027281994000077248,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 7830,
+      "right_polarity": 8694
+    },
+    {
+      "replicate": 115,
+      "raw_cosine": -0.25761592388153076,
+      "sparse_cosine": -0.0015484531177207828,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 6950,
+      "right_polarity": 8983
+    },
+    {
+      "replicate": 116,
+      "raw_cosine": -0.46766626834869385,
+      "sparse_cosine": -0.03138510137796402,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 7793,
+      "right_polarity": 8444
+    },
+    {
+      "replicate": 117,
+      "raw_cosine": -0.09949968010187149,
+      "sparse_cosine": -0.08248391002416611,
+      "jaccard": 0.041666666666666664,
+      "left_polarity": 7373,
+      "right_polarity": 8245
+    },
+    {
+      "replicate": 118,
+      "raw_cosine": -0.10948912799358368,
+      "sparse_cosine": -0.0017915605567395687,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8093,
+      "right_polarity": 8720
+    },
+    {
+      "replicate": 119,
+      "raw_cosine": -0.28605708479881287,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 8287,
+      "right_polarity": 8270
+    },
+    {
+      "replicate": 120,
+      "raw_cosine": -0.18761345744132996,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 7939,
+      "right_polarity": 8722
+    },
+    {
+      "replicate": 121,
+      "raw_cosine": -0.19905656576156616,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 7908,
+      "right_polarity": 8794
+    },
+    {
+      "replicate": 122,
+      "raw_cosine": -0.2078612744808197,
+      "sparse_cosine": -0.0434381440281868,
+      "jaccard": 0.041666666666666664,
+      "left_polarity": 8347,
+      "right_polarity": 7806
+    },
+    {
+      "replicate": 123,
+      "raw_cosine": -0.15519623458385468,
+      "sparse_cosine": -0.042560186237096786,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 7936,
+      "right_polarity": 8686
+    },
+    {
+      "replicate": 124,
+      "raw_cosine": -0.38239651918411255,
+      "sparse_cosine": -0.05045471712946892,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8615,
+      "right_polarity": 8776
+    },
+    {
+      "replicate": 125,
+      "raw_cosine": -0.2875487804412842,
+      "sparse_cosine": -0.014566290192306042,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 7845,
+      "right_polarity": 8430
+    },
+    {
+      "replicate": 126,
+      "raw_cosine": -0.34978657960891724,
+      "sparse_cosine": -0.0012903199531137943,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8691,
+      "right_polarity": 8826
+    },
+    {
+      "replicate": 127,
+      "raw_cosine": -0.5486092567443848,
+      "sparse_cosine": 0.015675898641347885,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8606,
+      "right_polarity": 7974
+    },
+    {
+      "replicate": 128,
+      "raw_cosine": -0.47947314381599426,
+      "sparse_cosine": -0.0376078225672245,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8668,
+      "right_polarity": 9060
+    },
+    {
+      "replicate": 129,
+      "raw_cosine": -0.23342688381671906,
+      "sparse_cosine": 0.009235067293047905,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 8158,
+      "right_polarity": 7662
+    },
+    {
+      "replicate": 130,
+      "raw_cosine": -0.2566263675689697,
+      "sparse_cosine": -0.07059784233570099,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 6756,
+      "right_polarity": 9191
+    },
+    {
+      "replicate": 131,
+      "raw_cosine": -0.1996251940727234,
+      "sparse_cosine": -0.01937364786863327,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8640,
+      "right_polarity": 8039
+    },
+    {
+      "replicate": 132,
+      "raw_cosine": -0.23773981630802155,
+      "sparse_cosine": 0.019471725448966026,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8447,
+      "right_polarity": 7347
+    },
+    {
+      "replicate": 133,
+      "raw_cosine": -0.04394270479679108,
+      "sparse_cosine": 0.001440478372387588,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8411,
+      "right_polarity": 7553
+    },
+    {
+      "replicate": 134,
+      "raw_cosine": -0.17177920043468475,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 9125,
+      "right_polarity": 6852
+    },
+    {
+      "replicate": 135,
+      "raw_cosine": -0.20188464224338531,
+      "sparse_cosine": 0.015782853588461876,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8228,
+      "right_polarity": 8407
+    },
+    {
+      "replicate": 136,
+      "raw_cosine": -0.002961717313155532,
+      "sparse_cosine": 0.020483529195189476,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 7715,
+      "right_polarity": 8215
+    },
+    {
+      "replicate": 137,
+      "raw_cosine": -0.08456306904554367,
+      "sparse_cosine": 0.022649791091680527,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8175,
+      "right_polarity": 8352
+    },
+    {
+      "replicate": 138,
+      "raw_cosine": -0.4391053020954132,
+      "sparse_cosine": -0.030156118795275688,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 8429,
+      "right_polarity": 7842
+    },
+    {
+      "replicate": 139,
+      "raw_cosine": -0.0679117888212204,
+      "sparse_cosine": 0.01971190609037876,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 7922,
+      "right_polarity": 8273
+    },
+    {
+      "replicate": 140,
+      "raw_cosine": -0.05095157399773598,
+      "sparse_cosine": -0.01724354177713394,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 7287,
+      "right_polarity": 9146
+    },
+    {
+      "replicate": 141,
+      "raw_cosine": -0.38123881816864014,
+      "sparse_cosine": 0.01810503378510475,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8833,
+      "right_polarity": 8493
+    },
+    {
+      "replicate": 142,
+      "raw_cosine": -0.39363572001457214,
+      "sparse_cosine": 0.033458735793828964,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8932,
+      "right_polarity": 7213
+    },
+    {
+      "replicate": 143,
+      "raw_cosine": -0.35122817754745483,
+      "sparse_cosine": -0.0397677905857563,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 8281,
+      "right_polarity": 8463
+    },
+    {
+      "replicate": 144,
+      "raw_cosine": -0.405536949634552,
+      "sparse_cosine": -0.031184449791908264,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8236,
+      "right_polarity": 7908
+    },
+    {
+      "replicate": 145,
+      "raw_cosine": -0.084930919110775,
+      "sparse_cosine": 0.0019358290592208505,
+      "jaccard": 0.041666666666666664,
+      "left_polarity": 6863,
+      "right_polarity": 8911
+    },
+    {
+      "replicate": 146,
+      "raw_cosine": -0.4520966708660126,
+      "sparse_cosine": -0.019412389025092125,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 7688,
+      "right_polarity": 9105
+    },
+    {
+      "replicate": 147,
+      "raw_cosine": -0.3575834631919861,
+      "sparse_cosine": -0.0982254147529602,
+      "jaccard": 0.041666666666666664,
+      "left_polarity": 9254,
+      "right_polarity": 7599
+    },
+    {
+      "replicate": 148,
+      "raw_cosine": 0.034455496817827225,
+      "sparse_cosine": 0.0340251587331295,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8294,
+      "right_polarity": 7817
+    },
+    {
+      "replicate": 149,
+      "raw_cosine": -0.32466110587120056,
+      "sparse_cosine": 0.014697159640491009,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8322,
+      "right_polarity": 8427
+    },
+    {
+      "replicate": 150,
+      "raw_cosine": -0.09622031450271606,
+      "sparse_cosine": -0.018332315608859062,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 7608,
+      "right_polarity": 8904
+    },
+    {
+      "replicate": 151,
+      "raw_cosine": -0.16842345893383026,
+      "sparse_cosine": -0.00782109797000885,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 7985,
+      "right_polarity": 8869
+    },
+    {
+      "replicate": 152,
+      "raw_cosine": 0.02808561362326145,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 8223,
+      "right_polarity": 7754
+    },
+    {
+      "replicate": 153,
+      "raw_cosine": -0.14646422863006592,
+      "sparse_cosine": 0.0009955301648005843,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8814,
+      "right_polarity": 7081
+    },
+    {
+      "replicate": 154,
+      "raw_cosine": -0.14994025230407715,
+      "sparse_cosine": 0.022723734378814697,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 7997,
+      "right_polarity": 8211
+    },
+    {
+      "replicate": 155,
+      "raw_cosine": -0.305264413356781,
+      "sparse_cosine": 0.022071370854973793,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 8785,
+      "right_polarity": 8504
+    },
+    {
+      "replicate": 156,
+      "raw_cosine": -0.3265138864517212,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 7900,
+      "right_polarity": 9309
+    },
+    {
+      "replicate": 157,
+      "raw_cosine": -0.3794386088848114,
+      "sparse_cosine": 0.019281582906842232,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8306,
+      "right_polarity": 8204
+    },
+    {
+      "replicate": 158,
+      "raw_cosine": -0.05358526110649109,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 8120,
+      "right_polarity": 7932
+    },
+    {
+      "replicate": 159,
+      "raw_cosine": -0.24769066274166107,
+      "sparse_cosine": -0.08873361349105835,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 8096,
+      "right_polarity": 8635
+    },
+    {
+      "replicate": 160,
+      "raw_cosine": -0.2122495174407959,
+      "sparse_cosine": 0.023476067930459976,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 7697,
+      "right_polarity": 8315
+    },
+    {
+      "replicate": 161,
+      "raw_cosine": -0.21498456597328186,
+      "sparse_cosine": 0.025583801791071892,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8380,
+      "right_polarity": 8169
+    },
+    {
+      "replicate": 162,
+      "raw_cosine": -0.42664194107055664,
+      "sparse_cosine": 0.010862763039767742,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8791,
+      "right_polarity": 7892
+    },
+    {
+      "replicate": 163,
+      "raw_cosine": -0.1331966370344162,
+      "sparse_cosine": 0.020328423008322716,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8154,
+      "right_polarity": 7802
+    },
+    {
+      "replicate": 164,
+      "raw_cosine": -0.03774008899927139,
+      "sparse_cosine": 0.026767970994114876,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8701,
+      "right_polarity": 7478
+    },
+    {
+      "replicate": 165,
+      "raw_cosine": -0.07356563210487366,
+      "sparse_cosine": -0.021172668784856796,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 7862,
+      "right_polarity": 8273
+    },
+    {
+      "replicate": 166,
+      "raw_cosine": -0.20666289329528809,
+      "sparse_cosine": -0.012992748990654945,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 8096,
+      "right_polarity": 8696
+    },
+    {
+      "replicate": 167,
+      "raw_cosine": -0.09800930321216583,
+      "sparse_cosine": 0.018379049375653267,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8546,
+      "right_polarity": 7721
+    },
+    {
+      "replicate": 168,
+      "raw_cosine": 0.030170863494277,
+      "sparse_cosine": -0.010462927632033825,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8313,
+      "right_polarity": 7371
+    },
+    {
+      "replicate": 169,
+      "raw_cosine": 0.028076643124222755,
+      "sparse_cosine": -0.006490305997431278,
+      "jaccard": 0.041666666666666664,
+      "left_polarity": 8295,
+      "right_polarity": 7543
+    },
+    {
+      "replicate": 170,
+      "raw_cosine": -0.32043910026550293,
+      "sparse_cosine": 0.02636026218533516,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 8006,
+      "right_polarity": 7908
+    },
+    {
+      "replicate": 171,
+      "raw_cosine": -0.3048170506954193,
+      "sparse_cosine": -0.03383178636431694,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8388,
+      "right_polarity": 8184
+    },
+    {
+      "replicate": 172,
+      "raw_cosine": -0.16776441037654877,
+      "sparse_cosine": -0.026655584573745728,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8785,
+      "right_polarity": 8184
+    },
+    {
+      "replicate": 173,
+      "raw_cosine": -0.405327171087265,
+      "sparse_cosine": 0.005637640133500099,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8659,
+      "right_polarity": 8324
+    },
+    {
+      "replicate": 174,
+      "raw_cosine": -0.21513938903808594,
+      "sparse_cosine": -0.06654946506023407,
+      "jaccard": 0.041666666666666664,
+      "left_polarity": 7987,
+      "right_polarity": 8753
+    },
+    {
+      "replicate": 175,
+      "raw_cosine": -0.008528804406523705,
+      "sparse_cosine": 0.02987997978925705,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 7421,
+      "right_polarity": 8189
+    },
+    {
+      "replicate": 176,
+      "raw_cosine": -0.004414816852658987,
+      "sparse_cosine": -0.024863285943865776,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 7164,
+      "right_polarity": 8770
+    },
+    {
+      "replicate": 177,
+      "raw_cosine": -0.0012713285395875573,
+      "sparse_cosine": 0.027843602001667023,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8256,
+      "right_polarity": 7530
+    },
+    {
+      "replicate": 178,
+      "raw_cosine": -0.2760681211948395,
+      "sparse_cosine": 0.018826138228178024,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 7752,
+      "right_polarity": 8598
+    },
+    {
+      "replicate": 179,
+      "raw_cosine": -0.11254586279392242,
+      "sparse_cosine": 0.016773628070950508,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 7899,
+      "right_polarity": 7920
+    },
+    {
+      "replicate": 180,
+      "raw_cosine": -0.5513601899147034,
+      "sparse_cosine": -0.09172798693180084,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 9203,
+      "right_polarity": 8648
+    },
+    {
+      "replicate": 181,
+      "raw_cosine": -0.5660555362701416,
+      "sparse_cosine": 0.00395437004044652,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 7461,
+      "right_polarity": 8938
+    },
+    {
+      "replicate": 182,
+      "raw_cosine": -0.3335731029510498,
+      "sparse_cosine": 0.015697939321398735,
+      "jaccard": 0.030927835051546393,
+      "left_polarity": 9201,
+      "right_polarity": 7265
+    },
+    {
+      "replicate": 183,
+      "raw_cosine": -0.10460729151964188,
+      "sparse_cosine": 0.01068934891372919,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8224,
+      "right_polarity": 8138
+    },
+    {
+      "replicate": 184,
+      "raw_cosine": -0.24712498486042023,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 7813,
+      "right_polarity": 7911
+    },
+    {
+      "replicate": 185,
+      "raw_cosine": -0.0032892378512769938,
+      "sparse_cosine": -0.015233299694955349,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 7177,
+      "right_polarity": 8807
+    },
+    {
+      "replicate": 186,
+      "raw_cosine": 0.002451897831633687,
+      "sparse_cosine": 0.03517568111419678,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 7579,
+      "right_polarity": 8689
+    },
+    {
+      "replicate": 187,
+      "raw_cosine": 0.02004806511104107,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 7992,
+      "right_polarity": 7912
+    },
+    {
+      "replicate": 188,
+      "raw_cosine": -0.024643680080771446,
+      "sparse_cosine": -0.040495842695236206,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8710,
+      "right_polarity": 7372
+    },
+    {
+      "replicate": 189,
+      "raw_cosine": -0.29488611221313477,
+      "sparse_cosine": -0.0512954480946064,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8602,
+      "right_polarity": 7501
+    },
+    {
+      "replicate": 190,
+      "raw_cosine": -0.05342969670891762,
+      "sparse_cosine": 0.006620601750910282,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8193,
+      "right_polarity": 8440
+    },
+    {
+      "replicate": 191,
+      "raw_cosine": -0.22147107124328613,
+      "sparse_cosine": 0.009421762079000473,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 7926,
+      "right_polarity": 8929
+    },
+    {
+      "replicate": 192,
+      "raw_cosine": -0.10359691828489304,
+      "sparse_cosine": -0.021061262115836143,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8073,
+      "right_polarity": 8164
+    },
+    {
+      "replicate": 193,
+      "raw_cosine": -0.0935235470533371,
+      "sparse_cosine": -0.028316451236605644,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8229,
+      "right_polarity": 7692
+    },
+    {
+      "replicate": 194,
+      "raw_cosine": -0.3983282446861267,
+      "sparse_cosine": -0.042430296540260315,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 8763,
+      "right_polarity": 8272
+    },
+    {
+      "replicate": 195,
+      "raw_cosine": -0.01640699803829193,
+      "sparse_cosine": 0.0,
+      "jaccard": 0.0,
+      "left_polarity": 8085,
+      "right_polarity": 7441
+    },
+    {
+      "replicate": 196,
+      "raw_cosine": -0.5634477138519287,
+      "sparse_cosine": 0.0076997848227620125,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 7581,
+      "right_polarity": 8566
+    },
+    {
+      "replicate": 197,
+      "raw_cosine": 0.003141063265502453,
+      "sparse_cosine": 0.03181196004152298,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 7555,
+      "right_polarity": 8200
+    },
+    {
+      "replicate": 198,
+      "raw_cosine": -0.04051961377263069,
+      "sparse_cosine": -0.06039225310087204,
+      "jaccard": 0.02040816326530612,
+      "left_polarity": 7804,
+      "right_polarity": 8428
+    },
+    {
+      "replicate": 199,
+      "raw_cosine": -0.18762975931167603,
+      "sparse_cosine": 0.021006008610129356,
+      "jaccard": 0.010101010101010102,
+      "left_polarity": 8401,
+      "right_polarity": 8106
+    }
+  ],
+  "bootstrap": [
+    {
+      "replicate": 0,
+      "raw_cosine": 0.6561199426651001,
+      "sparse_cosine": 0.24471932649612427,
+      "jaccard": 0.14942528735632185,
+      "polarity_coordinates": 8577
+    },
+    {
+      "replicate": 1,
+      "raw_cosine": 0.5992950797080994,
+      "sparse_cosine": 0.23109816014766693,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 8814
+    },
+    {
+      "replicate": 2,
+      "raw_cosine": 0.5493518710136414,
+      "sparse_cosine": 0.2589782476425171,
+      "jaccard": 0.1111111111111111,
+      "polarity_coordinates": 7345
+    },
+    {
+      "replicate": 3,
+      "raw_cosine": 0.6043168306350708,
+      "sparse_cosine": 0.11905171722173691,
+      "jaccard": 0.06382978723404255,
+      "polarity_coordinates": 6284
+    },
+    {
+      "replicate": 4,
+      "raw_cosine": 0.4578399360179901,
+      "sparse_cosine": 0.19652840495109558,
+      "jaccard": 0.08695652173913043,
+      "polarity_coordinates": 7448
+    },
+    {
+      "replicate": 5,
+      "raw_cosine": 0.5343713164329529,
+      "sparse_cosine": 0.14693967998027802,
+      "jaccard": 0.06382978723404255,
+      "polarity_coordinates": 8817
+    },
+    {
+      "replicate": 6,
+      "raw_cosine": 0.3589196503162384,
+      "sparse_cosine": 0.2611420154571533,
+      "jaccard": 0.14942528735632185,
+      "polarity_coordinates": 8086
+    },
+    {
+      "replicate": 7,
+      "raw_cosine": 0.5371894240379333,
+      "sparse_cosine": 0.22927533090114594,
+      "jaccard": 0.0989010989010989,
+      "polarity_coordinates": 7448
+    },
+    {
+      "replicate": 8,
+      "raw_cosine": 0.6518212556838989,
+      "sparse_cosine": 0.2822226285934448,
+      "jaccard": 0.14942528735632185,
+      "polarity_coordinates": 8469
+    },
+    {
+      "replicate": 9,
+      "raw_cosine": 0.5848747491836548,
+      "sparse_cosine": 0.22908733785152435,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 6853
+    },
+    {
+      "replicate": 10,
+      "raw_cosine": 0.5792173743247986,
+      "sparse_cosine": 0.3149120807647705,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 7556
+    },
+    {
+      "replicate": 11,
+      "raw_cosine": 0.6548001170158386,
+      "sparse_cosine": 0.1870637685060501,
+      "jaccard": 0.0989010989010989,
+      "polarity_coordinates": 7907
+    },
+    {
+      "replicate": 12,
+      "raw_cosine": 0.720014214515686,
+      "sparse_cosine": 0.3099941313266754,
+      "jaccard": 0.16279069767441862,
+      "polarity_coordinates": 7591
+    },
+    {
+      "replicate": 13,
+      "raw_cosine": 0.6100178956985474,
+      "sparse_cosine": 0.22329403460025787,
+      "jaccard": 0.1111111111111111,
+      "polarity_coordinates": 7839
+    },
+    {
+      "replicate": 14,
+      "raw_cosine": 0.7346277236938477,
+      "sparse_cosine": 0.24795623123645782,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 7981
+    },
+    {
+      "replicate": 15,
+      "raw_cosine": 0.48755475878715515,
+      "sparse_cosine": 0.1507568508386612,
+      "jaccard": 0.08695652173913043,
+      "polarity_coordinates": 7889
+    },
+    {
+      "replicate": 16,
+      "raw_cosine": 0.7923052906990051,
+      "sparse_cosine": 0.3634783923625946,
+      "jaccard": 0.20481927710843373,
+      "polarity_coordinates": 6374
+    },
+    {
+      "replicate": 17,
+      "raw_cosine": 0.6401547789573669,
+      "sparse_cosine": 0.263735830783844,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 8280
+    },
+    {
+      "replicate": 18,
+      "raw_cosine": 0.6614521741867065,
+      "sparse_cosine": 0.20216263830661774,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 6906
+    },
+    {
+      "replicate": 19,
+      "raw_cosine": 0.6226816177368164,
+      "sparse_cosine": 0.2205204963684082,
+      "jaccard": 0.1111111111111111,
+      "polarity_coordinates": 7616
+    },
+    {
+      "replicate": 20,
+      "raw_cosine": 0.3736380338668823,
+      "sparse_cosine": 0.3188815116882324,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 7662
+    },
+    {
+      "replicate": 21,
+      "raw_cosine": 0.6962799429893494,
+      "sparse_cosine": 0.2628338634967804,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 8259
+    },
+    {
+      "replicate": 22,
+      "raw_cosine": 0.7452664971351624,
+      "sparse_cosine": 0.3091176152229309,
+      "jaccard": 0.19047619047619047,
+      "polarity_coordinates": 8385
+    },
+    {
+      "replicate": 23,
+      "raw_cosine": 0.7595171928405762,
+      "sparse_cosine": 0.3635430634021759,
+      "jaccard": 0.14942528735632185,
+      "polarity_coordinates": 7368
+    },
+    {
+      "replicate": 24,
+      "raw_cosine": 0.49741455912590027,
+      "sparse_cosine": 0.33735811710357666,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 7878
+    },
+    {
+      "replicate": 25,
+      "raw_cosine": 0.6384205222129822,
+      "sparse_cosine": 0.17279797792434692,
+      "jaccard": 0.08695652173913043,
+      "polarity_coordinates": 8151
+    },
+    {
+      "replicate": 26,
+      "raw_cosine": 0.7390948534011841,
+      "sparse_cosine": 0.362096905708313,
+      "jaccard": 0.19047619047619047,
+      "polarity_coordinates": 8145
+    },
+    {
+      "replicate": 27,
+      "raw_cosine": 0.6553643345832825,
+      "sparse_cosine": 0.298912912607193,
+      "jaccard": 0.20481927710843373,
+      "polarity_coordinates": 7861
+    },
+    {
+      "replicate": 28,
+      "raw_cosine": 0.7338011860847473,
+      "sparse_cosine": 0.2879607081413269,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 7853
+    },
+    {
+      "replicate": 29,
+      "raw_cosine": 0.6642396450042725,
+      "sparse_cosine": 0.1740523725748062,
+      "jaccard": 0.08695652173913043,
+      "polarity_coordinates": 8934
+    },
+    {
+      "replicate": 30,
+      "raw_cosine": 0.7024071216583252,
+      "sparse_cosine": 0.33997729420661926,
+      "jaccard": 0.16279069767441862,
+      "polarity_coordinates": 7386
+    },
+    {
+      "replicate": 31,
+      "raw_cosine": 0.7018882632255554,
+      "sparse_cosine": 0.29300105571746826,
+      "jaccard": 0.14942528735632185,
+      "polarity_coordinates": 8037
+    },
+    {
+      "replicate": 32,
+      "raw_cosine": 0.6714870929718018,
+      "sparse_cosine": 0.15735279023647308,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 7407
+    },
+    {
+      "replicate": 33,
+      "raw_cosine": 0.6917575001716614,
+      "sparse_cosine": 0.33385664224624634,
+      "jaccard": 0.16279069767441862,
+      "polarity_coordinates": 7748
+    },
+    {
+      "replicate": 34,
+      "raw_cosine": 0.737167477607727,
+      "sparse_cosine": 0.32753390073776245,
+      "jaccard": 0.19047619047619047,
+      "polarity_coordinates": 7803
+    },
+    {
+      "replicate": 35,
+      "raw_cosine": 0.6598681807518005,
+      "sparse_cosine": 0.1849348098039627,
+      "jaccard": 0.0989010989010989,
+      "polarity_coordinates": 8456
+    },
+    {
+      "replicate": 36,
+      "raw_cosine": 0.7651762366294861,
+      "sparse_cosine": 0.2161855548620224,
+      "jaccard": 0.1111111111111111,
+      "polarity_coordinates": 6742
+    },
+    {
+      "replicate": 37,
+      "raw_cosine": 0.7217992544174194,
+      "sparse_cosine": 0.33527132868766785,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 6752
+    },
+    {
+      "replicate": 38,
+      "raw_cosine": 0.44230926036834717,
+      "sparse_cosine": 0.35326769948005676,
+      "jaccard": 0.19047619047619047,
+      "polarity_coordinates": 7531
+    },
+    {
+      "replicate": 39,
+      "raw_cosine": 0.5721665024757385,
+      "sparse_cosine": 0.27589523792266846,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 8180
+    },
+    {
+      "replicate": 40,
+      "raw_cosine": 0.6666693687438965,
+      "sparse_cosine": 0.18438318371772766,
+      "jaccard": 0.08695652173913043,
+      "polarity_coordinates": 8012
+    },
+    {
+      "replicate": 41,
+      "raw_cosine": 0.390338659286499,
+      "sparse_cosine": 0.199388787150383,
+      "jaccard": 0.08695652173913043,
+      "polarity_coordinates": 8552
+    },
+    {
+      "replicate": 42,
+      "raw_cosine": 0.7368654608726501,
+      "sparse_cosine": 0.39284002780914307,
+      "jaccard": 0.17647058823529413,
+      "polarity_coordinates": 8476
+    },
+    {
+      "replicate": 43,
+      "raw_cosine": 0.5772581696510315,
+      "sparse_cosine": 0.1239333227276802,
+      "jaccard": 0.08695652173913043,
+      "polarity_coordinates": 8253
+    },
+    {
+      "replicate": 44,
+      "raw_cosine": 0.7458738088607788,
+      "sparse_cosine": 0.20539526641368866,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 7750
+    },
+    {
+      "replicate": 45,
+      "raw_cosine": 0.7545521855354309,
+      "sparse_cosine": 0.22750723361968994,
+      "jaccard": 0.1111111111111111,
+      "polarity_coordinates": 7463
+    },
+    {
+      "replicate": 46,
+      "raw_cosine": 0.6973006725311279,
+      "sparse_cosine": 0.2808948755264282,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 8511
+    },
+    {
+      "replicate": 47,
+      "raw_cosine": 0.7325813174247742,
+      "sparse_cosine": 0.3280516564846039,
+      "jaccard": 0.14942528735632185,
+      "polarity_coordinates": 7163
+    },
+    {
+      "replicate": 48,
+      "raw_cosine": 0.5026115775108337,
+      "sparse_cosine": 0.17298012971878052,
+      "jaccard": 0.07526881720430108,
+      "polarity_coordinates": 8279
+    },
+    {
+      "replicate": 49,
+      "raw_cosine": 0.59366375207901,
+      "sparse_cosine": 0.26168423891067505,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 8918
+    },
+    {
+      "replicate": 50,
+      "raw_cosine": 0.7320441603660583,
+      "sparse_cosine": 0.2642604410648346,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 8024
+    },
+    {
+      "replicate": 51,
+      "raw_cosine": 0.6445422172546387,
+      "sparse_cosine": 0.2096928358078003,
+      "jaccard": 0.0989010989010989,
+      "polarity_coordinates": 7400
+    },
+    {
+      "replicate": 52,
+      "raw_cosine": 0.4265560507774353,
+      "sparse_cosine": 0.2011336088180542,
+      "jaccard": 0.0989010989010989,
+      "polarity_coordinates": 7287
+    },
+    {
+      "replicate": 53,
+      "raw_cosine": 0.6810530424118042,
+      "sparse_cosine": 0.2770591676235199,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 8203
+    },
+    {
+      "replicate": 54,
+      "raw_cosine": 0.5759747624397278,
+      "sparse_cosine": 0.2846795916557312,
+      "jaccard": 0.16279069767441862,
+      "polarity_coordinates": 7929
+    },
+    {
+      "replicate": 55,
+      "raw_cosine": 0.768254816532135,
+      "sparse_cosine": 0.31487518548965454,
+      "jaccard": 0.16279069767441862,
+      "polarity_coordinates": 7998
+    },
+    {
+      "replicate": 56,
+      "raw_cosine": 0.6534922122955322,
+      "sparse_cosine": 0.15602420270442963,
+      "jaccard": 0.06382978723404255,
+      "polarity_coordinates": 8872
+    },
+    {
+      "replicate": 57,
+      "raw_cosine": 0.59292072057724,
+      "sparse_cosine": 0.10982110351324081,
+      "jaccard": 0.041666666666666664,
+      "polarity_coordinates": 8896
+    },
+    {
+      "replicate": 58,
+      "raw_cosine": 0.6964145302772522,
+      "sparse_cosine": 0.22177845239639282,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 7982
+    },
+    {
+      "replicate": 59,
+      "raw_cosine": 0.3039124310016632,
+      "sparse_cosine": 0.1806127429008484,
+      "jaccard": 0.08695652173913043,
+      "polarity_coordinates": 9528
+    },
+    {
+      "replicate": 60,
+      "raw_cosine": 0.6722100377082825,
+      "sparse_cosine": 0.18805243074893951,
+      "jaccard": 0.08695652173913043,
+      "polarity_coordinates": 6798
+    },
+    {
+      "replicate": 61,
+      "raw_cosine": 0.5793160796165466,
+      "sparse_cosine": 0.3736872673034668,
+      "jaccard": 0.19047619047619047,
+      "polarity_coordinates": 7115
+    },
+    {
+      "replicate": 62,
+      "raw_cosine": 0.6727093458175659,
+      "sparse_cosine": 0.23660607635974884,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 8334
+    },
+    {
+      "replicate": 63,
+      "raw_cosine": 0.7583350539207458,
+      "sparse_cosine": 0.3691119849681854,
+      "jaccard": 0.19047619047619047,
+      "polarity_coordinates": 8454
+    },
+    {
+      "replicate": 64,
+      "raw_cosine": 0.7501389980316162,
+      "sparse_cosine": 0.41915783286094666,
+      "jaccard": 0.20481927710843373,
+      "polarity_coordinates": 6583
+    },
+    {
+      "replicate": 65,
+      "raw_cosine": 0.629335343837738,
+      "sparse_cosine": 0.16611960530281067,
+      "jaccard": 0.08695652173913043,
+      "polarity_coordinates": 7589
+    },
+    {
+      "replicate": 66,
+      "raw_cosine": 0.7025097012519836,
+      "sparse_cosine": 0.21678762137889862,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 7916
+    },
+    {
+      "replicate": 67,
+      "raw_cosine": 0.7411305904388428,
+      "sparse_cosine": 0.19814759492874146,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 6728
+    },
+    {
+      "replicate": 68,
+      "raw_cosine": 0.7849166989326477,
+      "sparse_cosine": 0.3780239224433899,
+      "jaccard": 0.20481927710843373,
+      "polarity_coordinates": 8612
+    },
+    {
+      "replicate": 69,
+      "raw_cosine": 0.5267826914787292,
+      "sparse_cosine": 0.28892791271209717,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 7593
+    },
+    {
+      "replicate": 70,
+      "raw_cosine": 0.7876485586166382,
+      "sparse_cosine": 0.2900332510471344,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 7551
+    },
+    {
+      "replicate": 71,
+      "raw_cosine": 0.7812843918800354,
+      "sparse_cosine": 0.23453977704048157,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 7977
+    },
+    {
+      "replicate": 72,
+      "raw_cosine": 0.6647800207138062,
+      "sparse_cosine": 0.44938528537750244,
+      "jaccard": 0.2345679012345679,
+      "polarity_coordinates": 8113
+    },
+    {
+      "replicate": 73,
+      "raw_cosine": 0.6813547611236572,
+      "sparse_cosine": 0.2555701732635498,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 8722
+    },
+    {
+      "replicate": 74,
+      "raw_cosine": 0.461052805185318,
+      "sparse_cosine": 0.12401940673589706,
+      "jaccard": 0.07526881720430108,
+      "polarity_coordinates": 8361
+    },
+    {
+      "replicate": 75,
+      "raw_cosine": 0.3936528265476227,
+      "sparse_cosine": 0.33968585729599,
+      "jaccard": 0.16279069767441862,
+      "polarity_coordinates": 8271
+    },
+    {
+      "replicate": 76,
+      "raw_cosine": 0.6904768943786621,
+      "sparse_cosine": 0.3261037766933441,
+      "jaccard": 0.14942528735632185,
+      "polarity_coordinates": 8670
+    },
+    {
+      "replicate": 77,
+      "raw_cosine": 0.5910473465919495,
+      "sparse_cosine": 0.19296707212924957,
+      "jaccard": 0.0989010989010989,
+      "polarity_coordinates": 10107
+    },
+    {
+      "replicate": 78,
+      "raw_cosine": 0.5458928346633911,
+      "sparse_cosine": 0.22233335673809052,
+      "jaccard": 0.0989010989010989,
+      "polarity_coordinates": 8395
+    },
+    {
+      "replicate": 79,
+      "raw_cosine": 0.745903491973877,
+      "sparse_cosine": 0.25321704149246216,
+      "jaccard": 0.1111111111111111,
+      "polarity_coordinates": 8052
+    },
+    {
+      "replicate": 80,
+      "raw_cosine": 0.5892936587333679,
+      "sparse_cosine": 0.3027791976928711,
+      "jaccard": 0.17647058823529413,
+      "polarity_coordinates": 7675
+    },
+    {
+      "replicate": 81,
+      "raw_cosine": 0.7007154822349548,
+      "sparse_cosine": 0.31370940804481506,
+      "jaccard": 0.14942528735632185,
+      "polarity_coordinates": 7415
+    },
+    {
+      "replicate": 82,
+      "raw_cosine": 0.7570285797119141,
+      "sparse_cosine": 0.30931007862091064,
+      "jaccard": 0.16279069767441862,
+      "polarity_coordinates": 7784
+    },
+    {
+      "replicate": 83,
+      "raw_cosine": 0.7329457402229309,
+      "sparse_cosine": 0.4137859642505646,
+      "jaccard": 0.25,
+      "polarity_coordinates": 7102
+    },
+    {
+      "replicate": 84,
+      "raw_cosine": 0.6912719011306763,
+      "sparse_cosine": 0.2733055651187897,
+      "jaccard": 0.16279069767441862,
+      "polarity_coordinates": 6977
+    },
+    {
+      "replicate": 85,
+      "raw_cosine": 0.7235596776008606,
+      "sparse_cosine": 0.3328409194946289,
+      "jaccard": 0.16279069767441862,
+      "polarity_coordinates": 8830
+    },
+    {
+      "replicate": 86,
+      "raw_cosine": 0.6855909824371338,
+      "sparse_cosine": 0.26998576521873474,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 6923
+    },
+    {
+      "replicate": 87,
+      "raw_cosine": 0.604162871837616,
+      "sparse_cosine": 0.17221486568450928,
+      "jaccard": 0.08695652173913043,
+      "polarity_coordinates": 10141
+    },
+    {
+      "replicate": 88,
+      "raw_cosine": 0.6621923446655273,
+      "sparse_cosine": 0.3356655538082123,
+      "jaccard": 0.14942528735632185,
+      "polarity_coordinates": 7759
+    },
+    {
+      "replicate": 89,
+      "raw_cosine": 0.7572506070137024,
+      "sparse_cosine": 0.3119885325431824,
+      "jaccard": 0.17647058823529413,
+      "polarity_coordinates": 7265
+    },
+    {
+      "replicate": 90,
+      "raw_cosine": 0.7302517890930176,
+      "sparse_cosine": 0.30433401465415955,
+      "jaccard": 0.16279069767441862,
+      "polarity_coordinates": 7758
+    },
+    {
+      "replicate": 91,
+      "raw_cosine": 0.5187519788742065,
+      "sparse_cosine": 0.2536439299583435,
+      "jaccard": 0.0989010989010989,
+      "polarity_coordinates": 7548
+    },
+    {
+      "replicate": 92,
+      "raw_cosine": 0.6259717345237732,
+      "sparse_cosine": 0.2094488888978958,
+      "jaccard": 0.07526881720430108,
+      "polarity_coordinates": 6928
+    },
+    {
+      "replicate": 93,
+      "raw_cosine": 0.596720278263092,
+      "sparse_cosine": 0.3343762755393982,
+      "jaccard": 0.17647058823529413,
+      "polarity_coordinates": 7970
+    },
+    {
+      "replicate": 94,
+      "raw_cosine": 0.7299314141273499,
+      "sparse_cosine": 0.36346474289894104,
+      "jaccard": 0.19047619047619047,
+      "polarity_coordinates": 7790
+    },
+    {
+      "replicate": 95,
+      "raw_cosine": 0.4922184348106384,
+      "sparse_cosine": 0.22673891484737396,
+      "jaccard": 0.1111111111111111,
+      "polarity_coordinates": 8069
+    },
+    {
+      "replicate": 96,
+      "raw_cosine": 0.7264858484268188,
+      "sparse_cosine": 0.23393668234348297,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 6525
+    },
+    {
+      "replicate": 97,
+      "raw_cosine": 0.5085458159446716,
+      "sparse_cosine": 0.248790442943573,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 9413
+    },
+    {
+      "replicate": 98,
+      "raw_cosine": 0.6890342235565186,
+      "sparse_cosine": 0.294326514005661,
+      "jaccard": 0.14942528735632185,
+      "polarity_coordinates": 8162
+    },
+    {
+      "replicate": 99,
+      "raw_cosine": 0.5941062569618225,
+      "sparse_cosine": 0.285016804933548,
+      "jaccard": 0.14942528735632185,
+      "polarity_coordinates": 7482
+    },
+    {
+      "replicate": 100,
+      "raw_cosine": 0.5546315908432007,
+      "sparse_cosine": 0.14528773725032806,
+      "jaccard": 0.07526881720430108,
+      "polarity_coordinates": 7185
+    },
+    {
+      "replicate": 101,
+      "raw_cosine": 0.5829972624778748,
+      "sparse_cosine": 0.26429468393325806,
+      "jaccard": 0.0989010989010989,
+      "polarity_coordinates": 6674
+    },
+    {
+      "replicate": 102,
+      "raw_cosine": 0.6954066753387451,
+      "sparse_cosine": 0.17982353270053864,
+      "jaccard": 0.08695652173913043,
+      "polarity_coordinates": 8709
+    },
+    {
+      "replicate": 103,
+      "raw_cosine": 0.35372230410575867,
+      "sparse_cosine": 0.22030116617679596,
+      "jaccard": 0.0989010989010989,
+      "polarity_coordinates": 8536
+    },
+    {
+      "replicate": 104,
+      "raw_cosine": 0.5728700757026672,
+      "sparse_cosine": 0.3584003150463104,
+      "jaccard": 0.21951219512195122,
+      "polarity_coordinates": 7579
+    },
+    {
+      "replicate": 105,
+      "raw_cosine": 0.6549946665763855,
+      "sparse_cosine": 0.1923920214176178,
+      "jaccard": 0.07526881720430108,
+      "polarity_coordinates": 8336
+    },
+    {
+      "replicate": 106,
+      "raw_cosine": 0.6418001651763916,
+      "sparse_cosine": 0.14471645653247833,
+      "jaccard": 0.06382978723404255,
+      "polarity_coordinates": 8660
+    },
+    {
+      "replicate": 107,
+      "raw_cosine": 0.45242050290107727,
+      "sparse_cosine": 0.2532106935977936,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 7473
+    },
+    {
+      "replicate": 108,
+      "raw_cosine": 0.4956265389919281,
+      "sparse_cosine": 0.2877514064311981,
+      "jaccard": 0.16279069767441862,
+      "polarity_coordinates": 8587
+    },
+    {
+      "replicate": 109,
+      "raw_cosine": 0.6632169485092163,
+      "sparse_cosine": 0.2460678368806839,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 8355
+    },
+    {
+      "replicate": 110,
+      "raw_cosine": 0.5142756104469299,
+      "sparse_cosine": 0.2571391463279724,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 9305
+    },
+    {
+      "replicate": 111,
+      "raw_cosine": 0.6107292771339417,
+      "sparse_cosine": 0.1956077218055725,
+      "jaccard": 0.07526881720430108,
+      "polarity_coordinates": 6731
+    },
+    {
+      "replicate": 112,
+      "raw_cosine": 0.7250390648841858,
+      "sparse_cosine": 0.3368186056613922,
+      "jaccard": 0.14942528735632185,
+      "polarity_coordinates": 8272
+    },
+    {
+      "replicate": 113,
+      "raw_cosine": 0.4413769543170929,
+      "sparse_cosine": 0.2171122133731842,
+      "jaccard": 0.0989010989010989,
+      "polarity_coordinates": 8584
+    },
+    {
+      "replicate": 114,
+      "raw_cosine": 0.4384620189666748,
+      "sparse_cosine": 0.17376522719860077,
+      "jaccard": 0.0989010989010989,
+      "polarity_coordinates": 8580
+    },
+    {
+      "replicate": 115,
+      "raw_cosine": 0.7815853357315063,
+      "sparse_cosine": 0.357942670583725,
+      "jaccard": 0.21951219512195122,
+      "polarity_coordinates": 8266
+    },
+    {
+      "replicate": 116,
+      "raw_cosine": 0.7329225540161133,
+      "sparse_cosine": 0.3750375807285309,
+      "jaccard": 0.19047619047619047,
+      "polarity_coordinates": 7385
+    },
+    {
+      "replicate": 117,
+      "raw_cosine": 0.5722343921661377,
+      "sparse_cosine": 0.21449442207813263,
+      "jaccard": 0.0989010989010989,
+      "polarity_coordinates": 8333
+    },
+    {
+      "replicate": 118,
+      "raw_cosine": 0.5887859463691711,
+      "sparse_cosine": 0.18428759276866913,
+      "jaccard": 0.08695652173913043,
+      "polarity_coordinates": 8914
+    },
+    {
+      "replicate": 119,
+      "raw_cosine": 0.5770949125289917,
+      "sparse_cosine": 0.24337458610534668,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 8512
+    },
+    {
+      "replicate": 120,
+      "raw_cosine": 0.6690322756767273,
+      "sparse_cosine": 0.280737966299057,
+      "jaccard": 0.1111111111111111,
+      "polarity_coordinates": 10341
+    },
+    {
+      "replicate": 121,
+      "raw_cosine": 0.674827516078949,
+      "sparse_cosine": 0.32219845056533813,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 7407
+    },
+    {
+      "replicate": 122,
+      "raw_cosine": 0.4065898358821869,
+      "sparse_cosine": 0.08068832755088806,
+      "jaccard": 0.041666666666666664,
+      "polarity_coordinates": 9157
+    },
+    {
+      "replicate": 123,
+      "raw_cosine": 0.7455794811248779,
+      "sparse_cosine": 0.30950412154197693,
+      "jaccard": 0.17647058823529413,
+      "polarity_coordinates": 7914
+    },
+    {
+      "replicate": 124,
+      "raw_cosine": 0.8039177656173706,
+      "sparse_cosine": 0.30246520042419434,
+      "jaccard": 0.17647058823529413,
+      "polarity_coordinates": 7868
+    },
+    {
+      "replicate": 125,
+      "raw_cosine": 0.6009508371353149,
+      "sparse_cosine": 0.2867060601711273,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 8207
+    },
+    {
+      "replicate": 126,
+      "raw_cosine": 0.755585789680481,
+      "sparse_cosine": 0.30134356021881104,
+      "jaccard": 0.16279069767441862,
+      "polarity_coordinates": 7725
+    },
+    {
+      "replicate": 127,
+      "raw_cosine": 0.5498911142349243,
+      "sparse_cosine": 0.1945139765739441,
+      "jaccard": 0.0989010989010989,
+      "polarity_coordinates": 9265
+    },
+    {
+      "replicate": 128,
+      "raw_cosine": 0.6085565090179443,
+      "sparse_cosine": 0.23928202688694,
+      "jaccard": 0.14942528735632185,
+      "polarity_coordinates": 9137
+    },
+    {
+      "replicate": 129,
+      "raw_cosine": 0.37294483184814453,
+      "sparse_cosine": 0.20148590207099915,
+      "jaccard": 0.08695652173913043,
+      "polarity_coordinates": 8318
+    },
+    {
+      "replicate": 130,
+      "raw_cosine": 0.5990177989006042,
+      "sparse_cosine": 0.16073881089687347,
+      "jaccard": 0.07526881720430108,
+      "polarity_coordinates": 9287
+    },
+    {
+      "replicate": 131,
+      "raw_cosine": 0.6436036229133606,
+      "sparse_cosine": 0.34666505455970764,
+      "jaccard": 0.16279069767441862,
+      "polarity_coordinates": 7410
+    },
+    {
+      "replicate": 132,
+      "raw_cosine": 0.6978331208229065,
+      "sparse_cosine": 0.1740654557943344,
+      "jaccard": 0.06382978723404255,
+      "polarity_coordinates": 8416
+    },
+    {
+      "replicate": 133,
+      "raw_cosine": 0.7336294651031494,
+      "sparse_cosine": 0.2035548985004425,
+      "jaccard": 0.0989010989010989,
+      "polarity_coordinates": 9648
+    },
+    {
+      "replicate": 134,
+      "raw_cosine": 0.4903016686439514,
+      "sparse_cosine": 0.1732374131679535,
+      "jaccard": 0.07526881720430108,
+      "polarity_coordinates": 8358
+    },
+    {
+      "replicate": 135,
+      "raw_cosine": 0.6658607125282288,
+      "sparse_cosine": 0.2767678201198578,
+      "jaccard": 0.14942528735632185,
+      "polarity_coordinates": 8191
+    },
+    {
+      "replicate": 136,
+      "raw_cosine": 0.6024250388145447,
+      "sparse_cosine": 0.22388099133968353,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 7792
+    },
+    {
+      "replicate": 137,
+      "raw_cosine": 0.8098496794700623,
+      "sparse_cosine": 0.39867985248565674,
+      "jaccard": 0.20481927710843373,
+      "polarity_coordinates": 6626
+    },
+    {
+      "replicate": 138,
+      "raw_cosine": 0.44629669189453125,
+      "sparse_cosine": 0.17972032725811005,
+      "jaccard": 0.0989010989010989,
+      "polarity_coordinates": 9586
+    },
+    {
+      "replicate": 139,
+      "raw_cosine": 0.5201817750930786,
+      "sparse_cosine": 0.19535009562969208,
+      "jaccard": 0.1111111111111111,
+      "polarity_coordinates": 7562
+    },
+    {
+      "replicate": 140,
+      "raw_cosine": 0.7154887318611145,
+      "sparse_cosine": 0.3398408889770508,
+      "jaccard": 0.16279069767441862,
+      "polarity_coordinates": 9703
+    },
+    {
+      "replicate": 141,
+      "raw_cosine": 0.6353186368942261,
+      "sparse_cosine": 0.24721312522888184,
+      "jaccard": 0.1111111111111111,
+      "polarity_coordinates": 8643
+    },
+    {
+      "replicate": 142,
+      "raw_cosine": 0.6806656122207642,
+      "sparse_cosine": 0.2556626796722412,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 8711
+    },
+    {
+      "replicate": 143,
+      "raw_cosine": 0.25419849157333374,
+      "sparse_cosine": 0.1825798600912094,
+      "jaccard": 0.07526881720430108,
+      "polarity_coordinates": 9640
+    },
+    {
+      "replicate": 144,
+      "raw_cosine": 0.7315222024917603,
+      "sparse_cosine": 0.24381808936595917,
+      "jaccard": 0.1111111111111111,
+      "polarity_coordinates": 7125
+    },
+    {
+      "replicate": 145,
+      "raw_cosine": 0.5630971789360046,
+      "sparse_cosine": 0.20691421627998352,
+      "jaccard": 0.08695652173913043,
+      "polarity_coordinates": 7947
+    },
+    {
+      "replicate": 146,
+      "raw_cosine": 0.4980652630329132,
+      "sparse_cosine": 0.10002772510051727,
+      "jaccard": 0.05263157894736842,
+      "polarity_coordinates": 7228
+    },
+    {
+      "replicate": 147,
+      "raw_cosine": 0.7499908804893494,
+      "sparse_cosine": 0.3317249119281769,
+      "jaccard": 0.14942528735632185,
+      "polarity_coordinates": 7649
+    },
+    {
+      "replicate": 148,
+      "raw_cosine": 0.6396009922027588,
+      "sparse_cosine": 0.22136418521404266,
+      "jaccard": 0.1111111111111111,
+      "polarity_coordinates": 8311
+    },
+    {
+      "replicate": 149,
+      "raw_cosine": 0.6041306853294373,
+      "sparse_cosine": 0.3426293432712555,
+      "jaccard": 0.14942528735632185,
+      "polarity_coordinates": 7906
+    },
+    {
+      "replicate": 150,
+      "raw_cosine": 0.5428683757781982,
+      "sparse_cosine": 0.1259448081254959,
+      "jaccard": 0.06382978723404255,
+      "polarity_coordinates": 9770
+    },
+    {
+      "replicate": 151,
+      "raw_cosine": 0.6907287836074829,
+      "sparse_cosine": 0.2793565094470978,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 7935
+    },
+    {
+      "replicate": 152,
+      "raw_cosine": 0.6804201602935791,
+      "sparse_cosine": 0.15514564514160156,
+      "jaccard": 0.08695652173913043,
+      "polarity_coordinates": 8896
+    },
+    {
+      "replicate": 153,
+      "raw_cosine": 0.6323328614234924,
+      "sparse_cosine": 0.3643077611923218,
+      "jaccard": 0.17647058823529413,
+      "polarity_coordinates": 8535
+    },
+    {
+      "replicate": 154,
+      "raw_cosine": 0.8092573881149292,
+      "sparse_cosine": 0.29807811975479126,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 8460
+    },
+    {
+      "replicate": 155,
+      "raw_cosine": 0.7803615927696228,
+      "sparse_cosine": 0.3681069314479828,
+      "jaccard": 0.21951219512195122,
+      "polarity_coordinates": 7966
+    },
+    {
+      "replicate": 156,
+      "raw_cosine": 0.7529587745666504,
+      "sparse_cosine": 0.2459617704153061,
+      "jaccard": 0.14942528735632185,
+      "polarity_coordinates": 7877
+    },
+    {
+      "replicate": 157,
+      "raw_cosine": 0.6950675249099731,
+      "sparse_cosine": 0.3523843586444855,
+      "jaccard": 0.16279069767441862,
+      "polarity_coordinates": 6931
+    },
+    {
+      "replicate": 158,
+      "raw_cosine": 0.5742470622062683,
+      "sparse_cosine": 0.14330652356147766,
+      "jaccard": 0.05263157894736842,
+      "polarity_coordinates": 7632
+    },
+    {
+      "replicate": 159,
+      "raw_cosine": 0.6192328929901123,
+      "sparse_cosine": 0.27392691373825073,
+      "jaccard": 0.1111111111111111,
+      "polarity_coordinates": 6830
+    },
+    {
+      "replicate": 160,
+      "raw_cosine": 0.7675835490226746,
+      "sparse_cosine": 0.2945002019405365,
+      "jaccard": 0.14942528735632185,
+      "polarity_coordinates": 8201
+    },
+    {
+      "replicate": 161,
+      "raw_cosine": 0.7150034308433533,
+      "sparse_cosine": 0.25418010354042053,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 8236
+    },
+    {
+      "replicate": 162,
+      "raw_cosine": 0.7213702201843262,
+      "sparse_cosine": 0.26691344380378723,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 7229
+    },
+    {
+      "replicate": 163,
+      "raw_cosine": 0.6486610174179077,
+      "sparse_cosine": 0.196000337600708,
+      "jaccard": 0.0989010989010989,
+      "polarity_coordinates": 8166
+    },
+    {
+      "replicate": 164,
+      "raw_cosine": 0.6990631222724915,
+      "sparse_cosine": 0.17478342354297638,
+      "jaccard": 0.08695652173913043,
+      "polarity_coordinates": 8529
+    },
+    {
+      "replicate": 165,
+      "raw_cosine": 0.5914873480796814,
+      "sparse_cosine": 0.2836630940437317,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 7634
+    },
+    {
+      "replicate": 166,
+      "raw_cosine": 0.7570672631263733,
+      "sparse_cosine": 0.35631224513053894,
+      "jaccard": 0.19047619047619047,
+      "polarity_coordinates": 7734
+    },
+    {
+      "replicate": 167,
+      "raw_cosine": 0.3990410566329956,
+      "sparse_cosine": 0.2234688550233841,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 8324
+    },
+    {
+      "replicate": 168,
+      "raw_cosine": 0.6963124871253967,
+      "sparse_cosine": 0.12960541248321533,
+      "jaccard": 0.05263157894736842,
+      "polarity_coordinates": 7952
+    },
+    {
+      "replicate": 169,
+      "raw_cosine": 0.8107715845108032,
+      "sparse_cosine": 0.46735721826553345,
+      "jaccard": 0.21951219512195122,
+      "polarity_coordinates": 8769
+    },
+    {
+      "replicate": 170,
+      "raw_cosine": 0.6610945463180542,
+      "sparse_cosine": 0.272083580493927,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 9588
+    },
+    {
+      "replicate": 171,
+      "raw_cosine": 0.6777253150939941,
+      "sparse_cosine": 0.20952793955802917,
+      "jaccard": 0.1111111111111111,
+      "polarity_coordinates": 9632
+    },
+    {
+      "replicate": 172,
+      "raw_cosine": 0.3335592448711395,
+      "sparse_cosine": 0.2063336968421936,
+      "jaccard": 0.0989010989010989,
+      "polarity_coordinates": 8042
+    },
+    {
+      "replicate": 173,
+      "raw_cosine": 0.6010589003562927,
+      "sparse_cosine": 0.23708124458789825,
+      "jaccard": 0.1111111111111111,
+      "polarity_coordinates": 6169
+    },
+    {
+      "replicate": 174,
+      "raw_cosine": 0.623017430305481,
+      "sparse_cosine": 0.1627899408340454,
+      "jaccard": 0.06382978723404255,
+      "polarity_coordinates": 8079
+    },
+    {
+      "replicate": 175,
+      "raw_cosine": 0.545359194278717,
+      "sparse_cosine": 0.14086836576461792,
+      "jaccard": 0.07526881720430108,
+      "polarity_coordinates": 7831
+    },
+    {
+      "replicate": 176,
+      "raw_cosine": 0.6201952695846558,
+      "sparse_cosine": 0.250688761472702,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 7632
+    },
+    {
+      "replicate": 177,
+      "raw_cosine": 0.3821187913417816,
+      "sparse_cosine": 0.12868568301200867,
+      "jaccard": 0.06382978723404255,
+      "polarity_coordinates": 8344
+    },
+    {
+      "replicate": 178,
+      "raw_cosine": 0.6193836331367493,
+      "sparse_cosine": 0.06986153870820999,
+      "jaccard": 0.041666666666666664,
+      "polarity_coordinates": 8790
+    },
+    {
+      "replicate": 179,
+      "raw_cosine": 0.6608984470367432,
+      "sparse_cosine": 0.21122615039348602,
+      "jaccard": 0.08695652173913043,
+      "polarity_coordinates": 7694
+    },
+    {
+      "replicate": 180,
+      "raw_cosine": 0.4729829728603363,
+      "sparse_cosine": 0.21174748241901398,
+      "jaccard": 0.07526881720430108,
+      "polarity_coordinates": 7861
+    },
+    {
+      "replicate": 181,
+      "raw_cosine": 0.5603659749031067,
+      "sparse_cosine": 0.14823214709758759,
+      "jaccard": 0.07526881720430108,
+      "polarity_coordinates": 9271
+    },
+    {
+      "replicate": 182,
+      "raw_cosine": 0.5950868725776672,
+      "sparse_cosine": 0.2658384144306183,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 6935
+    },
+    {
+      "replicate": 183,
+      "raw_cosine": 0.684002697467804,
+      "sparse_cosine": 0.32338273525238037,
+      "jaccard": 0.17647058823529413,
+      "polarity_coordinates": 7765
+    },
+    {
+      "replicate": 184,
+      "raw_cosine": 0.7354966998100281,
+      "sparse_cosine": 0.3183046281337738,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 7831
+    },
+    {
+      "replicate": 185,
+      "raw_cosine": 0.570253312587738,
+      "sparse_cosine": 0.41422972083091736,
+      "jaccard": 0.20481927710843373,
+      "polarity_coordinates": 8077
+    },
+    {
+      "replicate": 186,
+      "raw_cosine": 0.5728095769882202,
+      "sparse_cosine": 0.31808388233184814,
+      "jaccard": 0.14942528735632185,
+      "polarity_coordinates": 9231
+    },
+    {
+      "replicate": 187,
+      "raw_cosine": 0.7813584208488464,
+      "sparse_cosine": 0.3368982970714569,
+      "jaccard": 0.13636363636363635,
+      "polarity_coordinates": 7903
+    },
+    {
+      "replicate": 188,
+      "raw_cosine": 0.513414740562439,
+      "sparse_cosine": 0.17466817796230316,
+      "jaccard": 0.0989010989010989,
+      "polarity_coordinates": 8329
+    },
+    {
+      "replicate": 189,
+      "raw_cosine": 0.5936289429664612,
+      "sparse_cosine": 0.20366142690181732,
+      "jaccard": 0.08695652173913043,
+      "polarity_coordinates": 7972
+    },
+    {
+      "replicate": 190,
+      "raw_cosine": 0.7493602633476257,
+      "sparse_cosine": 0.25851669907569885,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 7931
+    },
+    {
+      "replicate": 191,
+      "raw_cosine": 0.748744547367096,
+      "sparse_cosine": 0.25563833117485046,
+      "jaccard": 0.14942528735632185,
+      "polarity_coordinates": 7987
+    },
+    {
+      "replicate": 192,
+      "raw_cosine": 0.6092373728752136,
+      "sparse_cosine": 0.2710455656051636,
+      "jaccard": 0.0989010989010989,
+      "polarity_coordinates": 6814
+    },
+    {
+      "replicate": 193,
+      "raw_cosine": 0.6449258327484131,
+      "sparse_cosine": 0.22969433665275574,
+      "jaccard": 0.08695652173913043,
+      "polarity_coordinates": 7897
+    },
+    {
+      "replicate": 194,
+      "raw_cosine": 0.487160861492157,
+      "sparse_cosine": 0.29434680938720703,
+      "jaccard": 0.16279069767441862,
+      "polarity_coordinates": 8968
+    },
+    {
+      "replicate": 195,
+      "raw_cosine": 0.5475805997848511,
+      "sparse_cosine": 0.286316841840744,
+      "jaccard": 0.14942528735632185,
+      "polarity_coordinates": 9831
+    },
+    {
+      "replicate": 196,
+      "raw_cosine": 0.7308920621871948,
+      "sparse_cosine": 0.43868958950042725,
+      "jaccard": 0.2345679012345679,
+      "polarity_coordinates": 7320
+    },
+    {
+      "replicate": 197,
+      "raw_cosine": 0.6880267262458801,
+      "sparse_cosine": 0.37570562958717346,
+      "jaccard": 0.20481927710843373,
+      "polarity_coordinates": 8802
+    },
+    {
+      "replicate": 198,
+      "raw_cosine": 0.6539238095283508,
+      "sparse_cosine": 0.3250163495540619,
+      "jaccard": 0.14942528735632185,
+      "polarity_coordinates": 8436
+    },
+    {
+      "replicate": 199,
+      "raw_cosine": 0.7406212091445923,
+      "sparse_cosine": 0.26288479566574097,
+      "jaccard": 0.12359550561797752,
+      "polarity_coordinates": 7300
+    }
+  ]
+}

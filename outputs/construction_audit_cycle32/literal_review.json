@@ -1,0 +1,172 @@
+[
+  {
+    "request_id": "4da73c91d5c9de398b566ef4",
+    "root_id": "047a90ce054944d46ac7d55a0d00bf0431ef9a733858ff96c4462989dfb10b4e",
+    "category": "genuine_incomplete",
+    "literal_value": null,
+    "components": null,
+    "note": "No EOS; answer truncation with sign confusion",
+    "reference_hidden": true,
+    "body_sha256": "b33b77750dcc4175f98c4f4631360c7ad0795cef94b49e575841a40966ad9d9a"
+  },
+  {
+    "request_id": "7c44470fbb11b20f184ea18b",
+    "root_id": "07ac88e84e9c3c9bebeb53db7147a1fb2a1cc02f84d983e9d9679038534e367e",
+    "category": "multi_component_answer",
+    "literal_value": null,
+    "components": [
+      "10",
+      "13"
+    ],
+    "note": "Separate typed component fields; not a single scalar; do not sum or pick a component using gold",
+    "reference_hidden": true,
+    "body_sha256": "453f865e464ddf7cbfea0f0d9bf50a881d7e3a96ca71b971030e187b4aa6ce8f"
+  },
+  {
+    "request_id": "93267876854f8b298c927345",
+    "root_id": "07ac88e84e9c3c9bebeb53db7147a1fb2a1cc02f84d983e9d9679038534e367e",
+    "category": "recoverable_literal_field",
+    "literal_value": "23",
+    "components": null,
+    "note": "Literal empty boxed command in quoted instruction precedes unambiguous final boxed 23; parser treats empty box as answer field",
+    "reference_hidden": true,
+    "body_sha256": "8fe88692e857965d2d11518273ab4d7e6060f084438a03b6d1a68bc626988bd0"
+  },
+  {
+    "request_id": "aeccd2227321beb499cea7e4",
+    "root_id": "07ac88e84e9c3c9bebeb53db7147a1fb2a1cc02f84d983e9d9679038534e367e",
+    "category": "multi_component_answer",
+    "literal_value": null,
+    "components": [
+      "10",
+      "13"
+    ],
+    "note": "Separate typed component fields; not a single scalar; do not sum or pick a component using gold",
+    "reference_hidden": true,
+    "body_sha256": "1298feab01f7387453342dd75e2cbae791b58e8fd157c602b85f9b78b415a1b9"
+  },
+  {
+    "request_id": "defae30ebcaf5e4c33184259",
+    "root_id": "07ac88e84e9c3c9bebeb53db7147a1fb2a1cc02f84d983e9d9679038534e367e",
+    "category": "multi_component_answer",
+    "literal_value": null,
+    "components": [
+      "10",
+      "13"
+    ],
+    "note": "Separate typed component fields; not a single scalar; do not sum or pick a component using gold",
+    "reference_hidden": true,
+    "body_sha256": "82249e69253a7751179556dcd54998c579886ea9c7d50104c0065a3386134684"
+  },
+  {
+    "request_id": "4cb34081a6679063732a6440",
+    "root_id": "239d4b590f613e3a91c028ad6d223946b50789ee8ebbe3021d0e48b0328eafb2",
+    "category": "genuine_incomplete",
+    "literal_value": null,
+    "components": null,
+    "note": "No thinking closure; repetitive cupcake reasoning; no final field",
+    "reference_hidden": true,
+    "body_sha256": "fae5c51957e4a4f49196be2ae795e1f71c116b993551b42a4d8b698f2b52e361"
+  },
+  {
+    "request_id": "7b22f7c37940542b9ad51a7f",
+    "root_id": "8f39cbd2e759118acd85903f98cc28dadbd3479cf058a5ec76133d4cd019fa5b",
+    "category": "recoverable_literal_field",
+    "literal_value": "3440",
+    "components": null,
+    "note": "Distinct boxes label intermediate components 1440 and 2000; explicit final answer is 3440",
+    "reference_hidden": true,
+    "body_sha256": "d9d9f42390b2dde8c138901f5227985c78b1612fbf14baa14d3f20c26afaaaa6"
+  },
+  {
+    "request_id": "072482a70c1860089c637255",
+    "root_id": "cb0cb293d8b01e040aa6306af4547a0121ff9e9e5debbe08817c0b3235519c30",
+    "category": "multi_component_answer",
+    "literal_value": null,
+    "components": [
+      "74",
+      "39"
+    ],
+    "note": "Separate typed component fields; not a single scalar; do not sum or pick a component using gold",
+    "reference_hidden": true,
+    "body_sha256": "7e772986080d6bba2ec9082f59c685bfe66bac0e0e0777122800cef92d297a46"
+  },
+  {
+    "request_id": "0c8dfeea6940ce0eb90742ca",
+    "root_id": "cb0cb293d8b01e040aa6306af4547a0121ff9e9e5debbe08817c0b3235519c30",
+    "category": "multi_component_answer",
+    "literal_value": null,
+    "components": [
+      "74",
+      "39"
+    ],
+    "note": "Separate typed component fields; not a single scalar; do not sum or pick a component using gold",
+    "reference_hidden": true,
+    "body_sha256": "24a8a2f5551a0901ca3dca1da6b0b2e0b9c9ea660eebdf7f1a387e0a37a4f87c"
+  },
+  {
+    "request_id": "4d26d36b7b89f7325e06cf01",
+    "root_id": "cb0cb293d8b01e040aa6306af4547a0121ff9e9e5debbe08817c0b3235519c30",
+    "category": "multi_component_answer",
+    "literal_value": null,
+    "components": [
+      "74",
+      "39"
+    ],
+    "note": "Separate typed component fields; not a single scalar; do not sum or pick a component using gold",
+    "reference_hidden": true,
+    "body_sha256": "d3d473f96c80b3abd0b303584acb6f66609a36fb027a7897f8947f08bcbd8752"
+  },
+  {
+    "request_id": "635af76078c3e1c9fb4a1f8c",
+    "root_id": "cb0cb293d8b01e040aa6306af4547a0121ff9e9e5debbe08817c0b3235519c30",
+    "category": "multi_component_answer",
+    "literal_value": null,
+    "components": [
+      "74",
+      "39"
+    ],
+    "note": "Separate typed component fields; not a single scalar; do not sum or pick a component using gold",
+    "reference_hidden": true,
+    "body_sha256": "acddf1d60bddaa2e2f0efc9b74f87a0fb0746a7b85bcf55da947497f9bb0edd5"
+  },
+  {
+    "request_id": "a8b08dc2ecf699d5efddf6f0",
+    "root_id": "cb0cb293d8b01e040aa6306af4547a0121ff9e9e5debbe08817c0b3235519c30",
+    "category": "multi_component_answer",
+    "literal_value": null,
+    "components": [
+      "74",
+      "39"
+    ],
+    "note": "Separate typed component fields; not a single scalar; do not sum or pick a component using gold",
+    "reference_hidden": true,
+    "body_sha256": "d1242527aaa58d018bcba32ca1a26998fbdefe8a2e2f8cc4202e83b6dfec1529"
+  },
+  {
+    "request_id": "b1fcc3752d506f4bb8cc38b4",
+    "root_id": "cb0cb293d8b01e040aa6306af4547a0121ff9e9e5debbe08817c0b3235519c30",
+    "category": "multi_component_answer",
+    "literal_value": null,
+    "components": [
+      "74",
+      "39"
+    ],
+    "note": "Separate typed component fields; not a single scalar; do not sum or pick a component using gold",
+    "reference_hidden": true,
+    "body_sha256": "b28194f1cde411e2855a8c945ed24c747bd2c7fdffb004c7e87deca2b5c7b5de"
+  },
+  {
+    "request_id": "d3fa651e25cf12b1efc0f07e",
+    "root_id": "cb0cb293d8b01e040aa6306af4547a0121ff9e9e5debbe08817c0b3235519c30",
+    "category": "multi_component_answer",
+    "literal_value": null,
+    "components": [
+      "74",
+      "39"
+    ],
+    "note": "Separate typed component fields; not a single scalar; do not sum or pick a component using gold",
+    "reference_hidden": true,
+    "body_sha256": "9e21d1e0c5c9061588b267edc3911be49ec65b60f50f8ec561da4d0521bfbfbc"
+  }
+]

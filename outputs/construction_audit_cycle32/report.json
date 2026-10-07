@@ -1,0 +1,286 @@
+{
+  "literal_review_counts": {
+    "genuine_incomplete": 2,
+    "multi_component_answer": 10,
+    "recoverable_literal_field": 2
+  },
+  "recoverable_request_ids": [
+    "93267876854f8b298c927345",
+    "7b22f7c37940542b9ad51a7f"
+  ],
+  "literal_recovery_sensitivity": {
+    "original_coverage": 0.99453125,
+    "new_coverage": 0.9953125,
+    "mixed_questions_before": 36,
+    "mixed_questions_after": 36,
+    "not_an_executed_parser_fix": true
+  },
+  "semantic_review_counts": {
+    "all_wrong": {
+      "ambiguous": 4,
+      "reference_error": 4,
+      "valid": 4
+    },
+    "mixed": {
+      "valid": 29,
+      "ambiguous": 4,
+      "underspecified": 1,
+      "unit_contract_mismatch": 1,
+      "reference_error": 1
+    },
+    "unresolved_nonmixed": {
+      "valid": 1,
+      "answer_shape_ambiguity": 2,
+      "reference_error": 1
+    }
+  },
+  "mixed_roots_flagged_for_sensitivity": [
+    "193d4b0ff5ede06bf1fef446095e15cd26489006346d2cc6aba37d3b50c84910",
+    "8e933eaf0678142064852fc3f0c3f6dbb024b14ec1f95bd4db86ea7fef037729",
+    "99c45344d046b59f9aafbe5acb0e4c708931ce198e2b963e55a78b8faf7d5e62",
+    "bf19dbc0f917520a13f02054575e29411ea35dff4f3604f92e00850ca9f28895",
+    "c2f1fcc7146cf1cbcd99c7b2baa31bece405bac8778ea16f2f0cb1b0b04d37fe",
+    "c44b4d4d24f5d1630a8d03fa6fb814b6cb78a3cfacd097504355b9ffdeb741fe",
+    "c80d354b0a761df4f6666660a1daa51cf03ae62d719e1280600adfc951e8ecb6"
+  ],
+  "geometry": {
+    "original": {
+      "n_questions": 36,
+      "polarity_coordinates": 5872,
+      "split_half": {
+        "raw_cosine": {
+          "n": 200,
+          "missing": 0,
+          "min": -0.7098686695098877,
+          "quantiles_05_50_95": [
+            -0.5515547156333923,
+            -0.19455527514219284,
+            0.020321934390813017
+          ]
+        },
+        "sparse_cosine": {
+          "n": 200,
+          "missing": 0,
+          "min": -0.13433843851089478,
+          "quantiles_05_50_95": [
+            -0.0690882708877325,
+            0.0,
+            0.029976578801870313
+          ]
+        },
+        "jaccard": {
+          "n": 200,
+          "missing": 0,
+          "min": 0.0,
+          "quantiles_05_50_95": [
+            0.0,
+            0.02040816326530612,
+            0.041666666666666664
+          ]
+        }
+      },
+      "leave_one_out": {
+        "raw_cosine": {
+          "n": 36,
+          "missing": 0,
+          "min": 0.9053419828414917,
+          "quantiles_05_50_95": [
+            0.9442673921585083,
+            0.9843973517417908,
+            0.9950810521841049
+          ]
+        },
+        "sparse_cosine": {
+          "n": 36,
+          "missing": 0,
+          "min": 0.7777414321899414,
+          "quantiles_05_50_95": [
+            0.791625440120697,
+            0.8793308138847351,
+            0.9276756644248962
+          ]
+        },
+        "jaccard": {
+          "n": 36,
+          "missing": 0,
+          "min": 0.5384615384615384,
+          "quantiles_05_50_95": [
+            0.5564903846153846,
+            0.7543859649122807,
+            0.8181818181818182
+          ]
+        }
+      },
+      "bootstrap": {
+        "raw_cosine": {
+          "n": 200,
+          "missing": 0,
+          "min": 0.25419849157333374,
+          "quantiles_05_50_95": [
+            0.398771645128727,
+            0.6537080109119415,
+            0.7804077327251434
+          ]
+        },
+        "sparse_cosine": {
+          "n": 200,
+          "missing": 0,
+          "min": 0.06986153870820999,
+          "quantiles_05_50_95": [
+            0.1403052181005478,
+            0.25560425221920013,
+            0.375070983171463
+          ]
+        },
+        "jaccard": {
+          "n": 200,
+          "missing": 0,
+          "min": 0.041666666666666664,
+          "quantiles_05_50_95": [
+            0.06382978723404255,
+            0.12359550561797752,
+            0.20481927710843373
+          ]
+        }
+      },
+      "median_shared_coordinates": 2.0,
+      "full_coordinates_retained_in_at_least_half_bootstraps": 3
+    },
+    "clean": {
+      "n_questions": 29,
+      "polarity_coordinates": 6504,
+      "split_half": {
+        "raw_cosine": {
+          "n": 200,
+          "missing": 0,
+          "min": -0.588347852230072,
+          "quantiles_05_50_95": [
+            -0.4530016615986824,
+            -0.10968366637825966,
+            0.1543676160275936
+          ]
+        },
+        "sparse_cosine": {
+          "n": 200,
+          "missing": 0,
+          "min": -0.11288495361804962,
+          "quantiles_05_50_95": [
+            -0.05391152445226908,
+            -0.009426447097212076,
+            0.029367894306778903
+          ]
+        },
+        "jaccard": {
+          "n": 200,
+          "missing": 0,
+          "min": 0.0,
+          "quantiles_05_50_95": [
+            0.0,
+            0.02040816326530612,
+            0.041666666666666664
+          ]
+        }
+      },
+      "leave_one_out": {
+        "raw_cosine": {
+          "n": 29,
+          "missing": 0,
+          "min": 0.9069069027900696,
+          "quantiles_05_50_95": [
+            0.9381616711616516,
+            0.9860289096832275,
+            0.9955416917800903
+          ]
+        },
+        "sparse_cosine": {
+          "n": 29,
+          "missing": 0,
+          "min": 0.7005802392959595,
+          "quantiles_05_50_95": [
+            0.7574379801750183,
+            0.8743289709091187,
+            0.9402227282524108
+          ]
+        },
+        "jaccard": {
+          "n": 29,
+          "missing": 0,
+          "min": 0.5384615384615384,
+          "quantiles_05_50_95": [
+            0.639344262295082,
+            0.7543859649122807,
+            0.8518518518518519
+          ]
+        }
+      },
+      "bootstrap": {
+        "raw_cosine": {
+          "n": 200,
+          "missing": 0,
+          "min": 0.19816230237483978,
+          "quantiles_05_50_95": [
+            0.4647466063499451,
+            0.6970118284225464,
+            0.8286243617534638
+          ]
+        },
+        "sparse_cosine": {
+          "n": 200,
+          "missing": 0,
+          "min": 0.05129406973719597,
+          "quantiles_05_50_95": [
+            0.11697821654379367,
+            0.25935670733451843,
+            0.4283612042665481
+          ]
+        },
+        "jaccard": {
+          "n": 200,
+          "missing": 0,
+          "min": 0.041666666666666664,
+          "quantiles_05_50_95": [
+            0.06382978723404255,
+            0.13636363636363635,
+            0.2345679012345679
+          ]
+        }
+      },
+      "median_shared_coordinates": 2.0,
+      "full_coordinates_retained_in_at_least_half_bootstraps": 2
+    }
+  },
+  "sampling_subsets": {
+    "2": 13.642857142857142,
+    "4": 25.15714285714286,
+    "6": 31.321428571428573,
+    "8": 36.0
+  },
+  "sampling_planning_arithmetic": {
+    "relative_mixed_per_call_four_vs_eight": 1.3976190476190478,
+    "conditional_same_yield_512_questions_four_samples": 40.251428571428576,
+    "new_proposal_max_calls_512x4_plus_128x4": 2560,
+    "iid_standard_error_ratio_36_vs_40": 1.0540925533894598,
+    "scope": "Arithmetic under unchanged yield/variance assumptions; not a prospective model-effect estimate or sample-size guarantee."
+  },
+  "predictions": {
+    "recoverable_literal_field": true,
+    "at_least_one_all_wrong_reference_issue": true,
+    "median_original_half_jaccard_below_point5": true
+  },
+  "provenance": {
+    "outputs/construction_audit_cycle32/parent_before.json": "60f73f6eb07ed3b461ef6607b37f96036fc83c55855316b8762d4a8a46de0896",
+    "outputs/construction_audit_cycle32/literal_review.json": "0445df98334d70cb71f910f8468dc26badfdff4018da48acf758553dbd33c6d9",
+    "outputs/construction_audit_cycle32/semantic_review.json": "7a052aabd0b8dec8f87e82d5017a06f10524f620e851a25eba303f19cecb3525",
+    "outputs/construction_audit_cycle32/geometry_original.json": "141973a8455d234570498f336540519ca4156b5575743e9f8eb3ae22e8e4a1b1",
+    "outputs/construction_audit_cycle32/geometry_clean.json": "8b3c636d049fa8a4c5320e6470e03ca9226b3ca094cb9689c756820ab6dc8791",
+    "outputs/construction_audit_cycle32/sampling.json": "8bdc2b0bd81077c56cd0e07b967871dff1cfb508f663fb11e4247d6d8a5ac772",
+    "/common/users/wx139/code/LazyMode/scripts/audit_construction_cycle32.py": "48a7168aaa79b55ab67b5adb8bfc08e1ac402a117f7a53e910bfcdfe36587972"
+  },
+  "limitations": [
+    "Same-Codex targeted semantic review, not independent human gold.",
+    "268 all-correct roots were not semantically audited; no population reference-error rate or corrected overall mathematical accuracy.",
+    "Clean geometry excludes seven flagged mixed roots and retains frozen labels/weights of other roots; recoverable shop output not added to geometry.",
+    "Repeated partitions/bootstrap overlap and are descriptive; no new independent replication or causal model calls.",
+    "Reference-clean is a conservative sensitivity subset, not proof that every retained reasoning step is valid."
+  ]
+}

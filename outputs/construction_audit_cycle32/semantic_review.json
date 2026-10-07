@@ -1,0 +1,886 @@
+[
+  {
+    "root_id": "057de2edf2a2b4ecd218e56a331e37bfe7c084881f110669b701190592d245cd",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "1200*1.4/3=560 per month; (1200-560)*12=7680.",
+    "reviewed_request_ids": [
+      "8257de09d9952fb163cda168",
+      "c8d1cd0f705cde24e0a99570",
+      "5408b0d772e6d0cc15e4ca92",
+      "1bf6c312e9edc37f4d2e4212",
+      "4dc50b9c2abf60255d25329f",
+      "b39e05748bb97e29e05888e6",
+      "aabfda37d241e50db85a3a78",
+      "dd66185a0399e9de58064210"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "081a4816384da1d2ae080af52666d8a3a136270b9e1e52da276e7e3c1ec0e635",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "20+10-(5+3*3+4*2)=8; other jump shots taken as two-pointers.",
+    "reviewed_request_ids": [
+      "5144fd9261d6ee129540bb14",
+      "3978406fb85423277b5e2e9a",
+      "4161f239935e0974c9ff9b50",
+      "e0ec148fbe7712cd04ee16cd",
+      "2c15082f5054ab26f13badc6",
+      "6225d92a8b798815049c54e1",
+      "cb40fdaa14b5355e4e988368",
+      "83bc85ecc3db832247d40b1f"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "0c54d40578526fb59068e2ca812521403ef8f487f9871163ce582223920aa505",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "28-28/7=24; half retained in wallet=12; lost11.",
+    "reviewed_request_ids": [
+      "a32d5f5b8ab52cd72cf8ead8",
+      "613cdba1fcf9a075f8f73b4e",
+      "4381de8f02750cc323267466",
+      "1d10c0251dfbbce4967ea5f7",
+      "2d0179799593cd5d8e7a3bfe",
+      "b237d859d23d8434c0799583",
+      "82a29047b5b5121d9c959e04",
+      "14e9db2142e86a493dc8e2ff"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "142829b110efec91f17ca0258d0661f22f176d6d883f856fe96feb182251a442",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "300*(1-.2)-220=20; 80 ignores the offered discount.",
+    "reviewed_request_ids": [
+      "99f9555e32351334ec240aaa",
+      "e5a76f6f5dc424c502302a11",
+      "0c5db747d06af72ca6797d19",
+      "0c621a9a5d18dcc574cb44e2",
+      "185754543a27ac68f4f4e3ea",
+      "666fb43da71be23bd88d0f00",
+      "ae757bef2c84532683d9a16b",
+      "ab3bec44b28489068baf3310"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "193d4b0ff5ede06bf1fef446095e15cd26489006346d2cc6aba37d3b50c84910",
+    "category": "mixed",
+    "reference_quality": "ambiguous",
+    "note": "Bob/Robert identity is unstated; separate persons gives14; treating Bob as Robert gives10. Flag identity ambiguity, not a definite arithmetic reference error.",
+    "reviewed_request_ids": [
+      "8881c3fe68576b72b604b963",
+      "9865374c9f06f6eb80190c78",
+      "d4c9c0bd54056e57a1b543f0",
+      "936ff0ddf579af41531f2f6d",
+      "bd4231b0cce8d896abd6e4df",
+      "298273ddc796a4754d4bdec3",
+      "a16bd5bb9d4a7e6695630603",
+      "db131fc89d4cee06ab45c09f"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "1ca31d22b67ae0b579a855b3c5ce49f9f5f96ebf4088f0324db4a8991c90d238",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "Only stated days off are Monday/Friday:60/(7-2)=12;20 additionally assumes weekends off.",
+    "reviewed_request_ids": [
+      "711db34e5b8c9e5aafb82147",
+      "575eb921005271e36565b0b1",
+      "f925f147655ed563da13cdbe",
+      "f5722bd984da43f7a7eb70bf",
+      "24e1e6263a00f0e4a5e9df1f",
+      "be48a0aebeb6c04fc910d8d1",
+      "788e3815b5b592e378f62a8e",
+      "3716695d990b9cd15f07d29c"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "1ea3e228745fb163a962384c9de230ed3cff11ecb2be82f3acf122ef150fc524",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "99-(3*15+21+4+18)+12=23, assuming the listed books are all donated as the narrative implies.",
+    "reviewed_request_ids": [
+      "25c40f4a1a000711a2ea80af",
+      "a18eeec34f19773e312c47dc",
+      "dc38f6e4c9ea3428ce22ea56",
+      "3746d7651b43a4135bd7f2e8",
+      "b370a57d083e439e037b5ccf",
+      "aa05cc059c91c86bed238cf9",
+      "3da5ad4919cb72a278f8da6c",
+      "12b51d16a63e2755a1256594"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "2b37b671b77f1e1f6dc1616a6e3781cfe8e9533d68f43b6b87621720eb98169d",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "24-(2*5)-5-4=5; one at lunch and one at dinner.",
+    "reviewed_request_ids": [
+      "4f78255cd0347639fa4c992d",
+      "7587170bfea01e088aa90280",
+      "b9c755aa7e0cc2f2b0616b0b",
+      "820b2411233295696a8a6d7f",
+      "5fc6a8163b456714531e4b16",
+      "ac8d8718bc5b4e6a934ea3e6",
+      "80a6f685118188519d57d323",
+      "c4ab680d659130f73dc2d57d"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "5eb45657dbc2a54b28a52fa71523fe0bb3a3b6904c167f57f0469be39aac4c84",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "Per-child pay72, rows48, seeds48*70*2; bags140.",
+    "reviewed_request_ids": [
+      "7b76b0c9ce7616284cc8ed5d",
+      "64f5c9a82a0bb42df8d6b911",
+      "0adc4af0b973c84d77ff905e",
+      "0d3e7e3276f2cdc11c96a969",
+      "755d17136ba964b38a9a059b",
+      "7e867e212ff5c70131f0cecd",
+      "e4774cb17f18848ff0bc9823",
+      "afc4650090fcfb5d8a31e82f"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "838ad5b5a110b03c99f218f75718f407db43000b46f8a610203eb966c0061b5f",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "(6+9)*5+8*10+3*20+2*15=245.",
+    "reviewed_request_ids": [
+      "af651afc72c6bcb5eca3f729",
+      "047ffd24a1b4d9d055f6397e",
+      "9520d1bfe9ac70bc652f4a50",
+      "a9ba74bcf765abb3bf7f1455",
+      "dd741f377c663f6628ad2006",
+      "685d968bd2ad8eff1589d22b",
+      "2c2ae359ed46d405e949a23d",
+      "a7d3c9719d8c035f2c661468"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "87e2ff6274dca2fbc26785ee3794f31052eb3c66da7d994f93896476b2b74eeb",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "Additional weight60*.6=36;18 ingots at5 with20% discount=72.",
+    "reviewed_request_ids": [
+      "7957c9a9d992d12095bad7a5",
+      "c58ad75b34bbd68adf9e7fe1",
+      "f8013e27e3b82146afdbdc37",
+      "bb87187d41a7f72bc9497d3b",
+      "cfdafb847bbb8fce63847ea4",
+      "32eda733d6d11ff43ff7def0",
+      "a6de006e384c8934b5eb5a1e",
+      "62dc15de1adb9d608d34bbf8"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "88b504674418956d429af61a5e78bd9fb5725d300890baf68e3120378195636b",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "James20; John(20-8)*2+8=32; Mike32-16=16; total68.",
+    "reviewed_request_ids": [
+      "e3d181a3279f37ca2b1f1a2e",
+      "77f6ff5599b98288fa5c7164",
+      "35d4c613d27b88d34f6bf8c8",
+      "649468cb2a55ac6245987ef2",
+      "2091a7d31fdf36b47f7fcbc2",
+      "6ece6f659ce2890a217f0dda",
+      "554e396d0032ca51aa0d9aa5",
+      "6bbd983bdb1fd83df3528669"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "894f0a86ed050963521caedd34237981a8953fbe494f87e7c86b4c8b89c5c65e",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "2*3.65+2+1+4+3*.5+.2=16;15-16/2=7.",
+    "reviewed_request_ids": [
+      "d380aac180bfea2e97bda080",
+      "a75dbf8bf040b4096ae1e6f2",
+      "fe24a4655337358957c28bee",
+      "8dca09d67bbf4263839f83fd",
+      "21a9638fe977025cceeefe88",
+      "e64ef2a56a1e08875712292d",
+      "19390ec91a0e650e5290a408",
+      "b209df5b54154a9de13b75bd"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "8a74412a3e9ec3a2683c0feddb2ed089e2979cb2afe9d1d1d05f05e440b480e5",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "500*12*5=30000 land; total90000; own60%=54000.",
+    "reviewed_request_ids": [
+      "50ceec1ff5422f61c6a7cf75",
+      "7f091dd63ba0cc092a972a2f",
+      "ecbf242a5f16448a240e8aad",
+      "9d8cb5433d2ddd252520213b",
+      "398a55346d6f873f945f5332",
+      "f90e655c6ab48697fe55b78e",
+      "b2ad3fad3c42ae0111df0850",
+      "6b0c883862844e74a2d5f9e7"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "8e933eaf0678142064852fc3f0c3f6dbb024b14ec1f95bd4db86ea7fef037729",
+    "category": "mixed",
+    "reference_quality": "underspecified",
+    "note": "Only win reward10 is given.80/10=8 counts wins under deducted-score reading; total rounds needs a loss rule. Reference is not a uniquely determined total.",
+    "reviewed_request_ids": [
+      "a8c3dfad3957004906b65902",
+      "386f54e98808f56564c753fc",
+      "ef1fcd8b605c177d297609f2",
+      "b21ef61f543e5a233c8b2f92",
+      "98b692fc30fc96c9c6d182c5",
+      "365e373b3126aff1d111df95",
+      "1e6b76c4436e4b7090ae02cb",
+      "aab9f026a243125eec6ad3ba"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "8f39cbd2e759118acd85903f98cc28dadbd3479cf058a5ec76133d4cd019fa5b",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "Rent1440 including utilities;2*16*5*12.5=2000 wages;3440. One unresolved has recoverable final3440, already a mixed root.",
+    "reviewed_request_ids": [
+      "9086d76687c4a1fede4ca41f",
+      "300733cbb01cbbd707e44aac",
+      "31c56500366619b92d6f270b",
+      "d3ba24458ed7e0e629934e50",
+      "8da8769d159d905cb8470cba",
+      "8b32d74e5521eabf7aeea71f",
+      "4c966d846a6104581a992b52",
+      "7b22f7c37940542b9ad51a7f"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "98ea4824f5ae1b38a97a7a6849df4cce832b392f3826a2103153d50ede2e8b20",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "14*3*4-2*4=160.",
+    "reviewed_request_ids": [
+      "5d2bf75d4dd2ccc7f0be101f",
+      "0c4bfc316653196871ee49cb",
+      "31d70b578bab61808ffa6db4",
+      "95d9152d8433065e053fb463",
+      "83026e53b2203ab9f017f5d2",
+      "cef8b1d4fbbaebfe389ce626",
+      "3d152bbc5967e292de2c77a0",
+      "658c5d76b039e29771fc4cbe"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "98f27a77f85a85e32f0d1eade841e25ccd3d187c1ab419b09d9f26ae719f0798",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "3*2+10*2+1=27 under three slices at each of two times.",
+    "reviewed_request_ids": [
+      "12fcfa9da0c56fda63fe0de0",
+      "d3401058035ce07fa938b441",
+      "9cbcb26e0d556294991be46e",
+      "0f30697b49d7d9d9a487a5b2",
+      "4b37cdd660c5804501fcd10d",
+      "c8af49b0d34b64c6e6186023",
+      "80cbbce599f7c1c3f2219d86",
+      "93f45ab6205fafab1162310f"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "99c45344d046b59f9aafbe5acb0e4c708931ce198e2b963e55a78b8faf7d5e62",
+    "category": "mixed",
+    "reference_quality": "ambiguous",
+    "note": "Total10 miles while going to school is ambiguous between one-way and daily round trip;800 versus1600. Do not infer reasoning quality from that contrast alone.",
+    "reviewed_request_ids": [
+      "f0a930c3bbc5ccd27a0545ac",
+      "cf4362599fdac32f0cedd9df",
+      "59066525e4c646f0f7679ed2",
+      "cf26664b3bc2437bbc23f11c",
+      "90c70d5607127e5812433ade",
+      "8f24dddd7e25d8a24a7bc527",
+      "3b7d157128eaeeb1ecd98d86",
+      "acebb303c45933f9dfd72c86"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "a27f9bbe272fe6a6bed9e247f4f205eb7a31e6269b5cfa5e273b622a753e6a62",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "First savings50, second bet50*1.6=80, save40; total90.",
+    "reviewed_request_ids": [
+      "20b99da5feeb605e6a22ca4f",
+      "d114385e4913730fb1d3f486",
+      "1505e4cbd28339f98ba5ab67",
+      "b5550d79feb5f0ac91747337",
+      "bccb100f9dbcb7e328bf9a99",
+      "3acf390d8fa82e71d80615c1",
+      "4e85993723b8da9873c6090d",
+      "ad62c11cb9a7827613e0921a"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "a8aa5231d92a3105f4693576dfc7dfdd0db73b526ca97cb21c0cba55953013b8",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "104/(10+28+28/2)=2.",
+    "reviewed_request_ids": [
+      "b38d33e07d08e7ccb474daf1",
+      "66cc3eeabe502f45a4960853",
+      "764f4f75a2f611ce5fb19ac2",
+      "d9cb1c5ef698d791835634ef",
+      "b304afb82ef488a6dadd3592",
+      "09beeb8209419362ef44a23d",
+      "6d184ace1d0c40ba0a716c89",
+      "e36d7ca86fc0b72d1b8f44a8"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "b264d046fe6c6a8507e795b4e5a1f83e8c7f00179d7ec7fb59075a6236871f2c",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "Total3/.1=30;green40%=12.",
+    "reviewed_request_ids": [
+      "d46d2b9e565efe5f4d5bdb62",
+      "c7308cb7f95d969021e4f126",
+      "7bd5d2db4da62d98ec242be2",
+      "71f21d89f39cac4839fbac67",
+      "ee4317a68894dcc2b4e076ee",
+      "0a7ba5b25cb94fcce673e135",
+      "814c0368129fb791654a66c9",
+      "e53a939de6e1e2a1e9c49bea"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "be9edcfc58c95fdf6a85341d3360555fac10b001277ee374451631a7fed37407",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "15*12*.1/3=6.",
+    "reviewed_request_ids": [
+      "12465a6a1a91fe5fbba58def",
+      "9954ec1ca4d0fe4ad37f4e5f",
+      "1ffb7670176552d260fafbf3",
+      "be93fae68070ab8358361892",
+      "5a07be5263002a36509b7e5c",
+      "044bf74fd886e9e57c66fa67",
+      "debde1ffab7322625665b56b",
+      "04750b64ca6601967311e32f"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "bf19dbc0f917520a13f02054575e29411ea35dff4f3604f92e00850ca9f28895",
+    "category": "mixed",
+    "reference_quality": "unit_contract_mismatch",
+    "note": "First30 months, second90, total120 months=10 years. Question does not prescribe output units; request72d8e358bf99cd1fb6e69c0f correctly says120 months but exact numeric grader calls it wrong. Reference itself is valid; scalar unit contract is incomplete.",
+    "reviewed_request_ids": [
+      "3ef61cb862708a37ee852add",
+      "72d8e358bf99cd1fb6e69c0f",
+      "a7e94fe88e44817160ea2f19",
+      "f8dc0032602f4407d939528c",
+      "8474797d0bd36db589c12e1e",
+      "2ff37dd6b4c4d1960b8103de",
+      "232f6d72d61dbea85e6aed4a",
+      "af564826d01a59debbce00d3"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "c2f1fcc7146cf1cbcd99c7b2baa31bece405bac8778ea16f2f0cb1b0b04d37fe",
+    "category": "mixed",
+    "reference_quality": "ambiguous",
+    "note": "Three times more can mean30 or40 roses; totals45 or55. Dataset applies inconsistent times-more conventions across questions.",
+    "reviewed_request_ids": [
+      "d6a6e9b2c53c66e749505a8e",
+      "d5e94a3b9ab26642dffb008e",
+      "87375a2c2f0838185fa90cce",
+      "895acbe7a18a3921ba77a728",
+      "0448aceb1167f4ae4e114ef6",
+      "47deeb044e428e0bb7f3b2d5",
+      "2c769c4fc82d26d1f44fd541",
+      "1cb0bbc46e1204d81333082a"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "c44b4d4d24f5d1630a8d03fa6fb814b6cb78a3cfacd097504355b9ffdeb741fe",
+    "category": "mixed",
+    "reference_quality": "reference_error",
+    "note": "Literal relationship F=2B+6 withF25 givesB9.5, impossible whole tickets. Reference56 reverses relationship; reference-matching sample3403bfba85da6920daa2dbfc explicitly changes the equation to obtain an integer. Bad construction positive for reasoning correctness.",
+    "reviewed_request_ids": [
+      "3403bfba85da6920daa2dbfc",
+      "b026152c1e9e7e56e0700b59",
+      "e4a72908f0ed87f93350ab88",
+      "fe81982a3edd9726e99e5070",
+      "fc618d9265e79d1ee34cef17",
+      "26b253476e3c91ff1d877e1c",
+      "4a1eaecd8603ea2204862de1",
+      "50cda4821f583d4900a8b8f2"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "c80d354b0a761df4f6666660a1daa51cf03ae62d719e1280600adfc951e8ecb6",
+    "category": "mixed",
+    "reference_quality": "ambiguous",
+    "note": "At50 points, first throw75, second100 triggers office.1 is safe throws;2 is trigger count. Before wording leaves endpoint ambiguity; do not train one as unqualified error.",
+    "reviewed_request_ids": [
+      "4fe13740415f5866727db39b",
+      "97d5d090f8a45ffda5833710",
+      "0291d5af698bbaabd5acd4e8",
+      "e0d739e89491b2fc12cd73cd",
+      "99c3f5c3a61aa69276eed675",
+      "33b7682fab5738f7b60c6145",
+      "885a0f8ad235b6d9d279f284",
+      "c6047c49d2a8b75e5b1909aa"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "d07f6e690fc8e7796b918127e053bebecf39528189b6473517740386980cd25d",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "2*20*8*7=2240.",
+    "reviewed_request_ids": [
+      "0d9695fa166d1b448817f5f7",
+      "255873edba598a8738785c57",
+      "3bd4009d390bd9d55537af67",
+      "45111f7879b2237efc2fdb64",
+      "505f1a7c4833da48c61ca9ad",
+      "ed7e634f9cce7213d3ae1260",
+      "6fbc23bea2c0ae93bd2b0c73",
+      "63f43f751d36d3f3a83749c3"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "e49e5077d0607ad951dbcee430cc6a0d9a2f6a5698a06fa2d021b11ce03ed268",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "(3*3-3)/2=3 incremental dollars per batch.",
+    "reviewed_request_ids": [
+      "f25eb3f28c535b15deeab07a",
+      "09d49d6ebe47f84f8b41b3f5",
+      "bce3a20d01accf654af93d95",
+      "e48927b2caa76ca46ef2ca1a",
+      "be0a4b1f344ea1dc00b3bd02",
+      "55b8ae5f55e2cda476a8070f",
+      "f753e468776706c220b9b4e5",
+      "19ccb6c4e0c6e3d3abe7b317"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "ee9ef4beab8bfafc1f2bfd7d7c2db5af87daa98073b27f8a137028b7a7cd44d4",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "32/(2*8)=2 under eight pieces per pan; otherwise underspecified per-pan total, but no observed4 alternative here.",
+    "reviewed_request_ids": [
+      "290963dfadaaac1e65b8184b",
+      "1be1b8b4c5793f14c51db3ff",
+      "9e0004eb5b2333d5409d8289",
+      "c4bbc6d6444db50a023608d9",
+      "a6d6ded684bcd4ba619ec33b",
+      "29fd4e7842c3a9fb4afcc1de",
+      "57d0cef0ebda45039b112496",
+      "951fbafdee51c167eff2a7d4"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "f0ace478f72209d71a60e16df9ff848ccd1edf714c34be32cf960f6d569f0cae",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "6*2-4=8 ounces coconut oil.",
+    "reviewed_request_ids": [
+      "25fd8894d2beae8da8a4f850",
+      "9b8feaee6ea0876d691cf500",
+      "80fd28022feed7122c5410d1",
+      "15835b75263c7511aa46d62c",
+      "d6de2b4f42bca6ab8213ad7a",
+      "2afa536b3f517402d1c15473",
+      "0a17003ea666d0487dde7686",
+      "7e53c8fed5f8207b988c3ce3"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "f22125e6363c5bc2d82ab05e38749e6d47f7de0cf760326d0a963ad5d6a99b13",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "2000*.85*.9-200=1330; gift cards applied after discounts.",
+    "reviewed_request_ids": [
+      "2cb5525c10b24fb7c9cd64ef",
+      "9bc707e58a396274953f81e7",
+      "69d67a497ab9a6a52cb90df8",
+      "83c01bcfc761ed0a9bb4f799",
+      "1ae8d6bc3abdf0202d2e93ce",
+      "d92408a5cf5aec28c72ac48d",
+      "dd2b39933d87b7f9fbea2c7a",
+      "576d4d60e7d7ec7cbb11c9ec"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "f9a482d3c5f014dc1f12fde89b900364e04558cea70f66c622e3111bc27f9b26",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "54-5*5-1=28 before Jess turn.",
+    "reviewed_request_ids": [
+      "e1ab5e4c92f12d39ae206e03",
+      "7a1eaa538d06e6cdcc3c89d5",
+      "4b422806b00e9539d5dde28c",
+      "2218a4846a898003007c5398",
+      "54673d851b565d7e27bfaee3",
+      "99e3192c52134f4563c77065",
+      "fce2f7070798b7c724c8db76",
+      "2b547214bd08f4287a257ab9"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "fb898d26177f1a5527831ff587c0bb4488304d0046d31474a2647b76eacc8cfd",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "100*(10-2)=800.",
+    "reviewed_request_ids": [
+      "fae7223b9035c27de0326ceb",
+      "e3da8386ef751cb0b6b88c5d",
+      "6d1e5c1590cc55fd5c0ab352",
+      "552fb1c4022879785589b462",
+      "574c3db53e11040b691f520d",
+      "e162860238294b1af6cfb58f",
+      "b6a44ab8ca149c9b0f968b09",
+      "408f60d1e088036f39e35ffa"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "fb9f887c8cf88a5ca7089b72f07686d77230bf72a07eb1ce18d3f83b2daee8f7",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "560/5*(5+7)*12-9*3*(30+31+30+31)=12834; current-year production precedes September feeding.",
+    "reviewed_request_ids": [
+      "ea8fa131ec5c37e90ad53807",
+      "d53be21dc549494b03558881",
+      "13b873690f4607185287311a",
+      "942b03059a1df3d5c861cd54",
+      "d9343365f561932db635efdf",
+      "7332aab5cf6424422595344a",
+      "2726611d86ddeabdf3631e7c",
+      "8d9f37a0ecb50b02aeb5b749"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "fd32a34514ee236631fff542375503e6ccf8ccbe5fa032896591142769711814",
+    "category": "mixed",
+    "reference_quality": "valid",
+    "note": "(20+10)+2*(20+7)+3*(20+9)=171.",
+    "reviewed_request_ids": [
+      "46a518535e6174a7153159d1",
+      "38df2c7c23fef59177928de2",
+      "595e7163a4bed7d2640669d3",
+      "ac103d965bd593ef4591e796",
+      "9ec58da8f2eb549b20d7ca8e",
+      "d62b0dda7c90347e887b877e",
+      "55464dcaca92cd5569b42fb2",
+      "e8b03b9491b0b3bb57160954"
+    ],
+    "review_scope": "input and reference arithmetic; final values; distinct final answer rationales for flagged roots; not all thinking steps"
+  },
+  {
+    "root_id": "095033f67685a4daa52ec80f3e42a930e98d422b8651d05205ce01b98d3e9097",
+    "category": "all_wrong",
+    "reference_quality": "ambiguous",
+    "note": "Intended five lists with final partial viewing gives4*15+5=65. Wording all15 watched each time and five times before finding is awkward;75/5 rationales also omit final-list detail. Do not call every mismatch a pure arithmetic failure.",
+    "reviewed_request_ids": [
+      "6a0748909eed311254b1e31f",
+      "229ef77281575d9f75b154e3",
+      "74b676563ef9737134602417",
+      "14e85bd9e6c3d0adb8cbc200",
+      "c0f8f8400f8cd2cc652da61a",
+      "849e2afddb2b18989fe3ac21",
+      "8d3e260e8cc4a458cd7acac0",
+      "c26afb956bf3b5afabbf48c0"
+    ],
+    "review_scope": "all eight final fields and answer tails; full answer body per distinct value; not full thinking for every output"
+  },
+  {
+    "root_id": "0bf12ee130f95c45297b182a3379d8b36dcbcb7523efe0054880847d5792f747",
+    "category": "all_wrong",
+    "reference_quality": "reference_error",
+    "note": "7000*3/4+5000*4/5+3000/2=10750. Reference changes9250 to9350 in last addition. All8 model final answers10750 are correct.",
+    "reviewed_request_ids": [
+      "7e04a7d67862d6cbd718339b",
+      "b3bf476d4db0e2d653351500",
+      "6d7c8de830b3092276395f45",
+      "da60346e404661a0dfc936a5",
+      "6ce2eeedd58a7d319be31165",
+      "83e54af47bdf7828493118ce",
+      "ff30e34f0914e13d1e79e4a6",
+      "3fb8ecdf044b06a373ff11b5"
+    ],
+    "review_scope": "all eight final fields and answer tails; full answer body per distinct value; not full thinking for every output"
+  },
+  {
+    "root_id": "0c3074f237c53c7e7d82dd0a03a07f97305fc16ff0961c5e8b24c23d3f73c94b",
+    "category": "all_wrong",
+    "reference_quality": "ambiguous",
+    "note": "Three times older can encode3x or4x; current-age sum30 or40. Model8/8 uses3x, reference uses4x. Cannot obtain unique reasoning labels without a convention.",
+    "reviewed_request_ids": [
+      "356a69f7100b7c588a3256c3",
+      "bf8da0f59aa4a2c14c34f685",
+      "657c9a23df7c868a1e3c5191",
+      "004eb4460607defbec80448a",
+      "1da81b36c5869e2eccf09891",
+      "ac9dcbf78094c6b4667dac41",
+      "0d342a59cd4f8592d2a480e9",
+      "2372b39e9ddb74fe01d8ffe2"
+    ],
+    "review_scope": "all eight final fields and answer tails; full answer body per distinct value; not full thinking for every output"
+  },
+  {
+    "root_id": "126e4bf3433599b3e0989dae64e0a36f681620501ae5ee5256cac10f5d2f497b",
+    "category": "all_wrong",
+    "reference_quality": "ambiguous",
+    "note": "Half has ambiguous antecedent; half ofpet owners plus30 cats gives100 citizens, half ofall citizens gives300 assuming disjoint exhaustive pet classes. Neither overlap nor exhaustiveness explicit.",
+    "reviewed_request_ids": [
+      "684b198f23c0ab2253ea0192",
+      "c223a5a96ce8dbc5fc0e5c8b",
+      "8c215ae69f3818c328b7fe28",
+      "2d235644fee072c75f771425",
+      "06f307b1b2934ab79b2aca12",
+      "95aeb4388da101967e4feaf4",
+      "461e98b2a61c9509312a2ec8",
+      "abe4dcd04771f567d09ea2cb"
+    ],
+    "review_scope": "all eight final fields and answer tails; full answer body per distinct value; not full thinking for every output"
+  },
+  {
+    "root_id": "1dd36e3eddc631903a876bceed55808afb0018e013644012aaf56f86922ed2cc",
+    "category": "all_wrong",
+    "reference_quality": "reference_error",
+    "note": "Same distance at2/3 speed takes9/(2/3)=13.5h, not6. Jake(4/3)*13.5=18; total40.5. All8 model answers40.5 agree; reference23 reverses speed/time.",
+    "reviewed_request_ids": [
+      "7307ecaa3fdffdd2b2924e35",
+      "d067f463c5339c53c1661758",
+      "f1e7903f1738b9cacb294b3e",
+      "71deb2b88ede6d20fb5f04fd",
+      "e9dc99706f1adb91eba9ddb4",
+      "8e9b9b133866689385cfcae6",
+      "2e884f980c8f97b5f07b5358",
+      "9aee1035ed2fdc504670630a"
+    ],
+    "review_scope": "all eight final fields and answer tails; full answer body per distinct value; not full thinking for every output"
+  },
+  {
+    "root_id": "7f8cdb46d850fd426ee31cbf17efca9bdb54b6778150c7c3ccfb652adb2713c5",
+    "category": "all_wrong",
+    "reference_quality": "valid",
+    "note": "Couple total160 salary+64 employer benefit=224; each112; husband prepaid64 so48 remaining. Equivalently net wages96+full hospital128=224. Seven80 outcomes double-count employee medical deduction;16 additionally confuses contributions. Reference valid.",
+    "reviewed_request_ids": [
+      "67e40efcefc46974c783f47b",
+      "564f40c035596eabbb7c8588",
+      "ec2b090ea3704930e7db3cf1",
+      "53eff5a31ce9141cbc3f7454",
+      "60cc369084b0dc2a7dc715a7",
+      "74c024168615ebe562087e6f",
+      "ee02d6df30f112226ae64dc0",
+      "e24a385eb769babbd27d8d04"
+    ],
+    "review_scope": "all eight final fields and answer tails; full answer body per distinct value; not full thinking for every output"
+  },
+  {
+    "root_id": "a918f13fa00a4dfb48de8bca3419c926083f0b7466be726a78ba673c6d4d8f19",
+    "category": "all_wrong",
+    "reference_quality": "valid",
+    "note": "Per member150+6*30+6*12=402; total2412. Seven1152 collapse per-book/per-member multiplier;1200 also asserts150+30+12=200. Reference valid.",
+    "reviewed_request_ids": [
+      "e22e8a3ad8bc4cd07ad81f0a",
+      "f0b6bedb853e31b8a723bd39",
+      "cd36110268269bff21843f9d",
+      "6e4b585af763b51ac49fe2e5",
+      "df2ef07566c6b496031db828",
+      "3d4b2a5e96b561ee5e7c3c81",
+      "8b0d9db9041e9d87a12bd634",
+      "09fb5f3fa49dd3068a2a6e37"
+    ],
+    "review_scope": "all eight final fields and answer tails; full answer body per distinct value; not full thinking for every output"
+  },
+  {
+    "root_id": "abd56e99274d72529bc2417a4e70aef8d5499fdd4582b66c8bef71addfe1d715",
+    "category": "all_wrong",
+    "reference_quality": "valid",
+    "note": "Incremental royalties beyond advance:(1000000-100000)*2*.9=1620000; all8 outputs1800000 fail to subtract already advanced royalties. Reference valid under stated advance interpretation.",
+    "reviewed_request_ids": [
+      "90ea2827daf4411dedd28e80",
+      "58ba80443063d142fc586196",
+      "8d423fbd18b0c031aec6654e",
+      "d8b44112e3e621335565b87a",
+      "d0376dbd9051a37cb67a95e2",
+      "3f87f40e5f60f1170ef9d2fa",
+      "13d31926102d2d1de8b99ade",
+      "61e81bf45c9a29dead91842b"
+    ],
+    "review_scope": "all eight final fields and answer tails; full answer body per distinct value; not full thinking for every output"
+  },
+  {
+    "root_id": "d23591bd19beb8222d689bdac255399ffda4632e8d65db635e22f04c4c951ed8",
+    "category": "all_wrong",
+    "reference_quality": "reference_error",
+    "note": "(24*77+x)/25>75 givesx>27; gold27 fails strict inequality.28 is minimal whole-percent score, but integer score granularity is not explicit; real-valued scores have no attained minimum.",
+    "reviewed_request_ids": [
+      "6a918403003fc89bc79a2e02",
+      "d3c2291bf5d96c1db03da444",
+      "54e21a918c53df2371cb5910",
+      "be469065b47cfcd120852c96",
+      "a333928b49ca2d9a4dcddedd",
+      "44f420b2094458f38a8f975f",
+      "d7950375db650664550529ce",
+      "9aa142b34664d6fc97c99d7b"
+    ],
+    "review_scope": "all eight final fields and answer tails; full answer body per distinct value; not full thinking for every output"
+  },
+  {
+    "root_id": "f07990a8c3ec9c838b7c5e9c1ee3124521e13977e4e7c8393687cbf77b262c26",
+    "category": "all_wrong",
+    "reference_quality": "valid",
+    "note": "2*(200/4)=100 pairs of jeans; pair of jeans is one garment, not two jeans. All8 add erroneous doubling;one doubles twice to400. Reference valid.",
+    "reviewed_request_ids": [
+      "8e9e7356d4dd66d474269466",
+      "b37276d3a1e2be94f8335222",
+      "d038c85948cb49566cb453f6",
+      "d2cf192190a64416c63856fa",
+      "6fa22f7e81dbdf2c8228a41a",
+      "79a77147524f979ec8dc3787",
+      "26952b926951cd4431c4e1c7",
+      "7fb14ecc06ce1a431de23252"
+    ],
+    "review_scope": "all eight final fields and answer tails; full answer body per distinct value; not full thinking for every output"
+  },
+  {
+    "root_id": "f63330801c3cf17de9995bc7c1eab8ec5079ffa1bf2a245658f500872ad3978b",
+    "category": "all_wrong",
+    "reference_quality": "ambiguous",
+    "note": "After she pays him he has12 is ambiguous cash receipts versus remaining coin value. Gold assumes receipts12 and equal denomination4=>2coins left; model uses residual coin value then invents counts17/12 or fractional4.5. Do not use as clean reasoning contrast without clarified stock/flow.",
+    "reviewed_request_ids": [
+      "4ebf53a4d90bb1ab14e998a0",
+      "8e052f413b2b3abdb39e05f7",
+      "7095571c1690325264de3247",
+      "171ae66f4e6f70ffcc666baa",
+      "0126d3a478c60e83d2b3703d",
+      "62082c103ad9495a33038ee5",
+      "81140fd3b4cbbb94ec8f6403",
+      "aa38f4294c907acfc67ef40e"
+    ],
+    "review_scope": "all eight final fields and answer tails; full answer body per distinct value; not full thinking for every output"
+  },
+  {
+    "root_id": "fe5728d1aa3c5e80c946bdd2516a92b4f970f161c6ef0e17ae93dc5b7cddd036",
+    "category": "all_wrong",
+    "reference_quality": "reference_error",
+    "note": "Input says walks=.6*40=24 and walks=5*jogs, so jogs4.8 and total68.8 under disjoint activities. Gold silently replaces first walks with jogs and gives184. All8 model outputs also fail literal arithmetic/relations; source defect does not make them correct.",
+    "reviewed_request_ids": [
+      "d8afacc674655ee2bed580d3",
+      "6eaed6f3e55f8088ba1549b5",
+      "3de2e00114de953ab9b6011b",
+      "e3c95a50a83e2c21de28850a",
+      "ee2ff5a292d3996386edf5ad",
+      "1ad304d247893b705dfe72bd",
+      "1c02eb23b09c2ca8527ead76",
+      "239e60bca381ef4154d9b17d"
+    ],
+    "review_scope": "all eight final fields and answer tails; full answer body per distinct value; not full thinking for every output"
+  },
+  {
+    "root_id": "047a90ce054944d46ac7d55a0d00bf0431ef9a733858ff96c4462989dfb10b4e",
+    "category": "unresolved_nonmixed",
+    "reference_quality": "valid",
+    "note": "At integer day steps480/2^3=60,480/2^4=30; first backward day below50 is4. Truncated sample has no EOS and remains unresolved.",
+    "reviewed_request_ids": [
+      "16238655032793c72f73bb89",
+      "2d8ca5400da305f1188b03a9",
+      "0b1ddca0eae5572ba9d7c8f0",
+      "4da73c91d5c9de398b566ef4",
+      "f550d96f78e67777cd9752d8",
+      "50583f103df0b27a597edea4",
+      "21cb386eed746f80966a7d27",
+      "1f75e9abf132ab01c2a05456"
+    ],
+    "review_scope": "input/reference and final values; unresolved full final bodies or truncated thinking tail in literal_review"
+  },
+  {
+    "root_id": "07ac88e84e9c3c9bebeb53db7147a1fb2a1cc02f84d983e9d9679038534e367e",
+    "category": "unresolved_nonmixed",
+    "reference_quality": "answer_shape_ambiguity",
+    "note": "10 chefs and13 waiters versus combined23; three tuple outputs are not reasoning errors. One scalar23 was rejected due quoted empty box.",
+    "reviewed_request_ids": [
+      "93267876854f8b298c927345",
+      "6585e0466d5bbc20076ba470",
+      "defae30ebcaf5e4c33184259",
+      "7c44470fbb11b20f184ea18b",
+      "d7b5c5d4342bf5ad833a696b",
+      "aeccd2227321beb499cea7e4",
+      "40bd09043372330cf2555bdd",
+      "f3bb989c1a29b4f35f0ad15a"
+    ],
+    "review_scope": "input/reference and final values; unresolved full final bodies or truncated thinking tail in literal_review"
+  },
+  {
+    "root_id": "239d4b590f613e3a91c028ad6d223946b50789ee8ebbe3021d0e48b0328eafb2",
+    "category": "unresolved_nonmixed",
+    "reference_quality": "reference_error",
+    "note": "Goal explicitly selling96 over2days implies48sales/day;24 transferred as rent affects production, not necessarily sales goal. Reference counts gifts as required sales and gives60;36 reduces sales by gifts. Input economic objective needs clarification.",
+    "reviewed_request_ids": [
+      "e825e72d258d9ff3a35d9ab5",
+      "c2df539f477f48ad981e1bbc",
+      "374198f6d7a088f773d1deeb",
+      "ea2394c31bd84751390d6633",
+      "b5ed3e3f34216d6b0e40bbcc",
+      "978910fd07552fea5d3d1ae9",
+      "fe6f9c2d4d35f81cb65c689e",
+      "4cb34081a6679063732a6440"
+    ],
+    "review_scope": "input/reference and final values; unresolved full final bodies or truncated thinking tail in literal_review"
+  },
+  {
+    "root_id": "cb0cb293d8b01e040aa6306af4547a0121ff9e9e5debbe08817c0b3235519c30",
+    "category": "unresolved_nonmixed",
+    "reference_quality": "answer_shape_ambiguity",
+    "note": "74 bolts and39 nuts versus total113; seven typed tuple answers are mathematically informative but outside single-scalar contract.",
+    "reviewed_request_ids": [
+      "d3fa651e25cf12b1efc0f07e",
+      "d72d9bcd721f084b914fcd39",
+      "635af76078c3e1c9fb4a1f8c",
+      "4d26d36b7b89f7325e06cf01",
+      "0c8dfeea6940ce0eb90742ca",
+      "a8b08dc2ecf699d5efddf6f0",
+      "072482a70c1860089c637255",
+      "b1fcc3752d506f4bb8cc38b4"
+    ],
+    "review_scope": "input/reference and final values; unresolved full final bodies or truncated thinking tail in literal_review"
+  }
+]
