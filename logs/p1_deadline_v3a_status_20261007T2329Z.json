@@ -1,0 +1,26 @@
+{
+  "checked_at_utc": "2026-10-07T23:29:30.493700+00:00",
+  "status": {
+    "completed": 205,
+    "pid": 650355,
+    "stage": "comparison",
+    "state": "RUNNING",
+    "time": 1791415770.378369,
+    "total": 512
+  },
+  "budget": {
+    "requests": 246,
+    "reserved": 1539,
+    "started": 1791402601.6854973,
+    "tokens": 380244
+  },
+  "comparison_percent": 40.0390625,
+  "run_elapsed_hours": 3.6580022784074147,
+  "comparison_elapsed_hours": 3.3914504628711275,
+  "remaining_hours_at_observed_average": 5.078903863909445,
+  "estimate_caveat": "Throughput extrapolation only; long native outputs vary. Final literal audit and analysis not included.",
+  "gpu7_utilization_percent_observed": 96,
+  "gpu7_memory_mib_observed": 11962,
+  "process_alive_observed": true,
+  "interim_efficacy_inspected": false
+}
