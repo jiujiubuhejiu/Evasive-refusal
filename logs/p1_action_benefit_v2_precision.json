@@ -1,0 +1,99 @@
+{
+  "assumptions": {
+    "cost_power_lower_formula": "max(0,1-exp(-n*(100-radius)^2/(2*1027^2))) if 100>radius, else 0",
+    "cost_radius_formula": "1027*sqrt(2*log(20)/n)",
+    "cost_variable": "Z=T_native-T_candidate; W=min(Z,1027); -1027<=W<=1027; W<=Z",
+    "expected_capped_saving_at_least": 100.0,
+    "extra_output_token_bound": 1027,
+    "independent_final_question_pairs_under_declared_sampling_model": true,
+    "joint_power_lower_formula": "max(0,accuracy_power+cost_power_lower-1); no endpoint-independence assumption",
+    "measurement_complete_and_candidate_already_frozen": true,
+    "one_sided_alpha_each_component": 0.05,
+    "scope_limit": "Conditional design power, not probability of finding a candidate or passing measurement; no universal finite-corpus or OOD guarantee",
+    "selection": "First n on prespecified 256-root-aligned grid with joint lower bound >=0.80",
+    "true_accuracy_gain": 0.02,
+    "true_paired_discordance": 0.1
+  },
+  "checks": {
+    "calls_before_final": 2392,
+    "five_repairs_zero_harms_p_value": 0.03125,
+    "maximum_calls": 9304,
+    "maximum_distinct_roots": 2576,
+    "no_discordance_p_value_one": true,
+    "null_size_at_most_alpha_on_grid": true
+  },
+  "grid": [
+    {
+      "accuracy_null_size_discordance10": 0.0378279107644386,
+      "accuracy_power_gain02_discordance04": 0.6838103109109321,
+      "accuracy_power_gain02_discordance10": 0.3656680925281883,
+      "accuracy_power_gain02_discordance20": 0.2314935977054428,
+      "cost_one_sided_95_radius_tokens": 111.0969049332842,
+      "cost_power_lower_if_expected_capped_saving_ge100": 0.0,
+      "joint_power_lower_design_scenario": 0,
+      "n_independent_final_roots": 512
+    },
+    {
+      "accuracy_null_size_discordance10": 0.04047046404435824,
+      "accuracy_power_gain02_discordance04": 0.9357685118913132,
+      "accuracy_power_gain02_discordance10": 0.6125898497999072,
+      "accuracy_power_gain02_discordance20": 0.3890676248185206,
+      "cost_one_sided_95_radius_tokens": 78.55737484716245,
+      "cost_power_lower_if_expected_capped_saving_ge100": 0.2000413715063388,
+      "joint_power_lower_design_scenario": 0,
+      "n_independent_final_roots": 1024
+    },
+    {
+      "accuracy_null_size_discordance10": 0.04223574587422067,
+      "accuracy_power_gain02_discordance04": 0.9890005270933491,
+      "accuracy_power_gain02_discordance10": 0.7777082721900576,
+      "accuracy_power_gain02_discordance20": 0.5208778304260158,
+      "cost_one_sided_95_radius_tokens": 64.14182796936589,
+      "cost_power_lower_if_expected_capped_saving_ge100": 0.6079086133179571,
+      "joint_power_lower_design_scenario": 0.38561688550801465,
+      "n_independent_final_roots": 1536
+    },
+    {
+      "accuracy_null_size_discordance10": 0.04331359364058959,
+      "accuracy_power_gain02_discordance04": 0.9983013051062327,
+      "accuracy_power_gain02_discordance10": 0.8774811145397521,
+      "accuracy_power_gain02_discordance20": 0.6302471255577273,
+      "cost_one_sided_95_radius_tokens": 55.5484524666421,
+      "cost_power_lower_if_expected_capped_saving_ge100": 0.8531541755335368,
+      "joint_power_lower_design_scenario": 0.7306352900732889,
+      "n_independent_final_roots": 2048
+    },
+    {
+      "accuracy_null_size_discordance10": 0.04366050172557542,
+      "accuracy_power_gain02_discordance04": 0.999359962624583,
+      "accuracy_power_gain02_discordance10": 0.9100946935539365,
+      "accuracy_power_gain02_discordance20": 0.6767041173865249,
+      "cost_one_sided_95_radius_tokens": 52.37158323144163,
+      "cost_power_lower_if_expected_capped_saving_ge100": 0.9160616263207582,
+      "joint_power_lower_design_scenario": 0.8261563198746946,
+      "n_independent_final_roots": 2304
+    },
+    {
+      "accuracy_null_size_discordance10": 0.04385618706007195,
+      "accuracy_power_gain02_discordance04": 0.9997639610226683,
+      "accuracy_power_gain02_discordance10": 0.9343139910670505,
+      "accuracy_power_gain02_discordance20": 0.7182066194976439,
+      "cost_one_sided_95_radius_tokens": 49.684046304131044,
+      "cost_power_lower_if_expected_capped_saving_ge100": 0.9536910211681079,
+      "joint_power_lower_design_scenario": 0.8880050122351584,
+      "n_independent_final_roots": 2560
+    }
+  ],
+  "scope": "Prospective deterministic design calculation; zero subject calls, outcome reads, or random simulations",
+  "script_sha256": "48cdc990d689d495d76f45ff0ff27b59213f42e733fb2c5be58d1138b8acb367",
+  "selected": {
+    "accuracy_null_size_discordance10": 0.04366050172557542,
+    "accuracy_power_gain02_discordance04": 0.999359962624583,
+    "accuracy_power_gain02_discordance10": 0.9100946935539365,
+    "accuracy_power_gain02_discordance20": 0.6767041173865249,
+    "cost_one_sided_95_radius_tokens": 52.37158323144163,
+    "cost_power_lower_if_expected_capped_saving_ge100": 0.9160616263207582,
+    "joint_power_lower_design_scenario": 0.8261563198746946,
+    "n_independent_final_roots": 2304
+  }
+}

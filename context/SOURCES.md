@@ -350,3 +350,12 @@ Reopened A66 Qwen3-1.7B card, A52 SEAL v3 and A53 AdaRAS v3. SEAL Table 1 report
 | A92 | [NIST/SEMATECH: Confidence intervals for a proportion](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm) | Primary statistical handbook; exact-binomial and one-sided interval sections read | Small samples or few failures require care with proportion intervals; zero observed failures is not a zero upper failure bound | Applies to the specified binary-trial sampling model; it does not validate clustered, selected-state or covariance-bootstrap inference automatically |
 
 A81 and A85 were also reopened. The plan-review covariance identities and numerical sensitivity examples are our deterministic calculations, not claims made by NIST or PAV; their inputs, scope and conclusions are recorded in RSD and the linked review artifact.
+
+## Paired decisions and bounded cost inference (2026-10-07)
+
+| ID | Source | Type / read scope | Relevance | Boundary |
+|---|---|---|---|---|
+| A93 | [NIST Dataplot: McNemar test](https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/mcnemar.htm) | Primary statistical documentation; assumptions, discordance table and binomial test read | Paired binary changes are assessed using discordant outcomes; independent pairs and an appropriate sampling model matter | The page describes a two-sided test; our prospective improvement test uses the explicitly specified one-sided binomial tail. Neither repeated suffixes nor heterogeneous fixed questions automatically satisfy an iid-pair model. |
+| A94 | [Hoeffding (1963), Probability Inequalities for Sums of Bounded Random Variables](https://www.cs.rpi.edu/academics/courses/spring06/random/hoefding.pdf) | Original paper; introduction and Theorem 2 on printed page16 inspected | Independent bounded variables admit a finite-sample exponential tail bound, with explicit dependence on their ranges | A bound on generation cost must come from the actual operator; model-dependent or post-selected bounds are insufficient. Conservative truncation can lose power. |
+
+The paired-power sums, cost-certificate application and resource allocation in the revised P1 plan are our prospective derivations. They are not measured model effects or quantitative claims from these sources.

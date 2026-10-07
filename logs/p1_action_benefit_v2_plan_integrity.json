@@ -1,0 +1,32 @@
+{
+  "utc": "2026-10-07T05:33:13.736869+00:00",
+  "scope": "plan revision integrity only; no partial efficacy outcomes read",
+  "rsd_previous_bytes_preserved": true,
+  "active_parent_sources_unchanged": {
+    "lazymode/sparse_correctness.py": true,
+    "lazymode/boxed_field_contract.py": true,
+    "configs/sparse_correctness_cycle31.json": true
+  },
+  "cycle31_status_read_only": {
+    "pid": 3533141,
+    "stage": "construction",
+    "state": "RUNNING",
+    "time": 1791329042.0272686
+  },
+  "v1_plan_sha256": "bd2e1dfee3a3a1d739e7827f49eb16b902a0917ba64daa1c2984e52c84729e43",
+  "precision_log_sha256": "c5bbf3e0b45d323d46f9347a2e8024be92dfcd5d14d2533ced43717e00253961",
+  "subject_calls_this_revision": 0,
+  "precision_reproduction_exact_bytes": true,
+  "compiled_pdf_text_checks": {
+    "new_plan": true,
+    "allocation": true,
+    "precision": true,
+    "closing_section": true
+  },
+  "live_parent_process": "PID     ELAPSED STAT \n3533141    06:10:38 Ssl  .venv-qwen3/bin/python scripts/run_sparse_correctness.py run",
+  "final_pdf_verification_paragraph_present": true,
+  "frozen_snapshots": {
+    "checkpoints/track_P1_benefit_v2_plan.md": "b18325cfc66398c1b1d2c1a83cee2edda7e21abfe2fef7905e6677287b077858",
+    "checkpoints/track_P1_benefit_v2_plan.pdf": "0b80f0a5c8e4a7f824276bea6a7418f722e17bca19a5c9009a82459735d12c76"
+  }
+}
