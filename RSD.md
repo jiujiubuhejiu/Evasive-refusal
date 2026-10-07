@@ -1,7 +1,7 @@
 # Research State Document
 
 ## Status: EXECUTING
-## Phase: PLAN
+## Phase: EXECUTE
 ## Cycle: 33
 
 ## Research Goal
@@ -11520,3 +11520,12 @@ The declared conservative sensitivity excludes the7 flagged mixed roots and keep
 ### Parallel P1 deadline v3a — EXECUTE: launch verified
 
 The isolated controller started on2026-10-07T19:49UTC under implementation commit77c9474,PID650355; `logs/p1_deadline_v3a_launch.json` binds the command and commit. The model loaded successfully on GPU7 and `outputs/p1_deadline_v3a/status.json` entered RUNNING / qualification with the first of32 original requests in progress. The ledger reserves the request ceiling before generation. The process owns a bounded sequence: qualification32,exact replay8,agent literal audit,then comparison512 and final audit/analysis if qualified. No user approval is required at those transitions. The user-approved C36 is the only new candidate; Cycle31 and the separate Cycle32 offline audit are untouched. Running status is not a completion or efficacy claim.
+
+
+### Cycle 33 — EXECUTE: isolated implementation and pre-generation measurement review
+
+**Code Architecture:** `lazymode/quantity_answer_contract.py` implements terminal-region literal quantity extraction independently of gold and exact declared unit comparison. `lazymode/construction_quality.py` checks reference arithmetic and prospective input/target-unit ambiguity. `lazymode/correctness_replication.py`, `scripts/run_correctness_replication.py` and `configs/correctness_replication_cycle33.json` implement qualification,512x4 primary sampling,hash-bounded mixed-root top-ups,reference review,independent old/new question-bootstrap replication,and conditional causal testing. Frozen Cycle31 decoding/hook/budget/algebra primitives are imported without modifying their sources. Every downstream stage authenticates its prerequisites; candidate,top-up selection and reviewed validation inputs have separate seals. No validation generations occur before its full input/reference review; final literal review precedes analysis. Adverse unknown assignments are reported separately without changing the predeclared primary conjunction.
+
+**Pre-generation review findings and resolution:** Input-only inspection before manifest freeze found incorrect dimensional inference from incidental words: poodles were inferred as hours and pens as months. Target grammatical focus and same-valued reference quantities now determine the unit. Added euro and liter/gallon identities without foreign-exchange or US/imperial-gallon assumptions. The prescreen quarantines ambiguous inclusive repeat counts,unstated calendar-week/month doubling,monthly-versus-cumulative December savings,own-account debit transfers treated as spending,and self-referential interest definitions. These are prospective measurement/input-quality decisions informed by displayed questions and references,with no Cycle33 model outputs or activations observed. All24 final qualification input/references were directly reviewed; arithmetic,requested scalar and unit agree. `logs/cycle33_input_preflight.json` records the final proposal and historical exclusion inventory. Automated screening remains insufficient for semantic certification; every fresh mixed root still requires its later input/reference review.
+
+**Validation / source review:** `logs/cycle33_tests.log` records78 passing tests in7.74seconds,covering literal precedence,quoted empty boxes,ambiguous/multi-component outputs,exact unit equivalence,incidental-unit regressions,reference arithmetic,independent-panel agreement and disagreement,failed-selection bootstrap accounting,equal question weights,top-up bounds,paired validation seeds,replays,sealed prerequisites and activation tampering. The unchanged parent tiny-Qwen decoder tests verify consumed-state hook timing and exact native replay. Direct source review additionally checked no gold in span/unit extraction,unknown retention,source/config/model authentication,no retry and protected GPU0/7. An independent code-review tool is unavailable; this is same-agent source review plus automated tests,not independent review. No Cycle33 subject calls have occurred at this entry.
