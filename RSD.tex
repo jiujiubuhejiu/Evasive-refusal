@@ -13541,4 +13541,22 @@ The isolated controller started on2026-10-07T19:49UTC under implementation commi
 
 
 
+\subsection*{Parallel P1 deadline v3a — EXECUTE: progress verification 2026-10-07T23:29UTC}
+
+\noindent \textbf{Verified running state:} \texttt{logs/p1\_deadline\_v3a\_status\_20261007T2329Z.json} captures the controller and budget snapshot: comparison205/512 completed (40.04\%),PID650355 live,GPU7 utilization96\%,memory11962MiB. Including the already sealed40 qualification/replay calls,the ledger has246 attempted requests,380244 charged generated/control tokens,and1539 tokens reserved for the single active request. No restart or new sampling was performed. Technical qualification remains passed; comparison generation and its final literal audit are not complete. No partial correctness/effect results were inspected.
+
+
+\noindent \textbf{Timing:} Run elapsed3.66hours; comparison elapsed3.39hours. Linear extrapolation of completed comparison requests gives about5.1additional hours of sampling,excluding later audit/analysis. Long native outputs can change this estimate. This is operational progress,not a scientific endpoint or an altered stopping rule. The existing24-hour and2million-token bounds remain unchanged.
+
+
+
+\subsection*{Cycle 33 — EXECUTE: live progress check at2026-10-07T23:29UTC}
+
+\texttt{logs/cycle33\_r2\_progress\_20261007T232957Z.json} records the running primary stage after approximately3.18hours:1039 of2048 primary records completed (50.73\%),257 of512 roots have all four records,and263 roots have at least one completed record. All six original worker processes and controller679535 remain live; GPU1–6 utilization was80–97\% at inspection. The six primary worker logs and controller log contain no matched traceback/error/OOM/worker-failure messages. The progress inventory and mutable budget ledger are read while workers run,so their timestamps/counters are not an atomic completed-stage reconciliation. No interim correctness or direction-selection metric was computed for this status check.
+
+
+No top-up completion report,replication report,fresh candidate or causal-validation records exist yet. The unchanged next stages are completion/sealing of all2048 primary calls,bounded mixed-root top-ups,input/reference review,independent replication,and conditional causal validation. There is no fresh fitted-candidate or efficacy conclusion. The authorized controller continues unchanged; no restart,new sampling policy or gate relaxation was introduced by this check.
+
+
+
 \end{document}
