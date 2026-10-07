@@ -1,7 +1,7 @@
 # Research State Document
 
 ## Status: EXECUTING
-## Phase: PLAN
+## Phase: EXECUTE
 ## Cycle: 32
 
 ## Research Goal
@@ -11438,3 +11438,8 @@ For the sole primary accuracy test use one-sided exact McNemar CF versus N, incl
 **Predictions / decision boundary:** Before opening case text or computing geometry, predict that at least one unresolved output has a recoverable literal field, that at least one consistently-wrong input/reference has an ambiguity or reference-quality issue, and that median disjoint-half top50 Jaccard is below0.5. These are diagnostic predictions, not acceptance thresholds. Report every listed diagnostic even if predictions fail. A proposed40-to36 amendment is judged from label quality, actual contrast count and sensitivity, not the proximity of36 to40. Numerical stability cannot establish causal efficacy; even a justified exploratory relaxation requires a separately named frozen candidate and a truly independent causal test. Bad labels, dominant individual questions or unstable coordinate selection favor construction revision before spending validation compute. Do not silently treat an exploratory amendment as a pass of Cycle31.
 
 **Bounds / verification / review:** At most one complete original-cohort analysis plus one declared reference-clean sensitivity,200 half splits and200 bootstrap replicates each,2CPUthreads,2CPUhours and1GiB new artifacts,zero GPU inference. Validate subset-yield arithmetic by enumeration on synthetic labels; validate geometry with identical/opposite synthetic contrasts, question-ID partitioning and failure reporting. Recompute report from immutable inputs, check complete audit inventory and before/after hashes. Record same-agent review and limitations in EXECUTE, compile RSD and commit each phase. The requested outcome is a concrete diagnosis and next-design recommendation, not an automatically launched successor experiment.
+
+
+### EXECUTE — Cycle 32 implementation and Code Architecture addendum
+
+PLAN60802f0 precedes diagnostic execution. Added isolated CPU-only `scripts/audit_construction_cycle32.py`: parent hashing and case preparation; exact subsampling-yield enumeration; in-memory original-algorithm/leave-one-out/disjoint-half/bootstrap geometry; optional declared reference-clean sensitivity; parent-preservation verification. Output files use exclusive creation, and no candidate vector or model inference is exported/called. Synthetic self-checks cover combinatorial yields, identical/opposite contrasts, insufficient polarity and contribution accounting (`logs/cycle32_tests.log`). Same-agent code review keeps frozen labels and read-only source/config identities, treats sparse-construction failures explicitly, and keeps whole questions intact in resampling. Semantic judgments will be recorded separately before clean sensitivity; none are supplied by the numerical script.
