@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 31
 
 ## Research Goal
@@ -11379,3 +11379,18 @@ For the sole primary accuracy test use one-sided exact McNemar CF versus N, incl
 **Read-only completion verification:** The frozen `verify` command exits0 and rechecks source/config/input identities, sealed records, token/phase/field accounting, activation hashes/shapes and ledger consistency (`logs/cycle31_completion_verify.log`). A separate CPU-only recount (`logs/cycle31_completion_support_audit.json`) reproduces the exact36-question fit inclusion set. Among320 questions,268 have8/8 correct fields,12 have8/8 wrong fields,36 have both committed outcomes, and4 are nonmixed with unresolved outputs. All2560 records have64 collected states; window filtering removes zero traces or mixed questions. Of208 wrong fields,105 belong to the36 mixed questions,96 to the12 all-wrong questions, and7 to the4 unresolved/nonmixed questions. This recount uses the frozen labels; it is not a new independent semantic audit of all construction outputs.
 
 **Codex completion review / architecture:** Direct inspection of the frozen fit branch confirms that the minimum-support failure prevents candidate creation and dependent validation. No code/config/parser/window/dose or model was changed, and no new subject inference was run during this status check. The existing97-test pre-inference review remains applicable; there is no independent review tool available and no new architecture change. Complete artifacts are retained. Do not lower the threshold or reuse the independent cohort to supply missing construction contrasts within Cycle31.
+
+
+### INTERPRET — Cycle 31: insufficient natural within-question contrasts
+
+**Analysis / evidence:** Execute closure fdc71ef and the linked completion/support audits establish a completed construction cohort with no candidate and no independent causal result. The operational bottleneck is36 mixed questions (11.25% of320), not a lack of generated trajectories, an incomplete activation window, a technical crash or exhausted budget. High overall correctness and concentration of wrong answers in all-wrong questions limit usable same-input contrasts. This is a description under the frozen numeric-field labels; the remaining14 unresolved outputs and possible reference/field errors have not received a full independent construction audit. Reference-correct fields do not prove grounded intermediate reasoning.
+
+**Prediction delta:** Coverage predicted>=95%, observed99.453125% (met,4.453125pp above the lower bound). Mixed-question support predicted>=40, observed36 (missed by4,10% below the minimum). Predicted independent correctness+2pp and token ratio0.98 are not evaluated because validation was never opened. The construction mean2072.19375 tokens is native cost only and cannot support an efficiency-effect claim. `joint_passed=false` denotes failure to qualify for the joint pipeline, not evidence of zero or negative causal effect.
+
+**Hypothesis update:** This frozen320-question/eight-sample construction design does not supply its preregistered support. Sparse correctness steering on Qwen3-1.7B remains causally untested in Cycle31. Neither the50-coordinate polarity requirement nor the candidate's specificity was evaluated. The outcome does not by itself justify switching models again or establish that the minimum40 is a universal scientific threshold.
+
+**Next decision / open questions:** Retain all frozen trajectories and activation arrays, and keep the120 independent validation questions unopened. The available support recount already rules out missing window states as the immediate explanation. Any subsequent revision should first audit the unresolved and consistently-wrong construction cases for measurement/reference issues and characterize error concentration; decide the construction sample/difficulty design prospectively rather than silently lowering40, changing labels, refitting or mining validation questions in this cycle. This is an interpretation priority, not a newly launched experiment or an approved successor PLAN.
+
+**Downstream dependency:** The parallel P1 deadline-v3 PLAN specifies this exact Cycle31 candidate for its C/CF arms. Since the candidate does not exist, that prerequisite is unmet. No substitute vector, threshold relaxation or P1 launch is authorized by this completion entry. All earlier parallel P1 entries remain intact.
+
+**Human Decisions Log — status request (2026-10-07):** The user asked whether direction fitting and independent causal validation had started. Read-only verification found the completed construction-support stop; the fitting entrypoint reached eligibility checking but did not create a direction, and independent validation has zero calls. This update closes and interprets the already authorized run. No new experiment, resampling or changed acceptance threshold was requested or executed. Cycle31 is WAITING_HUMAN / INTERPRET pending a prospective revision decision.
