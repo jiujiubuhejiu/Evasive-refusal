@@ -1,0 +1,52 @@
+{
+  "utc": "2026-10-07T04:47:11.734821+00:00",
+  "scope": "Deterministic algebra/arithmetic checks for user-requested plan review; no model generation, random simulation or experiment-result reanalysis",
+  "plan_commit": "5eeccf8",
+  "plan_snapshot": "checkpoints/track_P1_benefit_v1_plan.md",
+  "plan_sha256": "bd2e1dfee3a3a1d739e7827f49eb16b902a0917ba64daa1c2984e52c84729e43",
+  "active_parent_sources_unchanged": {
+    "lazymode/sparse_correctness.py": true,
+    "lazymode/boxed_field_contract.py": true,
+    "configs/sparse_correctness_cycle31.json": true
+  },
+  "counterexamples": {
+    "all_actions_harm_accuracy": {
+      "p_native": 0.9,
+      "p_finalize_by_state": [
+        0.8,
+        0.6
+      ],
+      "equal_state_weights": true,
+      "true_effects": [
+        -0.1,
+        -0.3
+      ],
+      "population_effect_variance": 0.009999999999999998,
+      "interpretation": "Positive heterogeneity is compatible with no correctness-preserving F opportunity."
+    },
+    "uniform_joint_benefit": {
+      "p_native": 0.9,
+      "p_finalize": 0.92,
+      "token_ratio": 0.8,
+      "population_effect_variance": 0.0,
+      "interpretation": "Constant +2pp accuracy and -20% cost are compatible with M=0."
+    }
+  },
+  "precision_sensitivity": {
+    "assumptions": "Illustration only: all 64 replication roots eligible; two strata of 32; no unknowns; fixed zero true effect and paired discordance probability 0.10; independent panels and iid roots within strata.",
+    "paired_discordance_r": 0.1,
+    "suffix_pairs_per_panel": 4,
+    "panel_effect_variance": 0.025,
+    "panel_effect_sd": 0.15811388300841897,
+    "stratified_M_null_standard_error": 0.0031750031750047624,
+    "candidate_true_effect_sd": 0.05,
+    "corresponding_M": 0.0025000000000000005,
+    "signal_to_null_sd": 0.7874007874011812,
+    "limitation": "Not a measured discordance rate, power simulation, or proof of failure under all alternatives; shows the missing precision calculation matters."
+  },
+  "literal_data_checks": {
+    "maximum_subject_calls": 3352,
+    "eight_successes_one_sided_95_lower": 0.6876560219336321
+  },
+  "review_disposition": "REVISION_REQUIRED before full subject sampling; frozen original plan and live Cycle31 preserved"
+}

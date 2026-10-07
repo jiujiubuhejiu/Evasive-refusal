@@ -1311,3 +1311,11 @@ First-principles implication: distinguish the action that ends thinking, the ext
 SEAL [A52] and AdaRAS [A53] supply useful model/configuration precedents, not a reason to select the subject after observing favorable efficacy. Qwen's thinking-mode sampling recommendation [A66] and AdaRAS's greedy experiment are distinct options. A future study should freeze one, record precision/hardware deviations, verify sufficient answer allowance, and evaluate native and intervened trajectories under a common cost contract. Switching model and operator together tests a new operational setting, not a causal effect attributable to model choice alone. Existing-model vectors do not transfer across incompatible representation coordinates.
 
 Open gap: source delimiters and synthetic parser checks do not establish safe early finalization at arbitrary intermediate states. Fresh native-prefix qualification is needed before policy fitting; developmental output reclassification is not a new held-out accuracy gain.
+
+## Statistical precision and review boundaries (2026-10-07)
+
+| Source | Method | Strength | Limitation |
+|---|---|---|---|
+| NIST proportion intervals [A92](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm) | Wilson and exact binomial confidence intervals; one-sided bounds | Explicit finite-sample treatment of binary success/failure uncertainty, including small failure counts | Does not establish coverage for a different estimator such as cross-panel covariance or for an arbitrary clustered selection procedure |
+
+Repeated continuations [A82] and blocked action comparisons [A85] address sampling noise and input differences. They do not select the smallest decision-relevant effect, independent-question count or replication allocation. Those depend on the planned estimand and paired outcome distribution. A81 motivates measuring action contribution; a statistic describing variation in that contribution is a distinct target from achievable policy value. Numerical design checks and the disposition of the current proposal belong to RSD, not to a literature claim.

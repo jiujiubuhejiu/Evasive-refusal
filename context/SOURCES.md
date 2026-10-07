@@ -342,3 +342,11 @@ Reopened A66 Qwen3-1.7B card, A52 SEAL v3 and A53 AdaRAS v3. SEAL Table 1 report
 
 
 **Control-versus-readout recheck (2026-10-06):** Reopened A53 AdaRAS v3 Sections 3.1–3.4 (MLP intermediate coordinates, polarity/top-K selection, prompt failure gate), A52 SEAL v3 Sections 4.1–4.2 (thought-category boundary states and separator-token offsets), A1 CAST v3 Section 3 (condition/behavior separation), and A81 PAV v1 Sections 2–3 (action advantage versus state value). These motivate matching the meaning, location and timing of a control and evaluating action-dependent future success. None implies that a terminal residual mean difference is a causal success gradient, that a fixed token checkpoint is a semantic phase boundary, or that a failure detector predicts treatment benefit. Existing source IDs are retained. Project-specific results and the proposed bounded next test are recorded only in RSD.md.
+
+## Statistical precision source checked during plan review (2026-10-07)
+
+| ID | Source | Type | Relevance | Boundary |
+|---|---|---|---|---|
+| A92 | [NIST/SEMATECH: Confidence intervals for a proportion](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm) | Primary statistical handbook; exact-binomial and one-sided interval sections read | Small samples or few failures require care with proportion intervals; zero observed failures is not a zero upper failure bound | Applies to the specified binary-trial sampling model; it does not validate clustered, selected-state or covariance-bootstrap inference automatically |
+
+A81 and A85 were also reopened. The plan-review covariance identities and numerical sensitivity examples are our deterministic calculations, not claims made by NIST or PAV; their inputs, scope and conclusions are recorded in RSD and the linked review artifact.
