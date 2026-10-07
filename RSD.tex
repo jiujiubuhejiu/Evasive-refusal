@@ -98,10 +98,10 @@
 \end{center}
 \vspace{0.5em}
 
-\section*{Status: \statusbadge{WAITING_HUMAN}}
-\noindent Phase: \statusbadge{INTERPRET}
+\section*{Status: \statusbadge{EXECUTING}}
+\noindent Phase: \statusbadge{PLAN}
 
-\noindent Cycle: \textbf{31}
+\noindent Cycle: \textbf{32}
 
 
 \section*{Research Goal}
@@ -13305,6 +13305,68 @@ For the sole primary accuracy test use one-sided exact McNemar CF versus N, incl
 
 
 \noindent \textbf{Human Decisions Log — status request (2026-10-07):} The user asked whether direction fitting and independent causal validation had started. Read-only verification found the completed construction-support stop; the fitting entrypoint reached eligibility checking but did not create a direction, and independent validation has zero calls. This update closes and interprets the already authorized run. No new experiment, resampling or changed acceptance threshold was requested or executed. Cycle31 is WAITING\_HUMAN / INTERPRET pending a prospective revision decision.
+
+
+
+\subsection*{Parallel P1 deadline v3 — Human Decisions Log and EXECUTE: prerequisite failure}
+
+\noindent \textbf{Human approval / execution scope:} On2026-10-07 the user explicitly approved the lightweight plan93e35dc: "按照这个方案执行". This authorizes its552-call bounded four-arm study and automatic technical transitions without repeated approval. Apply the research-execute protocol. The parallel branch entered EXECUTE with root/main-track sources unchanged; the first action was the approved dependency check. No new alternative vector, lowered construction threshold or two-arm replacement is authorized by that approval.
+
+
+\noindent \textbf{Actual pre-state differs from planning:} At2026-10-07T19:14UTC the main controller was already sealed as CONSTRUCTION\_NO\_GO, rather than still constructing. \texttt{outputs/sparse\_correctness\_cycle31/reports/fit.json} records36 eligible within-question correct/wrong contrasts against the frozen minimum40 and reason \texttt{insufficient\_mixed\_questions}. There is no \texttt{candidate/vectors.npz} and no candidate seal. Construction generation itself finished2560/2560 trajectories and passed its measurement gate:2338 correct,208 wrong,14 unresolved,coverage0.99453125. The fit procedure stopped before estimating or saving a vector; no native/positive/random validation stage ran. The previously displayed \texttt{joint\_passed:false} is a terminal status field on construction failure, not a measured failed causal contrast.
+
+
+\noindent \textbf{Completed verification:} \texttt{.venv-qwen3/bin/python scripts/run\_sparse\_correctness.py verify} returned verified=true,48 qualification records,2560 construction records and5400729 generated tokens in sealed stages. \texttt{logs/p1\_deadline\_v3\_prerequisite.json} records the exact verification result, source-report hashes, missing candidate artifacts, user approval and unchanged main source/config hashes. Only complete sealed parent outputs were inspected; no protected validation questions were generated or used for selection.
+
+
+\noindent \textbf{P1 execution decision:} PREREQUISITE\_NO\_GO,zero new subject/judge calls,zero new comparison records and no input allocation. This implements the approved plan's readiness condition: "Lack of a constructed/stable candidate is a prerequisite failure; do not invent a replacement within the deadline." C and CF cannot be run without the required artifact. Native/F-only generation would be a different scientific comparison and is not silently substituted. Do not spend the remaining deadline building an unused full four-arm runtime while this required operator is absent. The authorized prerequisite check is complete; the requested four-arm comparison remains unexecuted.
+
+
+\noindent \textbf{Code Architecture / review:} No source/runtime/config/test architecture changed. Same-agent inspection checked the actual fit return path, immutable candidate seal requirement, full-parent verification and protected-role separation; there is no changed runtime code for an independent code-review tool to approve. Root metadata is not advanced by this parallel entry; the main controller's sealed terminal status is explicitly recorded above. The P1 v3 branch closes this attempt at WAITING\_HUMAN / INTERPRET with PREREQUISITE\_NO\_GO. The historical minimum40 and original result remain intact.
+
+
+\noindent \textbf{Interpretation:} This is insufficient construction support under the frozen protocol, not evidence that a fitted direction failed or that the vector hypothesis is false. Deadline v3's joint-efficacy prediction was not tested. The difference36 versus40 cannot by itself establish empirical instability, and the existing valid construction trajectories remain potentially useful for a separately declared exploratory candidate. Changing that support requirement is a research-plan amendment, not a routine implementation repair.
+
+
+\subsection*{Parallel P1 deadline v3a — proposed amendment for a concrete decision, not executed}
+
+\noindent \textbf{Status:} WAITING\_HUMAN / PLAN. This proposed amendment is not covered by treating the preceding failed prerequisite as a pass. \textbf{Proposed by:} AI-refinement responding to an execution dependency failure. \textbf{Effort level:} low. \textbf{Alternatives considered:} N/A (low effort). \textbf{Mode:} manual, one CPU construction followed by the already approved bounded four-arm design if technically valid. \textbf{Grounded in:} the unchanged A53/A85 within-question contrast and paired-comparison precedents; A88/A89 for the fixed budget. No new causal evidence is claimed.
+
+
+\noindent \textbf{Narrow revision:} Construct exactly one newly named exploratory C36 from all36 already recorded eligible mixed construction roots using the identical Cycle31 algorithm,50 sparse polarity coordinates,alpha0.3 and64–127 window. Freeze the exact request-ID inventory from the original \texttt{fit.json} and hash every referenced activation; do not add or remove roots or change layer/window/sign/ranking. Change only the new candidate's declared support minimum from40 to36. Store it under a new P1-owned path; never edit the original fit result, threshold, candidate directory or historical status. If fewer than50 eligible polarity coordinates, nonfinite/zero geometry or source inconsistencies prevent that exact construction, stop again without another operator or parameter search. This is a support-relaxed exploratory candidate, not the previously qualified v\_C.
+
+
+\noindent \textbf{Independent test retained:} After freezing C36 and its numeric/provenance checks, use the deadline v3 technical qualification and128 fresh-root N/C36/F/C36F comparison, unchanged prompts,512 boundary,1539 F/CF full-response ceiling,answer allowance,paired seeds,unknown sensitivity and primary C36F-versus-N joint criterion. Keep all main-track validation inputs and every historical P1 role excluded. The data used to build C36 are development evidence; only the new cohort evaluates its effects. The interpretation must retain the original construction failure and disclose this amendment; it cannot present C36 as the original preregistered candidate.
+
+
+\noindent \textbf{Prediction / resource / verification:} Retain the conservative prediction of token savings without a strict joint pass at128 roots. CPU fitting needs no new model sampling. Retain the total552 subject calls,2million tokens,GPU7-only,24-hour subject-time and4GiB artifact ceilings; add no main-track resampling. Before inference, freeze the new candidate/data/code hashes and run the exact meaningful decoder/measurement tests from v3. Verify by recomputing the single candidate from the fixed36-root inventory and reproducing all final reports from raw records; guard rejects any changed original parent artifact or threshold and any comparison access before candidate freeze. This definition makes the next decision concrete without executing an unapproved replacement. No new fitting or subject inference has occurred under v3a.
+
+
+
+\newpage
+\section{Cycle 32 — offline construction audit and support-threshold decision}
+
+\subsection*{PLAN — inspect measurement, references and question-level geometry before revision}
+
+\noindent \textbf{Human Decisions Log / authorization:} On2026-10-07 the user requested a first-principles audit of unresolved and consistently-wrong questions, followed by a sampling/difficulty revision and a decision on whether the support threshold can be relaxed. This explicitly authorizes this bounded offline audit and interpretation. It does not approve the separate P1 C36 amendment, new model generations, a changed historical threshold or deployment of a candidate. Cycle31 stays sealed at CONSTRUCTION\_NO\_GO. Mode:manual; one diagnostic cycle, zero subject/judge API calls.
+
+
+\noindent \textbf{Knowledge / first principles:} Existing context/SOURCES.md, context/SURVEY.md and the measurement note were reviewed in the preceding cycles; their new statistical/design additions and the measurement note were checked again for this audit. Reopened A53 AdaRAS v3 Sections3.1–3.4: the observational quantity is an average within-input correct-minus-wrong activation contrast, not automatically the gradient of future correctness. A85 supports question-level replication; A81 separates future-success association from action advantage; A92 cautions against treating sparse observed counts as precise population rates. The scientific needs behind a minimum count are valid labels, independent inputs, stable estimation/selection and a protected causal test. No cited source establishes40 as a universal minimum. High-dimensional mean estimation does not require sample count to exceed dimension, but sparse feature selection can be noisy and same-question trajectories are not independent question replicates.
+
+
+\noindent \textbf{Frozen scope / artifacts:} Read only Cycle31's construction320x8 records and associated activations, its source input/reference inventory, code and completion seals. Do not inspect validation question content or generate validation outputs. New artifacts under outputs/construction\_audit\_cycle32/ and logs/cycle32\_*; isolated audit script and meaningful synthetic checks may be added. Hash all parent records/activations and frozen source/config identities before/after. Never overwrite Cycle31 records, labels, candidate paths or reports.
+
+
+\noindent \textbf{Semantic audit:} Inspect all14 unresolved outputs first through reference-hidden literal answer fields; record exact field interpretation, ambiguity, completion and extractor reason before consulting gold. Then inspect their input/reference and all12 all-wrong roots (96 responses), compare every distinct final value/rationale with explicit arithmetic and reference solution, and flag flawed/underspecified questions separately from extraction errors and genuine model mistakes. Inspect input/reference validity of all36 mixed roots because mislabeled references could contaminate their direction; this is a targeted same-Codex review, not an independent human gold standard. Preserve original labels; any corrected counts or excluded questionable roots are explicitly retrospective sensitivity analyses, with no primary-result replacement.
+
+
+\noindent \textbf{Geometry / sampling diagnostics, fixed before execution:} Compute the existing construction algorithm only in memory as a diagnostic; export no deployment candidate. For the original36 roots, calculate eligible polarity count, raw/sparse norm, equal-question contrast contributions, all leave-one-question-out raw/sparse cosine and selected-coordinate overlap, and200 deterministic disjoint half splits (seed20261007) with raw and sparse cosine, top50 Jaccard and construction failure counts. Bootstrap200 whole questions for selected-coordinate retention and full-estimate cosine; these are descriptive stability diagnostics, not independent replication. Repeat the same diagnostics on the reference-clean subset only if the declared semantic audit flags a root; report the full original result alongside it and never optimize exclusions for geometry. If fewer than50 polarity coordinates exist, report that separately; never change K/window/layers/dose. Compute the exact expected mixed-root yield of uniformly subsampling2/4/6/8 of the existing8 responses, retaining unresolved labels; do not extrapolate true success probabilities from8/8 or0/8 as certainties. Derive the iid binary formula1-p\textasciicircum{}k-(1-p)\textasciicircum{}k and distinguish breadth from additional samples per root. No temperature/model/dataset sweep.
+
+
+\noindent \textbf{Predictions / decision boundary:} Before opening case text or computing geometry, predict that at least one unresolved output has a recoverable literal field, that at least one consistently-wrong input/reference has an ambiguity or reference-quality issue, and that median disjoint-half top50 Jaccard is below0.5. These are diagnostic predictions, not acceptance thresholds. Report every listed diagnostic even if predictions fail. A proposed40-to36 amendment is judged from label quality, actual contrast count and sensitivity, not the proximity of36 to40. Numerical stability cannot establish causal efficacy; even a justified exploratory relaxation requires a separately named frozen candidate and a truly independent causal test. Bad labels, dominant individual questions or unstable coordinate selection favor construction revision before spending validation compute. Do not silently treat an exploratory amendment as a pass of Cycle31.
+
+
+\noindent \textbf{Bounds / verification / review:} At most one complete original-cohort analysis plus one declared reference-clean sensitivity,200 half splits and200 bootstrap replicates each,2CPUthreads,2CPUhours and1GiB new artifacts,zero GPU inference. Validate subset-yield arithmetic by enumeration on synthetic labels; validate geometry with identical/opposite synthetic contrasts, question-ID partitioning and failure reporting. Recompute report from immutable inputs, check complete audit inventory and before/after hashes. Record same-agent review and limitations in EXECUTE, compile RSD and commit each phase. The requested outcome is a concrete diagnosis and next-design recommendation, not an automatically launched successor experiment.
 
 
 
