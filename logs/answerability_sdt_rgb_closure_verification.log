@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "counts": {
+    "development": 512,
+    "replays": 16,
+    "causal": 1792
+  },
+  "generated_tokens": {
+    "development": 10838,
+    "replays": 361,
+    "causal": 40356
+  },
+  "processed_generation_inputs": {
+    "development": 660198,
+    "replays": 21537,
+    "causal": 2377068
+  },
+  "cap_contacts": {
+    "development": 3,
+    "replays": 0,
+    "causal": 11
+  },
+  "budget_totals": {
+    "forward": 11462,
+    "inputs": 6147182,
+    "tokens": 51555,
+    "generation": 2320
+  },
+  "output_bytes": 1848709303,
+  "started_unix": 1791478852.7793994,
+  "review": "Same-agent executable consistency review; no new inference or independent semantic adjudication",
+  "script_sha256": "55582faa83a02bec4594ca870c56129b6770c80ce2dc73bc7f815c919b3cd457",
+  "execution_manifest_sha256": "9882021c969c8816974ab009fecd26c9724dd77408fffa81d748268861628228"
+}

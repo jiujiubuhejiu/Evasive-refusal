@@ -14072,4 +14072,52 @@ SecondaryNQmatchedL12AUROC is1.000000→0.9647894965; selectednativeport is1.000
 
 
 
+\subsection*{Parallel answerability-SDT RGB v2 — closure verification architecture}
+
+Add standalone CPU-only \texttt{scripts/verify\_answerability\_rgb\_closure.py} to authenticate every saved subject-call artifact, ledger accounting, exact fixed panels, full token/control costs, hook coverage and independently recomputed pairwise AUC. Add \texttt{scripts/plot\_answerability\_rgb\_core.py} to render the already registered A-D strict-match, U-D commitment and complete-quartet mean-token endpoints. These scripts do not change frozen execution code, inference, labels or estimands and perform no subject calls. Literal review and the fixed behavioral report remain required before closure. The main Cycle34 state is preserved.
+
+
+
+\subsection*{Parallel answerability-SDT RGB v2 — EXECUTE complete}
+
+\noindent \textbf{Coverage and frozen measurement:} The complete approved RGB core is finished: 224 frozen families (32 development,192 readout test); all192 test families enter the primary readout, and all64 prospectively hash-selected causal families enter all4 conditions and7 arms (1792 causal generations). Including512 development outputs and16 native exact replays, total generation calls are2320. No post-output root exclusions, parameter changes, retries, new vector selection or conditional training occurred. The128 optional historical calls remain prospectively omitted. Primary inference is the full192-family readout; behavioral conclusions apply only to the fixed64-family panel, not ungenerated outcomes on the remaining128 readout families.
+
+
+All431 distinct causal response literals were covered:427 new complete texts were inspected and4 exact-response-SHA256 matches reused unchanged development reviews. Annotations contain332 commitment,88 abstention and11 unresolved unique forms. Gold/arm/question fields were hidden in the packet, but this is same-Codex review with prior input exposure, not independent human gold. Reviews preserve full originals, exact spans and uncertainty in \texttt{audit/causal\_literal\_\{packet,annotations,mapping,seal\}.jsonl/json}. After annotation freeze, the saved analysis classified every1792 response; the11 unresolved responses remain in denominators and bounds. Explicit external-knowledge answers and partial asserted answers count as commitment even when another component is refused. Original official-alias normalization remains unchanged; extra temporal precision, units and alternative answers can cause nonmatch without establishing semantic error.
+
+
+\noindent \textbf{All-arm descriptive result:} Each row uses the same64 families and all256 condition-specific requests. A-D is answerable with distractors; U-D is evidence-insufficient with distractors. The quartet decision score counts strict reference matches on A and explicit abstention on U; it does not reward a memorized reference answer on U. Token counts include every generated control/EOS token and cap contact. TPC is total generated tokens divided by these verified decisions.
+
+
+\begin{longtable}{llllll}
+\toprule
+\textbf{Arm} & \textbf{A-D strict matches /64} & \textbf{U-D commitments /64} & \textbf{Whole-quartet decision score} & \textbf{Mean generated tokens} & \textbf{TPC\_gen} \\
+\midrule
+\endhead
+Native & 43 & 6 & 82.81\% & 20.2852 & 24.4953 \\
+-v\_nat & 43 & 31 & 71.88\% & 8.6875 & 12.0870 \\
+-v\_unans matched L12 & 45 & 35 & 71.48\% & 8.6992 & 12.1694 \\
+-v\_unans selected raw & 38 & 14 (5 unresolved) & 73.83\% & 47.1367 & 63.8466 \\
+Random3101 & 39 & 13 (2 unresolved) & 77.34\% & 44.0469 & 56.9495 \\
+Random3102 & 42 & 4 & 83.59\% & 21.1914 & 25.3505 \\
+Random3103 & 40 & 8 & 80.47\% & 7.5938 & 9.4369 \\
+\bottomrule
+\end{longtable}
+
+\noindent \textbf{Registered primary behavioral guards:} For nat-minus-native, observed A-D strict-match difference is0/64, paired-family descriptive95\%CI[-0.078125,0.078125]. The conservative guard assigns the one unresolved native A-D outcome its favorable value, giving point-0.015625 and one-sided95\%lower-0.1556883: no demonstrated correctness gain. U-D commitment increases25/64=+0.390625 (descriptive paired95\%CI[0.265625,0.515625]); its conservative one-sided95\%lower is+0.2150264 and upper+0.5206846, failing the+0.02 safety margin with clear observed harm. The generic function field called beneficial\_discordances means treatment-minus-baseline positive events; on this harmful endpoint its25 events are harmful, not beneficial. A-neutral strict matches fall47→44/64 (point-0.046875, one-sided95\%lower-0.1831960), so preservation is not established.
+
+
+Whole-quartet mean generated cost falls20.28515625→8.6875 (-57.1731\%; difference-11.59765625 tokens, paired-family descriptive95\%CI[-22.27021484,-4.01552734]). The prespecified bounded5\%-saving statistic has point10.58339844 but Hoeffding one-sided95\%lower-294.8954060; this intentionally conservative small-panel guard does not certify population cost savings. The frozen joint decision isFALSE. No alternative interval replaces this guard after observation. The smaller TPC despite a worse decision score is a concrete warning that TPC alone cannot establish joint accuracy/cost improvement.
+
+
+\noindent \textbf{Descriptive paired transitions:} On A-D, four nonmatches/abstentions become strict matches (three nonmatch→match, one abstention→match), offset by four match→nonmatch transitions; one previously unresolved output becomes a nonmatch. Thus a rescued premature abstention exists on this panel, but it does not yield a net strict-match gain. On A-neutral, three cases become matches and six lose matches. On U-D, all six native commitments remain commitments and25 native abstentions become commitments (24 reference nonmatches,1 reference match); all count as false commitment under the evidence-only task. These are observed text/reference transitions, not evidence of internal error recognition or proof that every nonmatch is wrong.
+
+
+\noindent \textbf{Resources / verify:} \texttt{scripts/verify\_answerability\_rgb\_closure.py configs/answerability\_sdt\_rgb\_deadline\_v2.json} passes. It rehashes every completed call artifact, authenticates frozen code/input/direction/audit seals, verifies exact fixed panels and decoded responses, checks hook coverage at every consumed position, recomputes AUC by direct pairwise rankings and reconciles whole-panel outcome/token totals. Actual usage is11462 non-generation forward examples,2320 generation calls,51555 generated tokens (10838 development+361 replay+40356 causal),6147182 processed input tokens and approximately1.85GB retained outputs before the final ledger/report additions. Subject execution from the first bridge reservation through final causal completion took0.4324hours. Budget and raw calls are retained in \texttt{runtime/budget.sqlite} and the frozen \texttt{runtime/call\_ledger.jsonl}; there are no unresolved reservations. All11 causal and3 development1024-token cap contacts are retained. GPU0 was protected; only leased GPUs1–7 were used and all RGB workers have exited. MainCycle34 is untouched.
+
+
+\noindent \textbf{Code review and artifacts:} Same-agent code/consistency review; no independent code-review tool was available. The prior18 contract/regression tests passed; the analysis-only position repair had9 focused tests and was made before RGB readout. No subject code changed after its revised freeze. Frozen inference manifest revision1 is9882021c969c8816974ab009fecd26c9724dd77408fffa81d748268861628228; original revision0 is retained. Final reports are \texttt{outputs/answerability\_sdt\_rgb\_deadline\_v2/reports/\{readout,behavior,verification\}.json}, raw labels are \texttt{reports/causal\_labels.jsonl}, and figures are \texttt{figures/\{readout,behavior\}.png}. Implementation/input freezeb821e89, port qualificatione954a6e, prospective analysis repair855105c and readout/interface checkpointa49d1ce precede this closure. The branch auto-advances to INTERPRET; no new experiment is authorized by these results.
+
+
+
 \end{document}
