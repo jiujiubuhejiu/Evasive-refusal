@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 33
 
 ## Research Goal
@@ -11778,3 +11778,16 @@ Six illustrative roots were selected by sorted root ID, with the minimum sample 
 **Codex review / verification:** `logs/cycle33_r2_post_execute_review.json` records same-agent executable review. Frozen source/config/environment identity and completed-stage, input-review and replication seals pass; independently recomputing the two point cosines and coordinate overlap from saved activations exactly reproduces the report. Contributor counts, decoded text and window-audit provenance agree. Existing83 passing contract/regression tests remain applicable because inference sources/config are unchanged. No independent code-review tool is available. Semantic review is not process-level gold, nor independent human annotation; broad intervals and residual ordinary-reading assumptions remain material limits. The technical checks do not override the scientific no-go.
 
 **Code Architecture (append):** The sole new analysis entrypoint is `scripts/audit_correctness_replication_windows.py`, a CPU/tokenizer-only descriptive audit of sealed Cycle33 contributors. It writes a provenance-bound JSON receipt and cannot generate or fit a direction. Frozen runtime sources and configuration are unchanged. The construction review was committed as06f9447; this execution closure adds the diagnostic and report receipts, preserving unrelated parallel answerability-SDT work.
+
+
+### Cycle 33 — INTERPRET: broader sampling did not replicate the frozen direction
+
+**Analysis:** Measurement coverage and the availability of reviewed within-question contrasts improved enough to evaluate the planned geometry, but the historical25-root and independent21-root directions did not meet either positive95% lower-bound criterion. The sparse point cosine is0.018522 with1/50 shared coordinates. This supports closing the current fixed64–127/top50 construction at REPLICATION_NO_GO. It does not establish a zero population cosine, the absence of correctness representations, a causal failure of this new direction, or a model-ranking result. No new direction was deployed. Final-answer reference agreement also remains distinct from grounded reasoning and faithful process labels.
+
+**Prediction delta:** Fresh primary coverage was predicted>=95% and observed98.1934%; predicted30–50 primary mixed roots yielded34 before the required reference review. Of these,21 remained after13 input/reference/unit-contract quarantines. The working prediction that strict independent replication would fail was borne out: both raw and sparse95% intervals include zero. Conditional predictions of accuracy+2pp and token ratio0.98 were not evaluated because causal validation was correctly skipped. Passing measurement and matching a pessimistic prediction are not positive evidence for the desired correctness/efficiency controller.
+
+**Hypothesis updates:** Increasing question breadth and repairing final-answer measurement did not by themselves establish a stable sparse early-window direction. The support-floor hypothesis is not the present bottleneck: both panels clear the frozen floor and all bootstrap selectors succeed. Small independent panels still limit precision. Temporal/semantic alignment remains a plausible unresolved weakness: token64–127 spans different activities in the fixed illustrative cases, and the median contributor response continues for thousands more tokens. However, lexical divergence and these six examples do not identify the neural failure mechanism or validate an alternative observation point. Qwen3-1.7B is neither disqualified nor vindicated by this single frozen-construction failure.
+
+**Next planning focus / open questions:** Use the completed semantic and window audit to specify one targeted construction revision; distinguish unreliable item semantics, genuine execution errors, and the relationship between observed states and later final outcomes before allocating further inference. The present evidence does not justify lowering the count threshold, bypassing replication, fitting a conditional gate, adding v_E, or automatically switching models. No new window, dose, layer, sampling setting or model experiment is approved or launched by this interpretation. Future specifications must follow the knowledge-source and prediction-before-run protocol. Existing data, including quarantined records, remain available for transparent inspection; the120-root causal validation panel remains protected.
+
+**Human Decisions Log / closure:** The user's previously approved three-step design authorized measurement repair, bounded broader Qwen3-1.7B sampling, independent replication and descriptive window diagnosis on failure. All these applicable steps are complete; the conditional causal branch was not eligible. Main Cycle33 advances to WAITING_HUMAN / INTERPRET after execute commit8816ca5. This main-cycle closure does not alter the separately authorized answerability-SDT track or its independent execution state. No new permission is needed to receive or inspect this completed result.
