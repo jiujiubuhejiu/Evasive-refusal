@@ -1,0 +1,26 @@
+{
+  "checked_at_utc": "2026-10-08T00:53:38.276087+00:00",
+  "comparison_status": {
+    "completed": 330,
+    "pid": 650355,
+    "stage": "comparison",
+    "state": "RUNNING",
+    "time": 1791420737.957888,
+    "total": 512
+  },
+  "sources": [
+    "https://arxiv.org/html/2504.07986v3",
+    "https://raw.githubusercontent.com/VITA-Group/SEAL/main/vector_generation.py",
+    "https://arxiv.org/html/2601.19847v3"
+  ],
+  "local_evidence_sha256": {
+    "outputs/p1_measurement_review/report.json": "133377a7b93ed96511312cade443ff51978894e3d44cbce4a4770228cf48ef22",
+    "outputs/construction_audit_cycle32/report.json": "a4a9a4a3ecaf2bbc7f67c440c11e3545e07366cf4c049c2404511f4c50ba314a",
+    "configs/p1_deadline_v3.json": "741866fea0f2ac13cd5a9d22a8fc5c88560760845dffa3b0a8f3945588e65f62",
+    "lazymode/p1_deadline_factorial.py": "dfb024df72b59756843802d2a6e1d11290020a798d8bae524df9de3aa931cf9a",
+    "logs/p1_deadline_v3_design.json": "c7b48bd3f4ab3207b9ffd8117bff97dcc0543f7e63c60c35cfc3f6cb66d13615"
+  },
+  "new_subject_calls": 0,
+  "partial_comparison_efficacy_accessed": false,
+  "runtime_or_frozen_plan_changed": false
+}
