@@ -386,3 +386,10 @@ The A95 official repository revision inspected was9ea9afbd2aa02052c7b3ee4995aa5f
 
 
 **Construction-alignment recheck (2026-10-08):** Reopened A53 AdaRAS v3 Sections3.1–3.4, A52 SEAL v3 Sections4.1–4.2, A81 PAV v1 Sections3.1–3.2 and A1 CAST v3. Whole-reasoning MLP outcome means, thought-boundary behavior contrasts, step advantage and condition/behavior separation define different supervision/operator contracts. For an additive post-SwiGLU offset, A53 Eq.3 implies that the immediate residual contribution is W_down times the neuron offset; coordinate overlap alone need not identify equivalent residual effects. This is a linear-algebra implication, not a new empirical result. All three local context files were read for this discussion; no new external source ID or subject-model experiment was introduced. Project decisions and the text-audit index correction belong to RSD.
+
+## Description-guided behavioral contrast construction (2026-10-08)
+
+| ID | Primary source / read scope | Method and relevance | Boundary |
+|---|---|---|---|
+| A107 | [Chen et al., Persona Vectors v3](https://arxiv.org/html/2507.21509v3), Sections2.1–2.2,8 and AppendixA/B.2 inspected | Trait descriptions generate contrasting system prompts, elicitation questions and a scoring rubric; filtered target-model responses supply mean activation differences. | Elicitation and valid scoring are prerequisites; the demonstrated traits do not establish correct-and-efficient reasoning or a universal control axis. |
+| A108 | [Panickssery et al., CAA v4](https://arxiv.org/html/2312.06681v4), Sections3–3.2 inspected | Paired behavioral completions, including synthetic hallucination/refusal datasets, supply residual activation contrasts without waiting for spontaneous opposite outcomes. | Choice-token and content cues can explain separation; synthetic contrast quality and natural open-ended causal transfer require evaluation. |
