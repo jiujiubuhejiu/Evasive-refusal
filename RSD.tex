@@ -98,8 +98,8 @@
 \end{center}
 \vspace{0.5em}
 
-\section*{Status: \statusbadge{APPROVED}}
-\noindent Phase: \statusbadge{PLAN}
+\section*{Status: \statusbadge{EXECUTING}}
+\noindent Phase: \statusbadge{EXECUTE}
 
 \noindent Cycle: \textbf{34}
 
@@ -14039,6 +14039,15 @@ The original execution manifest ispreservedbyte-for-byteat\texttt{execution\_man
 
 
 \noindent \textbf{Immediate budget / verify:} The audit itself uses zero subject forwards/generations, at most30minutes geometry runtime, two CPU threads and512MiB new artifacts, excluding immutable shared inputs. Scope new module \texttt{lazymode/repair\_target\_audit.py}, CLI \texttt{scripts/audit\_correctness\_repair\_targets.py}, config, scoped tests and receipts. Commands to implement before execution: \texttt{.venv-qwen3/bin/python scripts/audit\_correctness\_repair\_targets.py prepare|geometry|report|verify|guard --config configs/correctness\_repair\_audit\_cycle34.json}. Prepare binds selected records and parent hashes; report validates all handwritten42 trace reviews and21 pair decisions; verify/guard recompute identities, spans, counts, arithmetic checks, geometry identities and the stage decision. No independent review tool is available; use same-agent code review and meaningful tests for span attribution, questionable-label exclusion, question deletion and down-projection equivalence. Compile and commit the plan before opening the remaining selected text or new geometry.
+
+
+
+\subsection*{Cycle34 EXECUTE — frozen implementation before diagnostic data inspection}
+
+\noindent \textbf{Pre-state:} Plan commit \texttt{2060806} precedes all new audit preparation and geometry. Parent Cycle33 remains REPLICATION\_NO\_GO; no subject inference, new trajectory sampling or candidate fit has occurred in this cycle. User approval covers this bounded audit and its conditional successor. Five focused contract tests pass (\texttt{logs/cycle34\_tests.log}): nonidentical neuron supports can project to the same residual effect, repeated quote attribution requires occurrence, terminal spans cannot acquire a thinking boundary, exact arithmetic rejects false checks, and uncertain local pairs cannot qualify. Same-agent implementation review checked source/parent seals, exclusive artifact creation, all-root deletion inventory and prospective gate enforcement; no independent code-review service is available.
+
+
+\noindent \textbf{Code Architecture:} Add \texttt{lazymode/repair\_target\_audit.py} and CLI \texttt{scripts/audit\_correctness\_repair\_targets.py}. Preparation hashes all166 contributor records/activations, pinned dataset, parent anchor, selected42 texts and audit sources. Geometry streams28 checkpoint down matrices on two CPU threads and saves all96 full/deleted raw/sparse arrays; no model forward is instantiated. Handwritten event reviews preserve exact quote locations and explicit uncertainty. Report replays arithmetic/spans and all21 root decisions; verify rechecks immutable sources/checkpoint hashes, saved cosine calculations and all46 deletion cases. This verifies numeric consistency and provenance, not independence of same-Codex semantic judgments. Event boundaries are the next complete blank-paragraph delimiter within thinking and are prefix-observable; they are not a semantic truth oracle. Candidate rules and budgets remain as frozen in PLAN.
 
 
 

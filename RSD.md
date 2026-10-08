@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: APPROVED
-## Phase: PLAN
+## Status: EXECUTING
+## Phase: EXECUTE
 ## Cycle: 34
 
 ## Research Goal
@@ -11923,3 +11923,10 @@ The original execution manifest ispreservedbyte-for-byteat`execution_manifests/r
 **Conditional construction/causal boundary:** A pass authorizes one versioned local-state constructor, exact-token teacher-forced replay of at most42 existing traces/1.5M replay tokens, and staged causal evaluation under a separately recorded executable contract before each first subject call. The uninspected120-root validation remains protected until a candidate/operator is frozen. A local candidate must be evaluated with all-root correctness and complete token cost, damage as well as repair, opposite sign and fixed matched random controls. The total conditional envelope is1700 new generations,12M output tokens,24hours cumulative subject runtime; no retries, parameter sweep, model switch, gate/v_E fit, or new construction sampling. Only currently idle, explicitly leased GPUs1–6 may be used;0/7 and the RGB branch are protected. A failed diagnostic or candidate qualification closes its conditional branch. Merely reaching this budget envelope does not authorize unspecified experiments or outcome-based tuning.
 
 **Immediate budget / verify:** The audit itself uses zero subject forwards/generations, at most30minutes geometry runtime, two CPU threads and512MiB new artifacts, excluding immutable shared inputs. Scope new module `lazymode/repair_target_audit.py`, CLI `scripts/audit_correctness_repair_targets.py`, config, scoped tests and receipts. Commands to implement before execution: `.venv-qwen3/bin/python scripts/audit_correctness_repair_targets.py prepare|geometry|report|verify|guard --config configs/correctness_repair_audit_cycle34.json`. Prepare binds selected records and parent hashes; report validates all handwritten42 trace reviews and21 pair decisions; verify/guard recompute identities, spans, counts, arithmetic checks, geometry identities and the stage decision. No independent review tool is available; use same-agent code review and meaningful tests for span attribution, questionable-label exclusion, question deletion and down-projection equivalence. Compile and commit the plan before opening the remaining selected text or new geometry.
+
+
+### Cycle34 EXECUTE — frozen implementation before diagnostic data inspection
+
+**Pre-state:** Plan commit `2060806` precedes all new audit preparation and geometry. Parent Cycle33 remains REPLICATION_NO_GO; no subject inference, new trajectory sampling or candidate fit has occurred in this cycle. User approval covers this bounded audit and its conditional successor. Five focused contract tests pass (`logs/cycle34_tests.log`): nonidentical neuron supports can project to the same residual effect, repeated quote attribution requires occurrence, terminal spans cannot acquire a thinking boundary, exact arithmetic rejects false checks, and uncertain local pairs cannot qualify. Same-agent implementation review checked source/parent seals, exclusive artifact creation, all-root deletion inventory and prospective gate enforcement; no independent code-review service is available.
+
+**Code Architecture:** Add `lazymode/repair_target_audit.py` and CLI `scripts/audit_correctness_repair_targets.py`. Preparation hashes all166 contributor records/activations, pinned dataset, parent anchor, selected42 texts and audit sources. Geometry streams28 checkpoint down matrices on two CPU threads and saves all96 full/deleted raw/sparse arrays; no model forward is instantiated. Handwritten event reviews preserve exact quote locations and explicit uncertainty. Report replays arithmetic/spans and all21 root decisions; verify rechecks immutable sources/checkpoint hashes, saved cosine calculations and all46 deletion cases. This verifies numeric consistency and provenance, not independence of same-Codex semantic judgments. Event boundaries are the next complete blank-paragraph delimiter within thinking and are prefix-observable; they are not a semantic truth oracle. Candidate rules and budgets remain as frozen in PLAN.
