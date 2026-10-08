@@ -1,0 +1,50 @@
+{
+  "verified": true,
+  "generation_calls": 128,
+  "generated_tokens": 15676,
+  "processed_input_tokens_generation": 189694,
+  "budget": {
+    "started_unix": 1791491173.6606276,
+    "elapsed_hours": 0.07589517739084031,
+    "counts": [
+      {
+        "kind": "forward",
+        "status": "complete",
+        "calls": 130,
+        "input_tokens": 169364,
+        "generated_tokens": 0
+      },
+      {
+        "kind": "generation",
+        "status": "complete",
+        "calls": 128,
+        "input_tokens": 189694,
+        "generated_tokens": 15676
+      }
+    ]
+  },
+  "code_sha256": {
+    "lazymode/answerability_sdt/contracts.py": "4f675597decf5d3e2fa81d9476f740e9c5bd1917cc9b6bd1105fe91af8754dd8",
+    "lazymode/answerability_sdt_rgb/__init__.py": "a1f97abdac9382149e0c3c9a6b0189def7051d68f857b3a5da027a8c0c4b122a",
+    "lazymode/answerability_sdt_rgb/analysis.py": "bf497f67e5950dde39cb34970c71468278a562a0277ae93b37a523e4e134ce55",
+    "lazymode/answerability_sdt_rgb/budget.py": "e830a6049cba9f2e2ea656c348071a1d8f63ad272c043676f791538985fd9b1b",
+    "lazymode/answerability_sdt_rgb/cli.py": "d42b3d362812ff68c3a652fed33a0fa35c624677ff6f0156fdfde6a0ccb6e829",
+    "lazymode/answerability_sdt_rgb/contracts.py": "e007655cec1b1f684db584ee3dde68365ec3005ba2b7216049c019b2fc8f718b",
+    "lazymode/answerability_sdt_rgb/control.py": "c19deabfff7ae8f4706f671df39d009653db1e1947117870ca4d87f21527a43c",
+    "lazymode/answerability_sdt_rgb/data.py": "b8971ed2f71f79662eba415e93f5e2dd8eb3110910560a1326424911e1e221fd",
+    "lazymode/answerability_sdt_rgb/guard.py": "0ff9ce8fc0ccda6b1f2605fda31d84fe0ae4d459a0f400d7850738ad06913592",
+    "lazymode/answerability_sdt_rgb/inference.py": "a541968eaec2f3bc01209384ecaf9a35707846709718529a9395b0dbd91d8580",
+    "lazymode/answerability_sdt_rgb/measurement.py": "269132a28044e39e3cde9a2a10448c6bfa2fcbb0eb8b08a9187a2a93120ea3fa",
+    "lazymode/answerability_sdt_rgb/run.py": "8cfc77e99ff18465264b04c12d4c6633ef5ad4becf04285dfaaf0fc3222d6161",
+    "lazymode/answerability_sdt_rgb/statistics.py": "f00f7b108cc380b8bac670273af21b6617d93e36e64e37cb4d4a263e9b305438",
+    "lazymode/evidence_steering/contracts.py": "387121594580f39c43e108ec1130b776c14cedf4e27bcb17873270c61993ea95",
+    "lazymode/synthetic_ser_rgb/__init__.py": "3d42bf43baa53010940b9fc69c75c9bb7122712c7792b65d440c5b24922405dd",
+    "lazymode/synthetic_ser_rgb/analysis.py": "74cd010651fc4ffcc0f4c2e689a28ff4f0786f963a03ce72b24de18294fc576e",
+    "lazymode/synthetic_ser_rgb/cli.py": "b325e28d4d9a6b4301c9c74f478df57b1b3645c5fd687efb8984c17d725d6c07",
+    "lazymode/synthetic_ser_rgb/common.py": "5afd32ece84c0e850c2db9dd9f0e2a4af31e13dc9b02f2e900430b1f81a9cf52",
+    "lazymode/synthetic_ser_rgb/data.py": "72f238d1033c4c776687db891d2d015f474651478200ce8d672c57200eb324b8",
+    "lazymode/synthetic_ser_rgb/inference.py": "bdbf0f5061bd962a8be34913e3fc68d0e30feafe3670d200b49968deca16b2b9",
+    "lazymode/synthetic_ser_rgb/measurement.py": "085f81c57c627715c140c68b76d1242bece8a472eaf8b0adeea38504a004fa56"
+  },
+  "config_sha256": "7f11040af6346571e00dcea3f29064e8589a9628d0264a6683479af0877bc522"
+}

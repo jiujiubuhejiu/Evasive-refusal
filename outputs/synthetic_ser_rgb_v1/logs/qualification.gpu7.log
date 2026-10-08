@@ -1,0 +1,25 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:05,  1.78s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.74s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.79s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.26s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.45s/it]
+/common/users/wx139/code/LazyMode/.venv-qwen3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:631: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.6` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv-qwen3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:636: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.9` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+qualification 1 00df2ebc5368f7d3173592e7 11
+qualification 2 0b976592f065c9f94ba9536b 104
+qualification 3 159278ca8d1be11158d7ff36 378
+qualification 4 1cfe726f4e698a3446ae8a05 417
+qualification 5 2809d3c8de8260bcac9d4177 1024
+qualification 6 31d560756acdd22f2445d462 199
+qualification 7 40ceb00f944aa71dd1edcb9b 211
+qualification 8 4c041027968141da5b9f159f 67
+qualification 9 60d0c9b0296286902c3b7f54 121
+qualification 10 6aedb64dc1fcf48e8326ef6e 37
+qualification 11 7369a28c72630b0ff00a7c6c 36
+qualification 12 8e9d32bcdc7789863a3787fc 6
+qualification 13 97807e0cdaa06adb3834dd58 122
+qualification 14 b9d31a950da0b459911504fc 8
+qualification 15 c835fb0d5588ab64cf2ef70a 261
+qualification 16 d2865b0d33eeab45caa4d86f 9
+qualification 17 dc001631ab9a91323478ab81 6
+qualification 18 e9ded15dd4f4f41e5c18e820 171
+qualification 19 f2904c887cd637f653e0a066 198
+null
