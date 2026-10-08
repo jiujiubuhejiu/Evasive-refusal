@@ -1,0 +1,42 @@
+{
+  "cycle": 34,
+  "root": "outputs/correctness_repair_audit_cycle34",
+  "parent_config": "configs/correctness_replication_cycle33_r2.json",
+  "selection": "all21 reviewed mixed roots; minimum sample then request ID per outcome;42 views",
+  "expected_roots": 21,
+  "expected_contributors": 166,
+  "primary_metric": "reliably aligned local operation pairs per root",
+  "min_aligned_roots": 12,
+  "annotation_scope": "first explicit endorsed error; corrected errors; matched intermediate operation; uncertainty retained",
+  "geometry": [
+    "raw_and_sparse_point_cosines",
+    "per_layer_and_concatenated_W_down_effect_cosines",
+    "leave_one_question_out_self_and_cross_panel_cosines",
+    "leave_one_question_out_top50_overlap",
+    "per_question_contrast_norms"
+  ],
+  "top_k": 50,
+  "threads": 2,
+  "max_audit_seconds": 1800,
+  "max_artifact_bytes": 536870912,
+  "max_replay_traces": 42,
+  "max_replay_tokens": 1500000,
+  "max_conditional_new_generations": 1700,
+  "max_conditional_generated_tokens": 12000000,
+  "max_conditional_subject_seconds": 86400,
+  "protected_gpus": [
+    0,
+    7
+  ],
+  "allowed_gpus": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "retries": 0,
+  "no_new_generation_in_audit": true,
+  "no_coordinate_or_window_search": true
+}
