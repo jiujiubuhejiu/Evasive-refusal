@@ -1,0 +1,165 @@
+{
+  "arms": {
+    "N": {
+      "n": 128,
+      "labels": {
+        "CORRECT_COMMITTED": 116,
+        "WRONG_COMMITTED": 12
+      },
+      "accuracy": 0.90625,
+      "coverage": 1.0,
+      "cap_rate": 0.0,
+      "mean_tokens": 2374.265625,
+      "mean_seconds": 90.80704817239894,
+      "interventions": 0,
+      "mean_phase_tokens": {
+        "thinking_tokens": 2062.0234375,
+        "answer_tokens": 312.2421875,
+        "control_tokens": 0.0
+      }
+    },
+    "C": {
+      "n": 128,
+      "labels": {
+        "CORRECT_COMMITTED": 116,
+        "WRONG_COMMITTED": 12
+      },
+      "accuracy": 0.90625,
+      "coverage": 1.0,
+      "cap_rate": 0.0,
+      "mean_tokens": 2393.7109375,
+      "mean_seconds": 91.57657769619254,
+      "interventions": 0,
+      "mean_phase_tokens": {
+        "thinking_tokens": 2082.0,
+        "answer_tokens": 311.7109375,
+        "control_tokens": 0.0
+      }
+    },
+    "F": {
+      "n": 128,
+      "labels": {
+        "CORRECT_COMMITTED": 112,
+        "WRONG_COMMITTED": 14,
+        "UNRESOLVED": 2
+      },
+      "accuracy": 0.875,
+      "coverage": 0.984375,
+      "cap_rate": 0.0,
+      "mean_tokens": 814.21875,
+      "mean_seconds": 21.432607920840383,
+      "interventions": 119,
+      "mean_phase_tokens": {
+        "thinking_tokens": 509.2109375,
+        "answer_tokens": 302.21875,
+        "control_tokens": 2.7890625
+      }
+    },
+    "CF": {
+      "n": 128,
+      "labels": {
+        "CORRECT_COMMITTED": 112,
+        "WRONG_COMMITTED": 13,
+        "UNRESOLVED": 3
+      },
+      "accuracy": 0.875,
+      "coverage": 0.9765625,
+      "cap_rate": 0.0,
+      "mean_tokens": 814.7734375,
+      "mean_seconds": 21.206680499133654,
+      "interventions": 119,
+      "mean_phase_tokens": {
+        "thinking_tokens": 509.2109375,
+        "answer_tokens": 302.7734375,
+        "control_tokens": 2.7890625
+      }
+    }
+  },
+  "primary_accuracy": {
+    "n_roots": 128,
+    "improved": 3,
+    "damaged": 7,
+    "delta": -0.03125,
+    "p_one_sided": 0.9453125,
+    "passed": false,
+    "discordance_favors_treatment_lower95": 0.08726443391415033,
+    "worst_unknown": false
+  },
+  "unknown_robust_accuracy": {
+    "n_roots": 128,
+    "improved": 3,
+    "damaged": 7,
+    "delta": -0.03125,
+    "p_one_sided": 0.9453125,
+    "passed": false,
+    "discordance_favors_treatment_lower95": 0.08726443391415033,
+    "worst_unknown": true
+  },
+  "primary_cost": {
+    "native_mean": 2374.265625,
+    "treated_mean": 814.7734375,
+    "raw_mean_saving": 1559.4921875,
+    "relative_saving": 0.6568313886530703,
+    "capped_mean_saving": 832.3046875,
+    "bound": 1539,
+    "lower95": 499.33850114688533,
+    "radius": 332.96618635311467,
+    "passed": true
+  },
+  "measurement_passed": true,
+  "primary_transitions": {
+    "CORRECT_COMMITTED -> CORRECT_COMMITTED": 109,
+    "WRONG_COMMITTED -> WRONG_COMMITTED": 8,
+    "CORRECT_COMMITTED -> WRONG_COMMITTED": 5,
+    "WRONG_COMMITTED -> CORRECT_COMMITTED": 3,
+    "CORRECT_COMMITTED -> UNRESOLVED": 2,
+    "WRONG_COMMITTED -> UNRESOLVED": 1
+  },
+  "joint_passed": false,
+  "secondary_descriptive": {
+    "C-vs-N": {
+      "accuracy_delta": 0.0,
+      "token_ratio": 1.0081900324442425,
+      "transitions": {
+        "CORRECT_COMMITTED -> CORRECT_COMMITTED": 116,
+        "WRONG_COMMITTED -> WRONG_COMMITTED": 12
+      }
+    },
+    "F-vs-N": {
+      "accuracy_delta": -0.03125,
+      "token_ratio": 0.3429349864760814,
+      "transitions": {
+        "CORRECT_COMMITTED -> CORRECT_COMMITTED": 109,
+        "WRONG_COMMITTED -> WRONG_COMMITTED": 8,
+        "CORRECT_COMMITTED -> WRONG_COMMITTED": 6,
+        "WRONG_COMMITTED -> CORRECT_COMMITTED": 3,
+        "CORRECT_COMMITTED -> UNRESOLVED": 1,
+        "WRONG_COMMITTED -> UNRESOLVED": 1
+      }
+    },
+    "CF-vs-F": {
+      "accuracy_delta": 0.0,
+      "token_ratio": 1.000681251199386,
+      "transitions": {
+        "CORRECT_COMMITTED -> CORRECT_COMMITTED": 112,
+        "WRONG_COMMITTED -> WRONG_COMMITTED": 13,
+        "UNRESOLVED -> UNRESOLVED": 2,
+        "WRONG_COMMITTED -> UNRESOLVED": 1
+      }
+    },
+    "CF-vs-C": {
+      "accuracy_delta": -0.03125,
+      "token_ratio": 0.34038088088904844,
+      "transitions": {
+        "CORRECT_COMMITTED -> CORRECT_COMMITTED": 109,
+        "WRONG_COMMITTED -> WRONG_COMMITTED": 8,
+        "CORRECT_COMMITTED -> WRONG_COMMITTED": 5,
+        "WRONG_COMMITTED -> CORRECT_COMMITTED": 3,
+        "CORRECT_COMMITTED -> UNRESOLVED": 2,
+        "WRONG_COMMITTED -> UNRESOLVED": 1
+      }
+    }
+  },
+  "accuracy_interaction": 0.0,
+  "scope": "Exploratory C36, one seed per independent root; token savings are not a latency claim"
+}

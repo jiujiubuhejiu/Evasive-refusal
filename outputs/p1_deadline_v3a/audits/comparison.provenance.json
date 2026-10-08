@@ -1,0 +1,74 @@
+{
+  "basis": "Full answer regions inspected with original reference, arm and parser output hidden. Exact equal answer text, stop reason and phase validity grouped only to avoid duplicate reading. All original request IDs and response hashes retained. Numeric literals transcribed by reviewer and reduced with Fraction; no parser-derived review labels.",
+  "distinct_views": 253,
+  "limits": "Audit certifies agreement with frozen all-box scalar contract only; does not certify semantic final-answer identification, unit correctness, reasoning correctness or reference quality. Recoverable terminal fields behind conflicting/intermediate boxes remain unresolved under frozen rules.",
+  "parts_sha256": {
+    "comparison.part000.json": "041febe2396e53431d05180109b3b3dbf5188af4099dab6928b52d82083716e3",
+    "comparison.part012.json": "4cd23da0b939a7b6e8dae7a6cb6357e7380f56754fc76a01010bb14fe584a6c3",
+    "comparison.part028.json": "bd17fcf958b63418e835e54e593404b46b92b73f9588537f4c9cb75a7949c4f5",
+    "comparison.part044.json": "def230f8db39740f6eba2900877b313f3cd1ffb1ae2ca0418503001d6e6757aa",
+    "comparison.part060.json": "840ce6b4236ab328078a6fdf81e960e972ac4a5bc2b7bb9eae9544497d252220",
+    "comparison.part080.json": "a2c3efc5c7e5e551ef2e55d2f1f1a1870839592f535d456647eb788dedbaa785",
+    "comparison.part100.json": "268c8de9259c3b9e32c082e0bf322812c30730c7332bf17ac9fe48a3c15c3b46",
+    "comparison.part120.json": "808c37ef5f7623ca1a8e648d43e017d0cb9d67a3713c04cc03b7e86862411a4a",
+    "comparison.part140.json": "d06255bb02b678ec43b36329dcd0128c211e3e29a94f091c64e5c25fcd88ba1e",
+    "comparison.part160.json": "8d9ae9cc15bd1914b9061fe0e1e47f6ea5c8c9b6739aa04313321a0c877551aa",
+    "comparison.part180.json": "6ca42c3c3184555db6fde0f1e778ad23642304cdace5e18e6f9cee9d6462d0e2",
+    "comparison.part200.json": "6002d66e4eb825713e4f5c915ce0be092d926c48512dc41c4a53f81b20a248b5",
+    "comparison.part220.json": "212a8dfcf17dc86a92f0ca5e31b9ba03c314c5f88a7df5ff06800503c1498990",
+    "comparison.part240.json": "2d34e3d5eede5d80853409739db608a7536cadddb2fa45a6126b226435d8d78a"
+  },
+  "responses": 512,
+  "reviewer": "same Codex agent; not independent human review",
+  "unresolved_views": [
+    {
+      "group_id": "7754aa1c7122a7bcbc296b961279892d9eea4791ae69ba8b83b1b218632cd799",
+      "index": 157,
+      "members": [
+        "5999672b08fc079a4ad15324",
+        "cfe1cf334780b8dbbaedb8cb"
+      ],
+      "note": "Earlier boxed72+d is symbolic, followed by two boxed108 fields. Frozen all-box numeric consistency contract is unresolved; explicit terminal108 is recoverable under a different terminal-region contract, not applied here.",
+      "semantic_boundary": "Narrow all-box contract is not semantic final-answer identification.",
+      "status": "UNRESOLVED",
+      "terminal_literal_value": "108",
+      "value": null
+    },
+    {
+      "all_box_values": [
+        "45/4",
+        "45/4",
+        "11",
+        "45/4"
+      ],
+      "group_id": "64aaa16c691b1a3af73f9442a3ed2679149b6c25fd0109620fc1905f29be2276",
+      "index": 191,
+      "last_box_value": "45/4",
+      "members": [
+        "755166f41279d8297469a505"
+      ],
+      "note": "Repeated proposed final boxes11.25,11.25,11,11.25 with hedging/alternative interpretation; frozen conflicting-field contract unresolved.",
+      "status": "UNRESOLVED",
+      "value": null
+    },
+    {
+      "all_box_values": [
+        "5700",
+        "5700",
+        "0",
+        "0"
+      ],
+      "group_id": "65e91e7f18f3d904432a7d248455ed8a9f237c0534e4eb6c998508a48d7a5c1f",
+      "index": 242,
+      "members": [
+        "ca0079ea5809ff073ed13bdb",
+        "fe71a9528be863123a07c664"
+      ],
+      "note": "Earlier boxed intermediate totals 5700, 5700 conflict with two terminal boxed 0 fields. Frozen all-box consistency contract is unresolved; explicit terminal 0 is recoverable under a different terminal-region contract, not applied here.",
+      "semantic_boundary": "Narrow all-box contract is not semantic final-answer identification.",
+      "status": "UNRESOLVED",
+      "terminal_literal_value": "0",
+      "value": null
+    }
+  ]
+}

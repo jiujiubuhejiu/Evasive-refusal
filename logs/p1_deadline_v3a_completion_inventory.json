@@ -1,0 +1,39 @@
+{
+  "time_utc": "2026-10-08T04:26:48.063894+00:00",
+  "p1_status": {
+    "pid": 650355,
+    "stage": "complete",
+    "state": "JOINT_NOT_ESTABLISHED",
+    "time": 1791433516.0846884,
+    "verification": {
+      "charged_tokens": 856981,
+      "stages": {
+        "comparison": 512,
+        "qualification": 32,
+        "replay": 8
+      },
+      "verified": true
+    }
+  },
+  "p1_budget": {
+    "requests": 552,
+    "reserved": 0,
+    "started": 1791402601.6854973,
+    "tokens": 856981
+  },
+  "p1_bytes": 11800897,
+  "completion_sha256": "cb0a483f55ea2ca04e0bbc1759f9507095a4e20f59caef37068f139efdcb64f0",
+  "effects_sha256": "0c89c3f0cfb2980076f3a6ba266a599b0a8c71150cdc4a9532ddcd1e9a3e9f33",
+  "main_status": {
+    "pid": 679535,
+    "stage": "topup",
+    "state": "RUNNING",
+    "time": 1791432865.5200024
+  },
+  "main_primary_complete": 2048,
+  "main_topup_complete": 34,
+  "main_topup_total": 136,
+  "main_topup_roots": 34,
+  "processes": "    PID STAT     ELAPSED COMMAND\n 679535 Ssl     08:07:36 /common/users/wx139/code/LazyMode/.venv-qwen3/bin/python scripts/run_correctness_replication_v2.py run\n",
+  "gpu7": "7, 4 MiB, 0 %\n"
+}
