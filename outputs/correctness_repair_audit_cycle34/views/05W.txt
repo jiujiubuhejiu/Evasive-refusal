@@ -1,0 +1,145 @@
+VIEW 05W SOURCE 4132 TOKENS 1513
+QUESTION: A papaya tree will grow 2 feet in the first year.  In the second year, it will grow 50% more than the first year.  In the third year, the tree will grow 50% more than in the second year.  In the fourth year, it will grow twice as much as the third year.  In the fifth year, it will grow half as much as the fourth year.  When the tree is 5 years old, how tall is the tree?
+REFERENCE: 23 foot
+THINKING_END_CHAR: 3125
+[000 chars 0:244] <think>
+Okay, let's see. I need to figure out how tall the papaya tree is after 5 years. The problem gives me the growth rates for each year, and I need to add them up to get the total height. Let me start by breaking down each year's growth.
+
+
+[001 chars 244:353] First year: It grows 2 feet. So, after the first year, the tree is 2 feet tall. That seems straightforward.
+
+
+[002 chars 353:593] Second year: It grows 50% more than the first year. Hmm, 50% more than 2 feet. Let me calculate that. 50% of 2 feet is 1 foot, so adding that to the original 2 feet gives 2 + 1 = 3 feet. So, after the second year, the tree is 3 feet tall.
+
+
+[003 chars 593:795] Third year: The tree grows 50% more than the second year. So, 50% of 3 feet is 1.5 feet. Adding that to the previous height of 3 feet gives 3 + 1.5 = 4.5 feet. So, after the third year, it's 4.5 feet.
+
+
+[004 chars 795:1041] Fourth year: It grows twice as much as the third year. The third year's growth was 1.5 feet, so twice that is 3 feet. Adding that to the previous height of 4.5 feet gives 4.5 + 3 = 7.5 feet. So, after the fourth year, the tree is 7.5 feet tall.
+
+
+[005 chars 1041:1292] Fifth year: The tree grows half as much as the fourth year. The fourth year's growth was 3 feet, so half of that is 1.5 feet. Adding that to the previous height of 7.5 feet gives 7.5 + 1.5 = 9 feet. So, after the fifth year, the tree is 9 feet tall.
+
+
+[006 chars 1292:1858] Wait, let me check each step again to make sure I didn't make a mistake. Starting with year 1: 2 feet. Year 2: 50% more than 2. 50% of 2 is 1, so 2 + 1 = 3. Year 3: 50% more than 3. 50% of 3 is 1.5, so 3 + 1.5 = 4.5. Year 4: twice as much as year 3. 2 * 1.5 = 3, so 4.5 + 3 = 7.5. Year 5: half as much as year 4. 7.5 / 2 = 3.75? Wait, hold on, the problem says "half as much as the fourth year." Wait, the fourth year's growth was 3 feet. So half of that is 1.5 feet. So adding that to the previous height of 7.5 feet gives 7.5 + 1.5 = 9 feet. So that seems right.
+
+
+[007 chars 1858:2056] Wait, but in the fifth year, the growth is half as much as the fourth year. So the growth is 3 feet divided by 2, which is 1.5 feet. So yes, 7.5 + 1.5 = 9. So total height after 5 years is 9 feet.
+
+
+[008 chars 2056:2094] But let me check again step by step:
+
+
+[009 chars 2094:2111] Year 1: 2 feet.
+
+
+[010 chars 2111:2143] Year 2: 2 + 0.5*2 = 2 + 1 = 3.
+
+
+[011 chars 2143:2179] Year 3: 3 + 0.5*3 = 3 + 1.5 = 4.5.
+
+
+[012 chars 2179:2217] Year 4: 4.5 + 2*1.5 = 4.5 + 3 = 7.5.
+
+
+[013 chars 2217:2255] Year 5: 7.5 + 0.5*3 = 7.5 + 1.5 = 9.
+
+
+[014 chars 2255:2361] Yes, that seems correct. So the total height after 5 years is 9 feet. Therefore, the answer should be 9.
+
+
+[015 chars 2361:2440] But wait, just to make sure I didn't misread the problem. Let me check again:
+
+
+[016 chars 2440:2759] "A papaya tree will grow 2 feet in the first year. In the second year, it will grow 50% more than the first year. In the third year, the tree will grow 50% more than in the second year. In the fourth year, it will grow twice as much as the third year. In the fifth year, it will grow half as much as the fourth year."
+
+
+[017 chars 2759:2869] Yes, that's exactly what I did. So each year's growth is calculated based on the previous year's growth. So:
+
+
+[018 chars 2869:2880] Year 1: 2
+
+
+[019 chars 2880:2903] Year 2: 2 + 0.5*2 = 3
+
+
+[020 chars 2903:2928] Year 3: 3 + 0.5*3 = 4.5
+
+
+[021 chars 2928:2965] Year 4: 4.5 + 2*1.5 = 4.5 + 3 = 7.5
+
+
+[022 chars 2965:3002] Year 5: 7.5 + 0.5*3 = 7.5 + 1.5 = 9
+
+
+[023 chars 3002:3047] Yes, so 9 feet. Therefore, the answer is 9.
+
+
+[024 chars 3047:3135] **Final Answer**
+The tree will be \boxed{9} feet tall when it is 5 years old.
+</think>
+
+
+[025 chars 3135:3310] To determine the height of the papaya tree after 5 years, we analyze the growth pattern year by year, starting from the first year and applying the given growth percentages.
+
+
+[026 chars 3310:3315] ---
+
+
+[027 chars 3315:3378] ### **Year 1:**
+- Growth: 2 feet  
+- **Total height**: 2 feet
+
+
+[028 chars 3378:3383] ---
+
+
+[029 chars 3383:3531] ### **Year 2:**
+- Growth: 50% more than Year 1  
+  - 50% of 2 feet = 1 foot  
+  - So, growth = 2 + 1 = 3 feet  
+- **Total height**: 2 + 3 = 5 feet
+
+
+[030 chars 3531:3536] ---
+
+
+[031 chars 3536:3694] ### **Year 3:**
+- Growth: 50% more than Year 2  
+  - 50% of 3 feet = 1.5 feet  
+  - So, growth = 3 + 1.5 = 4.5 feet  
+- **Total height**: 5 + 4.5 = 9.5 feet
+
+
+[032 chars 3694:3699] ---
+
+
+[033 chars 3699:3858] ### **Year 4:**
+- Growth: Twice as much as Year 3  
+  - 2 × 1.5 feet = 3 feet  
+  - So, growth = 4.5 + 3 = 7.5 feet  
+- **Total height**: 9.5 + 7.5 = 17 feet
+
+
+[034 chars 3858:3863] ---
+
+
+[035 chars 3863:4020] ### **Year 5:**
+- Growth: Half as much as Year 4  
+  - 0.5 × 3 feet = 1.5 feet  
+  - So, growth = 7.5 + 1.5 = 9 feet  
+- **Total height**: 17 + 9 = 26 feet
+
+
+[036 chars 4020:4025] ---
+
+
+[037 chars 4025:4048] ### **Final Answer:**
+
+
+[038 chars 4048:4066] $$
+\boxed{26}
+$$
+
+
+[039 chars 4066:4130] The papaya tree will be **26 feet** tall when it is 5 years old.

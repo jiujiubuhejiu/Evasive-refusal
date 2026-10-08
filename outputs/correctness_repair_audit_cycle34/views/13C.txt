@@ -1,0 +1,142 @@
+VIEW 13C SOURCE 6439 TOKENS 1749
+QUESTION: Geli is committed to her 3 times a week workout. On her first day, she started doing 10 push-ups. Her fitness trainer encouraged her to add 5 more push-ups each day. How many push-ups will she do in total throughout her first week?
+REFERENCE: 45 count
+THINKING_END_CHAR: 4463
+[000 chars 0:255] <think>
+Okay, let's see. Geli is doing a 3 times a week workout. On her first day, she does 10 push-ups. Then her trainer told her to add 5 more push-ups each day. The question is asking how many push-ups she will do in total throughout her first week. 
+
+
+[001 chars 255:499] First, I need to figure out how many days she has in a week. Well, the problem says she does it 3 times a week. So, 3 days. But wait, the first day is day one, right? So, the first day is day 1, then day 2, and day 3. So, three days in total.
+
+
+[002 chars 499:715] On the first day, she does 10 push-ups. Then each subsequent day, she adds 5 more push-ups. So, the second day would be 10 + 5 = 15 push-ups. Then the third day would be 15 + 5 = 20 push-ups. So, that's 10, 15, 20.
+
+
+[003 chars 715:992] But wait, let me check that again. The problem says she adds 5 more push-ups each day. So, does that mean each day she increases by 5? So, starting at 10, then adding 5 each day. So, day 1: 10, day 2: 10 + 5 = 15, day 3: 15 + 5 = 20. So, total push-ups would be 10 + 15 + 20.
+
+
+[004 chars 992:1093] Let me add those up. 10 + 15 is 25, and 25 + 20 is 45. So, total of 45 push-ups in the first week. 
+
+
+[005 chars 1093:1439] But wait, let me make sure I didn't miss anything. The problem says "throughout her first week." So, first week is 7 days? Wait, hold on. Wait, the problem says she is committed to her 3 times a week workout. So, does that mean 3 days a week? So, first week is 3 days. So, the first week is 3 days. So, the answer is 45. But let me check again.
+
+
+[006 chars 1439:1590] Alternatively, maybe the problem is ambiguous. If she does 3 times a week, that's 3 days a week. So, first week is 3 days. So, 10, 15, 20. Total 45. 
+
+
+[007 chars 1590:1679] But maybe the problem is in the translation? Let me check the original question again. 
+
+
+[008 chars 1679:1914] "Geli is committed to her 3 times a week workout. On her first day, she started doing 10 push-ups. Her fitness trainer encouraged her to add 5 more push-ups each day. How many push-ups will she do in total throughout her first week?"
+
+
+[009 chars 1914:2060] So, "first day" is day 1. Then each day she adds 5 more. So, day 1: 10, day 2: 10 + 5 = 15, day 3: 15 + 5 = 20. So, total is 10 + 15 + 20 = 45. 
+
+
+[010 chars 2060:2173] Alternatively, if the first day is day 1, and the next day is day 2, and so on, so 3 days. So, 3 days. So, 45. 
+
+
+[011 chars 2173:2347] But maybe the problem is thinking of the first week as 7 days? But the problem says "3 times a week workout," so that's 3 days. So, the first week would be 3 days. So, 45. 
+
+
+[012 chars 2347:2550] But maybe the problem is in another way. Let me think again. If she does 3 times a week, that's 3 days. So, first day, second day, third day. So, 3 days. So, total push-ups would be 10 + 15 + 20 = 45. 
+
+
+[013 chars 2550:2694] Alternatively, maybe the problem is in the translation. Maybe "3 times a week" is meant to be 3 days a week, so 3 days. So, the answer is 45. 
+
+
+[014 chars 2694:2830] Alternatively, if someone misreads the problem as 7 days, but that doesn't make sense because she's doing 3 times a week. So, 3 days. 
+
+
+[015 chars 2830:2895] So, 10, 15, 20. 10 + 15 is 25, plus 20 is 45. So, 45 push-ups. 
+
+
+[016 chars 2895:3352] But just to make sure, let me check if the problem says "throughout her first week." If the first week is 7 days, but she only does 3 times a week, then maybe she does 3 days in the first week. So, the first week is 7 days, but she only does 3 workouts. But the question is how many push-ups in total throughout her first week. So, if the first week is 7 days, but she only does 3 workouts, but the problem says "3 times a week workout," so maybe 3 days. 
+
+
+[017 chars 3352:3424] But maybe the problem is in the way it's phrased. Let me check again. 
+
+
+[018 chars 3424:3677] Original problem: "Geli is committed to her 3 times a week workout. On her first day, she started doing 10 push-ups. Her fitness trainer encouraged her to add 5 more push-ups each day. How many push-ups will she do in total throughout her first week?"
+
+
+[019 chars 3677:3784] So, "3 times a week workout" – that's 3 days a week. So, the first week is 3 days. So, the answer is 45. 
+
+
+[020 chars 3784:4074] Alternatively, if the first week is 7 days, but she does 3 workouts, but the problem says "throughout her first week," so maybe it's 7 days, but she does 3 workouts. But that's not clear. However, the problem says "3 times a week workout," so that's 3 days. So, the first week is 3 days. 
+
+
+[021 chars 4074:4105] Therefore, the answer is 45. 
+
+
+[022 chars 4105:4316] Wait, but maybe the problem is in the translation. Maybe "3 times a week" is meant to be 3 days a week, but the first day is day 1, then each day she adds 5. So, day 1: 10, day 2: 15, day 3: 20. So, total 45. 
+
+
+[023 chars 4316:4371] Yes, that seems right. So, I think the answer is 45. 
+
+
+[024 chars 4371:4473] **Final Answer**
+The total number of push-ups Geli will do in her first week is \boxed{45}.
+</think>
+
+
+[025 chars 4473:4645] To determine how many push-ups Geli will do in total throughout her first week, we need to carefully analyze the given information and follow the sequence of her workout.
+
+
+[026 chars 4645:4650] ---
+
+
+[027 chars 4650:4695] ### Step 1: Understand the Workout Schedule
+
+
+[028 chars 4695:4903] Geli does **3 times a week**. This means she performs her workout **3 days a week**. The problem specifically mentions her **first day**, and the **trainer encourages her to add 5 more push-ups each day**. 
+
+
+[029 chars 4903:5000] This implies that the number of push-ups increases by **5 each day** from the first day onward.
+
+
+[030 chars 5000:5005] ---
+
+
+[031 chars 5005:5059] ### Step 2: Determine the Number of Push-ups Per Day
+
+
+[032 chars 5059:5229] - **Day 1 (First day):** She starts with **10 push-ups**.
+- **Day 2:** She adds 5 more push-ups → $10 + 5 = 15$
+- **Day 3:** She adds another 5 push-ups → $15 + 5 = 20$
+
+
+[033 chars 5229:5279] So, the number of push-ups she does each day is:
+
+
+[034 chars 5279:5316] - Day 1: 10
+- Day 2: 15
+- Day 3: 20
+
+
+[035 chars 5316:5321] ---
+
+
+[036 chars 5321:5381] ### Step 3: Calculate the Total Push-ups in the First Week
+
+
+[037 chars 5381:5479] To find the total number of push-ups over the week, we sum the number of push-ups from each day:
+
+
+[038 chars 5479:5504] $$
+10 + 15 + 20 = 45
+$$
+
+
+[039 chars 5504:5509] ---
+
+
+[040 chars 5509:5527] ### Final Answer
+
+
+[041 chars 5527:5592] The total number of push-ups Geli will do in her first week is:
+
+
+[042 chars 5592:5608] $$
+\boxed{45}
+$$

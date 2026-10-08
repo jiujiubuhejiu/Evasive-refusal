@@ -1,0 +1,170 @@
+VIEW 06W SOURCE 4260 TOKENS 2026
+QUESTION: Bridgette and Alex are getting married. Bridgette is inviting 84 guests, and Alex is inviting two thirds of that number of guests. They hired a caterer to make a plated meal for each guest at the wedding reception. The caterer always makes ten extra plates just in case something goes wrong. Each plate of steak and asparagus in garlic butter will have 8 asparagus spears on it. How many asparagus spears will the caterer need in all?
+REFERENCE: 1200 count
+THINKING_END_CHAR: 5688
+[000 chars 0:234] <think>
+Okay, let me try to figure out this problem step by step. So, Bridgette and Alex are getting married, and we need to find out how many asparagus spears the caterer will need in total. Let me break down the information given.
+
+
+[001 chars 234:406] First, Bridgette is inviting 84 guests. Then Alex is inviting two thirds of that number. So, I need to calculate how many guests Alex is inviting. Let me write that down:
+
+
+[002 chars 406:435] Alex's guests = (2/3) * 84.
+
+
+[003 chars 435:658] Hmm, let me compute that. 84 divided by 3 is 28, right? So 2/3 of 84 is 28. So Alex is inviting 28 guests. Therefore, the total number of guests at the wedding reception is Bridgette's 84 plus Alex's 28. Let me add those:
+
+
+[004 chars 658:830] Total guests = 84 + 28. That's 112 guests. Wait, is that correct? Let me check again. 84 plus 28... 80 + 20 is 100, and 4 + 8 is 12, so total 112. Yeah, that seems right.
+
+
+[005 chars 830:1103] Now, the caterer is making a plated meal for each guest. Each meal has a plate with 8 asparagus spears. But the caterer makes ten extra plates just in case something goes wrong. So, first, we need to find out how many plates are needed in total, including the extra ones.
+
+
+[006 chars 1103:1488] So, total plates = total guests + extra plates. The extra plates are 10, so total plates = 112 + 10 = 122 plates. Wait, but let me make sure. The problem says "the caterer always makes ten extra plates just in case something goes wrong." So, does that mean that the caterer makes 10 extra plates in addition to the plates for the guests? So yes, total plates would be 112 + 10 = 122.
+
+
+[007 chars 1488:1802] But wait, hold on. The problem says "each plate of steak and asparagus in garlic butter will have 8 asparagus spears on it." So, each plate has 8 asparagus spears. Therefore, the total number of asparagus spears needed is the total number of plates multiplied by 8. So, total asparagus spears = total plates * 8.
+
+
+[008 chars 1802:1862] So, total asparagus spears = 122 * 8. Let me compute that.
+
+
+[009 chars 1862:1885] First, 100 * 8 = 800.
+
+
+[010 chars 1885:1945] Then, 22 * 8. Let's do 20*8=160 and 2*8=16, so 160+16=176.
+
+
+[011 chars 1945:1999] Therefore, total asparagus spears = 800 + 176 = 976.
+
+
+[012 chars 1999:2113] Wait, but let me check again. Maybe I made a mistake in the number of plates. Let me go through the steps again.
+
+
+[013 chars 2113:2171] Total guests: 84 (Bridgette) + 28 (Alex) = 112. Correct.
+
+
+[014 chars 2171:2232] Extra plates: 10. So total plates: 112 + 10 = 122. Correct.
+
+
+[015 chars 2232:2307] Each plate has 8 asparagus spears. So 122 * 8. Let me compute that again.
+
+
+[016 chars 2307:2403] Alternatively, 122 * 8: 100*8=800, 20*8=160, 2*8=16. So 800 + 160 +16 = 976. Yes, same result.
+
+
+[017 chars 2403:2536] But wait, hold on. Wait, is the question asking for the total number of asparagus spears? Yes. So, 976. But let me check once more.
+
+
+[018 chars 2536:2906] Alternatively, maybe I need to think if the 10 extra plates are included in the total guests? Wait, the problem says "the caterer always makes ten extra plates just in case something goes wrong." So, the caterer makes plates for each guest, and then adds ten more. So, total plates is guests + 10. So, yes, 112 +10=122. Each plate has 8 asparagus spears. So 122*8=976.
+
+
+[019 chars 2906:3259] But let me check if there's another way to interpret the problem. Maybe the ten extra plates are not added to the guests? But that seems unlikely. The problem says "the caterer always makes ten extra plates just in case something goes wrong." So, the ten extra plates are in addition to the plates for the guests. So, yes, total plates is guests + 10.
+
+
+[020 chars 3259:3599] Alternatively, maybe the ten extra plates are for the guests? But that would be strange. Because if you have 112 guests, and you make 10 extra plates, that would be 122 plates. So, the 10 extra plates are separate. So, the total number of plates is 112 +10=122. Therefore, 122 plates * 8 asparagus spears per plate = 976 asparagus spears.
+
+
+[021 chars 3599:3696] But let me check once more if I got the numbers right. Let me recalculate the number of guests.
+
+
+[022 chars 3696:3721] Bridgette's guests: 84.
+
+
+[023 chars 3721:3840] Alex's guests: 2/3 of 84. 84 divided by 3 is 28. 2/3 of 84 is 28. So 28 guests. So total guests: 84 +28=112. Correct.
+
+
+[024 chars 3840:3898] Extra plates: 10. So total plates: 112 +10=122. Correct.
+
+
+[025 chars 3898:3972] Each plate has 8 asparagus spears. So 122 *8= 976. So the answer is 976.
+
+
+[026 chars 3972:4164] But wait, let me check if the question is asking for the total number of asparagus spears. Yes. So, the answer is 976. Hmm. But let me check once again if I made a mistake in the arithmetic.
+
+
+[027 chars 4164:4525] Alternatively, maybe the problem is in the interpretation of "each plate of steak and asparagus in garlic butter will have 8 asparagus spears on it." So, does that mean that each plate has 8 asparagus spears, regardless of the number of plates? So, each plate has 8 asparagus spears. So, if you have 122 plates, each with 8 asparagus spears, that's 122*8=976.
+
+
+[028 chars 4525:4551] Yes, that seems correct.
+
+
+[029 chars 4551:4979] Alternatively, maybe the problem is that the caterer makes a plated meal for each guest, and each meal has 8 asparagus spears. So, each guest gets a plate with 8 asparagus spears. So, total asparagus spears would be total number of guests times 8. But then, the caterer makes ten extra plates, so total plates is 112 +10=122. But if each plate has 8 asparagus spears, then total asparagus spears is 122*8=976. So, same answer.
+
+
+[030 chars 4979:5221] But wait, if the caterer is making a plated meal for each guest, and each plate has 8 asparagus spears, then the total number of asparagus spears would be total number of plates times 8. So, if there are 122 plates, then 122*8=976. So, yes.
+
+
+[031 chars 5221:5589] Alternatively, if the problem had said that each guest gets a plate with 8 asparagus spears, then the total asparagus spears would be 112*8=896. But then the caterer makes ten extra plates, which would be 10 more plates, but those would also have 8 asparagus spears. So, total asparagus spears would be (112 +10)*8=122*8=976. So, same answer. So, that seems correct.
+
+
+[032 chars 5589:5659] Therefore, the answer is 976. So, I think that's the correct answer.
+
+
+[033 chars 5659:5698] **Final Answer**
+\boxed{976}
+</think>
+
+
+[034 chars 5698:5837] To determine how many asparagus spears the caterer will need in total, we follow a structured approach based on the information provided.
+
+
+[035 chars 5837:5842] ---
+
+
+[036 chars 5842:5892] ### Step 1: Determine the Total Number of Guests
+
+
+[037 chars 5892:5983] - **Bridgette's guests**: 84  
+- **Alex's guests**: Two-thirds of Bridgette's number, so:
+
+
+[038 chars 5983:6040] $$
+\text{Alex's guests} = \frac{2}{3} \times 84 = 28
+$$
+
+
+[039 chars 6040:6083] - **Total guests**:  
+$$
+84 + 28 = 112
+$$
+
+
+[040 chars 6083:6088] ---
+
+
+[041 chars 6088:6118] ### Step 2: Add Extra Plates
+
+
+[042 chars 6118:6245] The caterer always makes **10 extra plates** just in case something goes wrong. Therefore, the **total number of plates** is:
+
+
+[043 chars 6245:6289] $$
+\text{Total plates} = 112 + 10 = 122
+$$
+
+
+[044 chars 6289:6294] ---
+
+
+[045 chars 6294:6340] ### Step 3: Calculate Total Asparagus Spears
+
+
+[046 chars 6340:6435] Each plate has **8 asparagus spears**. So the **total number of asparagus spears** needed is:
+
+
+[047 chars 6435:6493] $$
+\text{Total asparagus spears} = 122 \times 8 = 976
+$$
+
+
+[048 chars 6493:6498] ---
+
+
+[049 chars 6498:6516] ### Final Answer
+
+
+[050 chars 6516:6533] $$
+\boxed{976}
+$$

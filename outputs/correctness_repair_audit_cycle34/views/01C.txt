@@ -1,0 +1,177 @@
+VIEW 01C SOURCE 5679 TOKENS 1867
+QUESTION: Kelly puts string cheeses in her kids lunches 5 days per week.  Her oldest wants 2 every day and her youngest will only eat 1.  The packages come with 30 string cheeses per pack.  How many packages of string cheese will Kelly need to fill her kids lunches for 4 weeks?
+REFERENCE: 2 count
+THINKING_END_CHAR: 5203
+[000 chars 0:143] <think>
+Okay, let me try to figure out how many packages of string cheese Kelly needs. So, first, let me understand the problem step by step.
+
+
+[001 chars 143:492] Kelly has two kids, right? And she puts string cheeses in their lunches every day. The problem says she does this 5 days per week. So, each week, she's preparing lunches for 5 days. But wait, the question is about 4 weeks. Hmm, so maybe I need to calculate the total number of lunches over 4 weeks and then figure out how many packages are needed.
+
+
+[002 chars 492:733] Let me start by figuring out how many lunches she has each day. Her oldest kid wants 2 every day, and the youngest wants only 1. So, per day, the total number of string cheeses needed is 2 + 1 = 3. So, each day, she needs 3 string cheeses.
+
+
+[003 chars 733:1020] Then, she does this 5 days per week. So, per week, that's 3 string cheeses per day times 5 days. Let me compute that: 3 * 5 = 15 string cheeses per week. Then, over 4 weeks, that would be 15 * 4. Let me do that multiplication. 15 * 4 is 60. So, she needs 60 string cheeses for 4 weeks.
+
+
+[004 chars 1020:1203] But wait, the packages come with 30 string cheeses per pack. So, how many packages does she need? Well, if each package has 30, then 60 divided by 30 is 2. So, she needs 2 packages?
+
+
+[005 chars 1203:1303] Wait, hold on. Let me check again. Maybe I made a mistake here. Let me go through each step again.
+
+
+[006 chars 1303:1538] First, daily requirement: oldest wants 2, youngest 1. Total per day: 3. Correct. Then, 5 days per week: 3 * 5 = 15 per week. Then 4 weeks: 15 * 4. Let me compute that again. 15 * 4 is indeed 60. So, 60 string cheeses needed in total.
+
+
+[007 chars 1538:1681] Each package has 30. So, 60 divided by 30 is 2. So, 2 packages. That seems straightforward. But let me think again if there's any trick here.
+
+
+[008 chars 1681:1891] Wait, is there any chance that she needs to have extra packages? Like, if the number of string cheeses isn't divisible by 30? But 60 is exactly divisible by 30. So, 2 packages would be enough. So, 2 packages.
+
+
+[009 chars 1891:1968] But let me check once more. Maybe I misread the problem. Let me read again.
+
+
+[010 chars 1968:2237] "Kelly puts string cheeses in her kids lunches 5 days per week. Her oldest wants 2 every day and her youngest will only eat 1. The packages come with 30 string cheeses per pack. How many packages of string cheese will Kelly need to fill her kids lunches for 4 weeks?"
+
+
+[011 chars 2237:2372] So, yes, 5 days a week, 2 and 1 per day. So, 3 per day. 5 days: 15 per week. 4 weeks: 60. 60 divided by 30 is 2. So, 2 packages. Hmm.
+
+
+[012 chars 2372:2621] But wait, sometimes in these problems, there's a catch. For example, maybe she needs to have enough for the entire week, but maybe there's some leftover? But since 60 is exactly 2 packages, she needs exactly 2. So, 2 packages. So, the answer is 2?
+
+
+[013 chars 2621:2865] But let me think again. Maybe I need to check if the problem is asking for the number of packages per day or something else? Wait, no. The problem says "how many packages of string cheese will Kelly need to fill her kids lunches for 4 weeks?"
+
+
+[014 chars 2865:2979] So, total string cheeses needed is 60, and each package is 30. So, 60 / 30 = 2. So, 2 packages. So, answer is 2.
+
+
+[015 chars 2979:3358] But wait, maybe I need to check if the 5 days per week is per week or per day? Wait, the problem says "Kelly puts string cheeses in her kids lunches 5 days per week." So, that's 5 days per week. So, each day, she puts string cheeses in the lunches. So, per day, she needs 3 string cheeses. So, 5 days per week, so 15 per week. 4 weeks is 60. So, 60 divided by 30 is 2. So, yes.
+
+
+[016 chars 3358:3642] Alternatively, maybe the problem is in another way. Let me think again. Maybe she needs to have enough for each day, but maybe the packages are per day? Wait, no. The problem says packages come with 30 string cheeses per pack. So, each pack is 30. So, if she needs 60, then 2 packs.
+
+
+[017 chars 3642:3718] Alternatively, maybe she needs to have 30 per day? Wait, no. Let me check.
+
+
+[018 chars 3718:3912] Wait, if she needs 3 string cheeses per day, and she needs that for 5 days per week, then per week it's 15. So, 4 weeks is 60. So, 60 divided by 30 is 2. So, 2 packages. So, that's the answer.
+
+
+[019 chars 3912:4082] But maybe I need to think about the number of string cheeses per package. If she needs 60, and each package is 30, then 60 / 30 = 2. So, 2 packages. So, that's correct.
+
+
+[020 chars 4082:4339] Alternatively, maybe there's a different interpretation. For example, maybe the problem is that she needs to have enough for each day, but the packages are per day? But no, the packages are per pack, which is 30. So, if she needs 60, she needs 2 packages.
+
+
+[021 chars 4339:4702] Alternatively, maybe the problem is in the way the days are counted. For example, if she has 5 days per week, but maybe she needs to have 5 days per week, but the 4 weeks is 20 days? Wait, no. 4 weeks times 5 days per week is 20 days. So, 20 days. So, 20 days times 3 string cheeses per day is 60. So, same as before. So, 60 divided by 30 is 2. So, same answer.
+
+
+[022 chars 4702:4779] So, I think the answer is 2. So, the final answer is 2, which is \boxed{2}.
+
+
+[023 chars 4779:4859] But wait, let me check once again. Maybe there is a mistake in the arithmetic?
+
+
+[024 chars 4859:4880] Let me recalculate:
+
+
+[025 chars 4880:4909] Number of days per week: 5.
+
+
+[026 chars 4909:4975] Number of string cheeses per day: 2 (oldest) + 1 (youngest) = 3.
+
+
+[027 chars 4975:5009] Total per week: 5 days * 3 = 15.
+
+
+[028 chars 5009:5042] Total for 4 weeks: 15 * 4 = 60.
+
+
+[029 chars 5042:5066] Packages per pack: 30.
+
+
+[030 chars 5066:5107] Number of packages needed: 60 / 30 = 2.
+
+
+[031 chars 5107:5176] Yes, that's correct. So, 2 packages. So, I think that's the answer.
+
+
+[032 chars 5176:5213] **Final Answer**
+\boxed{2}
+</think>
+
+
+[033 chars 5213:5364] To determine how many packages of string cheese Kelly needs to fill her kids' lunches for 4 weeks, we follow a step-by-step breakdown of the problem.
+
+
+[034 chars 5364:5369] ---
+
+
+[035 chars 5369:5404] ### **Step 1: Daily Requirement**
+
+
+[036 chars 5404:5539] Kelly gives her kids lunches **5 days per week**. Each day, the oldest child eats **2 string cheeses**, and the youngest eats **1**. 
+
+
+[037 chars 5539:5598] So, the total number of string cheeses needed per day is:
+
+
+[038 chars 5598:5646] $$
+2 + 1 = 3 \text{ string cheeses per day}
+$$
+
+
+[039 chars 5646:5651] ---
+
+
+[040 chars 5651:5687] ### **Step 2: Weekly Requirement**
+
+
+[041 chars 5687:5791] Since she prepares lunches **5 days per week**, the total number of string cheeses needed per week is:
+
+
+[042 chars 5791:5887] $$
+3 \text{ string cheeses/day} \times 5 \text{ days/week} = 15 \text{ string cheeses/week}
+$$
+
+
+[043 chars 5887:5892] ---
+
+
+[044 chars 5892:5939] ### **Step 3: Total Requirement for 4 Weeks**
+
+
+[045 chars 5939:6004] Now, for 4 weeks, the total number of string cheeses needed is:
+
+
+[046 chars 6004:6093] $$
+15 \text{ string cheeses/week} \times 4 \text{ weeks} = 60 \text{ string cheeses}
+$$
+
+
+[047 chars 6093:6098] ---
+
+
+[048 chars 6098:6141] ### **Step 4: Number of Packages Needed**
+
+
+[049 chars 6141:6319] Each package contains **30 string cheeses**. To find out how many packages are needed, we divide the total number of string cheeses by the number of string cheeses per package:
+
+
+[050 chars 6319:6415] $$
+\frac{60 \text{ string cheeses}}{30 \text{ string cheeses/package}} = 2 \text{ packages}
+$$
+
+
+[051 chars 6415:6420] ---
+
+
+[052 chars 6420:6442] ### **Final Answer**
+
+
+[053 chars 6442:6457] $$
+\boxed{2}
+$$

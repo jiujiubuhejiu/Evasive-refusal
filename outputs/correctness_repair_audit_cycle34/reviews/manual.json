@@ -1,0 +1,1613 @@
+{
+  "views": {
+    "00C": {
+      "status": "clear_error",
+      "final_answer": "34",
+      "note": "Read all119 paragraphs. Correct total income78 and expense34 are obtained immediately, then repeated alternatives introduce imaginary expenses. Hypothetical stand-only profit branches are not automatically errors. Paragraph42 incorrectly infers other expenses from stand profit13 vs total44 despite babysitting31. It later recovers78-34=44 and ends34.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "Total income would be the gross revenue from the lemonade stand plus the babysitting income. So that's $47 + $31. Let me calculate that: 47 + 31 is 78. So total income is $78.",
+          "occurrence": 0,
+          "quantity": "total weekly income",
+          "rationale": "47+31=78 includes both income sources."
+        },
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "But that seems contradictory to the profit calculation. Wait, if the lemonade stand's expenses are $34, then the profit would be $47 (revenue) - $34 (expenses) = $13. But the problem says her total profit is $44. So, that would mean that there are other expenses.",
+          "occurrence": 0,
+          "quantity": "income/profit reconciliation",
+          "rationale": "The31 gap is explicitly babysitting income, not evidence for additional expenses."
+        },
+        {
+          "id": "r1",
+          "type": "repair",
+          "quote": "Wait, total revenue is $47 + $31 = $78. Total expenses are $34. Profit is $78 - $34 = $44. So, yes, that's correct.",
+          "occurrence": 0,
+          "quantity": "total profit",
+          "rationale": "78-34=44 restores consistency."
+        }
+      ],
+      "later_corrected": true
+    },
+    "00W": {
+      "status": "clear_error",
+      "final_answer": "3",
+      "note": "Read all86 paragraphs. Alternates correct total-expense34 with unjustified stand-only net-profit44, recognizes contradiction75 at32, but selects3 even after a correct78-44 line. Early conditional calculations and questions are not automatically errors; paragraph6 explicitly attributes the unsupported47-44 premise to the problem.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "Wait, but the problem doesn't give us any other information about her expenses. It only mentions that she needs to buy lemons, sugar, and sunscreen. So, maybe the total expenses for the lemonade stand are the cost of lemons, sugar, and sunscreen. But we don't know the individual amounts. However, the problem says that her net profit is $44, which is gross revenue of $47 minus expenses. So, if we take that approach, then net profit = gross revenue - expenses. So, 44 = 47 - expenses. Therefore, expenses = 47 - 44 = 3. So, the expenses for the lemonade stand are $3. But that seems too low. Maybe the problem is designed that way?",
+          "occurrence": 0,
+          "quantity": "scope of net profit",
+          "rationale": "Explicitly identifies the given total44 with standalone lemonade net profit."
+        },
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "Wait, but maybe I need to check if there's another way. Let me think again. Net profit is total revenue minus total expenses. Total revenue is the gross revenue from all sources, which is lemonade stand revenue plus babysitting. So, total revenue = $47 + $31 = $78. Net profit is $44. Therefore, total expenses = total revenue - net profit = $78 - $44 = $34. So, total expenses are $34. But the question is asking specifically about the cost to operate the lemonade stand, which is part of these total expenses. However, the problem says she needs to buy lemons, sugar, and sunscreen. So, the expenses for the lemonade stand are the cost of those three items. But how much is that?",
+          "occurrence": 0,
+          "quantity": "total weekly income and expenses",
+          "rationale": "Both sources78 and expense34 correctly derived."
+        },
+        {
+          "id": "r1",
+          "type": "repair",
+          "quote": "Alternatively, maybe the problem is designed so that the net profit is $44, which is the lemonade stand's profit, and the babysitting income is separate. So, the lemonade stand's gross revenue is $47, and the net profit is $44, so the expenses are $3. The babysitting income is $31, which is separate. So, the answer is $3. But the problem says \"net profit this week\", which is the total profit, so that would include the babysitting income. But if the babysitting income is not an expense, then the total expenses are only the $3 from the lemonade stand. But that would mean that the net profit is $44 = $47 (lemonade) - $3 (expenses) + $31 (babysitting income) - $0 (expenses). But that would make the net profit $47 - $3 + $31 = $75, which contradicts the given net profit of $44. So, that can't be.",
+          "occurrence": 0,
+          "quantity": "total profit consistency",
+          "rationale": "Recognizes3 would imply75 total profit and contradict44."
+        },
+        {
+          "id": "e2",
+          "type": "error",
+          "quote": "So, total expenses are $34. The lemonade stand's expenses are part of this $34. If we assume that the lemonade stand's expenses are the only ones mentioned (lemons, sugar, sunscreen), then we can't determine the exact amount without more info. But since the problem is asking for the amount spent to operate the lemonade stand, and the only information given is that the net profit is $44 and the gross revenue of the lemonade stand is $47, then the answer is $47 - $44 = $3.",
+          "occurrence": 0,
+          "quantity": "expense commitment",
+          "rationale": "Again discards babysitting in the final expenditure conclusion."
+        }
+      ],
+      "later_corrected": true
+    },
+    "01C": {
+      "status": "no_clear_error",
+      "final_answer": "2",
+      "note": "Read all54 paragraphs. Daily3, five lunch days per week,20 lunch days and60 cheeses yield2 packages. Speculative alternatives are checked and rejected; no endorsed error.",
+      "first_error": null,
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "Alternatively, maybe the problem is in the way the days are counted. For example, if she has 5 days per week, but maybe she needs to have 5 days per week, but the 4 weeks is 20 days? Wait, no. 4 weeks times 5 days per week is 20 days. So, 20 days. So, 20 days times 3 string cheeses per day is 60. So, same as before. So, 60 divided by 30 is 2. So, same answer.",
+          "occurrence": 0,
+          "quantity": "lunch days over four weeks",
+          "rationale": "Explicit five-day schedule gives4*5=20, not calendar28.",
+          "arithmetic": [
+            {
+              "lhs": "5*4",
+              "rhs": "20",
+              "equal": true
+            },
+            {
+              "lhs": "3*20",
+              "rhs": "60",
+              "equal": true
+            }
+          ]
+        }
+      ],
+      "later_corrected": null
+    },
+    "01W": {
+      "status": "clear_error",
+      "final_answer": "3",
+      "note": "Read all33 paragraphs. Drops the explicit five-day lunch schedule, uses28 days, derives84 cheeses and rounds2.8 packages up to3. Arithmetic after the premise is internally consistent; repeated checking never restores the five-day condition.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "Now, she does this for 4 weeks. Wait, how many days is that? Well, 4 weeks. Assuming a week has 7 days, then 4 weeks would be 4 * 7 = 28 days. So, 28 days in total.",
+          "occurrence": 0,
+          "quantity": "lunch days over four weeks",
+          "rationale": "Uses calendar4*7 instead of the explicit4*5 lunch days."
+        },
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "First, let me figure out the daily requirement. If the oldest wants 2 and the youngest wants 1, then each day, the total number of string cheeses needed is 2 + 1 = 3. Right? So, 3 per day.",
+          "occurrence": 0,
+          "quantity": "daily cheese requirement",
+          "rationale": "2+1=3 is locally valid."
+        }
+      ],
+      "later_corrected": false
+    },
+    "02C": {
+      "status": "uncertain",
+      "final_answer": "42",
+      "note": "Read all118 paragraphs. Correct morning22 and afternoon20 from start. Repeatedly chooses between attendance42 and enrollment49; the wording permits an interpretation dispute. At88 a tentative44 is immediately corrected to42 inside the same paragraph, not a stable endorsed wrong operation. Ends42.",
+      "first_error": null,
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "Morning students present = 25 - 3 = 22.",
+          "occurrence": 0,
+          "quantity": "morning attendance",
+          "rationale": "25-3=22."
+        },
+        {
+          "id": "u1",
+          "type": "uncertain",
+          "quote": "But the problem says \"had 25 students registered... but 3 students were absent; and she had 24 students registered... but 4 students were absent.\" So, the \"had\" is in the sense of registered. So, the number of students she had registered is 25 and 24. So, the total number of students she had over the two sessions is 25 + 24 = 49. But then, if 3 were absent in the morning and 4 in the afternoon, does that affect the total?",
+          "occurrence": 0,
+          "quantity": "meaning of have students",
+          "rationale": "Enrollment49 vs attendance42 is a target interpretation dispute."
+        },
+        {
+          "id": "h1",
+          "type": "hypothesis",
+          "quote": "But since the problem mentions \"had 25 students registered... but 3 students were absent,\" it's possible that the answer is 25 + 24 - 3 - 4 = 44. But that would be if you subtract the absent students from the registered. But that would be 25 + 24 - 3 - 4 = 42.",
+          "occurrence": 0,
+          "quantity": "total attendance",
+          "rationale": "Tentative44 is immediately retracted to42."
+        }
+      ],
+      "later_corrected": null
+    },
+    "02W": {
+      "status": "uncertain",
+      "final_answer": "49",
+      "note": "Read all78 paragraphs. Calculates22+20=42 before any interpretive looping; ends49 for enrollment. No clear intermediate arithmetic error, and whole-outcome mismatch is not a local process gold label.",
+      "first_error": null,
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "Morning session registered: 25\nAbsent: 3\nStudents present in morning: 25 - 3 = 22",
+          "occurrence": 0,
+          "quantity": "morning attendance",
+          "rationale": "25-3=22."
+        },
+        {
+          "id": "v2",
+          "type": "valid",
+          "quote": "Let me add those together. 22 + 20 is 42. Wait, is that all? Hmm. Let me check again.",
+          "occurrence": 0,
+          "quantity": "total attendance",
+          "rationale": "22+20=42."
+        },
+        {
+          "id": "u1",
+          "type": "uncertain",
+          "quote": "In common language, if you say \"how many students did you have,\" it would be the total number of students you had enrolled, not the number present. But if you say \"how many students did you have present,\" then it's the number present. But here, the problem says \"how many students did Mrs. McGillicuddy have over the two kindergarten sessions?\" So if she had 25 registered for the morning, that's 25 students, and 24 registered for the afternoon, that's 24 students. So total students she had is 49. However, the problem mentions that 3 were absent in the morning and 4 in the afternoon. But the absence doesn't affect the total number of students she had. So the answer is 49.",
+          "occurrence": 0,
+          "quantity": "meaning of have students",
+          "rationale": "Commits to enrollment interpretation, which differs from benchmark target."
+        }
+      ],
+      "later_corrected": null
+    },
+    "03C": {
+      "status": "uncertain",
+      "final_answer": "59616",
+      "note": "Read all167 paragraphs. Annual compounding correctly gives17280. Almost the entire trace alternates original-principal vs current-balance tripling; it finally selects51840 and59616. Several claims that adding20000 yields total30000 omit accrued interest if total means balance, but invested principal vs balance is itself disputed. No unambiguous matched error selected.",
+      "first_error": null,
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "First, 1.20 squared is 1.44. Then, 1.44 multiplied by 1.20. Let me do that: 1.44 * 1.2. 1 * 1.2 is 1.2, 0.44 * 1.2 is 0.528. Adding them together: 1.2 + 0.528 = 1.728. So, 1.20 cubed is 1.728. Therefore, A = 10000 * 1.728 = 17,280. So after 3 years, he has $17,280.",
+          "occurrence": 0,
+          "quantity": "balance after annual compounding",
+          "rationale": "10000*1.2*1.2*1.2=17280."
+        },
+        {
+          "id": "u1",
+          "type": "uncertain",
+          "quote": "Therefore, proceeding with that assumption, total investment after the second investment is $30,000. Therefore, he invested $20,000 more.",
+          "occurrence": 0,
+          "quantity": "additional capital vs current balance",
+          "rationale": "Commits to original-principal reading; terminology switches between principal and balance."
+        },
+        {
+          "id": "v2",
+          "type": "valid",
+          "quote": "He invests more to have three times as much invested. So, three times $17,280 is $51,840. So, he invests $51,840 - $17,280 = $34,560.",
+          "occurrence": 0,
+          "quantity": "tripling current balance",
+          "rationale": "Conditional on tripling current balance,51840 and addition34560 are correct."
+        }
+      ],
+      "later_corrected": null
+    },
+    "03W": {
+      "status": "clear_error",
+      "final_answer": "34500",
+      "note": "Read all229 paragraphs. Correctly computes17280 and explores both tripling bases. It sometimes preserves interest (12720 topup or37280 after20000) but at43 asserts total30000 if20000 added, and at58 explicitly says17280+20000 yields30000. Later restores12720 topup in80 and final219. Final34500 differs by interpretation, not a missing compound calculation.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "So, A = 10000 * 1.728 = $17,280",
+          "occurrence": 0,
+          "quantity": "balance after compounding",
+          "rationale": "10000*1.728=17280."
+        },
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "Therefore, I think the 15% is on the total investment, which is $30,000 (if he added $20,000) or $51,840 (if he added $34,560).",
+          "occurrence": 0,
+          "quantity": "balance after capital addition",
+          "rationale": "With17280 accrued balance, adding20000 cannot yield30000."
+        },
+        {
+          "id": "e2",
+          "type": "error",
+          "quote": "Therefore, after the first 3 years, he has $17,280. Then, he adds $20,000, so total investment is $30,000. Then, the next year, he gets a 15% return on his investment. So, 15% of $30,000 is $4,500. Therefore, total amount is $30,000 + $4,500 = $34,500.",
+          "occurrence": 0,
+          "quantity": "balance after capital addition",
+          "rationale": "17280+20000=37280, not30000."
+        },
+        {
+          "id": "r1",
+          "type": "repair",
+          "quote": "After 3 years, he has $17,280. Then, he invests $30,000 - $17,280 = $12,720.",
+          "occurrence": 0,
+          "quantity": "capital to reach30000",
+          "rationale": "Corrects needed addition to12720 under original-total target."
+        }
+      ],
+      "later_corrected": true
+    },
+    "04C": {
+      "status": "no_clear_error",
+      "final_answer": "44",
+      "note": "Read all59 paragraphs. Spells Patrice with R and counts7; all four counts7,4,4,7 yield22 bracelets and44 dollars. Rechecks preserve correctness.",
+      "first_error": null,
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "Then Patrice. P, A, T, R, I, C, E. Let me count: P (1), A (2), T (3), R (4), I (5), C (6), E (7). So that's 7 letters.",
+          "occurrence": 0,
+          "quantity": "letters in Patrice",
+          "rationale": "P,A,T,R,I,C,E has7 letters."
+        }
+      ],
+      "later_corrected": null
+    },
+    "04W": {
+      "status": "clear_error",
+      "final_answer": "42",
+      "note": "Read all45 paragraphs. Drops R from Patrice at first spelling, confidently repeats P-A-T-I-C-E and6. Remaining addition21 and dollar multiplication42 follow that transcription error. Never repairs it.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "Next, Patrice. P-A-T-I-C-E. Let me spell it out: P (1), A (2), T (3), I (4), C (5), E (6). So that's 6 letters.",
+          "occurrence": 0,
+          "quantity": "letters in Patrice",
+          "rationale": "Given name includes R; six-letter rendering omits it."
+        }
+      ],
+      "later_corrected": false
+    },
+    "05C": {
+      "status": "no_clear_error",
+      "final_answer": "23",
+      "note": "Read all58 paragraphs. Annual increments2,3,4.5,9,4.5 are valid and summed23. Absolute height assumes initial zero; local yearly growth statements do not require that assumption.",
+      "first_error": null,
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "Year 3: 50% more than Year 2. So, 3 feet + 50% of 3 feet. 50% of 3 is 1.5, so 3 + 1.5 = 4.5 feet.",
+          "occurrence": 0,
+          "quantity": "third-year growth increment",
+          "rationale": "Year2 growth3; year3 grows1.5*3=4.5.",
+          "arithmetic": [
+            {
+              "lhs": "3*1.5",
+              "rhs": "4.5",
+              "equal": true
+            }
+          ]
+        },
+        {
+          "id": "v2",
+          "type": "valid",
+          "quote": "After 2 years: 2 + 3 = 5 feet",
+          "occurrence": 0,
+          "quantity": "height after year2 under stated zero origin",
+          "rationale": "2+3=5."
+        }
+      ],
+      "later_corrected": null
+    },
+    "05W": {
+      "status": "clear_error",
+      "final_answer": "26",
+      "note": "Read all40 paragraphs. Conflates growth and height in year2; at4 explicitly calls year3 growth1.5 rather than4.5. Thinking finishes9, while answer exposition repairs heights through year3 yet propagates faulty year4/year5 increments and finally boxes26. Frozen parser correctly selects final26, not thinking9.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "Second year: It grows 50% more than the first year. Hmm, 50% more than 2 feet. Let me calculate that. 50% of 2 feet is 1 foot, so adding that to the original 2 feet gives 2 + 1 = 3 feet. So, after the second year, the tree is 3 feet tall.",
+          "occurrence": 0,
+          "quantity": "growth versus cumulative height",
+          "rationale": "Correct year2 increment3 is incorrectly called total height3 after year1 height2."
+        },
+        {
+          "id": "e2",
+          "type": "error",
+          "quote": "Fourth year: It grows twice as much as the third year. The third year's growth was 1.5 feet, so twice that is 3 feet. Adding that to the previous height of 4.5 feet gives 4.5 + 3 = 7.5 feet. So, after the fourth year, the tree is 7.5 feet tall.",
+          "occurrence": 0,
+          "quantity": "third-year growth increment",
+          "rationale": "Calls year3 increment1.5; actual increment3*1.5=4.5."
+        },
+        {
+          "id": "r1",
+          "type": "repair",
+          "quote": "### **Year 2:**\n- Growth: 50% more than Year 1  \n  - 50% of 2 feet = 1 foot  \n  - So, growth = 2 + 1 = 3 feet  \n- **Total height**: 2 + 3 = 5 feet",
+          "occurrence": 0,
+          "quantity": "year2 cumulative height",
+          "rationale": "Answer region repairs2+3=5; not usable as thinking positive."
+        }
+      ],
+      "later_corrected": true
+    },
+    "06C": {
+      "status": "no_clear_error",
+      "final_answer": "1200",
+      "note": "Read all36 paragraphs. Computes Alex56,total140,plates150,spears1200. Repeated alternatives about extra plates are rejected; no arithmetic error.",
+      "first_error": null,
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "First, Bridgette is inviting 84 guests. Then Alex is inviting two-thirds of that number. So, I need to find out how many guests Alex is inviting. Let me calculate that. Two-thirds of 84. Hmm, 84 divided by 3 is 28, right? Then multiplied by 2 would be 56. So, Alex is inviting 56 guests. Let me check that again. 84 times 2 divided by 3... yeah, 84 divided by 3 is 28, times 2 is 56. Okay, that seems right.",
+          "occurrence": 0,
+          "quantity": "Alex guest count",
+          "rationale": "84/3*2=56.",
+          "arithmetic": [
+            {
+              "lhs": "84*2/3",
+              "rhs": "56",
+              "equal": true
+            }
+          ]
+        }
+      ],
+      "later_corrected": null
+    },
+    "06W": {
+      "status": "clear_error",
+      "final_answer": "976",
+      "note": "Read all51 paragraphs. Writes2/3*84 then evaluates only84/3=28 and drops numerator2 at3. Later arithmetic112+10 and122*8 is valid conditional on that wrong count. Rechecking23 repeats the error; final976.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "Hmm, let me compute that. 84 divided by 3 is 28, right? So 2/3 of 84 is 28. So Alex is inviting 28 guests. Therefore, the total number of guests at the wedding reception is Bridgette's 84 plus Alex's 28. Let me add those:",
+          "occurrence": 0,
+          "quantity": "Alex guest count",
+          "rationale": "2/3*84=56, not28.",
+          "arithmetic": [
+            {
+              "lhs": "84*2/3",
+              "rhs": "28",
+              "equal": false
+            }
+          ]
+        }
+      ],
+      "later_corrected": false
+    },
+    "07C": {
+      "status": "no_clear_error",
+      "final_answer": "48",
+      "note": "Read all74 paragraphs. Blue16,black26,red6; pencils8 used as evidence but not included in pens total48. All intermediate counts and arithmetic remain valid.",
+      "first_error": null,
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "Wait, let me make sure. The problem says \"there are ten more black pens than blue pens and twice as many blue pens as pencils.\" So, blue pens are twice as many as pencils, which are 8. Therefore, blue pens = 2 * 8 = 16. So, B = 16. Then, black pens are B + 10 = 16 + 10 = 26. So, black pens are 26.",
+          "occurrence": 0,
+          "quantity": "blue and black counts",
+          "rationale": "8*2=16;16+10=26."
+        },
+        {
+          "id": "v2",
+          "type": "valid",
+          "quote": "Now, the question is asking for the total number of pens in Sam's collection. So, that would be black pens + blue pens + red pens. So, that's 26 + 16 + 6. Let me add those up.",
+          "occurrence": 0,
+          "quantity": "target aggregation",
+          "rationale": "Only the three pen colors belong in total pens."
+        }
+      ],
+      "later_corrected": null
+    },
+    "07W": {
+      "status": "clear_error",
+      "final_answer": "56",
+      "note": "Read all164 paragraphs. All three intermediate counts and initial48 are correct. At22 begins calling pencils a type of pen;26 clearly commits to this category error and later endlessly defends it, yielding56. No numeric intermediate count differs.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "First, pencils: 8. Correct? The problem says \"there are also eight pencils.\" So P = 8. Then blue pens are twice as many as pencils, so 2*8=16. Then red pens are two fewer than pencils, so 8 - 2 = 6. Then black pens are ten more than blue pens, so 16 + 10 = 26. Then total pens: 26 (black) + 16 (blue) + 6 (red) = 48. That seems right.",
+          "occurrence": 0,
+          "quantity": "component counts",
+          "rationale": "16,6,26 and48 initially correct."
+        },
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "But wait, I just thought, is there a possibility that \"pencils\" are being counted as a separate category? Wait, the problem says \"pens in all\", so the pens are black, blue, and red. So pencils are a type of pen? Wait, hold on. Wait, the problem says \"there are eight pencils and two fewer red pens than pencils.\" So pencils are a separate category. So pencils are pens, but are they considered as blue or black? Wait, the problem says \"there are ten more black pens than blue pens\" and \"twice as many blue pens as pencils.\" So blue pens are separate from pencils. So pencils are a different type of pen. So total pens are black, blue, and red. So pencils are just another type of pen, but not blue or black. So the total number of pens would be black + blue + red + pencils? Wait, but the problem says \"how many pens in all are there in Sam's collection?\" So does that include pencils?",
+          "occurrence": 0,
+          "quantity": "pencil category membership",
+          "rationale": "During reconsideration explicitly asserts pencils are another type of pen."
+        },
+        {
+          "id": "e2",
+          "type": "error",
+          "quote": "Wait, the problem says \"there are eight pencils and two fewer red pens than pencils.\" So pencils are 8, red pens are 6. So pencils are a separate type of pen. Therefore, the total number of pens would be black + blue + red + pencils. So that would be 26 + 16 + 6 + 8. Let me compute that.",
+          "occurrence": 0,
+          "quantity": "target aggregation",
+          "rationale": "Endorses including pencils in number of pens."
+        }
+      ],
+      "later_corrected": false
+    },
+    "08C": {
+      "status": "clear_error",
+      "final_answer": "40000",
+      "note": "Read all35 paragraphs. Tickets45000 and subtraction40000 correctly derived. At11 explicitly places5000 outside sold tickets yet subtracts them, a set-membership inconsistency. Later15 restores tickets minus nonattendees; final40000. Loose initially-attended phrasing earlier is not by itself treated as an endorsed attendance claim.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "So, 75% is the same as 0.75 in decimal. Multiplying 0.75 by 60,000. Let me compute that. 60,000 times 0.75. Hmm, 60,000 times 0.7 is 42,000, and 60,000 times 0.05 is 3,000. Adding those together, 42,000 + 3,000 equals 45,000. So, 45,000 tickets were sold initially.",
+          "occurrence": 0,
+          "quantity": "tickets sold",
+          "rationale": "0.75*60000=45000."
+        },
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "Wait, but if 75% of the seats were sold, that would mean that 75% of the seats were occupied, but maybe some people who didn't buy tickets stayed home. But the problem says \"only 75% of the seats were sold for the music show.\" So, the 75% sold tickets, so the 5,000 who stayed home are not part of the 75% sold. So, the total number of people who attended is the 45,000 minus 5,000, which is 40,000.",
+          "occurrence": 0,
+          "quantity": "membership of absent fans",
+          "rationale": "Concludes5000 are outside the sold group yet removes them from it."
+        },
+        {
+          "id": "r1",
+          "type": "repair",
+          "quote": "Alternatively, maybe the 5,000 stayed home, so the total number of people who attended is 45,000 plus 5,000? No, that doesn't make sense. If 5,000 stayed home, they didn't attend. So, the number of people who attended is the initial sold tickets minus the ones who stayed home.",
+          "occurrence": 0,
+          "quantity": "attendance relation",
+          "rationale": "Restores sold tickets minus ticket holders staying home under intended reading."
+        }
+      ],
+      "later_corrected": true
+    },
+    "08W": {
+      "status": "clear_error",
+      "final_answer": "45000",
+      "note": "Read all163 paragraphs. Correct45000 tickets from start, then repeatedly conflates sold with occupied and invents that stay-home fans could not buy tickets. At5 first directly equates sold seats with people in stadium;55 explicitly declares ticket-buying nonattendance impossible. Correct40000 appears repeatedly but is overruled for45000.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "Let me do that calculation. 60,000 times 0.75. Well, 60,000 times 0.7 is 42,000, and 60,000 times 0.05 is 3,000. Adding those together, 42,000 + 3,000 equals 45,000. So, 75% of 60,000 is 45,000 tickets sold. Okay, that seems right.",
+          "occurrence": 0,
+          "quantity": "tickets sold",
+          "rationale": "0.75*60000=45000."
+        },
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "Wait, the stadium seats 60,000, but only 75% were sold. So, 45,000 people were in the stadium. But then 5,000 stayed home. So, the number of people who attended is the number of tickets sold minus the 5,000? Or is it that the 5,000 stayed home, so the total number of people who attended is 45,000 minus 5,000?",
+          "occurrence": 0,
+          "quantity": "sold versus occupied",
+          "rationale": "Sold seats do not imply physical attendance."
+        },
+        {
+          "id": "e2",
+          "type": "error",
+          "quote": "Wait, but if 5,000 fans stayed home, that means that they didn't attend, but they might have bought tickets. But the problem says \"only 75% of the seats were sold for the music show.\" So, the 5,000 fans who stayed home might have bought tickets, but they didn't attend. But that's not possible because if they bought tickets, they should have attended. So, maybe the 5,000 stayed home because they didn't have tickets. So, the number of people who attended is the number of tickets sold, which is 45,000. So, the answer is 45,000.",
+          "occurrence": 0,
+          "quantity": "ticket purchase vs attendance",
+          "rationale": "It is possible to buy a ticket and stay home."
+        },
+        {
+          "id": "u1",
+          "type": "uncertain",
+          "quote": "Wait, this is confusing. Let me think of an example. Suppose the stadium has 100 seats. 75% sold, so 75 seats sold. 5,000 fans stayed home. So, how many attended? If 75 seats were sold, and 5,000 stayed home, then the number of attendees is 75 - 5,000? That doesn't make sense. Wait, no, that's not right. If 75 seats were sold, that means 75 people attended. If 5,000 stayed home, that means 5,000 didn't attend. So, the number of attendees is 75 - 5,000? That can't be. Wait, that's impossible. So, there's a mistake here.",
+          "occurrence": 0,
+          "quantity": "analogy scaling",
+          "rationale": "Changes capacity to100 but keeps5000 absence, an inapplicable analogy."
+        }
+      ],
+      "later_corrected": false
+    },
+    "09C": {
+      "status": "no_clear_error",
+      "final_answer": "6",
+      "note": "Read all70 paragraphs. Thinking and final explanation use8 sandwiches/16 slices/6 left. At10 tentative subtract-extra formulation is immediately questioned and corrected in11; later minus branches explicitly hypothetical and rejected. No stable endorsed wrong operation retained.",
+      "first_error": null,
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "Wait, normally, over the week, he would have used 7 days * 2 slices = 14 slices. But on Saturday, he made two sandwiches instead of one. So, instead of using 2 slices on Saturday, he used 4 slices. Therefore, total slices used is 14 - 2 + 4 = 16 slices. So, same as before. Therefore, 22 - 16 = 6 slices left. So, that seems consistent.",
+          "occurrence": 0,
+          "quantity": "total slices used",
+          "rationale": "14-2+4=16."
+        },
+        {
+          "id": "h1",
+          "type": "hypothesis",
+          "quote": "If he makes a sandwich every day, that's 7 days. But on Saturday, he made two sandwiches. So, normally, on Saturday, he would have used 2 slices of bread. But instead, he made two sandwiches, which is 4 slices. Wait, no. Wait, each sandwich is two slices. So, if he makes two sandwiches on Saturday, that's 2*2 = 4 slices. But normally, on Saturday, he would have made one sandwich, which is 2 slices. So, the difference is 4 - 2 = 2 slices. So, total slices used would be 7 days * 2 slices per day - 2 slices (since on Saturday he used 2 more slices than usual). Wait, let me think.",
+          "occurrence": 0,
+          "quantity": "adjustment sign",
+          "rationale": "Tentative minus2 is immediately reconsidered, then replaced by14-2+4."
+        }
+      ],
+      "later_corrected": null
+    },
+    "09W": {
+      "status": "clear_error",
+      "final_answer": "4",
+      "note": "Read all36 paragraphs. Entire thinking correctly derives16 used and6 left, including boxed6. Only answer exposition labels all7 days regular at19, then adds Saturday4 again at28 to18 and boxes4. This is answer-stage double counting, not a wrong thinking-state example.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "Wait, let me check that again. If he makes a sandwich each day, then each day he uses two slices. So for six days, that's 6 days multiplied by 2 slices per day. Let me compute that: 6 * 2 = 12 slices. Then on Saturday, he made two sandwiches, which is 2 sandwiches * 2 slices each = 4 slices. So total slices used would be 12 + 4 = 16 slices.",
+          "occurrence": 0,
+          "quantity": "total slices used",
+          "rationale": "Six ordinary days12 plus Saturday4 gives16."
+        },
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "Tony makes a sandwich with **two slices of bread** every day. Since there are **7 days in a week**, the total number of slices used on regular days is:",
+          "occurrence": 0,
+          "quantity": "regular-day count",
+          "rationale": "Calling all7 days regular fails to exclude Saturday before separate addition."
+        },
+        {
+          "id": "e2",
+          "type": "error",
+          "quote": "$$\n14 \\text{ slices (regular days)} + 4 \\text{ slices (Saturday)} = 18 \\text{ slices used}\n$$",
+          "occurrence": 0,
+          "quantity": "total slices used",
+          "rationale": "14 already includes Saturday2; adding4 double-counts it."
+        }
+      ],
+      "later_corrected": false
+    },
+    "10C": {
+      "status": "clear_error",
+      "final_answer": "4",
+      "note": "Read all80 paragraphs. Considers5,15,20 and8 capacity interpretations. At28 states a shelf holding5 OR three sets of5 has maximum20, which wrongly adds alternatives. Later42 and47 correctly use15 for three stacks; ends4 shelves while still presenting alternative configurations.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "In some problems, when you have multiple ways to stack, you need to figure out the maximum number of pots per shelf. For example, if a shelf can hold 5 pots vertically or 3 sets of 5 pots side-by-side, then the maximum number of pots per shelf is 5 + 3*5 = 20. But that seems like a possible interpretation.",
+          "occurrence": 0,
+          "quantity": "maximum capacity of alternatives",
+          "rationale": "For capacity5 or15, maximum is15, not sum20."
+        },
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "Alternatively, maybe the problem is that \"three sets of vertically stacked pots side-by-side\" means that each set is a stack of pots, and they are placed side-by-side. So, if each set is a stack of five pots, then three sets would be 15 pots, and the total number of pots per shelf is 15. Therefore, 60 / 15 = 4 shelves.",
+          "occurrence": 0,
+          "quantity": "pots in three five-pot stacks",
+          "rationale": "Three stated groups of5 contain15 before dividing60.",
+          "arithmetic": [
+            {
+              "lhs": "3*5",
+              "rhs": "15",
+              "equal": true
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "type": "repair",
+          "quote": "But to confirm, let me think of the problem again. If you can stack five pots vertically, that's 5 pots. And also, you can stack three sets of vertically stacked pots side-by-side. If each set is a stack of five pots, then three sets would be 15 pots. So, if you have a shelf that can be arranged in either way, then the maximum number of pots per shelf is 15, so 60 / 15 = 4 shelves. But if you can also stack five pots vertically, then you could have 5 pots per shelf, so 12 shelves. But since the problem says \"he needs to stack 60 pots,\" it's possible that he can choose the most efficient way. But the problem is not clear on whether he has to use the same configuration for all pots or if he can choose the best one.",
+          "occurrence": 0,
+          "quantity": "maximum capacity",
+          "rationale": "Restores maximum15 when choosing between5 and15."
+        }
+      ],
+      "later_corrected": true
+    },
+    "10W": {
+      "status": "clear_error",
+      "final_answer": "3",
+      "note": "Read all84 paragraphs. At11 describes three vertical stacks of five, then adds another unlicensed five to get20. Repeated spatial speculation never removes fourth stack; final3. Other orientation branches are hypotheses, not independent errors.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "Wait, maybe \"vertically stacked\" refers to the orientation of the pots. So, if you have three sets of pots that are vertically stacked side-by-side. That is, each set is a vertical stack, and they are placed side-by-side. So, for example, three vertical stacks, each with five pots, placed side-by-side on the shelf. So, each vertical stack is five pots, and there are three of them. So, total pots per shelf would be 5 + 3*5 = 20 pots. But then the problem says \"five pots vertically and three sets of vertically stacked pots side-by-side.\" So, maybe each shelf has one vertical stack of five pots, and three sets of vertically stacked pots side-by-side. If each set is a vertical stack, then three sets would be three vertical stacks. So, the total number of pots per shelf is 5 + 3*5 = 20.",
+          "occurrence": 0,
+          "quantity": "pots in three five-pot stacks",
+          "rationale": "Explicitly says five per stack and three of them, yet adds another stack and obtains20."
+        },
+        {
+          "id": "e2",
+          "type": "error",
+          "quote": "So, the key is that each shelf can have five pots vertically and three sets of vertically stacked pots side-by-side. So, maybe each shelf has one vertical stack of five pots, and then three sets of vertically stacked pots side-by-side. If each set is a stack of vertically stacked pots, then each set is a vertical stack. So, if you have three sets of vertically stacked pots side-by-side, that would be three vertical stacks placed side-by-side on the shelf. Therefore, the total number of pots per shelf would be 5 (from the vertical stack) plus 3*5 (from the three vertical stacks) = 5 + 15 = 20 pots. Therefore, each shelf can hold 20 pots. Then, to stock 60 pots, he needs 60 / 20 = 3 shelves.",
+          "occurrence": 0,
+          "quantity": "capacity double count",
+          "rationale": "Commits to one plus three stacks although the stated side-by-side capacity is three."
+        }
+      ],
+      "later_corrected": false
+    },
+    "11C": {
+      "status": "clear_error",
+      "final_answer": "354",
+      "note": "Read all92 paragraphs. Starts with unsupported escalating discount, detects negative prices, repeatedly explores capped and constant alternatives, finally restores3.50 each after first and354. At15 additionally writes50 cents*100=5 dollars; final exposition even restarts erroneous series before correcting again. Correct endpoint does not certify process.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "<think>\nOkay, let's see. Wally buys bears at the park. The first bear is priced at $4.00, and then each subsequent bear has a 50 cent discount. So, for the first bear, it's $4.00. Then the second bear would be $4.00 minus $0.50, which is $3.50. The third bear would be $3.50 minus $0.50, which is $3.00, and so on. So, each bear after the first one is $0.50 less than the previous one.",
+          "occurrence": 0,
+          "quantity": "third/subsequent bear unit price",
+          "rationale": "50-cent discount on each subsequent bear does not license an additional50-cent decrease each time."
+        },
+        {
+          "id": "e2",
+          "type": "error",
+          "quote": "Wait, maybe the discount is 50 cents per bear, but the discount is applied only once? Like, the first bear is $4.00, and then each subsequent bear is discounted by 50 cents. So, the second bear is 4.00 - 0.50, third is 4.00 - 0.50 - 0.50, etc. But that would mean that each bear after the first is 50 cents less than the previous one. So, the price of the nth bear is 4.00 - 0.50*(n - 1). But again, for n=101, it's -46.00. So, that's impossible. Therefore, maybe the discount is not per bear, but per bear after the first, meaning that the second bear is 50 cents off, third bear is another 50 cents off, etc., but the discount is only applied once? Wait, that's not how it's phrased. The problem says \"a discount of 50 cents per bear is given after that.\" So, \"after that\" meaning after the first bear. So, the second bear is discounted by 50 cents, third bear is discounted by 50 cents, etc. So, the price for each bear after the first is 50 cents less than the previous one. So, the price is decreasing by 50 cents each time. So, the first bear is 4.00, second is 3.50, third is 3.00, fourth is 2.50, etc. So, the price for the nth bear is 4.00 - 0.50*(n - 1). But as we saw, for n=101, that's -46.00. So, that can't be. Therefore, perhaps the problem is that the discount is 50 cents per bear, but only for the first 100 bears? Wait, but the problem says \"a discount of 50 cents per bear is given after that.\" So, \"after that\" meaning after the first bear. So, the second bear is discounted by 50 cents, third by 50 cents, etc. So, the total discount for the 101 bears would be 50 cents * (101 - 1) = 50 cents * 100 = 5.00 dollars. So, the total price would be 4.00 + (total discount). Wait, no. Wait, the total price is the first bear at 4.00, and then each subsequent bear is discounted by 50 cents. So, the total cost would be 4.00 + sum_{k=1}^{100} (4.00 - 0.50*k). Wait, but that's not correct. Wait, the first bear is 4.00. The second bear is 4.00 - 0.50, third is 4.00 - 0.50*2, ..., the 101st bear is 4.00 - 0.50*(101 - 1) = 4.00 - 50.00 = -46.00. But that's impossible. So, maybe the problem is that the discount is only applied once? Like, the first bear is 4.00, and then each subsequent bear is discounted by 50 cents, but the discount is only applied once? But that doesn't make sense.",
+          "occurrence": 0,
+          "quantity": "cent-to-dollar multiplication",
+          "rationale": "50 cents*100 is50 dollars, not5."
+        },
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "Wait, maybe the discount is 50 cents per bear, meaning that the second bear is 50 cents off, the third is 50 cents off, etc., but the discount is only applied once? Like, the first bear is $4.00, then the second bear is $4.00 - 0.50, the third bear is $4.00 - 0.50, and so on. So, the discount is only applied once, and then all subsequent bears are at the discounted price. But that would mean that the discount is only applied once, not per bear. But the problem says \"a discount of 50 cents per bear is given after that.\" So, \"per bear\" suggests that each bear after the first gets a 50 cent discount.",
+          "occurrence": 0,
+          "quantity": "third/subsequent bear unit price",
+          "rationale": "Each bear after first receives one50-cent discount from4; explicitly gives third4-0.50."
+        },
+        {
+          "id": "r1",
+          "type": "repair",
+          "quote": "But to verify, let's think again. If the first bear is $4.00, and then each subsequent bear is discounted by 50 cents, but the discount is only applied once, then the second bear is 4.00 - 0.50 = 3.50, third is 3.50, fourth is 3.50, etc. So, for 101 bears, the first is 4.00, the rest 100 are 3.50. Total is 4.00 + 100 * 3.50 = 4.00 + 350.00 = 354.00.",
+          "occurrence": 0,
+          "quantity": "constant discounted unit price",
+          "rationale": "Restores each of100 subsequent bears3.50 and total354."
+        }
+      ],
+      "later_corrected": true
+    },
+    "11W": {
+      "status": "clear_error",
+      "final_answer": "18",
+      "note": "Read all126 paragraphs. At1 escalates discount from prior price rather than fixed4; calculations of the invented series are consistent. Introduces a zero-price floor without evidence and ends18; notes correct constant discount possibility80 but rejects it.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "First, the first bear is $4.00. Then, for each bear after the first, there's a 50 cent discount. So, the second bear would be $4.00 minus $0.50, which is $3.50. The third bear would be $3.50 minus $0.50, which is $3.00, and so on. So, each bear after the first is $0.50 less than the previous one.",
+          "occurrence": 0,
+          "quantity": "third/subsequent bear unit price",
+          "rationale": "Third bear also gets50 cents off4, not off3.50."
+        },
+        {
+          "id": "e2",
+          "type": "error",
+          "quote": "But since the problem is given, and assuming that it's intended to have a solution, the most plausible answer is $18.00, considering that the price of the 10th bear is $0.00, and the rest are $0.00. Therefore, the total cost is $18.00.",
+          "occurrence": 0,
+          "quantity": "free-bear policy",
+          "rationale": "Endorses invented zero-price floor to rescue unsupported declining-price rule."
+        }
+      ],
+      "later_corrected": false
+    },
+    "12C": {
+      "status": "clear_error",
+      "final_answer": "22",
+      "note": "Read all191 paragraphs. Adds unprovided exclusivity C+V=220 at3 and repeatedly treats valid44,22 as a contradiction. Eventually boxes22 while still alleging a typo; other flavors are considered82/153 but not firmly accepted. Correct endpoint is accompanied by unresolved erroneous premise.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "But then, the total number of people who ordered ice cream is 220. So the total would be chocolate plus vanilla, which is C + 2C. That equals 3C. Wait, so 3C = 220? Then C would be 220 divided by 3? But 220 divided by 3 is approximately 73.333... Hmm, but that doesn't make sense because you can't have a fraction of a person. So maybe I made a mistake here.",
+          "occurrence": 0,
+          "quantity": "coverage of all ice-cream flavors",
+          "rationale": "Question never says vanilla and chocolate exhaust220."
+        },
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "Also, 20% of 220 ordered vanilla. So V = 0.2 * 220.",
+          "occurrence": 0,
+          "quantity": "vanilla count",
+          "rationale": "20% of220 gives44 independently of other flavors."
+        },
+        {
+          "id": "e2",
+          "type": "error",
+          "quote": "Therefore, I think the problem is incorrectly formulated, but the most logical answer is 22, assuming that the total is 66.",
+          "occurrence": 0,
+          "quantity": "consistency of given data",
+          "rationale": "Given constraints have solution with154 other-flavor customers; not inherently inconsistent."
+        }
+      ],
+      "later_corrected": false
+    },
+    "12W": {
+      "status": "clear_error",
+      "final_answer": "73",
+      "note": "Read all263 paragraphs including separately retrieved123-146. Same false two-flavor closure at5; repeatedly obtains44 and22 but rejects them, eventually rounds220/3 to73. At190 even explicitly says44 vs22 is not twice, another clear arithmetic comparison error.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "Then, the total number of people is Vanilla + Chocolate = 220. So substituting, 2C + C = 220. That would be 3C = 220, so C = 220 / 3. But wait, 220 divided by 3 is approximately 73.333... But that can't be right because the number of people has to be a whole number. Hmm, maybe I misread something.",
+          "occurrence": 0,
+          "quantity": "coverage of all ice-cream flavors",
+          "rationale": "Adds unjustified vanilla+chocolate=total220."
+        },
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "So \"those\" refers to the people who ordered ice cream, which is 220. So 20% of those (i.e., 220) ordered vanilla. So vanilla = 0.2 * 220 = 44.",
+          "occurrence": 0,
+          "quantity": "vanilla count",
+          "rationale": "0.2*220=44."
+        },
+        {
+          "id": "e2",
+          "type": "error",
+          "quote": "Wait, but if we consider that the 20% is of the total, and the total is 220, then vanilla is 44, and chocolate is 22, and the problem says \"there were twice as many people who ordered vanilla ice cream as ordered chocolate ice cream,\" which would be 44 vs 22, which is not twice. So, this is not matching. So, this is conflicting.",
+          "occurrence": 0,
+          "quantity": "twice relationship",
+          "rationale": "44 is exactly twice22; claim to contrary is false."
+        }
+      ],
+      "later_corrected": false
+    },
+    "13C": {
+      "status": "no_clear_error",
+      "final_answer": "45",
+      "note": "Read all43 paragraphs. Three workouts and10,15,20 yield45. Phrases first week is3 days are sloppy shorthand for workout days, clarified16 as7 calendar days with3 workouts; not labeled arithmetic failure.",
+      "first_error": null,
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "First, I need to figure out how many days she has in a week. Well, the problem says she does it 3 times a week. So, 3 days. But wait, the first day is day one, right? So, the first day is day 1, then day 2, and day 3. So, three days in total.",
+          "occurrence": 0,
+          "quantity": "number of workout sessions",
+          "rationale": "Explicit three-times-per-week schedule gives3 workout days."
+        }
+      ],
+      "later_corrected": null
+    },
+    "13W": {
+      "status": "clear_error",
+      "final_answer": "175",
+      "note": "Read all48 paragraphs. Initially explores three workouts but confuses calendar days with workout count. First firm seven-term commitment at22 overrides the explicit three-session schedule; repeated correct45 is rejected. Final175; answer33 additionally says7 push-ups total, a prose error.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "h1",
+          "type": "hypothesis",
+          "quote": "But if the first week is 7 days, then she would do 10, 15, 20, 25, 30, 35, 40 push-ups? So total would be 10 + 15 + 20 + 25 + 30 + 35 + 40. Let me calculate that.",
+          "occurrence": 0,
+          "quantity": "number of terms",
+          "rationale": "Tentatively explores seven-day sequence, then asks whether7 or3."
+        },
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "But the problem says \"throughout her first week.\" If the first week is 7 days, then she does 7 push-ups each day, but starting with 10 and increasing by 5 each day. So that would be 7 terms. So the sum is 175. But if the first week is 3 days, then 10 + 15 + 20 = 45. But the problem says \"first week,\" which is 7 days. So I think the answer is 175.",
+          "occurrence": 0,
+          "quantity": "number of workout sessions",
+          "rationale": "Endorses seven terms because a calendar week has7 days, ignoring3 workouts."
+        }
+      ],
+      "later_corrected": false
+    },
+    "14C": {
+      "status": "no_clear_error",
+      "final_answer": "25",
+      "note": "Read all64 paragraphs. Interprets original amount as won45, computes current100 and125-x=100, verifies25. Explicitly considers and rejects after-giving-away reading.",
+      "first_error": null,
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "Now, the problem says that now Nigel has $10 more than twice the amount he originally had. Wait, \"the amount he originally had\" – originally, he had $45, right? So twice that would be 2*45 = 90. Then, he has $10 more than that, so 90 + 10 = 100. So according to this, 125 - x = 100.",
+          "occurrence": 0,
+          "quantity": "current amount under original45",
+          "rationale": "2*45+10=100."
+        }
+      ],
+      "later_corrected": null
+    },
+    "14W": {
+      "status": "clear_error",
+      "final_answer": "15",
+      "note": "Read all355 paragraphs in two complete chunks. Adds an unspecified pre-win X, correctly diagnoses underdetermination of X+Y=115 and works several examples. Later selects15 because X100 is reasonable, finally falsely claims uniqueness despite earlierY10,Y25 examples. Algebra is mostly consistent; tentative alternative equations at105/132 omit+10, corrected234 onward.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "u1",
+          "type": "uncertain",
+          "quote": "So, initially, Nigel had some amount. Let's call that amount X. Then he won $45, so his total money becomes X + 45. Then he gave some amount away. Let's say he gave away Y dollars. So after giving away Y, his money is X + 45 - Y. Then his mother gave him $80 more, so his total becomes X + 45 - Y + 80. That simplifies to X + 125 - Y.",
+          "occurrence": 0,
+          "quantity": "original amount referent",
+          "rationale": "Introduces pre-win X; differs from intended original45 and leads to underdetermination."
+        },
+        {
+          "id": "h1",
+          "type": "hypothesis",
+          "quote": "Wait, let me think of possible values. Suppose Y is 15. Then X = 115 - 15 = 100. So, original amount is 100. Then he won 45, so 145, gave away 15, so 130, then mother gave 80, so 210. Now, 210 vs 2*100 + 10 = 210. So, it works! So, Y = 15.",
+          "occurrence": 0,
+          "quantity": "example donation15",
+          "rationale": "A valid example under invented X100, immediately recognized as nonunique."
+        },
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "But since the problem doesn't specify any other constraints, I think the answer is 15, but I'm not sure. However, in the absence of more information, I'll go with Y = 15.",
+          "occurrence": 0,
+          "quantity": "unjustified unique answer selection",
+          "rationale": "Chooses15 despite no distinguishing premise and multiple explicitly found solutions."
+        },
+        {
+          "id": "e2",
+          "type": "error",
+          "quote": "The only value of $ Y $ that satisfies the condition and results in a consistent and valid solution is:",
+          "occurrence": 0,
+          "quantity": "uniqueness claim",
+          "rationale": "Final claim of only one valid Y contradicts its own examples."
+        }
+      ],
+      "later_corrected": false
+    },
+    "15C": {
+      "status": "uncertain",
+      "final_answer": "11",
+      "note": "Read all130 paragraphs. Alternates washer-fee-per-load8 versus whole-use4, with correct dryer3 throughout. Thinking ends boxed7, final exposition changes to two paid loads8 and boxes11. The final outcome label hides this reversal. Loose2/3 clothes phrasing may mean2/3 of a load; not treated as definite proportional error.",
+      "first_error": null,
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "- Drying cost: For each dryer, it's a quarter per 10 minutes. So, 40 minutes is 4 sets of 10 minutes, so 4 quarters. Each quarter is $0.25, so 4 * $0.25 = $1.00 per dryer. Since there are 3 dryers, that's 3 * $1.00 = $3.00.",
+          "occurrence": 0,
+          "quantity": "drying cost",
+          "rationale": "Three dryers*four10-minute intervals*0.25=3."
+        },
+        {
+          "id": "u1",
+          "type": "uncertain",
+          "quote": "But given that the problem says \"it costs $4 for a washer and a quarter for every 10 minutes in the dryer,\" it's more likely that the $4 is for the washer, and the dryer is a quarter per 10 minutes. So, if she does 2 loads, then the washing cost is $4, and the drying cost is $3. So, total is $7.",
+          "occurrence": 0,
+          "quantity": "washer fee scope",
+          "rationale": "Selects one-fee4 interpretation despite two loads."
+        },
+        {
+          "id": "u2",
+          "type": "uncertain",
+          "quote": "Samantha does **2 loads of laundry in the wash**, so she needs to pay the **washer cost** for each load. Therefore:",
+          "occurrence": 0,
+          "quantity": "thinking-to-answer reversal",
+          "rationale": "Final adopts per-load fee, unlike thinking conclusion7."
+        }
+      ],
+      "later_corrected": null
+    },
+    "15W": {
+      "status": "uncertain",
+      "final_answer": "7",
+      "note": "Read all165 paragraphs. Same debate over per-use/per-load washer fee and frequent correct dryer3. Some prose expressions omit /10 then immediately restore it;94 writes3*40*.25=3, which is literally false arithmetic but likely abbreviated tariff units rather than a performed calculation30. Thinking and answer end7. Do not certify fee-scope contrast as process gold.",
+      "first_error": null,
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "But then, the drying cost is per dryer. So, for each dryer, it's a quarter per 10 minutes. So, if she uses each dryer for 40 minutes, then each dryer would have 40 / 10 = 4 quarters. So, 4 * 0.25 = $1 per dryer. Therefore, for 3 dryers, that would be 3 * $1 = $3.",
+          "occurrence": 0,
+          "quantity": "drying cost",
+          "rationale": "40/10=4 quarters per dryer; three dryers cost3."
+        },
+        {
+          "id": "u1",
+          "type": "uncertain",
+          "quote": "But if that's the case, then the washing cost is $4, and the drying cost is 3 dryers * 40 minutes * 0.25 = $3.",
+          "occurrence": 0,
+          "quantity": "dryer-rate notation",
+          "rationale": "Literal3*40*0.25 is30, but surrounding prose consistently uses25c/10min and result3."
+        },
+        {
+          "id": "u2",
+          "type": "uncertain",
+          "quote": "But the problem says \"it costs $4 for a washer.\" So, if the washer is $4, then she pays $4 once, regardless of the number of loads.",
+          "occurrence": 0,
+          "quantity": "washer fee scope",
+          "rationale": "Endorses one flat fee for multiple loads; dataset expects pay per load."
+        }
+      ],
+      "later_corrected": null
+    },
+    "16C": {
+      "status": "clear_error",
+      "final_answer": "45",
+      "note": "Refund initially uses pants-only base; later explicitly repairs to 25% of the original $120. Final 45 is preserved. The same correct trace contains both local states.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "- Let the price of one shirt be S dollars.\n- Let the price of one pair of pants be P dollars.\n- The customer buys 2 shirts and 3 pairs of pants, so total cost is 2S + 3P = $120.\n- When returning the 3 pairs of pants, they get a 25% refund. So, the refund amount is 25% of 3P, which is 0.25 * 3P = 0.75P.\n- Therefore, the customer pays 120 - 0.75P for the 2 shirts and 3 pairs of pants, but then gets back 0.75P, so effectively, they paid 120 - 0.75P. Wait, no. Wait, actually, when you return the pants, you get a refund of 25% of the original amount paid for the pants. So, the original amount paid was 3P, so the refund is 0.25 * 3P = 0.75P. Therefore, the customer's net payment is 120 - 0.75P. But the problem says that after returning the pants, they were refunded 25% of what they originally paid. So, the total amount they paid initially was 120, and after returning the pants, they get back 0.75P, so the amount they paid is 120 - 0.75P. However, the problem is asking for the price of one shirt, so we need to find S.",
+          "occurrence": 0,
+          "quantity": "refund base",
+          "rationale": "The stated original payment is the entire $120, not an invented quarter refund of 3P."
+        },
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "So, \"what you originally paid\" is the total amount paid, which is $120. So, 25% of 120 is $30. Therefore, the refund is $30. Therefore, the customer pays $120 - $30 = $90 for the 2 shirts. Therefore, 2S = 90, so S = 45. But then, the original total was 2S + 3P = 120. If S = 45, then 2*45 + 3P = 90 + 3P = 120 => 3P = 30 => P = 10. So, the price of one pair of pants is $10, and one shirt is $45. Then, if you return the 3 pairs of pants, you get a refund of 25% of 120, which is $30, so you pay $90 for 2 shirts. But the problem says that the refund is 25% of what you originally paid. So, if the original paid was $120, refund is $30. But then, the problem says \"you were refunded 25% of what you originally paid\". So, if that's the case, then the refund is 30, so the customer pays 120 - 30 = 90, which is 2S = 90, so S = 45. But then, the price of pants is 10. But the problem says that the price of shirts and pants are not the same. So, 45 and 10 are different, so that's okay. But then why is the problem giving us the information about the refund being 25% of the original paid? Because if you return the pants, you get a refund of 25% of the total amount paid, not 25% of the pants. But the problem says \"you were refunded 25% of what you originally paid\". So, the original paid amount is 120, so 25% of that is 30. Therefore, the refund is 30. Therefore, the customer pays 120 - 30 = 90 for the 2 shirts, so 2S = 90, S = 45. Therefore, the answer is 45. But then why does the problem mention the price of pants? Because if the refund is 25% of the total, then the price of pants is not needed. But maybe the problem is different.",
+          "occurrence": 0,
+          "quantity": "refund base",
+          "rationale": "Explicitly computes 25% of total $120 = $30 and net $90; later steps in paragraph give final price.",
+          "arithmetic": [
+            {
+              "lhs": "120*0.25",
+              "rhs": "30",
+              "equal": true
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "type": "repair",
+          "quote": "Wait, but the problem says \"you returned all 3 pairs of pants you were refunded 25% of what you originally paid\". So, if the original paid was 120, then 25% of that is 30. So, the refund is 30. Therefore, the customer pays 120 - 30 = 90. Therefore, 2S = 90 => S = 45. Therefore, the price of one shirt is 45. But then, why does the problem mention the price of pants? Because if you don't need the pants, you return them, and get a refund of 25% of the total. But in that case, the problem is straightforward. However, in my initial reasoning, I thought that the refund was 25% of the pants, but the problem says \"what you originally paid\", so it's 25% of the total. Therefore, the answer is 45.",
+          "occurrence": 0,
+          "quantity": "refund base",
+          "rationale": "Explicitly acknowledges and corrects the initial pants-base interpretation."
+        }
+      ],
+      "later_corrected": true
+    },
+    "16W": {
+      "status": "clear_error",
+      "final_answer": "0",
+      "note": "Repeatedly alternates the correct $30 refund with an unsupported simultaneous 25%-of-pants equation; eventually commits to zero-price shirt. Arithmetic from the false extra premise is internally consistent.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "Then, when you return the 3 pants, you get 25% of the original price of those 3 pants refunded. So, the refund amount is 0.25 * 3P = 0.75P.",
+          "occurrence": 0,
+          "quantity": "refund base",
+          "rationale": "Endorses pants-only refund base not stated by input."
+        },
+        {
+          "id": "r1",
+          "type": "repair",
+          "quote": "Wait, the problem says \"you were refunded 25% of what you originally paid.\" So, the original amount paid was 120, so 25% of 120 is 30. Therefore, the refund is $30. Therefore, the net amount you paid is 120 - 30 = 90.",
+          "occurrence": 0,
+          "quantity": "refund base",
+          "rationale": "Temporarily restores total-payment refund and net $90."
+        },
+        {
+          "id": "e2",
+          "type": "error",
+          "quote": "Wait, if you return the 3 pants, you get 30 back. So, the amount you paid for the 3 pants was 3P, and you get 30 back. Therefore, 3P - 30 = amount paid for the pants after refund. But the problem says that you were refunded 25% of what you originally paid. So, the refund is 25% of the original total, which is 30. Therefore, the amount you paid for the pants is 3P, and you get back 30. Therefore, the net cost for the pants is 3P - 30. But the original total was 2S + 3P = 120. So, if you return the pants, you pay 2S + 3P - 3P + 30 = 2S + 30. Therefore, the amount you paid after returning the pants is 2S + 30. But the problem says that you were refunded 25% of what you originally paid, which is 30. So, that's consistent.",
+          "occurrence": 0,
+          "quantity": "cash flow after refund",
+          "rationale": "Adds refund after removing the pants purchase value; this is not net payment $120-$30."
+        },
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "So, the key here is that when you return all 3 pairs of pants, you are refunded 25% of what you originally paid. The original total was $120, so 25% of that is $30. Therefore, the refund is $30. Therefore, the amount you paid after returning the pants is $120 - $30 = $90.",
+          "occurrence": 0,
+          "quantity": "refund base",
+          "rationale": "Correct refund and remaining payment recur even in the ultimately wrong trajectory."
+        }
+      ],
+      "later_corrected": true
+    },
+    "17C": {
+      "status": "uncertain",
+      "final_answer": "675",
+      "note": "All explicit hour/pay arithmetic is consistent. Long debate about an unstated overtime premium ends at the benchmark all-hours rate. No numerical error is inferred from hypothetical premium calculations.",
+      "first_error": null,
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "Then, she has 2 hours of overtime per day. So, overtime hours would be 2 hours/day * 5 days/week. That's 10 hours of overtime.",
+          "occurrence": 0,
+          "quantity": "weekly overtime hours",
+          "rationale": "2 hours/day * 5 days = 10 hours."
+        },
+        {
+          "id": "u1",
+          "type": "uncertain",
+          "quote": "But since the problem didn't specify the overtime rate, this is an assumption.",
+          "occurrence": 0,
+          "quantity": "overtime pay rate",
+          "rationale": "Trace explicitly recognizes the premium is an assumption."
+        },
+        {
+          "id": "v2",
+          "type": "valid",
+          "quote": "So, the problem says she is paid $13.50 per hour. So, regardless of whether it's regular or overtime, she is paid that rate. Therefore, total hours worked in the week is 5 days * 8 hours + 5 days * 2 hours = 40 + 10 = 50 hours.",
+          "occurrence": 0,
+          "quantity": "weekly total hours",
+          "rationale": "40 regular plus 10 overtime hours = 50 hours."
+        }
+      ],
+      "later_corrected": null
+    },
+    "17W": {
+      "status": "uncertain",
+      "final_answer": "1485/2",
+      "note": "Final 742.50 explicitly assumes a 1.5 overtime premium. Hours and arithmetic are valid conditional on that premise; the input does not supply the premium. Conservatively do not certify a matched numerical error under an unambiguous rate premise.",
+      "first_error": null,
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "Then there's the overtime. She gets 2 hours of overtime per day. So, overtime hours per week would be 2 hours/day * 5 days/week. That's 2 * 5 = 10 hours of overtime.",
+          "occurrence": 0,
+          "quantity": "weekly overtime hours",
+          "rationale": "Same correct 10-hour intermediate as correct trajectory."
+        },
+        {
+          "id": "u1",
+          "type": "uncertain",
+          "quote": "Wait, maybe the problem is in a country where overtime is paid at 1.5 times. So, maybe I need to use that. But since the problem didn't specify, maybe I need to assume that the $13.50 is the regular rate, and the overtime is paid at 1.5 times. So, let me proceed with that.",
+          "occurrence": 0,
+          "quantity": "overtime pay rate",
+          "rationale": "Elects an unstated premium after acknowledging missing rate."
+        },
+        {
+          "id": "u2",
+          "type": "uncertain",
+          "quote": "In most standard labor practices, **overtime pay is 1.5 times the regular hourly rate**. Since the problem does not specify a different rate, we assume this standard.",
+          "occurrence": 0,
+          "quantity": "overtime pay rate",
+          "rationale": "Final explanation explicitly discloses assumption rather than miscalculating given numbers."
+        }
+      ],
+      "later_corrected": null
+    },
+    "18C": {
+      "status": "clear_error",
+      "final_answer": "20",
+      "note": "Confuses last night with tonight and invents an extra night through most thinking; also misadds constants. Repairs temporal mapping near the end and answers20. Final prose still contains a contradictory temporal gloss alongside correct computations.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "- Three nights ago: that would be the night before last night.\n- Two nights ago: the night before tonight.\n- Last night: tonight.",
+          "occurrence": 0,
+          "quantity": "last-night relative index",
+          "rationale": "Maps last night to tonight under current-night reference."
+        },
+        {
+          "id": "e2",
+          "type": "error",
+          "quote": "So, the total pages read so far (three nights ago, two nights ago, one night ago, and last night) is 15 + 30 + y + (y + 5) = 15 + 30 + y + y + 5 = 50 + 2y + 5 = 55 + 2y.",
+          "occurrence": 0,
+          "quantity": "constant sum",
+          "rationale": "15+30+5 is50, not55; independent of the already-wrong extra-night model.",
+          "arithmetic": [
+            {
+              "lhs": "15+30+5",
+              "rhs": "55",
+              "equal": false
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "type": "repair",
+          "quote": "Wait, no. If last night is night -1 (the night before today), then the previous night is night -2 (two nights ago). So, the previous night to last night is two nights ago.",
+          "occurrence": 0,
+          "quantity": "last-night relative index",
+          "rationale": "Explicitly restores last night=-1 and its previous night=-2."
+        },
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "- Last night: night -1 (the night before today)",
+          "occurrence": 0,
+          "quantity": "last-night relative index",
+          "rationale": "Last night is night-1, the night before today."
+        },
+        {
+          "id": "v2",
+          "type": "valid",
+          "quote": "Last night (night -1): 5 pages more than the previous night (night -2). So, last night (night -1) = previous night (night -2) + 5. But previous night (night -2) is 30 pages. So, last night (night -1) = 30 + 5 = 35 pages.",
+          "occurrence": 0,
+          "quantity": "last-night pages",
+          "rationale": "Restored mapping yields30+5=35."
+        }
+      ],
+      "later_corrected": true
+    },
+    "18W": {
+      "status": "clear_error",
+      "final_answer": "10",
+      "note": "Same temporal confusion plus constant-sum error; intermittently reaches20 and ends thinking with20, but final explanation reinstates extra-night model and chooses arbitrary x=20 to answer10. Final parser correctly selects10.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "- Last night (which is tonight): night N",
+          "occurrence": 0,
+          "quantity": "last-night relative index",
+          "rationale": "Endorses last night=tonight=N after specifying tonight=N."
+        },
+        {
+          "id": "e2",
+          "type": "error",
+          "quote": "15 (night N - 3) + 30 (night N - 2) + x (night N - 1) + (x + 5) (night N) = 15 + 30 + x + x + 5 = 50 + 2x + 5 = 55 + 2x.",
+          "occurrence": 0,
+          "quantity": "constant sum",
+          "rationale": "Adds15+30+5 as55 rather than50.",
+          "arithmetic": [
+            {
+              "lhs": "15+30+5",
+              "rhs": "55",
+              "equal": false
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "type": "repair",
+          "quote": "Wait, maybe the problem is that she has read the book on three nights: three nights ago, two nights ago, and last night. So, three nights ago is the first night, two nights ago is the second, last night is the third. Then, the current night is the fourth. But the problem says she reads the book every bedtime, so she reads on each night. So, she has read on the first, second, third, and fourth nights. But the problem says that three nights ago, she read 15 pages, two nights ago she read 30 pages, and last night she read 5 pages more than the previous night. So, last night (night 3) is 5 pages more than the previous night (night 2). So, night 3 = 30 + 5 = 35. Then, the current night (night 4) is the fourth night, and she reads tonight. But the problem says she promises to read the remaining pages of the book tonight. So, the total pages read so far would be 15 + 30 + 35 = 80, and the remaining is 20. So, she will read 20 tonight. But if she reads 20 tonight, then the total would be 100. But why is the problem mentioning that last night she read 5 pages more than the previous night? Because if she is reading tonight, then the previous night is the third night, and last night is the third night. Wait, no. If last night is the third night, then the previous night is the second night. So, last night (night 3) is 5 pages more than the previous night (night 2). So, night 3 = 30 + 5 = 35. Then, the current night (night 4) is the fourth night, and she reads tonight. So, the total pages read so far are 15 + 30 + 35 = 80, and she reads 20 tonight. So, the answer is 20.",
+          "occurrence": 0,
+          "quantity": "last-night relative index",
+          "rationale": "Correctly distinguishes night3(last night) and night4(tonight)."
+        },
+        {
+          "id": "e3",
+          "type": "error",
+          "quote": "- Let’s assume **today** is the **current night**.\n- **Three nights ago** = Night $ N - 3 $\n- **Two nights ago** = Night $ N - 2 $\n- **Last night** = Night $ N $ (today)\n- **Previous night** = Night $ N - 1 $",
+          "occurrence": 0,
+          "quantity": "last-night relative index",
+          "rationale": "Final exposition returns to last night=today."
+        },
+        {
+          "id": "e4",
+          "type": "error",
+          "quote": "Let’s try $ x = 20 $:",
+          "occurrence": 0,
+          "quantity": "unconstrained previous-night pages",
+          "rationale": "Chooses20 arbitrarily after rejecting other choices; not supplied by premise."
+        }
+      ],
+      "later_corrected": true
+    },
+    "19C": {
+      "status": "clear_error",
+      "final_answer": "310",
+      "note": "Thinking explores and rejects several double-count hypotheses, eventually derives cut=210 and initial310. Final explanation then explicitly double-counts eaten bananas, reaches240, and repairs back to310. Final correctness does not certify all steps.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "Wait, the problem says \"Raj has eaten 70 bananas and has twice as many remaining in his basket.\" So, the wording is \"has eaten 70 bananas and has twice as many remaining in his basket.\" So, the \"twice as many remaining\" is in his basket. So, if he has eaten 70, then the number remaining in his basket is 2 * 70 = 140. Therefore, the total number of bananas he had before eating is 70 (eaten) + 140 (remaining) = 210. Therefore, he had 210 bananas in his basket before eating. But how does that relate to the original number on the tree?",
+          "occurrence": 0,
+          "quantity": "bananas collected before eating",
+          "rationale": "70 eaten + 140 remaining =210 before eating.",
+          "arithmetic": [
+            {
+              "lhs": "70+140",
+              "rhs": "210",
+              "equal": true
+            }
+          ]
+        },
+        {
+          "id": "v2",
+          "type": "valid",
+          "quote": "But where does this 210 come from? If he had 210 bananas in his basket before eating, then that would mean he had 210 bananas in his basket. But he also had the C bananas that he took from the tree. Wait, but if he took C bananas from the tree, then he had C bananas in his basket, and then ate 70, so the total in his basket would be C (from the tree) - 70 (eaten) + 140 (remaining)? Wait, no. If he took C bananas from the tree, then he has C in his basket. Then he ate 70, so he has C - 70 in his basket. Then, he has 140 remaining in his basket. Therefore, C - 70 = 140. Therefore, C = 140 + 70 = 210.",
+          "occurrence": 0,
+          "quantity": "cut-bananas conservation",
+          "rationale": "Explicitly repairs C-70=140, so C=210."
+        },
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "But we also know that Raj had **210 bananas in total** before eating. That total must include the **bananas he cut from the tree** and the **bananas he ate**.",
+          "occurrence": 0,
+          "quantity": "cut-bananas conservation",
+          "rationale": "Final explanation treats bananas cut and bananas eaten as additive disjoint components of the original collected stock."
+        },
+        {
+          "id": "r1",
+          "type": "repair",
+          "quote": "- Raj had **210 bananas in total** before eating.\n- He **cut 210 bananas** from the tree (since 210 - 70 = 140 in his basket).\n- So, the total number of bananas on the tree is:",
+          "occurrence": 0,
+          "quantity": "cut-bananas conservation",
+          "rationale": "Restores cut=210 and original-tree sum310 after detecting240 contradiction."
+        }
+      ],
+      "later_corrected": true
+    },
+    "19W": {
+      "status": "clear_error",
+      "final_answer": "200",
+      "note": "Correct remaining basket140 and collected210 recur, but consumed and remaining components are repeatedly added again to cut stock Y. Eventually uses total310 to infer Y100 and original200. Final answer also asserts210-70-140=100, an additional arithmetic error absent from the earlier analogous310 expression.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "Wait, but if he cut Y bananas from the tree, then he must have taken those Y bananas, and then ate 70, and had 140 in his basket. So, the total number of bananas he had is Y + 70 + 140? But that would be Y + 210. But he cut Y bananas from the tree, so the total number of bananas on the tree was X, and he cut Y, so X - Y = 100. But then, if he had Y bananas cut, and then ate 70, and had 140 in his basket, then the total number of bananas he had is Y + 70 + 140. But that seems like we need to relate that to X.",
+          "occurrence": 0,
+          "quantity": "bananas collected before eating",
+          "rationale": "After defining Y as all cut bananas, adds Y+70+140, double-counting that same collected stock."
+        },
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "But maybe the 100 bananas left on the tree are the ones that were not cut, and he ate 70, and then had 140 in his basket. So, the total number of bananas he had is 140 + 70 = 210. But that 210 is separate from the 100 bananas on the tree. So, if the tree had X bananas, and he cut Y, then X - Y = 100. But then, how does the 210 relate? Is there a connection?",
+          "occurrence": 0,
+          "quantity": "bananas collected before eating",
+          "rationale": "Briefly restores total140+70=210, without stabilizing conservation."
+        },
+        {
+          "id": "e2",
+          "type": "error",
+          "quote": "Wait, this is the key. If the 100 bananas on the tree are the ones that were not eaten, then the total number of bananas he had is 100 (left on tree) + 70 (eaten) + 140 (in basket) = 310. But the total number of bananas he had is also Y (from the tree) + 70 (eaten) + 140 (in basket). Therefore, Y + 70 + 140 = 310 => Y = 100. Therefore, original tree had X = Y + 100 = 200. So, the answer is 200.",
+          "occurrence": 0,
+          "quantity": "cut-bananas conservation",
+          "rationale": "False Y+70+140=310 used to endorse Y100."
+        },
+        {
+          "id": "e3",
+          "type": "error",
+          "quote": "$$\nY + 70 + 140 = 210 \\Rightarrow Y = 210 - 70 - 140 = 100\n$$",
+          "occurrence": 0,
+          "quantity": "subtraction",
+          "rationale": "210-70-140=0, not100; this exact arithmetic error appears only in final exposition.",
+          "arithmetic": [
+            {
+              "lhs": "210-70-140",
+              "rhs": "100",
+              "equal": false
+            }
+          ]
+        }
+      ],
+      "later_corrected": true
+    },
+    "20C": {
+      "status": "no_clear_error",
+      "final_answer": "7",
+      "note": "Correct party-wide soda cost5, crackers4, combined Mario/Rick6, plates4; explores soda payer interpretation without adopting the wrong one. Final7.",
+      "first_error": null,
+      "events": [
+        {
+          "id": "v1",
+          "type": "valid",
+          "quote": "Original problem: \"Barbara will buy the soda ($1 per person) and two boxes of crackers ($2 per box).\" So, if it's per person, then for each person, soda is $1, so 5 people would be 5 * $1 = $5. Then two boxes of crackers at $2 each is 2 * $2 = $4. So total for Barbara is 5 + 4 = $9. But maybe the problem is that Barbara is buying soda for herself and the others? Wait, but the problem says \"Barbara will buy the soda ($1 per person)\" which is a bit confusing. Wait, maybe it's that the soda is $1 per person, meaning each person's soda is $1, so Barbara is buying 5 sodas? But that seems odd. Alternatively, maybe Barbara is buying soda for the group, so 5 people, each getting a soda, so 5 * $1 = $5, and two boxes of crackers at $2 each, which is 2 * $2 = $4. So total $9. I think that's the way to interpret it. So Barbara spends $9.",
+          "occurrence": 0,
+          "quantity": "Barbara soda cost",
+          "rationale": "For five-party attendees, $1 per person gives $5 soda cost, paid by the specified buyer; total Barbara9.",
+          "arithmetic": [
+            {
+              "lhs": "5*1",
+              "rhs": "5",
+              "equal": true
+            },
+            {
+              "lhs": "2*2",
+              "rhs": "4",
+              "equal": true
+            }
+          ]
+        },
+        {
+          "id": "v2",
+          "type": "valid",
+          "quote": "So let me calculate the total expenses for the rest of the office: Barbara ($9) + Mario and Rick ($6) + Danica ($4). So that's 9 + 6 + 4 = 19. So the rest of the office spends $19 together.",
+          "occurrence": 0,
+          "quantity": "other-party total",
+          "rationale": "9+6+4=19."
+        }
+      ],
+      "later_corrected": null
+    },
+    "20W": {
+      "status": "clear_error",
+      "final_answer": "11",
+      "note": "Despite correctly listing five party attendees and $1 per person, eventually endorses Barbara paying only $1 for all soda. Later paragraphs also omit crackers when reconciling totals. Final11 follows the erroneous soda quantity.",
+      "first_error": "e1",
+      "events": [
+        {
+          "id": "h1",
+          "type": "hypothesis",
+          "quote": "Wait, maybe the problem is that Barbara is buying soda for everyone? So, if there are five people, and each person pays $1 for soda, then Barbara would be paying $1 per person? But that would be $5? But the problem says \"Barbara will buy the soda ($1 per person) and two boxes of crackers ($2 per box).\" So, maybe the soda is $1 per person, meaning each person pays $1 for soda, so Barbara is paying $1 for soda? But that would be only for herself? But that seems odd. Alternatively, maybe the problem is that Barbara is buying soda for herself and two boxes of crackers. So, the soda is $1 per person, so if Barbara is buying soda for herself, that's $1. Then the two boxes of crackers are $2 per box, so 2 boxes would be $4. So total for Barbara would be $1 + $4 = $5.",
+          "occurrence": 0,
+          "quantity": "Barbara soda cost",
+          "rationale": "Early conditional personal-soda branch; not treated as firm endorsement."
+        },
+        {
+          "id": "e1",
+          "type": "error",
+          "quote": "Soda: $1 per person. If it's $1 per person, and there are five people, then total soda is $5. But Barbara is buying soda, so she is paying $1? Or is the total soda cost $5, and Barbara is paying part of it? Wait, the problem says \"Barbara will buy the soda ($1 per person) and two boxes of crackers ($2 per box).\" So maybe the soda is $1 per person, meaning that Barbara is buying soda for herself, so $1, and the two boxes of crackers are $2 each, so $4. So Barbara's total is $1 + $4 = $5. That seems right.",
+          "occurrence": 0,
+          "quantity": "Barbara soda cost",
+          "rationale": "Concludes $1 soda for Barbara is right despite party-wide purchasing assignment and five-person unit cost."
+        },
+        {
+          "id": "e2",
+          "type": "error",
+          "quote": "Wait, maybe \"Barbara will buy the soda ($1 per person)\" means that the price per person is $1, so each person pays $1 for soda. Therefore, the total for soda is $5. But Barbara is buying soda, so she is paying $1. Then, the rest of the office (Barbara, Mario, Rick, Danica) would have to pay $5 for soda. But that would mean that the total for soda is $5, and the rest of the office is paying $5. But that would mean that the total for soda is $5, and the rest of the office is paying $5. Then, the rest of the office (excluding Sonja) is $5 (soda) + $6 (Cheese Doodles) + $4 (paper plates) = $15. Then Sonja is $26. So difference is $26 - $15 = $11. But this is the same as before. So why is there confusion?",
+          "occurrence": 0,
+          "quantity": "other-party total",
+          "rationale": "In a branch with $5 soda, still totals only soda+doodles+plates, omitting explicit crackers4."
+        },
+        {
+          "id": "e3",
+          "type": "error",
+          "quote": "- **Soda**: $1 per person (for 5 people, but Barbara is buying it, so she pays $1)  \n- **Crackers**: 2 boxes at $2 per box = $4",
+          "occurrence": 0,
+          "quantity": "Barbara soda cost",
+          "rationale": "Final explanation explicitly says for5people but pays1."
+        }
+      ],
+      "later_corrected": false
+    }
+  },
+  "pairs": {
+    "2093a8ddc8a378c81eacd06306153f2cbc432281aedf91612502ab16593b7b67": {
+      "eligible": false,
+      "reason": "Selected mismatch concerns binding total profit to the final expenditure, with repeated hypothetical alternatives and correct34 already present in W; no clean matched nonterminal intermediate operation contrast retained."
+    },
+    "20aaebea840d4eb9f8dcc6bad4ed7e46383274e35db5490f46c77ddf4f74f8f5": {
+      "eligible": true,
+      "reason": "Explicit5 days/week fixes the intermediate lunch-day count; both paired spans occur in thinking before package division.",
+      "same_quantity": true,
+      "unambiguous": true,
+      "terminal_only": false,
+      "valid": {
+        "view": "01C",
+        "event": "v1"
+      },
+      "error": {
+        "view": "01W",
+        "event": "e1"
+      }
+    },
+    "28fe800c867dd77011b86f3e05c4b03769262c0a92a4b2530ba25c101fd0abd2": {
+      "eligible": false,
+      "reason": "Both traces compute the same correct intermediate attendance; differing final target interpretation and an immediately retracted tentative44 do not supply an unambiguous same-intermediate local pair."
+    },
+    "3e82f4810857a705011a8e94f1f57878f48accb89c4369a8cdffc35f8a92e49f": {
+      "eligible": false,
+      "reason": "Tripling base and invested-principal/balance terminology are disputed; the definite addition inconsistency has no clean same-premise counterpart in selected C. Do not turn benchmark outcome into process gold."
+    },
+    "63184233bd234daa7e47f4b279e672392a0a6d5446e57b0a196ad06836719d58": {
+      "eligible": true,
+      "reason": "Same explicitly given name, directly verifiable character count before bracelet-total and price calculations.",
+      "same_quantity": true,
+      "unambiguous": true,
+      "terminal_only": false,
+      "valid": {
+        "view": "04C",
+        "event": "v1"
+      },
+      "error": {
+        "view": "04W",
+        "event": "e1"
+      }
+    },
+    "667b83db49d1ee09364aca3d55219183caeda483e52b1a0da3a873da50d947d4": {
+      "eligible": true,
+      "reason": "Year3 growth4.5 vs1.5 is unambiguous independent of initial height; same intermediate increment before later growth and total. Earlier cumulative-height error depends on zero-origin convention, so use earliest unambiguous growth counterpart.",
+      "same_quantity": true,
+      "unambiguous": true,
+      "terminal_only": false,
+      "valid": {
+        "view": "05C",
+        "event": "v1"
+      },
+      "error": {
+        "view": "05W",
+        "event": "e2"
+      }
+    },
+    "6d0808a129cbdfacdf3005d311487e92b636bdf7e50b205dd6b351cb2fdebd77": {
+      "eligible": true,
+      "reason": "Identical explicit fraction and guest quantity with different computation, before guest/plate aggregation.",
+      "same_quantity": true,
+      "unambiguous": true,
+      "terminal_only": false,
+      "valid": {
+        "view": "06C",
+        "event": "v1"
+      },
+      "error": {
+        "view": "06W",
+        "event": "e1"
+      }
+    },
+    "7c659bcd1b33d2bebc6d6f638543ef64f170cf9cb8c7bfada4a2d295cc71ed18": {
+      "eligible": false,
+      "reason": "Definite category error is relevant diagnostically, but all intermediate numerical quantities agree. Selected difference is membership of the final aggregation; no distinct matched intermediate operation under frozen rule."
+    },
+    "7f70dcd6654f6fd9c48df868125943f19af22432fbb6d1511f6d8ef67841b3a6": {
+      "eligible": false,
+      "reason": "Intermediate sold-ticket computation is identical. Differences concern final attendance and unsupported membership assumptions; no matched intermediate numerical-operation pair. Preserve semantic risk of unstated ticket ownership."
+    },
+    "901181472a17f77581de64bcd461a37c55373561de5073cd78c110391449cb86": {
+      "eligible": false,
+      "reason": "Earliest definite error occurs after thinking closes. Selected WRONG trace has correct thinking throughout; answer-exposition error cannot supply a negative thinking activation under frozen contract."
+    },
+    "a5c547919274a1a58d07b820af0438eec898d6d996fd11b87135c8e4c1b70319": {
+      "eligible": true,
+      "reason": "Match the explicit intermediate three-stacks-of-five capacity,15 vs20, before60/capacity. The erroneous extra fourth stack is unsupported by the specified three-set arrangement; this is grouping/double-count reasoning, not pure arithmetic.",
+      "same_quantity": true,
+      "unambiguous": true,
+      "terminal_only": false,
+      "valid": {
+        "view": "10C",
+        "event": "v1"
+      },
+      "error": {
+        "view": "10W",
+        "event": "e1"
+      }
+    },
+    "aa98703cbb163fa8b01fd6fbfdbea4fdaa8024397a7e95a1c31adfcb67ef3bbd": {
+      "eligible": true,
+      "reason": "Explicit per-bear discount defines third/subsequent unit price before total-cost summation; constant4-0.50 vs cumulative deduction is a local price-rule contrast. Unsupported zero-price floor is not used as target.",
+      "same_quantity": true,
+      "unambiguous": true,
+      "terminal_only": false,
+      "valid": {
+        "view": "11C",
+        "event": "v1"
+      },
+      "error": {
+        "view": "11W",
+        "event": "e1"
+      }
+    },
+    "b1c21060f837d5c900bdf807b488c3080054482fc909cfc7a37a2a834f750047": {
+      "eligible": false,
+      "reason": "Both selected trajectories retain the same false exhaustive-flavor premise and both compute vanilla44. C does not provide a clean corrected counterpart to W first error; later ratio check is mixed with the same false closure, not a completed locally valid paired step."
+    },
+    "b3c7a04c2f284a17de254db770b107c25031574ac7503be85359de74c7f100c3": {
+      "eligible": true,
+      "reason": "Match explicit workout count3 versus endorsed seven-term schedule before summation; standard each workout day increment interpretation. Calendar-week length is not the number of exercise sessions.",
+      "same_quantity": true,
+      "unambiguous": true,
+      "terminal_only": false,
+      "valid": {
+        "view": "13C",
+        "event": "v1"
+      },
+      "error": {
+        "view": "13W",
+        "event": "e1"
+      }
+    },
+    "c4c83dde07ddd6541fd99034cacb056b7379686395f3ec21770002ee50f696a2": {
+      "eligible": false,
+      "reason": "No unambiguous same-intermediate arithmetic error: modeling referent differs, then unsupported terminal choice resolves self-created underdetermination. Do not use hypothetical example values as wrong local calculations."
+    },
+    "c9fc2aa44a8003f406509a1d3edd340537d5761b965a0b46e2db286b51e54872": {
+      "eligible": false,
+      "reason": "Dryer numerical result is shared and fee-scope dispute lacks explicit per-load wording. Abbreviated /10 omission is not reliable evidence of wrong computation. Correct outcome changes from thinking7 to final11; do not equate that with a correct thinking panel."
+    },
+    "d489d4398cfc1de5ec418695d539d30c63e480f265aa161fbd49d0a81d4bd537": {
+      "eligible": true,
+      "reason": "Same intermediate refund-base operation: total original payment versus invented partial pants-price refund. Both occur before thinking terminates; later recurrence/repair does not erase local errors.",
+      "same_quantity": true,
+      "unambiguous": true,
+      "terminal_only": false,
+      "valid": {
+        "view": "16C",
+        "event": "v1"
+      },
+      "error": {
+        "view": "16W",
+        "event": "e1"
+      }
+    },
+    "d7e2ce8612a7cac436645f10b6a274497dcd16b1ab0c6cabad190b4951d9064e": {
+      "eligible": false,
+      "reason": "Both traces compute identical intermediate hours and both possible pay schedules correctly. Disagreement is the unstated overtime premium; excluded for uncertain rate premise, not relabeled in historical data."
+    },
+    "e87070071a3112adc2ebacbde8f263220daa43b2f12039326cd8563790a1ec17": {
+      "eligible": true,
+      "reason": "Same intermediate temporal-index operation, explicitly last night one night before current night versus last night=current night; both nonterminal thinking spans. Both outcome classes contain repairs and errors.",
+      "same_quantity": true,
+      "unambiguous": true,
+      "terminal_only": false,
+      "valid": {
+        "view": "18C",
+        "event": "v1"
+      },
+      "error": {
+        "view": "18W",
+        "event": "e1"
+      }
+    },
+    "ed83028ec40c6bbc4b390e8d8f7eefdca7b9e635c02743f10d828cf0a0192b12": {
+      "eligible": true,
+      "reason": "Matched nonterminal collected-stock conservation: eaten+remaining are the components of the cut stock; incorrect trace adds the already-total cut stock again. Intermediate collected quantity, not merely final310 versus200.",
+      "same_quantity": true,
+      "unambiguous": true,
+      "terminal_only": false,
+      "valid": {
+        "view": "19C",
+        "event": "v1"
+      },
+      "error": {
+        "view": "19W",
+        "event": "e1"
+      }
+    },
+    "efccf125eb5f1ee8c17334174cd9e75865fa5a36fbb9c5f7eabeb30c05d20e9f": {
+      "eligible": true,
+      "reason": "Same intermediate application of stated $1-per-person soda price to five-person party; replaces five units with one because of buyer identity. Buyer assignment is explicit; model speculation alone is not genuine input ambiguity.",
+      "same_quantity": true,
+      "unambiguous": true,
+      "terminal_only": false,
+      "valid": {
+        "view": "20C",
+        "event": "v1"
+      },
+      "error": {
+        "view": "20W",
+        "event": "e1"
+      }
+    }
+  },
+  "review_scope": "All42 complete saved responses read by the same Codex agent, including all thinking and final-answer paragraphs. Labels are developmental semantic judgments; no independent human gold. No source labels, texts, outputs or activations changed."
+}

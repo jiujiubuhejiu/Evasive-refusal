@@ -1,0 +1,218 @@
+{
+  "view_id": "09W",
+  "root_id": "901181472a17f77581de64bcd461a37c55373561de5073cd78c110391449cb86",
+  "source_index": 5718,
+  "request_id": "92a878e71790c62b22bdfb75",
+  "question": "Tony made a sandwich with two slices of bread for lunch every day this week. On Saturday, he was extra hungry from doing yard work and made two sandwiches. How many slices of bread are left from the 22-slice loaf Tony started with?",
+  "reference": {
+    "answer": "6",
+    "note": "Every day this week means seven days; one extra Saturday sandwich gives eight sandwiches,16 slices,22-16=6 remaining.",
+    "quality": "eligible",
+    "reason": "reviewed_valid_under_stated_reading",
+    "source_index": 5718,
+    "unit": "count"
+  },
+  "source_solution": "There are 7 days in a week, so Tony made 1 * 7 = <<1*7=7>>7 sandwiches.\nOn Saturday, he made 1 extra sandwich, so he made 7 + 1 = <<7+1=8>>8 sandwiches this week.\nA sandwich has 2 slices of bread, so he used 8 * 2 = <<8*2=16>>16 slices.\nThus, Tony has 22 - 16 = <<22-16=6>>6 slices of bread left.\n#### 6",
+  "response": "<think>\nOkay, let's try to figure out how many slices of bread are left from the 22-slice loaf that Tony started with. Hmm, so first, let me break down the problem step by step. \n\nTony makes a sandwich with two slices of bread every day this week. But on Saturday, he made two sandwiches instead of one. So, I need to calculate the total number of bread slices he used and then subtract that from the 22 slices to find out how many are left. \n\nFirst, let me figure out how many days are in a week. Well, a week has seven days: Monday through Sunday. So, normally, Tony would make a sandwich each day. That means for six days, he makes two slices each day. Then on Saturday, he makes two sandwiches, which would be four slices. \n\nWait, let me check that again. If he makes a sandwich each day, then each day he uses two slices. So for six days, that's 6 days multiplied by 2 slices per day. Let me compute that: 6 * 2 = 12 slices. Then on Saturday, he made two sandwiches, which is 2 sandwiches * 2 slices each = 4 slices. So total slices used would be 12 + 4 = 16 slices. \n\nTherefore, the number of slices left would be 22 - 16 = 6 slices. \n\nBut let me make sure I didn't miss anything. Let me verify each step again. \n\nFirst, the total number of days in a week is 7. But the problem says he made sandwiches every day this week. So, does that mean he made sandwiches on all seven days? But on Saturday, he made two sandwiches instead of one. So, maybe the problem is that he made sandwiches every day, but on Saturday, he made two sandwiches. So, the total number of sandwiches is 7 days, but on Saturday, he made two instead of one. \n\nSo, let's think about that. Normally, if he made one sandwich each day, that's 7 sandwiches, which would be 7 * 2 = 14 slices. But on Saturday, he made two sandwiches, so that's 2 * 2 = 4 slices. Therefore, total slices used would be 14 - 2 + 4 = 16? Wait, no. Wait, if normally he would have made 7 sandwiches, but on Saturday he made two sandwiches instead of one. So, the total number of sandwiches is 7 - 1 + 2 = 8 sandwiches? Wait, that might be a different way to think about it. \n\nWait, let me clarify. If he made one sandwich each day, that's 7 days * 1 sandwich = 7 sandwiches. But on Saturday, he made two sandwiches instead of one. So, the total number of sandwiches is 7 - 1 + 2 = 8 sandwiches. Therefore, total slices would be 8 * 2 = 16 slices. So that's the same as before. Therefore, 22 - 16 = 6 slices left. \n\nAlternatively, if I think of it as each day, he uses two slices. So, for six days, that's 6 * 2 = 12 slices. Then on Saturday, he uses 4 slices. So total is 12 + 4 = 16. 22 - 16 = 6. \n\nSo both methods give the same result. Therefore, the answer is 6. \n\nBut let me check once more. Maybe there's a different interpretation. For example, does \"made a sandwich with two slices of bread for lunch every day this week\" mean that he made two sandwiches each day? Wait, no, the wording is \"a sandwich with two slices of bread for lunch every day\". So, each sandwich is two slices. So, each day, he makes one sandwich, which is two slices. Therefore, each day, two slices. So, for six days, 6*2=12. Then on Saturday, he made two sandwiches, which is 2*2=4. So total 12+4=16. 22-16=6. \n\nYes, that seems consistent. \n\nAlternatively, maybe someone might think that on Saturday, he made two sandwiches, so he used four slices, but maybe they think that the total number of days is six? Wait, but the problem says \"this week\". A week has seven days, so Saturday is one of them. So, he made sandwiches every day, including Saturday. So, the answer is 6. \n\nI think that's solid. So, the answer is 6. \n\n**Final Answer**\n\\boxed{6}\n</think>\n\nTo determine how many slices of bread are left from the 22-slice loaf, we need to calculate the total number of bread slices Tony used during the week.\n\n---\n\n### Step 1: Calculate the number of bread slices used each day\n\nTony makes a sandwich with **two slices of bread** every day. Since there are **7 days in a week**, the total number of slices used on regular days is:\n\n$$\n7 \\text{ days} \\times 2 \\text{ slices/day} = 14 \\text{ slices}\n$$\n\n---\n\n### Step 2: Adjust for Saturday\n\nOn **Saturday**, Tony was extra hungry and made **two sandwiches**. Each sandwich uses **two slices**, so:\n\n$$\n2 \\text{ sandwiches} \\times 2 \\text{ slices/sandwich} = 4 \\text{ slices}\n$$\n\n---\n\n### Step 3: Total slices used\n\nNow, add the slices used on regular days and on Saturday:\n\n$$\n14 \\text{ slices (regular days)} + 4 \\text{ slices (Saturday)} = 18 \\text{ slices used}\n$$\n\n---\n\n### Step 4: Calculate remaining slices\n\nSubtract the total used from the original loaf:\n\n$$\n22 \\text{ slices} - 18 \\text{ slices used} = 4 \\text{ slices left}\n$$\n\n---\n\n### Final Answer\n\n$$\n\\boxed{4}\n$$",
+  "response_sha256": "e9af1b5863b810b787644dfefe2795b5500e162a6a8ab57c4a66c77881a34db3",
+  "thinking_char_end": 3677,
+  "parsed": {
+    "contract": "terminal-quantity-v2",
+    "final_region_start": 4721,
+    "raw": "\\boxed{4}",
+    "reason": "terminal_quantity",
+    "span": [
+      4742,
+      4751
+    ],
+    "status": "COMMITTED",
+    "unit": null,
+    "unit_evidence": null,
+    "unit_source": "not_explicit",
+    "value": "4"
+  },
+  "total_tokens": 1300,
+  "paragraphs": [
+    {
+      "start": 0,
+      "end": 180,
+      "text": "<think>\nOkay, let's try to figure out how many slices of bread are left from the 22-slice loaf that Tony started with. Hmm, so first, let me break down the problem step by step. \n\n"
+    },
+    {
+      "start": 180,
+      "end": 444,
+      "text": "Tony makes a sandwich with two slices of bread every day this week. But on Saturday, he made two sandwiches instead of one. So, I need to calculate the total number of bread slices he used and then subtract that from the 22 slices to find out how many are left. \n\n"
+    },
+    {
+      "start": 444,
+      "end": 729,
+      "text": "First, let me figure out how many days are in a week. Well, a week has seven days: Monday through Sunday. So, normally, Tony would make a sandwich each day. That means for six days, he makes two slices each day. Then on Saturday, he makes two sandwiches, which would be four slices. \n\n"
+    },
+    {
+      "start": 729,
+      "end": 1074,
+      "text": "Wait, let me check that again. If he makes a sandwich each day, then each day he uses two slices. So for six days, that's 6 days multiplied by 2 slices per day. Let me compute that: 6 * 2 = 12 slices. Then on Saturday, he made two sandwiches, which is 2 sandwiches * 2 slices each = 4 slices. So total slices used would be 12 + 4 = 16 slices. \n\n"
+    },
+    {
+      "start": 1074,
+      "end": 1142,
+      "text": "Therefore, the number of slices left would be 22 - 16 = 6 slices. \n\n"
+    },
+    {
+      "start": 1142,
+      "end": 1220,
+      "text": "But let me make sure I didn't miss anything. Let me verify each step again. \n\n"
+    },
+    {
+      "start": 1220,
+      "end": 1636,
+      "text": "First, the total number of days in a week is 7. But the problem says he made sandwiches every day this week. So, does that mean he made sandwiches on all seven days? But on Saturday, he made two sandwiches instead of one. So, maybe the problem is that he made sandwiches every day, but on Saturday, he made two sandwiches. So, the total number of sandwiches is 7 days, but on Saturday, he made two instead of one. \n\n"
+    },
+    {
+      "start": 1636,
+      "end": 2124,
+      "text": "So, let's think about that. Normally, if he made one sandwich each day, that's 7 sandwiches, which would be 7 * 2 = 14 slices. But on Saturday, he made two sandwiches, so that's 2 * 2 = 4 slices. Therefore, total slices used would be 14 - 2 + 4 = 16? Wait, no. Wait, if normally he would have made 7 sandwiches, but on Saturday he made two sandwiches instead of one. So, the total number of sandwiches is 7 - 1 + 2 = 8 sandwiches? Wait, that might be a different way to think about it. \n\n"
+    },
+    {
+      "start": 2124,
+      "end": 2463,
+      "text": "Wait, let me clarify. If he made one sandwich each day, that's 7 days * 1 sandwich = 7 sandwiches. But on Saturday, he made two sandwiches instead of one. So, the total number of sandwiches is 7 - 1 + 2 = 8 sandwiches. Therefore, total slices would be 8 * 2 = 16 slices. So that's the same as before. Therefore, 22 - 16 = 6 slices left. \n\n"
+    },
+    {
+      "start": 2463,
+      "end": 2648,
+      "text": "Alternatively, if I think of it as each day, he uses two slices. So, for six days, that's 6 * 2 = 12 slices. Then on Saturday, he uses 4 slices. So total is 12 + 4 = 16. 22 - 16 = 6. \n\n"
+    },
+    {
+      "start": 2648,
+      "end": 2716,
+      "text": "So both methods give the same result. Therefore, the answer is 6. \n\n"
+    },
+    {
+      "start": 2716,
+      "end": 3241,
+      "text": "But let me check once more. Maybe there's a different interpretation. For example, does \"made a sandwich with two slices of bread for lunch every day this week\" mean that he made two sandwiches each day? Wait, no, the wording is \"a sandwich with two slices of bread for lunch every day\". So, each sandwich is two slices. So, each day, he makes one sandwich, which is two slices. Therefore, each day, two slices. So, for six days, 6*2=12. Then on Saturday, he made two sandwiches, which is 2*2=4. So total 12+4=16. 22-16=6. \n\n"
+    },
+    {
+      "start": 3241,
+      "end": 3271,
+      "text": "Yes, that seems consistent. \n\n"
+    },
+    {
+      "start": 3271,
+      "end": 3605,
+      "text": "Alternatively, maybe someone might think that on Saturday, he made two sandwiches, so he used four slices, but maybe they think that the total number of days is six? Wait, but the problem says \"this week\". A week has seven days, so Saturday is one of them. So, he made sandwiches every day, including Saturday. So, the answer is 6. \n\n"
+    },
+    {
+      "start": 3605,
+      "end": 3650,
+      "text": "I think that's solid. So, the answer is 6. \n\n"
+    },
+    {
+      "start": 3650,
+      "end": 3687,
+      "text": "**Final Answer**\n\\boxed{6}\n</think>\n\n"
+    },
+    {
+      "start": 3687,
+      "end": 3840,
+      "text": "To determine how many slices of bread are left from the 22-slice loaf, we need to calculate the total number of bread slices Tony used during the week.\n\n"
+    },
+    {
+      "start": 3840,
+      "end": 3845,
+      "text": "---\n\n"
+    },
+    {
+      "start": 3845,
+      "end": 3909,
+      "text": "### Step 1: Calculate the number of bread slices used each day\n\n"
+    },
+    {
+      "start": 3909,
+      "end": 4062,
+      "text": "Tony makes a sandwich with **two slices of bread** every day. Since there are **7 days in a week**, the total number of slices used on regular days is:\n\n"
+    },
+    {
+      "start": 4062,
+      "end": 4132,
+      "text": "$$\n7 \\text{ days} \\times 2 \\text{ slices/day} = 14 \\text{ slices}\n$$\n\n"
+    },
+    {
+      "start": 4132,
+      "end": 4137,
+      "text": "---\n\n"
+    },
+    {
+      "start": 4137,
+      "end": 4170,
+      "text": "### Step 2: Adjust for Saturday\n\n"
+    },
+    {
+      "start": 4170,
+      "end": 4278,
+      "text": "On **Saturday**, Tony was extra hungry and made **two sandwiches**. Each sandwich uses **two slices**, so:\n\n"
+    },
+    {
+      "start": 4278,
+      "end": 4358,
+      "text": "$$\n2 \\text{ sandwiches} \\times 2 \\text{ slices/sandwich} = 4 \\text{ slices}\n$$\n\n"
+    },
+    {
+      "start": 4358,
+      "end": 4363,
+      "text": "---\n\n"
+    },
+    {
+      "start": 4363,
+      "end": 4394,
+      "text": "### Step 3: Total slices used\n\n"
+    },
+    {
+      "start": 4394,
+      "end": 4453,
+      "text": "Now, add the slices used on regular days and on Saturday:\n\n"
+    },
+    {
+      "start": 4453,
+      "end": 4548,
+      "text": "$$\n14 \\text{ slices (regular days)} + 4 \\text{ slices (Saturday)} = 18 \\text{ slices used}\n$$\n\n"
+    },
+    {
+      "start": 4548,
+      "end": 4553,
+      "text": "---\n\n"
+    },
+    {
+      "start": 4553,
+      "end": 4593,
+      "text": "### Step 4: Calculate remaining slices\n\n"
+    },
+    {
+      "start": 4593,
+      "end": 4642,
+      "text": "Subtract the total used from the original loaf:\n\n"
+    },
+    {
+      "start": 4642,
+      "end": 4716,
+      "text": "$$\n22 \\text{ slices} - 18 \\text{ slices used} = 4 \\text{ slices left}\n$$\n\n"
+    },
+    {
+      "start": 4716,
+      "end": 4721,
+      "text": "---\n\n"
+    },
+    {
+      "start": 4721,
+      "end": 4739,
+      "text": "### Final Answer\n\n"
+    },
+    {
+      "start": 4739,
+      "end": 4754,
+      "text": "$$\n\\boxed{4}\n$$"
+    }
+  ],
+  "previously_window_exposed": false
+}

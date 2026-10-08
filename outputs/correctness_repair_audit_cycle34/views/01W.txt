@@ -1,0 +1,125 @@
+VIEW 01W SOURCE 5679 TOKENS 1364
+QUESTION: Kelly puts string cheeses in her kids lunches 5 days per week.  Her oldest wants 2 every day and her youngest will only eat 1.  The packages come with 30 string cheeses per pack.  How many packages of string cheese will Kelly need to fill her kids lunches for 4 weeks?
+REFERENCE: 2 count
+THINKING_END_CHAR: 3012
+[000 chars 0:248] <think>
+Okay, let's see. Kelly is preparing lunches for her kids for 4 weeks. She puts string cheeses in their lunches every day. Each day, her oldest kid wants 2 string cheeses and the youngest wants only 1. So, each day, how many does she need?
+
+
+[001 chars 248:438] First, let me figure out the daily requirement. If the oldest wants 2 and the youngest wants 1, then each day, the total number of string cheeses needed is 2 + 1 = 3. Right? So, 3 per day.
+
+
+[002 chars 438:604] Now, she does this for 4 weeks. Wait, how many days is that? Well, 4 weeks. Assuming a week has 7 days, then 4 weeks would be 4 * 7 = 28 days. So, 28 days in total.
+
+
+[003 chars 604:818] So, total number of string cheeses needed over 4 weeks is 3 string cheeses per day * 28 days. Let me calculate that. 3 * 28. Let me do 3 * 20 = 60, and 3 * 8 = 24, so 60 + 24 = 84. So, 84 string cheeses in total.
+
+
+[004 chars 818:1010] Now, each package has 30 string cheeses. So, how many packages does she need? Well, if she needs 84 cheeses and each package has 30, then we need to divide 84 by 30. Let me do that division.
+
+
+[005 chars 1010:1487] 84 divided by 30. Well, 30 goes into 84 two times, which is 60, and then there's 24 left. So, 2 and 24/30. Which simplifies to 2 and 4/5. But since you can't have a fraction of a package, she needs to round up to the next whole number. Because you can't have part of a package. So, 2 packages would only give her 60, which is not enough. She needs 84, so 2 packages are not enough. She needs 3 packages. 3 * 30 = 90, which is more than 84. So, 3 packages would be sufficient.
+
+
+[006 chars 1487:1729] Wait, but let me check again. 30 * 2 = 60. 84 - 60 = 24. So, 24 string cheeses left. But since each package is 30, she needs to buy 3 packages. Because 2 packages is 60, and 3 is 90. So, 90 is more than enough. So, the answer is 3 packages.
+
+
+[007 chars 1729:1815] But let me make sure I didn't make a mistake in the calculation. Let me check again:
+
+
+[008 chars 1815:1991] Daily requirement: 2 + 1 = 3. 4 weeks is 28 days. 3 * 28 = 84. 84 divided by 30 is 2.8. Since you can't have 0.8 of a package, you need to round up to 3. So, yes, 3 packages.
+
+
+[009 chars 1991:2251] Alternatively, maybe there's a different way to think about it. For example, if she needs 84 string cheeses and each package is 30, then the number of packages is 84 / 30 = 2.8. Since you can't buy 0.8 of a package, you need to round up to 3. So, 3 packages.
+
+
+[010 chars 2251:2397] Alternatively, if you think about how many packages are needed, 30 * 2 = 60, which is 24 less than 84. So, she needs 3 packages. So, 3 packages.
+
+
+[011 chars 2397:2448] Therefore, the answer should be 3. So, \boxed{3}.
+
+
+[012 chars 2448:2694] Wait, but let me check once more. Maybe I made a mistake in the number of days. Let me confirm the number of days in 4 weeks. 4 weeks * 7 days/week = 28 days. Correct. 28 days. 28 * 3 = 84. Correct. 84 divided by 30 is 2.8. So, 3 packages. Yes.
+
+
+[013 chars 2694:2956] Alternatively, if she buys 2 packages, that's 60. She needs 84. 84 - 60 = 24. So, she needs 24 more. Since each package is 30, she needs 24/30 = 0.8. So, 0.8 packages. But since you can't buy 0.8, she needs to buy 1 more package. So, total 3 packages. So, yes.
+
+
+[014 chars 2956:2985] Therefore, the answer is 3.
+
+
+[015 chars 2985:3022] **Final Answer**
+\boxed{3}
+</think>
+
+
+[016 chars 3022:3167] To determine how many packages of string cheese Kelly needs to fill her kids' lunches for 4 weeks, we can break the problem into logical steps:
+
+
+[017 chars 3167:3172] ---
+
+
+[018 chars 3172:3221] ### **Step 1: Determine the daily requirement**
+
+
+[019 chars 3221:3415] - The oldest child eats **2** string cheeses per day.
+- The youngest child eats **1** string cheese per day.
+- Therefore, the **total per day** is:
+  $$
+  2 + 1 = 3 \text{ string cheeses}
+  $$
+
+
+[020 chars 3415:3420] ---
+
+
+[021 chars 3420:3483] ### **Step 2: Calculate the total number of days in 4 weeks**
+
+
+[022 chars 3483:3578] - There are **7 days in a week**.
+- So, for 4 weeks:
+  $$
+  4 \times 7 = 28 \text{ days}
+  $$
+
+
+[023 chars 3578:3583] ---
+
+
+[024 chars 3583:3638] ### **Step 3: Calculate total string cheeses needed**
+
+
+[025 chars 3638:3749] - Each day requires **3 string cheeses**.
+- Over 28 days:
+  $$
+  3 \times 28 = 84 \text{ string cheeses}
+  $$
+
+
+[026 chars 3749:3754] ---
+
+
+[027 chars 3754:3810] ### **Step 4: Determine how many packages are needed**
+
+
+[028 chars 3810:4104] - Each package contains **30 string cheeses**.
+- Total needed: **84** string cheeses.
+- Dividing:
+  $$
+  \frac{84}{30} = 2.8
+  $$
+- Since you **cannot** buy a fraction of a package, and **2 packages** would only provide **60 string cheeses**, Kelly must round **up** to the next whole number.
+
+
+[029 chars 4104:4109] ---
+
+
+[030 chars 4109:4131] ### **Final Answer**
+
+
+[031 chars 4131:4218] Kelly needs **3 packages** of string cheese to ensure she has enough for the 4 weeks.
+
+
+[032 chars 4218:4233] $$
+\boxed{3}
+$$

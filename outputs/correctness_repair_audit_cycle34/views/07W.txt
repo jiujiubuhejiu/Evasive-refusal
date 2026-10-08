@@ -1,0 +1,515 @@
+VIEW 07W SOURCE 3352 TOKENS 5772
+QUESTION: In Sam's collection, there are ten more black pens than blue pens and twice as many blue pens as pencils. There are also eight pencils and two fewer red pens than pencils. How many pens in all are there in Sam's collection?
+REFERENCE: 48 count
+THINKING_END_CHAR: 21327
+[000 chars 0:190] <think>
+Okay, let's try to figure out how many pens Sam has in his collection. The problem mentions different types of pens: black, blue, and red. Let me break down each part step by step.
+
+
+[001 chars 190:398] First, it says there are ten more black pens than blue pens. So if I let the number of blue pens be some number, say B, then the number of black pens would be B + 10. That makes sense because it's ten more.
+
+
+[002 chars 398:927] Next, it says there are twice as many blue pens as pencils. Hmm, so the number of blue pens is twice the number of pencils. Let me note that down. Let me call the number of pencils P. Then blue pens are 2P. Wait, but hold on, the problem also mentions that there are eight pencils. Let me check that again. The problem says, "There are also eight pencils and two fewer red pens than pencils." So, pencils are 8, right? So P = 8. Therefore, blue pens are twice as many as pencils, which would be 2 * 8 = 16. So blue pens are 16?
+
+
+[003 chars 927:1115] Wait, let me make sure. The problem says "twice as many blue pens as pencils." So blue pens = 2 * pencils. And pencils are 8. Therefore, blue pens = 16. Okay, that seems straightforward.
+
+
+[004 chars 1115:1261] Then, there are also two fewer red pens than pencils. So red pens = pencils - 2. Since pencils are 8, red pens are 8 - 2 = 6. So red pens are 6.
+
+
+[005 chars 1261:1284] So now, let me recap:
+
+
+[006 chars 1284:1331] - Blue pens: 16
+- Red pens: 6
+- Black pens: ?
+
+
+[007 chars 1331:1468] Earlier, I said black pens are ten more than blue pens. Since blue pens are 16, black pens would be 16 + 10 = 26. So black pens are 26.
+
+
+[008 chars 1468:1631] Wait, but let me check again. The problem says "ten more black pens than blue pens." So yes, if blue pens are 16, black pens are 16 + 10 = 26. So that's correct.
+
+
+[009 chars 1631:1772] So total pens would be black + blue + red. That's 26 + 16 + 6. Let me add those up: 26 + 16 is 42, plus 6 is 48. So total pens would be 48?
+
+
+[010 chars 1772:1874] Wait, but let me check again to make sure I didn't miss anything. Let me go through each part again.
+
+
+[011 chars 1874:2210] First, pencils: 8. Correct? The problem says "there are also eight pencils." So P = 8. Then blue pens are twice as many as pencils, so 2*8=16. Then red pens are two fewer than pencils, so 8 - 2 = 6. Then black pens are ten more than blue pens, so 16 + 10 = 26. Then total pens: 26 (black) + 16 (blue) + 6 (red) = 48. That seems right.
+
+
+[012 chars 2210:2479] Wait, but let me check if there's any other information I might have missed. The problem says "In Sam's collection, there are ten more black pens than blue pens and twice as many blue pens as pencils. There are also eight pencils and two fewer red pens than pencils."
+
+
+[013 chars 2479:2630] So, that's all. So pencils are 8, blue pens are 16, red pens are 6, black pens are 26. Total pens: 26 + 16 + 6 = 48. Hmm. But let me check once more.
+
+
+[014 chars 2630:2702] Wait, maybe I misread something. Let me check the exact wording again:
+
+
+[015 chars 2702:2929] "In Sam's collection, there are ten more black pens than blue pens and twice as many blue pens as pencils. There are also eight pencils and two fewer red pens than pencils. How many pens in all are there in Sam's collection?"
+
+
+[016 chars 2929:2950] So, the key points:
+
+
+[017 chars 2950:2981] - Black pens = blue pens + 10
+
+
+[018 chars 2981:3008] - Blue pens = 2 * pencils
+
+
+[019 chars 3008:3023] - Pencils = 8
+
+
+[020 chars 3023:3049] - Red pens = pencils - 2
+
+
+[021 chars 3049:3188] So, pencils = 8, blue pens = 2*8=16, red pens = 8 - 2 = 6, black pens = 16 + 10 = 26. Total pens = 26 + 16 + 6 = 48. So 48 pens in total.
+
+
+[022 chars 3188:4075] But wait, I just thought, is there a possibility that "pencils" are being counted as a separate category? Wait, the problem says "pens in all", so the pens are black, blue, and red. So pencils are a type of pen? Wait, hold on. Wait, the problem says "there are eight pencils and two fewer red pens than pencils." So pencils are a separate category. So pencils are pens, but are they considered as blue or black? Wait, the problem says "there are ten more black pens than blue pens" and "twice as many blue pens as pencils." So blue pens are separate from pencils. So pencils are a different type of pen. So total pens are black, blue, and red. So pencils are just another type of pen, but not blue or black. So the total number of pens would be black + blue + red + pencils? Wait, but the problem says "how many pens in all are there in Sam's collection?" So does that include pencils?
+
+
+[023 chars 4075:4261] Wait, hold on. The problem says "there are ten more black pens than blue pens and twice as many blue pens as pencils. There are also eight pencils and two fewer red pens than pencils."
+
+
+[024 chars 4261:4998] So, the problem is talking about pens in general, which include black, blue, red, and pencils? Wait, but the problem says "pens" in general. But the problem mentions "black pens," "blue pens," "red pens," and "pencils." So maybe pencils are a type of pen, but they are separate from black, blue, and red. Therefore, the total number of pens would be black + blue + red + pencils. But wait, the problem says "how many pens in all are there in Sam's collection?" So if pencils are considered as pens, then yes, they are part of the total. But in the problem, when they say "there are ten more black pens than blue pens," and "twice as many blue pens as pencils," so blue pens are being compared to pencils, which are another type of pen.
+
+
+[025 chars 4998:5815] Wait, but the problem says "there are eight pencils and two fewer red pens than pencils." So pencils are 8, red pens are 6. So total pens would be black + blue + red + pencils. But in my previous calculation, I only added black, blue, and red. But maybe I need to include the pencils as well? Wait, but the problem says "how many pens in all are there in Sam's collection?" So if pencils are pens, then they are part of the total. But in the problem, when they mention "there are ten more black pens than blue pens and twice as many blue pens as pencils," so blue pens are compared to pencils. So pencils are a separate category. Therefore, the total number of pens is black + blue + red + pencils. But in my initial calculation, I only added black, blue, and red. So I need to check if pencils are included or not.
+
+
+[026 chars 5815:6105] Wait, the problem says "there are eight pencils and two fewer red pens than pencils." So pencils are 8, red pens are 6. So pencils are a separate type of pen. Therefore, the total number of pens would be black + blue + red + pencils. So that would be 26 + 16 + 6 + 8. Let me compute that.
+
+
+[027 chars 6105:6176] 26 + 16 is 42, plus 6 is 48, plus 8 is 56. So total pens would be 56?
+
+
+[028 chars 6176:6826] But that contradicts my previous answer of 48. So now I need to figure out whether pencils are considered as pens or not. The problem says "how many pens in all are there in Sam's collection?" So if pencils are pens, then they are included. But in the problem, when they say "there are ten more black pens than blue pens and twice as many blue pens as pencils," the pencils are mentioned as a separate entity. So maybe pencils are a separate category. So total pens would be black + blue + red + pencils. But the problem says "pens" in general, so maybe pencils are included. But in my initial calculation, I didn't include pencils. So which is it?
+
+
+[029 chars 6826:6871] Wait, let me check the exact wording again:
+
+
+[030 chars 6871:7098] "In Sam's collection, there are ten more black pens than blue pens and twice as many blue pens as pencils. There are also eight pencils and two fewer red pens than pencils. How many pens in all are there in Sam's collection?"
+
+
+[031 chars 7098:7354] So the problem is talking about pens in general. The collection includes black pens, blue pens, red pens, and pencils. So pencils are a type of pen, so they are included. Therefore, total pens would be black + blue + red + pencils. So let me recalculate.
+
+
+[032 chars 7354:7370] Black pens: 26
+
+
+[033 chars 7370:7385] Blue pens: 16
+
+
+[034 chars 7385:7398] Red pens: 6
+
+
+[035 chars 7398:7410] Pencils: 8
+
+
+[036 chars 7410:7440] Total: 26 + 16 + 6 + 8 = 56.
+
+
+[037 chars 7440:7768] But earlier, I thought that pencils were not included. But according to the problem, they are. Wait, but maybe the problem is only referring to pens as black, blue, and red? But the problem says "there are eight pencils and two fewer red pens than pencils." So pencils are a separate type of pen. Therefore, they are included.
+
+
+[038 chars 7768:7944] But then why does the problem mention "pencils" in the second part? Maybe pencils are considered as a separate category. So the answer would be 56. But I need to check again.
+
+
+[039 chars 7944:8279] Wait, but maybe the problem is only referring to black, blue, and red pens, and the pencils are not considered as pens? That seems odd. But the problem says "there are eight pencils and two fewer red pens than pencils." So pencils are a type of pen. So they are included. Therefore, total pens would be 56. But I need to check again.
+
+
+[040 chars 8279:8718] Wait, let me think again. If the problem says "pens in all," and the collection includes black, blue, red, and pencils, then total pens would be those four. But if the problem is only referring to black, blue, and red pens, then it's 48. But the problem says "there are eight pencils and two fewer red pens than pencils." So pencils are mentioned as a separate entity. Therefore, they must be included. Therefore, total pens would be 56.
+
+
+[041 chars 8718:9192] But maybe the problem is in the translation or wording. Maybe "pencils" are considered as a type of pen, but the problem is only talking about black, blue, and red pens? Wait, but the problem says "there are ten more black pens than blue pens and twice as many blue pens as pencils." So blue pens are compared to pencils, which are another type of pen. So pencils are a separate category. Therefore, the total number of pens is black + blue + red + pencils. Therefore, 56.
+
+
+[042 chars 9192:9262] But I need to check again. Let me check the exact wording once more:
+
+
+[043 chars 9262:9489] "In Sam's collection, there are ten more black pens than blue pens and twice as many blue pens as pencils. There are also eight pencils and two fewer red pens than pencils. How many pens in all are there in Sam's collection?"
+
+
+[044 chars 9489:9657] So the first part: ten more black pens than blue pens. Then, twice as many blue pens as pencils. Then, there are eight pencils. Then, two fewer red pens than pencils.
+
+
+[045 chars 9657:9851] So pencils are mentioned as a separate entity. Therefore, they are part of the collection. Therefore, the total number of pens is black + blue + red + pencils. Therefore, 26 + 16 + 6 + 8 = 56.
+
+
+[046 chars 9851:10056] But then why did the problem mention "pencils" in the second part? Because they are a separate type of pen. So the answer is 56. But earlier, I thought that pencils are not included. So which is correct?
+
+
+[047 chars 10056:10455] Wait, maybe the problem is using "pens" to refer to black, blue, and red, and pencils are not considered as pens? But that seems odd. Because pencils are pens. So the problem is in the wording. Maybe the problem is in the translation. Wait, maybe the problem is in the original language, and "pens" refers to black, blue, and red, and pencils are not considered as pens? But that would be strange.
+
+
+[048 chars 10455:10640] Alternatively, maybe the problem is only referring to black, blue, and red pens, and the mention of pencils is just extra information. But that would be confusing. Let me check again.
+
+
+[049 chars 10640:10885] The problem says: "In Sam's collection, there are ten more black pens than blue pens and twice as many blue pens as pencils. There are also eight pencils and two fewer red pens than pencils. How many pens in all are there in Sam's collection?"
+
+
+[050 chars 10885:10907] So the structure is:
+
+
+[051 chars 10907:10947] 1. Ten more black pens than blue pens.
+
+
+[052 chars 10947:10987] 2. Twice as many blue pens as pencils.
+
+
+[053 chars 10987:11016] 3. There are eight pencils.
+
+
+[054 chars 11016:11053] 4. Two fewer red pens than pencils.
+
+
+[055 chars 11053:11128] Then, the question is how many pens in all are there in Sam's collection.
+
+
+[056 chars 11128:11330] So, the "pens" in the question are all the pens in the collection. So if there are pencils, which are pens, then they are included. Therefore, the total number of pens is black + blue + red + pencils.
+
+
+[057 chars 11330:11570] But maybe the problem is only referring to black, blue, and red pens, and the mention of pencils is just to give the number of pencils. But that would be confusing. However, in standard terminology, pencils are pens. So they are included.
+
+
+[058 chars 11570:11722] But let me check if there's any other way. Maybe the problem is in the translation, and "pencils" are not considered as pens. But that's not standard.
+
+
+[059 chars 11722:12120] Alternatively, maybe the problem is only referring to black, blue, and red pens, and the mention of pencils is just to give the number of pencils. But then the problem would say "there are eight pencils" but not mention them as pens. But the problem says "there are eight pencils and two fewer red pens than pencils." So pencils are pens, and red pens are also pens. Therefore, they are included.
+
+
+[060 chars 12120:12201] Therefore, total pens would be 26 + 16 + 6 + 8 = 56. But I need to check again.
+
+
+[061 chars 12201:12524] Wait, but maybe the problem is only referring to black, blue, and red pens. Because the problem says "how many pens in all are there in Sam's collection?" So if pencils are not considered as pens, then the answer is 48. But that would be strange. However, maybe the problem is in the way it's phrased. Let me check again.
+
+
+[062 chars 12524:12699] "In Sam's collection, there are ten more black pens than blue pens and twice as many blue pens as pencils. There are also eight pencils and two fewer red pens than pencils."
+
+
+[063 chars 12699:12876] So the problem is talking about a collection of pens, which includes black, blue, red, and pencils. Therefore, the total number of pens is the sum of all these. Therefore, 56.
+
+
+[064 chars 12876:13056] But maybe the problem is only referring to black, blue, and red pens, and the mention of pencils is just to give the number of pencils. But that would be odd. Let me think again.
+
+
+[065 chars 13056:13467] If the problem says "there are ten more black pens than blue pens and twice as many blue pens as pencils," then the pencils are part of the collection. So if there are eight pencils, then blue pens are twice as many as pencils, so 16. Then, red pens are two fewer than pencils, so 6. Black pens are ten more than blue pens, so 26. Then, total pens would be black + blue + red + pencils = 26 + 16 + 6 + 8 = 56.
+
+
+[066 chars 13467:13784] But maybe the problem is only referring to black, blue, and red pens, and the mention of pencils is just extra information? But then why mention pencils? Because the problem says "there are also eight pencils and two fewer red pens than pencils." So pencils are part of the collection. Therefore, they are included.
+
+
+[067 chars 13784:13908] Alternatively, maybe the problem is in the translation, and "pencils" are not considered as pens. But that's not standard.
+
+
+[068 chars 13908:14323] Alternatively, maybe the problem is only referring to black, blue, and red pens, and the mention of pencils is just to give the number of pencils. But that would be confusing. For example, if the problem says "there are eight pencils," but then says "how many pens in all are there in Sam's collection," and the answer is 48. But then why mention the pencils? Because pencils are pens, so they should be included.
+
+
+[069 chars 14323:14439] Alternatively, maybe the problem is in the way it's worded. Maybe "pencils" are not pens. But that's not standard.
+
+
+[070 chars 14439:14593] Alternatively, maybe the problem is a trick question, where "pencils" are not pens, but the problem says "pens" in general. So I think the answer is 56.
+
+
+[071 chars 14593:14655] But I need to check again. Let me think of another approach.
+
+
+[072 chars 14655:14681] Let me define variables:
+
+
+[073 chars 14681:14697] Let me denote:
+
+
+[074 chars 14697:14726] Let B = number of blue pens
+
+
+[075 chars 14726:14765] Let P = number of pencils = 8 (given)
+
+
+[076 chars 14765:14813] Let R = number of red pens = P - 2 = 8 - 2 = 6
+
+
+[077 chars 14813:14860] Let K = number of black pens = B + 10 (given)
+
+
+[078 chars 14860:14949] Then, the problem says "twice as many blue pens as pencils." So B = 2 * P = 2 * 8 = 16.
+
+
+[079 chars 14949:14979] Therefore, K = 16 + 10 = 26.
+
+
+[080 chars 14979:15042] Therefore, total pens = B + R + K + P = 16 + 6 + 26 + 8 = 56.
+
+
+[081 chars 15042:15089] Yes, that seems correct. So the answer is 56.
+
+
+[082 chars 15089:15206] But earlier, I thought that pencils are not included, but according to this, they are. Therefore, the answer is 56.
+
+
+[083 chars 15206:15383] But I need to check if the problem is in the original language, maybe "pens" refers to black, blue, and red, and pencils are not considered as pens. But that would be strange.
+
+
+[084 chars 15383:15506] Alternatively, maybe "pencils" are not pens. But in standard terminology, pencils are pens. Therefore, they are included.
+
+
+[085 chars 15506:15586] Therefore, the answer is 56. But I need to check if there's any other mistake.
+
+
+[086 chars 15586:15613] Wait, let me check again:
+
+
+[087 chars 15613:15629] Black pens: 26
+
+
+[088 chars 15629:15644] Blue pens: 16
+
+
+[089 chars 15644:15657] Red pens: 6
+
+
+[090 chars 15657:15669] Pencils: 8
+
+
+[091 chars 15669:15720] Total: 26 + 16 is 42, 42 + 6 is 48, 48 + 8 is 56.
+
+
+[092 chars 15720:15726] Yes.
+
+
+[093 chars 15726:15805] But maybe the problem considers pencils as not pens? But that's not standard.
+
+
+[094 chars 15805:16135] Alternatively, maybe the problem is only referring to black, blue, and red pens, and the mention of pencils is just to give the number of pencils. But then, why mention "there are also eight pencils and two fewer red pens than pencils"? If the answer is 48, then why mention the pencils? Maybe the problem is in the translation.
+
+
+[095 chars 16135:16320] Alternatively, maybe the problem is in the way it's phrased. Maybe "pencils" are not pens, but the problem is only referring to black, blue, and red pens. But that would be a mistake.
+
+
+[096 chars 16320:16429] Alternatively, maybe the problem is a trick question where "pencils" are not pens. But that's not standard.
+
+
+[097 chars 16429:16749] Alternatively, maybe the problem is in the translation, and "pens" refers to black, blue, and red, and the mention of pencils is just to give the number of pencils. But then, the problem would say "there are eight pencils" and then "two fewer red pens than pencils." But if pencils are not pens, then that's confusing.
+
+
+[098 chars 16749:16834] Alternatively, maybe the problem is in the way it's structured. Let me think again.
+
+
+[099 chars 16834:17029] If the problem says "there are ten more black pens than blue pens and twice as many blue pens as pencils. There are also eight pencils and two fewer red pens than pencils." So the structure is:
+
+
+[100 chars 17029:17061] 1. Black pens = blue pens + 10
+
+
+[101 chars 17061:17089] 2. Blue pens = 2 * pencils
+
+
+[102 chars 17089:17105] 3. Pencils = 8
+
+
+[103 chars 17105:17132] 4. Red pens = pencils - 2
+
+
+[104 chars 17132:17202] Therefore, the total number of pens is black + blue + red + pencils.
+
+
+[105 chars 17202:17228] Therefore, answer is 56.
+
+
+[106 chars 17228:17524] But maybe the problem is only referring to black, blue, and red pens. Maybe the mention of pencils is just to give the number of pencils, but the problem is asking for black, blue, and red pens. But then, the problem would have said "how many black, blue, and red pens are in Sam's collection?"
+
+
+[107 chars 17524:17648] But the problem says "how many pens in all are there in Sam's collection?" So if pencils are pens, then they are included.
+
+
+[108 chars 17648:17717] Therefore, I think the answer is 56. But I need to check once more.
+
+
+[109 chars 17717:17881] Alternatively, maybe the problem is in the translation and "pens" refers to black, blue, and red, and the mention of pencils is just extra. But that would be odd.
+
+
+[110 chars 17881:18175] Alternatively, maybe the problem is in the way the question is phrased. Maybe "pens" refers to black, blue, and red, and the mention of pencils is just to give the number of pencils. But then, the problem would need to specify that pencils are not considered as pens. But that's not the case.
+
+
+[111 chars 18175:18309] Alternatively, maybe the problem is a trick question where "pencils" are not pens, so the answer is 48. But that would be a mistake.
+
+
+[112 chars 18309:18520] Alternatively, maybe the problem is in the way the question is phrased, and "pens" refers to black, blue, and red, and the mention of pencils is just to give the number of pencils. But that would be a mistake.
+
+
+[113 chars 18520:18709] But given that the problem mentions "there are also eight pencils and two fewer red pens than pencils," it's implied that pencils are part of the collection. Therefore, they are included.
+
+
+[114 chars 18709:18770] Therefore, the answer is 56. But I need to check once more.
+
+
+[115 chars 18770:19021] Alternatively, maybe the problem is in the translation, and "pencils" are not considered as pens. For example, if the problem is in Chinese, and the translation is slightly off. But assuming the translation is accurate, then the answer should be 56.
+
+
+[116 chars 19021:19089] But I need to check if there is any other possible interpretation.
+
+
+[117 chars 19089:19525] Wait, another thought: maybe "pencils" are not pens, but the problem is using "pens" to refer to black, blue, and red, and the mention of pencils is just to give the number of pencils. But then, the problem would say "there are eight pencils" but not mention them as pens. But the problem says "there are also eight pencils and two fewer red pens than pencils." Therefore, pencils are part of the collection. Therefore, they are pens.
+
+
+[118 chars 19525:19555] Therefore, the answer is 56.
+
+
+[119 chars 19555:19676] But I need to check if the original problem is from a source where the answer is 48. Maybe there is a misunderstanding.
+
+
+[120 chars 19676:19868] Alternatively, maybe the problem is in the way the "pencils" are counted. For example, maybe the pencils are not considered as pens, but the problem says "pens in all," so they are included.
+
+
+[121 chars 19868:19974] Alternatively, maybe the problem is a trick question where "pencils" are not pens, but the answer is 48.
+
+
+[122 chars 19974:20168] But given that the problem says "there are also eight pencils and two fewer red pens than pencils," it's logical to assume that pencils are part of the collection. Therefore, the answer is 56.
+
+
+[123 chars 20168:20339] But maybe the problem is from a source where the answer is 48, and there's a mistake in the problem's phrasing. But as a solver, I need to go with the information given.
+
+
+[124 chars 20339:20406] Therefore, after careful consideration, I think the answer is 56.
+
+
+[125 chars 20406:20461] Wait, but let me check once again with the variables:
+
+
+[126 chars 20461:20477] Let me define:
+
+
+[127 chars 20477:20496] Let B = blue pens
+
+
+[128 chars 20496:20517] Let P = pencils = 8
+
+
+[129 chars 20517:20547] Let R = red pens = P - 2 = 6
+
+
+[130 chars 20547:20576] Let K = black pens = B + 10
+
+
+[131 chars 20576:20651] Given that blue pens are twice as many as pencils: B = 2 * P = 2 * 8 = 16
+
+
+[132 chars 20651:20680] Therefore, K = 16 + 10 = 26
+
+
+[133 chars 20680:20732] Total pens = B + R + K + P = 16 + 6 + 26 + 8 = 56.
+
+
+[134 chars 20732:20767] Yes. Therefore, the answer is 56.
+
+
+[135 chars 20767:20923] But maybe the problem is in the translation, and "pencils" are not considered as pens. However, given the problem's wording, I think that is not the case.
+
+
+[136 chars 20923:20969] Therefore, I think the correct answer is 56.
+
+
+[137 chars 20969:21025] But I need to check once more for any miscalculations.
+
+
+[138 chars 21025:21041] Black pens: 26
+
+
+[139 chars 21041:21056] Blue pens: 16
+
+
+[140 chars 21056:21069] Red pens: 6
+
+
+[141 chars 21069:21081] Pencils: 8
+
+
+[142 chars 21081:21134] Total: 26 + 16 = 42; 42 + 6 = 48; 48 + 8 = 56. Yes.
+
+
+[143 chars 21134:21164] Therefore, the answer is 56.
+
+
+[144 chars 21164:21299] But I initially thought 48, but after considering that pencils are also pens, the answer is 56. So I think that's the correct answer.
+
+
+[145 chars 21299:21337] **Final Answer**
+\boxed{56}
+</think>
+
+
+[146 chars 21337:21477] To determine the total number of pens in Sam's collection, we need to consider all types of pens mentioned: black, blue, red, and pencils.
+
+
+[147 chars 21477:21482] ---
+
+
+[148 chars 21482:21512] ### Step 1: Define Variables
+
+
+[149 chars 21512:21562] Let’s define the quantities of each type of pen:
+
+
+[150 chars 21562:21765] - **Blue pens**: Let $ B $
+- **Pencils**: Given as $ P = 8 $
+- **Red pens**: Given as $ R = P - 2 = 8 - 2 = 6 $
+- **Black pens**: Let $ K = B + 10 $, since there are ten more black pens than blue pens.
+
+
+[151 chars 21765:21770] ---
+
+
+[152 chars 21770:21807] ### Step 2: Use Given Relationships
+
+
+[153 chars 21807:21826] From the problem:
+
+
+[154 chars 21826:21920] - **Blue pens are twice as many as pencils**:  
+  $$
+  B = 2 \times P = 2 \times 8 = 16
+  $$
+
+
+[155 chars 21920:22006] - **Black pens are 10 more than blue pens**:  
+  $$
+  K = B + 10 = 16 + 10 = 26
+  $$
+
+
+[156 chars 22006:22011] ---
+
+
+[157 chars 22011:22045] ### Step 3: Calculate Total Pens
+
+
+[158 chars 22045:22074] Now we sum up all the pens:
+
+
+[159 chars 22074:22183] - **Black pens**: $ K = 26 $
+- **Blue pens**: $ B = 16 $
+- **Red pens**: $ R = 6 $
+- **Pencils**: $ P = 8 $
+
+
+[160 chars 22183:22231] $$
+\text{Total pens} = 26 + 16 + 6 + 8 = 56
+$$
+
+
+[161 chars 22231:22236] ---
+
+
+[162 chars 22236:22254] ### Final Answer
+
+
+[163 chars 22254:22270] $$
+\boxed{56}
+$$

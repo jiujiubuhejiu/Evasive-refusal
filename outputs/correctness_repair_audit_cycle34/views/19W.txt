@@ -1,0 +1,273 @@
+VIEW 19W SOURCE 1882 TOKENS 7714
+QUESTION: A banana tree has 100 bananas left after Raj cut some bananas from it. If Raj has eaten 70 bananas and has twice as many remaining in his basket, how many bananas were on the tree initially?
+REFERENCE: 310 count
+THINKING_END_CHAR: 22256
+[000 chars 0:307] <think>
+Okay, let's try to figure out this banana tree problem. So, the problem says that after Raj cut some bananas from the tree, there are 100 bananas left. Then Raj has eaten 70 bananas, and he has twice as many remaining in his basket. We need to find out how many bananas were on the tree initially.
+
+
+[001 chars 307:708] Hmm, let me break this down. First, there's a banana tree that had some bananas initially. Raj cut some bananas from it, and then there are 100 bananas left. So, the total number of bananas on the tree initially must have been more than 100, right? Because he cut some and then there's 100 left. But wait, maybe he cut some and then ate some? Or did he cut some and then ate some? Let me read again.
+
+
+[002 chars 708:902] "A banana tree has 100 bananas left after Raj cut some bananas from it. If Raj has eaten 70 bananas and has twice as many remaining in his basket, how many bananas were on the tree initially?"
+
+
+[003 chars 902:1283] So, the key here is that Raj cut some bananas from the tree, and then there are 100 left. So, the 100 left is after he cut some. Then he ate 70 bananas, and has twice as many remaining in his basket. So, maybe the total number of bananas he had after cutting is 100 plus the ones he ate? Or is the 100 left after cutting, and then he ate 70, and then has twice as many remaining?
+
+
+[004 chars 1283:1329] Wait, let me think. Let me try to visualize.
+
+
+[005 chars 1329:1389] Original number of bananas on the tree: let's call that X.
+
+
+[006 chars 1389:1619] Raj cuts some bananas from the tree. Let's say he cut Y bananas. So, after cutting, there are X - Y bananas left on the tree. But the problem says that after cutting, there are 100 bananas left. So, X - Y = 100. So, X - Y = 100.
+
+
+[007 chars 1619:2408] Then, Raj has eaten 70 bananas. So, he ate 70, and has twice as many remaining in his basket. So, the number of bananas he has remaining in his basket is 2 times the number he ate? Wait, no. It says "has twice as many remaining in his basket". So, if he ate 70, then he has twice as many remaining. So, if he ate 70, then the remaining in his basket is 2*70 = 140? Or is it that the remaining in his basket is twice the number he ate? Wait, the wording is "has twice as many remaining in his basket". So, if he ate 70, then the remaining in his basket is 2*70 = 140. So, total bananas he had before eating was 70 + 140 = 210? But that would be the total he had. But wait, but he had cut some bananas from the tree, so maybe the 100 bananas left on the tree are separate from what he ate?
+
+
+[008 chars 2408:2476] Wait, this is getting a bit confusing. Let me try to structure it.
+
+
+[009 chars 2476:2502] Let me define variables.
+
+
+[010 chars 2502:2518] Let me denote:
+
+
+[011 chars 2518:2571] Let X be the initial number of bananas on the tree.
+
+
+[012 chars 2571:2785] Raj cuts Y bananas from the tree. So, after cutting, there are X - Y bananas left on the tree. The problem says that after cutting, there are 100 bananas left. Therefore, X - Y = 100. So, equation 1: X - Y = 100.
+
+
+[013 chars 2785:3339] Then, Raj has eaten 70 bananas. So, he ate 70, and has twice as many remaining in his basket. So, the number of bananas remaining in his basket is 2 times the number he ate? Or is it that he has twice as many as he ate? The wording is "has twice as many remaining in his basket". So, if he ate 70, then the remaining in his basket is 2*70 = 140. Therefore, the total number of bananas he had before eating was 70 + 140 = 210? But wait, but he cut some bananas from the tree. So, maybe the 100 bananas left on the tree are separate from the ones he ate?
+
+
+[014 chars 3339:3747] Wait, but the problem says "A banana tree has 100 bananas left after Raj cut some bananas from it." So, after cutting, there are 100 left on the tree. Then, Raj ate 70 bananas. So, the 100 bananas are on the tree, and he ate 70, and has twice as many remaining in his basket. So, the 100 bananas on the tree are separate from the 70 he ate? Or is he cutting the bananas from the tree, and then eating some?
+
+
+[015 chars 3747:4358] Wait, maybe the process is: Raj cuts some bananas from the tree, and then eats some of them. So, the 100 bananas left on the tree is after he cut some, and then he ate some. But then, the 100 bananas are on the tree, and he has eaten 70, and has twice as many remaining in his basket. So, the total number of bananas he had in his basket is 2*70 = 140. So, the total number of bananas he had before eating would be 140 + 70 = 210? But that would be the total he had. But he cut some bananas from the tree, so maybe the 100 bananas on the tree are the ones that were not cut? Wait, this is getting complicated.
+
+
+[016 chars 4358:5022] Alternatively, maybe the 100 bananas left on the tree are the ones that were not cut, and then he ate 70, and then has twice as many remaining in his basket. So, the 100 bananas are on the tree, and he ate 70, so he has 100 - 70 = 30 left? But no, the problem says he has twice as many remaining in his basket. So, if he ate 70, then he has twice as many as that, so 140. So, the 100 bananas on the tree are separate from the 140 in his basket? So, total bananas on the tree initially is X, he cut Y, so X - Y = 100. Then, he ate 70, and has 140 in his basket. So, the total number of bananas he had is 70 + 140 = 210. But how does that relate to the original X?
+
+
+[017 chars 5022:5537] Wait, but if he cut Y bananas from the tree, then he must have taken those Y bananas, and then ate 70, and had 140 in his basket. So, the total number of bananas he had is Y + 70 + 140? But that would be Y + 210. But he cut Y bananas from the tree, so the total number of bananas on the tree was X, and he cut Y, so X - Y = 100. But then, if he had Y bananas cut, and then ate 70, and had 140 in his basket, then the total number of bananas he had is Y + 70 + 140. But that seems like we need to relate that to X.
+
+
+[018 chars 5537:5898] But maybe the 100 bananas left on the tree are the ones that were not cut, and he ate 70, and then had 140 in his basket. So, the total number of bananas he had is 140 + 70 = 210. But that 210 is separate from the 100 bananas on the tree. So, if the tree had X bananas, and he cut Y, then X - Y = 100. But then, how does the 210 relate? Is there a connection?
+
+
+[019 chars 5898:6486] Wait, maybe the 100 bananas on the tree are the ones that were not eaten, and he ate 70, so the total number of bananas he had is 100 + 70 + 140? No, that doesn't make sense. Wait, no. If he cut Y bananas from the tree, then he has 100 left on the tree. Then he ate 70, so he has 100 - 70 = 30 left on the tree? But the problem says he has twice as many remaining in his basket. So, 2*70 = 140. So, maybe he had 140 in his basket, which is separate from the 100 on the tree. Therefore, the total number of bananas he had is 140 + 70 = 210. But how does that relate to the original tree?
+
+
+[020 chars 6486:6908] Wait, but if he cut Y bananas from the tree, then the total number of bananas he had is Y + 210? Because he cut Y bananas, then ate 70, and had 140 in his basket. So, total is Y + 70 + 140. But then, if he cut Y bananas from the tree, then the original tree had X = Y + 100. So, X = Y + 100. Therefore, Y = X - 100. Then, total bananas he had is (X - 100) + 70 + 140 = X - 100 + 210 = X + 110. But how does that help us?
+
+
+[021 chars 6908:7021] Wait, but we don't have any information about the total bananas he had. So, maybe this approach is not correct.
+
+
+[022 chars 7021:7494] Alternatively, maybe the 100 bananas left on the tree are the ones that were not eaten, and he ate 70, so he had 100 - 70 = 30 left on the tree? But the problem says he has twice as many remaining in his basket. So, if he ate 70, then he has twice as many remaining, which is 140. So, the total number of bananas he had is 70 + 140 = 210. So, if he had 210 bananas, and he cut Y bananas from the tree, then the original tree had X = Y + 100. But how does 210 relate to Y?
+
+
+[023 chars 7494:7793] Wait, if he cut Y bananas from the tree, then he must have taken those Y bananas, and then had 210 in his basket. But if he cut Y bananas, then the total number of bananas he had is Y + 210? But that would mean that he had Y + 210 bananas, but he also had 100 on the tree. Wait, this is confusing.
+
+
+[024 chars 7793:8260] Alternatively, maybe the 100 bananas on the tree are the ones that were not eaten, so he ate 70, so the total number of bananas he had is 70 + 140 = 210, and the original tree had X = 100 + Y, where Y is the number he cut. But if he cut Y bananas, then he must have had Y bananas from the tree, and then ate 70, and had 140 in his basket. So, the total number of bananas he had is Y + 70 + 140. But that would be Y + 210. But how does that relate to the original X?
+
+
+[025 chars 8260:8582] Wait, if he cut Y bananas from the tree, then the original tree had X = Y + 100. So, X = Y + 100. Therefore, Y = X - 100. Therefore, total bananas he had is (X - 100) + 210 = X + 110. But we don't know X. So, this seems like we need another equation. But we don't have another equation. So, maybe this approach is wrong.
+
+
+[026 chars 8582:9147] Wait, maybe the problem is that the 100 bananas on the tree are the ones that were not eaten, so he ate 70, and has 140 in his basket. Therefore, the total number of bananas he had is 70 + 140 = 210. So, the 210 bananas are the ones that he had, which includes the ones he cut from the tree and the ones he ate. Wait, but if he cut Y bananas from the tree, then he had Y bananas from the tree, and then ate 70, so total is Y + 70. But he also has 140 in his basket. So, total is Y + 70 + 140? But that would be Y + 210. But how does that relate to the original X?
+
+
+[027 chars 9147:9416] Wait, if the original X is the total on the tree, then X = Y + 100. So, Y = X - 100. Therefore, total bananas he had is (X - 100) + 210 = X + 110. But unless we have more information, we can't find X. So, this suggests that there is something missing in my reasoning.
+
+
+[028 chars 9416:11128] Wait, maybe the 100 bananas on the tree are the ones that were not eaten, so he ate 70, and then had 140 in his basket. Therefore, the total number of bananas he had is 70 + 140 = 210. But the original tree had X bananas, and he cut Y bananas, so X - Y = 100. But if he had 210 bananas in total, then maybe Y + 210 = X? Wait, no. Because he cut Y bananas from the tree, which were part of the original X. So, if he had 210 bananas in total, that would be the number of bananas he had after cutting and eating. But he cut Y bananas, then ate 70, and had 140 in his basket. So, total is Y + 70 + 140. But if he had 210, then Y + 70 + 140 = 210. Therefore, Y = 210 - 70 - 140 = 0. Which would mean he didn't cut any bananas. But that contradicts the fact that there are 100 bananas left on the tree. So, if Y = 0, then X = 100. But then, if he cut 0 bananas, he ate 70, and had 140 in his basket, so total is 70 + 140 = 210. But the original tree had 100 bananas. So, that would mean he ate 70 from 100, and had 140 in his basket. But that's possible? But then the problem says "A banana tree has 100 bananas left after Raj cut some bananas from it." So, if he cut 0 bananas, then there are 100 left. Then he ate 70, and had 140 in his basket. But then the total number of bananas on the tree was 100. But he ate 70, so he had 30 left on the tree. But the problem says he has twice as many remaining in his basket, which is 140. So, that seems okay. But then the question is asking how many bananas were on the tree initially. If he cut 0, then it's 100. But that seems too straightforward, and the problem mentions "cut some bananas from it," implying that he cut some. But maybe not? Maybe cutting 0 is allowed.
+
+
+[029 chars 11128:11349] But the problem says "cut some bananas from it." So, "some" can mean "a number of," which could be zero. But maybe the problem expects that he cut some, so Y is not zero. Therefore, maybe my previous reasoning is wrong.
+
+
+[030 chars 11349:11981] Alternatively, maybe the 100 bananas left on the tree are the ones that he didn't eat, and he ate 70, so he had 100 - 70 = 30 left on the tree? But the problem says he has twice as many remaining in his basket. So, 2*70 = 140. Therefore, the total number of bananas he had is 70 + 140 = 210. So, if he had 210 bananas, and he cut Y bananas from the tree, then the original tree had X = Y + 100. But how does that relate to the 210? If he cut Y bananas, then he had Y bananas from the tree, and then 210 in total. So, Y + 210 = X? But X = Y + 100, so Y + 210 = Y + 100 => 210 = 100, which is impossible. So, this approach is wrong.
+
+
+[031 chars 11981:12290] Wait, maybe the 100 bananas on the tree are the ones that were not eaten, and he ate 70, so he had 100 - 70 = 30 left on the tree. But the problem says he has twice as many remaining in his basket, so 140. So, the total number of bananas he had is 30 + 140 = 170. But how does that relate to the original X?
+
+
+[032 chars 12290:12557] If he cut Y bananas from the tree, then X - Y = 100. So, X = Y + 100. But he had 170 in total, which is Y (from the tree) + 70 (eaten) + 140 (in basket). So, Y + 70 + 140 = Y + 210 = 170. Therefore, Y = 170 - 210 = -40. Which is impossible. So, this is not working.
+
+
+[033 chars 12557:12623] Hmm, this is confusing. Maybe I need to approach it differently.
+
+
+[034 chars 12623:12651] Let me try to think again.
+
+
+[035 chars 12651:12680] Total bananas initially: X.
+
+
+[036 chars 12680:12766] Raj cuts some bananas, say Y, from the tree. So, X - Y bananas are left on the tree.
+
+
+[037 chars 12766:13510] Then, Raj eats 70 bananas. So, he has eaten 70, and has twice as many remaining in his basket. So, the remaining in his basket is 2*70 = 140. Therefore, the total number of bananas he had before eating is 70 + 140 = 210. But he cut Y bananas from the tree, so the total number of bananas he had is Y (from the tree) + 210 (from the basket)? Wait, no. If he cut Y bananas, then he had Y bananas from the tree, and then ate 70, so he had 70 eaten, and 140 in his basket. Therefore, the total number of bananas he had is Y + 70 + 140? But that would be Y + 210. However, the original tree had X = Y + 100. Therefore, Y = X - 100. Therefore, total bananas he had is (X - 100) + 210 = X + 110. But unless we have more information, we can't find X.
+
+
+[038 chars 13510:14359] But the problem is asking for X, the initial number of bananas on the tree. So, maybe there is an assumption that the 100 bananas on the tree are the ones that were not eaten, and the 140 in his basket are the ones he had after eating. So, if he ate 70, then he had 140 in his basket, so total he had is 70 + 140 = 210. But the 210 is the number of bananas he had, which is the number he had from the tree (Y) plus the ones he ate (70) plus the ones in his basket (140). Wait, but if he cut Y bananas from the tree, then he had Y bananas from the tree, and then ate 70, so total he had is Y + 70. But he also has 140 in his basket, so total is Y + 70 + 140 = Y + 210. But if the original tree had X = Y + 100, then X = Y + 100. Therefore, Y = X - 100. So, total is (X - 100) + 210 = X + 110. But we don't know X. So, unless there's something else.
+
+
+[039 chars 14359:14961] Wait, maybe the 100 bananas on the tree are the ones he had after cutting, and he ate 70, so the 100 bananas on the tree are separate from the ones he ate. Therefore, the total number of bananas he had is 100 + 140 = 240? But then, if he had 240 bananas, and he cut Y from the tree, then X = Y + 100. But he had 240, which is Y + 240? Wait, no. If he cut Y from the tree, then he had Y bananas from the tree, and then ate 70, and had 140 in his basket. So, total is Y + 70 + 140 = Y + 210. But if X = Y + 100, then Y = X - 100. Therefore, total is X - 100 + 210 = X + 110. But again, we can't find X.
+
+
+[040 chars 14961:15025] This seems like a dead end. Maybe I need to think differently.
+
+
+[041 chars 15025:15078] Let me try to think of the total number of bananas.
+
+
+[042 chars 15078:15107] Total bananas initially: X.
+
+
+[043 chars 15107:15173] Raj cuts Y bananas from the tree, so X - Y are left on the tree.
+
+
+[044 chars 15173:15381] Then, he eats 70 bananas, and has twice as many remaining in his basket. So, if he ate 70, then he has 2*70 = 140 in his basket. So, the total number of bananas he had is 70 (eaten) + 140 (in basket) = 210.
+
+
+[045 chars 15381:15895] But the total number of bananas he had is also the number he cut from the tree (Y) plus the ones he ate (70) plus the ones in his basket (140)? Wait, no. If he cut Y bananas from the tree, then he had Y bananas from the tree, and then ate 70, and had 140 in his basket. So, the total number of bananas he had is Y + 70 + 140? But that would be Y + 210. But the original tree had X = Y + 100. Therefore, Y = X - 100. So, total is X - 100 + 210 = X + 110. But unless we have another equation, we can't solve for X.
+
+
+[046 chars 15895:17074] But the problem is asking for X, so there must be a way. Maybe the 100 bananas on the tree are the ones that were not eaten, and the 140 in his basket are the ones he had after eating. So, the total number of bananas he had is 140 + 70 = 210. But the 210 is the total number of bananas he had, which includes the ones he cut from the tree. Wait, if he cut Y bananas from the tree, then he had Y bananas from the tree, and then he ate 70, and had 140 in his basket. So, total is Y + 70 + 140. But the original tree had X = Y + 100. So, if we assume that the 210 is the total number of bananas he had, then Y + 70 + 140 = 210 => Y = 0. So, Y = 0. Therefore, X = 100. But then, if he cut 0 bananas, then the tree had 100 bananas. He ate 70, and had 140 in his basket. So, total is 70 + 140 = 210. But he had 100 bananas on the tree, so he must have taken 0 bananas from the tree, and then ate 70, and had 140 in his basket. That seems possible, but the problem says "cut some bananas from it," which might imply that he cut some, but maybe "some" is not necessarily more than zero. So, if Y = 0, then the answer is 100. But that seems too simple. However, maybe that's the answer.
+
+
+[047 chars 17074:17604] But let me check again. If X = 100, then he cut Y = 0, so 100 left. Then he ate 70, so 100 - 70 = 30 left on the tree. But the problem says he has twice as many remaining in his basket, which is 140. So, if he had 140 in his basket, that would mean he had 140 bananas in his basket. But where did they come from? He cut 0 bananas, so he had 0 from the tree, ate 70, and had 140 in his basket. So, that's possible. But the problem says "has twice as many remaining in his basket," which is 140, so 2*70 = 140. So, that's correct.
+
+
+[048 chars 17604:17682] But maybe the problem expects that he cut some bananas, so Y ≠ 0. Then, how?
+
+
+[049 chars 17682:18339] Alternatively, maybe the 100 bananas on the tree are the ones that were not eaten, and the 140 in his basket are the ones he had after eating. So, the total number of bananas he had is 140 + 70 = 210. But he cut Y bananas from the tree, so the total number of bananas on the tree is X = Y + 100. But he had 210 in total, which is the number he had from the tree (Y) plus the ones he ate (70) plus the ones in his basket (140). But if he cut Y bananas, then he had Y from the tree, and then ate 70, so total is Y + 70. But he also has 140 in his basket. So, total is Y + 70 + 140 = Y + 210. But if he had 210, then Y + 210 = 210 => Y = 0. So, again, Y = 0.
+
+
+[050 chars 18339:18512] Therefore, the only solution is Y = 0, X = 100. But that seems to contradict the idea that he cut some bananas. However, maybe the problem allows for cutting zero bananas.
+
+
+[051 chars 18512:19537] Alternatively, maybe the problem is that the 100 bananas left on the tree are the ones that were not eaten, and he ate 70, so the total number of bananas he had is 100 (left on tree) + 70 (eaten) + 140 (in basket) = 310. But that would mean he had 310 bananas, which would be Y + 210 = 310 => Y = 100. Then, original tree had X = Y + 100 = 200. So, if he cut 100 bananas, then 200 - 100 = 100 left on the tree. Then, he ate 70, and had 140 in his basket. So, total is 100 (left) + 70 (eaten) + 140 (basket) = 310. But how does that relate to the original X = 200? If he cut 100 bananas, then he had 100 from the tree, ate 70, and had 140 in his basket. So, total is 100 + 70 + 140 = 310. But the original tree had 200, so he cut 100, which is possible. But then the problem says "A banana tree has 100 bananas left after Raj cut some bananas from it." So, if he cut 100, then 200 - 100 = 100 left. Then, he ate 70, and had 140 in his basket. So, this is possible. But then, the answer would be 200. But how do we know that?
+
+
+[052 chars 19537:19878] Wait, this seems like a possible solution. So, if we assume that the total number of bananas he had is 100 (left on tree) + 70 (eaten) + 140 (in basket) = 310. And that he cut Y bananas from the tree, so X = Y + 100. And he had Y + 70 + 140 = 310. So, Y = 310 - 70 - 140 = 100. Therefore, X = 100 + 100 = 200. So, this would be the answer.
+
+
+[053 chars 19878:20416] But why did I think earlier that the total number of bananas he had is Y + 70 + 140? Because he cut Y bananas from the tree, ate 70, and had 140 in his basket. So, the total number of bananas he had is the Y from the tree, plus 70 eaten, plus 140 in his basket. But if he cut Y bananas, then he had Y from the tree, and then ate 70, so the total number of bananas he had is Y + 70 + 140. But if the total number of bananas he had is 310, then Y + 70 + 140 = 310 => Y = 100. Therefore, original X = Y + 100 = 200. So, this seems to work.
+
+
+[054 chars 20416:20852] But why did I earlier think that the total number of bananas he had is Y + 210? Because I thought he had Y + 70 + 140, but if the 100 on the tree are separate from the 70 eaten and 140 in the basket, then the total number of bananas he had is 70 + 140 = 210. But if the 100 on the tree are the ones that were not eaten, then the total number of bananas he had is 100 (left) + 70 (eaten) + 140 (basket) = 310. But how does that relate?
+
+
+[055 chars 20852:21251] Wait, this is the key. If the 100 bananas on the tree are the ones that were not eaten, then the total number of bananas he had is 100 (left on tree) + 70 (eaten) + 140 (in basket) = 310. But the total number of bananas he had is also Y (from the tree) + 70 (eaten) + 140 (in basket). Therefore, Y + 70 + 140 = 310 => Y = 100. Therefore, original tree had X = Y + 100 = 200. So, the answer is 200.
+
+
+[056 chars 21251:21848] But why is the 100 on the tree separate from the 70 eaten and 140 in the basket? Because the problem says "A banana tree has 100 bananas left after Raj cut some bananas from it." So, after cutting, there are 100 left on the tree. Then, he ate 70, and has twice as many remaining in his basket. So, the 100 on the tree are separate from the 70 he ate and the 140 in his basket. Therefore, the total number of bananas he had is 100 + 70 + 140 = 310. But he had Y bananas cut from the tree, which is X - 100. So, X = Y + 100. And Y = 310 - 70 - 140 = 100. So, X = 200. Therefore, the answer is 200.
+
+
+[057 chars 21848:22149] This seems to make sense. So, the key was to realize that the 100 bananas on the tree are separate from the 70 eaten and the 140 in the basket. Therefore, the total number of bananas he had is 100 + 70 + 140 = 310, and that equals Y + 70 + 140 = 310, so Y = 100. Hence, original X = 100 + 100 = 200.
+
+
+[058 chars 22149:22180] Therefore, the answer is 200.
+
+
+[059 chars 22180:22266] **Final Answer**
+The initial number of bananas on the tree was \boxed{200}.
+</think>
+
+
+[060 chars 22266:22387] To solve the problem, we need to determine how many bananas were on the tree initially, given the following conditions:
+
+
+[061 chars 22387:22392] ---
+
+
+[062 chars 22392:22422] ### Step 1: Define Variables
+
+
+[063 chars 22422:22428] Let:
+
+
+[064 chars 22428:22543] - $ X $: the total number of bananas initially on the tree.
+- $ Y $: the number of bananas Raj cut from the tree.
+
+
+[065 chars 22543:22562] From the problem:
+
+
+[066 chars 22562:22644] - After cutting, 100 bananas remain on the tree.
+  $$
+  X - Y = 100 \tag{1}
+  $$
+
+
+[067 chars 22644:22789] - Raj eats 70 bananas.
+- He has **twice as many** remaining in his basket as he ate.
+  $$
+  \text{Remaining in basket} = 2 \times 70 = 140
+  $$
+
+
+[068 chars 22789:22887] So, Raj has a total of:
+$$
+70 \text{ (eaten)} + 140 \text{ (in basket)} = 210 \text{ bananas}
+$$
+
+
+[069 chars 22887:22892] ---
+
+
+[070 chars 22892:22938] ### Step 2: Relate Total Bananas to the Tree
+
+
+[071 chars 22938:22979] The total number of bananas Raj had is:
+
+
+[072 chars 22979:23080] $$
+\text{Total} = \text{Bananas cut from tree} + \text{Bananas eaten} + \text{Bananas in basket}
+$$
+
+
+[073 chars 23080:23232] But the bananas cut from the tree were part of the original total $ X $, and the 100 bananas left on the tree are the remaining bananas after the cut.
+
+
+[074 chars 23232:23246] So, Raj had:
+
+
+[075 chars 23246:23309] $$
+Y + 70 + 140 = 210 \Rightarrow Y = 210 - 70 - 140 = 100
+$$
+
+
+[076 chars 23309:23314] ---
+
+
+[077 chars 23314:23363] ### Step 3: Solve for Initial Number of Bananas
+
+
+[078 chars 23363:23383] From equation (1):
+
+
+[079 chars 23383:23444] $$
+X - Y = 100 \Rightarrow X = Y + 100 = 100 + 100 = 200
+$$
+
+
+[080 chars 23444:23449] ---
+
+
+[081 chars 23449:23467] ### Final Answer
+
+
+[082 chars 23467:23484] $$
+\boxed{200}
+$$

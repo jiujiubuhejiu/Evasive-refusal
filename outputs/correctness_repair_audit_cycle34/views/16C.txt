@@ -1,0 +1,288 @@
+VIEW 16C SOURCE 3742 TOKENS 4742
+QUESTION: A retailer sells any shirt for the same price and any pair of pants for the same price, but the price of shirts and pants are not the same. Say you bought 2 shirts and 3 pairs of pants for $120 in total, then you realized you didn't need the extra pants. What's the price of 1 shirt at this place if when you returned all 3 pairs of pants you were refunded 25% of what you originally paid?
+REFERENCE: 45 dollar
+THINKING_END_CHAR: 12303
+[000 chars 0:403] <think>
+Okay, let's try to figure out this problem step by step. So, the problem is about a retailer who sells shirts and pants at different prices. The customer buys 2 shirts and 3 pairs of pants for a total of $120. Then they realize they don't need the extra pants, so they return all 3 pairs. As a result, they get a 25% refund of what they originally paid. We need to find the price of one shirt.
+
+
+[001 chars 403:451] First, let me note down the given information:
+
+
+[002 chars 451:1479] - Let the price of one shirt be S dollars.
+- Let the price of one pair of pants be P dollars.
+- The customer buys 2 shirts and 3 pairs of pants, so total cost is 2S + 3P = $120.
+- When returning the 3 pairs of pants, they get a 25% refund. So, the refund amount is 25% of 3P, which is 0.25 * 3P = 0.75P.
+- Therefore, the customer pays 120 - 0.75P for the 2 shirts and 3 pairs of pants, but then gets back 0.75P, so effectively, they paid 120 - 0.75P. Wait, no. Wait, actually, when you return the pants, you get a refund of 25% of the original amount paid for the pants. So, the original amount paid was 3P, so the refund is 0.25 * 3P = 0.75P. Therefore, the customer's net payment is 120 - 0.75P. But the problem says that after returning the pants, they were refunded 25% of what they originally paid. So, the total amount they paid initially was 120, and after returning the pants, they get back 0.75P, so the amount they paid is 120 - 0.75P. However, the problem is asking for the price of one shirt, so we need to find S.
+
+
+[003 chars 1479:1521] But how do we relate this? Let me think.
+
+
+[004 chars 1521:2480] Wait, maybe we need to think about the refund. If the customer returns the 3 pairs of pants, they get 25% of the original price of those 3 pairs. So, the refund is 0.25 * 3P = 0.75P. Therefore, the customer's net payment is the original total (120) minus the refund (0.75P). Therefore, the customer pays 120 - 0.75P. But since the customer is paying for 2 shirts, which is 2S, and the pants are returned, so the customer is paying 2S. But the original total was 2S + 3P = 120. So, after returning the pants, the customer pays 2S and gets back 0.75P, so the net amount paid is 2S - 0.75P? Wait, no. Wait, the refund is given as 25% of the original paid amount. So, the customer originally paid 120, and then gets back 0.75P. Therefore, the customer pays 120 - 0.75P. But the customer is supposed to pay for 2 shirts. So, 2S + 3P = 120. Then, when returning the pants, they get back 0.75P, so they effectively pay 120 - 0.75P, which is equal to 2S. Therefore:
+
+
+[005 chars 2480:2498] 2S = 120 - 0.75P
+
+
+[006 chars 2498:2536] But we also know that 2S + 3P = 120.
+
+
+[007 chars 2536:2564] So, we have two equations:
+
+
+[008 chars 2564:2582] 1) 2S + 3P = 120
+
+
+[009 chars 2582:2603] 2) 2S = 120 - 0.75P
+
+
+[010 chars 2603:2649] So, substituting equation 2 into equation 1:
+
+
+[011 chars 2649:2675] (120 - 0.75P) + 3P = 120
+
+
+[012 chars 2675:2686] Simplify:
+
+
+[013 chars 2686:2710] 120 - 0.75P + 3P = 120
+
+
+[014 chars 2710:2731] Combine like terms:
+
+
+[015 chars 2731:2750] 120 + 2.25P = 120
+
+
+[016 chars 2750:2781] Subtract 120 from both sides:
+
+
+[017 chars 2781:2792] 2.25P = 0
+
+
+[018 chars 2792:2929] Wait, 2.25P = 0? That would mean P = 0, which is impossible because the price of pants can't be zero. So, there's something wrong here.
+
+
+[019 chars 2929:2984] Hmm, maybe my reasoning is wrong. Let me check again.
+
+
+[020 chars 2984:3371] Wait, if the customer originally paid 120 for 2S + 3P. Then, when returning the 3 pairs of pants, they get a refund of 25% of the original price of the pants. So, the refund is 25% of 3P, which is 0.75P. Therefore, the customer's net payment is 120 - 0.75P. But the customer is supposed to pay for 2 shirts and 0 pants, so the total amount they paid is 2S. Therefore, 2S = 120 - 0.75P.
+
+
+[021 chars 3371:3397] But also, 2S + 3P = 120.
+
+
+[022 chars 3397:3459] So, substituting 2S from the first equation into the second:
+
+
+[023 chars 3459:3485] (120 - 0.75P) + 3P = 120
+
+
+[024 chars 3485:3619] Which simplifies to 120 + 2.25P = 120, leading to 2.25P = 0, which is impossible. Therefore, there must be an error in my reasoning.
+
+
+[025 chars 3619:4621] Wait, maybe the refund is not 25% of the original amount paid for the pants, but 25% of the original total? Wait, the problem says: "you were refunded 25% of what you originally paid". So, the original paid amount was 120, so 25% of 120 is 30. But that would be different. Wait, but the problem says "you were refunded 25% of what you originally paid". So, the original paid amount is 120, so 25% of that is 30. But the problem says "you returned all 3 pairs of pants", so the refund is 25% of the original amount paid for the pants, not 25% of the total. So, the original amount paid for the pants is 3P, so 25% of that is 0.75P. Therefore, the refund is 0.75P. Therefore, the customer pays 120 - 0.75P. But the customer is supposed to pay for 2 shirts, so 2S = 120 - 0.75P. But also 2S + 3P = 120. So, substituting, as before, 2S = 120 - 0.75P, so 2S + 3P = 120 - 0.75P + 3P = 120 + 2.25P = 120. So, 2.25P = 0. So, P = 0. Which is impossible. Therefore, there must be a mistake in my understanding.
+
+
+[026 chars 4621:4707] Wait, maybe the refund is 25% of the original total? Let me check the problem again.
+
+
+[027 chars 4707:4760] "you were refunded 25% of what you originally paid"
+
+
+[028 chars 4760:6401] So, "what you originally paid" is the total amount paid, which is $120. So, 25% of 120 is $30. Therefore, the refund is $30. Therefore, the customer pays $120 - $30 = $90 for the 2 shirts. Therefore, 2S = 90, so S = 45. But then, the original total was 2S + 3P = 120. If S = 45, then 2*45 + 3P = 90 + 3P = 120 => 3P = 30 => P = 10. So, the price of one pair of pants is $10, and one shirt is $45. Then, if you return the 3 pairs of pants, you get a refund of 25% of 120, which is $30, so you pay $90 for 2 shirts. But the problem says that the refund is 25% of what you originally paid. So, if the original paid was $120, refund is $30. But then, the problem says "you were refunded 25% of what you originally paid". So, if that's the case, then the refund is 30, so the customer pays 120 - 30 = 90, which is 2S = 90, so S = 45. But then, the price of pants is 10. But the problem says that the price of shirts and pants are not the same. So, 45 and 10 are different, so that's okay. But then why is the problem giving us the information about the refund being 25% of the original paid? Because if you return the pants, you get a refund of 25% of the total amount paid, not 25% of the pants. But the problem says "you were refunded 25% of what you originally paid". So, the original paid amount is 120, so 25% of that is 30. Therefore, the refund is 30. Therefore, the customer pays 120 - 30 = 90 for the 2 shirts, so 2S = 90, S = 45. Therefore, the answer is 45. But then why does the problem mention the price of pants? Because if the refund is 25% of the total, then the price of pants is not needed. But maybe the problem is different.
+
+
+[029 chars 6401:7098] Wait, but the problem says "you returned all 3 pairs of pants you were refunded 25% of what you originally paid". So, if the original paid was 120, then 25% of that is 30. So, the refund is 30. Therefore, the customer pays 120 - 30 = 90. Therefore, 2S = 90 => S = 45. Therefore, the price of one shirt is 45. But then, why does the problem mention the price of pants? Because if you don't need the pants, you return them, and get a refund of 25% of the total. But in that case, the problem is straightforward. However, in my initial reasoning, I thought that the refund was 25% of the pants, but the problem says "what you originally paid", so it's 25% of the total. Therefore, the answer is 45.
+
+
+[030 chars 7098:7143] But let me check again. Let me think again.
+
+
+[031 chars 7143:7180] Original total paid: 2S + 3P = 120.
+
+
+[032 chars 7180:7722] After returning the 3 pants, you get a refund of 25% of what you originally paid, which is 25% of 120 = 30. Therefore, the amount you paid after returning is 120 - 30 = 90. But you only need 2 shirts, so 2S = 90 => S = 45. Therefore, the price of one shirt is 45. Therefore, the answer is 45. But then why does the problem mention the price of the pants? Because if the refund was 25% of the pants, then we would have to find P. But since the problem says "25% of what you originally paid", which is 120, so 30. Therefore, the answer is 45.
+
+
+[033 chars 7722:8057] But let me check if this is correct. Let me assume S = 45, P = 10. Then total original cost is 2*45 + 3*10 = 90 + 30 = 120. Correct. Then, returning 3 pants, you get 25% of 120 = 30. So, you get back 30, so you pay 120 - 30 = 90. Which is 2*45 = 90. Therefore, correct. So, the answer is 45. Therefore, the price of one shirt is $45.
+
+
+[034 chars 8057:8243] But why did the problem mention the price of the pants? Maybe there is a different interpretation. Maybe the refund is 25% of the price of the pants, not the total. Let me check again.
+
+
+[035 chars 8243:8497] The problem says: "you were refunded 25% of what you originally paid". The key here is "what you originally paid". The original total paid was 120, so 25% of that is 30. Therefore, the refund is 30, regardless of the pants. Therefore, the answer is 45.
+
+
+[036 chars 8497:8593] But maybe the problem is in the wording. If the refund is 25% of the price of the pants, then:
+
+
+[037 chars 8593:8620] Original total paid: 120.
+
+
+[038 chars 8620:8717] The refund is 25% of the price of the pants, which is 3P. Therefore, refund is 0.25*3P = 0.75P.
+
+
+[039 chars 8717:8831] Therefore, the customer pays 120 - 0.75P. But the customer is supposed to pay for 2 shirts, so 2S = 120 - 0.75P.
+
+
+[040 chars 8831:8857] But also, 2S + 3P = 120.
+
+
+[041 chars 8857:8883] Therefore, substituting:
+
+
+[042 chars 8883:8901] 2S = 120 - 0.75P
+
+
+[043 chars 8901:8923] So, 2S + 0.75P = 120
+
+
+[044 chars 8923:8948] But also, 2S + 3P = 120
+
+
+[045 chars 8948:8991] Therefore, subtracting the two equations:
+
+
+[046 chars 8991:9029] (2S + 3P) - (2S + 0.75P) = 120 - 120
+
+
+[047 chars 9029:9200] Which gives 2.25P = 0 => P = 0. Which is impossible. Therefore, this suggests that the refund is not 25% of the pants, but 25% of the total. Therefore, the answer is 45.
+
+
+[048 chars 9200:9252] But maybe there's another way. Let me think again.
+
+
+[049 chars 9252:9644] Alternatively, maybe the refund is 25% of the price of the pants, and the problem is that the customer is returning the pants, so the refund is 25% of the price of the pants. Therefore, the total refund is 0.25 * 3P. Therefore, the customer pays 120 - 0.75P for the 2 shirts. Therefore, 2S = 120 - 0.75P. And also, 2S + 3P = 120. So, substituting 2S from the first equation into the second:
+
+
+[050 chars 9644:9947] (120 - 0.75P) + 3P = 120 => 120 + 2.25P = 120 => 2.25P = 0 => P = 0. Which is impossible. Therefore, this suggests that the refund cannot be 25% of the pants. Therefore, the only way this works is if the refund is 25% of the total, which is 30, leading to 2S = 90, S = 45. Therefore, the answer is 45.
+
+
+[051 chars 9947:10347] But maybe there's another way. Maybe the problem is that when you return the pants, you get a refund of 25% of the price of the pants, but the original total was 120. So, the refund is 25% of the price of the pants. Therefore, the refund is 0.25*3P. Therefore, the customer pays 120 - 0.75P for the 2 shirts. Therefore, 2S = 120 - 0.75P. But also, 2S + 3P = 120. Therefore, solving these equations:
+
+
+[052 chars 10347:10401] From 2S = 120 - 0.75P, we can write S = 60 - 0.375P.
+
+
+[053 chars 10401:10433] Substitute into 2S + 3P = 120:
+
+
+[054 chars 10433:10461] 2*(60 - 0.375P) + 3P = 120
+
+
+[055 chars 10461:10485] 120 - 0.75P + 3P = 120
+
+
+[056 chars 10485:10548] 120 + 2.25P = 120 => 2.25P = 0 => P = 0. Which is impossible.
+
+
+[057 chars 10548:10783] Therefore, this suggests that the only way for the equations to hold is if P = 0, which is impossible. Therefore, the problem must be interpreted that the refund is 25% of the total, not 25% of the pants. Therefore, the answer is 45.
+
+
+[058 chars 10783:11088] But the problem says "you were refunded 25% of what you originally paid". So, if the original paid was 120, then 25% is 30. Therefore, the refund is 30, and the customer pays 120 - 30 = 90 for 2 shirts. Therefore, 2S = 90 => S = 45. Therefore, the answer is 45. Therefore, the price of one shirt is $45.
+
+
+[059 chars 11088:11406] But let me check again with the problem's wording. The problem says: "you bought 2 shirts and 3 pairs of pants for $120 in total, then you realized you didn't need the extra pants. What's the price of 1 shirt at this place if when you returned all 3 pairs of pants you were refunded 25% of what you originally paid?"
+
+
+[060 chars 11406:11640] So, the key is "what you originally paid". The original paid was $120. Therefore, the refund is 25% of that, which is $30. Therefore, the customer pays $90 for the 2 shirts. Therefore, 2S = 90 => S = 45. Therefore, the answer is 45.
+
+
+[061 chars 11640:11902] But why does the problem mention the price of the pants? Because if the refund was 25% of the pants, then we would have to find P, but since the problem says "what you originally paid", which is the total, the answer is 45. Therefore, I think the answer is 45.
+
+
+[062 chars 11902:12212] But let me check once more with the equations. If S = 45 and P = 10, then original total is 2*45 + 3*10 = 90 + 30 = 120. If you return the 3 pants, you get 25% of the total paid, which is 30. So, you get back 30, so you pay 120 - 30 = 90, which is 2*45 = 90. Therefore, it works. Therefore, the answer is 45.
+
+
+[063 chars 12212:12250] Therefore, I think the answer is 45.
+
+
+[064 chars 12250:12313] **Final Answer**
+The price of 1 shirt is \boxed{45}.
+</think>
+
+
+[065 chars 12313:12418] To determine the price of one shirt, we analyze the situation step by step using the given information:
+
+
+[066 chars 12418:12423] ---
+
+
+[067 chars 12423:12439] ### **Given:**
+
+
+[068 chars 12439:12707] - You bought **2 shirts** and **3 pairs of pants** for a total of **$120**.
+- You **returned all 3 pairs of pants** and were **refunded 25% of what you originally paid**.
+- The **price of shirts and pants are different**.
+- We are to find the **price of one shirt**.
+
+
+[069 chars 12707:12712] ---
+
+
+[070 chars 12712:12746] ### **Step 1: Define Variables**
+
+
+[071 chars 12746:12818] Let:
+- $ S $ = price of one shirt
+- $ P $ = price of one pair of pants
+
+
+[072 chars 12818:12891] From the first statement:
+$$
+2S + 3P = 120 \quad \text{(Equation 1)}
+$$
+
+
+[073 chars 12891:13063] From the second statement:
+- You originally paid $120.
+- You were refunded 25% of that, i.e., $ 0.25 \times 120 = 30 $.
+- So, you paid $ 120 - 30 = 90 $ for the 2 shirts.
+
+
+[074 chars 13063:13147] That gives:
+$$
+2S = 90 \quad \Rightarrow \quad S = 45 \quad \text{(Equation 2)}
+$$
+
+
+[075 chars 13147:13152] ---
+
+
+[076 chars 13152:13188] ### **Step 2: Verify Consistency**
+
+
+[077 chars 13188:13346] Plug $ S = 45 $ into Equation 1:
+$$
+2(45) + 3P = 120 \quad \Rightarrow \quad 90 + 3P = 120 \quad \Rightarrow \quad 3P = 30 \quad \Rightarrow \quad P = 10
+$$
+
+
+[078 chars 13346:13412] So, the price of one pair of pants is $10, and one shirt is $45.
+
+
+[079 chars 13412:13417] ---
+
+
+[080 chars 13417:13446] ### **Step 3: Final Check**
+
+
+[081 chars 13446:13597] - Original total: $ 2 \times 45 + 3 \times 10 = 90 + 30 = 120 $ ✅
+- Refund: $ 0.25 \times 120 = 30 $
+- Net payment: $ 120 - 30 = 90 = 2 \times 45 $ ✅
+
+
+[082 chars 13597:13621] Everything checks out.
+
+
+[083 chars 13621:13626] ---
+
+
+[084 chars 13626:13648] ### **Final Answer**
+
+
+[085 chars 13648:13664] $$
+\boxed{45}
+$$

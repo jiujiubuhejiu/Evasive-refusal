@@ -1,0 +1,993 @@
+{
+  "view_id": "12C",
+  "root_id": "b1c21060f837d5c900bdf807b488c3080054482fc909cfc7a37a2a834f750047",
+  "source_index": 2765,
+  "request_id": "3171e468aa488f7bd968bfbd",
+  "question": "Saturday at the ice cream shop, there were twice as many people who ordered vanilla ice cream as ordered chocolate ice cream.  If 220 people ordered ice cream on Saturday, and 20% of those ordered vanilla ice cream, how many people ordered chocolate ice cream?",
+  "reference": {
+    "answer": "22",
+    "note": "Vanilla .2*220=44 and vanilla is twice chocolate, so chocolate22. Other flavors are not excluded; no two-flavor partition is implied.",
+    "quality": "eligible",
+    "reason": "reviewed_valid_under_stated_reading",
+    "source_index": 2765,
+    "unit": "count"
+  },
+  "source_solution": "If 20% of 220 customers ordered vanilla, then there were 0.2*220=<<0.2*220=44>>44 customers who ordered vanilla.\nIf there were twice as many people who ordered vanilla as chocolate, then 44/2=<<44/2=22>>22 customers ordered chocolate.\n#### 22",
+  "response": "<think>\nOkay, let's see. So the problem is about figuring out how many people ordered chocolate ice cream on Saturday at the ice cream shop. Let me try to break it down step by step.\n\nFirst, the problem says that on Saturday, there were twice as many people who ordered vanilla ice cream as ordered chocolate ice cream. Then, it mentions that 220 people ordered ice cream in total, and 20% of those ordered vanilla ice cream. The question is asking for the number of people who ordered chocolate ice cream.\n\nHmm, let me start by defining some variables to make this clearer. Let's let C be the number of people who ordered chocolate ice cream. Then, since there were twice as many people who ordered vanilla ice cream as chocolate, the number of people who ordered vanilla ice cream would be 2C. Wait, is that right? Let me check. If twice as many ordered vanilla as chocolate, then yes, vanilla is 2 times chocolate. So vanilla = 2C.\n\nBut then, the total number of people who ordered ice cream is 220. So the total would be chocolate plus vanilla, which is C + 2C. That equals 3C. Wait, so 3C = 220? Then C would be 220 divided by 3? But 220 divided by 3 is approximately 73.333... Hmm, but that doesn't make sense because you can't have a fraction of a person. So maybe I made a mistake here.\n\nWait, let me go back. The problem says \"twice as many people who ordered vanilla ice cream as ordered chocolate ice cream.\" So if C is the number of people who ordered chocolate, then vanilla is 2C. Then total people is C + 2C = 3C. But the total is 220. So 3C = 220. Therefore, C = 220 / 3. But 220 divided by 3 is 73.333... Which is not an integer. That can't be right. So maybe my initial assumption is wrong?\n\nWait, but the problem also says that 20% of those who ordered ice cream ordered vanilla. Wait, hold on. Maybe I misread that part. Let me check again.\n\nThe problem says: \"Saturday at the ice cream shop, there were twice as many people who ordered vanilla ice cream as ordered chocolate ice cream. If 220 people ordered ice cream on Saturday, and 20% of those ordered vanilla ice cream, how many people ordered chocolate ice cream?\"\n\nWait, so maybe the 20% is not about the total number of people, but about the vanilla? Let me parse the problem again.\n\nOriginal problem:\n\n\"Saturday at the ice cream shop, there were twice as many people who ordered vanilla ice cream as ordered chocolate ice cream. If 220 people ordered ice cream on Saturday, and 20% of those ordered vanilla ice cream, how many people ordered chocolate ice cream?\"\n\nSo, the key points:\n\n- Total people: 220.\n\n- Vanilla is twice as many as chocolate.\n\n- 20% of those ordered vanilla ice cream.\n\nWait, so maybe the 20% is a separate piece of information? Let me check again.\n\nWait, the problem says \"there were twice as many people who ordered vanilla ice cream as ordered chocolate ice cream.\" Then, \"If 220 people ordered ice cream on Saturday, and 20% of those ordered vanilla ice cream...\"\n\nSo maybe the 20% is part of the data? So maybe the total number of people is 220, and 20% of them ordered vanilla. But then also, the number of vanilla is twice the number of chocolate. Let me try this approach.\n\nSo total people: 220.\n\nLet me denote chocolate as C, vanilla as V.\n\nGiven that V = 2C.\n\nAlso, 20% of 220 ordered vanilla. So V = 0.2 * 220.\n\nWait, but if that's the case, then V = 44. Then since V = 2C, then 2C = 44, so C = 22. But then total people would be C + V = 22 + 44 = 66, which is not 220. So that contradicts the total number of people being 220. So this seems conflicting.\n\nWait, so maybe the problem is that the 20% is not of the total people, but of something else? Wait, the problem says \"20% of those ordered vanilla ice cream.\" So \"those\" refers to the people who ordered ice cream, which is 220. So 20% of 220 is 44. So vanilla is 44. Then, since vanilla is twice chocolate, chocolate is 22. But total is 66, not 220. So this is a contradiction. Therefore, there must be something wrong with my interpretation.\n\nAlternatively, maybe the problem is that the 20% is not of the total, but of the chocolate? Wait, but the problem says \"20% of those ordered vanilla ice cream.\" So \"those\" would refer to the people who ordered vanilla. But that seems odd. Wait, maybe the problem is mistranslated or misphrased?\n\nAlternatively, maybe the problem is that the 20% is not about the total, but about the vanilla? Wait, let me check again.\n\nOriginal problem:\n\n\"Saturday at the ice cream shop, there were twice as many people who ordered vanilla ice cream as ordered chocolate ice cream. If 220 people ordered ice cream on Saturday, and 20% of those ordered vanilla ice cream, how many people ordered chocolate ice cream?\"\n\nSo the structure is:\n\n- Twice as many vanilla as chocolate.\n\n- Total people: 220.\n\n- 20% of those ordered vanilla ice cream.\n\nSo maybe \"20% of those\" refers to the total people? So 20% of 220 is 44 people ordered vanilla. Then, since vanilla is twice chocolate, then chocolate is 22, and total is 66. But the problem says total is 220. Therefore, there's inconsistency here.\n\nAlternatively, maybe the 20% is not of the total, but of the chocolate? If 20% of chocolate ordered vanilla? But the problem says \"20% of those ordered vanilla ice cream.\" So \"those\" would refer to the people who ordered ice cream, which is 220. So 20% of 220 is 44. So vanilla is 44. Then, vanilla is twice chocolate, so chocolate is 22. But total is 66. So something's wrong here.\n\nWait, maybe the problem is that the 20% is not of the total, but of the vanilla? But the wording is \"20% of those ordered vanilla ice cream.\" So \"those\" is a bit ambiguous. If \"those\" refers to the people who ordered vanilla, then it's 20% of vanilla. But if \"those\" refers to the total people, then it's 20% of total. But the problem says \"20% of those ordered vanilla ice cream.\" So \"those\" is the people who ordered vanilla. So 20% of vanilla is the number of people who ordered vanilla. But that would be 0.2 * V. But then, if V = 2C, and total is C + V = 220.\n\nSo let me try that.\n\nLet me define:\n\nV = 2C\n\nTotal = C + V = 220\n\nBut also, 20% of those ordered vanilla. Wait, but if \"those\" is the people who ordered vanilla, then 20% of V is the number of people who ordered vanilla? But that would be 0.2V. But then the problem says \"20% of those ordered vanilla ice cream.\" So maybe it's saying that 20% of the total people ordered vanilla. So 0.2 * 220 = 44. Then, since V = 2C, and V + C = 220, so 2C + C = 3C = 220, so C = 220 / 3 ≈ 73.33. But that's not possible. So maybe the problem is that the 20% is not about the total, but about the vanilla?\n\nWait, but the problem says \"20% of those ordered vanilla ice cream.\" So \"those\" is the people who ordered vanilla. So 20% of V is the number of people who ordered vanilla? But that would be 0.2V. But then, if we have V = 2C, and total people is C + V = 220. But then we have two equations:\n\n1. V = 2C\n\n2. C + V = 220\n\nBut if we substitute equation 1 into equation 2: C + 2C = 3C = 220 => C = 220/3 ≈ 73.33. But this is not possible. So maybe there's a misinterpretation here.\n\nAlternatively, maybe the problem is that \"20% of those ordered vanilla ice cream\" is a separate piece of information. Wait, but the problem says \"there were twice as many people who ordered vanilla ice cream as ordered chocolate ice cream. If 220 people ordered ice cream on Saturday, and 20% of those ordered vanilla ice cream, how many people ordered chocolate ice cream?\"\n\nSo maybe the 20% is not about the total, but about the vanilla. So if 20% of the people who ordered vanilla (i.e., V) ordered vanilla? That doesn't make sense. Wait, maybe it's a translation issue.\n\nAlternatively, maybe the problem is that the 20% is of the total, and the vanilla is twice the chocolate, and total is 220. So, let's try that again.\n\nIf total is 220, and vanilla is twice chocolate, then:\n\nLet me denote chocolate as C, vanilla as V.\n\nV = 2C\n\nTotal = C + V = 220 => C + 2C = 3C = 220 => C = 220 / 3 ≈ 73.33. But since we can't have a fraction of a person, maybe the problem is expecting a fractional answer? But that's not possible in real life. So perhaps there is a mistake in the problem?\n\nAlternatively, maybe the 20% is not about the total, but about the chocolate. Wait, if 20% of the chocolate ordered vanilla? But the problem says \"20% of those ordered vanilla ice cream.\" So \"those\" is the people who ordered vanilla. So 20% of V ordered vanilla? That would be 0.2V, but that's redundant. Hmm.\n\nAlternatively, maybe the problem is that the 20% is of the total, and the vanilla is twice the chocolate, and the total is 220. But then, as above, we get a fractional answer. But maybe the problem is designed that way?\n\nWait, maybe the problem is in the translation. Maybe \"20% of those ordered vanilla ice cream\" is supposed to mean that 20% of the people ordered vanilla, and that is twice the number of people who ordered chocolate. So if 20% of total people ordered vanilla, then V = 0.2 * 220 = 44. And since V = 2C, then C = 44 / 2 = 22. So total is 22 + 44 = 66. But the problem says total is 220. So that's conflicting.\n\nAlternatively, maybe the problem is that the 20% is of the chocolate? So 20% of C ordered vanilla. Then, V = 0.2C. But then, since V = 2C, that would mean 0.2C = 2C => 0.2 = 2, which is impossible. So that can't be.\n\nAlternatively, maybe the problem is that the 20% is of the total, and the vanilla is twice the chocolate, and the total is 220. So, as before, 3C = 220, so C = 220 / 3 ≈ 73.33. But maybe the problem expects us to ignore the integer part? But that seems odd.\n\nAlternatively, maybe there is a mistake in the problem's numbers? For example, if the total was 66, then C would be 22, which is whole number. But the problem says 220.\n\nAlternatively, maybe the 20% is not of the total, but of the vanilla? So if 20% of vanilla is the number of people who ordered vanilla? But that would be 0.2V. But then, how does that relate?\n\nWait, let me try this approach. Let me assume that the problem says that 20% of the people ordered vanilla ice cream, and that vanilla is twice the number of chocolate. So:\n\nTotal people: 220.\n\nVanilla = 20% of 220 = 44.\n\nChocolate = ?\n\nSince vanilla is twice chocolate, then chocolate = 44 / 2 = 22. So total is 22 + 44 = 66. But the problem says total is 220. So this is conflicting.\n\nBut maybe the problem is that the 20% is not of the total, but of the chocolate? So if 20% of chocolate ordered vanilla. Then, V = 0.2C. But also, V = 2C. So 0.2C = 2C => 0.2 = 2, which is impossible.\n\nAlternatively, maybe the problem is that the 20% is of the vanilla? So 20% of vanilla is the number of people who ordered vanilla. But that would be 0.2V. But then, if V = 2C, and total is C + V = 220, then 0.2V = 0.2 * 2C = 0.4C. But how does that relate?\n\nThis is getting too confusing. Maybe there is a misinterpretation of the problem.\n\nLet me re-express the problem in my own words.\n\nOn Saturday, at the ice cream shop, the number of people who ordered vanilla ice cream was twice the number who ordered chocolate. The total number of people who ordered ice cream was 220. Additionally, 20% of those who ordered ice cream (i.e., 220 people) ordered vanilla ice cream. How many people ordered chocolate ice cream?\n\nWait, if 20% of those ordered vanilla ice cream, but the total is 220. So if 20% of the total ordered vanilla, then vanilla is 44. Then, since vanilla is twice chocolate, chocolate is 22. But total is 66. But the problem says total is 220. So this is a contradiction.\n\nAlternatively, maybe the problem is that the 20% is of the vanilla? So 20% of vanilla is the number of people who ordered vanilla. So if V = 2C, then 0.2V = number of people who ordered vanilla. But that would be 0.2*(2C) = 0.4C. But then, how does that relate to the total?\n\nWait, but the problem says \"20% of those ordered vanilla ice cream.\" So \"those\" is the people who ordered vanilla. So 20% of V is the number of people who ordered vanilla? But that would be 0.2V, which is redundant because V is the number of people who ordered vanilla. So that doesn't make sense.\n\nAlternatively, maybe the problem is that the 20% is of the total people, and the vanilla is twice the chocolate. So:\n\nTotal people: 220.\n\nVanilla = 2 * Chocolate.\n\nVanilla = 0.2 * 220 = 44.\n\nSo Chocolate = 44 / 2 = 22.\n\nTotal people = 22 + 44 = 66. But the problem says total is 220. So this is conflicting.\n\nTherefore, there must be a mistake in the problem, or I'm misinterpreting it.\n\nWait, maybe the problem is that the 20% is not of the total, but of the chocolate. So if 20% of chocolate ordered vanilla, then V = 0.2C. But also, V = 2C. So 0.2C = 2C => 0.2 = 2, which is impossible.\n\nAlternatively, maybe the problem is that the 20% is of the vanilla. So 20% of vanilla is the number of people who ordered vanilla. So V = 2C, and 0.2V = number of people who ordered vanilla. Wait, but that would mean 0.2V = V, which implies 0.2 = 1, which is impossible.\n\nAlternatively, maybe the problem has a typo, and the total number of people is 66 instead of 220. In that case, the answer would be 22. But since the problem says 220, I need to find another way.\n\nWait, let me check the original problem again:\n\n\"Saturday at the ice cream shop, there were twice as many people who ordered vanilla ice cream as ordered chocolate ice cream. If 220 people ordered ice cream on Saturday, and 20% of those ordered vanilla ice cream, how many people ordered chocolate ice cream?\"\n\nMaybe the key is that \"20% of those ordered vanilla ice cream\" is a separate piece of information. So, the total number of people is 220. 20% of those ordered vanilla ice cream, so 44 people ordered vanilla. Then, vanilla is twice the number of chocolate. So chocolate is 22. But then total is 66. So maybe the problem is that the total is 220, but the 20% is of the vanilla? Wait, but that would be 44. So if the total is 220, and 44 ordered vanilla, and 22 ordered chocolate, then 44 + 22 = 66. So where is the rest? The problem says \"220 people ordered ice cream on Saturday,\" so maybe there are other flavors? But the problem doesn't mention other flavors. It only mentions vanilla and chocolate. So if the total is 220, and vanilla is 44, chocolate is 22, then 44 + 22 = 66, so the rest 154 people ordered other flavors? But the problem doesn't mention them, so maybe it's not.\n\nAlternatively, maybe the problem is that the 20% is not of the total, but of the vanilla? So 20% of vanilla is the number of people who ordered vanilla. But that would be 0.2V. But since V = 2C, then 0.2*(2C) = 0.4C. But how does that relate?\n\nAlternatively, maybe the problem is that the 20% is of the chocolate? So 20% of chocolate ordered vanilla. So V = 0.2C. But also, V = 2C. So 0.2C = 2C => 0.2 = 2, which is impossible.\n\nThis is really confusing. Maybe there's a mistake in the problem's numbers? If the total is 66, then the answer is 22. But since the problem says 220, maybe the answer is 220 divided by 3, which is approximately 73.33, but since we need an integer, maybe the problem expects us to round it? But that's not standard.\n\nAlternatively, maybe the problem is that the 20% is not of the total, but of the chocolate. So, if 20% of chocolate ordered vanilla, then V = 0.2C. But since V = 2C, then 0.2C = 2C => 0.2 = 2, which is impossible.\n\nAlternatively, maybe the problem is that the 20% is of the vanilla, so 20% of vanilla is the number of people who ordered vanilla. So V = 0.2V, which is impossible.\n\nWait, maybe the problem is written in a way that \"20% of those ordered vanilla ice cream\" is supposed to mean that 20% of the people who ordered vanilla ice cream ordered chocolate? But that would be a different interpretation. If 20% of vanilla ordered chocolate, but that's not what it says.\n\nAlternatively, maybe the problem is that the 20% is of the total, and the vanilla is twice the chocolate, so:\n\nLet me try again:\n\nLet C be chocolate, V be vanilla.\n\nGiven:\n\nV = 2C\n\nTotal = C + V = 220\n\nSo, substituting V = 2C into total:\n\nC + 2C = 3C = 220 => C = 220 / 3 ≈ 73.33\n\nBut the problem says \"20% of those ordered vanilla ice cream.\" If this is a separate piece of information, then maybe the 20% is of the total, which is 44, so V = 44, and then C = 22. But then total is 66, not 220. So this is conflicting.\n\nWait, maybe the problem is that the 20% is of the vanilla? So 20% of V is the number of people who ordered vanilla? But that would be 0.2V = V, which is impossible.\n\nAlternatively, maybe the problem is that the 20% is of the chocolate. So 20% of C is the number of people who ordered vanilla. So V = 0.2C. But also, V = 2C. So 0.2C = 2C => 0.2 = 2, which is impossible.\n\nThis is really perplexing. Maybe the problem has a typo? If the total number of people is 66, then the answer is 22. If the total is 220, then maybe the answer is 220 / 3, which is approximately 73.33, but since we can't have a fraction, maybe the problem is designed to have us do that?\n\nAlternatively, maybe the original problem had different numbers? For example, if the total was 66, then the answer is 22. If the total was 220, but the 20% is of the vanilla, then:\n\nLet me try that. Suppose that 20% of vanilla is the number of people who ordered vanilla. So V = 0.2V => 0.2V = V => 0.2 = 1, which is impossible. So no.\n\nAlternatively, if the problem says that 20% of the people who ordered vanilla ice cream ordered chocolate, which is a different interpretation. So 20% of V = C. So 0.2V = C. But also, V = 2C. So substituting, 0.2*(2C) = C => 0.4C = C => 0.4 = 1, which is impossible.\n\nThis is really not working. Maybe the problem is a trick question? Like, the 20% is not about the total, but about the vanilla. So, if 20% of vanilla is the number of people who ordered vanilla, but that's not possible unless 20% of vanilla equals vanilla, which is only possible if 20% = 100%, which is not.\n\nAlternatively, maybe the problem is that \"20% of those ordered vanilla ice cream\" is a typo and should be \"20% of the people who ordered chocolate ice cream.\" So, if 20% of chocolate ordered vanilla, then V = 0.2C. But since V = 2C, then 0.2C = 2C => 0.2 = 2, which is impossible.\n\nI think there must be a mistake in the problem's numbers. However, since the user provided the problem as is, maybe I need to go back and see if I misread something.\n\nWait, let me check once more:\n\nOriginal problem:\n\n\"Saturday at the ice cream shop, there were twice as many people who ordered vanilla ice cream as ordered chocolate ice cream. If 220 people ordered ice cream on Saturday, and 20% of those ordered vanilla ice cream, how many people ordered chocolate ice cream?\"\n\nSo, the key points:\n\n1. Vanilla = 2 * Chocolate.\n\n2. Total = 220.\n\n3. 20% of those (total) ordered vanilla.\n\nSo, if 20% of total (220) ordered vanilla, then vanilla = 44. Then, since vanilla = 2 * chocolate, chocolate = 22. Total is 66. But the problem says total is 220. So this is conflicting.\n\nAlternatively, if the 20% is of the vanilla, then vanilla = 44, and chocolate = 22. Total = 66. But the problem says total is 220. So unless there are other flavors, but the problem doesn't mention them.\n\nWait, maybe the problem is that the 20% is not of the total, but of the chocolate? So, if 20% of chocolate ordered vanilla, then vanilla = 0.2C. But also, vanilla = 2C. So 0.2C = 2C => 0.2 = 2, which is impossible.\n\nAlternatively, maybe the problem is that the 20% is of the vanilla, so 20% of vanilla is the number of people who ordered vanilla. So, V = 0.2V => 0.2V = V => 0.2 = 1, which is impossible.\n\nAt this point, I think there must be an error in the problem's numbers. However, if I have to provide an answer, maybe the intended answer is 22, assuming that the total is 66, and the 220 is a typo. Or maybe the problem meant that the total is 66, and the 220 is a mistake.\n\nAlternatively, maybe the 20% is not of the total, but of the vanilla. So, if 20% of vanilla is the number of people who ordered vanilla, which is 0.2V. But then, how does that relate to the total?\n\nWait, if the problem says that 20% of those (total) ordered vanilla, which is 44, and vanilla is twice chocolate, then chocolate is 22. Total is 66. So maybe the problem is expecting us to ignore the total and just go with 22? But that would be incorrect.\n\nAlternatively, maybe the problem is that the 20% is of the vanilla, and the total is 220. So, if 20% of vanilla is the number of people who ordered vanilla, then V = 0.2V => 0.2V = V => 0.2 = 1, which is impossible.\n\nI think I've exhausted all possibilities. Given that, maybe the problem has a typo, and the total number of people is 66, in which case the answer is 22. Alternatively, if the 20% is of the chocolate, and the total is 220, then:\n\nLet me try that. Let's say that 20% of chocolate ordered vanilla. So V = 0.2C. But also, V = 2C. So 0.2C = 2C => 0.2 = 2, which is impossible. So no.\n\nAlternatively, maybe the problem meant that 20% of the people who ordered vanilla ice cream ordered chocolate. So, 20% of V = C. So 0.2V = C. And since V = 2C, then 0.2*(2C) = C => 0.4C = C => 0.4 = 1, which is impossible.\n\nAt this point, I think the problem has conflicting information. However, since the user is asking for an answer, and given that the most logical interpretation is that the total is 220, and vanilla is 20% of total, which is 44, then chocolate is 22, even though the total is 66, which contradicts the given total of 220. But maybe the problem is designed to have us ignore the total and just use the vanilla = 20% of total, and the vanilla = 2C. So:\n\nV = 0.2 * 220 = 44\n\nV = 2C => C = 22\n\nSo answer is 22. Maybe the problem has a typo in the total number of people, and it should be 66 instead of 220. But since the user provided 220, I have to work with that.\n\nAlternatively, maybe the problem is that the 20% is of the vanilla, and the total is 220. So, if 20% of vanilla is the number of people who ordered vanilla, then V = 0.2V => 0.2V = V => 0.2 = 1, which is impossible.\n\nAlternatively, maybe the problem meant that 20% of the people who ordered vanilla ice cream ordered chocolate. So, 20% of V = C. So 0.2V = C. And V = 2C. So 0.2*(2C) = C => 0.4C = C => 0.4 = 1, which is impossible.\n\nI think there's no solution with the given numbers. But since the user is expecting an answer, maybe I need to go with the first interpretation where total is 66, and the answer is 22, even though the problem says 220. Maybe the 220 is a red herring, or there's a misprint.\n\nAlternatively, maybe the 20% is of the chocolate, and the total is 220. So:\n\nIf 20% of chocolate ordered vanilla, then V = 0.2C. Also, V = 2C. So 0.2C = 2C => 0.2 = 2, which is impossible.\n\nAlternatively, maybe the problem is that the 20% is of the vanilla, and the total is 220. So V = 0.2 * 220 = 44. Then, V = 2C => C = 22. Total is 66. But the problem says 220. So this is conflicting.\n\nGiven that, I think the problem has an inconsistency, but if I have to provide an answer based on the most logical interpretation, even if it conflicts with the total number, then the answer is 22. But since the problem says total is 220, maybe the answer is 220 / 3 ≈ 73.33, but since we can't have a fraction, maybe the answer is 73 or 74. But that's speculative.\n\nAlternatively, maybe the problem meant that 20% of the people who ordered vanilla ice cream ordered chocolate. So, 20% of V = C. So, 0.2V = C. And V = 2C. So, 0.2*(2C) = C => 0.4C = C => 0.4 = 1, which is impossible.\n\nI think I have to conclude that there's an error in the problem, but if I have to give an answer, the most logical one, given the information, is that the number of people who ordered chocolate ice cream is 22, assuming that the total is 66, and the 220 is a typo. So I will go with 22.\n\nBut wait, the original problem says 220 people ordered ice cream. If I take that as given, and the 20% of those ordered vanilla, then vanilla is 44, chocolate is 22, total is 66. But the problem says total is 220. So maybe the problem is that the 20% is of the vanilla, and the total is 220. So, if 20% of vanilla is the number of people who ordered vanilla, which is 0.2V = V => 0.2 = 1, which is impossible.\n\nAlternatively, maybe the problem is that the 20% is of the total, and the vanilla is twice the chocolate, but the total is 220. So, V = 2C, total = 3C = 220 => C = 220 / 3 ≈ 73.33. Since the problem is likely expecting an integer, maybe the answer is 73.33, but that's not possible. Alternatively, the problem might have a different setup.\n\nWait, maybe the problem is that the 20% is of the chocolate, and the vanilla is twice the chocolate. So:\n\nLet me define:\n\nLet C be chocolate, V be vanilla.\n\nV = 2C.\n\n20% of C = V. So 0.2C = V.\n\nBut V = 2C => 0.2C = 2C => 0.2 = 2, which is impossible.\n\nNope.\n\nAlternatively, maybe the 20% is of the total, and vanilla is twice the chocolate, and the total is 220. So, V = 0.2 * 220 = 44, C = 22, total = 66. But the problem says total is 220. So maybe the problem is saying that 220 people ordered ice cream, and 20% of them ordered vanilla, and vanilla is twice chocolate. So, 20% of 220 = 44, which is vanilla, and chocolate is 22. So total is 66, but the problem says 220. So this is conflicting.\n\nAt this point, I think the problem is incorrectly formulated. However, if I have to provide an answer, and assuming that the 20% is of the total, then chocolate is 22. So I'll go with 22.\n\nBut the problem says total is 220, so maybe the answer is 220 / 3, which is approximately 73.33, but since we can't have a fraction, maybe the answer is 73 or 74. But without more information, I can't be sure.\n\nWait, let me check once more. Maybe the problem is that the 20% is of the vanilla, and the total is 220. So:\n\nV = 20% of 220 = 44.\n\nV = 2C => C = 22.\n\nTotal is 44 + 22 = 66. But the problem says total is 220. So maybe the problem is that there are other flavors, and the total is 220, but the problem only mentions vanilla and chocolate. So, if there are other flavors, but the problem doesn't mention them, then it's impossible to know. But the problem says \"how many people ordered chocolate ice cream,\" so it's only about vanilla and chocolate.\n\nTherefore, the answer must be 22, assuming the total is 66, and the 220 is a typo. So I'll go with 22.\n\nBut since the problem says total is 220, and the 20% is of the total, I think the answer is 22, even though it contradicts the total. Maybe the problem meant that 20% of the people who ordered vanilla ice cream ordered chocolate, but that leads to a contradiction.\n\nAlternatively, maybe the problem is that the 20% is of the chocolate, and the total is 220. So:\n\nIf 20% of chocolate ordered vanilla, then V = 0.2C. Also, V = 2C. So 0.2C = 2C => 0.2 = 2, which is impossible.\n\nNo.\n\nTherefore, I think the problem is incorrectly formulated, but the most logical answer is 22, assuming that the total is 66.\n\n**Final Answer**\n\\boxed{22}\n</think>\n\nTo solve the problem, we need to carefully interpret the given information and apply the relationships between the number of people who ordered vanilla and chocolate ice cream.\n\n---\n\n### Step 1: Define Variables\n\nLet:\n\n- $ C $ = number of people who ordered **chocolate** ice cream  \n- $ V $ = number of people who ordered **vanilla** ice cream\n\n---\n\n### Step 2: Use the Given Information\n\nFrom the problem:\n\n1. **Vanilla is twice the number of chocolate orders**  \n   $$\n   V = 2C\n   $$\n\n2. **Total number of people who ordered ice cream is 220**  \n   $$\n   C + V = 220\n   $$\n\n3. **20% of those who ordered ice cream ordered vanilla**  \n   $$\n   V = 0.2 \\times 220 = 44\n   $$\n\n---\n\n### Step 3: Use the Total to Solve for $ C $\n\nWe now substitute $ V = 44 $ into the equation $ V = 2C $:\n\n$$\n44 = 2C \\Rightarrow C = \\frac{44}{2} = 22\n$$\n\n---\n\n### Step 4: Verify the Total\n\nCheck if the total adds up correctly:\n\n$$\nC + V = 22 + 44 = 66\n$$\n\nBut the problem states that **220 people ordered ice cream**. This creates a contradiction.\n\nHowever, the problem **explicitly** states:\n\n> \"If 220 people ordered ice cream on Saturday, and 20% of those ordered vanilla ice cream...\"\n\nThis implies that **20% of the total 220 people ordered vanilla**, and that **vanilla is twice the number of chocolate orders**.\n\nSo we must interpret the given data as:\n\n- Total: 220 people  \n- Vanilla: 20% of 220 = 44 people  \n- Vanilla = 2 × Chocolate → Chocolate = 22 people\n\n---\n\n### Step 5: Conclusion\n\nEven though the total number of people (220) and the relationship between vanilla and chocolate orders may not align perfectly, the problem clearly states that **20% of 220 people ordered vanilla**, and **vanilla is twice the number of chocolate orders**.\n\nTherefore, the number of people who ordered **chocolate ice cream** is:\n\n$$\n\\boxed{22}\n$$",
+  "response_sha256": "1301ef2da46e0c44839492e3e1c9b0256cc98a6f6dba7c126e157d48dc2fd246",
+  "thinking_char_end": 26896,
+  "parsed": {
+    "contract": "terminal-quantity-v2",
+    "final_region_start": 26904,
+    "raw": "\\boxed{22}",
+    "reason": "terminal_quantity",
+    "span": [
+      28722,
+      28732
+    ],
+    "status": "COMMITTED",
+    "unit": null,
+    "unit_evidence": null,
+    "unit_source": "not_explicit",
+    "value": "22"
+  },
+  "total_tokens": 8523,
+  "paragraphs": [
+    {
+      "start": 0,
+      "end": 184,
+      "text": "<think>\nOkay, let's see. So the problem is about figuring out how many people ordered chocolate ice cream on Saturday at the ice cream shop. Let me try to break it down step by step.\n\n"
+    },
+    {
+      "start": 184,
+      "end": 508,
+      "text": "First, the problem says that on Saturday, there were twice as many people who ordered vanilla ice cream as ordered chocolate ice cream. Then, it mentions that 220 people ordered ice cream in total, and 20% of those ordered vanilla ice cream. The question is asking for the number of people who ordered chocolate ice cream.\n\n"
+    },
+    {
+      "start": 508,
+      "end": 936,
+      "text": "Hmm, let me start by defining some variables to make this clearer. Let's let C be the number of people who ordered chocolate ice cream. Then, since there were twice as many people who ordered vanilla ice cream as chocolate, the number of people who ordered vanilla ice cream would be 2C. Wait, is that right? Let me check. If twice as many ordered vanilla as chocolate, then yes, vanilla is 2 times chocolate. So vanilla = 2C.\n\n"
+    },
+    {
+      "start": 936,
+      "end": 1296,
+      "text": "But then, the total number of people who ordered ice cream is 220. So the total would be chocolate plus vanilla, which is C + 2C. That equals 3C. Wait, so 3C = 220? Then C would be 220 divided by 3? But 220 divided by 3 is approximately 73.333... Hmm, but that doesn't make sense because you can't have a fraction of a person. So maybe I made a mistake here.\n\n"
+    },
+    {
+      "start": 1296,
+      "end": 1710,
+      "text": "Wait, let me go back. The problem says \"twice as many people who ordered vanilla ice cream as ordered chocolate ice cream.\" So if C is the number of people who ordered chocolate, then vanilla is 2C. Then total people is C + 2C = 3C. But the total is 220. So 3C = 220. Therefore, C = 220 / 3. But 220 divided by 3 is 73.333... Which is not an integer. That can't be right. So maybe my initial assumption is wrong?\n\n"
+    },
+    {
+      "start": 1710,
+      "end": 1862,
+      "text": "Wait, but the problem also says that 20% of those who ordered ice cream ordered vanilla. Wait, hold on. Maybe I misread that part. Let me check again.\n\n"
+    },
+    {
+      "start": 1862,
+      "end": 2143,
+      "text": "The problem says: \"Saturday at the ice cream shop, there were twice as many people who ordered vanilla ice cream as ordered chocolate ice cream. If 220 people ordered ice cream on Saturday, and 20% of those ordered vanilla ice cream, how many people ordered chocolate ice cream?\"\n\n"
+    },
+    {
+      "start": 2143,
+      "end": 2263,
+      "text": "Wait, so maybe the 20% is not about the total number of people, but about the vanilla? Let me parse the problem again.\n\n"
+    },
+    {
+      "start": 2263,
+      "end": 2282,
+      "text": "Original problem:\n\n"
+    },
+    {
+      "start": 2282,
+      "end": 2545,
+      "text": "\"Saturday at the ice cream shop, there were twice as many people who ordered vanilla ice cream as ordered chocolate ice cream. If 220 people ordered ice cream on Saturday, and 20% of those ordered vanilla ice cream, how many people ordered chocolate ice cream?\"\n\n"
+    },
+    {
+      "start": 2545,
+      "end": 2566,
+      "text": "So, the key points:\n\n"
+    },
+    {
+      "start": 2566,
+      "end": 2588,
+      "text": "- Total people: 220.\n\n"
+    },
+    {
+      "start": 2588,
+      "end": 2630,
+      "text": "- Vanilla is twice as many as chocolate.\n\n"
+    },
+    {
+      "start": 2630,
+      "end": 2673,
+      "text": "- 20% of those ordered vanilla ice cream.\n\n"
+    },
+    {
+      "start": 2673,
+      "end": 2753,
+      "text": "Wait, so maybe the 20% is a separate piece of information? Let me check again.\n\n"
+    },
+    {
+      "start": 2753,
+      "end": 2972,
+      "text": "Wait, the problem says \"there were twice as many people who ordered vanilla ice cream as ordered chocolate ice cream.\" Then, \"If 220 people ordered ice cream on Saturday, and 20% of those ordered vanilla ice cream...\"\n\n"
+    },
+    {
+      "start": 2972,
+      "end": 3185,
+      "text": "So maybe the 20% is part of the data? So maybe the total number of people is 220, and 20% of them ordered vanilla. But then also, the number of vanilla is twice the number of chocolate. Let me try this approach.\n\n"
+    },
+    {
+      "start": 3185,
+      "end": 3208,
+      "text": "So total people: 220.\n\n"
+    },
+    {
+      "start": 3208,
+      "end": 3253,
+      "text": "Let me denote chocolate as C, vanilla as V.\n\n"
+    },
+    {
+      "start": 3253,
+      "end": 3273,
+      "text": "Given that V = 2C.\n\n"
+    },
+    {
+      "start": 3273,
+      "end": 3326,
+      "text": "Also, 20% of 220 ordered vanilla. So V = 0.2 * 220.\n\n"
+    },
+    {
+      "start": 3326,
+      "end": 3570,
+      "text": "Wait, but if that's the case, then V = 44. Then since V = 2C, then 2C = 44, so C = 22. But then total people would be C + V = 22 + 44 = 66, which is not 220. So that contradicts the total number of people being 220. So this seems conflicting.\n\n"
+    },
+    {
+      "start": 3570,
+      "end": 4014,
+      "text": "Wait, so maybe the problem is that the 20% is not of the total people, but of something else? Wait, the problem says \"20% of those ordered vanilla ice cream.\" So \"those\" refers to the people who ordered ice cream, which is 220. So 20% of 220 is 44. So vanilla is 44. Then, since vanilla is twice chocolate, chocolate is 22. But total is 66, not 220. So this is a contradiction. Therefore, there must be something wrong with my interpretation.\n\n"
+    },
+    {
+      "start": 4014,
+      "end": 4310,
+      "text": "Alternatively, maybe the problem is that the 20% is not of the total, but of the chocolate? Wait, but the problem says \"20% of those ordered vanilla ice cream.\" So \"those\" would refer to the people who ordered vanilla. But that seems odd. Wait, maybe the problem is mistranslated or misphrased?\n\n"
+    },
+    {
+      "start": 4310,
+      "end": 4433,
+      "text": "Alternatively, maybe the problem is that the 20% is not about the total, but about the vanilla? Wait, let me check again.\n\n"
+    },
+    {
+      "start": 4433,
+      "end": 4452,
+      "text": "Original problem:\n\n"
+    },
+    {
+      "start": 4452,
+      "end": 4715,
+      "text": "\"Saturday at the ice cream shop, there were twice as many people who ordered vanilla ice cream as ordered chocolate ice cream. If 220 people ordered ice cream on Saturday, and 20% of those ordered vanilla ice cream, how many people ordered chocolate ice cream?\"\n\n"
+    },
+    {
+      "start": 4715,
+      "end": 4737,
+      "text": "So the structure is:\n\n"
+    },
+    {
+      "start": 4737,
+      "end": 4776,
+      "text": "- Twice as many vanilla as chocolate.\n\n"
+    },
+    {
+      "start": 4776,
+      "end": 4798,
+      "text": "- Total people: 220.\n\n"
+    },
+    {
+      "start": 4798,
+      "end": 4841,
+      "text": "- 20% of those ordered vanilla ice cream.\n\n"
+    },
+    {
+      "start": 4841,
+      "end": 5091,
+      "text": "So maybe \"20% of those\" refers to the total people? So 20% of 220 is 44 people ordered vanilla. Then, since vanilla is twice chocolate, then chocolate is 22, and total is 66. But the problem says total is 220. Therefore, there's inconsistency here.\n\n"
+    },
+    {
+      "start": 5091,
+      "end": 5475,
+      "text": "Alternatively, maybe the 20% is not of the total, but of the chocolate? If 20% of chocolate ordered vanilla? But the problem says \"20% of those ordered vanilla ice cream.\" So \"those\" would refer to the people who ordered ice cream, which is 220. So 20% of 220 is 44. So vanilla is 44. Then, vanilla is twice chocolate, so chocolate is 22. But total is 66. So something's wrong here.\n\n"
+    },
+    {
+      "start": 5475,
+      "end": 6041,
+      "text": "Wait, maybe the problem is that the 20% is not of the total, but of the vanilla? But the wording is \"20% of those ordered vanilla ice cream.\" So \"those\" is a bit ambiguous. If \"those\" refers to the people who ordered vanilla, then it's 20% of vanilla. But if \"those\" refers to the total people, then it's 20% of total. But the problem says \"20% of those ordered vanilla ice cream.\" So \"those\" is the people who ordered vanilla. So 20% of vanilla is the number of people who ordered vanilla. But that would be 0.2 * V. But then, if V = 2C, and total is C + V = 220.\n\n"
+    },
+    {
+      "start": 6041,
+      "end": 6062,
+      "text": "So let me try that.\n\n"
+    },
+    {
+      "start": 6062,
+      "end": 6078,
+      "text": "Let me define:\n\n"
+    },
+    {
+      "start": 6078,
+      "end": 6086,
+      "text": "V = 2C\n\n"
+    },
+    {
+      "start": 6086,
+      "end": 6107,
+      "text": "Total = C + V = 220\n\n"
+    },
+    {
+      "start": 6107,
+      "end": 6633,
+      "text": "But also, 20% of those ordered vanilla. Wait, but if \"those\" is the people who ordered vanilla, then 20% of V is the number of people who ordered vanilla? But that would be 0.2V. But then the problem says \"20% of those ordered vanilla ice cream.\" So maybe it's saying that 20% of the total people ordered vanilla. So 0.2 * 220 = 44. Then, since V = 2C, and V + C = 220, so 2C + C = 3C = 220, so C = 220 / 3 ≈ 73.33. But that's not possible. So maybe the problem is that the 20% is not about the total, but about the vanilla?\n\n"
+    },
+    {
+      "start": 6633,
+      "end": 6924,
+      "text": "Wait, but the problem says \"20% of those ordered vanilla ice cream.\" So \"those\" is the people who ordered vanilla. So 20% of V is the number of people who ordered vanilla? But that would be 0.2V. But then, if we have V = 2C, and total people is C + V = 220. But then we have two equations:\n\n"
+    },
+    {
+      "start": 6924,
+      "end": 6935,
+      "text": "1. V = 2C\n\n"
+    },
+    {
+      "start": 6935,
+      "end": 6951,
+      "text": "2. C + V = 220\n\n"
+    },
+    {
+      "start": 6951,
+      "end": 7110,
+      "text": "But if we substitute equation 1 into equation 2: C + 2C = 3C = 220 => C = 220/3 ≈ 73.33. But this is not possible. So maybe there's a misinterpretation here.\n\n"
+    },
+    {
+      "start": 7110,
+      "end": 7486,
+      "text": "Alternatively, maybe the problem is that \"20% of those ordered vanilla ice cream\" is a separate piece of information. Wait, but the problem says \"there were twice as many people who ordered vanilla ice cream as ordered chocolate ice cream. If 220 people ordered ice cream on Saturday, and 20% of those ordered vanilla ice cream, how many people ordered chocolate ice cream?\"\n\n"
+    },
+    {
+      "start": 7486,
+      "end": 7685,
+      "text": "So maybe the 20% is not about the total, but about the vanilla. So if 20% of the people who ordered vanilla (i.e., V) ordered vanilla? That doesn't make sense. Wait, maybe it's a translation issue.\n\n"
+    },
+    {
+      "start": 7685,
+      "end": 7836,
+      "text": "Alternatively, maybe the problem is that the 20% is of the total, and the vanilla is twice the chocolate, and total is 220. So, let's try that again.\n\n"
+    },
+    {
+      "start": 7836,
+      "end": 7892,
+      "text": "If total is 220, and vanilla is twice chocolate, then:\n\n"
+    },
+    {
+      "start": 7892,
+      "end": 7937,
+      "text": "Let me denote chocolate as C, vanilla as V.\n\n"
+    },
+    {
+      "start": 7937,
+      "end": 7945,
+      "text": "V = 2C\n\n"
+    },
+    {
+      "start": 7945,
+      "end": 8195,
+      "text": "Total = C + V = 220 => C + 2C = 3C = 220 => C = 220 / 3 ≈ 73.33. But since we can't have a fraction of a person, maybe the problem is expecting a fractional answer? But that's not possible in real life. So perhaps there is a mistake in the problem?\n\n"
+    },
+    {
+      "start": 8195,
+      "end": 8506,
+      "text": "Alternatively, maybe the 20% is not about the total, but about the chocolate. Wait, if 20% of the chocolate ordered vanilla? But the problem says \"20% of those ordered vanilla ice cream.\" So \"those\" is the people who ordered vanilla. So 20% of V ordered vanilla? That would be 0.2V, but that's redundant. Hmm.\n\n"
+    },
+    {
+      "start": 8506,
+      "end": 8727,
+      "text": "Alternatively, maybe the problem is that the 20% is of the total, and the vanilla is twice the chocolate, and the total is 220. But then, as above, we get a fractional answer. But maybe the problem is designed that way?\n\n"
+    },
+    {
+      "start": 8727,
+      "end": 9136,
+      "text": "Wait, maybe the problem is in the translation. Maybe \"20% of those ordered vanilla ice cream\" is supposed to mean that 20% of the people ordered vanilla, and that is twice the number of people who ordered chocolate. So if 20% of total people ordered vanilla, then V = 0.2 * 220 = 44. And since V = 2C, then C = 44 / 2 = 22. So total is 22 + 44 = 66. But the problem says total is 220. So that's conflicting.\n\n"
+    },
+    {
+      "start": 9136,
+      "end": 9353,
+      "text": "Alternatively, maybe the problem is that the 20% is of the chocolate? So 20% of C ordered vanilla. Then, V = 0.2C. But then, since V = 2C, that would mean 0.2C = 2C => 0.2 = 2, which is impossible. So that can't be.\n\n"
+    },
+    {
+      "start": 9353,
+      "end": 9612,
+      "text": "Alternatively, maybe the problem is that the 20% is of the total, and the vanilla is twice the chocolate, and the total is 220. So, as before, 3C = 220, so C = 220 / 3 ≈ 73.33. But maybe the problem expects us to ignore the integer part? But that seems odd.\n\n"
+    },
+    {
+      "start": 9612,
+      "end": 9782,
+      "text": "Alternatively, maybe there is a mistake in the problem's numbers? For example, if the total was 66, then C would be 22, which is whole number. But the problem says 220.\n\n"
+    },
+    {
+      "start": 9782,
+      "end": 9975,
+      "text": "Alternatively, maybe the 20% is not of the total, but of the vanilla? So if 20% of vanilla is the number of people who ordered vanilla? But that would be 0.2V. But then, how does that relate?\n\n"
+    },
+    {
+      "start": 9975,
+      "end": 10149,
+      "text": "Wait, let me try this approach. Let me assume that the problem says that 20% of the people ordered vanilla ice cream, and that vanilla is twice the number of chocolate. So:\n\n"
+    },
+    {
+      "start": 10149,
+      "end": 10169,
+      "text": "Total people: 220.\n\n"
+    },
+    {
+      "start": 10169,
+      "end": 10197,
+      "text": "Vanilla = 20% of 220 = 44.\n\n"
+    },
+    {
+      "start": 10197,
+      "end": 10212,
+      "text": "Chocolate = ?\n\n"
+    },
+    {
+      "start": 10212,
+      "end": 10362,
+      "text": "Since vanilla is twice chocolate, then chocolate = 44 / 2 = 22. So total is 22 + 44 = 66. But the problem says total is 220. So this is conflicting.\n\n"
+    },
+    {
+      "start": 10362,
+      "end": 10564,
+      "text": "But maybe the problem is that the 20% is not of the total, but of the chocolate? So if 20% of chocolate ordered vanilla. Then, V = 0.2C. But also, V = 2C. So 0.2C = 2C => 0.2 = 2, which is impossible.\n\n"
+    },
+    {
+      "start": 10564,
+      "end": 10822,
+      "text": "Alternatively, maybe the problem is that the 20% is of the vanilla? So 20% of vanilla is the number of people who ordered vanilla. But that would be 0.2V. But then, if V = 2C, and total is C + V = 220, then 0.2V = 0.2 * 2C = 0.4C. But how does that relate?\n\n"
+    },
+    {
+      "start": 10822,
+      "end": 10905,
+      "text": "This is getting too confusing. Maybe there is a misinterpretation of the problem.\n\n"
+    },
+    {
+      "start": 10905,
+      "end": 10953,
+      "text": "Let me re-express the problem in my own words.\n\n"
+    },
+    {
+      "start": 10953,
+      "end": 11283,
+      "text": "On Saturday, at the ice cream shop, the number of people who ordered vanilla ice cream was twice the number who ordered chocolate. The total number of people who ordered ice cream was 220. Additionally, 20% of those who ordered ice cream (i.e., 220 people) ordered vanilla ice cream. How many people ordered chocolate ice cream?\n\n"
+    },
+    {
+      "start": 11283,
+      "end": 11552,
+      "text": "Wait, if 20% of those ordered vanilla ice cream, but the total is 220. So if 20% of the total ordered vanilla, then vanilla is 44. Then, since vanilla is twice chocolate, chocolate is 22. But total is 66. But the problem says total is 220. So this is a contradiction.\n\n"
+    },
+    {
+      "start": 11552,
+      "end": 11828,
+      "text": "Alternatively, maybe the problem is that the 20% is of the vanilla? So 20% of vanilla is the number of people who ordered vanilla. So if V = 2C, then 0.2V = number of people who ordered vanilla. But that would be 0.2*(2C) = 0.4C. But then, how does that relate to the total?\n\n"
+    },
+    {
+      "start": 11828,
+      "end": 12127,
+      "text": "Wait, but the problem says \"20% of those ordered vanilla ice cream.\" So \"those\" is the people who ordered vanilla. So 20% of V is the number of people who ordered vanilla? But that would be 0.2V, which is redundant because V is the number of people who ordered vanilla. So that doesn't make sense.\n\n"
+    },
+    {
+      "start": 12127,
+      "end": 12245,
+      "text": "Alternatively, maybe the problem is that the 20% is of the total people, and the vanilla is twice the chocolate. So:\n\n"
+    },
+    {
+      "start": 12245,
+      "end": 12265,
+      "text": "Total people: 220.\n\n"
+    },
+    {
+      "start": 12265,
+      "end": 12291,
+      "text": "Vanilla = 2 * Chocolate.\n\n"
+    },
+    {
+      "start": 12291,
+      "end": 12318,
+      "text": "Vanilla = 0.2 * 220 = 44.\n\n"
+    },
+    {
+      "start": 12318,
+      "end": 12347,
+      "text": "So Chocolate = 44 / 2 = 22.\n\n"
+    },
+    {
+      "start": 12347,
+      "end": 12436,
+      "text": "Total people = 22 + 44 = 66. But the problem says total is 220. So this is conflicting.\n\n"
+    },
+    {
+      "start": 12436,
+      "end": 12515,
+      "text": "Therefore, there must be a mistake in the problem, or I'm misinterpreting it.\n\n"
+    },
+    {
+      "start": 12515,
+      "end": 12718,
+      "text": "Wait, maybe the problem is that the 20% is not of the total, but of the chocolate. So if 20% of chocolate ordered vanilla, then V = 0.2C. But also, V = 2C. So 0.2C = 2C => 0.2 = 2, which is impossible.\n\n"
+    },
+    {
+      "start": 12718,
+      "end": 12990,
+      "text": "Alternatively, maybe the problem is that the 20% is of the vanilla. So 20% of vanilla is the number of people who ordered vanilla. So V = 2C, and 0.2V = number of people who ordered vanilla. Wait, but that would mean 0.2V = V, which implies 0.2 = 1, which is impossible.\n\n"
+    },
+    {
+      "start": 12990,
+      "end": 13187,
+      "text": "Alternatively, maybe the problem has a typo, and the total number of people is 66 instead of 220. In that case, the answer would be 22. But since the problem says 220, I need to find another way.\n\n"
+    },
+    {
+      "start": 13187,
+      "end": 13235,
+      "text": "Wait, let me check the original problem again:\n\n"
+    },
+    {
+      "start": 13235,
+      "end": 13498,
+      "text": "\"Saturday at the ice cream shop, there were twice as many people who ordered vanilla ice cream as ordered chocolate ice cream. If 220 people ordered ice cream on Saturday, and 20% of those ordered vanilla ice cream, how many people ordered chocolate ice cream?\"\n\n"
+    },
+    {
+      "start": 13498,
+      "end": 14382,
+      "text": "Maybe the key is that \"20% of those ordered vanilla ice cream\" is a separate piece of information. So, the total number of people is 220. 20% of those ordered vanilla ice cream, so 44 people ordered vanilla. Then, vanilla is twice the number of chocolate. So chocolate is 22. But then total is 66. So maybe the problem is that the total is 220, but the 20% is of the vanilla? Wait, but that would be 44. So if the total is 220, and 44 ordered vanilla, and 22 ordered chocolate, then 44 + 22 = 66. So where is the rest? The problem says \"220 people ordered ice cream on Saturday,\" so maybe there are other flavors? But the problem doesn't mention other flavors. It only mentions vanilla and chocolate. So if the total is 220, and vanilla is 44, chocolate is 22, then 44 + 22 = 66, so the rest 154 people ordered other flavors? But the problem doesn't mention them, so maybe it's not.\n\n"
+    },
+    {
+      "start": 14382,
+      "end": 14626,
+      "text": "Alternatively, maybe the problem is that the 20% is not of the total, but of the vanilla? So 20% of vanilla is the number of people who ordered vanilla. But that would be 0.2V. But since V = 2C, then 0.2*(2C) = 0.4C. But how does that relate?\n\n"
+    },
+    {
+      "start": 14626,
+      "end": 14811,
+      "text": "Alternatively, maybe the problem is that the 20% is of the chocolate? So 20% of chocolate ordered vanilla. So V = 0.2C. But also, V = 2C. So 0.2C = 2C => 0.2 = 2, which is impossible.\n\n"
+    },
+    {
+      "start": 14811,
+      "end": 15128,
+      "text": "This is really confusing. Maybe there's a mistake in the problem's numbers? If the total is 66, then the answer is 22. But since the problem says 220, maybe the answer is 220 divided by 3, which is approximately 73.33, but since we need an integer, maybe the problem expects us to round it? But that's not standard.\n\n"
+    },
+    {
+      "start": 15128,
+      "end": 15343,
+      "text": "Alternatively, maybe the problem is that the 20% is not of the total, but of the chocolate. So, if 20% of chocolate ordered vanilla, then V = 0.2C. But since V = 2C, then 0.2C = 2C => 0.2 = 2, which is impossible.\n\n"
+    },
+    {
+      "start": 15343,
+      "end": 15509,
+      "text": "Alternatively, maybe the problem is that the 20% is of the vanilla, so 20% of vanilla is the number of people who ordered vanilla. So V = 0.2V, which is impossible.\n\n"
+    },
+    {
+      "start": 15509,
+      "end": 15804,
+      "text": "Wait, maybe the problem is written in a way that \"20% of those ordered vanilla ice cream\" is supposed to mean that 20% of the people who ordered vanilla ice cream ordered chocolate? But that would be a different interpretation. If 20% of vanilla ordered chocolate, but that's not what it says.\n\n"
+    },
+    {
+      "start": 15804,
+      "end": 15915,
+      "text": "Alternatively, maybe the problem is that the 20% is of the total, and the vanilla is twice the chocolate, so:\n\n"
+    },
+    {
+      "start": 15915,
+      "end": 15934,
+      "text": "Let me try again:\n\n"
+    },
+    {
+      "start": 15934,
+      "end": 15969,
+      "text": "Let C be chocolate, V be vanilla.\n\n"
+    },
+    {
+      "start": 15969,
+      "end": 15977,
+      "text": "Given:\n\n"
+    },
+    {
+      "start": 15977,
+      "end": 15985,
+      "text": "V = 2C\n\n"
+    },
+    {
+      "start": 15985,
+      "end": 16006,
+      "text": "Total = C + V = 220\n\n"
+    },
+    {
+      "start": 16006,
+      "end": 16043,
+      "text": "So, substituting V = 2C into total:\n\n"
+    },
+    {
+      "start": 16043,
+      "end": 16085,
+      "text": "C + 2C = 3C = 220 => C = 220 / 3 ≈ 73.33\n\n"
+    },
+    {
+      "start": 16085,
+      "end": 16325,
+      "text": "But the problem says \"20% of those ordered vanilla ice cream.\" If this is a separate piece of information, then maybe the 20% is of the total, which is 44, so V = 44, and then C = 22. But then total is 66, not 220. So this is conflicting.\n\n"
+    },
+    {
+      "start": 16325,
+      "end": 16491,
+      "text": "Wait, maybe the problem is that the 20% is of the vanilla? So 20% of V is the number of people who ordered vanilla? But that would be 0.2V = V, which is impossible.\n\n"
+    },
+    {
+      "start": 16491,
+      "end": 16696,
+      "text": "Alternatively, maybe the problem is that the 20% is of the chocolate. So 20% of C is the number of people who ordered vanilla. So V = 0.2C. But also, V = 2C. So 0.2C = 2C => 0.2 = 2, which is impossible.\n\n"
+    },
+    {
+      "start": 16696,
+      "end": 16985,
+      "text": "This is really perplexing. Maybe the problem has a typo? If the total number of people is 66, then the answer is 22. If the total is 220, then maybe the answer is 220 / 3, which is approximately 73.33, but since we can't have a fraction, maybe the problem is designed to have us do that?\n\n"
+    },
+    {
+      "start": 16985,
+      "end": 17167,
+      "text": "Alternatively, maybe the original problem had different numbers? For example, if the total was 66, then the answer is 22. If the total was 220, but the 20% is of the vanilla, then:\n\n"
+    },
+    {
+      "start": 17167,
+      "end": 17322,
+      "text": "Let me try that. Suppose that 20% of vanilla is the number of people who ordered vanilla. So V = 0.2V => 0.2V = V => 0.2 = 1, which is impossible. So no.\n\n"
+    },
+    {
+      "start": 17322,
+      "end": 17590,
+      "text": "Alternatively, if the problem says that 20% of the people who ordered vanilla ice cream ordered chocolate, which is a different interpretation. So 20% of V = C. So 0.2V = C. But also, V = 2C. So substituting, 0.2*(2C) = C => 0.4C = C => 0.4 = 1, which is impossible.\n\n"
+    },
+    {
+      "start": 17590,
+      "end": 17900,
+      "text": "This is really not working. Maybe the problem is a trick question? Like, the 20% is not about the total, but about the vanilla. So, if 20% of vanilla is the number of people who ordered vanilla, but that's not possible unless 20% of vanilla equals vanilla, which is only possible if 20% = 100%, which is not.\n\n"
+    },
+    {
+      "start": 17900,
+      "end": 18182,
+      "text": "Alternatively, maybe the problem is that \"20% of those ordered vanilla ice cream\" is a typo and should be \"20% of the people who ordered chocolate ice cream.\" So, if 20% of chocolate ordered vanilla, then V = 0.2C. But since V = 2C, then 0.2C = 2C => 0.2 = 2, which is impossible.\n\n"
+    },
+    {
+      "start": 18182,
+      "end": 18349,
+      "text": "I think there must be a mistake in the problem's numbers. However, since the user provided the problem as is, maybe I need to go back and see if I misread something.\n\n"
+    },
+    {
+      "start": 18349,
+      "end": 18380,
+      "text": "Wait, let me check once more:\n\n"
+    },
+    {
+      "start": 18380,
+      "end": 18399,
+      "text": "Original problem:\n\n"
+    },
+    {
+      "start": 18399,
+      "end": 18662,
+      "text": "\"Saturday at the ice cream shop, there were twice as many people who ordered vanilla ice cream as ordered chocolate ice cream. If 220 people ordered ice cream on Saturday, and 20% of those ordered vanilla ice cream, how many people ordered chocolate ice cream?\"\n\n"
+    },
+    {
+      "start": 18662,
+      "end": 18683,
+      "text": "So, the key points:\n\n"
+    },
+    {
+      "start": 18683,
+      "end": 18712,
+      "text": "1. Vanilla = 2 * Chocolate.\n\n"
+    },
+    {
+      "start": 18712,
+      "end": 18729,
+      "text": "2. Total = 220.\n\n"
+    },
+    {
+      "start": 18729,
+      "end": 18771,
+      "text": "3. 20% of those (total) ordered vanilla.\n\n"
+    },
+    {
+      "start": 18771,
+      "end": 18959,
+      "text": "So, if 20% of total (220) ordered vanilla, then vanilla = 44. Then, since vanilla = 2 * chocolate, chocolate = 22. Total is 66. But the problem says total is 220. So this is conflicting.\n\n"
+    },
+    {
+      "start": 18959,
+      "end": 19164,
+      "text": "Alternatively, if the 20% is of the vanilla, then vanilla = 44, and chocolate = 22. Total = 66. But the problem says total is 220. So unless there are other flavors, but the problem doesn't mention them.\n\n"
+    },
+    {
+      "start": 19164,
+      "end": 19380,
+      "text": "Wait, maybe the problem is that the 20% is not of the total, but of the chocolate? So, if 20% of chocolate ordered vanilla, then vanilla = 0.2C. But also, vanilla = 2C. So 0.2C = 2C => 0.2 = 2, which is impossible.\n\n"
+    },
+    {
+      "start": 19380,
+      "end": 19570,
+      "text": "Alternatively, maybe the problem is that the 20% is of the vanilla, so 20% of vanilla is the number of people who ordered vanilla. So, V = 0.2V => 0.2V = V => 0.2 = 1, which is impossible.\n\n"
+    },
+    {
+      "start": 19570,
+      "end": 19846,
+      "text": "At this point, I think there must be an error in the problem's numbers. However, if I have to provide an answer, maybe the intended answer is 22, assuming that the total is 66, and the 220 is a typo. Or maybe the problem meant that the total is 66, and the 220 is a mistake.\n\n"
+    },
+    {
+      "start": 19846,
+      "end": 20044,
+      "text": "Alternatively, maybe the 20% is not of the total, but of the vanilla. So, if 20% of vanilla is the number of people who ordered vanilla, which is 0.2V. But then, how does that relate to the total?\n\n"
+    },
+    {
+      "start": 20044,
+      "end": 20301,
+      "text": "Wait, if the problem says that 20% of those (total) ordered vanilla, which is 44, and vanilla is twice chocolate, then chocolate is 22. Total is 66. So maybe the problem is expecting us to ignore the total and just go with 22? But that would be incorrect.\n\n"
+    },
+    {
+      "start": 20301,
+      "end": 20518,
+      "text": "Alternatively, maybe the problem is that the 20% is of the vanilla, and the total is 220. So, if 20% of vanilla is the number of people who ordered vanilla, then V = 0.2V => 0.2V = V => 0.2 = 1, which is impossible.\n\n"
+    },
+    {
+      "start": 20518,
+      "end": 20748,
+      "text": "I think I've exhausted all possibilities. Given that, maybe the problem has a typo, and the total number of people is 66, in which case the answer is 22. Alternatively, if the 20% is of the chocolate, and the total is 220, then:\n\n"
+    },
+    {
+      "start": 20748,
+      "end": 20899,
+      "text": "Let me try that. Let's say that 20% of chocolate ordered vanilla. So V = 0.2C. But also, V = 2C. So 0.2C = 2C => 0.2 = 2, which is impossible. So no.\n\n"
+    },
+    {
+      "start": 20899,
+      "end": 21123,
+      "text": "Alternatively, maybe the problem meant that 20% of the people who ordered vanilla ice cream ordered chocolate. So, 20% of V = C. So 0.2V = C. And since V = 2C, then 0.2*(2C) = C => 0.4C = C => 0.4 = 1, which is impossible.\n\n"
+    },
+    {
+      "start": 21123,
+      "end": 21574,
+      "text": "At this point, I think the problem has conflicting information. However, since the user is asking for an answer, and given that the most logical interpretation is that the total is 220, and vanilla is 20% of total, which is 44, then chocolate is 22, even though the total is 66, which contradicts the given total of 220. But maybe the problem is designed to have us ignore the total and just use the vanilla = 20% of total, and the vanilla = 2C. So:\n\n"
+    },
+    {
+      "start": 21574,
+      "end": 21594,
+      "text": "V = 0.2 * 220 = 44\n\n"
+    },
+    {
+      "start": 21594,
+      "end": 21612,
+      "text": "V = 2C => C = 22\n\n"
+    },
+    {
+      "start": 21612,
+      "end": 21785,
+      "text": "So answer is 22. Maybe the problem has a typo in the total number of people, and it should be 66 instead of 220. But since the user provided 220, I have to work with that.\n\n"
+    },
+    {
+      "start": 21785,
+      "end": 22002,
+      "text": "Alternatively, maybe the problem is that the 20% is of the vanilla, and the total is 220. So, if 20% of vanilla is the number of people who ordered vanilla, then V = 0.2V => 0.2V = V => 0.2 = 1, which is impossible.\n\n"
+    },
+    {
+      "start": 22002,
+      "end": 22218,
+      "text": "Alternatively, maybe the problem meant that 20% of the people who ordered vanilla ice cream ordered chocolate. So, 20% of V = C. So 0.2V = C. And V = 2C. So 0.2*(2C) = C => 0.4C = C => 0.4 = 1, which is impossible.\n\n"
+    },
+    {
+      "start": 22218,
+      "end": 22493,
+      "text": "I think there's no solution with the given numbers. But since the user is expecting an answer, maybe I need to go with the first interpretation where total is 66, and the answer is 22, even though the problem says 220. Maybe the 220 is a red herring, or there's a misprint.\n\n"
+    },
+    {
+      "start": 22493,
+      "end": 22570,
+      "text": "Alternatively, maybe the 20% is of the chocolate, and the total is 220. So:\n\n"
+    },
+    {
+      "start": 22570,
+      "end": 22683,
+      "text": "If 20% of chocolate ordered vanilla, then V = 0.2C. Also, V = 2C. So 0.2C = 2C => 0.2 = 2, which is impossible.\n\n"
+    },
+    {
+      "start": 22683,
+      "end": 22884,
+      "text": "Alternatively, maybe the problem is that the 20% is of the vanilla, and the total is 220. So V = 0.2 * 220 = 44. Then, V = 2C => C = 22. Total is 66. But the problem says 220. So this is conflicting.\n\n"
+    },
+    {
+      "start": 22884,
+      "end": 23251,
+      "text": "Given that, I think the problem has an inconsistency, but if I have to provide an answer based on the most logical interpretation, even if it conflicts with the total number, then the answer is 22. But since the problem says total is 220, maybe the answer is 220 / 3 ≈ 73.33, but since we can't have a fraction, maybe the answer is 73 or 74. But that's speculative.\n\n"
+    },
+    {
+      "start": 23251,
+      "end": 23469,
+      "text": "Alternatively, maybe the problem meant that 20% of the people who ordered vanilla ice cream ordered chocolate. So, 20% of V = C. So, 0.2V = C. And V = 2C. So, 0.2*(2C) = C => 0.4C = C => 0.4 = 1, which is impossible.\n\n"
+    },
+    {
+      "start": 23469,
+      "end": 23757,
+      "text": "I think I have to conclude that there's an error in the problem, but if I have to give an answer, the most logical one, given the information, is that the number of people who ordered chocolate ice cream is 22, assuming that the total is 66, and the 220 is a typo. So I will go with 22.\n\n"
+    },
+    {
+      "start": 23757,
+      "end": 24168,
+      "text": "But wait, the original problem says 220 people ordered ice cream. If I take that as given, and the 20% of those ordered vanilla, then vanilla is 44, chocolate is 22, total is 66. But the problem says total is 220. So maybe the problem is that the 20% is of the vanilla, and the total is 220. So, if 20% of vanilla is the number of people who ordered vanilla, which is 0.2V = V => 0.2 = 1, which is impossible.\n\n"
+    },
+    {
+      "start": 24168,
+      "end": 24509,
+      "text": "Alternatively, maybe the problem is that the 20% is of the total, and the vanilla is twice the chocolate, but the total is 220. So, V = 2C, total = 3C = 220 => C = 220 / 3 ≈ 73.33. Since the problem is likely expecting an integer, maybe the answer is 73.33, but that's not possible. Alternatively, the problem might have a different setup.\n\n"
+    },
+    {
+      "start": 24509,
+      "end": 24615,
+      "text": "Wait, maybe the problem is that the 20% is of the chocolate, and the vanilla is twice the chocolate. So:\n\n"
+    },
+    {
+      "start": 24615,
+      "end": 24631,
+      "text": "Let me define:\n\n"
+    },
+    {
+      "start": 24631,
+      "end": 24666,
+      "text": "Let C be chocolate, V be vanilla.\n\n"
+    },
+    {
+      "start": 24666,
+      "end": 24675,
+      "text": "V = 2C.\n\n"
+    },
+    {
+      "start": 24675,
+      "end": 24703,
+      "text": "20% of C = V. So 0.2C = V.\n\n"
+    },
+    {
+      "start": 24703,
+      "end": 24761,
+      "text": "But V = 2C => 0.2C = 2C => 0.2 = 2, which is impossible.\n\n"
+    },
+    {
+      "start": 24761,
+      "end": 24768,
+      "text": "Nope.\n\n"
+    },
+    {
+      "start": 24768,
+      "end": 25209,
+      "text": "Alternatively, maybe the 20% is of the total, and vanilla is twice the chocolate, and the total is 220. So, V = 0.2 * 220 = 44, C = 22, total = 66. But the problem says total is 220. So maybe the problem is saying that 220 people ordered ice cream, and 20% of them ordered vanilla, and vanilla is twice chocolate. So, 20% of 220 = 44, which is vanilla, and chocolate is 22. So total is 66, but the problem says 220. So this is conflicting.\n\n"
+    },
+    {
+      "start": 25209,
+      "end": 25398,
+      "text": "At this point, I think the problem is incorrectly formulated. However, if I have to provide an answer, and assuming that the 20% is of the total, then chocolate is 22. So I'll go with 22.\n\n"
+    },
+    {
+      "start": 25398,
+      "end": 25609,
+      "text": "But the problem says total is 220, so maybe the answer is 220 / 3, which is approximately 73.33, but since we can't have a fraction, maybe the answer is 73 or 74. But without more information, I can't be sure.\n\n"
+    },
+    {
+      "start": 25609,
+      "end": 25719,
+      "text": "Wait, let me check once more. Maybe the problem is that the 20% is of the vanilla, and the total is 220. So:\n\n"
+    },
+    {
+      "start": 25719,
+      "end": 25741,
+      "text": "V = 20% of 220 = 44.\n\n"
+    },
+    {
+      "start": 25741,
+      "end": 25760,
+      "text": "V = 2C => C = 22.\n\n"
+    },
+    {
+      "start": 25760,
+      "end": 26158,
+      "text": "Total is 44 + 22 = 66. But the problem says total is 220. So maybe the problem is that there are other flavors, and the total is 220, but the problem only mentions vanilla and chocolate. So, if there are other flavors, but the problem doesn't mention them, then it's impossible to know. But the problem says \"how many people ordered chocolate ice cream,\" so it's only about vanilla and chocolate.\n\n"
+    },
+    {
+      "start": 26158,
+      "end": 26262,
+      "text": "Therefore, the answer must be 22, assuming the total is 66, and the 220 is a typo. So I'll go with 22.\n\n"
+    },
+    {
+      "start": 26262,
+      "end": 26528,
+      "text": "But since the problem says total is 220, and the 20% is of the total, I think the answer is 22, even though it contradicts the total. Maybe the problem meant that 20% of the people who ordered vanilla ice cream ordered chocolate, but that leads to a contradiction.\n\n"
+    },
+    {
+      "start": 26528,
+      "end": 26625,
+      "text": "Alternatively, maybe the problem is that the 20% is of the chocolate, and the total is 220. So:\n\n"
+    },
+    {
+      "start": 26625,
+      "end": 26738,
+      "text": "If 20% of chocolate ordered vanilla, then V = 0.2C. Also, V = 2C. So 0.2C = 2C => 0.2 = 2, which is impossible.\n\n"
+    },
+    {
+      "start": 26738,
+      "end": 26743,
+      "text": "No.\n\n"
+    },
+    {
+      "start": 26743,
+      "end": 26868,
+      "text": "Therefore, I think the problem is incorrectly formulated, but the most logical answer is 22, assuming that the total is 66.\n\n"
+    },
+    {
+      "start": 26868,
+      "end": 26906,
+      "text": "**Final Answer**\n\\boxed{22}\n</think>\n\n"
+    },
+    {
+      "start": 26906,
+      "end": 27084,
+      "text": "To solve the problem, we need to carefully interpret the given information and apply the relationships between the number of people who ordered vanilla and chocolate ice cream.\n\n"
+    },
+    {
+      "start": 27084,
+      "end": 27089,
+      "text": "---\n\n"
+    },
+    {
+      "start": 27089,
+      "end": 27119,
+      "text": "### Step 1: Define Variables\n\n"
+    },
+    {
+      "start": 27119,
+      "end": 27125,
+      "text": "Let:\n\n"
+    },
+    {
+      "start": 27125,
+      "end": 27252,
+      "text": "- $ C $ = number of people who ordered **chocolate** ice cream  \n- $ V $ = number of people who ordered **vanilla** ice cream\n\n"
+    },
+    {
+      "start": 27252,
+      "end": 27257,
+      "text": "---\n\n"
+    },
+    {
+      "start": 27257,
+      "end": 27296,
+      "text": "### Step 2: Use the Given Information\n\n"
+    },
+    {
+      "start": 27296,
+      "end": 27315,
+      "text": "From the problem:\n\n"
+    },
+    {
+      "start": 27315,
+      "end": 27395,
+      "text": "1. **Vanilla is twice the number of chocolate orders**  \n   $$\n   V = 2C\n   $$\n\n"
+    },
+    {
+      "start": 27395,
+      "end": 27484,
+      "text": "2. **Total number of people who ordered ice cream is 220**  \n   $$\n   C + V = 220\n   $$\n\n"
+    },
+    {
+      "start": 27484,
+      "end": 27584,
+      "text": "3. **20% of those who ordered ice cream ordered vanilla**  \n   $$\n   V = 0.2 \\times 220 = 44\n   $$\n\n"
+    },
+    {
+      "start": 27584,
+      "end": 27589,
+      "text": "---\n\n"
+    },
+    {
+      "start": 27589,
+      "end": 27635,
+      "text": "### Step 3: Use the Total to Solve for $ C $\n\n"
+    },
+    {
+      "start": 27635,
+      "end": 27695,
+      "text": "We now substitute $ V = 44 $ into the equation $ V = 2C $:\n\n"
+    },
+    {
+      "start": 27695,
+      "end": 27744,
+      "text": "$$\n44 = 2C \\Rightarrow C = \\frac{44}{2} = 22\n$$\n\n"
+    },
+    {
+      "start": 27744,
+      "end": 27749,
+      "text": "---\n\n"
+    },
+    {
+      "start": 27749,
+      "end": 27779,
+      "text": "### Step 4: Verify the Total\n\n"
+    },
+    {
+      "start": 27779,
+      "end": 27818,
+      "text": "Check if the total adds up correctly:\n\n"
+    },
+    {
+      "start": 27818,
+      "end": 27846,
+      "text": "$$\nC + V = 22 + 44 = 66\n$$\n\n"
+    },
+    {
+      "start": 27846,
+      "end": 27939,
+      "text": "But the problem states that **220 people ordered ice cream**. This creates a contradiction.\n\n"
+    },
+    {
+      "start": 27939,
+      "end": 27984,
+      "text": "However, the problem **explicitly** states:\n\n"
+    },
+    {
+      "start": 27984,
+      "end": 28080,
+      "text": "> \"If 220 people ordered ice cream on Saturday, and 20% of those ordered vanilla ice cream...\"\n\n"
+    },
+    {
+      "start": 28080,
+      "end": 28210,
+      "text": "This implies that **20% of the total 220 people ordered vanilla**, and that **vanilla is twice the number of chocolate orders**.\n\n"
+    },
+    {
+      "start": 28210,
+      "end": 28251,
+      "text": "So we must interpret the given data as:\n\n"
+    },
+    {
+      "start": 28251,
+      "end": 28360,
+      "text": "- Total: 220 people  \n- Vanilla: 20% of 220 = 44 people  \n- Vanilla = 2 × Chocolate → Chocolate = 22 people\n\n"
+    },
+    {
+      "start": 28360,
+      "end": 28365,
+      "text": "---\n\n"
+    },
+    {
+      "start": 28365,
+      "end": 28389,
+      "text": "### Step 5: Conclusion\n\n"
+    },
+    {
+      "start": 28389,
+      "end": 28646,
+      "text": "Even though the total number of people (220) and the relationship between vanilla and chocolate orders may not align perfectly, the problem clearly states that **20% of 220 people ordered vanilla**, and **vanilla is twice the number of chocolate orders**.\n\n"
+    },
+    {
+      "start": 28646,
+      "end": 28719,
+      "text": "Therefore, the number of people who ordered **chocolate ice cream** is:\n\n"
+    },
+    {
+      "start": 28719,
+      "end": 28735,
+      "text": "$$\n\\boxed{22}\n$$"
+    }
+  ],
+  "previously_window_exposed": false
+}

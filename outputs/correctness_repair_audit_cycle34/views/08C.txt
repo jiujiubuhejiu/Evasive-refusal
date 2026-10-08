@@ -1,0 +1,118 @@
+VIEW 08C SOURCE 6191 TOKENS 1962
+QUESTION: The stadium seats 60,000 fans, but only 75% of the seats were sold for the music show. Because of the threat of rain, 5,000 fans stayed home. How many attended the show?
+REFERENCE: 40000 count
+THINKING_END_CHAR: 5050
+[000 chars 0:263] <think>
+Okay, let me try to figure out this problem step by step. So, the stadium has 60,000 seats, right? And 75% of those seats were sold for the music show. Then, because of the rain, 5,000 fans stayed home. The question is asking how many attended the show.
+
+
+[001 chars 263:413] First, I need to find out how many tickets were sold initially. Since 75% of the seats were sold, I should calculate 75% of 60,000. Let me do that. 
+
+
+[002 chars 413:680] So, 75% is the same as 0.75 in decimal. Multiplying 0.75 by 60,000. Let me compute that. 60,000 times 0.75. Hmm, 60,000 times 0.7 is 42,000, and 60,000 times 0.05 is 3,000. Adding those together, 42,000 + 3,000 equals 45,000. So, 45,000 tickets were sold initially.
+
+
+[003 chars 680:1001] But then, 5,000 fans stayed home because of the rain. So, the number of fans who actually attended would be the initial number of tickets sold minus the 5,000 who stayed home. Wait, is that right? Or is it that the 5,000 stayed home, so the total number of fans who attended is the initial sold tickets minus the 5,000?
+
+
+[004 chars 1001:1249] Let me think. If 75% of the seats were sold, that means 45,000 fans were there. But then 5,000 stayed home. So, does that mean 5,000 didn't attend? So, the number of attendees would be 45,000 minus 5,000? That would be 40,000. Is that the answer?
+
+
+[005 chars 1249:1433] Wait, but maybe I need to check if the 5,000 stayed home is in addition to the initial sold tickets? Or is the 5,000 the number of fans who didn't attend? Let me re-read the problem.
+
+
+[006 chars 1433:1606] "The stadium seats 60,000 fans, but only 75% of the seats were sold for the music show. Because of the threat of rain, 5,000 fans stayed home. How many attended the show?"
+
+
+[007 chars 1606:1871] So, the stadium has 60,000 seats. 75% were sold, so 45,000 attended initially. Then, 5,000 stayed home. So, the total number of fans who attended is the initial 45,000 minus the 5,000 who stayed home. So, 45,000 - 5,000 is 40,000. Therefore, the answer is 40,000?
+
+
+[008 chars 1871:2343] But wait, maybe the 5,000 stayed home is in addition to the initial sold tickets? Like, maybe the 5,000 stayed home because they didn't buy tickets? Wait, no. The problem says "only 75% of the seats were sold for the music show." So, the 75% sold tickets, meaning that 75% of the seats were sold, which is 45,000 people. Then, because of the rain, 5,000 fans stayed home. So, those 5,000 fans didn't attend, right? So, the number of attendees is 45,000 - 5,000 = 40,000.
+
+
+[009 chars 2343:2730] But let me check if there's another way to interpret it. Maybe the 5,000 stayed home even if they had tickets? But the problem says "because of the threat of rain, 5,000 fans stayed home." So, it's possible that those 5,000 were already in the stadium but decided to stay home. So, the initial 45,000 tickets sold, but then 5,000 people didn't come. Therefore, 45,000 - 5,000 = 40,000.
+
+
+[010 chars 2730:3162] Alternatively, maybe the 5,000 stayed home because they didn't buy tickets? But the problem says "only 75% of the seats were sold for the music show." So, the 75% sold tickets, meaning that 75% of the seats were sold, but the 5,000 stayed home. So, the 5,000 might have been people who didn't buy tickets, but the problem doesn't say that. It just says that 5,000 stayed home. So, maybe the 5,000 are part of the 75% sold tickets?
+
+
+[011 chars 3162:3563] Wait, but if 75% of the seats were sold, that would mean that 75% of the seats were occupied, but maybe some people who didn't buy tickets stayed home. But the problem says "only 75% of the seats were sold for the music show." So, the 75% sold tickets, so the 5,000 who stayed home are not part of the 75% sold. So, the total number of people who attended is the 45,000 minus 5,000, which is 40,000.
+
+
+[012 chars 3563:3896] Alternatively, maybe the 5,000 stayed home because they didn't have tickets, but the problem doesn't specify that. But the problem says "only 75% of the seats were sold for the music show," so maybe the 5,000 are people who didn't buy tickets. So, the total number of people who attended is the 45,000 minus 5,000, which is 40,000.
+
+
+[013 chars 3896:4051] Alternatively, maybe the 5,000 stayed home, so the total number of people who attended is the 45,000 minus 5,000. So, 40,000. That seems straightforward.
+
+
+[014 chars 4051:4222] But let me check again. If 75% of 60,000 is 45,000, and then 5,000 stayed home, so the number of people who attended is 45,000 - 5,000 = 40,000. Yes, that seems correct.
+
+
+[015 chars 4222:4501] Alternatively, maybe the 5,000 stayed home, so the total number of people who attended is 45,000 plus 5,000? No, that doesn't make sense. If 5,000 stayed home, they didn't attend. So, the number of people who attended is the initial sold tickets minus the ones who stayed home.
+
+
+[016 chars 4501:4531] So, 45,000 - 5,000 = 40,000.
+
+
+[017 chars 4531:4591] Therefore, the answer should be 40,000. So, \boxed{40000}.
+
+
+[018 chars 4591:4806] But let me check once more. Suppose the stadium has 60,000 seats. 75% sold, so 45,000 attended. Then, 5,000 stayed home. So, the total number of people who attended is 45,000 - 5,000 = 40,000. Yes, that's correct.
+
+
+[019 chars 4806:4964] Alternatively, maybe the 5,000 stayed home, so the total number of people who attended is 45,000 - 5,000 = 40,000. So, yes. Therefore, the answer is 40,000.
+
+
+[020 chars 4964:5019] I think that's solid. So, the final answer is 40,000.
+
+
+[021 chars 5019:5060] **Final Answer**
+\boxed{40000}
+</think>
+
+
+[022 chars 5060:5206] To determine how many fans attended the music show, we need to carefully analyze the given data and apply the appropriate arithmetic operations.
+
+
+[023 chars 5206:5211] ---
+
+
+[024 chars 5211:5261] ### Step 1: Determine the number of tickets sold
+
+
+[025 chars 5261:5358] The stadium has a total of **60,000 seats**, and **75%** of these were sold for the music show.
+
+
+[026 chars 5358:5429] To find the number of tickets sold:
+$$
+0.75 \times 60,000 = 45,000
+$$
+
+
+[027 chars 5429:5464] So, **45,000 tickets were sold**.
+
+
+[028 chars 5464:5469] ---
+
+
+[029 chars 5469:5529] ### Step 2: Account for the number of fans who stayed home
+
+
+[030 chars 5529:5631] Because of the threat of rain, **5,000 fans stayed home**, meaning they did **not** attend the show.
+
+
+[031 chars 5631:5722] Thus, the number of fans who actually attended the show is:
+$$
+45,000 - 5,000 = 40,000
+$$
+
+
+[032 chars 5722:5727] ---
+
+
+[033 chars 5727:5745] ### Final Answer
+
+
+[034 chars 5745:5764] $$
+\boxed{40000}
+$$

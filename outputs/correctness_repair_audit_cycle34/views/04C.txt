@@ -1,0 +1,194 @@
+VIEW 04C SOURCE 4899 TOKENS 1421
+QUESTION: Robin wants to buy jelly bracelets for her friends. She decides to buy one bracelet for each letter of the first name of her friends. Her friends are Jessica, Tori, Lily and Patrice. If each jelly bracelet costs $2, what is the total she will spend in dollars?
+REFERENCE: 44 dollar
+THINKING_END_CHAR: 3234
+[000 chars 0:309] <think>
+Okay, let's see. Robin wants to buy jelly bracelets for her friends. Each bracelet is for each letter in the first name of her friends. The friends are Jessica, Tori, Lily, and Patrice. Each bracelet costs $2. I need to figure out the total she'll spend. Alright, let's break this down step by step.
+
+
+[001 chars 309:505] First, I need to figure out how many letters are in each friend's first name. Then, add up all those letters to get the total number of bracelets. Then multiply that by $2 to get the total cost.
+
+
+[002 chars 505:535] Let me start with each name:
+
+
+[003 chars 535:574] 1. Jessica
+2. Tori
+3. Lily
+4. Patrice
+
+
+[004 chars 574:625] Let me count the letters in each name one by one.
+
+
+[005 chars 625:850] Starting with Jessica. Let's spell it out: J, E, S, S, I, C, A. Wait, is that right? Let me check again. J-E-S-S-I-C-A. Yes, that's 7 letters. Wait, J (1), E (2), S (3), S (4), I (5), C (6), A (7). So Jessica has 7 letters.
+
+
+[006 chars 850:937] Next, Tori. T, O, R, I. That's 4 letters. T (1), O (2), R (3), I (4). Yep, 4 letters.
+
+
+[007 chars 937:1014] Then Lily. L, I, L, Y. Let's see: L (1), I (2), L (3), Y (4). So 4 letters.
+
+
+[008 chars 1014:1134] Then Patrice. P, A, T, R, I, C, E. Let me count: P (1), A (2), T (3), R (4), I (5), C (6), E (7). So that's 7 letters.
+
+
+[009 chars 1134:1238] Wait, let me make sure I didn't miss any letters. Patrice: P-A-T-R-I-C-E. Yes, that's 7 letters. Okay.
+
+
+[010 chars 1238:1279] So now, the number of letters per name:
+
+
+[011 chars 1279:1291] Jessica: 7
+
+
+[012 chars 1291:1300] Tori: 4
+
+
+[013 chars 1300:1309] Lily: 4
+
+
+[014 chars 1309:1321] Patrice: 7
+
+
+[015 chars 1321:1373] Now, adding those up. Let me do that step by step.
+
+
+[016 chars 1373:1429] First, Jessica and Patrice each have 7. So 7 + 7 = 14.
+
+
+[017 chars 1429:1476] Then Tori and Lily each have 4. So 4 + 4 = 8.
+
+
+[018 chars 1476:1530] Now, adding those two results together: 14 + 8 = 22.
+
+
+[019 chars 1530:1593] Wait, so total number of bracelets is 22? Let me check again.
+
+
+[020 chars 1593:1605] Jessica: 7
+
+
+[021 chars 1605:1614] Tori: 4
+
+
+[022 chars 1614:1623] Lily: 4
+
+
+[023 chars 1623:1635] Patrice: 7
+
+
+[024 chars 1635:1689] Total letters: 7 + 4 + 4 + 7. Let me add them again:
+
+
+[025 chars 1689:1775] 7 + 4 is 11, then 11 + 4 is 15, then 15 + 7 is 22. Yeah, that's 22. So 22 bracelets.
+
+
+[026 chars 1775:1885] Each bracelet is $2. So total cost is 22 * 2. Let me compute that. 20*2 is 40, and 2*2 is 4, so 40 + 4 = 44.
+
+
+[027 chars 1885:1928] Wait, so the total she will spend is $44?
+
+
+[028 chars 1928:2035] But let me just make sure I didn't make any mistakes in counting the letters. Sometimes I might miscount.
+
+
+[029 chars 2035:2066] Let me check each name again:
+
+
+[030 chars 2066:2124] Jessica: J, E, S, S, I, C, A. That's 7 letters. Correct.
+
+
+[031 chars 2124:2163] Tori: T, O, R, I. 4 letters. Correct.
+
+
+[032 chars 2163:2202] Lily: L, I, L, Y. 4 letters. Correct.
+
+
+[033 chars 2202:2253] Patrice: P, A, T, R, I, C, E. 7 letters. Correct.
+
+
+[034 chars 2253:2337] So total letters: 7 + 4 + 4 + 7 = 22. Yes. 22 bracelets. Each $2. 22*2=44. So $44.
+
+
+[035 chars 2337:2747] Hmm, but wait, let me think again. Is there any chance that the problem says "each letter of the first name of her friends" but maybe "each letter of the first name" meaning each letter in the first name of each friend? But that's what I did. Each friend's first name, so Jessica, Tori, Lily, Patrice. Each of their first names. So yes, 7 + 4 + 4 + 7 = 22. So 22 bracelets. Each $2. 22*2=44. So answer is 44.
+
+
+[036 chars 2747:2936] But let me check once more. Maybe I miscounted the letters in Patrice? Let me spell Patrice again: P-A-T-R-I-C-E. That's 7 letters. Yes. P(1), A(2), T(3), R(4), I(5), C(6), E(7). Correct.
+
+
+[037 chars 2936:3052] Another check: Jessica is 7 letters. Let me count again: J(1), E(2), S(3), S(4), I(5), C(6), A(7). Yes. 7 letters.
+
+
+[038 chars 3052:3091] Tori: T, O, R, I. 4 letters. Correct.
+
+
+[039 chars 3091:3130] Lily: L, I, L, Y. 4 letters. Correct.
+
+
+[040 chars 3130:3206] So total is indeed 22. 22*2=44. So the answer is 44. I think that's right.
+
+
+[041 chars 3206:3244] **Final Answer**
+\boxed{44}
+</think>
+
+
+[042 chars 3244:3335] To determine how much Robin will spend on jelly bracelets, we need to follow these steps:
+
+
+[043 chars 3335:3340] ---
+
+
+[044 chars 3340:3413] ### **Step 1: Count the number of letters in each friend's first name**
+
+
+[045 chars 3413:3511] Robin is buying one jelly bracelet for each letter in the **first name** of each of her friends:
+
+
+[046 chars 3511:3692] - **Jessica**: J, E, S, S, I, C, A → **7 letters**
+- **Tori**: T, O, R, I → **4 letters**
+- **Lily**: L, I, L, Y → **4 letters**
+- **Patrice**: P, A, T, R, I, C, E → **7 letters**
+
+
+[047 chars 3692:3697] ---
+
+
+[048 chars 3697:3746] ### **Step 2: Add the total number of letters**
+
+
+[049 chars 3746:3792] Now, we sum the letters from all four names:
+
+
+[050 chars 3792:3818] $$
+7 + 4 + 4 + 7 = 22
+$$
+
+
+[051 chars 3818:3862] So, Robin will buy **22 jelly bracelets**.
+
+
+[052 chars 3862:3867] ---
+
+
+[053 chars 3867:3909] ### **Step 3: Calculate the total cost**
+
+
+[054 chars 3909:3966] Each jelly bracelet costs **$2**, so the total cost is:
+
+
+[055 chars 3966:3990] $$
+22 \times 2 = 44
+$$
+
+
+[056 chars 3990:3995] ---
+
+
+[057 chars 3995:4017] ### **Final Answer**
+
+
+[058 chars 4017:4033] $$
+\boxed{44}
+$$

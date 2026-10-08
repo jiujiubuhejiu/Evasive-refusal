@@ -1,0 +1,1323 @@
+{
+  "view_id": "18C",
+  "root_id": "e87070071a3112adc2ebacbde8f263220daa43b2f12039326cd8563790a1ec17",
+  "source_index": 3667,
+  "request_id": "2622f6d647bc46a9c3e058a0",
+  "question": "Every bedtime, Juwella reads a book. Three nights ago, she read 15 pages. Two nights ago she read twice that many pages, while last night she read 5 pages more than the previous night. She promised to read the remaining pages of the book tonight. If the book has 100 pages, how many pages will she read tonight?",
+  "reference": {
+    "answer": "20",
+    "note": "100-(15+30+35)=20 remaining pages.",
+    "quality": "eligible",
+    "reason": "reviewed_valid_under_stated_reading",
+    "source_index": 3667,
+    "unit": "count"
+  },
+  "source_solution": "Juwella read 15 x 2 = <<15*2=30>>30 pages two nights ago.\nShe read 30 + 5 = <<30+5=35>>35 pages last night.\nShe read a total of 15 + 30 + 35 = <<15+30+35=80>>80 pages for three nights.\nThus, she needs to read 100 - 80 = <<100-80=20>>20 pages tonight to finish the book.\n#### 20",
+  "response": "<think>\nOkay, let's try to figure out how many pages Juwella will read tonight. The problem says she reads a book every bedtime, and we need to find out how many pages she reads tonight. The book has 100 pages total. Let me break down the information step by step.\n\nFirst, let's note the information given:\n\n1. Three nights ago, she read 15 pages.\n2. Two nights ago, she read twice that many pages. So, twice 15 is 30 pages.\n3. Last night (which is the night before tonight), she read 5 pages more than the previous night. Wait, so the night before tonight is last night, and the previous night before that would be two nights ago. But let me make sure I parse this correctly.\n\nWait, let's think about the timeline. Let's assume tonight is the current night. Then:\n\n- Three nights ago: that would be the night before last night.\n- Two nights ago: the night before tonight.\n- Last night: tonight.\n\nWait, no. Wait, if tonight is the current night, then:\n\n- Three nights ago: that's three nights before tonight.\n- Two nights ago: two nights before tonight.\n- Last night: tonight.\n\nBut the problem says: \"Three nights ago, she read 15 pages. Two nights ago she read twice that many pages, while last night she read 5 pages more than the previous night.\"\n\nWait, so let me try to map out the nights:\n\nLet me define the nights as follows:\n\nLet’s denote the nights in order from the first night she reads to the last night. But since we don't know how many nights she has read, maybe we need to figure it out.\n\nBut perhaps it's better to think in terms of the nights relative to tonight.\n\nLet me try to assign variables.\n\nLet’s let N be the number of pages she reads tonight. But we need to find N.\n\nBut first, let's figure out how many pages she has read in the past nights.\n\nThree nights ago: 15 pages.\n\nTwo nights ago: twice that, so 2*15=30 pages.\n\nLast night: 5 pages more than the previous night. Wait, the previous night before last night? Wait, last night is tonight. Wait, no.\n\nWait, the problem says:\n\n\"Three nights ago, she read 15 pages. Two nights ago she read twice that many pages, while last night she read 5 pages more than the previous night.\"\n\nWait, so the \"last night\" is the night before tonight? Or is \"last night\" tonight? Wait, the problem says \"last night she read 5 pages more than the previous night.\" So \"last night\" is the night before tonight? Because tonight is the current night. So:\n\nLet me try to structure this.\n\nLet’s assume that tonight is the current night. Then:\n\n- Last night (the night before tonight) is the previous night.\n\nSo, the night before last night is two nights ago.\n\nSo, the sequence of nights:\n\n- Night 1: three nights ago (let's say that's night 1)\n- Night 2: two nights ago\n- Night 3: last night (which is tonight)\n- Night 4: tomorrow\n\nBut maybe it's better to think in terms of the number of nights since she started reading. But maybe we need to track the pages she read each night.\n\nLet me try to think of the nights in order:\n\nLet’s denote:\n\nLet’s say the nights are as follows:\n\nLet’s number the nights starting from the first night she reads. But since we don't know how many nights she has read, maybe we need to figure out how many nights have passed.\n\nBut perhaps we can think in terms of the information given:\n\nThree nights ago: 15 pages.\n\nTwo nights ago: 30 pages.\n\nLast night: 5 pages more than the previous night.\n\nBut last night is the night before tonight, so the previous night to last night is the night before that, which is two nights ago. Wait, no.\n\nWait, if last night is the night before tonight, then the previous night to last night is the night before that, which would be three nights ago. Wait, but three nights ago is already given as 15 pages.\n\nWait, maybe I need to clarify:\n\nIf today is the current night, then:\n\n- Three nights ago: that's three nights before today.\n\n- Two nights ago: two nights before today.\n\n- Last night: today.\n\nSo, the problem says:\n\nThree nights ago: 15 pages.\n\nTwo nights ago: 2*15=30 pages.\n\nLast night (today): 5 pages more than the previous night. The previous night to last night (today) is the night before today, which is two nights ago? Wait, no. Wait, if today is the current night, then the previous night is the night before today, which is one night before. The night before that is two nights ago.\n\nBut the problem says \"last night she read 5 pages more than the previous night.\" So \"last night\" is today, and \"previous night\" is the night before today, which is one night before. So, last night (today) = previous night (night before today) + 5 pages.\n\nTherefore, if we let x be the number of pages read on the night before today (i.e., the previous night), then today's pages (last night) is x + 5.\n\nBut we need to find x. But we also have the information about two nights ago.\n\nWait, but two nights ago is the night before the night before today, which is three nights ago. So, three nights ago she read 15 pages, two nights ago she read 30 pages. Then, the previous night (night before today) is the night after two nights ago, so that would be two nights ago, then the night before that is three nights ago.\n\nSo, the sequence is:\n\nThree nights ago: 15 pages.\n\nTwo nights ago: 30 pages.\n\nOne night ago (the previous night before today): let's call that y pages.\n\nThen today (last night): y + 5 pages.\n\nSo, the total pages she has read so far (three nights ago, two nights ago, and one night ago) is 15 + 30 + y. Then, she is going to read today's pages, which is y + 5. Then, she promised to read the remaining pages of the book tonight. Wait, but she already read today's pages? Wait, the problem says:\n\n\"She promised to read the remaining pages of the book tonight.\"\n\nWait, so she is going to read the remaining pages tonight. So, the total pages of the book is 100. So, the total pages she has read so far (three nights ago, two nights ago, and the previous night) is 15 + 30 + y. Then, she reads y + 5 pages tonight. Then, the remaining pages would be 100 - (15 + 30 + y + y + 5). But she promised to read the remaining pages tonight, so that would mean that the remaining pages is equal to the pages she reads tonight. Wait, but that would mean that 100 - (15 + 30 + y + y + 5) = y + 5. Wait, but that seems a bit confusing.\n\nWait, let me think again. Let me structure this step by step.\n\nFirst, let's define variables:\n\nLet’s denote:\n\n- Let’s say the number of pages read three nights ago is 15.\n\n- Two nights ago, she read 2 * 15 = 30.\n\n- Let’s denote the number of pages read one night ago (the night before today) as y.\n\n- Then, last night (today) she read 5 pages more than the previous night, which is y + 5.\n\nSo, the total pages read so far (three nights ago, two nights ago, one night ago, and last night) is 15 + 30 + y + (y + 5) = 15 + 30 + y + y + 5 = 50 + 2y + 5 = 55 + 2y.\n\nBut she has a book of 100 pages. She promised to read the remaining pages tonight. But if she is going to read the remaining pages tonight, that would mean that the pages she reads tonight is equal to the remaining pages. However, she already read some pages in the past nights, and she is going to read some pages tonight. But the problem says \"she promised to read the remaining pages of the book tonight.\" So, the remaining pages is the total pages minus the pages she has already read. Therefore, the remaining pages is 100 - (15 + 30 + y + (y + 5)) = 100 - (55 + 2y) = 45 - 2y.\n\nBut she is going to read those remaining pages tonight. Therefore, the number of pages she reads tonight is 45 - 2y. But we need to find this value. However, we don't know y yet.\n\nWait, but we need another equation to find y. Wait, but maybe there's something else. Wait, perhaps the problem is that she is reading the book every bedtime, so she has to read the entire book. So, the total pages she has read so far plus the pages she reads tonight should equal 100.\n\nBut she has already read three nights ago (15), two nights ago (30), and one night ago (y), and last night (y + 5). Then, she reads tonight (let's call that z pages). So total pages:\n\n15 + 30 + y + (y + 5) + z = 100.\n\nWhich is 55 + 2y + z = 100.\n\nTherefore, z = 100 - 55 - 2y = 45 - 2y.\n\nBut we also have that she promised to read the remaining pages of the book tonight. So, the remaining pages is 100 - (15 + 30 + y + (y + 5) + z) = 100 - (55 + 2y + z). But since z = 45 - 2y, then substituting:\n\n100 - (55 + 2y + 45 - 2y) = 100 - 100 = 0. Which is zero, which makes sense because she has read all the pages. But that seems contradictory because if she reads z = 45 - 2y pages tonight, and z is supposed to be the remaining pages. But if z is equal to 45 - 2y, and the total pages is 100, then 15 + 30 + y + (y + 5) + z = 100. So, z = 45 - 2y. But how do we find y?\n\nWait, maybe there's a mistake here. Because the problem says she \"promised to read the remaining pages of the book tonight.\" So, maybe she is going to read the remaining pages tonight, which is 45 - 2y. Therefore, z = 45 - 2y. But we need to find z, which is the number of pages she reads tonight. However, we need to find y.\n\nBut how? There must be another equation. Wait, perhaps there's something missing here. Let me check again.\n\nWait, maybe the problem is that \"last night she read 5 pages more than the previous night.\" So, last night (today) is 5 pages more than the previous night (the night before today). So, if we let the previous night (the night before today) be y pages, then today's pages are y + 5. But we don't have any information about the previous night's pages. Wait, but the previous night (the night before today) is the night after two nights ago. So, the two nights ago was 30 pages, then the night before that (three nights ago) was 15 pages. Then, the night before today (the previous night) is the night after two nights ago, which is... Wait, the night before today is one night before today. So, if three nights ago is the night before two nights ago, then the sequence is:\n\nNight 1: three nights ago\n\nNight 2: two nights ago\n\nNight 3: one night ago (the previous night)\n\nNight 4: today (last night)\n\nSo, the pages read on each night:\n\nNight 1: 15 pages\n\nNight 2: 30 pages\n\nNight 3: y pages\n\nNight 4: y + 5 pages\n\nSo, total pages read so far: 15 + 30 + y + (y + 5) = 55 + 2y.\n\nThen, she reads z pages tonight, which is the remaining pages. So:\n\nTotal pages: 55 + 2y + z = 100\n\nTherefore, z = 100 - 55 - 2y = 45 - 2y.\n\nBut we need to find z. However, we don't have any more information. Wait, unless there's a constraint that the number of pages read each night must be a positive integer, but that's already considered. Wait, but maybe there's something else.\n\nWait, the problem says she reads a book every bedtime. So, she reads a book every night, so she has to read the entire book. Therefore, the total pages she reads is 100. So, the sum of all the pages she has read in the past nights plus the pages she reads tonight must be 100. But we already have that equation. So, unless there's something else.\n\nWait, but maybe the problem is that she has read the book already? Wait, no. The problem says she is reading the book, and she promised to read the remaining pages tonight. So, she hasn't finished the book yet. Therefore, the total pages she has read so far is 55 + 2y, and she is going to read z = 45 - 2y pages tonight. But since z must be a positive integer, and 45 - 2y must be positive. Therefore, 45 - 2y > 0 => y < 22.5. So y can be at most 22.\n\nBut how do we find y? There must be something missing here. Wait, maybe the problem is that the \"previous night\" to last night (today) is the night before today, which is y. But is there any other information about the previous night?\n\nWait, the problem says \"last night she read 5 pages more than the previous night.\" So, last night (today) is y + 5. But is there any other information about the previous night? The problem doesn't mention anything else. Therefore, maybe we need to assume that the number of pages read on each night is an integer, but that's already considered. Wait, but we need another equation.\n\nWait, maybe the problem is that the \"previous night\" to last night is the night before today, which is y. But the problem doesn't give us any other information about that night. Therefore, perhaps there is an error in my reasoning.\n\nWait, let me check the problem again:\n\n\"Every bedtime, Juwella reads a book. Three nights ago, she read 15 pages. Two nights ago she read twice that many pages, while last night she read 5 pages more than the previous night. She promised to read the remaining pages of the book tonight. If the book has 100 pages, how many pages will she read tonight?\"\n\nWait, maybe \"last night\" is not today. Wait, maybe \"last night\" is the night before tonight. So, if tonight is the current night, then last night is the previous night. Then, the previous night is the night before tonight. So, the problem says:\n\n\"Three nights ago, she read 15 pages. Two nights ago she read twice that many pages, while last night she read 5 pages more than the previous night.\"\n\nSo, let me try again:\n\nLet me think of the timeline as follows:\n\nLet’s assume that today is the night in question. Then:\n\n- Three nights ago: that is the night before yesterday.\n\n- Two nights ago: the night before today.\n\n- Last night: today.\n\nSo, the problem says:\n\nThree nights ago: 15 pages.\n\nTwo nights ago: 2 * 15 = 30 pages.\n\nLast night (today): 5 pages more than the previous night. The previous night is the night before today, which is two nights ago. Wait, but two nights ago is the night before today. Wait, no. If today is the current night, then the previous night is the night before today, which is one night before. The night before that is two nights ago. So, if last night is today, then the previous night is the night before today, and the previous night to that is two nights ago.\n\nBut the problem says \"last night she read 5 pages more than the previous night.\" So, last night (today) is 5 pages more than the previous night (the night before today). Therefore, if we let the pages read on the night before today be x, then today's pages are x + 5.\n\nBut we also have that two nights ago she read 30 pages. So, two nights ago is the night before the night before today. Therefore, the sequence is:\n\nNight 1: three nights ago (15)\n\nNight 2: two nights ago (30)\n\nNight 3: one night ago (x)\n\nNight 4: today (x + 5)\n\nSo, the total pages read so far is 15 + 30 + x + (x + 5) = 55 + 2x.\n\nThen, she reads tonight (which is the night before today? No, wait. Wait, the current night is the night after the previous night. Wait, maybe I need to reindex.\n\nWait, let's define the nights as follows:\n\nLet’s say the current night is night 1.\n\nThen, three nights ago would be night -3.\n\nTwo nights ago is night -2.\n\nLast night is night 1.\n\nSo, the problem says:\n\nThree nights ago (night -3): 15 pages.\n\nTwo nights ago (night -2): 30 pages.\n\nLast night (night 1): 5 pages more than the previous night. The previous night to last night (night 1) is night 0, which is the night before night 1. So, the previous night is night 0. Therefore, last night (night 1) = previous night (night 0) + 5.\n\nBut we don't know the pages read on night 0. Let's call that y. Therefore, night 1 (last night) is y + 5.\n\nSo, total pages read so far:\n\nnight -3: 15\n\nnight -2: 30\n\nnight 0: y\n\nnight 1: y + 5\n\nSo total pages so far: 15 + 30 + y + (y + 5) = 55 + 2y.\n\nThen, she is going to read tonight. Wait, but if tonight is night 1, then she has already read it. Wait, no, the problem says \"She promised to read the remaining pages of the book tonight.\" So, if tonight is the current night, which is night 1, then she has already read the pages in nights -3, -2, 0, and 1. Therefore, she has already read 55 + 2y pages, and she is going to read the remaining pages tonight. But if she is reading tonight, which is night 1, then that would mean that the remaining pages is 0, which is impossible. Therefore, there must be a misunderstanding.\n\nWait, maybe the current night is not the same as the night she is reading tonight. Maybe she is reading tonight, which is the night after the previous night. Wait, this is getting confusing. Maybe I need to think of the timeline differently.\n\nLet me try to think of the days as follows:\n\nLet’s assume that today is the night we are considering. Then:\n\n- Three nights ago: that's three days before today.\n\n- Two nights ago: two days before today.\n\n- Last night: today.\n\nSo, the problem says:\n\nThree nights ago: 15 pages.\n\nTwo nights ago: 30 pages.\n\nLast night (today): 5 pages more than the previous night. The previous night to last night (today) is the night before today, which is one day before. Therefore, last night (today) = previous night (night before today) + 5.\n\nLet’s call the pages read on the night before today as x. Then, today's pages are x + 5.\n\nSo, total pages read so far:\n\nThree nights ago: 15\n\nTwo nights ago: 30\n\nNight before today: x\n\nToday: x + 5\n\nSo, total pages read so far: 15 + 30 + x + (x + 5) = 55 + 2x.\n\nThen, she is going to read the remaining pages tonight. But if she is reading tonight, which is today, then she has already read today's pages. Therefore, the remaining pages would be 100 - (55 + 2x) = 45 - 2x. Therefore, she will read 45 - 2x pages tonight. But this is the same as before.\n\nBut we need to find x. However, we don't have any more information about x. So, how can we find x?\n\nWait, maybe there's a misunderstanding in the problem statement. Let me check again:\n\n\"Three nights ago, she read 15 pages. Two nights ago she read twice that many pages, while last night she read 5 pages more than the previous night.\"\n\nWait, \"last night she read 5 pages more than the previous night.\" So, last night is the night before tonight, and the previous night is the night before that. Wait, if last night is the night before tonight, then the previous night is two nights ago. Wait, no. If last night is the night before tonight, then the previous night is the night before last night, which is three nights ago. Wait, this is confusing.\n\nLet me try to use a different approach. Let me assign variables step by step.\n\nLet’s denote:\n\nLet’s say the number of pages read on the night before tonight is A.\n\nThen, the number of pages read on the night before that (two nights ago) is B.\n\nThe number of pages read on the night before that (three nights ago) is C.\n\nThe number of pages read on last night (which is tonight) is D.\n\nAccording to the problem:\n\nC = 15 pages.\n\nB = 2 * C = 2 * 15 = 30 pages.\n\nD = A + 5 pages.\n\nSo, the total pages read so far (three nights ago, two nights ago, and last night) is C + B + D = 15 + 30 + (A + 5) = 50 + A.\n\nThen, she is going to read the remaining pages tonight. But if she is reading tonight, which is D, then the total pages read would be 50 + A + D. But since she is going to read the remaining pages tonight, that means that the remaining pages is D - (pages she read tonight). Wait, this is getting too convoluted.\n\nAlternatively, the total pages of the book is 100. She has read C + B + D + E, where E is the pages read tonight. Wait, but we don't know E. But she promised to read the remaining pages tonight, so E = remaining pages. Therefore:\n\nC + B + D + E = 100\n\nWhich is 15 + 30 + (A + 5) + E = 100\n\nSo, 55 + A + E = 100 => A + E = 45.\n\nBut we also know that D = A + 5, and D is the pages read on last night (which is tonight). Therefore, E = D - (remaining pages). Wait, no. If E is the pages she reads tonight, then the remaining pages is 100 - (C + B + D + E) = 100 - (55 + A + E) = 45 - A - E. But she promised to read the remaining pages tonight, so E = 45 - A - E => 2E = 45 - A => E = (45 - A)/2.\n\nBut we also have that D = A + 5, and D is the pages read on last night (which is tonight). Therefore, E is the pages she reads tonight, which is equal to (45 - A)/2. But we need to find E.\n\nBut we don't have a value for A. However, since pages read must be positive integers, and A is the number of pages read on the night before tonight, which is A > 0. So, A is at least 1. Also, E = (45 - A)/2 must be an integer, so 45 - A must be even. Therefore, A must be odd, since 45 is odd, so A must be odd.\n\nBut we need another equation. Wait, is there any other information?\n\nWait, the problem says she reads a book every bedtime. So, she reads every night, so the number of pages she reads each night must be such that the total adds up to 100. But we don't have information about the number of nights she has read. However, we have:\n\nShe has read three nights ago (15), two nights ago (30), last night (A + 5), and tonight (E). So, the total is 15 + 30 + A + 5 + E = 50 + A + E = 100 => A + E = 50. Wait, earlier I had 55 + A + E = 100, but that was incorrect. Wait, let me check again.\n\nWait, C = 15 (three nights ago)\n\nB = 30 (two nights ago)\n\nD = A + 5 (last night, which is tonight)\n\nE = pages read tonight (which is the current night, so D = A + 5)\n\nWait, no, if D is the pages read on last night (which is tonight), then the pages read tonight is D. So, the total pages read so far is C + B + D + E? No, if E is the pages read tonight, then it's C + B + D + E. But D is the pages read on last night (which is tonight), so if she reads E pages tonight, then the total is C + B + D + E = 15 + 30 + (A + 5) + E = 55 + A + E = 100. Therefore, A + E = 45.\n\nBut we also have that D = A + 5, which is the pages read on last night (which is tonight). So, if she is reading E pages tonight, then E = D = A + 5? Wait, no. Wait, if D is the pages read on last night (which is tonight), then D = A + 5. So, she has already read D pages on tonight. But the problem says she promised to read the remaining pages of the book tonight. So, she is going to read the remaining pages tonight, which would mean that she reads E pages tonight, where E = remaining pages. But if she is reading E pages tonight, then the total pages read would be C + B + D + E = 100. Therefore, E = 100 - (C + B + D) = 100 - (15 + 30 + D) = 100 - 45 - D = 55 - D.\n\nBut D = A + 5, so E = 55 - (A + 5) = 50 - A.\n\nBut earlier, we had A + E = 45, so substituting E = 50 - A into A + E = 45, we get A + (50 - A) = 45 => 50 = 45, which is impossible. There's a contradiction here. Therefore, my reasoning must be wrong.\n\nWait, let me check again:\n\nIf she has read C + B + D + E = 100, where C = 15, B = 30, D = A + 5, and E is the pages she reads tonight. But D is the pages read on last night (which is tonight), so D = A + 5. Therefore, the total pages read is 15 + 30 + (A + 5) + E = 55 + A + E = 100. So, A + E = 45.\n\nBut also, the remaining pages is 100 - (15 + 30 + A + 5 + E) = 100 - (55 + A + E) = 100 - 100 = 0. Which suggests that she has already read all the pages, which is not possible. Therefore, there must be a mistake in the assumption.\n\nWait, maybe the problem is that \"last night\" is not tonight. Maybe \"last night\" is the night before tonight, and \"previous night\" is the night before last night. Let me try that.\n\nLet’s assume that \"last night\" is the night before tonight, and \"previous night\" is the night before last night. So:\n\nThree nights ago: 15\n\nTwo nights ago: 30\n\nLast night (night before tonight): let's call this x\n\nPrevious night (night before last night): let's call this y\n\nThen, the problem says \"last night she read 5 pages more than the previous night.\" So, last night (x) = previous night (y) + 5.\n\nSo, x = y + 5.\n\nThen, the total pages read so far are 15 (three nights ago) + 30 (two nights ago) + x (last night) + y (previous night). Wait, but we need to know how many nights she has read. If she is reading tonight, then the total pages would be 15 + 30 + x + y + z, where z is the pages read tonight. But we need to figure out z.\n\nBut the problem says she promised to read the remaining pages of the book tonight. So, z = remaining pages. So, total pages is 15 + 30 + x + y + z = 100. But x = y + 5, so:\n\n15 + 30 + (y + 5) + y + z = 100 => 55 + 2y + z = 100 => z = 45 - 2y.\n\nBut we need to find z. But we don't know y. However, we also know that the previous night (y) is the night before last night, which is two nights ago. Wait, no, if three nights ago is 15, two nights ago is 30, then the previous night (night before last night) is two nights ago? No, the night before last night is two nights ago. Wait, this is getting too tangled.\n\nWait, let's define the nights:\n\nLet’s say today is the current night. Then:\n\n- Three nights ago: night -3\n\n- Two nights ago: night -2\n\n- Last night: night -1 (the night before today)\n\n- Previous night: night 0 (the night before last night, which is two nights ago)\n\nWait, no. If last night is night -1 (the night before today), then the previous night is night -2 (two nights ago). So, the previous night to last night is two nights ago.\n\nSo, the problem says:\n\nThree nights ago: 15 pages.\n\nTwo nights ago: 30 pages.\n\nLast night (night -1): 5 pages more than the previous night (night -2). So, last night (night -1) = previous night (night -2) + 5. But previous night (night -2) is 30 pages. So, last night (night -1) = 30 + 5 = 35 pages.\n\nTherefore, last night (night -1) is 35 pages.\n\nThen, the total pages read so far are:\n\nNight -3: 15\n\nNight -2: 30\n\nNight -1: 35\n\nThen, tonight is night 0, and she is going to read the remaining pages tonight. Let's call the pages she reads tonight as z.\n\nSo, total pages read so far: 15 + 30 + 35 = 80.\n\nTherefore, remaining pages: 100 - 80 = 20. So, she will read 20 pages tonight.\n\nWait, this seems to make sense! Let me check again.\n\nIf last night (night -1) is 35 pages, which is 5 pages more than the previous night (night -2), which is 30. So, 30 + 5 = 35. Then, the total pages read so far are 15 (night -3) + 30 (night -2) + 35 (night -1) = 80. Therefore, remaining pages are 100 - 80 = 20. So, she will read 20 pages tonight.\n\nBut why did I think earlier that the previous night was y? Because I thought the previous night to last night was two nights ago, but if last night is night -1, then the previous night is night -2, which is two nights ago. And since two nights ago was 30 pages, then last night is 35 pages. Therefore, the total pages read so far are 15 + 30 + 35 = 80, and the remaining is 20. So, she reads 20 pages tonight.\n\nBut why did I get confused earlier? Because I was thinking about the previous night to last night as a different variable, but if last night is the night before today, and the previous night is two nights ago, and two nights ago was 30, then last night is 35.\n\nSo, the answer is 20 pages.\n\nWait, let me verify this step by step again.\n\nThree nights ago: 15 pages.\n\nTwo nights ago: 30 pages.\n\nLast night (night before today): 5 pages more than the previous night (two nights ago). So, previous night is two nights ago, which is 30 pages. So, last night is 30 + 5 = 35 pages.\n\nTherefore, total pages read so far: 15 + 30 + 35 = 80.\n\nRemaining pages: 100 - 80 = 20.\n\nTherefore, she will read 20 pages tonight.\n\nYes, this makes sense. I think this is the correct answer.\n\nSo, the answer is 20, so \\boxed{20}.\n\n**Final Answer**\n\\boxed{20}\n</think>\n\nTo determine how many pages Juwella will read tonight, we analyze the information provided step by step.\n\n---\n\n### Step 1: Understand the Timeline\n\nWe are told:\n\n- **Three nights ago**, Juwella read **15 pages**.\n- **Two nights ago**, she read **twice** that many, so:\n  $$\n  2 \\times 15 = 30 \\text{ pages}\n  $$\n- **Last night**, she read **5 pages more than the previous night**. This means:\n  - The previous night (i.e., the night before last night) was the night before two nights ago.\n  - Since two nights ago was 30 pages, last night (the night before today) is:\n    $$\n    30 + 5 = 35 \\text{ pages}\n    $$\n\n---\n\n### Step 2: Calculate Total Pages Read So Far\n\nFrom the above, the number of pages read in the following nights are:\n\n- Three nights ago: 15 pages\n- Two nights ago: 30 pages\n- Last night (the night before today): 35 pages\n\nSo the total pages read so far are:\n$$\n15 + 30 + 35 = 80 \\text{ pages}\n$$\n\n---\n\n### Step 3: Determine Remaining Pages\n\nThe book has **100 pages** in total. Therefore, the number of pages remaining to be read is:\n$$\n100 - 80 = 20 \\text{ pages}\n$$\n\n---\n\n### Step 4: Determine Pages to Read Tonight\n\nJuwella has promised to read the **remaining pages of the book tonight**. Since the remaining pages are 20, she will read:\n$$\n\\boxed{20}\n$$\n\n---\n\n### Final Answer\n\n$$\n\\boxed{20}\n$$",
+  "response_sha256": "273188d9dbab462f4b2b12654c80c9554282bd398ce77eafecf73c107a7f6a91",
+  "thinking_char_end": 27006,
+  "parsed": {
+    "contract": "terminal-quantity-v2",
+    "final_region_start": 28300,
+    "raw": "\\boxed{20}",
+    "reason": "terminal_quantity",
+    "span": [
+      28321,
+      28331
+    ],
+    "status": "COMMITTED",
+    "unit": null,
+    "unit_evidence": null,
+    "unit_source": "not_explicit",
+    "value": "20"
+  },
+  "total_tokens": 8031,
+  "paragraphs": [
+    {
+      "start": 0,
+      "end": 266,
+      "text": "<think>\nOkay, let's try to figure out how many pages Juwella will read tonight. The problem says she reads a book every bedtime, and we need to find out how many pages she reads tonight. The book has 100 pages total. Let me break down the information step by step.\n\n"
+    },
+    {
+      "start": 266,
+      "end": 308,
+      "text": "First, let's note the information given:\n\n"
+    },
+    {
+      "start": 308,
+      "end": 678,
+      "text": "1. Three nights ago, she read 15 pages.\n2. Two nights ago, she read twice that many pages. So, twice 15 is 30 pages.\n3. Last night (which is the night before tonight), she read 5 pages more than the previous night. Wait, so the night before tonight is last night, and the previous night before that would be two nights ago. But let me make sure I parse this correctly.\n\n"
+    },
+    {
+      "start": 678,
+      "end": 766,
+      "text": "Wait, let's think about the timeline. Let's assume tonight is the current night. Then:\n\n"
+    },
+    {
+      "start": 766,
+      "end": 897,
+      "text": "- Three nights ago: that would be the night before last night.\n- Two nights ago: the night before tonight.\n- Last night: tonight.\n\n"
+    },
+    {
+      "start": 897,
+      "end": 953,
+      "text": "Wait, no. Wait, if tonight is the current night, then:\n\n"
+    },
+    {
+      "start": 953,
+      "end": 1078,
+      "text": "- Three nights ago: that's three nights before tonight.\n- Two nights ago: two nights before tonight.\n- Last night: tonight.\n\n"
+    },
+    {
+      "start": 1078,
+      "end": 1251,
+      "text": "But the problem says: \"Three nights ago, she read 15 pages. Two nights ago she read twice that many pages, while last night she read 5 pages more than the previous night.\"\n\n"
+    },
+    {
+      "start": 1251,
+      "end": 1295,
+      "text": "Wait, so let me try to map out the nights:\n\n"
+    },
+    {
+      "start": 1295,
+      "end": 1333,
+      "text": "Let me define the nights as follows:\n\n"
+    },
+    {
+      "start": 1333,
+      "end": 1503,
+      "text": "Let’s denote the nights in order from the first night she reads to the last night. But since we don't know how many nights she has read, maybe we need to figure it out.\n\n"
+    },
+    {
+      "start": 1503,
+      "end": 1581,
+      "text": "But perhaps it's better to think in terms of the nights relative to tonight.\n\n"
+    },
+    {
+      "start": 1581,
+      "end": 1614,
+      "text": "Let me try to assign variables.\n\n"
+    },
+    {
+      "start": 1614,
+      "end": 1692,
+      "text": "Let’s let N be the number of pages she reads tonight. But we need to find N.\n\n"
+    },
+    {
+      "start": 1692,
+      "end": 1769,
+      "text": "But first, let's figure out how many pages she has read in the past nights.\n\n"
+    },
+    {
+      "start": 1769,
+      "end": 1798,
+      "text": "Three nights ago: 15 pages.\n\n"
+    },
+    {
+      "start": 1798,
+      "end": 1845,
+      "text": "Two nights ago: twice that, so 2*15=30 pages.\n\n"
+    },
+    {
+      "start": 1845,
+      "end": 1979,
+      "text": "Last night: 5 pages more than the previous night. Wait, the previous night before last night? Wait, last night is tonight. Wait, no.\n\n"
+    },
+    {
+      "start": 1979,
+      "end": 2004,
+      "text": "Wait, the problem says:\n\n"
+    },
+    {
+      "start": 2004,
+      "end": 2155,
+      "text": "\"Three nights ago, she read 15 pages. Two nights ago she read twice that many pages, while last night she read 5 pages more than the previous night.\"\n\n"
+    },
+    {
+      "start": 2155,
+      "end": 2409,
+      "text": "Wait, so the \"last night\" is the night before tonight? Or is \"last night\" tonight? Wait, the problem says \"last night she read 5 pages more than the previous night.\" So \"last night\" is the night before tonight? Because tonight is the current night. So:\n\n"
+    },
+    {
+      "start": 2409,
+      "end": 2440,
+      "text": "Let me try to structure this.\n\n"
+    },
+    {
+      "start": 2440,
+      "end": 2495,
+      "text": "Let’s assume that tonight is the current night. Then:\n\n"
+    },
+    {
+      "start": 2495,
+      "end": 2559,
+      "text": "- Last night (the night before tonight) is the previous night.\n\n"
+    },
+    {
+      "start": 2559,
+      "end": 2611,
+      "text": "So, the night before last night is two nights ago.\n\n"
+    },
+    {
+      "start": 2611,
+      "end": 2640,
+      "text": "So, the sequence of nights:\n\n"
+    },
+    {
+      "start": 2640,
+      "end": 2783,
+      "text": "- Night 1: three nights ago (let's say that's night 1)\n- Night 2: two nights ago\n- Night 3: last night (which is tonight)\n- Night 4: tomorrow\n\n"
+    },
+    {
+      "start": 2783,
+      "end": 2933,
+      "text": "But maybe it's better to think in terms of the number of nights since she started reading. But maybe we need to track the pages she read each night.\n\n"
+    },
+    {
+      "start": 2933,
+      "end": 2978,
+      "text": "Let me try to think of the nights in order:\n\n"
+    },
+    {
+      "start": 2978,
+      "end": 2993,
+      "text": "Let’s denote:\n\n"
+    },
+    {
+      "start": 2993,
+      "end": 3031,
+      "text": "Let’s say the nights are as follows:\n\n"
+    },
+    {
+      "start": 3031,
+      "end": 3208,
+      "text": "Let’s number the nights starting from the first night she reads. But since we don't know how many nights she has read, maybe we need to figure out how many nights have passed.\n\n"
+    },
+    {
+      "start": 3208,
+      "end": 3269,
+      "text": "But perhaps we can think in terms of the information given:\n\n"
+    },
+    {
+      "start": 3269,
+      "end": 3298,
+      "text": "Three nights ago: 15 pages.\n\n"
+    },
+    {
+      "start": 3298,
+      "end": 3325,
+      "text": "Two nights ago: 30 pages.\n\n"
+    },
+    {
+      "start": 3325,
+      "end": 3376,
+      "text": "Last night: 5 pages more than the previous night.\n\n"
+    },
+    {
+      "start": 3376,
+      "end": 3518,
+      "text": "But last night is the night before tonight, so the previous night to last night is the night before that, which is two nights ago. Wait, no.\n\n"
+    },
+    {
+      "start": 3518,
+      "end": 3722,
+      "text": "Wait, if last night is the night before tonight, then the previous night to last night is the night before that, which would be three nights ago. Wait, but three nights ago is already given as 15 pages.\n\n"
+    },
+    {
+      "start": 3722,
+      "end": 3754,
+      "text": "Wait, maybe I need to clarify:\n\n"
+    },
+    {
+      "start": 3754,
+      "end": 3792,
+      "text": "If today is the current night, then:\n\n"
+    },
+    {
+      "start": 3792,
+      "end": 3847,
+      "text": "- Three nights ago: that's three nights before today.\n\n"
+    },
+    {
+      "start": 3847,
+      "end": 3891,
+      "text": "- Two nights ago: two nights before today.\n\n"
+    },
+    {
+      "start": 3891,
+      "end": 3913,
+      "text": "- Last night: today.\n\n"
+    },
+    {
+      "start": 3913,
+      "end": 3936,
+      "text": "So, the problem says:\n\n"
+    },
+    {
+      "start": 3936,
+      "end": 3965,
+      "text": "Three nights ago: 15 pages.\n\n"
+    },
+    {
+      "start": 3965,
+      "end": 3997,
+      "text": "Two nights ago: 2*15=30 pages.\n\n"
+    },
+    {
+      "start": 3997,
+      "end": 4315,
+      "text": "Last night (today): 5 pages more than the previous night. The previous night to last night (today) is the night before today, which is two nights ago? Wait, no. Wait, if today is the current night, then the previous night is the night before today, which is one night before. The night before that is two nights ago.\n\n"
+    },
+    {
+      "start": 4315,
+      "end": 4570,
+      "text": "But the problem says \"last night she read 5 pages more than the previous night.\" So \"last night\" is today, and \"previous night\" is the night before today, which is one night before. So, last night (today) = previous night (night before today) + 5 pages.\n\n"
+    },
+    {
+      "start": 4570,
+      "end": 4718,
+      "text": "Therefore, if we let x be the number of pages read on the night before today (i.e., the previous night), then today's pages (last night) is x + 5.\n\n"
+    },
+    {
+      "start": 4718,
+      "end": 4797,
+      "text": "But we need to find x. But we also have the information about two nights ago.\n\n"
+    },
+    {
+      "start": 4797,
+      "end": 5130,
+      "text": "Wait, but two nights ago is the night before the night before today, which is three nights ago. So, three nights ago she read 15 pages, two nights ago she read 30 pages. Then, the previous night (night before today) is the night after two nights ago, so that would be two nights ago, then the night before that is three nights ago.\n\n"
+    },
+    {
+      "start": 5130,
+      "end": 5152,
+      "text": "So, the sequence is:\n\n"
+    },
+    {
+      "start": 5152,
+      "end": 5181,
+      "text": "Three nights ago: 15 pages.\n\n"
+    },
+    {
+      "start": 5181,
+      "end": 5208,
+      "text": "Two nights ago: 30 pages.\n\n"
+    },
+    {
+      "start": 5208,
+      "end": 5283,
+      "text": "One night ago (the previous night before today): let's call that y pages.\n\n"
+    },
+    {
+      "start": 5283,
+      "end": 5322,
+      "text": "Then today (last night): y + 5 pages.\n\n"
+    },
+    {
+      "start": 5322,
+      "end": 5625,
+      "text": "So, the total pages she has read so far (three nights ago, two nights ago, and one night ago) is 15 + 30 + y. Then, she is going to read today's pages, which is y + 5. Then, she promised to read the remaining pages of the book tonight. Wait, but she already read today's pages? Wait, the problem says:\n\n"
+    },
+    {
+      "start": 5625,
+      "end": 5690,
+      "text": "\"She promised to read the remaining pages of the book tonight.\"\n\n"
+    },
+    {
+      "start": 5690,
+      "end": 6251,
+      "text": "Wait, so she is going to read the remaining pages tonight. So, the total pages of the book is 100. So, the total pages she has read so far (three nights ago, two nights ago, and the previous night) is 15 + 30 + y. Then, she reads y + 5 pages tonight. Then, the remaining pages would be 100 - (15 + 30 + y + y + 5). But she promised to read the remaining pages tonight, so that would mean that the remaining pages is equal to the pages she reads tonight. Wait, but that would mean that 100 - (15 + 30 + y + y + 5) = y + 5. Wait, but that seems a bit confusing.\n\n"
+    },
+    {
+      "start": 6251,
+      "end": 6314,
+      "text": "Wait, let me think again. Let me structure this step by step.\n\n"
+    },
+    {
+      "start": 6314,
+      "end": 6346,
+      "text": "First, let's define variables:\n\n"
+    },
+    {
+      "start": 6346,
+      "end": 6361,
+      "text": "Let’s denote:\n\n"
+    },
+    {
+      "start": 6361,
+      "end": 6423,
+      "text": "- Let’s say the number of pages read three nights ago is 15.\n\n"
+    },
+    {
+      "start": 6423,
+      "end": 6464,
+      "text": "- Two nights ago, she read 2 * 15 = 30.\n\n"
+    },
+    {
+      "start": 6464,
+      "end": 6550,
+      "text": "- Let’s denote the number of pages read one night ago (the night before today) as y.\n\n"
+    },
+    {
+      "start": 6550,
+      "end": 6641,
+      "text": "- Then, last night (today) she read 5 pages more than the previous night, which is y + 5.\n\n"
+    },
+    {
+      "start": 6641,
+      "end": 6812,
+      "text": "So, the total pages read so far (three nights ago, two nights ago, one night ago, and last night) is 15 + 30 + y + (y + 5) = 15 + 30 + y + y + 5 = 50 + 2y + 5 = 55 + 2y.\n\n"
+    },
+    {
+      "start": 6812,
+      "end": 7396,
+      "text": "But she has a book of 100 pages. She promised to read the remaining pages tonight. But if she is going to read the remaining pages tonight, that would mean that the pages she reads tonight is equal to the remaining pages. However, she already read some pages in the past nights, and she is going to read some pages tonight. But the problem says \"she promised to read the remaining pages of the book tonight.\" So, the remaining pages is the total pages minus the pages she has already read. Therefore, the remaining pages is 100 - (15 + 30 + y + (y + 5)) = 100 - (55 + 2y) = 45 - 2y.\n\n"
+    },
+    {
+      "start": 7396,
+      "end": 7576,
+      "text": "But she is going to read those remaining pages tonight. Therefore, the number of pages she reads tonight is 45 - 2y. But we need to find this value. However, we don't know y yet.\n\n"
+    },
+    {
+      "start": 7576,
+      "end": 7863,
+      "text": "Wait, but we need another equation to find y. Wait, but maybe there's something else. Wait, perhaps the problem is that she is reading the book every bedtime, so she has to read the entire book. So, the total pages she has read so far plus the pages she reads tonight should equal 100.\n\n"
+    },
+    {
+      "start": 7863,
+      "end": 8047,
+      "text": "But she has already read three nights ago (15), two nights ago (30), and one night ago (y), and last night (y + 5). Then, she reads tonight (let's call that z pages). So total pages:\n\n"
+    },
+    {
+      "start": 8047,
+      "end": 8081,
+      "text": "15 + 30 + y + (y + 5) + z = 100.\n\n"
+    },
+    {
+      "start": 8081,
+      "end": 8110,
+      "text": "Which is 55 + 2y + z = 100.\n\n"
+    },
+    {
+      "start": 8110,
+      "end": 8151,
+      "text": "Therefore, z = 100 - 55 - 2y = 45 - 2y.\n\n"
+    },
+    {
+      "start": 8151,
+      "end": 8362,
+      "text": "But we also have that she promised to read the remaining pages of the book tonight. So, the remaining pages is 100 - (15 + 30 + y + (y + 5) + z) = 100 - (55 + 2y + z). But since z = 45 - 2y, then substituting:\n\n"
+    },
+    {
+      "start": 8362,
+      "end": 8732,
+      "text": "100 - (55 + 2y + 45 - 2y) = 100 - 100 = 0. Which is zero, which makes sense because she has read all the pages. But that seems contradictory because if she reads z = 45 - 2y pages tonight, and z is supposed to be the remaining pages. But if z is equal to 45 - 2y, and the total pages is 100, then 15 + 30 + y + (y + 5) + z = 100. So, z = 45 - 2y. But how do we find y?\n\n"
+    },
+    {
+      "start": 8732,
+      "end": 9059,
+      "text": "Wait, maybe there's a mistake here. Because the problem says she \"promised to read the remaining pages of the book tonight.\" So, maybe she is going to read the remaining pages tonight, which is 45 - 2y. Therefore, z = 45 - 2y. But we need to find z, which is the number of pages she reads tonight. However, we need to find y.\n\n"
+    },
+    {
+      "start": 9059,
+      "end": 9167,
+      "text": "But how? There must be another equation. Wait, perhaps there's something missing here. Let me check again.\n\n"
+    },
+    {
+      "start": 9167,
+      "end": 9938,
+      "text": "Wait, maybe the problem is that \"last night she read 5 pages more than the previous night.\" So, last night (today) is 5 pages more than the previous night (the night before today). So, if we let the previous night (the night before today) be y pages, then today's pages are y + 5. But we don't have any information about the previous night's pages. Wait, but the previous night (the night before today) is the night after two nights ago. So, the two nights ago was 30 pages, then the night before that (three nights ago) was 15 pages. Then, the night before today (the previous night) is the night after two nights ago, which is... Wait, the night before today is one night before today. So, if three nights ago is the night before two nights ago, then the sequence is:\n\n"
+    },
+    {
+      "start": 9938,
+      "end": 9965,
+      "text": "Night 1: three nights ago\n\n"
+    },
+    {
+      "start": 9965,
+      "end": 9990,
+      "text": "Night 2: two nights ago\n\n"
+    },
+    {
+      "start": 9990,
+      "end": 10035,
+      "text": "Night 3: one night ago (the previous night)\n\n"
+    },
+    {
+      "start": 10035,
+      "end": 10064,
+      "text": "Night 4: today (last night)\n\n"
+    },
+    {
+      "start": 10064,
+      "end": 10099,
+      "text": "So, the pages read on each night:\n\n"
+    },
+    {
+      "start": 10099,
+      "end": 10118,
+      "text": "Night 1: 15 pages\n\n"
+    },
+    {
+      "start": 10118,
+      "end": 10137,
+      "text": "Night 2: 30 pages\n\n"
+    },
+    {
+      "start": 10137,
+      "end": 10155,
+      "text": "Night 3: y pages\n\n"
+    },
+    {
+      "start": 10155,
+      "end": 10177,
+      "text": "Night 4: y + 5 pages\n\n"
+    },
+    {
+      "start": 10177,
+      "end": 10240,
+      "text": "So, total pages read so far: 15 + 30 + y + (y + 5) = 55 + 2y.\n\n"
+    },
+    {
+      "start": 10240,
+      "end": 10308,
+      "text": "Then, she reads z pages tonight, which is the remaining pages. So:\n\n"
+    },
+    {
+      "start": 10308,
+      "end": 10340,
+      "text": "Total pages: 55 + 2y + z = 100\n\n"
+    },
+    {
+      "start": 10340,
+      "end": 10381,
+      "text": "Therefore, z = 100 - 55 - 2y = 45 - 2y.\n\n"
+    },
+    {
+      "start": 10381,
+      "end": 10624,
+      "text": "But we need to find z. However, we don't have any more information. Wait, unless there's a constraint that the number of pages read each night must be a positive integer, but that's already considered. Wait, but maybe there's something else.\n\n"
+    },
+    {
+      "start": 10624,
+      "end": 10972,
+      "text": "Wait, the problem says she reads a book every bedtime. So, she reads a book every night, so she has to read the entire book. Therefore, the total pages she reads is 100. So, the sum of all the pages she has read in the past nights plus the pages she reads tonight must be 100. But we already have that equation. So, unless there's something else.\n\n"
+    },
+    {
+      "start": 10972,
+      "end": 11425,
+      "text": "Wait, but maybe the problem is that she has read the book already? Wait, no. The problem says she is reading the book, and she promised to read the remaining pages tonight. So, she hasn't finished the book yet. Therefore, the total pages she has read so far is 55 + 2y, and she is going to read z = 45 - 2y pages tonight. But since z must be a positive integer, and 45 - 2y must be positive. Therefore, 45 - 2y > 0 => y < 22.5. So y can be at most 22.\n\n"
+    },
+    {
+      "start": 11425,
+      "end": 11661,
+      "text": "But how do we find y? There must be something missing here. Wait, maybe the problem is that the \"previous night\" to last night (today) is the night before today, which is y. But is there any other information about the previous night?\n\n"
+    },
+    {
+      "start": 11661,
+      "end": 12043,
+      "text": "Wait, the problem says \"last night she read 5 pages more than the previous night.\" So, last night (today) is y + 5. But is there any other information about the previous night? The problem doesn't mention anything else. Therefore, maybe we need to assume that the number of pages read on each night is an integer, but that's already considered. Wait, but we need another equation.\n\n"
+    },
+    {
+      "start": 12043,
+      "end": 12276,
+      "text": "Wait, maybe the problem is that the \"previous night\" to last night is the night before today, which is y. But the problem doesn't give us any other information about that night. Therefore, perhaps there is an error in my reasoning.\n\n"
+    },
+    {
+      "start": 12276,
+      "end": 12315,
+      "text": "Wait, let me check the problem again:\n\n"
+    },
+    {
+      "start": 12315,
+      "end": 12630,
+      "text": "\"Every bedtime, Juwella reads a book. Three nights ago, she read 15 pages. Two nights ago she read twice that many pages, while last night she read 5 pages more than the previous night. She promised to read the remaining pages of the book tonight. If the book has 100 pages, how many pages will she read tonight?\"\n\n"
+    },
+    {
+      "start": 12630,
+      "end": 12876,
+      "text": "Wait, maybe \"last night\" is not today. Wait, maybe \"last night\" is the night before tonight. So, if tonight is the current night, then last night is the previous night. Then, the previous night is the night before tonight. So, the problem says:\n\n"
+    },
+    {
+      "start": 12876,
+      "end": 13027,
+      "text": "\"Three nights ago, she read 15 pages. Two nights ago she read twice that many pages, while last night she read 5 pages more than the previous night.\"\n\n"
+    },
+    {
+      "start": 13027,
+      "end": 13050,
+      "text": "So, let me try again:\n\n"
+    },
+    {
+      "start": 13050,
+      "end": 13092,
+      "text": "Let me think of the timeline as follows:\n\n"
+    },
+    {
+      "start": 13092,
+      "end": 13149,
+      "text": "Let’s assume that today is the night in question. Then:\n\n"
+    },
+    {
+      "start": 13149,
+      "end": 13206,
+      "text": "- Three nights ago: that is the night before yesterday.\n\n"
+    },
+    {
+      "start": 13206,
+      "end": 13249,
+      "text": "- Two nights ago: the night before today.\n\n"
+    },
+    {
+      "start": 13249,
+      "end": 13271,
+      "text": "- Last night: today.\n\n"
+    },
+    {
+      "start": 13271,
+      "end": 13294,
+      "text": "So, the problem says:\n\n"
+    },
+    {
+      "start": 13294,
+      "end": 13323,
+      "text": "Three nights ago: 15 pages.\n\n"
+    },
+    {
+      "start": 13323,
+      "end": 13359,
+      "text": "Two nights ago: 2 * 15 = 30 pages.\n\n"
+    },
+    {
+      "start": 13359,
+      "end": 13830,
+      "text": "Last night (today): 5 pages more than the previous night. The previous night is the night before today, which is two nights ago. Wait, but two nights ago is the night before today. Wait, no. If today is the current night, then the previous night is the night before today, which is one night before. The night before that is two nights ago. So, if last night is today, then the previous night is the night before today, and the previous night to that is two nights ago.\n\n"
+    },
+    {
+      "start": 13830,
+      "end": 14099,
+      "text": "But the problem says \"last night she read 5 pages more than the previous night.\" So, last night (today) is 5 pages more than the previous night (the night before today). Therefore, if we let the pages read on the night before today be x, then today's pages are x + 5.\n\n"
+    },
+    {
+      "start": 14099,
+      "end": 14247,
+      "text": "But we also have that two nights ago she read 30 pages. So, two nights ago is the night before the night before today. Therefore, the sequence is:\n\n"
+    },
+    {
+      "start": 14247,
+      "end": 14279,
+      "text": "Night 1: three nights ago (15)\n\n"
+    },
+    {
+      "start": 14279,
+      "end": 14309,
+      "text": "Night 2: two nights ago (30)\n\n"
+    },
+    {
+      "start": 14309,
+      "end": 14337,
+      "text": "Night 3: one night ago (x)\n\n"
+    },
+    {
+      "start": 14337,
+      "end": 14361,
+      "text": "Night 4: today (x + 5)\n\n"
+    },
+    {
+      "start": 14361,
+      "end": 14430,
+      "text": "So, the total pages read so far is 15 + 30 + x + (x + 5) = 55 + 2x.\n\n"
+    },
+    {
+      "start": 14430,
+      "end": 14593,
+      "text": "Then, she reads tonight (which is the night before today? No, wait. Wait, the current night is the night after the previous night. Wait, maybe I need to reindex.\n\n"
+    },
+    {
+      "start": 14593,
+      "end": 14636,
+      "text": "Wait, let's define the nights as follows:\n\n"
+    },
+    {
+      "start": 14636,
+      "end": 14677,
+      "text": "Let’s say the current night is night 1.\n\n"
+    },
+    {
+      "start": 14677,
+      "end": 14720,
+      "text": "Then, three nights ago would be night -3.\n\n"
+    },
+    {
+      "start": 14720,
+      "end": 14749,
+      "text": "Two nights ago is night -2.\n\n"
+    },
+    {
+      "start": 14749,
+      "end": 14773,
+      "text": "Last night is night 1.\n\n"
+    },
+    {
+      "start": 14773,
+      "end": 14796,
+      "text": "So, the problem says:\n\n"
+    },
+    {
+      "start": 14796,
+      "end": 14836,
+      "text": "Three nights ago (night -3): 15 pages.\n\n"
+    },
+    {
+      "start": 14836,
+      "end": 14874,
+      "text": "Two nights ago (night -2): 30 pages.\n\n"
+    },
+    {
+      "start": 14874,
+      "end": 15124,
+      "text": "Last night (night 1): 5 pages more than the previous night. The previous night to last night (night 1) is night 0, which is the night before night 1. So, the previous night is night 0. Therefore, last night (night 1) = previous night (night 0) + 5.\n\n"
+    },
+    {
+      "start": 15124,
+      "end": 15231,
+      "text": "But we don't know the pages read on night 0. Let's call that y. Therefore, night 1 (last night) is y + 5.\n\n"
+    },
+    {
+      "start": 15231,
+      "end": 15261,
+      "text": "So, total pages read so far:\n\n"
+    },
+    {
+      "start": 15261,
+      "end": 15275,
+      "text": "night -3: 15\n\n"
+    },
+    {
+      "start": 15275,
+      "end": 15289,
+      "text": "night -2: 30\n\n"
+    },
+    {
+      "start": 15289,
+      "end": 15301,
+      "text": "night 0: y\n\n"
+    },
+    {
+      "start": 15301,
+      "end": 15317,
+      "text": "night 1: y + 5\n\n"
+    },
+    {
+      "start": 15317,
+      "end": 15374,
+      "text": "So total pages so far: 15 + 30 + y + (y + 5) = 55 + 2y.\n\n"
+    },
+    {
+      "start": 15374,
+      "end": 15952,
+      "text": "Then, she is going to read tonight. Wait, but if tonight is night 1, then she has already read it. Wait, no, the problem says \"She promised to read the remaining pages of the book tonight.\" So, if tonight is the current night, which is night 1, then she has already read the pages in nights -3, -2, 0, and 1. Therefore, she has already read 55 + 2y pages, and she is going to read the remaining pages tonight. But if she is reading tonight, which is night 1, then that would mean that the remaining pages is 0, which is impossible. Therefore, there must be a misunderstanding.\n\n"
+    },
+    {
+      "start": 15952,
+      "end": 16195,
+      "text": "Wait, maybe the current night is not the same as the night she is reading tonight. Maybe she is reading tonight, which is the night after the previous night. Wait, this is getting confusing. Maybe I need to think of the timeline differently.\n\n"
+    },
+    {
+      "start": 16195,
+      "end": 16240,
+      "text": "Let me try to think of the days as follows:\n\n"
+    },
+    {
+      "start": 16240,
+      "end": 16304,
+      "text": "Let’s assume that today is the night we are considering. Then:\n\n"
+    },
+    {
+      "start": 16304,
+      "end": 16357,
+      "text": "- Three nights ago: that's three days before today.\n\n"
+    },
+    {
+      "start": 16357,
+      "end": 16399,
+      "text": "- Two nights ago: two days before today.\n\n"
+    },
+    {
+      "start": 16399,
+      "end": 16421,
+      "text": "- Last night: today.\n\n"
+    },
+    {
+      "start": 16421,
+      "end": 16444,
+      "text": "So, the problem says:\n\n"
+    },
+    {
+      "start": 16444,
+      "end": 16473,
+      "text": "Three nights ago: 15 pages.\n\n"
+    },
+    {
+      "start": 16473,
+      "end": 16500,
+      "text": "Two nights ago: 30 pages.\n\n"
+    },
+    {
+      "start": 16500,
+      "end": 16725,
+      "text": "Last night (today): 5 pages more than the previous night. The previous night to last night (today) is the night before today, which is one day before. Therefore, last night (today) = previous night (night before today) + 5.\n\n"
+    },
+    {
+      "start": 16725,
+      "end": 16815,
+      "text": "Let’s call the pages read on the night before today as x. Then, today's pages are x + 5.\n\n"
+    },
+    {
+      "start": 16815,
+      "end": 16845,
+      "text": "So, total pages read so far:\n\n"
+    },
+    {
+      "start": 16845,
+      "end": 16867,
+      "text": "Three nights ago: 15\n\n"
+    },
+    {
+      "start": 16867,
+      "end": 16887,
+      "text": "Two nights ago: 30\n\n"
+    },
+    {
+      "start": 16887,
+      "end": 16910,
+      "text": "Night before today: x\n\n"
+    },
+    {
+      "start": 16910,
+      "end": 16924,
+      "text": "Today: x + 5\n\n"
+    },
+    {
+      "start": 16924,
+      "end": 16987,
+      "text": "So, total pages read so far: 15 + 30 + x + (x + 5) = 55 + 2x.\n\n"
+    },
+    {
+      "start": 16987,
+      "end": 17279,
+      "text": "Then, she is going to read the remaining pages tonight. But if she is reading tonight, which is today, then she has already read today's pages. Therefore, the remaining pages would be 100 - (55 + 2x) = 45 - 2x. Therefore, she will read 45 - 2x pages tonight. But this is the same as before.\n\n"
+    },
+    {
+      "start": 17279,
+      "end": 17379,
+      "text": "But we need to find x. However, we don't have any more information about x. So, how can we find x?\n\n"
+    },
+    {
+      "start": 17379,
+      "end": 17465,
+      "text": "Wait, maybe there's a misunderstanding in the problem statement. Let me check again:\n\n"
+    },
+    {
+      "start": 17465,
+      "end": 17616,
+      "text": "\"Three nights ago, she read 15 pages. Two nights ago she read twice that many pages, while last night she read 5 pages more than the previous night.\"\n\n"
+    },
+    {
+      "start": 17616,
+      "end": 18029,
+      "text": "Wait, \"last night she read 5 pages more than the previous night.\" So, last night is the night before tonight, and the previous night is the night before that. Wait, if last night is the night before tonight, then the previous night is two nights ago. Wait, no. If last night is the night before tonight, then the previous night is the night before last night, which is three nights ago. Wait, this is confusing.\n\n"
+    },
+    {
+      "start": 18029,
+      "end": 18108,
+      "text": "Let me try to use a different approach. Let me assign variables step by step.\n\n"
+    },
+    {
+      "start": 18108,
+      "end": 18123,
+      "text": "Let’s denote:\n\n"
+    },
+    {
+      "start": 18123,
+      "end": 18193,
+      "text": "Let’s say the number of pages read on the night before tonight is A.\n\n"
+    },
+    {
+      "start": 18193,
+      "end": 18273,
+      "text": "Then, the number of pages read on the night before that (two nights ago) is B.\n\n"
+    },
+    {
+      "start": 18273,
+      "end": 18349,
+      "text": "The number of pages read on the night before that (three nights ago) is C.\n\n"
+    },
+    {
+      "start": 18349,
+      "end": 18414,
+      "text": "The number of pages read on last night (which is tonight) is D.\n\n"
+    },
+    {
+      "start": 18414,
+      "end": 18441,
+      "text": "According to the problem:\n\n"
+    },
+    {
+      "start": 18441,
+      "end": 18456,
+      "text": "C = 15 pages.\n\n"
+    },
+    {
+      "start": 18456,
+      "end": 18488,
+      "text": "B = 2 * C = 2 * 15 = 30 pages.\n\n"
+    },
+    {
+      "start": 18488,
+      "end": 18506,
+      "text": "D = A + 5 pages.\n\n"
+    },
+    {
+      "start": 18506,
+      "end": 18633,
+      "text": "So, the total pages read so far (three nights ago, two nights ago, and last night) is C + B + D = 15 + 30 + (A + 5) = 50 + A.\n\n"
+    },
+    {
+      "start": 18633,
+      "end": 18947,
+      "text": "Then, she is going to read the remaining pages tonight. But if she is reading tonight, which is D, then the total pages read would be 50 + A + D. But since she is going to read the remaining pages tonight, that means that the remaining pages is D - (pages she read tonight). Wait, this is getting too convoluted.\n\n"
+    },
+    {
+      "start": 18947,
+      "end": 19178,
+      "text": "Alternatively, the total pages of the book is 100. She has read C + B + D + E, where E is the pages read tonight. Wait, but we don't know E. But she promised to read the remaining pages tonight, so E = remaining pages. Therefore:\n\n"
+    },
+    {
+      "start": 19178,
+      "end": 19199,
+      "text": "C + B + D + E = 100\n\n"
+    },
+    {
+      "start": 19199,
+      "end": 19237,
+      "text": "Which is 15 + 30 + (A + 5) + E = 100\n\n"
+    },
+    {
+      "start": 19237,
+      "end": 19274,
+      "text": "So, 55 + A + E = 100 => A + E = 45.\n\n"
+    },
+    {
+      "start": 19274,
+      "end": 19642,
+      "text": "But we also know that D = A + 5, and D is the pages read on last night (which is tonight). Therefore, E = D - (remaining pages). Wait, no. If E is the pages she reads tonight, then the remaining pages is 100 - (C + B + D + E) = 100 - (55 + A + E) = 45 - A - E. But she promised to read the remaining pages tonight, so E = 45 - A - E => 2E = 45 - A => E = (45 - A)/2.\n\n"
+    },
+    {
+      "start": 19642,
+      "end": 19832,
+      "text": "But we also have that D = A + 5, and D is the pages read on last night (which is tonight). Therefore, E is the pages she reads tonight, which is equal to (45 - A)/2. But we need to find E.\n\n"
+    },
+    {
+      "start": 19832,
+      "end": 20145,
+      "text": "But we don't have a value for A. However, since pages read must be positive integers, and A is the number of pages read on the night before tonight, which is A > 0. So, A is at least 1. Also, E = (45 - A)/2 must be an integer, so 45 - A must be even. Therefore, A must be odd, since 45 is odd, so A must be odd.\n\n"
+    },
+    {
+      "start": 20145,
+      "end": 20214,
+      "text": "But we need another equation. Wait, is there any other information?\n\n"
+    },
+    {
+      "start": 20214,
+      "end": 20474,
+      "text": "Wait, the problem says she reads a book every bedtime. So, she reads every night, so the number of pages she reads each night must be such that the total adds up to 100. But we don't have information about the number of nights she has read. However, we have:\n\n"
+    },
+    {
+      "start": 20474,
+      "end": 20728,
+      "text": "She has read three nights ago (15), two nights ago (30), last night (A + 5), and tonight (E). So, the total is 15 + 30 + A + 5 + E = 50 + A + E = 100 => A + E = 50. Wait, earlier I had 55 + A + E = 100, but that was incorrect. Wait, let me check again.\n\n"
+    },
+    {
+      "start": 20728,
+      "end": 20761,
+      "text": "Wait, C = 15 (three nights ago)\n\n"
+    },
+    {
+      "start": 20761,
+      "end": 20786,
+      "text": "B = 30 (two nights ago)\n\n"
+    },
+    {
+      "start": 20786,
+      "end": 20828,
+      "text": "D = A + 5 (last night, which is tonight)\n\n"
+    },
+    {
+      "start": 20828,
+      "end": 20895,
+      "text": "E = pages read tonight (which is the current night, so D = A + 5)\n\n"
+    },
+    {
+      "start": 20895,
+      "end": 21298,
+      "text": "Wait, no, if D is the pages read on last night (which is tonight), then the pages read tonight is D. So, the total pages read so far is C + B + D + E? No, if E is the pages read tonight, then it's C + B + D + E. But D is the pages read on last night (which is tonight), so if she reads E pages tonight, then the total is C + B + D + E = 15 + 30 + (A + 5) + E = 55 + A + E = 100. Therefore, A + E = 45.\n\n"
+    },
+    {
+      "start": 21298,
+      "end": 21971,
+      "text": "But we also have that D = A + 5, which is the pages read on last night (which is tonight). So, if she is reading E pages tonight, then E = D = A + 5? Wait, no. Wait, if D is the pages read on last night (which is tonight), then D = A + 5. So, she has already read D pages on tonight. But the problem says she promised to read the remaining pages of the book tonight. So, she is going to read the remaining pages tonight, which would mean that she reads E pages tonight, where E = remaining pages. But if she is reading E pages tonight, then the total pages read would be C + B + D + E = 100. Therefore, E = 100 - (C + B + D) = 100 - (15 + 30 + D) = 100 - 45 - D = 55 - D.\n\n"
+    },
+    {
+      "start": 21971,
+      "end": 22017,
+      "text": "But D = A + 5, so E = 55 - (A + 5) = 50 - A.\n\n"
+    },
+    {
+      "start": 22017,
+      "end": 22221,
+      "text": "But earlier, we had A + E = 45, so substituting E = 50 - A into A + E = 45, we get A + (50 - A) = 45 => 50 = 45, which is impossible. There's a contradiction here. Therefore, my reasoning must be wrong.\n\n"
+    },
+    {
+      "start": 22221,
+      "end": 22248,
+      "text": "Wait, let me check again:\n\n"
+    },
+    {
+      "start": 22248,
+      "end": 22522,
+      "text": "If she has read C + B + D + E = 100, where C = 15, B = 30, D = A + 5, and E is the pages she reads tonight. But D is the pages read on last night (which is tonight), so D = A + 5. Therefore, the total pages read is 15 + 30 + (A + 5) + E = 55 + A + E = 100. So, A + E = 45.\n\n"
+    },
+    {
+      "start": 22522,
+      "end": 22755,
+      "text": "But also, the remaining pages is 100 - (15 + 30 + A + 5 + E) = 100 - (55 + A + E) = 100 - 100 = 0. Which suggests that she has already read all the pages, which is not possible. Therefore, there must be a mistake in the assumption.\n\n"
+    },
+    {
+      "start": 22755,
+      "end": 22935,
+      "text": "Wait, maybe the problem is that \"last night\" is not tonight. Maybe \"last night\" is the night before tonight, and \"previous night\" is the night before last night. Let me try that.\n\n"
+    },
+    {
+      "start": 22935,
+      "end": 23053,
+      "text": "Let’s assume that \"last night\" is the night before tonight, and \"previous night\" is the night before last night. So:\n\n"
+    },
+    {
+      "start": 23053,
+      "end": 23075,
+      "text": "Three nights ago: 15\n\n"
+    },
+    {
+      "start": 23075,
+      "end": 23095,
+      "text": "Two nights ago: 30\n\n"
+    },
+    {
+      "start": 23095,
+      "end": 23149,
+      "text": "Last night (night before tonight): let's call this x\n\n"
+    },
+    {
+      "start": 23149,
+      "end": 23210,
+      "text": "Previous night (night before last night): let's call this y\n\n"
+    },
+    {
+      "start": 23210,
+      "end": 23339,
+      "text": "Then, the problem says \"last night she read 5 pages more than the previous night.\" So, last night (x) = previous night (y) + 5.\n\n"
+    },
+    {
+      "start": 23339,
+      "end": 23355,
+      "text": "So, x = y + 5.\n\n"
+    },
+    {
+      "start": 23355,
+      "end": 23675,
+      "text": "Then, the total pages read so far are 15 (three nights ago) + 30 (two nights ago) + x (last night) + y (previous night). Wait, but we need to know how many nights she has read. If she is reading tonight, then the total pages would be 15 + 30 + x + y + z, where z is the pages read tonight. But we need to figure out z.\n\n"
+    },
+    {
+      "start": 23675,
+      "end": 23849,
+      "text": "But the problem says she promised to read the remaining pages of the book tonight. So, z = remaining pages. So, total pages is 15 + 30 + x + y + z = 100. But x = y + 5, so:\n\n"
+    },
+    {
+      "start": 23849,
+      "end": 23919,
+      "text": "15 + 30 + (y + 5) + y + z = 100 => 55 + 2y + z = 100 => z = 45 - 2y.\n\n"
+    },
+    {
+      "start": 23919,
+      "end": 24285,
+      "text": "But we need to find z. But we don't know y. However, we also know that the previous night (y) is the night before last night, which is two nights ago. Wait, no, if three nights ago is 15, two nights ago is 30, then the previous night (night before last night) is two nights ago? No, the night before last night is two nights ago. Wait, this is getting too tangled.\n\n"
+    },
+    {
+      "start": 24285,
+      "end": 24317,
+      "text": "Wait, let's define the nights:\n\n"
+    },
+    {
+      "start": 24317,
+      "end": 24362,
+      "text": "Let’s say today is the current night. Then:\n\n"
+    },
+    {
+      "start": 24362,
+      "end": 24392,
+      "text": "- Three nights ago: night -3\n\n"
+    },
+    {
+      "start": 24392,
+      "end": 24420,
+      "text": "- Two nights ago: night -2\n\n"
+    },
+    {
+      "start": 24420,
+      "end": 24469,
+      "text": "- Last night: night -1 (the night before today)\n\n"
+    },
+    {
+      "start": 24469,
+      "end": 24551,
+      "text": "- Previous night: night 0 (the night before last night, which is two nights ago)\n\n"
+    },
+    {
+      "start": 24551,
+      "end": 24724,
+      "text": "Wait, no. If last night is night -1 (the night before today), then the previous night is night -2 (two nights ago). So, the previous night to last night is two nights ago.\n\n"
+    },
+    {
+      "start": 24724,
+      "end": 24747,
+      "text": "So, the problem says:\n\n"
+    },
+    {
+      "start": 24747,
+      "end": 24776,
+      "text": "Three nights ago: 15 pages.\n\n"
+    },
+    {
+      "start": 24776,
+      "end": 24803,
+      "text": "Two nights ago: 30 pages.\n\n"
+    },
+    {
+      "start": 24803,
+      "end": 25025,
+      "text": "Last night (night -1): 5 pages more than the previous night (night -2). So, last night (night -1) = previous night (night -2) + 5. But previous night (night -2) is 30 pages. So, last night (night -1) = 30 + 5 = 35 pages.\n\n"
+    },
+    {
+      "start": 25025,
+      "end": 25072,
+      "text": "Therefore, last night (night -1) is 35 pages.\n\n"
+    },
+    {
+      "start": 25072,
+      "end": 25112,
+      "text": "Then, the total pages read so far are:\n\n"
+    },
+    {
+      "start": 25112,
+      "end": 25126,
+      "text": "Night -3: 15\n\n"
+    },
+    {
+      "start": 25126,
+      "end": 25140,
+      "text": "Night -2: 30\n\n"
+    },
+    {
+      "start": 25140,
+      "end": 25154,
+      "text": "Night -1: 35\n\n"
+    },
+    {
+      "start": 25154,
+      "end": 25280,
+      "text": "Then, tonight is night 0, and she is going to read the remaining pages tonight. Let's call the pages she reads tonight as z.\n\n"
+    },
+    {
+      "start": 25280,
+      "end": 25329,
+      "text": "So, total pages read so far: 15 + 30 + 35 = 80.\n\n"
+    },
+    {
+      "start": 25329,
+      "end": 25409,
+      "text": "Therefore, remaining pages: 100 - 80 = 20. So, she will read 20 pages tonight.\n\n"
+    },
+    {
+      "start": 25409,
+      "end": 25462,
+      "text": "Wait, this seems to make sense! Let me check again.\n\n"
+    },
+    {
+      "start": 25462,
+      "end": 25761,
+      "text": "If last night (night -1) is 35 pages, which is 5 pages more than the previous night (night -2), which is 30. So, 30 + 5 = 35. Then, the total pages read so far are 15 (night -3) + 30 (night -2) + 35 (night -1) = 80. Therefore, remaining pages are 100 - 80 = 20. So, she will read 20 pages tonight.\n\n"
+    },
+    {
+      "start": 25761,
+      "end": 26172,
+      "text": "But why did I think earlier that the previous night was y? Because I thought the previous night to last night was two nights ago, but if last night is night -1, then the previous night is night -2, which is two nights ago. And since two nights ago was 30 pages, then last night is 35 pages. Therefore, the total pages read so far are 15 + 30 + 35 = 80, and the remaining is 20. So, she reads 20 pages tonight.\n\n"
+    },
+    {
+      "start": 26172,
+      "end": 26433,
+      "text": "But why did I get confused earlier? Because I was thinking about the previous night to last night as a different variable, but if last night is the night before today, and the previous night is two nights ago, and two nights ago was 30, then last night is 35.\n\n"
+    },
+    {
+      "start": 26433,
+      "end": 26462,
+      "text": "So, the answer is 20 pages.\n\n"
+    },
+    {
+      "start": 26462,
+      "end": 26508,
+      "text": "Wait, let me verify this step by step again.\n\n"
+    },
+    {
+      "start": 26508,
+      "end": 26537,
+      "text": "Three nights ago: 15 pages.\n\n"
+    },
+    {
+      "start": 26537,
+      "end": 26564,
+      "text": "Two nights ago: 30 pages.\n\n"
+    },
+    {
+      "start": 26564,
+      "end": 26747,
+      "text": "Last night (night before today): 5 pages more than the previous night (two nights ago). So, previous night is two nights ago, which is 30 pages. So, last night is 30 + 5 = 35 pages.\n\n"
+    },
+    {
+      "start": 26747,
+      "end": 26803,
+      "text": "Therefore, total pages read so far: 15 + 30 + 35 = 80.\n\n"
+    },
+    {
+      "start": 26803,
+      "end": 26836,
+      "text": "Remaining pages: 100 - 80 = 20.\n\n"
+    },
+    {
+      "start": 26836,
+      "end": 26880,
+      "text": "Therefore, she will read 20 pages tonight.\n\n"
+    },
+    {
+      "start": 26880,
+      "end": 26940,
+      "text": "Yes, this makes sense. I think this is the correct answer.\n\n"
+    },
+    {
+      "start": 26940,
+      "end": 26978,
+      "text": "So, the answer is 20, so \\boxed{20}.\n\n"
+    },
+    {
+      "start": 26978,
+      "end": 27016,
+      "text": "**Final Answer**\n\\boxed{20}\n</think>\n\n"
+    },
+    {
+      "start": 27016,
+      "end": 27122,
+      "text": "To determine how many pages Juwella will read tonight, we analyze the information provided step by step.\n\n"
+    },
+    {
+      "start": 27122,
+      "end": 27127,
+      "text": "---\n\n"
+    },
+    {
+      "start": 27127,
+      "end": 27164,
+      "text": "### Step 1: Understand the Timeline\n\n"
+    },
+    {
+      "start": 27164,
+      "end": 27178,
+      "text": "We are told:\n\n"
+    },
+    {
+      "start": 27178,
+      "end": 27629,
+      "text": "- **Three nights ago**, Juwella read **15 pages**.\n- **Two nights ago**, she read **twice** that many, so:\n  $$\n  2 \\times 15 = 30 \\text{ pages}\n  $$\n- **Last night**, she read **5 pages more than the previous night**. This means:\n  - The previous night (i.e., the night before last night) was the night before two nights ago.\n  - Since two nights ago was 30 pages, last night (the night before today) is:\n    $$\n    30 + 5 = 35 \\text{ pages}\n    $$\n\n"
+    },
+    {
+      "start": 27629,
+      "end": 27634,
+      "text": "---\n\n"
+    },
+    {
+      "start": 27634,
+      "end": 27681,
+      "text": "### Step 2: Calculate Total Pages Read So Far\n\n"
+    },
+    {
+      "start": 27681,
+      "end": 27752,
+      "text": "From the above, the number of pages read in the following nights are:\n\n"
+    },
+    {
+      "start": 27752,
+      "end": 27857,
+      "text": "- Three nights ago: 15 pages\n- Two nights ago: 30 pages\n- Last night (the night before today): 35 pages\n\n"
+    },
+    {
+      "start": 27857,
+      "end": 27932,
+      "text": "So the total pages read so far are:\n$$\n15 + 30 + 35 = 80 \\text{ pages}\n$$\n\n"
+    },
+    {
+      "start": 27932,
+      "end": 27937,
+      "text": "---\n\n"
+    },
+    {
+      "start": 27937,
+      "end": 27976,
+      "text": "### Step 3: Determine Remaining Pages\n\n"
+    },
+    {
+      "start": 27976,
+      "end": 28104,
+      "text": "The book has **100 pages** in total. Therefore, the number of pages remaining to be read is:\n$$\n100 - 80 = 20 \\text{ pages}\n$$\n\n"
+    },
+    {
+      "start": 28104,
+      "end": 28109,
+      "text": "---\n\n"
+    },
+    {
+      "start": 28109,
+      "end": 28154,
+      "text": "### Step 4: Determine Pages to Read Tonight\n\n"
+    },
+    {
+      "start": 28154,
+      "end": 28295,
+      "text": "Juwella has promised to read the **remaining pages of the book tonight**. Since the remaining pages are 20, she will read:\n$$\n\\boxed{20}\n$$\n\n"
+    },
+    {
+      "start": 28295,
+      "end": 28300,
+      "text": "---\n\n"
+    },
+    {
+      "start": 28300,
+      "end": 28318,
+      "text": "### Final Answer\n\n"
+    },
+    {
+      "start": 28318,
+      "end": 28334,
+      "text": "$$\n\\boxed{20}\n$$"
+    }
+  ],
+  "previously_window_exposed": false
+}

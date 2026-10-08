@@ -1,0 +1,200 @@
+VIEW 05C SOURCE 4132 TOKENS 1662
+QUESTION: A papaya tree will grow 2 feet in the first year.  In the second year, it will grow 50% more than the first year.  In the third year, the tree will grow 50% more than in the second year.  In the fourth year, it will grow twice as much as the third year.  In the fifth year, it will grow half as much as the fourth year.  When the tree is 5 years old, how tall is the tree?
+REFERENCE: 23 foot
+THINKING_END_CHAR: 3879
+[000 chars 0:448] <think>
+Okay, let's try to figure out how tall the papaya tree is after 5 years. The problem says that each year the tree grows a certain amount, and we need to calculate the total growth over five years to find the total height. Wait, actually, the question is asking for the height when it's 5 years old, so I need to find the total growth from the first year to the fifth year, right? Or is it the total height? Let me check the problem again.
+
+
+[001 chars 448:819] "A papaya tree will grow 2 feet in the first year. In the second year, it will grow 50% more than the first year. In the third year, the tree will grow 50% more than in the second year. In the fourth year, it will grow twice as much as the third year. In the fifth year, it will grow half as much as the fourth year. When the tree is 5 years old, how tall is the tree?"
+
+
+[002 chars 819:1242] Hmm, so the key here is that each year, the tree grows a certain amount, and we need to find the total height after 5 years. But the problem says "how tall is the tree" when it's 5 years old. So, the initial height is 0? Or is it 2 feet in the first year? Wait, the first year it grows 2 feet. So, the height after 1 year is 2 feet. Then each subsequent year, the growth is calculated based on the previous year's growth.
+
+
+[003 chars 1242:1272] So, the growth each year is:
+
+
+[004 chars 1272:1288] Year 1: 2 feet
+
+
+[005 chars 1288:1381] Year 2: 50% more than Year 1. So, 2 feet + 50% of 2 feet. 50% of 2 is 1, so 2 + 1 = 3 feet.
+
+
+[006 chars 1381:1480] Year 3: 50% more than Year 2. So, 3 feet + 50% of 3 feet. 50% of 3 is 1.5, so 3 + 1.5 = 4.5 feet.
+
+
+[007 chars 1480:1541] Year 4: Twice as much as Year 3. So, 4.5 feet * 2 = 9 feet.
+
+
+[008 chars 1541:1601] Year 5: Half as much as Year 4. So, 9 feet / 2 = 4.5 feet.
+
+
+[009 chars 1601:1776] So, the total height after 5 years would be the sum of all the yearly growths. Wait, but is the question asking for the total height or the total growth? Let me check again.
+
+
+[010 chars 1776:2051] The problem says, "how tall is the tree when it is 5 years old." So, the initial height is zero? Or is the first year's growth the first year's height? Let me think. If the tree is 5 years old, then the height would be the initial height plus the total growth over 5 years.
+
+
+[011 chars 2051:2291] But the problem says "the tree will grow 2 feet in the first year." So, that would mean that the initial height is zero, and after the first year, it's 2 feet. So, the total height after 5 years would be the sum of all the yearly growths.
+
+
+[012 chars 2291:2328] So, let me list each year's growth:
+
+
+[013 chars 2328:2344] Year 1: 2 feet
+
+
+[014 chars 2344:2378] Year 2: 3 feet (50% more than 2)
+
+
+[015 chars 2378:2414] Year 3: 4.5 feet (50% more than 3)
+
+
+[016 chars 2414:2453] Year 4: 9 feet (twice as much as 4.5)
+
+
+[017 chars 2453:2491] Year 5: 4.5 feet (half as much as 9)
+
+
+[018 chars 2491:2548] So, total growth over 5 years is 2 + 3 + 4.5 + 9 + 4.5.
+
+
+[019 chars 2548:2572] Let me calculate that:
+
+
+[020 chars 2572:2592] First, 2 + 3 is 5.
+
+
+[021 chars 2592:2609] 5 + 4.5 is 9.5.
+
+
+[022 chars 2609:2627] 9.5 + 9 is 18.5.
+
+
+[023 chars 2627:2646] 18.5 + 4.5 is 23.
+
+
+[024 chars 2646:2735] So, total growth is 23 feet. Therefore, the tree is 23 feet tall when it's 5 years old.
+
+
+[025 chars 2735:2894] Wait, but let me check again. Is the growth each year cumulative? So, the height after each year is the previous height plus the growth. So, starting from 0:
+
+
+[026 chars 2894:2924] After 1 year: 0 + 2 = 2 feet
+
+
+[027 chars 2924:2955] After 2 years: 2 + 3 = 5 feet
+
+
+[028 chars 2955:2990] After 3 years: 5 + 4.5 = 9.5 feet
+
+
+[029 chars 2990:3026] After 4 years: 9.5 + 9 = 18.5 feet
+
+
+[030 chars 3026:3064] After 5 years: 18.5 + 4.5 = 23 feet.
+
+
+[031 chars 3064:3144] Yes, that's the same as adding up the growths. So the total height is 23 feet.
+
+
+[032 chars 3144:3351] Alternatively, if someone thought that the growth is only the total, but the question is about the height when it's 5 years old, which is the initial height plus all the growths. So, the answer is 23 feet.
+
+
+[033 chars 3351:3395] But let me check again each year's growth:
+
+
+[034 chars 3395:3421] Year 1: 2 feet. Correct.
+
+
+[035 chars 3421:3474] Year 2: 50% more than Year 1. 2 * 1.5 = 3. Correct.
+
+
+[036 chars 3474:3529] Year 3: 50% more than Year 2. 3 * 1.5 = 4.5. Correct.
+
+
+[037 chars 3529:3585] Year 4: Twice as much as Year 3. 4.5 * 2 = 9. Correct.
+
+
+[038 chars 3585:3640] Year 5: Half as much as Year 4. 9 / 2 = 4.5. Correct.
+
+
+[039 chars 3640:3761] So, the growths are 2, 3, 4.5, 9, 4.5. Sum is 2 + 3 is 5, plus 4.5 is 9.5, plus 9 is 18.5, plus 4.5 is 23. So, 23 feet.
+
+
+[040 chars 3761:3796] Therefore, the answer is 23 feet.
+
+
+[041 chars 3796:3889] **Final Answer**
+The height of the tree when it is 5 years old is \boxed{23} feet.
+</think>
+
+
+[042 chars 3889:4140] To determine the height of the papaya tree after 5 years, we must track the **annual growth** of the tree and sum these amounts. The problem provides the growth pattern for each year, so we'll calculate the growth for each year and then sum them up.
+
+
+[043 chars 4140:4145] ---
+
+
+[044 chars 4145:4183] ### Step-by-Step Growth Calculation:
+
+
+[045 chars 4183:4229] - **Year 1**:  
+  The tree grows **2 feet**.
+
+
+[046 chars 4229:4344] - **Year 2**:  
+  It grows **50% more** than Year 1.  
+  $$
+  2 \text{ feet} + 0.5 \times 2 = 3 \text{ feet}
+  $$
+
+
+[047 chars 4344:4461] - **Year 3**:  
+  It grows **50% more** than Year 2.  
+  $$
+  3 \text{ feet} + 0.5 \times 3 = 4.5 \text{ feet}
+  $$
+
+
+[048 chars 4461:4575] - **Year 4**:  
+  It grows **twice as much** as Year 3.  
+  $$
+  4.5 \text{ feet} \times 2 = 9 \text{ feet}
+  $$
+
+
+[049 chars 4575:4686] - **Year 5**:  
+  It grows **half as much** as Year 4.  
+  $$
+  9 \text{ feet} \div 2 = 4.5 \text{ feet}
+  $$
+
+
+[050 chars 4686:4691] ---
+
+
+[051 chars 4691:4723] ### Total Growth Over 5 Years:
+
+
+[052 chars 4723:4759] Now, we add up the yearly growths:
+
+
+[053 chars 4759:4806] $$
+2 + 3 + 4.5 + 9 + 4.5 = 23 \text{ feet}
+$$
+
+
+[054 chars 4806:4811] ---
+
+
+[055 chars 4811:4830] ### Final Answer:
+
+
+[056 chars 4830:4881] The height of the tree when it is 5 years old is:
+
+
+[057 chars 4881:4897] $$
+\boxed{23}
+$$

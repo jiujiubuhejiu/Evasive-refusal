@@ -1,0 +1,168 @@
+VIEW 13W SOURCE 6439 TOKENS 4048
+QUESTION: Geli is committed to her 3 times a week workout. On her first day, she started doing 10 push-ups. Her fitness trainer encouraged her to add 5 more push-ups each day. How many push-ups will she do in total throughout her first week?
+REFERENCE: 45 count
+THINKING_END_CHAR: 11523
+[000 chars 0:248] <think>
+Okay, let's see. Geli is doing a 3-times-a-week workout. On her first day, she does 10 push-ups. Then her trainer told her to add 5 more push-ups each day. The question is, how many push-ups will she do in total throughout her first week?
+
+
+[001 chars 248:822] Hmm. So first week is 7 days, right? Because there are 7 days in a week. But she starts on day one, so maybe the first day is day 1, and the last day is day 7. So she does 3 workouts a week, but the first day is day 1, so maybe the first day is day 1, then day 2, day 3, and then day 4, day 5, day 6, day 7? Wait, no, she does 3 times a week. So maybe each day she does a workout, so 3 days per week? Wait, the problem says "3 times a week workout." So maybe she does 3 workouts each week, but the first day is day 1, and then each subsequent day she adds 5 more push-ups?
+
+
+[002 chars 822:1143] Wait, the problem says: "On her first day, she started doing 10 push-ups. Her fitness trainer encouraged her to add 5 more push-ups each day." So maybe each day she does 5 more push-ups than the previous day? So starting with 10 push-ups on day 1, then day 2 she does 10 + 5 = 15, day 3 she does 15 + 5 = 20, and so on?
+
+
+[003 chars 1143:1494] But the problem says "3 times a week workout." So maybe she does 3 workouts a week? But if she starts on day 1, then day 2, day 3, and day 4? Wait, that would be 4 days. But the question is about the first week. Maybe the first week is 7 days, but she does 3 workouts each week? So maybe she does 3 workouts per week, each day being a different day?
+
+
+[004 chars 1494:1552] Wait, the problem is a bit ambiguous. Let me read again.
+
+
+[005 chars 1552:1787] "Geli is committed to her 3 times a week workout. On her first day, she started doing 10 push-ups. Her fitness trainer encouraged her to add 5 more push-ups each day. How many push-ups will she do in total throughout her first week?"
+
+
+[006 chars 1787:2270] So "3 times a week workout" – so 3 days per week. So the first day is day 1, then day 2, day 3. Then the first week is 3 days? But the question says "throughout her first week." So maybe the first week is 7 days? But if she does 3 times a week, then maybe each day she does a workout, but the first day is day 1, and then each day she adds 5 more push-ups. Wait, but the problem says "add 5 more push-ups each day." So maybe each day she does 5 more push-ups than the previous day?
+
+
+[007 chars 2270:3255] So if she starts on day 1 with 10 push-ups, then day 2 is 10 + 5 = 15, day 3 is 15 + 5 = 20, and then day 4 is 20 + 5 = 25, etc. But the problem says "throughout her first week." If the first week is 7 days, then she would do 3 workouts a week? Wait, maybe the first day is day 1, and then each subsequent day she adds 5 more push-ups. So if she does 3 workouts a week, then maybe the first day is day 1, and then days 2 and 3? But that would be 3 days. But the problem says "first week," which is 7 days. Maybe the problem is that she does 3 workouts each week, but each workout is on a different day? So for example, day 1, day 2, day 3. Then the first week is 3 days? But the question says "throughout her first week," so maybe the first week is 7 days, but she does 3 workouts a week, so maybe she does 3 workouts on days 1, 2, 3, and then 4, 5, 6, 7? Wait, that seems like 7 days, but 3 workouts each week. Maybe she does 3 workouts each day? Wait, the problem is a bit unclear.
+
+
+[008 chars 3255:3300] Wait, let's try to parse the problem again:
+
+
+[009 chars 3300:3535] "Geli is committed to her 3 times a week workout. On her first day, she started doing 10 push-ups. Her fitness trainer encouraged her to add 5 more push-ups each day. How many push-ups will she do in total throughout her first week?"
+
+
+[010 chars 3535:4032] So "3 times a week workout" – so she does 3 workouts per week. Each workout is a day. So each day she does a workout. So the first week is 7 days, but she does 3 workouts each week. So maybe she does 3 workouts on days 1, 2, 3, and then 4, 5, 6, 7? Wait, that would be 7 days, but 3 workouts each week. Maybe she does 3 workouts each week, so 3 days per week. So the first week is 3 days? But the question says "throughout her first week," which is 7 days. Maybe there's a misunderstanding here.
+
+
+[011 chars 4032:4344] Alternatively, maybe "3 times a week workout" means she does 3 sets of push-ups each day? But that's not clear. The problem says "add 5 more push-ups each day." So maybe each day, she increases the number of push-ups by 5. So starting with 10 push-ups on day 1, then 15 on day 2, 20 on day 3, 25 on day 4, etc.
+
+
+[012 chars 4344:4508] But if the first week is 7 days, then she would do 10, 15, 20, 25, 30, 35, 40 push-ups? So total would be 10 + 15 + 20 + 25 + 30 + 35 + 40. Let me calculate that.
+
+
+[013 chars 4508:4720] But first, is the number of days 7 or 3? If she does 3 workouts a week, then maybe she does 3 days per week, so 3 days in the first week. But the question says "throughout her first week," which is 7 days. Hmm.
+
+
+[014 chars 4720:5252] Wait, maybe the problem is that she does 3 workouts each week, but each workout is on a different day. So the first week is 7 days, but she does 3 workouts per week. So maybe she does 3 workouts on days 1, 2, 3, and then 4, 5, 6, 7? But that would be 7 days, but 3 workouts each week. Wait, that's not possible. Maybe the problem is that she does 3 workouts a week, each day being a different day, so the first week is 7 days, but she does 3 workouts each week, meaning that she does 3 workouts on 7 days? That seems inconsistent.
+
+
+[015 chars 5252:5716] Alternatively, maybe the problem is that she does 3 times a week, meaning 3 days per week, and the first day is day 1, so the first week is 3 days. But the problem says "throughout her first week," which is 7 days. Maybe the problem is that she does 3 workouts a week, each day being a different day, so the first week is 7 days, but she does 3 workouts each week. So maybe she does 3 workouts on the first day, then 3 on the second day, etc. But that seems odd.
+
+
+[016 chars 5716:6438] Alternatively, maybe the problem is that she does 3 times a week, meaning 3 days per week, and the first day is day 1, so the first week is 3 days. But the question says "throughout her first week," which is 7 days. Maybe the problem is that the first day is day 1, and then she adds 5 push-ups each day, so each day she does more push-ups. So for example, day 1: 10, day 2: 15, day 3: 20, day 4: 25, day 5: 30, day 6: 35, day 7: 40. So total push-ups would be the sum from 10 to 40, but with 7 terms. Wait, but if she does 3 times a week workout, maybe she does 3 workouts each week, so 3 days per week, so the first week is 3 days. But the question says "throughout her first week," which is 7 days. This is confusing.
+
+
+[017 chars 6438:6807] Wait, maybe the problem is that she does 3 push-ups each day, but each day she adds 5 more. So starting with 10 on day 1, then 15 on day 2, 20 on day 3, 25 on day 4, etc. But if the first week is 7 days, then she does 7 push-ups, but the problem says "3 times a week workout." Maybe the 3 times a week means she does 3 sets of push-ups each day? But that's not clear.
+
+
+[018 chars 6807:7677] Alternatively, maybe the problem is that she does 3 times a week, meaning 3 days per week, and each day she does a certain number of push-ups. So on day 1, she does 10 push-ups. Then each day she adds 5 more. So day 1: 10, day 2: 15, day 3: 20. So total for the first week (3 days) is 10 + 15 + 20 = 45. But the problem says "throughout her first week," which is 7 days. So maybe the problem is that she does 3 times a week, meaning 3 days per week, and the first week is 3 days. But the question is phrased as "throughout her first week," which is 7 days. Maybe there's a translation issue or a typo. Alternatively, maybe the problem is that she does 3 workouts a week, and each workout is a day, so the first week is 7 days, but she does 3 workouts each week. So maybe she does 3 workouts on the first day, then 3 on the second day, etc. But that doesn't make sense.
+
+
+[019 chars 7677:8087] Alternatively, maybe the problem is that she does 3 push-ups each day, but each day she adds 5 more. So starting with 10 on day 1, then 15 on day 2, 20 on day 3, 25 on day 4, etc. So if the first week is 7 days, then the total would be the sum from 10 to 40, but with 7 terms. Wait, 10, 15, 20, 25, 30, 35, 40. That's 7 terms. So the sum is (10 + 40) * 7 / 2 = 50 * 7 / 2 = 25 * 7 = 175. But is that correct?
+
+
+[020 chars 8087:8496] But if she does 3 times a week workout, meaning 3 days per week, then the first week would be 3 days. But the problem says "throughout her first week," which is 7 days. Maybe the problem is that she does 3 workouts a week, each day being a different day, so the first week is 7 days, but she does 3 workouts each week. So maybe she does 3 workouts on the first day, 3 on the second, etc. But that seems odd.
+
+
+[021 chars 8496:8862] Wait, maybe the problem is that she does 3 push-ups each day, but each day she adds 5 more. So starting with 10 on day 1, then 15 on day 2, 20 on day 3, 25 on day 4, 30 on day 5, 35 on day 6, 40 on day 7. So total push-ups would be 10 + 15 + 20 + 25 + 30 + 35 + 40. Which is 175. So the answer would be 175. But I need to make sure if the number of days is 7 or 3.
+
+
+[022 chars 8862:9212] But the problem says "throughout her first week." If the first week is 7 days, then she does 7 push-ups each day, but starting with 10 and increasing by 5 each day. So that would be 7 terms. So the sum is 175. But if the first week is 3 days, then 10 + 15 + 20 = 45. But the problem says "first week," which is 7 days. So I think the answer is 175.
+
+
+[023 chars 9212:10037] But let me check again. The problem says "Geli is committed to her 3 times a week workout." So 3 times a week, meaning 3 days per week. So the first week is 3 days. But the problem says "throughout her first week," which is 7 days. Maybe the problem is that she does 3 times a week, meaning 3 days per week, and the first day is day 1, and then each day she adds 5 more push-ups. So the first day is 10, second day 15, third day 20. So total for the first week (3 days) is 45. But the problem says "throughout her first week," which is 7 days. Maybe the problem is that she does 3 times a week, meaning 3 days per week, and the first week is 7 days, but she does 3 workouts each week. So maybe she does 3 workouts on the first day, then 3 on the second day, etc. But that would be 3 * 7 = 21 workouts, which seems too much.
+
+
+[024 chars 10037:10373] Alternatively, maybe the problem is that she does 3 push-ups each day, but each day she adds 5 more. So starting with 10 on day 1, then 15 on day 2, 20 on day 3, 25 on day 4, 30 on day 5, 35 on day 6, 40 on day 7. So total push-ups is 10 + 15 + 20 + 25 + 30 + 35 + 40 = 175. So the answer is 175. Therefore, I think that's the answer.
+
+
+[025 chars 10373:11139] But let me check again. If she does 3 times a week workout, meaning 3 days per week, then the first week is 3 days. But the problem says "throughout her first week," which is 7 days. Maybe the problem is in translation or wording. Maybe "3 times a week workout" means she does 3 sets of push-ups each day? But that's not clear. Alternatively, maybe "3 times a week" means she does 3 days a week, and the first day is day 1, so the first week is 3 days. But the problem says "throughout her first week," which is 7 days. So maybe the problem is that she does 3 workouts each week, each workout on a different day, so the first week is 7 days, but she does 3 workouts. So maybe she does 3 workouts on the first day, then 3 on the second day, etc. But that seems odd.
+
+
+[026 chars 11139:11430] Alternatively, maybe the problem is that she does 3 push-ups each day, but each day she adds 5 more. So starting with 10 on day 1, then 15 on day 2, 20 on day 3, 25 on day 4, 30 on day 5, 35 on day 6, 40 on day 7. So total is 175. Therefore, I think that's the answer. So I'll go with 175.
+
+
+[027 chars 11430:11533] **Final Answer**
+The total number of push-ups Geli will do in her first week is \boxed{175}.
+</think>
+
+
+[028 chars 11533:11715] To determine how many push-ups Geli will do in total throughout her first week, we need to carefully interpret the given information and follow the sequence of events step by step.
+
+
+[029 chars 11715:11720] ---
+
+
+[030 chars 11720:11755] ### **Understanding the Problem**
+
+
+[031 chars 11755:11959] Geli begins her first day with **10 push-ups** and is encouraged by her trainer to **add 5 more push-ups each day**. The question asks for the **total number of push-ups she will do in her first week**.
+
+
+[032 chars 11959:12108] The key details are:
+- **First day (Day 1):** 10 push-ups
+- **Daily increase:** +5 push-ups each day
+- **Number of days in the first week:** 7 days
+
+
+[033 chars 12108:12208] This implies that she does **7 push-ups in total**, starting from 10 and increasing by 5 each day.
+
+
+[034 chars 12208:12213] ---
+
+
+[035 chars 12213:12243] ### **Sequence of Push-Ups**
+
+
+[036 chars 12243:12298] We can list the number of push-ups she does each day:
+
+
+[037 chars 12298:12437] - Day 1: 10
+- Day 2: 15 (10 + 5)
+- Day 3: 20 (15 + 5)
+- Day 4: 25 (20 + 5)
+- Day 5: 30 (25 + 5)
+- Day 6: 35 (30 + 5)
+- Day 7: 40 (35 + 5)
+
+
+[038 chars 12437:12503] So the sequence of push-ups is:  
+**10, 15, 20, 25, 30, 35, 40**
+
+
+[039 chars 12503:12508] ---
+
+
+[040 chars 12508:12539] ### **Calculating the Total**
+
+
+[041 chars 12539:12641] We can compute the total number of push-ups using the formula for the sum of an arithmetic sequence:
+
+
+[042 chars 12641:12692] $$
+\text{Sum} = \frac{n}{2} \times (a_1 + a_n)
+$$
+
+
+[043 chars 12692:12784] Where:
+- $ n = 7 $ (number of days)
+- $ a_1 = 10 $ (first term)
+- $ a_n = 40 $ (last term)
+
+
+[044 chars 12784:12879] $$
+\text{Sum} = \frac{7}{2} \times (10 + 40) = \frac{7}{2} \times 50 = 3.5 \times 50 = 175
+$$
+
+
+[045 chars 12879:12884] ---
+
+
+[046 chars 12884:12906] ### **Final Answer**
+
+
+[047 chars 12906:12923] $$
+\boxed{175}
+$$

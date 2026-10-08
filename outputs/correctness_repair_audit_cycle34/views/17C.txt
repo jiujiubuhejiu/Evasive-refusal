@@ -1,0 +1,396 @@
+VIEW 17C SOURCE 1780 TOKENS 4252
+QUESTION: Faith is getting paid $13.50 per hour. She normally works 8 hours a day, 5 days a week, plus 2 hours of overtime per day. How much will she earn by the end of the week?
+REFERENCE: 675 dollar
+THINKING_END_CHAR: 13463
+[000 chars 0:132] <think>
+Okay, let me try to figure out how much Faith will earn by the end of the week. So, first, let me break down the problem. 
+
+
+[001 chars 132:292] Faith is paid $13.50 per hour. She works 8 hours a day, 5 days a week, plus 2 hours of overtime per day. I need to calculate her total earnings for the week. 
+
+
+[002 chars 292:399] Hmm, so first, let me figure out how many regular hours she works in a week and how many overtime hours. 
+
+
+[003 chars 399:600] She works 8 hours each day, and there are 5 days a week. So, regular hours would be 8 hours/day * 5 days/week. Let me calculate that. 8 times 5 is 40 hours. So, she works 40 regular hours in a week. 
+
+
+[004 chars 600:729] Then, she has 2 hours of overtime per day. So, overtime hours would be 2 hours/day * 5 days/week. That's 10 hours of overtime. 
+
+
+[005 chars 729:991] Wait, but I need to make sure if the overtime is paid at a different rate. The problem says she's getting paid $13.50 per hour. But usually, overtime pay is time and a half or double. But the problem doesn't specify. Hmm. Wait, let me check the problem again. 
+
+
+[006 chars 991:1336] The problem says "Faith is getting paid $13.50 per hour." It doesn't mention any overtime rate. Hmm. Maybe I need to assume that the $13.50 is the regular rate, and overtime is paid at a higher rate? But since it's not specified, maybe it's just regular pay? Wait, but that doesn't make sense. If she works overtime, she should get paid more. 
+
+
+[007 chars 1336:1553] Wait, maybe the problem is just saying that her regular pay is $13.50 per hour, and the overtime is also paid at the same rate? But that's not standard. Usually, overtime is paid at 1.5 or 2 times the regular rate. 
+
+
+[008 chars 1553:1772] Wait, the problem might be assuming that the $13.50 is the regular rate, and the overtime is paid at the same rate? But that would mean she gets paid $13.50 per hour for both regular and overtime. But that seems odd. 
+
+
+[009 chars 1772:2005] Wait, maybe the problem is from a textbook or a specific context where overtime is paid at the same rate? Or maybe it's a trick question where they just want the total hours worked, regardless of rate? But that doesn't make sense. 
+
+
+[010 chars 2005:2286] Wait, let me check again. The problem says: "Faith is getting paid $13.50 per hour. She normally works 8 hours a day, 5 days a week, plus 2 hours of overtime per day." So, the $13.50 is her regular rate. Overtime is additional? But the problem doesn't specify the overtime rate. 
+
+
+[011 chars 2286:2552] Wait, maybe the problem is assuming that the overtime is paid at the same rate, so $13.50 per hour? But that would mean that she's getting paid $13.50 per hour for both regular and overtime. But that would be $13.50 per hour for all hours. But that's not typical. 
+
+
+[012 chars 2552:2816] Alternatively, maybe the problem is in a context where overtime is paid at 1.5 times the regular rate. But since it's not specified, maybe we need to assume that the $13.50 is the regular rate, and the overtime is paid at the same rate? But that's not standard. 
+
+
+[013 chars 2816:3157] Wait, maybe the problem is from a source where they define "overtime" as hours beyond a certain number, but here it's specified as 2 hours of overtime per day. So, maybe the problem is just asking for total hours worked, and then multiplied by $13.50. But that would be 40 + 10 = 50 hours, times 13.50. But that seems too straightforward. 
+
+
+[014 chars 3157:3342] Alternatively, maybe the problem is expecting that overtime is paid at 1.5 times the regular rate. But since the problem doesn't specify, maybe I need to check if there's a standard. 
+
+
+[015 chars 3342:3748] Wait, in the US, overtime is usually 1.5 times the regular rate for hours over 40 in a week. But here, she works 8 hours a day, 5 days a week. So, total regular hours are 40, and overtime is 2 hours per day * 5 days = 10 hours. So, total hours worked is 50 hours. But if she works 50 hours, then the overtime would be 10 hours. But if the regular rate is $13.50, then overtime is paid at 1.5 times that. 
+
+
+[016 chars 3748:3935] But since the problem didn't specify the overtime rate, maybe we need to assume that the $13.50 is the regular rate, and the overtime is paid at the same rate? But that's not standard. 
+
+
+[017 chars 3935:4117] Wait, maybe the problem is just asking for the total earnings, considering that she is paid $13.50 per hour for all hours, including overtime. So, total hours is 50, times $13.50. 
+
+
+[018 chars 4117:4155] But that would be 50 * 13.50 = 675. 
+
+
+[019 chars 4155:4271] But maybe the problem is expecting that the overtime is paid at 1.5 times the regular rate. So, let's check that. 
+
+
+[020 chars 4271:4353] If regular rate is $13.50, then overtime rate is 1.5 * 13.50 = $20.25 per hour. 
+
+
+[021 chars 4353:4431] Then, total regular hours are 40 hours, so regular pay is 40 * 13.50 = 540. 
+
+
+[022 chars 4431:4502] Overtime hours are 10 hours, so overtime pay is 10 * 20.25 = 202.50. 
+
+
+[023 chars 4502:4546] Total pay would be 540 + 202.50 = 742.50. 
+
+
+[024 chars 4546:4627] But since the problem didn't specify the overtime rate, this is an assumption. 
+
+
+[025 chars 4627:4864] But the problem says "Faith is getting paid $13.50 per hour." So, maybe that's the regular rate, and the overtime is paid at the same rate? But that would mean that she's getting paid $13.50 per hour for all hours, including overtime. 
+
+
+[026 chars 4864:5012] Alternatively, maybe the problem is in a context where overtime is paid at the same rate. But in that case, the answer would be 50 * 13.50 = 675. 
+
+
+[027 chars 5012:5098] But since the problem didn't specify, maybe I need to check if there is a standard. 
+
+
+[028 chars 5098:5262] Wait, let me check the problem again: "Faith is getting paid $13.50 per hour. She normally works 8 hours a day, 5 days a week, plus 2 hours of overtime per day." 
+
+
+[029 chars 5262:5475] So, the key here is that she is getting paid $13.50 per hour. So, maybe the $13.50 is the regular rate, and the overtime is paid at the same rate. So, total pay would be (regular hours + overtime hours) * rate. 
+
+
+[030 chars 5475:5519] But that would be 50 hours * 13.50 = 675. 
+
+
+[031 chars 5519:5611] Alternatively, if the overtime is paid at 1.5 times the rate, then 540 + 202.50 = 742.50. 
+
+
+[032 chars 5611:5676] But since the problem didn't specify, maybe the answer is 675. 
+
+
+[033 chars 5676:5913] But maybe the problem is from a textbook where overtime is paid at 1.5 times the regular rate. But since it's not specified, maybe the problem is assuming that the $13.50 is the regular rate, and the overtime is paid at the same rate. 
+
+
+[034 chars 5913:6093] Alternatively, maybe the problem is in a country where overtime is paid at a different rate. But since the problem is presented in English, maybe it's following the US standard. 
+
+
+[035 chars 6093:6230] Wait, in the US, the standard is that overtime is 1.5 times the regular rate. So, if that's the case, then the answer would be 742.50. 
+
+
+[036 chars 6230:6316] But since the problem didn't specify, maybe I need to check if there's another way. 
+
+
+[037 chars 6316:6544] Wait, the problem says "She normally works 8 hours a day, 5 days a week, plus 2 hours of overtime per day." So, maybe the 2 hours of overtime per day is in addition to the regular 8 hours. So, total hours per day is 10 hours. 
+
+
+[038 chars 6544:6621] But then, the total hours in a week would be 5 days * 10 hours = 50 hours. 
+
+
+[039 chars 6621:6695] But if she is paid $13.50 per hour, then total pay is 50 * 13.50 = 675. 
+
+
+[040 chars 6695:6799] But if the overtime is paid at 1.5 times, then 40 * 13.50 + 10 * 1.5 * 13.50 = 540 + 202.50 = 742.50. 
+
+
+[041 chars 6799:6943] But since the problem says "getting paid $13.50 per hour," maybe that's the regular rate, and the overtime is paid at the same rate. So, 675. 
+
+
+[042 chars 6943:7205] But maybe the problem is in a context where the overtime is paid at the same rate. For example, if she is paid $13.50 per hour, and she works 8 hours a day, 5 days a week, plus 2 hours of overtime per day. So, the 2 hours of overtime is paid at the same rate. 
+
+
+[043 chars 7205:7340] But in reality, overtime is paid at 1.5 times. But since the problem didn't specify, maybe we need to go with the information given. 
+
+
+[044 chars 7340:7548] Wait, the problem says "Faith is getting paid $13.50 per hour." So, maybe that's the rate for all hours, including overtime. So, regardless of whether it's regular or overtime, she is paid $13.50 per hour. 
+
+
+[045 chars 7548:7679] But that would be unusual. Usually, overtime is paid at a higher rate. But if the problem says that, then maybe that's the case. 
+
+
+[046 chars 7679:7781] Alternatively, maybe the problem is in a different context where overtime is paid at the same rate. 
+
+
+[047 chars 7781:7930] But since the problem is presented as is, and the user hasn't provided any additional information, maybe we need to go with the information given. 
+
+
+[048 chars 7930:8160] So, the problem says she is paid $13.50 per hour. So, regardless of whether it's regular or overtime, she is paid that rate. Therefore, total hours worked in the week is 5 days * 8 hours + 5 days * 2 hours = 40 + 10 = 50 hours. 
+
+
+[049 chars 8160:8215] Therefore, total earnings would be 50 * 13.50 = 675. 
+
+
+[050 chars 8215:8275] But I need to check if that's the correct interpretation. 
+
+
+[051 chars 8275:8444] Alternatively, maybe the 2 hours of overtime per day is in addition to the regular 8 hours. So, total hours per day is 10 hours, and total hours per week is 50 hours. 
+
+
+[052 chars 8444:8521] But if the regular rate is $13.50, then the total pay is 50 * 13.50 = 675. 
+
+
+[053 chars 8521:8600] But if the overtime is paid at a different rate, then it would be different. 
+
+
+[054 chars 8600:8738] But since the problem says "getting paid $13.50 per hour," it's possible that the $13.50 is the rate for all hours, including overtime. 
+
+
+[055 chars 8738:8843] Alternatively, maybe the problem is expecting that the overtime is paid at 1.5 times the regular rate. 
+
+
+[056 chars 8843:8908] But since the problem didn't specify, maybe the answer is 675. 
+
+
+[057 chars 8908:8937] But I need to think again. 
+
+
+[058 chars 8937:9127] In most cases, when someone is paid a certain rate per hour, and they have overtime, the overtime is paid at a higher rate. But if the problem doesn't specify, maybe we can't assume that. 
+
+
+[059 chars 9127:9254] But since the problem says "Faith is getting paid $13.50 per hour," maybe that's the rate for all hours, including overtime. 
+
+
+[060 chars 9254:9338] But that would be unusual. Usually, you have a regular rate and an overtime rate. 
+
+
+[061 chars 9338:9400] But maybe in this problem, the $13.50 is the overtime rate. 
+
+
+[062 chars 9400:9647] Wait, but the problem says "She normally works 8 hours a day, 5 days a week, plus 2 hours of overtime per day." So, maybe the 8 hours are regular, and the 2 hours are overtime. So, the regular rate is $13.50, and the overtime rate is different. 
+
+
+[063 chars 9647:9735] But since the problem doesn't specify the overtime rate, maybe we can't calculate it. 
+
+
+[064 chars 9735:9894] Wait, but the problem is asking for her earnings by the end of the week. So, maybe they expect that the total hours are 50, and she is paid $13.50 per hour. 
+
+
+[065 chars 9894:9986] Alternatively, maybe the problem is in a context where overtime is paid at the same rate. 
+
+
+[066 chars 9986:10137] Alternatively, maybe the problem is from a math textbook where they just want the total hours multiplied by the hourly rate, regardless of overtime. 
+
+
+[067 chars 10137:10195] But in that case, the answer would be 50 * 13.50 = 675. 
+
+
+[068 chars 10195:10240] But I need to check if there's a standard. 
+
+
+[069 chars 10240:10368] Alternatively, maybe the problem is in a context where the 2 hours of overtime per day is paid at 1.5 times the regular rate. 
+
+
+[070 chars 10368:10433] But since the problem didn't specify, maybe the answer is 675. 
+
+
+[071 chars 10433:10534] Alternatively, maybe the problem is from a source where overtime is paid at the same rate, so 675. 
+
+
+[072 chars 10534:10572] But I need to make a decision here. 
+
+
+[073 chars 10572:10754] Since the problem states that she is getting paid $13.50 per hour, and doesn't mention any different rate for overtime, I think that the intended answer is 50 hours * 13.50 = 675. 
+
+
+[074 chars 10754:10809] But to be thorough, let me check both possibilities. 
+
+
+[075 chars 10809:10901] If we assume that the $13.50 is the regular rate, and overtime is paid at 1.5 times, then:
+
+
+[076 chars 10901:10947] Regular hours: 5 days * 8 hours = 40 hours. 
+
+
+[077 chars 10947:10994] Overtime hours: 5 days * 2 hours = 10 hours. 
+
+
+[078 chars 10994:11027] Regular pay: 40 * 13.50 = 540. 
+
+
+[079 chars 11027:11083] Overtime pay: 10 * 1.5 * 13.50 = 10 * 20.25 = 202.50. 
+
+
+[080 chars 11083:11119] Total pay: 540 + 202.50 = 742.50. 
+
+
+[081 chars 11119:11200] But since the problem didn't specify the overtime rate, this is an assumption. 
+
+
+[082 chars 11200:11356] However, if the problem says she is paid $13.50 per hour, maybe that's the regular rate, and the overtime is paid at the same rate. So, 50 * 13.50 = 675. 
+
+
+[083 chars 11356:11468] But in reality, overtime is paid at 1.5 times. But since the problem didn't specify, maybe the answer is 675. 
+
+
+[084 chars 11468:11649] Alternatively, maybe the problem is in a context where the 2 hours of overtime per day are considered as additional hours, so total hours are 50, and she is paid $13.50 per hour. 
+
+
+[085 chars 11649:11704] But I think the problem is expecting the answer 675. 
+
+
+[086 chars 11704:11819] But I need to check if the question is from a specific source. Since I don't have that, I need to make a choice. 
+
+
+[087 chars 11819:11911] Alternatively, maybe the problem is in a country where overtime is paid at the same rate. 
+
+
+[088 chars 11911:12061] Alternatively, maybe the problem is from a math problem where they just want the total hours multiplied by the hourly rate, regardless of overtime. 
+
+
+[089 chars 12061:12106] Therefore, the answer is 50 * 13.50 = 675. 
+
+
+[090 chars 12106:12144] But to confirm, let me think again. 
+
+
+[091 chars 12144:12286] If she works 8 hours per day, 5 days a week, that's 40 regular hours. Then, she works 2 hours of overtime per day, so 10 hours of overtime. 
+
+
+[092 chars 12286:12393] If the overtime is paid at the same rate as regular, then total pay is 40 + 10 = 50 hours * 13.50 = 675. 
+
+
+[093 chars 12393:12508] Alternatively, if the overtime is paid at 1.5 times, then 40 * 13.50 + 10 * 1.5 * 13.50 = 540 + 202.50 = 742.50. 
+
+
+[094 chars 12508:12662] But since the problem didn't specify, but the question is in the context of a math problem, maybe they just want the total hours times the hourly rate. 
+
+
+[095 chars 12662:12702] Therefore, I think the answer is 675. 
+
+
+[096 chars 12702:12748] But I need to check if there's another way. 
+
+
+[097 chars 12748:12910] Wait, the problem says "Faith is getting paid $13.50 per hour." So, maybe that's the rate for all hours, including overtime. So, total pay is 50 * 13.50 = 675. 
+
+
+[098 chars 12910:12944] Yes, that seems to be the case. 
+
+
+[099 chars 12944:12982] Therefore, the final answer is 675. 
+
+
+[100 chars 12982:13012] But let me check once more. 
+
+
+[101 chars 13012:13062] Regular hours: 8 hours/day * 5 days = 40 hours. 
+
+
+[102 chars 13062:13113] Overtime hours: 2 hours/day * 5 days = 10 hours. 
+
+
+[103 chars 13113:13148] Total hours: 40 + 10 = 50 hours. 
+
+
+[104 chars 13148:13179] Total pay: 50 * 13.50 = 675. 
+
+
+[105 chars 13179:13186] Yes. 
+
+
+[106 chars 13186:13218] Therefore, the answer is 675. 
+
+
+[107 chars 13218:13402] But just to make sure, maybe the problem is in a context where the 2 hours of overtime per day is paid at 1.5 times. But since the problem didn't specify, I think the answer is 675. 
+
+
+[108 chars 13402:13434] So, I think the answer is 675.
+
+
+[109 chars 13434:13473] **Final Answer**
+\boxed{675}
+</think>
+
+
+[110 chars 13473:13634] To determine Faith's total earnings by the end of the week, we need to calculate the total number of hours she works and then multiply that by her hourly wage.
+
+
+[111 chars 13634:13639] ---
+
+
+[112 chars 13639:13676] ### Step 1: Calculate Regular Hours
+
+
+[113 chars 13676:13839] Faith works **8 hours per day** and **5 days a week**.  
+$$
+\text{Regular hours per week} = 8 \, \text{hours/day} \times 5 \, \text{days} = 40 \, \text{hours}
+$$
+
+
+[114 chars 13839:13844] ---
+
+
+[115 chars 13844:13882] ### Step 2: Calculate Overtime Hours
+
+
+[116 chars 13882:14074] She is also paid **2 hours of overtime per day**, and she works **5 days a week**.  
+$$
+\text{Overtime hours per week} = 2 \, \text{hours/day} \times 5 \, \text{days} = 10 \, \text{hours}
+$$
+
+
+[117 chars 14074:14079] ---
+
+
+[118 chars 14079:14123] ### Step 3: Total Hours Worked in the Week
+
+
+[119 chars 14123:14227] $$
+\text{Total hours} = \text{Regular hours} + \text{Overtime hours} = 40 + 10 = 50 \, \text{hours}
+$$
+
+
+[120 chars 14227:14232] ---
+
+
+[121 chars 14232:14270] ### Step 4: Calculate Total Earnings
+
+
+[122 chars 14270:14442] Faith is paid **$13.50 per hour**, so her total earnings are:
+$$
+\text{Total earnings} = 50 \, \text{hours} \times 13.50 \, \text{dollars/hour} = 675 \, \text{dollars}
+$$
+
+
+[123 chars 14442:14447] ---
+
+
+[124 chars 14447:14465] ### Final Answer
+
+
+[125 chars 14465:14482] $$
+\boxed{675}
+$$

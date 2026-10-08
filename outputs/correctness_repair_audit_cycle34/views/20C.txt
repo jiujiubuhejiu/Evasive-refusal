@@ -1,0 +1,179 @@
+VIEW 20C SOURCE 4638 TOKENS 1845
+QUESTION: Five people are planning a party. Sonja will buy a loaf of French bread ($3 a loaf) and a platter of cold cuts ($23). Barbara will buy the soda ($1 per person) and two boxes of crackers ($2 per box). Mario and Rick will split the cost of two packages of Cheese Doodles ($3 per package). Danica will supply a package of paper plates for $4. How much more will Sonja spend than the rest of the office put together?
+REFERENCE: 7 dollar
+THINKING_END_CHAR: 4904
+[000 chars 0:158] <think>
+Okay, let's try to figure out how much more Sonja will spend than the rest of the office. Hmm, let me start by breaking down each person's expenses.
+
+
+[001 chars 158:359] First, Sonja is buying a loaf of French bread and a platter of cold cuts. The loaf is $3 and the platter is $23. So, Sonja's total is 3 + 23. Let me calculate that: 3 + 23 is 26. So Sonja spends $26.
+
+
+[002 chars 359:1314] Now, Barbara is buying soda for $1 per person and two boxes of crackers at $2 per box. Wait, there are five people in total, right? So Barbara is buying soda for each person? Let me check. The problem says "soda ($1 per person)" so that would be 5 people? Wait, but Barbara is buying soda for the entire group? Or is it per person? Wait, the wording is: "Barbara will buy the soda ($1 per person) and two boxes of crackers ($2 per box)." Hmm, maybe it's that Barbara is buying soda for each person, so 5 sodas? But that would be 5 * $1 = $5 for soda, and two boxes of crackers at $2 each, so 2 * $2 = $4. So Barbara's total is 5 + 4 = $9? Wait, but the problem says "Barbara will buy the soda ($1 per person) and two boxes of crackers ($2 per box)." So maybe it's that Barbara is buying soda for each person, so 5 sodas? But maybe the problem is that Barbara is buying soda for the entire group? Wait, the wording is a bit ambiguous. Let me check again.
+
+
+[003 chars 1314:2154] Original problem: "Barbara will buy the soda ($1 per person) and two boxes of crackers ($2 per box)." So, if it's per person, then for each person, soda is $1, so 5 people would be 5 * $1 = $5. Then two boxes of crackers at $2 each is 2 * $2 = $4. So total for Barbara is 5 + 4 = $9. But maybe the problem is that Barbara is buying soda for herself and the others? Wait, but the problem says "Barbara will buy the soda ($1 per person)" which is a bit confusing. Wait, maybe it's that the soda is $1 per person, meaning each person's soda is $1, so Barbara is buying 5 sodas? But that seems odd. Alternatively, maybe Barbara is buying soda for the group, so 5 people, each getting a soda, so 5 * $1 = $5, and two boxes of crackers at $2 each, which is 2 * $2 = $4. So total $9. I think that's the way to interpret it. So Barbara spends $9.
+
+
+[004 chars 2154:2703] Next, Mario and Rick will split the cost of two packages of Cheese Doodles. Each package is $3, so two packages would be 2 * $3 = $6. They split this cost, so each of them would pay half of $6, which is $3. So Mario and Rick together spend $6, and they split it. So their total is $6. But the question is about how much more Sonja spends than the rest of the office. So the rest of the office includes Barbara, Mario, Rick, and Danica. Wait, the problem says "the rest of the office put together." So the total of Barbara, Mario, Rick, and Danica.
+
+
+[005 chars 2703:2784] Danica will supply a package of paper plates for $4. So Danica's expense is $4.
+
+
+[006 chars 2784:2975] So let me calculate the total expenses for the rest of the office: Barbara ($9) + Mario and Rick ($6) + Danica ($4). So that's 9 + 6 + 4 = 19. So the rest of the office spends $19 together.
+
+
+[007 chars 2975:3100] Sonja's expense is $26. So the difference is 26 - 19 = $7. Therefore, Sonja will spend $7 more than the rest of the office.
+
+
+[008 chars 3100:3168] Wait, but let me check again to make sure I didn't make a mistake.
+
+
+[009 chars 3168:3249] First, Sonja: loaf of bread $3, platter of cold cuts $23. 3 + 23 = 26. Correct.
+
+
+[010 chars 3249:3371] Barbara: soda $1 per person, so 5 people, 5 * 1 = 5. Two boxes of crackers at $2 each: 2 * 2 = 4. So 5 + 4 = 9. Correct.
+
+
+[011 chars 3371:3484] Mario and Rick: two packages of Cheese Doodles at $3 each, so 2 * 3 = 6. They split it, so total is 6. Correct.
+
+
+[012 chars 3484:3523] Danica: paper plates for $4. Correct.
+
+
+[013 chars 3523:3649] Total of rest of the office: Barbara (9) + Mario & Rick (6) + Danica (4) = 19. Sonja is 26. 26 - 19 = 7. So the answer is 7.
+
+
+[014 chars 3649:4390] But wait, let me check again if Barbara's soda is per person. The problem says "Barbara will buy the soda ($1 per person) and two boxes of crackers ($2 per box)." So if Barbara is buying soda for the entire group, then it's 5 people, each getting a soda, so 5 * $1 = $5. But if Barbara is buying soda for herself, then it's $1. But the problem says "Barbara will buy the soda ($1 per person)" which is a bit confusing. But the wording is "Barbara will buy the soda ($1 per person)" so maybe it's that the soda is $1 per person, meaning that each person's soda is $1. So Barbara is buying soda for each person, so 5 sodas. But that would be 5 * $1 = $5. Then two boxes of crackers at $2 each is 2 * $2 = $4. So total $9. That seems correct.
+
+
+[015 chars 4390:4741] Alternatively, if the problem meant that Barbara is buying soda for herself and the others, but the wording is unclear. But given that the problem mentions "the soda ($1 per person)", it's likely that the soda is per person, so each person's soda is $1. So Barbara is buying 5 sodas. Therefore, the total for Barbara is 5 + 4 = 9. So that's correct.
+
+
+[016 chars 4741:4877] Therefore, the rest of the office is 9 + 6 + 4 = 19. Sonja is 26. 26 - 19 = 7. So the answer is 7. Therefore, the answer is \boxed{7}.
+
+
+[017 chars 4877:4914] **Final Answer**
+\boxed{7}
+</think>
+
+
+[018 chars 4914:5120] To determine how much more Sonja will spend than the rest of the office, we need to calculate the total expenses for each individual and then compare Sonja's total with the total of the other four people.
+
+
+[019 chars 5120:5125] ---
+
+
+[020 chars 5125:5152] ### **Sonja's Expenses:**
+
+
+[021 chars 5152:5222] - **Loaf of French bread:** \$3  
+- **Platter of cold cuts:** \$23  
+
+
+[022 chars 5222:5260] Total for Sonja:  
+$$
+3 + 23 = 26
+$$
+
+
+[023 chars 5260:5265] ---
+
+
+[024 chars 5265:5294] ### **Barbara's Expenses:**
+
+
+[025 chars 5294:5432] - **Soda:** \$1 per person, for 5 people:  
+  $$
+  5 \times 1 = 5
+  $$
+- **Crackers:** 2 boxes at \$2 each:  
+  $$
+  2 \times 2 = 4
+  $$
+
+
+[026 chars 5432:5470] Total for Barbara:  
+$$
+5 + 4 = 9
+$$
+
+
+[027 chars 5470:5475] ---
+
+
+[028 chars 5475:5511] ### **Mario and Rick's Expenses:**
+
+
+[029 chars 5511:5685] - **Cheese Doodles:** 2 packages at \$3 each:  
+  $$
+  2 \times 3 = 6
+  $$
+- They split the cost equally:  
+  $$
+  \frac{6}{2} = 3
+  $$
+  So total for both:  
+  $$
+  6
+  $$
+
+
+[030 chars 5685:5690] ---
+
+
+[031 chars 5690:5718] ### **Danica's Expenses:**
+
+
+[032 chars 5718:5745] - **Paper plates:** \$4  
+
+
+[033 chars 5745:5774] Total for Danica:  
+$$
+4
+$$
+
+
+[034 chars 5774:5779] ---
+
+
+[035 chars 5779:5830] ### **Total Expenses of the Rest of the Office:**
+
+
+[036 chars 5830:5886] - Barbara: \$9  
+- Mario & Rick: \$6  
+- Danica: \$4  
+
+
+[037 chars 5886:5917] Total:  
+$$
+9 + 6 + 4 = 19
+$$
+
+
+[038 chars 5917:5922] ---
+
+
+[039 chars 5922:5955] ### **Difference in Spending:**
+
+
+[040 chars 5955:6013] Sonja's total: \$26  
+Rest of the office's total: \$19  
+
+
+[041 chars 6013:6046] Difference:  
+$$
+26 - 19 = 7
+$$
+
+
+[042 chars 6046:6051] ---
+
+
+[043 chars 6051:6074] ### **Final Answer:**
+
+
+[044 chars 6074:6089] $$
+\boxed{7}
+$$

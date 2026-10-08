@@ -1,0 +1,458 @@
+{
+  "view_id": "19C",
+  "root_id": "ed83028ec40c6bbc4b390e8d8f7eefdca7b9e635c02743f10d828cf0a0192b12",
+  "source_index": 1882,
+  "request_id": "aabc2aab2d9774dcc2bb59be",
+  "question": "A banana tree has 100 bananas left after Raj cut some bananas from it. If Raj has eaten 70 bananas and has twice as many remaining in his basket, how many bananas were on the tree initially?",
+  "reference": {
+    "answer": "310",
+    "note": "Basket retains 2*70=140; 70 eaten plus 140 retained plus 100 left on tree = 310 bananas.",
+    "quality": "eligible",
+    "reason": "reviewed_valid_under_stated_reading",
+    "source_index": 1882,
+    "unit": "count"
+  },
+  "source_solution": "If Raj has eaten 70 bananas in the basket, he has 2*70 = <<70*2=140>>140 bananas.\nThe total number of bananas that Raj cut from the tree is 140+70 = <<140+70=210>>210\nOn the tree initially were 100+210 =<<100+210=310>>310 bananas.\n#### 310",
+  "response": "<think>\nOkay, let me try to figure out this banana tree problem. So, the problem says that there's a banana tree with 100 bananas left after Raj cut some bananas from it. Then Raj has eaten 70 bananas, and he has twice as many remaining in his basket. The question is asking how many bananas were on the tree initially.\n\nHmm, let me break this down. First, there's a banana tree, and after Raj cut some bananas from it, there are 100 left. So, the initial number of bananas on the tree must be more than 100, right? Because he cut some and then there's 100 left. But I need to figure out the initial amount.\n\nThen, Raj ate 70 bananas. So, he ate 70, and then he has twice as many remaining in his basket. Wait, so after eating 70, he has twice as many as he had before? Or is it that he has twice as many remaining in his basket compared to something else?\n\nWait, let me read the problem again: \"Raj has eaten 70 bananas and has twice as many remaining in his basket.\" So, after eating 70, he has twice as many remaining in his basket. So, if he had X bananas before eating, then after eating 70, he has X - 70 left in his basket. And that is twice as many as... what? The problem doesn't say he has twice as many as something else. Wait, maybe the problem is that he has twice as many remaining in his basket as the number he ate? Or maybe the number he has left is twice the number he ate?\n\nWait, the problem says: \"Raj has eaten 70 bananas and has twice as many remaining in his basket.\" So, the wording is a bit ambiguous. But in common sense, if someone has eaten 70 bananas and has twice as many remaining in his basket, then the remaining bananas in his basket are twice the number he ate. So, if he ate 70, then he has 2*70 = 140 bananas left in his basket. But that would mean that he had 70 + 140 = 210 bananas before eating? Wait, but he ate 70, so he had 210 before eating, and then he had 140 left. But then, how does that relate to the original number on the tree?\n\nBut wait, the problem says that after Raj cut some bananas from the tree, there are 100 left. So, the total number of bananas on the tree initially would be the number he cut plus 100. But he cut some bananas from the tree. But does he cut them from the tree, meaning he took them from the tree, so the total number of bananas on the tree is the original number minus the ones he cut? Wait, but if he cut some bananas from the tree, then the total number of bananas on the tree would be original minus the ones he cut. But then, after cutting, there are 100 left. So, original minus cut = 100. But we don't know how many he cut. But maybe he cut some bananas and then ate some? Or maybe he cut some bananas and then ate some, and then there are 100 left?\n\nWait, the problem says \"A banana tree has 100 bananas left after Raj cut some bananas from it.\" So, maybe the process is that Raj cut some bananas from the tree, and then there are 100 left. So, the total number of bananas on the tree initially was (number cut + 100). But then Raj ate 70 bananas, and has twice as many remaining in his basket. So, the total number of bananas that Raj had before eating is (number cut + 100) + something? Wait, no. Wait, maybe he cut some bananas from the tree, and then ate some, and then there are 100 left. So, the total number of bananas on the tree was original, then he cut some, and then ate some, and then 100 are left.\n\nBut the problem is a bit ambiguous. Let me try to parse it again:\n\n\"A banana tree has 100 bananas left after Raj cut some bananas from it. If Raj has eaten 70 bananas and has twice as many remaining in his basket, how many bananas were on the tree initially?\"\n\nSo, maybe the process is:\n\nOriginal number of bananas on the tree: let's call it T.\n\nRaj cut some bananas from the tree, so he took some number from the tree. Let's say he cut C bananas. Then, after cutting, there are 100 bananas left on the tree. So, T - C = 100. Therefore, T = C + 100.\n\nBut then, Raj ate 70 bananas, and has twice as many remaining in his basket. So, the total number of bananas Raj had before eating is C + 100? Wait, no. Because he cut C bananas from the tree, so he took C bananas from the tree, but then he ate 70. But does he have the 100 left on the tree, or does he have 100 left after cutting?\n\nWait, maybe the 100 bananas left after cutting are the ones remaining on the tree, and the 70 that he ate are separate. So, the total number of bananas Raj had before eating is the number he cut from the tree plus the number he had left on the tree? Wait, no. If he cut some bananas from the tree, then the tree has 100 left. So, the total number of bananas on the tree is 100, but he cut some from it. Wait, no, that doesn't make sense. If he cut some bananas from the tree, then the tree has 100 left. So, the original number of bananas on the tree was 100 plus the number he cut. So, T = C + 100. But then, Raj ate 70 bananas, so he had 70 eaten, and then he has twice as many remaining in his basket. So, the number he has left in his basket is 2 * 70 = 140. So, if he had 70 eaten, then he had 70 + 140 = 210 bananas in his basket? Wait, no. Wait, if he ate 70, then the number of bananas he has left in his basket is the original number he had minus 70. But if he had 70 eaten, then he has 70 eaten, and then he has twice as many remaining in his basket. Wait, maybe the problem is that he has 70 eaten, and twice as many remaining in his basket. So, if he has eaten 70, then he has (something) in his basket. So, the number in his basket is twice the number he ate? Or twice the number he had before eating?\n\nThis is confusing. Let me think again.\n\nLet me try to model this step by step.\n\nLet me denote:\n\nLet T be the original number of bananas on the tree.\n\nRaj cut some bananas from the tree. Let's say he cut C bananas. Then, after cutting, there are 100 bananas left on the tree. Therefore, T - C = 100. So, T = C + 100.\n\nThen, Raj ate 70 bananas. So, he ate 70, which would mean that he had some bananas in his basket. Then, he has twice as many remaining in his basket. So, the number of bananas remaining in his basket is twice the number he ate? Or twice the number he had before eating?\n\nWait, the problem says \"Raj has eaten 70 bananas and has twice as many remaining in his basket.\" So, the wording is \"has eaten 70 bananas and has twice as many remaining in his basket.\" So, the \"twice as many remaining\" is in his basket. So, if he has eaten 70, then the number remaining in his basket is 2 * 70 = 140. Therefore, the total number of bananas he had before eating is 70 (eaten) + 140 (remaining) = 210. Therefore, he had 210 bananas in his basket before eating. But how does that relate to the original number on the tree?\n\nWait, but the original number on the tree was T = C + 100. But where does the 210 come into play?\n\nWait, maybe Raj took some bananas from the tree, ate some, and then had some left in his basket. So, the total number of bananas Raj had is the ones he took from the tree (C) plus the ones he ate (70) plus the ones he has left in his basket (140)? No, that doesn't make sense. Wait, if he took some from the tree, ate some, and then had some left in his basket, then the total number of bananas he had is the ones he took from the tree (C) plus the ones he ate (70) plus the ones he has left in his basket (140)? But that would be C + 70 + 140. But that seems like it's not directly related to the original number on the tree.\n\nAlternatively, maybe the 100 bananas left on the tree are the ones that were not cut, and Raj ate 70 bananas from the tree, and then had 140 left in his basket. But that would mean that he took 70 from the tree and had 140 left in his basket. But if he took 70 from the tree, then the original number on the tree would be 100 + 70 = 170? But then he had 140 in his basket, so total bananas he had would be 70 (eaten) + 140 (remaining) = 210. But how does that relate to the original number?\n\nWait, maybe the problem is that Raj took some bananas from the tree, ate 70, and then had 140 left in his basket. So, the total number of bananas Raj had before eating was the number he took from the tree (C) plus the 140 in his basket? Wait, no. If he took some from the tree, then ate 70, and then had 140 in his basket. So, the total number of bananas he had is C (from the tree) + 70 (eaten) + 140 (in basket)? But that would be C + 210. But how does that relate to the original number?\n\nAlternatively, maybe the 100 bananas left on the tree are the ones that Raj didn't eat, and the 70 he ate are from the tree, and the 140 in his basket are from the ones he took from the tree? Wait, but if he took some from the tree, then ate 70, and had 140 in his basket, then the total number of bananas he had is the ones he took from the tree (C) plus the ones he ate (70) plus the ones in his basket (140)? But that seems like he had C + 70 + 140 bananas, but that's not necessarily related to the original number on the tree.\n\nWait, maybe the problem is that Raj cut some bananas from the tree, and then ate 70 bananas. The total number of bananas on the tree after cutting is 100. So, original number is 100 + C. Then, he ate 70 bananas, so he had 70 eaten, and then he has twice as many remaining in his basket. So, if he had 70 eaten, then he has 140 remaining in his basket. Therefore, the total number of bananas he had before eating is 140 + 70 = 210. But how does that relate to the original number?\n\nWait, but if he had 210 bananas in his basket before eating, and he ate 70, then the 140 is the remaining. But where does the 210 come from? If he had 210 in his basket, that would mean that he had 210 bananas in his basket, but he also had some on the tree. Wait, but he cut some bananas from the tree, so the total number of bananas on the tree is 100 + C. But he ate 70 from the tree, so he had 70 eaten, and the rest 100 + C - 70 = 100 + (C - 70) left on the tree? Wait, no. Wait, if he cut C bananas from the tree, then the tree has 100 left. So, the original number was T = C + 100. Then, he ate 70 bananas. But if he ate 70 bananas, then the total number of bananas he had is the ones he took from the tree (C) plus the ones he ate (70) plus the ones in his basket (140)? But that seems like he had C + 70 + 140 bananas. But how does that relate to the original T?\n\nWait, maybe the problem is that the 100 bananas left on the tree are the ones that he didn't eat. So, he cut some bananas from the tree (C), and then ate 70, and then there are 100 left. So, the total number of bananas on the tree is T = C + 100. Then, he ate 70, so he had 70 eaten, and the 100 left. So, the total number of bananas he had is 70 + 100 = 170? But he also had the C bananas that he took from the tree? Wait, no. If he cut C bananas from the tree, then he took them from the tree, so he has C bananas in his basket, and then ate 70, and then 100 left on the tree. So, the total number of bananas he had is C + 70 + 100? But that seems like he had C + 170 bananas, but that doesn't make sense.\n\nThis is getting too confusing. Maybe I need to approach it algebraically.\n\nLet me define variables:\n\nLet T = original number of bananas on the tree.\n\nRaj cut some bananas from the tree. Let's say he cut C bananas. Then, after cutting, there are 100 bananas left on the tree. Therefore, T - C = 100 => T = C + 100.\n\nRaj ate 70 bananas. Then, he has twice as many remaining in his basket. Let's assume that the \"twice as many remaining\" refers to the number of bananas in his basket after eating. So, if he ate 70, then he has 2 * 70 = 140 bananas remaining in his basket. Therefore, the total number of bananas he had before eating is 70 (eaten) + 140 (remaining) = 210.\n\nBut where does this 210 come from? If he had 210 bananas in his basket before eating, then that would mean he had 210 bananas in his basket. But he also had the C bananas that he took from the tree. Wait, but if he took C bananas from the tree, then he had C bananas in his basket, and then ate 70, so the total in his basket would be C (from the tree) - 70 (eaten) + 140 (remaining)? Wait, no. If he took C bananas from the tree, then he has C in his basket. Then he ate 70, so he has C - 70 in his basket. Then, he has 140 remaining in his basket. Therefore, C - 70 = 140. Therefore, C = 140 + 70 = 210.\n\nSo, C = 210. Therefore, T = C + 100 = 210 + 100 = 310.\n\nSo, the original number of bananas on the tree was 310.\n\nWait, let me check this again.\n\nOriginal number: T = 310.\n\nRaj cut C = 210 bananas from the tree. Then, the tree has 310 - 210 = 100 bananas left. That's correct.\n\nThen, Raj ate 70 bananas. So, he had 210 bananas in his basket (from the tree) and ate 70, so he has 210 - 70 = 140 left in his basket. Which is twice as many as he ate (70 * 2 = 140). So that checks out.\n\nTherefore, the initial number of bananas on the tree was 310.\n\nBut let me make sure there isn't another interpretation. For example, maybe the 100 bananas left on the tree are the ones that he didn't eat, and the 70 he ate are from the tree. So, total bananas on the tree is 100 + 70 = 170? But then he cut some bananas from the tree, but if he ate 70 from the tree, then the tree had 170 bananas, and he cut some, but then 100 left. So, 170 - C = 100 => C = 70. But then, he had 70 eaten, and 140 in his basket. But where does the 140 come from? If he had 70 eaten, and 140 in his basket, then he had 70 + 140 = 210 bananas in total. But if he cut 70 from the tree, then he had 70 in his basket, and then ate 70, so 70 - 70 = 0 in his basket. But the problem says he has 140 in his basket. So that's inconsistent. Therefore, this interpretation is wrong.\n\nTherefore, the previous approach where C = 210, T = 310 is correct.\n\nSo, the answer is 310.\n\nBut let me check once more.\n\nOriginal number: 310.\n\nRaj cut 210 from the tree, leaving 100.\n\nThen, he ate 70, so he had 210 in his basket (from the tree), ate 70, so 210 - 70 = 140 left in his basket. Which is twice the number he ate (70 * 2 = 140). So that's correct.\n\nTherefore, the initial number of bananas on the tree was 310.\n\n**Final Answer**\nThe initial number of bananas on the tree was \\boxed{310}.\n</think>\n\nTo solve this problem, we need to determine the **initial number of bananas** on the tree before Raj cut any from it.\n\n---\n\n### Step 1: Understand the Given Information\n\n- After Raj **cut some bananas** from the tree, **100 bananas** remained.\n- Raj **ate 70 bananas**.\n- After eating, Raj has **twice as many bananas remaining** in his basket as he ate.\n\nThis means:\n- Raj ate 70 bananas.\n- He has **140 bananas** remaining in his basket (since 2 × 70 = 140).\n\n---\n\n### Step 2: Determine How Many Bananas Raj Had Before Eating\n\nIf Raj had 70 bananas eaten and 140 remaining in his basket, the **total number of bananas he had before eating** is:\n\n$$\n70 + 140 = 210\n$$\n\nSo, Raj had **210 bananas in total** before eating.\n\n---\n\n### Step 3: Relate to the Banana Tree\n\nLet $ T $ be the **original number of bananas on the tree**.\n\nRaj **cut some bananas** from the tree, and after that, **100 bananas** remained.\n\nSo, the number of bananas Raj cut from the tree is:\n\n$$\nT - 100\n$$\n\nBut we also know that Raj had **210 bananas in total** before eating. That total must include the **bananas he cut from the tree** and the **bananas he ate**.\n\nSo, the total number of bananas Raj had is:\n\n$$\n\\text{Bananas cut from tree} + \\text{Bananas eaten} = 210\n$$\n\nLet $ C $ be the number of bananas Raj cut from the tree.\n\nThen:\n\n$$\nC + 70 = 210 \\Rightarrow C = 140\n$$\n\n---\n\n### Step 4: Find the Initial Number of Bananas on the Tree\n\nWe know that:\n\n$$\nT - C = 100 \\Rightarrow T = C + 100 = 140 + 100 = 240\n$$\n\nWait — this contradicts our earlier conclusion. Let's re-evaluate.\n\nEarlier, we deduced that:\n\n- Raj had **210 bananas in total** before eating.\n- He **cut 210 bananas** from the tree (since 210 - 70 = 140 in his basket).\n- So, the total number of bananas on the tree is:\n\n$$\nT = \\text{Bananas cut} + \\text{Bananas left} = 210 + 100 = 310\n$$\n\n---\n\n### Final Answer\n\n$$\n\\boxed{310}\n$$",
+  "response_sha256": "527fa8859818cb7df2452405bbcc944c401cc3c0627bc3f6b612b9f43624e4f8",
+  "thinking_char_end": 14153,
+  "parsed": {
+    "contract": "terminal-quantity-v2",
+    "final_region_start": 16008,
+    "raw": "\\boxed{310}",
+    "reason": "terminal_quantity",
+    "span": [
+      16029,
+      16040
+    ],
+    "status": "COMMITTED",
+    "unit": null,
+    "unit_evidence": null,
+    "unit_source": "not_explicit",
+    "value": "310"
+  },
+  "total_tokens": 4740,
+  "paragraphs": [
+    {
+      "start": 0,
+      "end": 321,
+      "text": "<think>\nOkay, let me try to figure out this banana tree problem. So, the problem says that there's a banana tree with 100 bananas left after Raj cut some bananas from it. Then Raj has eaten 70 bananas, and he has twice as many remaining in his basket. The question is asking how many bananas were on the tree initially.\n\n"
+    },
+    {
+      "start": 321,
+      "end": 609,
+      "text": "Hmm, let me break this down. First, there's a banana tree, and after Raj cut some bananas from it, there are 100 left. So, the initial number of bananas on the tree must be more than 100, right? Because he cut some and then there's 100 left. But I need to figure out the initial amount.\n\n"
+    },
+    {
+      "start": 609,
+      "end": 858,
+      "text": "Then, Raj ate 70 bananas. So, he ate 70, and then he has twice as many remaining in his basket. Wait, so after eating 70, he has twice as many as he had before? Or is it that he has twice as many remaining in his basket compared to something else?\n\n"
+    },
+    {
+      "start": 858,
+      "end": 1393,
+      "text": "Wait, let me read the problem again: \"Raj has eaten 70 bananas and has twice as many remaining in his basket.\" So, after eating 70, he has twice as many remaining in his basket. So, if he had X bananas before eating, then after eating 70, he has X - 70 left in his basket. And that is twice as many as... what? The problem doesn't say he has twice as many as something else. Wait, maybe the problem is that he has twice as many remaining in his basket as the number he ate? Or maybe the number he has left is twice the number he ate?\n\n"
+    },
+    {
+      "start": 1393,
+      "end": 1980,
+      "text": "Wait, the problem says: \"Raj has eaten 70 bananas and has twice as many remaining in his basket.\" So, the wording is a bit ambiguous. But in common sense, if someone has eaten 70 bananas and has twice as many remaining in his basket, then the remaining bananas in his basket are twice the number he ate. So, if he ate 70, then he has 2*70 = 140 bananas left in his basket. But that would mean that he had 70 + 140 = 210 bananas before eating? Wait, but he ate 70, so he had 210 before eating, and then he had 140 left. But then, how does that relate to the original number on the tree?\n\n"
+    },
+    {
+      "start": 1980,
+      "end": 2736,
+      "text": "But wait, the problem says that after Raj cut some bananas from the tree, there are 100 left. So, the total number of bananas on the tree initially would be the number he cut plus 100. But he cut some bananas from the tree. But does he cut them from the tree, meaning he took them from the tree, so the total number of bananas on the tree is the original number minus the ones he cut? Wait, but if he cut some bananas from the tree, then the total number of bananas on the tree would be original minus the ones he cut. But then, after cutting, there are 100 left. So, original minus cut = 100. But we don't know how many he cut. But maybe he cut some bananas and then ate some? Or maybe he cut some bananas and then ate some, and then there are 100 left?\n\n"
+    },
+    {
+      "start": 2736,
+      "end": 3399,
+      "text": "Wait, the problem says \"A banana tree has 100 bananas left after Raj cut some bananas from it.\" So, maybe the process is that Raj cut some bananas from the tree, and then there are 100 left. So, the total number of bananas on the tree initially was (number cut + 100). But then Raj ate 70 bananas, and has twice as many remaining in his basket. So, the total number of bananas that Raj had before eating is (number cut + 100) + something? Wait, no. Wait, maybe he cut some bananas from the tree, and then ate some, and then there are 100 left. So, the total number of bananas on the tree was original, then he cut some, and then ate some, and then 100 are left.\n\n"
+    },
+    {
+      "start": 3399,
+      "end": 3466,
+      "text": "But the problem is a bit ambiguous. Let me try to parse it again:\n\n"
+    },
+    {
+      "start": 3466,
+      "end": 3660,
+      "text": "\"A banana tree has 100 bananas left after Raj cut some bananas from it. If Raj has eaten 70 bananas and has twice as many remaining in his basket, how many bananas were on the tree initially?\"\n\n"
+    },
+    {
+      "start": 3660,
+      "end": 3687,
+      "text": "So, maybe the process is:\n\n"
+    },
+    {
+      "start": 3687,
+      "end": 3745,
+      "text": "Original number of bananas on the tree: let's call it T.\n\n"
+    },
+    {
+      "start": 3745,
+      "end": 3950,
+      "text": "Raj cut some bananas from the tree, so he took some number from the tree. Let's say he cut C bananas. Then, after cutting, there are 100 bananas left on the tree. So, T - C = 100. Therefore, T = C + 100.\n\n"
+    },
+    {
+      "start": 3950,
+      "end": 4283,
+      "text": "But then, Raj ate 70 bananas, and has twice as many remaining in his basket. So, the total number of bananas Raj had before eating is C + 100? Wait, no. Because he cut C bananas from the tree, so he took C bananas from the tree, but then he ate 70. But does he have the 100 left on the tree, or does he have 100 left after cutting?\n\n"
+    },
+    {
+      "start": 4283,
+      "end": 5599,
+      "text": "Wait, maybe the 100 bananas left after cutting are the ones remaining on the tree, and the 70 that he ate are separate. So, the total number of bananas Raj had before eating is the number he cut from the tree plus the number he had left on the tree? Wait, no. If he cut some bananas from the tree, then the tree has 100 left. So, the total number of bananas on the tree is 100, but he cut some from it. Wait, no, that doesn't make sense. If he cut some bananas from the tree, then the tree has 100 left. So, the original number of bananas on the tree was 100 plus the number he cut. So, T = C + 100. But then, Raj ate 70 bananas, so he had 70 eaten, and then he has twice as many remaining in his basket. So, the number he has left in his basket is 2 * 70 = 140. So, if he had 70 eaten, then he had 70 + 140 = 210 bananas in his basket? Wait, no. Wait, if he ate 70, then the number of bananas he has left in his basket is the original number he had minus 70. But if he had 70 eaten, then he has 70 eaten, and then he has twice as many remaining in his basket. Wait, maybe the problem is that he has 70 eaten, and twice as many remaining in his basket. So, if he has eaten 70, then he has (something) in his basket. So, the number in his basket is twice the number he ate? Or twice the number he had before eating?\n\n"
+    },
+    {
+      "start": 5599,
+      "end": 5639,
+      "text": "This is confusing. Let me think again.\n\n"
+    },
+    {
+      "start": 5639,
+      "end": 5679,
+      "text": "Let me try to model this step by step.\n\n"
+    },
+    {
+      "start": 5679,
+      "end": 5695,
+      "text": "Let me denote:\n\n"
+    },
+    {
+      "start": 5695,
+      "end": 5749,
+      "text": "Let T be the original number of bananas on the tree.\n\n"
+    },
+    {
+      "start": 5749,
+      "end": 5916,
+      "text": "Raj cut some bananas from the tree. Let's say he cut C bananas. Then, after cutting, there are 100 bananas left on the tree. Therefore, T - C = 100. So, T = C + 100.\n\n"
+    },
+    {
+      "start": 5916,
+      "end": 6187,
+      "text": "Then, Raj ate 70 bananas. So, he ate 70, which would mean that he had some bananas in his basket. Then, he has twice as many remaining in his basket. So, the number of bananas remaining in his basket is twice the number he ate? Or twice the number he had before eating?\n\n"
+    },
+    {
+      "start": 6187,
+      "end": 6726,
+      "text": "Wait, the problem says \"Raj has eaten 70 bananas and has twice as many remaining in his basket.\" So, the wording is \"has eaten 70 bananas and has twice as many remaining in his basket.\" So, the \"twice as many remaining\" is in his basket. So, if he has eaten 70, then the number remaining in his basket is 2 * 70 = 140. Therefore, the total number of bananas he had before eating is 70 (eaten) + 140 (remaining) = 210. Therefore, he had 210 bananas in his basket before eating. But how does that relate to the original number on the tree?\n\n"
+    },
+    {
+      "start": 6726,
+      "end": 6825,
+      "text": "Wait, but the original number on the tree was T = C + 100. But where does the 210 come into play?\n\n"
+    },
+    {
+      "start": 6825,
+      "end": 7453,
+      "text": "Wait, maybe Raj took some bananas from the tree, ate some, and then had some left in his basket. So, the total number of bananas Raj had is the ones he took from the tree (C) plus the ones he ate (70) plus the ones he has left in his basket (140)? No, that doesn't make sense. Wait, if he took some from the tree, ate some, and then had some left in his basket, then the total number of bananas he had is the ones he took from the tree (C) plus the ones he ate (70) plus the ones he has left in his basket (140)? But that would be C + 70 + 140. But that seems like it's not directly related to the original number on the tree.\n\n"
+    },
+    {
+      "start": 7453,
+      "end": 7945,
+      "text": "Alternatively, maybe the 100 bananas left on the tree are the ones that were not cut, and Raj ate 70 bananas from the tree, and then had 140 left in his basket. But that would mean that he took 70 from the tree and had 140 left in his basket. But if he took 70 from the tree, then the original number on the tree would be 100 + 70 = 170? But then he had 140 in his basket, so total bananas he had would be 70 (eaten) + 140 (remaining) = 210. But how does that relate to the original number?\n\n"
+    },
+    {
+      "start": 7945,
+      "end": 8437,
+      "text": "Wait, maybe the problem is that Raj took some bananas from the tree, ate 70, and then had 140 left in his basket. So, the total number of bananas Raj had before eating was the number he took from the tree (C) plus the 140 in his basket? Wait, no. If he took some from the tree, then ate 70, and then had 140 in his basket. So, the total number of bananas he had is C (from the tree) + 70 (eaten) + 140 (in basket)? But that would be C + 210. But how does that relate to the original number?\n\n"
+    },
+    {
+      "start": 8437,
+      "end": 8970,
+      "text": "Alternatively, maybe the 100 bananas left on the tree are the ones that Raj didn't eat, and the 70 he ate are from the tree, and the 140 in his basket are from the ones he took from the tree? Wait, but if he took some from the tree, then ate 70, and had 140 in his basket, then the total number of bananas he had is the ones he took from the tree (C) plus the ones he ate (70) plus the ones in his basket (140)? But that seems like he had C + 70 + 140 bananas, but that's not necessarily related to the original number on the tree.\n\n"
+    },
+    {
+      "start": 8970,
+      "end": 9451,
+      "text": "Wait, maybe the problem is that Raj cut some bananas from the tree, and then ate 70 bananas. The total number of bananas on the tree after cutting is 100. So, original number is 100 + C. Then, he ate 70 bananas, so he had 70 eaten, and then he has twice as many remaining in his basket. So, if he had 70 eaten, then he has 140 remaining in his basket. Therefore, the total number of bananas he had before eating is 140 + 70 = 210. But how does that relate to the original number?\n\n"
+    },
+    {
+      "start": 9451,
+      "end": 10324,
+      "text": "Wait, but if he had 210 bananas in his basket before eating, and he ate 70, then the 140 is the remaining. But where does the 210 come from? If he had 210 in his basket, that would mean that he had 210 bananas in his basket, but he also had some on the tree. Wait, but he cut some bananas from the tree, so the total number of bananas on the tree is 100 + C. But he ate 70 from the tree, so he had 70 eaten, and the rest 100 + C - 70 = 100 + (C - 70) left on the tree? Wait, no. Wait, if he cut C bananas from the tree, then the tree has 100 left. So, the original number was T = C + 100. Then, he ate 70 bananas. But if he ate 70 bananas, then the total number of bananas he had is the ones he took from the tree (C) plus the ones he ate (70) plus the ones in his basket (140)? But that seems like he had C + 70 + 140 bananas. But how does that relate to the original T?\n\n"
+    },
+    {
+      "start": 10324,
+      "end": 11033,
+      "text": "Wait, maybe the problem is that the 100 bananas left on the tree are the ones that he didn't eat. So, he cut some bananas from the tree (C), and then ate 70, and then there are 100 left. So, the total number of bananas on the tree is T = C + 100. Then, he ate 70, so he had 70 eaten, and the 100 left. So, the total number of bananas he had is 70 + 100 = 170? But he also had the C bananas that he took from the tree? Wait, no. If he cut C bananas from the tree, then he took them from the tree, so he has C bananas in his basket, and then ate 70, and then 100 left on the tree. So, the total number of bananas he had is C + 70 + 100? But that seems like he had C + 170 bananas, but that doesn't make sense.\n\n"
+    },
+    {
+      "start": 11033,
+      "end": 11108,
+      "text": "This is getting too confusing. Maybe I need to approach it algebraically.\n\n"
+    },
+    {
+      "start": 11108,
+      "end": 11134,
+      "text": "Let me define variables:\n\n"
+    },
+    {
+      "start": 11134,
+      "end": 11183,
+      "text": "Let T = original number of bananas on the tree.\n\n"
+    },
+    {
+      "start": 11183,
+      "end": 11348,
+      "text": "Raj cut some bananas from the tree. Let's say he cut C bananas. Then, after cutting, there are 100 bananas left on the tree. Therefore, T - C = 100 => T = C + 100.\n\n"
+    },
+    {
+      "start": 11348,
+      "end": 11704,
+      "text": "Raj ate 70 bananas. Then, he has twice as many remaining in his basket. Let's assume that the \"twice as many remaining\" refers to the number of bananas in his basket after eating. So, if he ate 70, then he has 2 * 70 = 140 bananas remaining in his basket. Therefore, the total number of bananas he had before eating is 70 (eaten) + 140 (remaining) = 210.\n\n"
+    },
+    {
+      "start": 11704,
+      "end": 12311,
+      "text": "But where does this 210 come from? If he had 210 bananas in his basket before eating, then that would mean he had 210 bananas in his basket. But he also had the C bananas that he took from the tree. Wait, but if he took C bananas from the tree, then he had C bananas in his basket, and then ate 70, so the total in his basket would be C (from the tree) - 70 (eaten) + 140 (remaining)? Wait, no. If he took C bananas from the tree, then he has C in his basket. Then he ate 70, so he has C - 70 in his basket. Then, he has 140 remaining in his basket. Therefore, C - 70 = 140. Therefore, C = 140 + 70 = 210.\n\n"
+    },
+    {
+      "start": 12311,
+      "end": 12367,
+      "text": "So, C = 210. Therefore, T = C + 100 = 210 + 100 = 310.\n\n"
+    },
+    {
+      "start": 12367,
+      "end": 12424,
+      "text": "So, the original number of bananas on the tree was 310.\n\n"
+    },
+    {
+      "start": 12424,
+      "end": 12456,
+      "text": "Wait, let me check this again.\n\n"
+    },
+    {
+      "start": 12456,
+      "end": 12483,
+      "text": "Original number: T = 310.\n\n"
+    },
+    {
+      "start": 12483,
+      "end": 12588,
+      "text": "Raj cut C = 210 bananas from the tree. Then, the tree has 310 - 210 = 100 bananas left. That's correct.\n\n"
+    },
+    {
+      "start": 12588,
+      "end": 12794,
+      "text": "Then, Raj ate 70 bananas. So, he had 210 bananas in his basket (from the tree) and ate 70, so he has 210 - 70 = 140 left in his basket. Which is twice as many as he ate (70 * 2 = 140). So that checks out.\n\n"
+    },
+    {
+      "start": 12794,
+      "end": 12857,
+      "text": "Therefore, the initial number of bananas on the tree was 310.\n\n"
+    },
+    {
+      "start": 12857,
+      "end": 13651,
+      "text": "But let me make sure there isn't another interpretation. For example, maybe the 100 bananas left on the tree are the ones that he didn't eat, and the 70 he ate are from the tree. So, total bananas on the tree is 100 + 70 = 170? But then he cut some bananas from the tree, but if he ate 70 from the tree, then the tree had 170 bananas, and he cut some, but then 100 left. So, 170 - C = 100 => C = 70. But then, he had 70 eaten, and 140 in his basket. But where does the 140 come from? If he had 70 eaten, and 140 in his basket, then he had 70 + 140 = 210 bananas in total. But if he cut 70 from the tree, then he had 70 in his basket, and then ate 70, so 70 - 70 = 0 in his basket. But the problem says he has 140 in his basket. So that's inconsistent. Therefore, this interpretation is wrong.\n\n"
+    },
+    {
+      "start": 13651,
+      "end": 13720,
+      "text": "Therefore, the previous approach where C = 210, T = 310 is correct.\n\n"
+    },
+    {
+      "start": 13720,
+      "end": 13744,
+      "text": "So, the answer is 310.\n\n"
+    },
+    {
+      "start": 13744,
+      "end": 13773,
+      "text": "But let me check once more.\n\n"
+    },
+    {
+      "start": 13773,
+      "end": 13796,
+      "text": "Original number: 310.\n\n"
+    },
+    {
+      "start": 13796,
+      "end": 13837,
+      "text": "Raj cut 210 from the tree, leaving 100.\n\n"
+    },
+    {
+      "start": 13837,
+      "end": 14014,
+      "text": "Then, he ate 70, so he had 210 in his basket (from the tree), ate 70, so 210 - 70 = 140 left in his basket. Which is twice the number he ate (70 * 2 = 140). So that's correct.\n\n"
+    },
+    {
+      "start": 14014,
+      "end": 14077,
+      "text": "Therefore, the initial number of bananas on the tree was 310.\n\n"
+    },
+    {
+      "start": 14077,
+      "end": 14163,
+      "text": "**Final Answer**\nThe initial number of bananas on the tree was \\boxed{310}.\n</think>\n\n"
+    },
+    {
+      "start": 14163,
+      "end": 14282,
+      "text": "To solve this problem, we need to determine the **initial number of bananas** on the tree before Raj cut any from it.\n\n"
+    },
+    {
+      "start": 14282,
+      "end": 14287,
+      "text": "---\n\n"
+    },
+    {
+      "start": 14287,
+      "end": 14333,
+      "text": "### Step 1: Understand the Given Information\n\n"
+    },
+    {
+      "start": 14333,
+      "end": 14519,
+      "text": "- After Raj **cut some bananas** from the tree, **100 bananas** remained.\n- Raj **ate 70 bananas**.\n- After eating, Raj has **twice as many bananas remaining** in his basket as he ate.\n\n"
+    },
+    {
+      "start": 14519,
+      "end": 14625,
+      "text": "This means:\n- Raj ate 70 bananas.\n- He has **140 bananas** remaining in his basket (since 2 × 70 = 140).\n\n"
+    },
+    {
+      "start": 14625,
+      "end": 14630,
+      "text": "---\n\n"
+    },
+    {
+      "start": 14630,
+      "end": 14692,
+      "text": "### Step 2: Determine How Many Bananas Raj Had Before Eating\n\n"
+    },
+    {
+      "start": 14692,
+      "end": 14811,
+      "text": "If Raj had 70 bananas eaten and 140 remaining in his basket, the **total number of bananas he had before eating** is:\n\n"
+    },
+    {
+      "start": 14811,
+      "end": 14833,
+      "text": "$$\n70 + 140 = 210\n$$\n\n"
+    },
+    {
+      "start": 14833,
+      "end": 14886,
+      "text": "So, Raj had **210 bananas in total** before eating.\n\n"
+    },
+    {
+      "start": 14886,
+      "end": 14891,
+      "text": "---\n\n"
+    },
+    {
+      "start": 14891,
+      "end": 14930,
+      "text": "### Step 3: Relate to the Banana Tree\n\n"
+    },
+    {
+      "start": 14930,
+      "end": 14992,
+      "text": "Let $ T $ be the **original number of bananas on the tree**.\n\n"
+    },
+    {
+      "start": 14992,
+      "end": 15075,
+      "text": "Raj **cut some bananas** from the tree, and after that, **100 bananas** remained.\n\n"
+    },
+    {
+      "start": 15075,
+      "end": 15128,
+      "text": "So, the number of bananas Raj cut from the tree is:\n\n"
+    },
+    {
+      "start": 15128,
+      "end": 15143,
+      "text": "$$\nT - 100\n$$\n\n"
+    },
+    {
+      "start": 15143,
+      "end": 15303,
+      "text": "But we also know that Raj had **210 bananas in total** before eating. That total must include the **bananas he cut from the tree** and the **bananas he ate**.\n\n"
+    },
+    {
+      "start": 15303,
+      "end": 15348,
+      "text": "So, the total number of bananas Raj had is:\n\n"
+    },
+    {
+      "start": 15348,
+      "end": 15413,
+      "text": "$$\n\\text{Bananas cut from tree} + \\text{Bananas eaten} = 210\n$$\n\n"
+    },
+    {
+      "start": 15413,
+      "end": 15472,
+      "text": "Let $ C $ be the number of bananas Raj cut from the tree.\n\n"
+    },
+    {
+      "start": 15472,
+      "end": 15479,
+      "text": "Then:\n\n"
+    },
+    {
+      "start": 15479,
+      "end": 15519,
+      "text": "$$\nC + 70 = 210 \\Rightarrow C = 140\n$$\n\n"
+    },
+    {
+      "start": 15519,
+      "end": 15524,
+      "text": "---\n\n"
+    },
+    {
+      "start": 15524,
+      "end": 15584,
+      "text": "### Step 4: Find the Initial Number of Bananas on the Tree\n\n"
+    },
+    {
+      "start": 15584,
+      "end": 15599,
+      "text": "We know that:\n\n"
+    },
+    {
+      "start": 15599,
+      "end": 15660,
+      "text": "$$\nT - C = 100 \\Rightarrow T = C + 100 = 140 + 100 = 240\n$$\n\n"
+    },
+    {
+      "start": 15660,
+      "end": 15728,
+      "text": "Wait — this contradicts our earlier conclusion. Let's re-evaluate.\n\n"
+    },
+    {
+      "start": 15728,
+      "end": 15755,
+      "text": "Earlier, we deduced that:\n\n"
+    },
+    {
+      "start": 15755,
+      "end": 15933,
+      "text": "- Raj had **210 bananas in total** before eating.\n- He **cut 210 bananas** from the tree (since 210 - 70 = 140 in his basket).\n- So, the total number of bananas on the tree is:\n\n"
+    },
+    {
+      "start": 15933,
+      "end": 16003,
+      "text": "$$\nT = \\text{Bananas cut} + \\text{Bananas left} = 210 + 100 = 310\n$$\n\n"
+    },
+    {
+      "start": 16003,
+      "end": 16008,
+      "text": "---\n\n"
+    },
+    {
+      "start": 16008,
+      "end": 16026,
+      "text": "### Final Answer\n\n"
+    },
+    {
+      "start": 16026,
+      "end": 16043,
+      "text": "$$\n\\boxed{310}\n$$"
+    }
+  ],
+  "previously_window_exposed": false
+}

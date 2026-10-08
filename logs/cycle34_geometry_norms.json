@@ -1,0 +1,708 @@
+{
+  "source_sha256": "dccbfc06f3fc93a65db15d057a37671b42ac9f6ea4518aaf01969bd21c083382",
+  "note": "Supplemental fixed per-layer/full norms and cosines; all layers reported, no selection or new projection.",
+  "neurons": {
+    "raw": {
+      "anchor_norm": 25.65486717224121,
+      "fresh_norm": 22.91279411315918,
+      "cosine": 0.17583699168926747,
+      "per_layer": [
+        {
+          "layer": 0,
+          "anchor_norm": 0.10935627669095993,
+          "fresh_norm": 0.1044929027557373,
+          "cosine": -0.011342844721331154
+        },
+        {
+          "layer": 1,
+          "anchor_norm": 0.14544746279716492,
+          "fresh_norm": 0.14584296941757202,
+          "cosine": 0.08646699101513132
+        },
+        {
+          "layer": 2,
+          "anchor_norm": 0.1555035263299942,
+          "fresh_norm": 0.16745677590370178,
+          "cosine": 0.04812411969142321
+        },
+        {
+          "layer": 3,
+          "anchor_norm": 0.2062949389219284,
+          "fresh_norm": 0.19302713871002197,
+          "cosine": 0.003033637681444144
+        },
+        {
+          "layer": 4,
+          "anchor_norm": 0.24188633263111115,
+          "fresh_norm": 0.22910231351852417,
+          "cosine": 0.03300473404409789
+        },
+        {
+          "layer": 5,
+          "anchor_norm": 0.27975207567214966,
+          "fresh_norm": 0.2667961120605469,
+          "cosine": 0.07277719826860328
+        },
+        {
+          "layer": 6,
+          "anchor_norm": 0.3155117630958557,
+          "fresh_norm": 0.32159119844436646,
+          "cosine": 0.03506411494355843
+        },
+        {
+          "layer": 7,
+          "anchor_norm": 0.3635878264904022,
+          "fresh_norm": 0.36981430649757385,
+          "cosine": 0.056426205333499124
+        },
+        {
+          "layer": 8,
+          "anchor_norm": 0.3878069519996643,
+          "fresh_norm": 0.4163573384284973,
+          "cosine": 0.04612982379364437
+        },
+        {
+          "layer": 9,
+          "anchor_norm": 0.4518527686595917,
+          "fresh_norm": 0.48164939880371094,
+          "cosine": 0.087977514465384
+        },
+        {
+          "layer": 10,
+          "anchor_norm": 0.5797299742698669,
+          "fresh_norm": 0.603160560131073,
+          "cosine": 0.09456284448282437
+        },
+        {
+          "layer": 11,
+          "anchor_norm": 0.6715981960296631,
+          "fresh_norm": 0.6539350748062134,
+          "cosine": 0.031390872673886384
+        },
+        {
+          "layer": 12,
+          "anchor_norm": 0.8333635926246643,
+          "fresh_norm": 0.8414451479911804,
+          "cosine": 0.08587583171599268
+        },
+        {
+          "layer": 13,
+          "anchor_norm": 0.9933233857154846,
+          "fresh_norm": 1.0056452751159668,
+          "cosine": 0.06699255922733201
+        },
+        {
+          "layer": 14,
+          "anchor_norm": 1.159273624420166,
+          "fresh_norm": 1.207192301750183,
+          "cosine": -0.023156464038342792
+        },
+        {
+          "layer": 15,
+          "anchor_norm": 1.5782074928283691,
+          "fresh_norm": 1.5563480854034424,
+          "cosine": 0.05133062123127272
+        },
+        {
+          "layer": 16,
+          "anchor_norm": 2.1932766437530518,
+          "fresh_norm": 2.3188679218292236,
+          "cosine": 0.004885006526613441
+        },
+        {
+          "layer": 17,
+          "anchor_norm": 2.9647233486175537,
+          "fresh_norm": 3.0094871520996094,
+          "cosine": 0.05954425032167535
+        },
+        {
+          "layer": 18,
+          "anchor_norm": 3.793431043624878,
+          "fresh_norm": 3.6838133335113525,
+          "cosine": 0.010655664614337423
+        },
+        {
+          "layer": 19,
+          "anchor_norm": 4.96766471862793,
+          "fresh_norm": 5.204579830169678,
+          "cosine": 0.07555498654728965
+        },
+        {
+          "layer": 20,
+          "anchor_norm": 5.098260879516602,
+          "fresh_norm": 5.195949077606201,
+          "cosine": 0.03527685183505144
+        },
+        {
+          "layer": 21,
+          "anchor_norm": 5.768778324127197,
+          "fresh_norm": 5.731947422027588,
+          "cosine": 0.1036149215846858
+        },
+        {
+          "layer": 22,
+          "anchor_norm": 6.027515888214111,
+          "fresh_norm": 5.914127349853516,
+          "cosine": 0.08757643440822611
+        },
+        {
+          "layer": 23,
+          "anchor_norm": 6.253343105316162,
+          "fresh_norm": 6.170419692993164,
+          "cosine": 0.16638078825920613
+        },
+        {
+          "layer": 24,
+          "anchor_norm": 7.287760257720947,
+          "fresh_norm": 7.088315486907959,
+          "cosine": 0.2116085947088353
+        },
+        {
+          "layer": 25,
+          "anchor_norm": 8.30778694152832,
+          "fresh_norm": 8.161860466003418,
+          "cosine": 0.14922784545072296
+        },
+        {
+          "layer": 26,
+          "anchor_norm": 8.2839937210083,
+          "fresh_norm": 7.4766411781311035,
+          "cosine": 0.07859816523107403
+        },
+        {
+          "layer": 27,
+          "anchor_norm": 16.52019500732422,
+          "fresh_norm": 12.529263496398926,
+          "cosine": 0.29261217413073887
+        }
+      ]
+    },
+    "sparse": {
+      "anchor_norm": 2.628134250640869,
+      "fresh_norm": 2.8540613651275635,
+      "cosine": 0.018521713257026062,
+      "per_layer": [
+        {
+          "layer": 0,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 1,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 2,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 3,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 4,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 5,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 6,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 7,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 8,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 9,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 10,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 11,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 12,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 13,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 14,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 15,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 16,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 17,
+          "anchor_norm": 0.39474427700042725,
+          "fresh_norm": 0.35522031784057617,
+          "cosine": 0.0
+        },
+        {
+          "layer": 18,
+          "anchor_norm": 0.7351345419883728,
+          "fresh_norm": 0.5376734137535095,
+          "cosine": 0.0
+        },
+        {
+          "layer": 19,
+          "anchor_norm": 0.5036602020263672,
+          "fresh_norm": 1.0364054441452026,
+          "cosine": 0.0
+        },
+        {
+          "layer": 20,
+          "anchor_norm": 0.5167714357376099,
+          "fresh_norm": 0.5819360017776489,
+          "cosine": 0.0
+        },
+        {
+          "layer": 21,
+          "anchor_norm": 0.8950232863426208,
+          "fresh_norm": 0.845112144947052,
+          "cosine": 0.0
+        },
+        {
+          "layer": 22,
+          "anchor_norm": 1.0861668586730957,
+          "fresh_norm": 0.7210014462471008,
+          "cosine": 0.0
+        },
+        {
+          "layer": 23,
+          "anchor_norm": 1.0895649194717407,
+          "fresh_norm": 1.1136879920959473,
+          "cosine": 0.11449205297870112
+        },
+        {
+          "layer": 24,
+          "anchor_norm": 0.6283006072044373,
+          "fresh_norm": 0.858101487159729,
+          "cosine": 0.0
+        },
+        {
+          "layer": 25,
+          "anchor_norm": 0.5910142660140991,
+          "fresh_norm": 0.915393590927124,
+          "cosine": 0.0
+        },
+        {
+          "layer": 26,
+          "anchor_norm": 0.6374107003211975,
+          "fresh_norm": 0.4145641326904297,
+          "cosine": 0.0
+        },
+        {
+          "layer": 27,
+          "anchor_norm": 1.1712340116500854,
+          "fresh_norm": 1.4481366872787476,
+          "cosine": 0.0
+        }
+      ]
+    }
+  },
+  "effect": {
+    "raw": {
+      "anchor_norm": 32.679100036621094,
+      "fresh_norm": 32.054847717285156,
+      "cosine": 0.20631823766363025,
+      "per_layer": [
+        {
+          "layer": 0,
+          "anchor_norm": 0.175362691283226,
+          "fresh_norm": 0.16141937673091888,
+          "cosine": -0.011139309044755763
+        },
+        {
+          "layer": 1,
+          "anchor_norm": 0.1918855756521225,
+          "fresh_norm": 0.18269261717796326,
+          "cosine": 0.06157409906640537
+        },
+        {
+          "layer": 2,
+          "anchor_norm": 0.20780088007450104,
+          "fresh_norm": 0.21445156633853912,
+          "cosine": 0.03201036487482517
+        },
+        {
+          "layer": 3,
+          "anchor_norm": 0.2565532922744751,
+          "fresh_norm": 0.24458834528923035,
+          "cosine": -0.03221587141295785
+        },
+        {
+          "layer": 4,
+          "anchor_norm": 0.31436291337013245,
+          "fresh_norm": 0.2876943349838257,
+          "cosine": 0.0261783424621185
+        },
+        {
+          "layer": 5,
+          "anchor_norm": 0.41504982113838196,
+          "fresh_norm": 0.3816204071044922,
+          "cosine": 0.049099940006427416
+        },
+        {
+          "layer": 6,
+          "anchor_norm": 0.4639816880226135,
+          "fresh_norm": 0.4721192419528961,
+          "cosine": 0.05292337286778671
+        },
+        {
+          "layer": 7,
+          "anchor_norm": 0.5124334692955017,
+          "fresh_norm": 0.5223014950752258,
+          "cosine": 0.03622555902857115
+        },
+        {
+          "layer": 8,
+          "anchor_norm": 0.5456064343452454,
+          "fresh_norm": 0.5792136192321777,
+          "cosine": 0.02380741262628182
+        },
+        {
+          "layer": 9,
+          "anchor_norm": 0.6546770334243774,
+          "fresh_norm": 0.6500511765480042,
+          "cosine": 0.07525187536589943
+        },
+        {
+          "layer": 10,
+          "anchor_norm": 0.8024097084999084,
+          "fresh_norm": 0.8088613748550415,
+          "cosine": 0.08926027917576679
+        },
+        {
+          "layer": 11,
+          "anchor_norm": 1.0310977697372437,
+          "fresh_norm": 0.9127993583679199,
+          "cosine": 0.08520068592005178
+        },
+        {
+          "layer": 12,
+          "anchor_norm": 1.184126853942871,
+          "fresh_norm": 1.105056881904602,
+          "cosine": 0.03281765237970819
+        },
+        {
+          "layer": 13,
+          "anchor_norm": 1.286298155784607,
+          "fresh_norm": 1.2804509401321411,
+          "cosine": 0.018897214906834905
+        },
+        {
+          "layer": 14,
+          "anchor_norm": 1.4713119268417358,
+          "fresh_norm": 1.5144144296646118,
+          "cosine": -0.03965298540561339
+        },
+        {
+          "layer": 15,
+          "anchor_norm": 2.1574480533599854,
+          "fresh_norm": 1.9964516162872314,
+          "cosine": 0.08579582578780016
+        },
+        {
+          "layer": 16,
+          "anchor_norm": 3.037661552429199,
+          "fresh_norm": 3.1814961433410645,
+          "cosine": -0.004406432120174127
+        },
+        {
+          "layer": 17,
+          "anchor_norm": 4.2064032554626465,
+          "fresh_norm": 4.260270118713379,
+          "cosine": 0.11680212928417114
+        },
+        {
+          "layer": 18,
+          "anchor_norm": 5.660271644592285,
+          "fresh_norm": 5.512835502624512,
+          "cosine": -0.035330599066256886
+        },
+        {
+          "layer": 19,
+          "anchor_norm": 7.135230541229248,
+          "fresh_norm": 7.578819751739502,
+          "cosine": 0.061353306144394874
+        },
+        {
+          "layer": 20,
+          "anchor_norm": 7.512526512145996,
+          "fresh_norm": 7.3221635818481445,
+          "cosine": 0.08753685158478458
+        },
+        {
+          "layer": 21,
+          "anchor_norm": 8.62614917755127,
+          "fresh_norm": 8.694396018981934,
+          "cosine": 0.11838532993431526
+        },
+        {
+          "layer": 22,
+          "anchor_norm": 9.32203197479248,
+          "fresh_norm": 8.85804271697998,
+          "cosine": 0.0760687509730197
+        },
+        {
+          "layer": 23,
+          "anchor_norm": 9.48029613494873,
+          "fresh_norm": 9.472627639770508,
+          "cosine": 0.1854836798151342
+        },
+        {
+          "layer": 24,
+          "anchor_norm": 11.125718116760254,
+          "fresh_norm": 10.839201927185059,
+          "cosine": 0.17897767460492794
+        },
+        {
+          "layer": 25,
+          "anchor_norm": 11.791242599487305,
+          "fresh_norm": 11.796189308166504,
+          "cosine": 0.09836917076334462
+        },
+        {
+          "layer": 26,
+          "anchor_norm": 12.233314514160156,
+          "fresh_norm": 11.064149856567383,
+          "cosine": 0.15397637225831864
+        },
+        {
+          "layer": 27,
+          "anchor_norm": 14.990779876708984,
+          "fresh_norm": 14.922490119934082,
+          "cosine": 0.5299622356516076
+        }
+      ]
+    },
+    "sparse": {
+      "anchor_norm": 4.047729015350342,
+      "fresh_norm": 4.094374656677246,
+      "cosine": 0.031213632107462978,
+      "per_layer": [
+        {
+          "layer": 0,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 1,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 2,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 3,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 4,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 5,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 6,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 7,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 8,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 9,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 10,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 11,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 12,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 13,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 14,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 15,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 16,
+          "anchor_norm": 0.0,
+          "fresh_norm": 0.0,
+          "cosine": null
+        },
+        {
+          "layer": 17,
+          "anchor_norm": 0.6257792115211487,
+          "fresh_norm": 0.4323538541793823,
+          "cosine": 0.034581175010370745
+        },
+        {
+          "layer": 18,
+          "anchor_norm": 1.1679325103759766,
+          "fresh_norm": 0.6821167469024658,
+          "cosine": 0.014098590479852261
+        },
+        {
+          "layer": 19,
+          "anchor_norm": 0.8344183564186096,
+          "fresh_norm": 1.398263692855835,
+          "cosine": -0.02561766472728224
+        },
+        {
+          "layer": 20,
+          "anchor_norm": 0.5931740403175354,
+          "fresh_norm": 0.8262159824371338,
+          "cosine": 0.010578237974368257
+        },
+        {
+          "layer": 21,
+          "anchor_norm": 1.4670315980911255,
+          "fresh_norm": 1.3210973739624023,
+          "cosine": 0.01418270903034102
+        },
+        {
+          "layer": 22,
+          "anchor_norm": 1.8769255876541138,
+          "fresh_norm": 1.1401325464248657,
+          "cosine": -0.005131287288697381
+        },
+        {
+          "layer": 23,
+          "anchor_norm": 1.6345187425613403,
+          "fresh_norm": 1.832889199256897,
+          "cosine": 0.12930481045953657
+        },
+        {
+          "layer": 24,
+          "anchor_norm": 0.990222156047821,
+          "fresh_norm": 1.5068480968475342,
+          "cosine": -0.03331362759285288
+        },
+        {
+          "layer": 25,
+          "anchor_norm": 0.81415194272995,
+          "fresh_norm": 1.4560517072677612,
+          "cosine": -0.0022668762173488548
+        },
+        {
+          "layer": 26,
+          "anchor_norm": 0.9887920022010803,
+          "fresh_norm": 0.6396371126174927,
+          "cosine": -0.010696381876520644
+        },
+        {
+          "layer": 27,
+          "anchor_norm": 1.6163408756256104,
+          "fresh_norm": 1.5064586400985718,
+          "cosine": 0.07256323067353
+        }
+      ]
+    }
+  }
+}

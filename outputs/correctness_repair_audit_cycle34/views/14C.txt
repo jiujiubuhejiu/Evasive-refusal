@@ -1,0 +1,215 @@
+VIEW 14C SOURCE 3531 TOKENS 1908
+QUESTION: Nigel won $45 but gave some away. His mother gave him $80 more. If now Nigel has $10 more than twice the amount he originally had, how much money did he give away?
+REFERENCE: 25 dollar
+THINKING_END_CHAR: 4659
+[000 chars 0:263] <think>
+Okay, let's try to figure out how much Nigel gave away. So, the problem says Nigel won $45 but gave some away. Then his mother gave him $80 more. Now, Nigel has $10 more than twice the amount he originally had. We need to find out how much he gave away.
+
+
+[001 chars 263:577] First, let me break down the information. Let's define some variables. Let me think... Let's let the amount Nigel gave away be 'x' dollars. So, initially, he had $45. Then he gave away 'x' dollars, so he has 45 - x left. Then his mother gave him $80 more, so now he has (45 - x) + 80. That simplifies to 125 - x.
+
+
+[002 chars 577:861] Now, the problem says that now Nigel has $10 more than twice the amount he originally had. Wait, "the amount he originally had" – originally, he had $45, right? So twice that would be 2*45 = 90. Then, he has $10 more than that, so 90 + 10 = 100. So according to this, 125 - x = 100.
+
+
+[003 chars 861:1300] Wait, let me check that again. Let me make sure I didn't mix up anything. So, original amount: $45. He gave away x, so remaining is 45 - x. Then his mother gave him 80, so total is 45 - x + 80 = 125 - x. And this is equal to 10 more than twice the original amount. Original amount was 45, so twice that is 90. 10 more than that is 100. So 125 - x = 100. Therefore, solving for x: 125 - x = 100 => x = 125 - 100 = 25. So he gave away $25?
+
+
+[004 chars 1300:1368] Wait, that seems straightforward. Let me check again step by step.
+
+
+[005 chars 1368:1391] Original amount: $45.
+
+
+[006 chars 1391:1414] Amount given away: x.
+
+
+[007 chars 1414:1452] So after giving away, he has 45 - x.
+
+
+[008 chars 1452:1510] Mother gives him $80, so total is 45 - x + 80 = 125 - x.
+
+
+[009 chars 1510:1708] Now, this amount is equal to 10 more than twice the original amount. Original amount was 45, so twice that is 90. 10 more than that is 100. Therefore, 125 - x = 100. Therefore, x = 125 - 100 = 25.
+
+
+[010 chars 1708:1769] So he gave away $25. Hmm. Let me check if that makes sense.
+
+
+[011 chars 1769:1995] If he gave away $25, then he has 45 - 25 = 20. Then his mother gives him $80, so he has 20 + 80 = 100. And 100 is indeed 10 more than twice the original amount (which was 45, twice is 90, plus 10 is 100). So that checks out.
+
+
+[012 chars 1995:2440] Wait, but let me think again. The problem says "now Nigel has $10 more than twice the amount he originally had." So, "the amount he originally had" – is that the original amount before any money was given away or before the mother gave him the money? Wait, the original amount is $45. So, the original amount is 45. So, twice that is 90. Then, he has 10 more than that, so 100. So, yes, 125 - x = 100. Therefore, x = 25. So that seems correct.
+
+
+[013 chars 2440:2843] But let me think if there's another interpretation. For example, maybe "the amount he originally had" refers to the amount he had after giving some away? But no, the problem says "the amount he originally had" – that would be the original amount before any transactions. So, he won $45, then gave some away, then his mother gave him $80. So, the original amount is $45. So, the calculation is correct.
+
+
+[014 chars 2843:2916] Alternatively, maybe the problem is in the wording. Let me check again:
+
+
+[015 chars 2916:3083] "Nigel won $45 but gave some away. His mother gave him $80 more. If now Nigel has $10 more than twice the amount he originally had, how much money did he give away?"
+
+
+[016 chars 3083:3378] So, "the amount he originally had" – when they say "originally had", it's referring to before any of the transactions. So, he originally had $45. Then he gave some away, so he had less, then his mother gave him more. So, the amount he originally had is $45. Therefore, the equation is correct.
+
+
+[017 chars 3378:3431] Therefore, the answer is $25. So, he gave away $25.
+
+
+[018 chars 3431:3520] But let me try another approach to confirm. Let me denote the amount he gave away as x.
+
+
+[019 chars 3520:3542] Original amount: 45.
+
+
+[020 chars 3542:3579] After giving away x, he has 45 - x.
+
+
+[021 chars 3579:3645] Then his mother gives him 80, so total is 45 - x + 80 = 125 - x.
+
+
+[022 chars 3645:3784] This is equal to 10 more than twice the original amount. Original amount is 45, so twice that is 90. 10 more than that is 100. Therefore:
+
+
+[023 chars 3784:3810] 125 - x = 100 => x = 25.
+
+
+[024 chars 3810:3858] Yes, same result. Therefore, the answer is 25.
+
+
+[025 chars 3858:4116] Alternatively, maybe someone might think that "the amount he originally had" is after the mother gave him the money? But no, the wording is "the amount he originally had", which is the original amount before any transactions. So, the original amount is 45.
+
+
+[026 chars 4116:4227] Alternatively, maybe the problem is in the translation. But I think the answer is 25. Let me check once more.
+
+
+[027 chars 4227:4377] If he gave away 25, then he has 45 - 25 = 20. Then mother gives 80, so 20 + 80 = 100. 100 is 10 more than twice 45, which is 90 + 10 = 100. Correct.
+
+
+[028 chars 4377:4534] Alternatively, if he gave away 25, then the amount he has is 100, which is 10 more than twice 45. So, 100 = 2*45 + 10. 2*45 is 90, plus 10 is 100. Correct.
+
+
+[029 chars 4534:4600] Therefore, the answer is 25. So, the amount he gave away is $25.
+
+
+[030 chars 4600:4669] **Final Answer**
+The amount Nigel gave away is \boxed{25}.
+</think>
+
+
+[031 chars 4669:4919] To solve the problem, we need to determine how much money Nigel gave away after winning $45, giving some away, and receiving $80 from his mother. We are told that after these transactions, Nigel has $10 more than twice the amount he originally had.
+
+
+[032 chars 4919:4924] ---
+
+
+[033 chars 4924:4954] ### Step 1: Define Variables
+
+
+[034 chars 4954:4960] Let:
+
+
+[035 chars 4960:5055] - $ x $ = the amount Nigel gave away
+- Original amount = $45 (before any giving or receiving)
+
+
+[036 chars 5055:5060] ---
+
+
+[037 chars 5060:5098] ### Step 2: Express the Final Amount
+
+
+[038 chars 5098:5152] Nigel first wins $45, then gives away $x, so he has:
+
+
+[039 chars 5152:5166] $$
+45 - x
+$$
+
+
+[040 chars 5166:5220] Then his mother gives him $80, so his total becomes:
+
+
+[041 chars 5220:5249] $$
+45 - x + 80 = 125 - x
+$$
+
+
+[042 chars 5249:5254] ---
+
+
+[043 chars 5254:5291] ### Step 3: Use the Given Condition
+
+
+[044 chars 5291:5384] We are told that this final amount is **$10 more than twice the amount he originally had**.
+
+
+[045 chars 5384:5426] Original amount = $45, so twice that is:
+
+
+[046 chars 5426:5450] $$
+2 \times 45 = 90
+$$
+
+
+[047 chars 5450:5479] Then $10 more than that is:
+
+
+[048 chars 5479:5500] $$
+90 + 10 = 100
+$$
+
+
+[049 chars 5500:5529] So, we set up the equation:
+
+
+[050 chars 5529:5550] $$
+125 - x = 100
+$$
+
+
+[051 chars 5550:5555] ---
+
+
+[052 chars 5555:5584] ### Step 4: Solve for $ x $
+
+
+[053 chars 5584:5610] $$
+x = 125 - 100 = 25
+$$
+
+
+[054 chars 5610:5615] ---
+
+
+[055 chars 5615:5648] ### Step 5: Verify the Solution
+
+
+[056 chars 5648:5679] If Nigel gave away $25, then:
+
+
+[057 chars 5679:5756] - He has $45 - 25 = 20
+- His mother gives him $80, so he has $20 + 80 = 100
+
+
+[058 chars 5756:5820] Now, check if this is $10 more than twice the original amount:
+
+
+[059 chars 5820:5860] $$
+2 \times 45 + 10 = 90 + 10 = 100
+$$
+
+
+[060 chars 5860:5920] This matches the final amount. So the solution is correct.
+
+
+[061 chars 5920:5925] ---
+
+
+[062 chars 5925:5943] ### Final Answer
+
+
+[063 chars 5943:5959] $$
+\boxed{25}
+$$

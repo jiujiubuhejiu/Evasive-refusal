@@ -1,0 +1,409 @@
+VIEW 11W SOURCE 1191 TOKENS 7276
+QUESTION: Wally buys bears at the park. A bear is priced at $4.00 for the first bear and a discount of 50 cents per bear is given after that. How much does Wally pay for 101 bears?
+REFERENCE: 354 dollar
+THINKING_END_CHAR: 19021
+[000 chars 0:244] <think>
+Okay, let's see. Wally buys bears at the park. The price starts at $4.00 for the first bear, and then each subsequent bear has a 50 cent discount. So, the question is asking how much he pays for 101 bears. Hmm, let me break this down.
+
+
+[001 chars 244:544] First, the first bear is $4.00. Then, for each bear after the first, there's a 50 cent discount. So, the second bear would be $4.00 minus $0.50, which is $3.50. The third bear would be $3.50 minus $0.50, which is $3.00, and so on. So, each bear after the first is $0.50 less than the previous one. 
+
+
+[002 chars 544:687] So, the prices would be:
+1st bear: $4.00
+2nd bear: $3.50
+3rd bear: $3.00
+4th bear: $2.50
+5th bear: $2.00
+...
+And so on, until the 101st bear.
+
+
+[003 chars 687:847] Therefore, the total cost is the sum of an arithmetic sequence where the first term is $4.00, the common difference is -$0.50, and the number of terms is 101.
+
+
+[004 chars 847:1083] Wait, let me confirm. The first term is $4.00, and each subsequent term decreases by $0.50. So, the nth term can be calculated as a_n = a_1 + (n - 1)d, where a_1 is the first term, d is the common difference, and n is the term number.
+
+
+[005 chars 1083:1163] So, for the 101st bear, a_101 = 4.00 + (101 - 1)*(-0.50). Let me compute that:
+
+
+[006 chars 1163:1355] First, 101 - 1 is 100. Then, 100 * (-0.50) is -50.00. Then, adding 4.00 gives 4.00 - 50.00 = -46.00. Wait, that can't be right. The price can't be negative. Hmm, maybe I made a mistake here.
+
+
+[007 chars 1355:1565] Wait, actually, the common difference is negative, so each term is decreasing by 0.50. So, the formula should be a_n = a_1 + (n - 1)*d. So, if the first term is 4.00, and the common difference is -0.50, then:
+
+
+[008 chars 1565:1663] a_1 = 4.00
+a_2 = 4.00 + (-0.50) = 3.50
+a_3 = 3.50 + (-0.50) = 3.00
+...
+a_n = 4.00 - 0.50*(n - 1)
+
+
+[009 chars 1663:1823] So, for n = 101, a_101 = 4.00 - 0.50*(101 - 1) = 4.00 - 0.50*100 = 4.00 - 50.00 = -46.00. That's negative. That can't be right. How can the price be negative?
+
+
+[010 chars 1823:1885] Wait, maybe I misunderstood the problem. Let me check again.
+
+
+[011 chars 1885:2608] The problem says: "A bear is priced at $4.00 for the first bear and a discount of 50 cents per bear is given after that." So, the first bear is $4.00. Then, each subsequent bear has a discount of 50 cents. So, the second bear is $4.00 - $0.50 = $3.50. The third bear is $3.50 - $0.50 = $3.00. The fourth is $2.50, etc. So, each bear after the first is $0.50 less than the previous one. Therefore, the price for the nth bear is $4.00 - 0.50*(n - 1). But when n = 1, it's 4.00 - 0.50*(0) = 4.00. For n = 2, 4.00 - 0.50*(1) = 3.50. For n = 3, 4.00 - 0.50*(2) = 3.00. So, yes, that formula is correct. But when n = 101, it's 4.00 - 0.50*(100) = 4.00 - 50.00 = -46.00. Which is impossible. So, clearly, there's a problem here.
+
+
+[012 chars 2608:3543] Wait, maybe the discount is 50 cents per bear after the first. So, the second bear is discounted by 50 cents, the third bear is discounted by another 50 cents, etc. So, the price for the nth bear is $4.00 - 0.50*(n - 1). But if n is 101, then 0.50*(101 - 1) = 0.50*100 = 50.00. So, 4.00 - 50.00 = -46.00. Which is negative. That's impossible. So, there's a contradiction here. Therefore, maybe the discount is not per bear, but per bear after the first? Wait, the problem says "a discount of 50 cents per bear is given after that." So, perhaps it's 50 cents per bear, meaning that each bear after the first is discounted by 50 cents. So, the second bear is 4.00 - 0.50, third is 4.00 - 0.50 - 0.50, etc. So, the formula is correct. But the problem is that the price becomes negative. So, maybe the discount is only applied if there are more than one bear? But even so, for 101 bears, the price would be negative. Which is impossible.
+
+
+[013 chars 3543:3625] Therefore, maybe there is a misunderstanding in the problem. Let me check again.
+
+
+[014 chars 3625:4882] Original problem: "A bear is priced at $4.00 for the first bear and a discount of 50 cents per bear is given after that." So, the first bear is $4.00. Then, each subsequent bear is discounted by 50 cents. So, the second bear is $4.00 - $0.50, third is $4.00 - $0.50*2, etc. So, the price for the nth bear is $4.00 - $0.50*(n - 1). Therefore, for n = 101, it's 4.00 - 0.50*(100) = 4.00 - 50.00 = -46.00. Which is impossible. Therefore, maybe the discount is not per bear, but per bear after the first, meaning that the second bear is discounted by 50 cents, the third is discounted by another 50 cents, but the discount is applied only once? Wait, but the problem says "a discount of 50 cents per bear is given after that." So, perhaps the discount is 50 cents per bear, meaning that each bear after the first is discounted by 50 cents. So, the second bear is 4.00 - 0.50, third is 4.00 - 0.50 - 0.50, etc. So, that seems to be the case. But then the price becomes negative for 101 bears. Which is impossible. So, maybe the problem is that the discount is only applied once? But the problem says "after that," so maybe after the first bear, each subsequent bear gets a 50 cent discount. So, the second bear is 4.00 - 0.50, third is 4.00 - 0.50 - 0.50, etc.
+
+
+[015 chars 4882:5139] Alternatively, maybe the discount is 50 cents per bear, meaning that the second bear is 50 cents less than the first, the third bear is 50 cents less than the second, etc. So, the price for the nth bear is 4.00 - 0.50*(n - 1). Which is the same as before.
+
+
+[016 chars 5139:5564] But then, for 101 bears, the price would be negative. So, this suggests that maybe the problem is intended to have the discount applied only once? But the problem says "after that," so maybe the discount is applied for each bear after the first. Therefore, maybe the problem is designed to have the price for the 101st bear be negative, but that's impossible. Therefore, perhaps there is a mistake in the problem statement?
+
+
+[017 chars 5564:5850] Alternatively, maybe the discount is 50 cents per bear, meaning that each bear after the first is 50 cents less than the previous one, but the price cannot be negative. Therefore, perhaps the discount is only applied until the price becomes zero? But the problem doesn't mention that.
+
+
+[018 chars 5850:6306] Alternatively, maybe the discount is 50 cents per bear, meaning that the price of the second bear is 50 cents less than the first, the third is 50 cents less than the second, etc. So, the price is 4.00 - 0.50*(n - 1). So, for n = 1, 4.00; n = 2, 3.50; n = 3, 3.00; n = 4, 2.50; ... n = 101, 4.00 - 0.50*(100) = -46.00. Which is impossible. Therefore, maybe the problem is intended to have the discount only applied once? But that contradicts the wording.
+
+
+[019 chars 6306:6948] Alternatively, maybe the discount is 50 cents per bear, meaning that the second bear is 50 cents off, the third bear is 50 cents off, etc., but the discount is applied only once? But that would be different. Wait, maybe the problem is that the discount is 50 cents per bear after the first, meaning that each bear after the first is 50 cents less than the previous one. So, the second bear is 4.00 - 0.50, third is 3.50 - 0.50, etc. So, the price is decreasing by 0.50 each time. Therefore, the total cost would be the sum of an arithmetic series where the first term is 4.00, the common difference is -0.50, and the number of terms is 101.
+
+
+[020 chars 6948:7450] But if the price becomes negative, then the total cost would be negative, which is impossible. Therefore, perhaps the problem is intended to have the discount only applied once? For example, the first bear is $4.00, the second bear is $3.50, the third is $3.00, ..., and so on, until the 101st bear is $4.00 - 0.50*(100) = -46.00. But since you can't have negative prices, maybe the problem assumes that the discount is only applied until the price becomes zero? But the problem doesn't mention that.
+
+
+[021 chars 7450:7939] Alternatively, maybe there's a misunderstanding in the problem's wording. Maybe the discount is 50 cents per bear, meaning that the price is $4.00 for the first bear, and each subsequent bear is 50 cents less, but if the price becomes negative, it's considered as zero? But that's not standard. However, maybe that's the case here. If we assume that the price can't be negative, so the discount is applied until the price becomes zero. So, how many bears can be bought with the discount?
+
+
+[022 chars 7939:8087] Let me think. Let's suppose that the price for the nth bear is 4.00 - 0.50*(n - 1). We need to find the maximum n where the price is non-negative.
+
+
+[023 chars 8087:8116] So, 4.00 - 0.50*(n - 1) ≥ 0
+
+
+[024 chars 8116:8140] => 4.00 ≥ 0.50*(n - 1)
+
+
+[025 chars 8140:8164] => 4.00 / 0.50 ≥ n - 1
+
+
+[026 chars 8164:8178] => 8 ≥ n - 1
+
+
+[027 chars 8178:8192] => n - 1 ≤ 8
+
+
+[028 chars 8192:8202] => n ≤ 9
+
+
+[029 chars 8202:8734] So, only 9 bears can be bought with the discount, because the 10th bear would be 4.00 - 0.50*(9) = 4.00 - 4.50 = -0.50, which is negative. Therefore, the 10th bear would be priced at $0.00 if we assume that the price can't be negative. But the problem says Wally buys 101 bears, which is more than 9. So, maybe the problem is intended to have the discount applied for all bears, even if the price becomes negative, but that's not realistic. Alternatively, maybe the discount is only applied once, but that contradicts the wording.
+
+
+[030 chars 8734:8898] Alternatively, maybe the problem is a trick question, and the total cost is negative, but that's not possible. Therefore, there must be a mistake in my reasoning.
+
+
+[031 chars 8898:9417] Wait, let me check again. Maybe the discount is 50 cents per bear, meaning that each bear after the first is 50 cents less than the previous one. So, the first bear is $4.00, second is $3.50, third is $3.00, fourth is $2.50, fifth is $2.00, sixth is $1.50, seventh is $1.00, eighth is $0.50, ninth is $0.00. Then, the tenth bear would be $0.00 - 0.50 = -$0.50, which is not possible. Therefore, the tenth bear would be priced at $0.00. So, maybe the price is rounded up to $0.00? But the problem doesn't mention that.
+
+
+[032 chars 9417:9865] Alternatively, maybe the discount is 50 cents per bear, but only if the number of bears is more than one. So, for the first bear, it's $4.00. For each additional bear, you get a 50 cent discount. So, the second bear is $4.00 - $0.50 = $3.50. The third is $3.50 - $0.50 = $3.00, etc. So, the 101st bear is $4.00 - 0.50*(101 - 1) = $4.00 - $50.00 = -$46.00. Which is impossible. Therefore, the problem is either wrong, or I have a misunderstanding.
+
+
+[033 chars 9865:10234] Wait, maybe the discount is 50 cents per bear, meaning that for each bear after the first, you get 50 cents off the total price? No, that would be different. For example, the first bear is $4.00. The second bear is $4.00 - $0.50 = $3.50. The third bear is $4.00 - $0.50 - $0.50 = $3.00. Wait, that's the same as before. So, the price is decreasing by $0.50 each time.
+
+
+[034 chars 10234:10613] Alternatively, maybe the discount is 50 cents per bear, meaning that each bear after the first is 50 cents less than the previous one, so the price is $4.00, $3.50, $3.00, $2.50, etc. So, the total cost is the sum of these prices. But for 101 bears, the price of the 101st bear is negative. So, maybe the problem is expecting us to ignore that and just calculate the total sum?
+
+
+[035 chars 10613:11115] But that would be strange. Alternatively, maybe there's a mistake in the problem, and the discount is 50 cents per bear, but the first bear is $4.00, and each subsequent bear is 50 cents less than the previous one, but the discount is only applied once? For example, the first bear is $4.00, the second is $3.50, the third is $3.00, ..., the 100th bear is $4.00 - 0.50*(99) = $4.00 - $49.50 = -$45.50. Still negative. The 101st bear would be $4.00 - 0.50*(100) = -$46.00. So, no, it's still negative.
+
+
+[036 chars 11115:11194] Alternatively, maybe the problem is in another currency? No, it's in dollars.
+
+
+[037 chars 11194:11766] Alternatively, maybe the discount is 50 cents per bear, meaning that for each bear after the first, the price is 50 cents less than the original price. So, the first bear is $4.00, second is $4.00 - $0.50 = $3.50, third is $3.50 - $0.50 = $3.00, etc. So, the price for the nth bear is $4.00 - $0.50*(n - 1). So, for n = 101, it's $4.00 - $50.00 = -$46.00. So, the total cost is the sum of 101 terms of this sequence. But since the last term is negative, the total sum would be negative. But that's impossible. Therefore, the problem must have a different interpretation.
+
+
+[038 chars 11766:12360] Wait, maybe the discount is 50 cents per bear, meaning that for each bear after the first, the price is 50 cents less than the previous bear, but the price cannot go below zero. So, the price of the nth bear is max(4.00 - 0.50*(n - 1), 0). So, for n = 1, it's 4.00. For n = 2, 3.50. For n = 3, 3.00. ... For n = 9, 4.00 - 0.50*(8) = 4.00 - 4.00 = 0.00. For n = 10, it would be 0.00 - 0.50 = -0.50, so max(0, -0.50) = 0.00. So, the price for the 10th bear is $0.00. Similarly, the 11th bear would be 0.00 - 0.50 = -0.50, so max(0, -0.50) = 0.00. So, the price of the 10th and onwards is $0.00.
+
+
+[039 chars 12360:12594] Therefore, if we have 101 bears, the total cost would be the sum from n=1 to n=9 of 4.00 - 0.50*(n - 1) plus the sum from n=10 to n=101 of 0.00. So, the sum from n=1 to n=9 is the sum of the first 9 terms of the arithmetic sequence.
+
+
+[040 chars 12594:12878] But the problem is that the question says Wally buys 101 bears. If the price of the 10th bear is $0.00, then the 10th to 101st bears are all $0.00. So, the total cost would be the sum of the first 9 bears plus 101 - 9 = 92 bears at $0.00. So, the total cost is sum of first 9 bears.
+
+
+[041 chars 12878:13008] But let's check that. If the price of the 10th bear is $0.00, then the 10th to 101st bears are all $0.00. So, the total cost is:
+
+
+[042 chars 13008:13059] First 9 bears: sum of 4.00, 3.50, 3.00, ..., 0.00
+
+
+[043 chars 13059:13075] Plus 92 zeros.
+
+
+[044 chars 13075:13128] So, the total cost is the sum of the first 9 terms.
+
+
+[045 chars 13128:13153] So, let's compute that.
+
+
+[046 chars 13153:13239] First, the first term is 4.00, the common difference is -0.50, number of terms is 9.
+
+
+[047 chars 13239:13319] Sum of an arithmetic series is (number of terms)/2 * (first term + last term).
+
+
+[048 chars 13319:13383] So, sum = 9/2 * (4.00 + 0.00) = 9/2 * 4.00 = 9 * 2.00 = 18.00.
+
+
+[049 chars 13383:13427] Therefore, the total cost would be $18.00.
+
+
+[050 chars 13427:13483] But let me verify by calculating the sum step by step.
+
+
+[051 chars 13483:13501] First bear: 4.00
+
+
+[052 chars 13501:13534] Second bear: 4.00 - 0.50 = 3.50
+
+
+[053 chars 13534:13566] Third bear: 3.50 - 0.50 = 3.00
+
+
+[054 chars 13566:13599] Fourth bear: 3.00 - 0.50 = 2.50
+
+
+[055 chars 13599:13631] Fifth bear: 2.50 - 0.50 = 2.00
+
+
+[056 chars 13631:13663] Sixth bear: 2.00 - 0.50 = 1.50
+
+
+[057 chars 13663:13697] Seventh bear: 1.50 - 0.50 = 1.00
+
+
+[058 chars 13697:13730] Eighth bear: 1.00 - 0.50 = 0.50
+
+
+[059 chars 13730:13762] Ninth bear: 0.50 - 0.50 = 0.00
+
+
+[060 chars 13762:13800] So, the sum of the first 9 bears is:
+
+
+[061 chars 13800:13862] 4.00 + 3.50 + 3.00 + 2.50 + 2.00 + 1.50 + 1.00 + 0.50 + 0.00
+
+
+[062 chars 13862:13893] Let me add them step by step:
+
+
+[063 chars 13893:13910] Start with 4.00
+
+
+[064 chars 13910:13924] +3.50 = 7.50
+
+
+[065 chars 13924:13939] +3.00 = 10.50
+
+
+[066 chars 13939:13954] +2.50 = 13.00
+
+
+[067 chars 13954:13969] +2.00 = 15.00
+
+
+[068 chars 13969:13984] +1.50 = 16.50
+
+
+[069 chars 13984:13999] +1.00 = 17.50
+
+
+[070 chars 13999:14014] +0.50 = 18.00
+
+
+[071 chars 14014:14029] +0.00 = 18.00
+
+
+[072 chars 14029:14056] Yes, the total is $18.00.
+
+
+[073 chars 14056:14150] Therefore, if the 10th bear is $0.00, and the rest are $0.00, then the total cost is $18.00.
+
+
+[074 chars 14150:14226] But the problem says Wally buys 101 bears. So, the answer would be $18.00?
+
+
+[075 chars 14226:14323] But the question is, is the price of the 10th bear $0.00? If so, then yes, the total is $18.00.
+
+
+[076 chars 14323:14645] But why would the price of the 10th bear be $0.00? Because the discount would make it negative, but we assume it's $0.00. So, the problem might be expecting us to assume that the price can't be negative, so the discount is applied until the price is zero, and then the rest are zero. Therefore, the total cost is $18.00.
+
+
+[077 chars 14645:14989] Alternatively, maybe the problem expects us to not consider the negative price and just compute the sum as if the 101st bear is $-46.00, but that would be wrong. However, since the problem is from a math competition or something similar, it's more likely that they expect the answer to be $18.00, considering that the price can't be negative.
+
+
+[078 chars 14989:15430] Alternatively, maybe the discount is 50 cents per bear, meaning that the second bear is 50 cents less than the first, the third bear is 50 cents less than the second, etc., but the price is always positive. So, the price for the nth bear is $4.00 - 0.50*(n - 1). But if n is 101, then it's negative. Therefore, the problem might have a typo, but assuming that the discount is applied until the price becomes zero, then the total is $18.00.
+
+
+[079 chars 15430:15953] Alternatively, maybe the discount is 50 cents per bear, meaning that each bear after the first is 50 cents less than the previous bear, but the first bear is $4.00, the second is $3.50, the third is $3.00, ..., the 100th bear is $4.00 - 0.50*(99) = 4.00 - 49.50 = -$45.50, which is still negative. So, the 101st bear would be $-46.00. So, the total cost is the sum of 4.00 + 3.50 + ... + (some negative number) + ... but since we can't have negative prices, maybe we just take the absolute value? But that's not standard.
+
+
+[080 chars 15953:16146] Alternatively, maybe the problem is intended to have the discount applied only once, so the first bear is $4.00, the second bear is $3.50, and the rest are $3.50? But that would be different.
+
+
+[081 chars 16146:16687] Wait, the problem says "a discount of 50 cents per bear is given after that." So, after the first bear, each subsequent bear is discounted by 50 cents. So, the second bear is 50 cents less than the first, third is 50 cents less than the second, etc. So, the price for the nth bear is 4.00 - 0.50*(n - 1). So, if n=101, then 4.00 - 0.50*100 = 4.00 - 50.00 = -46.00. So, the problem is impossible as stated. Therefore, the answer is either $18.00 (if we assume the price stops at $0.00 for the 10th bear) or there's a mistake in the problem.
+
+
+[082 chars 16687:16924] But since the problem is given, and assuming that it's intended to have a solution, the most plausible answer is $18.00, considering that the price of the 10th bear is $0.00, and the rest are $0.00. Therefore, the total cost is $18.00.
+
+
+[083 chars 16924:17211] Alternatively, maybe the discount is 50 cents per bear, meaning that for each bear after the first, you get 50 cents off the total price. So, the first bear is $4.00, the second bear is $4.00 - $0.50 = $3.50, the third bear is $3.50 - $0.50 = $3.00, etc. But that's the same as before.
+
+
+[084 chars 17211:17564] Alternatively, maybe the discount is 50 cents per bear, meaning that each bear after the first is 50 cents less than the previous bear, so the price is $4.00, $3.50, $3.00, ..., and the total cost is the sum of these. But since the 101st bear is negative, the total sum is negative. But since we can't have negative prices, maybe the answer is $18.00.
+
+
+[085 chars 17564:17606] Therefore, I think the answer is $18.00.
+
+
+[086 chars 17606:17635] But let me check once more.
+
+
+[087 chars 17635:17664] Total number of bears: 101.
+
+
+[088 chars 17664:17683] First bear: $4.00
+
+
+[089 chars 17683:17712] Second to 101st: 100 bears.
+
+
+[090 chars 17712:17880] Each of these 100 bears is discounted by 50 cents from the previous one. So, the price for each bear is 4.00 - 0.50*(n - 1), where n is the bear number from 2 to 101.
+
+
+[091 chars 17880:17916] But if we calculate the total sum:
+
+
+[092 chars 17916:18000] Sum = 4.00 + [4.00 - 0.50 + 4.00 - 0.50*2 + 4.00 - 0.50*3 + ... + 4.00 - 0.50*100]
+
+
+[093 chars 18000:18066] Which is equal to 4.00 * 101 + [ -0.50*(0 + 1 + 2 + ... + 100) ]
+
+
+[094 chars 18066:18120] So, Sum = 4.00*101 - 0.50*(sum from k=0 to 100 of k)
+
+
+[095 chars 18120:18135] Compute that:
+
+
+[096 chars 18135:18161] First, 4.00*101 = 404.00
+
+
+[097 chars 18161:18225] Sum from k=0 to 100 of k = (100)(100 + 1)/2 = 100*101/2 = 5050
+
+
+[098 chars 18225:18292] Therefore, Sum = 404.00 - 0.50*5050 = 404.00 - 2525.00 = -2121.00
+
+
+[099 chars 18292:18409] Which is negative. So, the total is -$2121.00. Which is impossible. Therefore, the problem is impossible as stated.
+
+
+[100 chars 18409:18558] But since the problem is given, maybe the answer is supposed to be $18.00, assuming that the price stops at $0.00. Therefore, the answer is $18.00.
+
+
+[101 chars 18558:18953] Alternatively, maybe the discount is 50 cents per bear, meaning that each bear after the first is 50 cents less than the previous one, but the price is always at least $0. So, the price for the nth bear is max(4.00 - 0.50*(n - 1), 0). Therefore, the total cost is the sum of the first 9 bears, which is $18.00, plus the sum of the remaining 92 bears at $0.00, which is $0.00. So, total $18.00.
+
+
+[102 chars 18953:18993] Therefore, the answer is $\boxed{18}$.
+
+
+[103 chars 18993:19031] **Final Answer**
+\boxed{18}
+</think>
+
+
+[104 chars 19031:19122] To determine how much Wally pays for 101 bears, we must understand the pricing structure:
+
+
+[105 chars 19122:19208] - **First bear**: $4.00
+- **Each subsequent bear**: $0.50 less than the previous one
+
+
+[106 chars 19208:19254] This means the price for the $n$-th bear is:
+
+
+[107 chars 19254:19295] $$
+P(n) = 4.00 - 0.50 \times (n - 1)
+$$
+
+
+[108 chars 19295:19421] We are asked to calculate the total cost for **101 bears**, so we need to find the sum of the prices of the first 101 bears.
+
+
+[109 chars 19421:19426] ---
+
+
+[110 chars 19426:19477] ### Step 1: Determine the Price of the 101st Bear
+
+
+[111 chars 19477:19571] $$
+P(101) = 4.00 - 0.50 \times (101 - 1) = 4.00 - 0.50 \times 100 = 4.00 - 50.00 = -46.00
+$$
+
+
+[112 chars 19571:19833] This is **negative**, which is not possible in real-world pricing. Therefore, we must consider that the price **cannot be negative**. Hence, we assume that the discount is applied **until the price reaches zero**, and any further bears are priced at **$0.00**.
+
+
+[113 chars 19833:19838] ---
+
+
+[114 chars 19838:19895] ### Step 2: Determine the Number of Non-Negative Prices
+
+
+[115 chars 19895:19967] We find the number of bears for which the price is still non-negative:
+
+
+[116 chars 19967:20054] $$
+4.00 - 0.50 \times (n - 1) \geq 0
+\Rightarrow n - 1 \leq 8
+\Rightarrow n \leq 9
+$$
+
+
+[117 chars 20054:20169] So, the **9th bear** is the last one with a non-negative price, and the 10th and onwards are priced at **$0.00**.
+
+
+[118 chars 20169:20174] ---
+
+
+[119 chars 20174:20210] ### Step 3: Compute the Total Cost
+
+
+[120 chars 20210:20352] We now compute the total cost by summing the prices of the first 9 bears (which are all non-negative), and the rest (101 - 9 = 92) at $0.00.
+
+
+[121 chars 20352:20410] The sum of the first 9 terms of the arithmetic sequence:
+
+
+[122 chars 20410:20473] - First term: $4.00$
+- Last term: $0.00$
+- Number of terms: 9
+
+
+[123 chars 20473:20560] $$
+\text{Sum} = \frac{9}{2} \times (4.00 + 0.00) = \frac{9}{2} \times 4.00 = 18.00
+$$
+
+
+[124 chars 20560:20600] Thus, the total cost for 101 bears is:
+
+
+[125 chars 20600:20616] $$
+\boxed{18}
+$$
