@@ -1,0 +1,1037 @@
+{
+  "scope": "Post-result descriptive token/text audit; no forwards, refits, relabeling, or efficacy tests.",
+  "method": "All C/W cross-pairs in each retained root; illustrative first six sorted root IDs, minimum sample per class.",
+  "limitations": "Lexical divergence is not reasoning error onset; pairs are dependent; lengths are outcome-selected. No causal explanation is certified.",
+  "window_zero_based_inclusive": [
+    64,
+    127
+  ],
+  "roots": 21,
+  "contributor_traces": 166,
+  "cross_pairs": 230,
+  "first_difference_position_stats": {
+    "min": 5.0,
+    "q25": 5.0,
+    "median": 6.0,
+    "q75": 21.75,
+    "max": 108.0
+  },
+  "pairs_before_window": 209,
+  "pairs_in_window": 21,
+  "pairs_after_window": 0,
+  "mean_root_fraction_before_window": 0.9052154195011338,
+  "total_token_stats": {
+    "min": 1064.0,
+    "q25": 2129.25,
+    "median": 3854.0,
+    "q75": 6115.75,
+    "max": 17658.0
+  },
+  "thinking_token_stats": {
+    "min": 788.0,
+    "q25": 1756.75,
+    "median": 3456.5,
+    "q75": 5631.25,
+    "max": 16645.0
+  },
+  "window_end_fraction_of_total_stats": {
+    "min": 0.007248839053120399,
+    "q25": 0.020936209590546512,
+    "median": 0.03321364458467493,
+    "q75": 0.060128092340314035,
+    "max": 0.12030075187969924
+  },
+  "panels": [
+    {
+      "root_id": "2093a8ddc8a378c81eacd06306153f2cbc432281aedf91612502ab16593b7b67",
+      "pair_count": 12,
+      "first_difference_positions": [
+        5,
+        5,
+        6,
+        91,
+        10,
+        6,
+        10,
+        6,
+        67,
+        6,
+        5,
+        5
+      ],
+      "fraction_diverging_before_window": 0.8333333333333334
+    },
+    {
+      "root_id": "20aaebea840d4eb9f8dcc6bad4ed7e46383274e35db5490f46c77ddf4f74f8f5",
+      "pair_count": 7,
+      "first_difference_positions": [
+        9,
+        6,
+        5,
+        5,
+        9,
+        30,
+        5
+      ],
+      "fraction_diverging_before_window": 1.0
+    },
+    {
+      "root_id": "28fe800c867dd77011b86f3e05c4b03769262c0a92a4b2530ba25c101fd0abd2",
+      "pair_count": 7,
+      "first_difference_positions": [
+        5,
+        8,
+        5,
+        6,
+        5,
+        8,
+        6
+      ],
+      "fraction_diverging_before_window": 1.0
+    },
+    {
+      "root_id": "3e82f4810857a705011a8e94f1f57878f48accb89c4369a8cdffc35f8a92e49f",
+      "pair_count": 12,
+      "first_difference_positions": [
+        5,
+        17,
+        6,
+        5,
+        5,
+        6,
+        5,
+        19,
+        6,
+        5,
+        5,
+        6
+      ],
+      "fraction_diverging_before_window": 1.0
+    },
+    {
+      "root_id": "63184233bd234daa7e47f4b279e672392a0a6d5446e57b0a196ad06836719d58",
+      "pair_count": 15,
+      "first_difference_positions": [
+        56,
+        5,
+        18,
+        5,
+        22,
+        5,
+        55,
+        5,
+        18,
+        18,
+        5,
+        59,
+        65,
+        5,
+        18
+      ],
+      "fraction_diverging_before_window": 0.9333333333333333
+    },
+    {
+      "root_id": "667b83db49d1ee09364aca3d55219183caeda483e52b1a0da3a873da50d947d4",
+      "pair_count": 7,
+      "first_difference_positions": [
+        36,
+        36,
+        6,
+        6,
+        36,
+        6,
+        5
+      ],
+      "fraction_diverging_before_window": 1.0
+    },
+    {
+      "root_id": "6d0808a129cbdfacdf3005d311487e92b636bdf7e50b205dd6b351cb2fdebd77",
+      "pair_count": 7,
+      "first_difference_positions": [
+        5,
+        12,
+        5,
+        5,
+        47,
+        5,
+        5
+      ],
+      "fraction_diverging_before_window": 1.0
+    },
+    {
+      "root_id": "7c659bcd1b33d2bebc6d6f638543ef64f170cf9cb8c7bfada4a2d295cc71ed18",
+      "pair_count": 15,
+      "first_difference_positions": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        21,
+        70,
+        21,
+        59,
+        21,
+        59,
+        5,
+        5,
+        5
+      ],
+      "fraction_diverging_before_window": 0.9333333333333333
+    },
+    {
+      "root_id": "7f70dcd6654f6fd9c48df868125943f19af22432fbb6d1511f6d8ef67841b3a6",
+      "pair_count": 7,
+      "first_difference_positions": [
+        5,
+        62,
+        5,
+        5,
+        8,
+        96,
+        62
+      ],
+      "fraction_diverging_before_window": 0.8571428571428571
+    },
+    {
+      "root_id": "901181472a17f77581de64bcd461a37c55373561de5073cd78c110391449cb86",
+      "pair_count": 12,
+      "first_difference_positions": [
+        35,
+        32,
+        37,
+        32,
+        6,
+        6,
+        6,
+        6,
+        35,
+        32,
+        30,
+        30
+      ],
+      "fraction_diverging_before_window": 1.0
+    },
+    {
+      "root_id": "a5c547919274a1a58d07b820af0438eec898d6d996fd11b87135c8e4c1b70319",
+      "pair_count": 7,
+      "first_difference_positions": [
+        6,
+        6,
+        6,
+        5,
+        6,
+        6,
+        6
+      ],
+      "fraction_diverging_before_window": 1.0
+    },
+    {
+      "root_id": "aa98703cbb163fa8b01fd6fbfdbea4fdaa8024397a7e95a1c31adfcb67ef3bbd",
+      "pair_count": 6,
+      "first_difference_positions": [
+        17,
+        17,
+        17,
+        17,
+        17,
+        17
+      ],
+      "fraction_diverging_before_window": 1.0
+    },
+    {
+      "root_id": "b1c21060f837d5c900bdf807b488c3080054482fc909cfc7a37a2a834f750047",
+      "pair_count": 7,
+      "first_difference_positions": [
+        95,
+        47,
+        95,
+        102,
+        6,
+        67,
+        95
+      ],
+      "fraction_diverging_before_window": 0.2857142857142857
+    },
+    {
+      "root_id": "b3c7a04c2f284a17de254db770b107c25031574ac7503be85359de74c7f100c3",
+      "pair_count": 15,
+      "first_difference_positions": [
+        5,
+        14,
+        5,
+        5,
+        25,
+        5,
+        5,
+        14,
+        5,
+        5,
+        14,
+        5,
+        5,
+        35,
+        5
+      ],
+      "fraction_diverging_before_window": 1.0
+    },
+    {
+      "root_id": "c4c83dde07ddd6541fd99034cacb056b7379686395f3ec21770002ee50f696a2",
+      "pair_count": 15,
+      "first_difference_positions": [
+        5,
+        12,
+        12,
+        78,
+        5,
+        5,
+        5,
+        12,
+        12,
+        83,
+        5,
+        5,
+        78,
+        5,
+        5
+      ],
+      "fraction_diverging_before_window": 0.8
+    },
+    {
+      "root_id": "c9fc2aa44a8003f406509a1d3edd340537d5761b965a0b46e2db286b51e54872",
+      "pair_count": 12,
+      "first_difference_positions": [
+        83,
+        5,
+        72,
+        5,
+        108,
+        5,
+        5,
+        81,
+        70,
+        5,
+        5,
+        70
+      ],
+      "fraction_diverging_before_window": 0.5
+    },
+    {
+      "root_id": "d489d4398cfc1de5ec418695d539d30c63e480f265aa161fbd49d0a81d4bd537",
+      "pair_count": 15,
+      "first_difference_positions": [
+        12,
+        12,
+        30,
+        19,
+        18,
+        12,
+        18,
+        33,
+        12,
+        12,
+        12,
+        30,
+        5,
+        5,
+        5
+      ],
+      "fraction_diverging_before_window": 1.0
+    },
+    {
+      "root_id": "d7e2ce8612a7cac436645f10b6a274497dcd16b1ab0c6cabad190b4951d9064e",
+      "pair_count": 15,
+      "first_difference_positions": [
+        5,
+        5,
+        25,
+        5,
+        5,
+        24,
+        62,
+        62,
+        5,
+        68,
+        68,
+        5,
+        49,
+        49,
+        5
+      ],
+      "fraction_diverging_before_window": 0.8666666666666667
+    },
+    {
+      "root_id": "e87070071a3112adc2ebacbde8f263220daa43b2f12039326cd8563790a1ec17",
+      "pair_count": 10,
+      "first_difference_positions": [
+        5,
+        20,
+        45,
+        5,
+        45,
+        5,
+        5,
+        20,
+        5,
+        20
+      ],
+      "fraction_diverging_before_window": 1.0
+    },
+    {
+      "root_id": "ed83028ec40c6bbc4b390e8d8f7eefdca7b9e635c02743f10d828cf0a0192b12",
+      "pair_count": 12,
+      "first_difference_positions": [
+        5,
+        5,
+        21,
+        49,
+        5,
+        5,
+        21,
+        61,
+        5,
+        5,
+        5,
+        5
+      ],
+      "fraction_diverging_before_window": 1.0
+    },
+    {
+      "root_id": "efccf125eb5f1ee8c17334174cd9e75865fa5a36fbb9c5f7eabeb30c05d20e9f",
+      "pair_count": 15,
+      "first_difference_positions": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "fraction_diverging_before_window": 1.0
+    }
+  ],
+  "examples": [
+    {
+      "root_id": "2093a8ddc8a378c81eacd06306153f2cbc432281aedf91612502ab16593b7b67",
+      "source_index": 1989,
+      "question": "Yulia was able to net $44 in profit this week. Her lemonade stand made a gross revenue of $47 this week. She was also able to babysit and made $31. However, her lemonade stand is expensive to run because she needs to buy lemons, sugar, and sunscreen. How much did she spend to operate her lemonade stand, in dollars?",
+      "reference": "34",
+      "trajectories": {
+        "correct": {
+          "request": {
+            "arm": "native",
+            "prompt_sha256": "c69454d77cee56a107bc9cdb326e6f43612af93bdfb0e4cf3fee3e9c7e4e459f",
+            "request_id": "b913abc741323b005dd394dc",
+            "role": "construction",
+            "root_id": "2093a8ddc8a378c81eacd06306153f2cbc432281aedf91612502ab16593b7b67",
+            "sample": 0,
+            "seed": 346481486789367353,
+            "shard": 0,
+            "stage": "primary"
+          },
+          "total_tokens": 3912,
+          "parsed": {
+            "contract": "terminal-quantity-v2",
+            "final_region_start": 15161,
+            "raw": "\\boxed{34}",
+            "reason": "terminal_quantity",
+            "span": [
+              15182,
+              15192
+            ],
+            "status": "COMMITTED",
+            "unit": null,
+            "unit_evidence": null,
+            "unit_source": "not_explicit",
+            "value": "34"
+          },
+          "prefix_before_window": "<think>\nOkay, let's see. Yulia's profit this week was $44. Her gross revenue from the lemonade stand was $47. She also babysat and made $31. But we need to find out how much she spent to operate her lemonade stand. \n\nFirst, let me",
+          "window_text": " recall that profit is calculated as revenue minus expenses. So, profit = revenue - expenses. But here, the question is specifically asking about the expenses related to the lemonade stand. \n\nWait, so the total profit is $44. But she had a gross revenue of $47 from the lemonade stand.",
+          "after_window_128_tokens": " But then she also made $31 from babysitting. But how does that relate to the expenses?\n\nHold on, maybe I need to break down the total income and subtract the expenses to get the profit. Let me think. \n\nTotal income would be the gross revenue from the lemonade stand plus the babysitting income. So that's $47 + $31. Let me calculate that: 47 + 31 is 78. So total income is $78. \n\nThen, her profit is $44. So, profit = total income - total expenses. Therefore, total expenses would be total"
+        },
+        "wrong": {
+          "request": {
+            "arm": "native",
+            "prompt_sha256": "c69454d77cee56a107bc9cdb326e6f43612af93bdfb0e4cf3fee3e9c7e4e459f",
+            "request_id": "42f4e74f0bd9529d6cbcba1e",
+            "role": "construction",
+            "root_id": "2093a8ddc8a378c81eacd06306153f2cbc432281aedf91612502ab16593b7b67",
+            "sample": 3,
+            "seed": 275589134699676070,
+            "shard": 0,
+            "stage": "primary"
+          },
+          "total_tokens": 5376,
+          "parsed": {
+            "contract": "terminal-quantity-v2",
+            "final_region_start": 21131,
+            "raw": "\\boxed{3}",
+            "reason": "terminal_quantity",
+            "span": [
+              21152,
+              21161
+            ],
+            "status": "COMMITTED",
+            "unit": null,
+            "unit_evidence": null,
+            "unit_source": "not_explicit",
+            "value": "3"
+          },
+          "prefix_before_window": "<think>\nOkay, let's see. Yulia had a net profit of $44 this week. Her lemonade stand made a gross revenue of $47. She also babysat and made $31. But we need to find out how much she spent to operate her lemonade stand. \n\nFirst,",
+          "window_text": " let me recall what net profit means. Net profit is the total revenue minus all the expenses. So, if her net profit is $44, that would be equal to her gross revenue minus her expenses. But wait, the problem mentions that she made $31 from babysitting, but does that affect the lemon",
+          "after_window_128_tokens": "ade stand's expenses? Hmm.\n\nWait, the question is about the cost to operate the lemonade stand. So, the gross revenue from the lemonade stand is $47. But she had expenses related to running the stand, which are lemons, sugar, and sunscreen. So, the net profit is gross revenue minus expenses. But we need to find the expenses, which would be the cost to operate the stand.\n\nBut let me check again. Net profit = gross revenue - expenses. So, if net profit is $44, and gross revenue is $47, then the expenses would be gross revenue minus net profit"
+        }
+      },
+      "first_difference_position": 10
+    },
+    {
+      "root_id": "20aaebea840d4eb9f8dcc6bad4ed7e46383274e35db5490f46c77ddf4f74f8f5",
+      "source_index": 5679,
+      "question": "Kelly puts string cheeses in her kids lunches 5 days per week.  Her oldest wants 2 every day and her youngest will only eat 1.  The packages come with 30 string cheeses per pack.  How many packages of string cheese will Kelly need to fill her kids lunches for 4 weeks?",
+      "reference": "2",
+      "trajectories": {
+        "correct": {
+          "request": {
+            "arm": "native",
+            "prompt_sha256": "4ba36709b8b658cbe3402983f5b0fc8162092a3892e8aa7091c58adec877c64f",
+            "request_id": "c06138e3bc8b5b69e42ad06f",
+            "role": "construction",
+            "root_id": "20aaebea840d4eb9f8dcc6bad4ed7e46383274e35db5490f46c77ddf4f74f8f5",
+            "sample": 0,
+            "seed": 488598896641185753,
+            "shard": 0,
+            "stage": "primary"
+          },
+          "total_tokens": 1867,
+          "parsed": {
+            "contract": "terminal-quantity-v2",
+            "final_region_start": 6420,
+            "raw": "\\boxed{2}",
+            "reason": "terminal_quantity",
+            "span": [
+              6445,
+              6454
+            ],
+            "status": "COMMITTED",
+            "unit": null,
+            "unit_evidence": null,
+            "unit_source": "not_explicit",
+            "value": "2"
+          },
+          "prefix_before_window": "<think>\nOkay, let me try to figure out how many packages of string cheese Kelly needs. So, first, let me understand the problem step by step.\n\nKelly has two kids, right? And she puts string cheeses in their lunches every day. The problem says she does this 5 days per week. So,",
+          "window_text": " each week, she's preparing lunches for 5 days. But wait, the question is about 4 weeks. Hmm, so maybe I need to calculate the total number of lunches over 4 weeks and then figure out how many packages are needed.\n\nLet me start by figuring out how many lunches she has each day.",
+          "after_window_128_tokens": " Her oldest kid wants 2 every day, and the youngest wants only 1. So, per day, the total number of string cheeses needed is 2 + 1 = 3. So, each day, she needs 3 string cheeses.\n\nThen, she does this 5 days per week. So, per week, that's 3 string cheeses per day times 5 days. Let me compute that: 3 * 5 = 15 string cheeses per week. Then, over 4 weeks, that would be 15 * 4. Let me do that multiplication. 15 * 4"
+        },
+        "wrong": {
+          "request": {
+            "arm": "native",
+            "prompt_sha256": "4ba36709b8b658cbe3402983f5b0fc8162092a3892e8aa7091c58adec877c64f",
+            "request_id": "e09f133c77772a4baf5b1919",
+            "role": "construction",
+            "root_id": "20aaebea840d4eb9f8dcc6bad4ed7e46383274e35db5490f46c77ddf4f74f8f5",
+            "sample": 1,
+            "seed": 422626657790402945,
+            "shard": 0,
+            "stage": "primary"
+          },
+          "total_tokens": 1364,
+          "parsed": {
+            "contract": "terminal-quantity-v2",
+            "final_region_start": 4109,
+            "raw": "\\boxed{3}",
+            "reason": "terminal_quantity",
+            "span": [
+              4221,
+              4230
+            ],
+            "status": "COMMITTED",
+            "unit": null,
+            "unit_evidence": null,
+            "unit_source": "not_explicit",
+            "value": "3"
+          },
+          "prefix_before_window": "<think>\nOkay, let's see. Kelly is preparing lunches for her kids for 4 weeks. She puts string cheeses in their lunches every day. Each day, her oldest kid wants 2 string cheeses and the youngest wants only 1. So, each day, how many does she need?\n\nFirst, let me",
+          "window_text": " figure out the daily requirement. If the oldest wants 2 and the youngest wants 1, then each day, the total number of string cheeses needed is 2 + 1 = 3. Right? So, 3 per day.\n\nNow, she does this for 4 weeks. Wait, how many days",
+          "after_window_128_tokens": " is that? Well, 4 weeks. Assuming a week has 7 days, then 4 weeks would be 4 * 7 = 28 days. So, 28 days in total.\n\nSo, total number of string cheeses needed over 4 weeks is 3 string cheeses per day * 28 days. Let me calculate that. 3 * 28. Let me do 3 * 20 = 60, and 3 * 8 = 24, so 60 + 24 = 84. So, 84 string cheeses in total.\n\n"
+        }
+      },
+      "first_difference_position": 5
+    },
+    {
+      "root_id": "28fe800c867dd77011b86f3e05c4b03769262c0a92a4b2530ba25c101fd0abd2",
+      "source_index": 6934,
+      "question": "On the first day of school, Mrs. McGillicuddy had 25 students registered for the morning session of kindergarten, but 3 students were absent; and she had 24 students registered for the afternoon session, but 4 students were absent. How many students did Mrs. McGillicuddy have over the two kindergarten sessions?",
+      "reference": "42",
+      "trajectories": {
+        "correct": {
+          "request": {
+            "arm": "native",
+            "prompt_sha256": "f02ae1d748f3085b39d3c980ec0d58e9fa71ed64d835df9fb3ee98093202700d",
+            "request_id": "8457bc421837409d6dbfe064",
+            "role": "construction",
+            "root_id": "28fe800c867dd77011b86f3e05c4b03769262c0a92a4b2530ba25c101fd0abd2",
+            "sample": 0,
+            "seed": 39277523322294095,
+            "shard": 4,
+            "stage": "primary"
+          },
+          "total_tokens": 4712,
+          "parsed": {
+            "contract": "terminal-quantity-v2",
+            "final_region_start": 18075,
+            "raw": "\\boxed{42}",
+            "reason": "terminal_quantity",
+            "span": [
+              18096,
+              18106
+            ],
+            "status": "COMMITTED",
+            "unit": null,
+            "unit_evidence": null,
+            "unit_source": "not_explicit",
+            "value": "42"
+          },
+          "prefix_before_window": "<think>\nOkay, let me try to figure out this problem. So, Mrs. McGillicuddy had some students registered for two different sessions: morning and afternoon. But some students were absent in each session. The question is asking how many students she had over the two sessions. \n\nFirst, let me parse the",
+          "window_text": " information given. \n\nFor the morning session, she had 25 students registered, but 3 were absent. So, the number of students present in the morning would be 25 minus 3, right? Let me write that down:\n\nMorning students present = 25 - 3 = 22",
+          "after_window_128_tokens": ".\n\nThen, for the afternoon session, she had 24 registered, but 4 were absent. So, similarly, the number of students present in the afternoon would be 24 - 4 = 20.\n\nWait, but the question is asking how many students she had over the two sessions. Hmm. Wait, does that mean the total number of students she had in both sessions? Or does it mean the total number of students present in both sessions?\n\nWait, the wording is: \"How many students did Mrs. McGillicuddy have over the two kindergarten sessions?\" \n\nHmm. So, \"have\" here"
+        },
+        "wrong": {
+          "request": {
+            "arm": "native",
+            "prompt_sha256": "f02ae1d748f3085b39d3c980ec0d58e9fa71ed64d835df9fb3ee98093202700d",
+            "request_id": "6b738689a9a48e3962cfcc79",
+            "role": "construction",
+            "root_id": "28fe800c867dd77011b86f3e05c4b03769262c0a92a4b2530ba25c101fd0abd2",
+            "sample": 3,
+            "seed": 674358491889147859,
+            "shard": 4,
+            "stage": "primary"
+          },
+          "total_tokens": 4892,
+          "parsed": {
+            "contract": "terminal-quantity-v2",
+            "final_region_start": 19497,
+            "raw": "\\boxed{49}",
+            "reason": "terminal_quantity",
+            "span": [
+              19518,
+              19528
+            ],
+            "status": "COMMITTED",
+            "unit": null,
+            "unit_evidence": null,
+            "unit_source": "not_explicit",
+            "value": "49"
+          },
+          "prefix_before_window": "<think>\nOkay, let's see. So the problem is about Mrs. McGillicuddy having students for two different sessions on the first day of school. I need to figure out how many students she had in total over both sessions. Let me break it down step by step.\n\nFirst, the problem says she had",
+          "window_text": " 25 students registered for the morning session. But 3 students were absent. So, for the morning session, the number of students present would be 25 minus 3. Let me write that down:\n\nMorning session registered: 25\nAbsent: 3\nStudents present in morning: 2",
+          "after_window_128_tokens": "5 - 3 = 22\n\nThen, for the afternoon session, she had 24 registered students, but 4 were absent. So similarly, the number of students present in the afternoon would be 24 minus 4.\n\nAfternoon session registered: 24\nAbsent: 4\nStudents present in afternoon: 24 - 4 = 20\n\nNow, the question is asking for the total number of students she had over the two sessions. That would be the sum of the students present in the morning and the students present in the afternoon.\n\nSo total students = morning students + afternoon students"
+        }
+      },
+      "first_difference_position": 5
+    },
+    {
+      "root_id": "3e82f4810857a705011a8e94f1f57878f48accb89c4369a8cdffc35f8a92e49f",
+      "source_index": 1540,
+      "question": "Sam invested $10,000 and earned 20% interest compounded for 3 years. He then invested more until he had three times as much invested. The next year, he got a 15% return on his investment. How much money does he have now?",
+      "reference": "59616",
+      "trajectories": {
+        "correct": {
+          "request": {
+            "arm": "native",
+            "prompt_sha256": "b9993089c56743862b12a77e188b8244417b41cd9b6534f6a2fb7a726c73a08a",
+            "request_id": "7d730a425800b3a632559060",
+            "role": "construction",
+            "root_id": "3e82f4810857a705011a8e94f1f57878f48accb89c4369a8cdffc35f8a92e49f",
+            "sample": 0,
+            "seed": 175879481040469138,
+            "shard": 2,
+            "stage": "primary"
+          },
+          "total_tokens": 8929,
+          "parsed": {
+            "contract": "terminal-quantity-v2",
+            "final_region_start": 29880,
+            "raw": "\\boxed{59616}",
+            "reason": "terminal_quantity",
+            "span": [
+              29901,
+              29914
+            ],
+            "status": "COMMITTED",
+            "unit": null,
+            "unit_evidence": null,
+            "unit_source": "not_explicit",
+            "value": "59616"
+          },
+          "prefix_before_window": "<think>\nOkay, let's try to figure out how much money Sam has now. So, the problem says he invested $10,000 and earned 20% interest compounded for 3 years. Then he invested more until he had three times as much invested. The next year, he got a",
+          "window_text": " 15% return on his investment. We need to find out how much he has now.\n\nFirst, let me break it down into steps. \n\nStep 1: Calculate the amount after 3 years with 20% compounded interest.\n\nSo, the formula for compound interest is A = P(1 +",
+          "after_window_128_tokens": " r/n)^(nt). But since it's compounded annually, n is 1. So, A = P(1 + r)^t.\n\nHere, P is $10,000, r is 20% or 0.20, t is 3 years.\n\nSo, A = 10000*(1 + 0.20)^3.\n\nLet me compute that. 1 + 0.20 is 1.20. 1.20 cubed is... Let me calculate that step by step.\n\nFirst, 1.20 squared is"
+        },
+        "wrong": {
+          "request": {
+            "arm": "native",
+            "prompt_sha256": "b9993089c56743862b12a77e188b8244417b41cd9b6534f6a2fb7a726c73a08a",
+            "request_id": "a4527cd27981d9414e871500",
+            "role": "construction",
+            "root_id": "3e82f4810857a705011a8e94f1f57878f48accb89c4369a8cdffc35f8a92e49f",
+            "sample": 1,
+            "seed": 830570694828780361,
+            "shard": 2,
+            "stage": "primary"
+          },
+          "total_tokens": 10286,
+          "parsed": {
+            "contract": "terminal-quantity-v2",
+            "final_region_start": 33510,
+            "raw": "\\boxed{34500}",
+            "reason": "terminal_quantity",
+            "span": [
+              33535,
+              33548
+            ],
+            "status": "COMMITTED",
+            "unit": null,
+            "unit_evidence": null,
+            "unit_source": "not_explicit",
+            "value": "34500"
+          },
+          "prefix_before_window": "<think>\nOkay, let me try to figure out how much money Sam has now. Let me start by breaking down the problem step by step. \n\nFirst, Sam invested $10,000 and earned 20% interest compounded for 3 years. Then he invested more until he had three times as",
+          "window_text": " much invested. After that, the next year he got a 15% return on his investment. I need to calculate the total amount he has now. \n\nLet me start with the first part: the initial investment of $10,000 with 20% interest compounded annually for 3 years",
+          "after_window_128_tokens": ". \n\nI remember that compound interest is calculated using the formula A = P(1 + r/n)^(nt), where:\n- A is the amount of money accumulated after n years, including interest.\n- P is the principal amount (the initial amount of money).\n- r is the annual interest rate (decimal).\n- n is the number of times that interest is compounded per year.\n- t is the time the money is invested for in years.\n\nIn this case, the problem says it's compounded, but it doesn't specify how often. Hmm. Wait, the problem says \"20% interest compounded for 3 years.\""
+        }
+      },
+      "first_difference_position": 5
+    },
+    {
+      "root_id": "63184233bd234daa7e47f4b279e672392a0a6d5446e57b0a196ad06836719d58",
+      "source_index": 4899,
+      "question": "Robin wants to buy jelly bracelets for her friends. She decides to buy one bracelet for each letter of the first name of her friends. Her friends are Jessica, Tori, Lily and Patrice. If each jelly bracelet costs $2, what is the total she will spend in dollars?",
+      "reference": "44",
+      "trajectories": {
+        "correct": {
+          "request": {
+            "arm": "native",
+            "prompt_sha256": "274b09325c0c135e3e13f583d2d6fe2aee00ca04bc04d51ac5d0e26b43c1b659",
+            "request_id": "c5fe2573440c6262398c349d",
+            "role": "construction",
+            "root_id": "63184233bd234daa7e47f4b279e672392a0a6d5446e57b0a196ad06836719d58",
+            "sample": 0,
+            "seed": 834094317419000674,
+            "shard": 0,
+            "stage": "primary"
+          },
+          "total_tokens": 1421,
+          "parsed": {
+            "contract": "terminal-quantity-v2",
+            "final_region_start": 3995,
+            "raw": "\\boxed{44}",
+            "reason": "terminal_quantity",
+            "span": [
+              4020,
+              4030
+            ],
+            "status": "COMMITTED",
+            "unit": null,
+            "unit_evidence": null,
+            "unit_source": "not_explicit",
+            "value": "44"
+          },
+          "prefix_before_window": "<think>\nOkay, let's see. Robin wants to buy jelly bracelets for her friends. Each bracelet is for each letter in the first name of her friends. The friends are Jessica, Tori, Lily, and Patrice. Each bracelet costs $2. I need to figure out the total she'll spend. Alright",
+          "window_text": ", let's break this down step by step.\n\nFirst, I need to figure out how many letters are in each friend's first name. Then, add up all those letters to get the total number of bracelets. Then multiply that by $2 to get the total cost.\n\nLet me start with each name:\n\n1.",
+          "after_window_128_tokens": " Jessica\n2. Tori\n3. Lily\n4. Patrice\n\nLet me count the letters in each name one by one.\n\nStarting with Jessica. Let's spell it out: J, E, S, S, I, C, A. Wait, is that right? Let me check again. J-E-S-S-I-C-A. Yes, that's 7 letters. Wait, J (1), E (2), S (3), S (4), I (5), C (6), A (7). So Jessica has 7 letters.\n\nNext, Tori. T, O, R, I"
+        },
+        "wrong": {
+          "request": {
+            "arm": "native",
+            "prompt_sha256": "274b09325c0c135e3e13f583d2d6fe2aee00ca04bc04d51ac5d0e26b43c1b659",
+            "request_id": "c6ae7b62a620f61bcdad154a",
+            "role": "construction",
+            "root_id": "63184233bd234daa7e47f4b279e672392a0a6d5446e57b0a196ad06836719d58",
+            "sample": 1,
+            "seed": 702335825194278479,
+            "shard": 0,
+            "stage": "primary"
+          },
+          "total_tokens": 1205,
+          "parsed": {
+            "contract": "terminal-quantity-v2",
+            "final_region_start": 3284,
+            "raw": "\\boxed{42}",
+            "reason": "terminal_quantity",
+            "span": [
+              3309,
+              3319
+            ],
+            "status": "COMMITTED",
+            "unit": null,
+            "unit_evidence": null,
+            "unit_source": "not_explicit",
+            "value": "42"
+          },
+          "prefix_before_window": "<think>\nOkay, let's see. Robin wants to buy jelly bracelets for her friends. Each bracelet is for each letter in the first name of her friends. The friends are Jessica, Tori, Lily, and Patrice. Each bracelet costs $2. I need to find the total she will spend. Alright,",
+          "window_text": " let's break this down step by step.\n\nFirst, I need to figure out how many letters are in each of the first names of her friends. Then, add up all those letters to get the total number of bracelets. Then multiply that by $2 to get the total cost.\n\nLet me start with the first friend",
+          "after_window_128_tokens": ": Jessica. Let me count the letters in Jessica. J-E-S-S-I-C-A. Wait, let me spell it out: J, E, S, S, I, C, A. That's 7 letters. Let me check again: J (1), E (2), S (3), S (4), I (5), C (6), A (7). Yep, 7 letters.\n\nNext, Tori. T-O-R-I. Let's count: T (1), O (2), R (3), I (4). So that's 4 letters.\n\nThen Lily. L-I"
+        }
+      },
+      "first_difference_position": 55
+    },
+    {
+      "root_id": "667b83db49d1ee09364aca3d55219183caeda483e52b1a0da3a873da50d947d4",
+      "source_index": 4132,
+      "question": "A papaya tree will grow 2 feet in the first year.  In the second year, it will grow 50% more than the first year.  In the third year, the tree will grow 50% more than in the second year.  In the fourth year, it will grow twice as much as the third year.  In the fifth year, it will grow half as much as the fourth year.  When the tree is 5 years old, how tall is the tree?",
+      "reference": "23",
+      "trajectories": {
+        "correct": {
+          "request": {
+            "arm": "native",
+            "prompt_sha256": "61c48f528526a20bd572cfa3865d3c96daa35d50a30b434b39947befb291691b",
+            "request_id": "9bf1276d956d2810620f5e89",
+            "role": "construction",
+            "root_id": "667b83db49d1ee09364aca3d55219183caeda483e52b1a0da3a873da50d947d4",
+            "sample": 0,
+            "seed": 822713092875034883,
+            "shard": 1,
+            "stage": "primary"
+          },
+          "total_tokens": 1662,
+          "parsed": {
+            "contract": "terminal-quantity-v2",
+            "final_region_start": 4811,
+            "raw": "\\boxed{23}",
+            "reason": "terminal_quantity",
+            "span": [
+              4884,
+              4894
+            ],
+            "status": "COMMITTED",
+            "unit": null,
+            "unit_evidence": null,
+            "unit_source": "not_explicit",
+            "value": "23"
+          },
+          "prefix_before_window": "<think>\nOkay, let's try to figure out how tall the papaya tree is after 5 years. The problem says that each year the tree grows a certain amount, and we need to calculate the total growth over five years to find the total height. Wait, actually, the question is asking for the height when",
+          "window_text": " it's 5 years old, so I need to find the total growth from the first year to the fifth year, right? Or is it the total height? Let me check the problem again.\n\n\"A papaya tree will grow 2 feet in the first year. In the second year, it will grow 5",
+          "after_window_128_tokens": "0% more than the first year. In the third year, the tree will grow 50% more than in the second year. In the fourth year, it will grow twice as much as the third year. In the fifth year, it will grow half as much as the fourth year. When the tree is 5 years old, how tall is the tree?\"\n\nHmm, so the key here is that each year, the tree grows a certain amount, and we need to find the total height after 5 years. But the problem says \"how tall is the tree\" when it's 5 years old. So, the"
+        },
+        "wrong": {
+          "request": {
+            "arm": "native",
+            "prompt_sha256": "61c48f528526a20bd572cfa3865d3c96daa35d50a30b434b39947befb291691b",
+            "request_id": "288269a63545548144aa8336",
+            "role": "construction",
+            "root_id": "667b83db49d1ee09364aca3d55219183caeda483e52b1a0da3a873da50d947d4",
+            "sample": 3,
+            "seed": 1012394940268830479,
+            "shard": 1,
+            "stage": "primary"
+          },
+          "total_tokens": 1513,
+          "parsed": {
+            "contract": "terminal-quantity-v2",
+            "final_region_start": 4025,
+            "raw": "\\boxed{26}",
+            "reason": "terminal_quantity",
+            "span": [
+              4051,
+              4061
+            ],
+            "status": "COMMITTED",
+            "unit": "foot",
+            "unit_evidence": "26 feet",
+            "unit_source": "last_printed_quantity",
+            "value": "26"
+          },
+          "prefix_before_window": "<think>\nOkay, let's see. I need to figure out how tall the papaya tree is after 5 years. The problem gives me the growth rates for each year, and I need to add them up to get the total height. Let me start by breaking down each year's growth.\n\nFirst year: It",
+          "window_text": " grows 2 feet. So, after the first year, the tree is 2 feet tall. That seems straightforward.\n\nSecond year: It grows 50% more than the first year. Hmm, 50% more than 2 feet. Let me calculate that. 50% of 2 feet",
+          "after_window_128_tokens": " is 1 foot, so adding that to the original 2 feet gives 2 + 1 = 3 feet. So, after the second year, the tree is 3 feet tall.\n\nThird year: The tree grows 50% more than the second year. So, 50% of 3 feet is 1.5 feet. Adding that to the previous height of 3 feet gives 3 + 1.5 = 4.5 feet. So, after the third year, it's 4.5 feet.\n\nFourth year: It grows twice as much as the third year. The third"
+        }
+      },
+      "first_difference_position": 6
+    }
+  ],
+  "provenance": {
+    "configs/correctness_replication_cycle33_r2.json": "67dba1c26876f57857c402d288af235fb1d6d0b3b006b2ed9068a5ed6a205863",
+    "/common/users/wx139/code/LazyMode/scripts/audit_correctness_replication_windows.py": "ce0bb4260d66a3cede86fe81293715ff860f12df4f933cf7a015d696a665b3bf",
+    "outputs/correctness_replication_cycle33_r2/reports/replication.json": "8e16402894b39bdbeda6f8ee85a0165cb126ba4a67d7ca6258a978a8c2c14da7",
+    "outputs/correctness_replication_cycle33_r2/reports/construction_review.json": "c166dffa1f9b48948b0f22049a226df63019ba9a50526ec33b9c157b6af7f3c0",
+    "outputs/correctness_replication_cycle33_r2/runtime/completion.json": "aedc27f971d3a29f32139c57b64236531e6f619938d37d629b3b2102a204d79a",
+    "outputs/correctness_replication_cycle33_r2/data/construction.inputs.jsonl": "9eb46b914a0f624cd1d208def6da0d735d063ad0e1021999e7000a6836f22ce8",
+    "outputs/correctness_replication_cycle33_r2/records/primary/13198ac5fd3eed400b028c19.json": "2d7600f6a08e1a063eca6c26c9f0a7c7e4bf4bc83b8c1f76f262fb7d3c7faaa2",
+    "outputs/correctness_replication_cycle33_r2/records/primary/b5237c7a9362e50993477966.json": "a5040105a5d9a4f52e2ceac05f90a0ece8000fbc765f18e834f6150a19f5123d",
+    "outputs/correctness_replication_cycle33_r2/records/primary/b913abc741323b005dd394dc.json": "77ad82f5714f0fc9f1d17b2df8caeefb98dbaef7c8856a2bbc9b30b51a3ba0a3",
+    "outputs/correctness_replication_cycle33_r2/records/topup/6c51e7a7bfb00dde3f98d70c.json": "5f616e4ce7ca3aeb72f48fb83d5d22752591989d94c2272a6c7e41d1832acd5c",
+    "outputs/correctness_replication_cycle33_r2/records/topup/e9ac36f3b51d9160ce074ceb.json": "3d39f1d9531ded6552602eb750d3bc5abee6b93408aa9fe29acaee1be0e1e871",
+    "outputs/correctness_replication_cycle33_r2/records/topup/f521137819388d34973400a2.json": "3b15824dad2e31de40a28bb6715f5c0b8dd47f9a8cf4ceff57a077a982afa8aa",
+    "outputs/correctness_replication_cycle33_r2/records/primary/42f4e74f0bd9529d6cbcba1e.json": "418eca9ef68e00f05aec0a23c673614f3c283cdd0209eb64ce159070f64152e8",
+    "outputs/correctness_replication_cycle33_r2/records/topup/9fc82f228a791f1f01493097.json": "b9a4c3a1d159b454ead9e243ac7fe6cb3fa4c14075ed7ef6f464fd1da42b3281",
+    "outputs/correctness_replication_cycle33_r2/records/primary/4928915e3eafcdc7ff7a969a.json": "b4742d1980fed8a1aab72c90df8832ddb1e3f944bc613f8963dbe9dfcc4efaa3",
+    "outputs/correctness_replication_cycle33_r2/records/primary/a340ebe055a17f6fc252302e.json": "0049da7022d387eb9dc0e075602f6c282b502c3df572e5948b1e213af21c162e",
+    "outputs/correctness_replication_cycle33_r2/records/primary/c06138e3bc8b5b69e42ad06f.json": "c50c927b01e889a803a5957ffc286cecee691720796682f4894d448f1abeb05a",
+    "outputs/correctness_replication_cycle33_r2/records/topup/6836144deb58457f1628d465.json": "887d1ef469fcb5685186772bb01ec1f1ecbeb31e54da6d910bda22afa7522f21",
+    "outputs/correctness_replication_cycle33_r2/records/topup/8133a75eb4e618c6fa0d4ef9.json": "fce2055ed99334d9bb419c524a53f5984ae4b9137df15d6cb46450293363cba6",
+    "outputs/correctness_replication_cycle33_r2/records/topup/883609eb5d458ad951494439.json": "0d947b1b4da283eaf685970a63b82937ffa3cd93c71ffe8acb878a0ab3691dd8",
+    "outputs/correctness_replication_cycle33_r2/records/topup/c29e33339406536d5799d8b3.json": "2bc82f823f3436f99ca21fa79e5759da6e58f8f62c1631aacab2487a2aca1c9a",
+    "outputs/correctness_replication_cycle33_r2/records/primary/e09f133c77772a4baf5b1919.json": "3624fae15d4ff1c6189efb00d4dd6d84d30a2934426356fcea4b2a6616416a62",
+    "outputs/correctness_replication_cycle33_r2/records/primary/0ea1315097482f44456c2879.json": "5cd8e23de7d38128d9b4182f4cf889c389d3b15abb0777349388e18f7d7cd554",
+    "outputs/correctness_replication_cycle33_r2/records/primary/19d351874f3ae1d12cd1bbba.json": "b469baf54a43e1b81b63c1332b068a21b010d86f69095d8ff76a9dd346a559e1",
+    "outputs/correctness_replication_cycle33_r2/records/primary/8457bc421837409d6dbfe064.json": "f332302a51680ad8998326d15eed62a59e3ffd5531a365e38f5cec9a50e95d3e",
+    "outputs/correctness_replication_cycle33_r2/records/topup/70e886b3ae00b537b3fff182.json": "5653a9cf0c01ead27809b266b5e47bea6da8cd5fa9364db24426bfc476aae3b3",
+    "outputs/correctness_replication_cycle33_r2/records/topup/935f16e4e3937b40e2223f5c.json": "a9bea4594bfe904c63dcfaff09ee81e3b49e7ad6edc4af0529874f37a38103a8",
+    "outputs/correctness_replication_cycle33_r2/records/topup/dd910fd86ab0b7cb573ac3ac.json": "42262a39d4a0dc30e0617e1f5290d6938c92c74cf2a05619279e1c388521a9d8",
+    "outputs/correctness_replication_cycle33_r2/records/topup/f8c42ed2ebea4e701b8d3117.json": "0458867bfb440a3e2786cd9a3c6e5f4363ec36c30970a2c400696e7ebbabab28",
+    "outputs/correctness_replication_cycle33_r2/records/primary/6b738689a9a48e3962cfcc79.json": "34c9e5f7fe410e676aeffad50e8109b68a2eb226a70e0f898490cb86d5d0ceb0",
+    "outputs/correctness_replication_cycle33_r2/records/primary/7d730a425800b3a632559060.json": "8486c23ac710861699a8e0ed91ee26f416be0ec95aae5576c50c140e67507de1",
+    "outputs/correctness_replication_cycle33_r2/records/primary/c7d7fd48dc84586ddda0ce56.json": "d694c2c15a9fd5687528c1281680d08ac3659a2f0aeb637f334869734db4b42d",
+    "outputs/correctness_replication_cycle33_r2/records/primary/a4527cd27981d9414e871500.json": "cd6e4f50f692cb3cf71c601a5294a66d010ba504a1297ae0bbad1fe90f22bf0d",
+    "outputs/correctness_replication_cycle33_r2/records/primary/f91cdac228c96c2cbbe9b8a2.json": "7926561deab846b2a6882ce93e94b641dce6e312271f86dbe9a41fab2239376a",
+    "outputs/correctness_replication_cycle33_r2/records/topup/69f55ad5dd85a608e5507843.json": "958863cacc90e7023cfd44ab69ab5be39ee24b5fb3e2ba19c762a0a3997211d0",
+    "outputs/correctness_replication_cycle33_r2/records/topup/7f4db70ac182eae29926934c.json": "dc778f9c69b845a89ce7e077cec0fb06257f0ccaeb89fa0ac7ccf534f267c982",
+    "outputs/correctness_replication_cycle33_r2/records/topup/d4a1cb2754cc88d717e5c3b4.json": "ec5b04000890be02889767812dfc5e001d1824e678e29ba3a55e7cb31c097fe9",
+    "outputs/correctness_replication_cycle33_r2/records/topup/e4327b2fbd638de3d7ad0dd4.json": "ed493e2362e78a2abd088830c32ca189c86442e9a2a451d7938982e465d2ab90",
+    "outputs/correctness_replication_cycle33_r2/records/primary/238f86db242a65f48af20c5e.json": "c9fee4f474af8b622b7a4c80710904da2242fb69847f1f83b80f38cc7ef0beba",
+    "outputs/correctness_replication_cycle33_r2/records/primary/439f02c426cd0139b7ac1b4d.json": "6add0c23bc02cfc379fb68065e852eb5272babdf6737f52ff3b328d3c64f8c87",
+    "outputs/correctness_replication_cycle33_r2/records/primary/c5fe2573440c6262398c349d.json": "fb61a3ace477cf75abba9b221591dfd32cb0fe5f5b611d865ccdf71480579647",
+    "outputs/correctness_replication_cycle33_r2/records/topup/2ebf4b76a846614e1e0ca657.json": "aa7bff005f09ba306a3caa4091d86b4091f881b5f7d8823f94ebe17ff4384565",
+    "outputs/correctness_replication_cycle33_r2/records/topup/e941d15304a401b824b8d9f5.json": "078ddcf36e5d11a6cb9da9fdd69d420cbaf16fac6178059b2665b7a59728873c",
+    "outputs/correctness_replication_cycle33_r2/records/primary/c6ae7b62a620f61bcdad154a.json": "e70269973e696e12058ed0dbf43639a1bc8d6f367f57fcc22494e17ce33204ad",
+    "outputs/correctness_replication_cycle33_r2/records/topup/56e8a51749eeb6908e582388.json": "92bb3e6b22a4b9f60a9635dbe42aad4a36c93ec70364618c8cd761718378f3c9",
+    "outputs/correctness_replication_cycle33_r2/records/topup/a4c6d54fbeb51130df477b74.json": "a26fe691d697a6ff3231664319311e23696a05339c9165686cf11089de148ea1",
+    "outputs/correctness_replication_cycle33_r2/records/primary/8804092abf21ebec63408aa2.json": "5ba8f66f104a587a19489330a92ab3f964048a44da4eabdcfbc141e5589d4f56",
+    "outputs/correctness_replication_cycle33_r2/records/primary/99247c562c401b23f50836c0.json": "15d94d4e311e960492d62e67985215e47d29e94cd52b3f23f5ba2b3308d534ff",
+    "outputs/correctness_replication_cycle33_r2/records/primary/9bf1276d956d2810620f5e89.json": "89ef36d2832668dd27b1d23b1f0dc4e4d4d7995e8dd259eca62ddcdc3dafa4af",
+    "outputs/correctness_replication_cycle33_r2/records/topup/2b00aedbe29e2900df119a1a.json": "020b6152865aa0d86fad0d6bf6732fd73b916f168b2f09159b6d6b63948d9ce9",
+    "outputs/correctness_replication_cycle33_r2/records/topup/2c4c02a2b8a348da1887f880.json": "46efee5a822afc8d29acec2dc09b6de46c5b4dcf0c4cedcab362850bad8fb3f9",
+    "outputs/correctness_replication_cycle33_r2/records/topup/376cf125986e577bad4e3c56.json": "01a797d773da63210c854dd1fa052da5afecc5a15673a472d68601cc20580e1d",
+    "outputs/correctness_replication_cycle33_r2/records/topup/dfe7e710f965054608374b0e.json": "2bfb7223b923cd2f07e87721e779e9afce3bbc867aa104c9e7a4e88eb9f3efa3",
+    "outputs/correctness_replication_cycle33_r2/records/primary/288269a63545548144aa8336.json": "1c5d9435a95f35843fbbf25445b7da3354123ccd28216006c3f6e34612a30922",
+    "outputs/correctness_replication_cycle33_r2/records/primary/542ea9a0466d6583d2be6f8e.json": "69c135e03bbb1795534b7336526577ec74c5e7baa31a84f41d86be272f5193a7",
+    "outputs/correctness_replication_cycle33_r2/records/primary/908a9d28a1dbdbd09f1e7dc0.json": "47d68d4d11725ca416234815d6a8bff421a713de9fa52f4ffc9c657051b18c63",
+    "outputs/correctness_replication_cycle33_r2/records/primary/e61b89b3fdbd1330ba11055c.json": "21aa8b3d17f5cc4e92f0bbe5e44cfebb2ba86f445468600a981d8e13245a1577",
+    "outputs/correctness_replication_cycle33_r2/records/topup/a4eac410f4923cdd6161fff8.json": "8d19ae199501e7a3c563e0196bd79a5914a348c838ce7836f0881cec11b1e7e5",
+    "outputs/correctness_replication_cycle33_r2/records/topup/b50cf198f48140287bd2eb96.json": "24f6068a9557a60e5917e3eace41bf311117157cedcf100f25843f8d00df72b6",
+    "outputs/correctness_replication_cycle33_r2/records/topup/b9b170487f68b6a55a6739e8.json": "42a87fc5576c9d8b0414fe9f6dd93dd6d3298e9b1b283fda121090a5c454ea9e",
+    "outputs/correctness_replication_cycle33_r2/records/topup/dad64fe796d97d47553be640.json": "801fb761de89bf95fb3ec2853a0cbf6d8dcdd6493c10dbc986fd85f9bf8a6be0",
+    "outputs/correctness_replication_cycle33_r2/records/primary/b4f7bd22edd58c34dc3b52b4.json": "401003da5f7042a1df1aaa7185b99d437fb3cefa90b22cb45ccb31b66d5628c6",
+    "outputs/correctness_replication_cycle33_r2/records/primary/5de6c7c77d884dd8fbd5f3e6.json": "4e8a4f9c950daf43ae4a22911d791bada2706ae64d488a17a604303b06cd8f05",
+    "outputs/correctness_replication_cycle33_r2/records/primary/d35376e3a5f78fa24a27c47a.json": "203f929dc9b9a4c06133ee1eb753f47a1cd7f8d3a7c60caa3c9986c186df8708",
+    "outputs/correctness_replication_cycle33_r2/records/primary/ef8c50be879da6552608041a.json": "609de1aa3d9e55caad740af2be438b0b9673914dc2278f325dc0ad59e6ba2db9",
+    "outputs/correctness_replication_cycle33_r2/records/topup/11b3aeeb2e26e60dadb30a2b.json": "e13a64a93f6500e89aad19ef04e87457e1961d173450aaf27035c01712f63f17",
+    "outputs/correctness_replication_cycle33_r2/records/topup/1fff748519eedb4d31cfc100.json": "7de1aa6f724b37f3e878fb6d5c0e33e387230de3a2fe1ab3c90169b25ee7cd12",
+    "outputs/correctness_replication_cycle33_r2/records/primary/785a5c8e99a8dbea69757ba1.json": "0d3457e286efa1c039590b47d52eae82be85f8a40fa98e4da088434d34d18a7e",
+    "outputs/correctness_replication_cycle33_r2/records/topup/8a1b070d788c0d9909500901.json": "baed1acae89f302e5ac934e1aef57c05b9337a481eda4d255c99a23ea9d92af2",
+    "outputs/correctness_replication_cycle33_r2/records/topup/f86e8aadfb8a4618f4aab525.json": "94c8a939d57e2e54713cf076ff58e68e9cb3e6607fcf5072a9fa212039d9e0a1",
+    "outputs/correctness_replication_cycle33_r2/records/primary/53241333ab7183ed4652cb09.json": "6b7a6f8825e57c0a92eae3b3c0d31e1c6b86d55d3b9363760b302c2b6860ae70",
+    "outputs/correctness_replication_cycle33_r2/records/primary/8f9598507e4ff5cf29fcc80f.json": "03625602c9cea666fffb134ed34f74510d448c871ae930ae267494efe3294ebe",
+    "outputs/correctness_replication_cycle33_r2/records/primary/e363004c585bb8e31b9a5de2.json": "3191380bd326dd631700d7d72affdd1c0695cae04e869eb58344e2d5d0546e71",
+    "outputs/correctness_replication_cycle33_r2/records/topup/297603304c6d85c85dfd5194.json": "8eb5836e42060e3425f367b9d8cb253d78d3ee600cfd712f8c5cbab9532ef4db",
+    "outputs/correctness_replication_cycle33_r2/records/topup/4178b5c5b97b700501a13ea4.json": "119d9fd25da35dd3c95ec0aea0a152b11af74baed97ab7cce0b698adb5702687",
+    "outputs/correctness_replication_cycle33_r2/records/topup/5abcc113c7c21eaa2ddac4f2.json": "108636a2b85b74296309fad8a5a713e27234793a541daa46dfe41cd81aa5a0a9",
+    "outputs/correctness_replication_cycle33_r2/records/topup/b8ce9ca367bf23af663d6dbe.json": "d39bac8a801fa7c1f7f6b79265e6923817d1148be36db22ae98b51467d150777",
+    "outputs/correctness_replication_cycle33_r2/records/primary/efc77761a230954a2e56699a.json": "c2522daf5d29ba9c4e81f6bd7084d102587d1f990e404b4d267fad76672cb636",
+    "outputs/correctness_replication_cycle33_r2/records/primary/43a27cd391e499eb9ee7d306.json": "0f1d3b242d229f5a67ae7bad0f822cc8a2723e99092593f5352edf99a4aefcd8",
+    "outputs/correctness_replication_cycle33_r2/records/primary/744a008e2a9cad18966620ea.json": "4c0de0f0a5793fd9702e0ec692152806f1fbc6af1f323f3f8919e458ecfd5660",
+    "outputs/correctness_replication_cycle33_r2/records/topup/21bc7a4a78879cb4f2963e6f.json": "f21722edcde84a06ff4d45f45b0f9461eedf45549fcf3e40a2d8b63fc141a87f",
+    "outputs/correctness_replication_cycle33_r2/records/topup/21d224da6f4b7974851aa9b7.json": "e29d7a12832f0ea1f435fb0817c0efa50e136d929fdcd8444ce89f4aa1044e99",
+    "outputs/correctness_replication_cycle33_r2/records/topup/d0b6a7c641cd055f3d09c691.json": "6592e0a1d19635ce18e194c7378ec80c0e79b09f14e36fdfe1694de07d6994a6",
+    "outputs/correctness_replication_cycle33_r2/records/topup/d64c65a8aeb4c8bf2ab020ed.json": "8d965c95eb37e6340f4ec91f6869f24fafd64bc2d7736139f345b8da4d0dff9b",
+    "outputs/correctness_replication_cycle33_r2/records/primary/92a878e71790c62b22bdfb75.json": "85bc9a7a510fcce3ec752741f51e6106ba8d0d3938a46929b4d8e3271c445afd",
+    "outputs/correctness_replication_cycle33_r2/records/primary/ed40225a92a7b44f20d92e51.json": "9257ee6792e2427dd0025da610a24bd8f509bc96de3bf9f42a29f2bcca41278d",
+    "outputs/correctness_replication_cycle33_r2/records/primary/949ae829ac17365aa7c3e45b.json": "d942d4ab837977bb6c9c353371d263331c1f6b325c298d30534f7cd83cb1fa60",
+    "outputs/correctness_replication_cycle33_r2/records/primary/242a47c31245f19603c412a1.json": "9380faf5e6509965e3174b830ee33786ba854890bf9ee1badd50c9ecfcbc7bee",
+    "outputs/correctness_replication_cycle33_r2/records/primary/6b51493bf8f18ec396fd7a9f.json": "2c3441132ac63d7ef5bf96a01c41a38f648dab67188f9393e049c2d9d66a1c1b",
+    "outputs/correctness_replication_cycle33_r2/records/primary/c428f3efac68f7ed2dcb66e2.json": "ddb8daf8d27de714c552fe49124b22d42018cd7bbcc1ac331b75eff2a24e84b1",
+    "outputs/correctness_replication_cycle33_r2/records/topup/58e363ceb5bfd76c71ea318a.json": "5c6c943b8e7caeb5219565c5a66a06d68e329e7ed918b4fb4ae5c4c8f760f798",
+    "outputs/correctness_replication_cycle33_r2/records/topup/baccf34c48a1f6871f91531f.json": "0ecd67e82a9a137c9a3fdd46ee675a14ebbd7f782d667425e379f03183dea614",
+    "outputs/correctness_replication_cycle33_r2/records/topup/d0497666be4d29aa0aba244a.json": "919902a2b0556427f77a5e131cb3b7519d599ccfcd8e1e82d159ac7bb512f7a9",
+    "outputs/correctness_replication_cycle33_r2/records/topup/ed90135890b8e197e4ccb44e.json": "ebc7ceabc8ee42eed0309ea5ed990035a91568e84baec29207fb638a81b44bd2",
+    "outputs/correctness_replication_cycle33_r2/records/primary/125ec4848c00f83f47b0ae87.json": "b77c48e624383c3407611187a7518e7b2c55e4c23e587455c0e2992aa556be97",
+    "outputs/correctness_replication_cycle33_r2/records/primary/0adbe00114763ce25972033b.json": "fac685095defa82c298d3373d1e37ec1432903127a83210e2524363df1612da0",
+    "outputs/correctness_replication_cycle33_r2/records/primary/28c3d899b8a44d1970fea646.json": "ceec6e5cbca3f3cac2d372113a7ea10bb6499a376f46a6196e52c6c73d42e3f4",
+    "outputs/correctness_replication_cycle33_r2/records/primary/ce2c5090360493e9f53346fa.json": "cfebd27621de13c7b38bfd841deeef59f154549980e869723e8191468b0f9c20",
+    "outputs/correctness_replication_cycle33_r2/records/topup/054c15264787669041c988eb.json": "a3e6921986d15ca5685134b110ac0beb056e0d6f55c66899272dca54fd9efb01",
+    "outputs/correctness_replication_cycle33_r2/records/topup/3b186f053c13a122500f796a.json": "b1ae925d15875dc5f6b2f2dc2e474755655554a409f2cc762df9c9611993a129",
+    "outputs/correctness_replication_cycle33_r2/records/topup/fdc17a46db4ce94ef60a77da.json": "3c06d399be6f715f82f19fe2acc88b7fa45e13f8ed448dc5efd8b4eed80c3ad9",
+    "outputs/correctness_replication_cycle33_r2/records/primary/3171e468aa488f7bd968bfbd.json": "829bbb3f57c0dc0a24d83ab9040efabbe5933760be382ff8250937416ca400e2",
+    "outputs/correctness_replication_cycle33_r2/records/primary/5961f2eb36cb8a1e78f7551b.json": "ec0c0e8a1c3db3bef50b0c3f28178ec3e457dc7b0dc21ae6c173c7884ea64d22",
+    "outputs/correctness_replication_cycle33_r2/records/primary/b3e19c6da7b54ef9831b19d5.json": "78bf13d5b5a217ad931ae575a83093a62eb101d66a84f8e5afd44f7ba0bf4828",
+    "outputs/correctness_replication_cycle33_r2/records/topup/60101e4d009316efda08298c.json": "4ea0aae95923c9690a8b7a35eed0fb515f54857e229ac8e5eb7974c4290162e2",
+    "outputs/correctness_replication_cycle33_r2/records/topup/96f2542b9e194d81d9f4e214.json": "8c2d766b6f8e19b71d44efc851338cd46320c92bca08e290dddd6d94c13145ad",
+    "outputs/correctness_replication_cycle33_r2/records/topup/d8b88a736157ef38e1013b0b.json": "6b2e995f1448e6c5dce680c7e6bd16634675f9f4631ff8ad7516ec82ba434ec8",
+    "outputs/correctness_replication_cycle33_r2/records/topup/d923070aa44c4292c66cd124.json": "f782c1f995835589fa5504f41650569f40b11e67ed81d573cb9b0f13cc38fcc6",
+    "outputs/correctness_replication_cycle33_r2/records/primary/0f3c78ec473c6e6d92cd854c.json": "1b089c545111ae350c027f9582d9a0241d295e32b2a3fcc23c7a9f21f7d9c0db",
+    "outputs/correctness_replication_cycle33_r2/records/primary/5ad23a325b4cbd824d0b6a65.json": "1bbb7ddc573e8e1e20e345e469a4065ac7f5e2f2e99a2e9a4d3127a8226b3ab6",
+    "outputs/correctness_replication_cycle33_r2/records/primary/889978b02bd2ef413406c45a.json": "776c39767f3890e5aa3a04fe2ba606e2cfb6d5903ddea330f5461a6145a84199",
+    "outputs/correctness_replication_cycle33_r2/records/topup/0a000e719262b9e854ff4d3d.json": "1421ac03dd8e35918021efd43f892b56838784d66db4654d71e446c556d2af3a",
+    "outputs/correctness_replication_cycle33_r2/records/topup/a862d39b186fe889cc2d482e.json": "81c9ddc907c37edd6fdd3ba5a70febda23bb03a4bcb3aba346a2eab48a1f8a15",
+    "outputs/correctness_replication_cycle33_r2/records/topup/febed8fce863e23e622fea9e.json": "851a5d56adfd339b1ba7fb37c3e650f70344cd76e2896875122e8782dcea6a09",
+    "outputs/correctness_replication_cycle33_r2/records/primary/91c26c0a7ee13aaba638730a.json": "d01ada245776e9790abe66d95eb5fcd85803eb3af2e1fbbfab0425ec4e4898b1",
+    "outputs/correctness_replication_cycle33_r2/records/primary/9576ddd7f53419d0ebbca0da.json": "6261e1926e465ab3d31a29f13ccc943094c4126c8777fda89633fe215a80d531",
+    "outputs/correctness_replication_cycle33_r2/records/topup/978699a3947fe8b840cb6ba0.json": "8bc739135fc5ae3294f26cf3dec4c4f067e5abf798b311da10369f49f2ee6c8e",
+    "outputs/correctness_replication_cycle33_r2/records/primary/1d658354a8498824e0e605ef.json": "69969eca1f94658cc71b1e15d824003449b9776dfa0cf98f3d168504b1253c06",
+    "outputs/correctness_replication_cycle33_r2/records/primary/d60352340a1847786d705bfb.json": "9cacbe771ff9745294d31a7af837ed70b6fb3ebfefb2dab49f9dd92abc35132e",
+    "outputs/correctness_replication_cycle33_r2/records/primary/fa3587eb062d3da0c78f47a5.json": "2695cee2a6b69575d944ca7c3875878df7e172ec541bd061c0875be66b451148",
+    "outputs/correctness_replication_cycle33_r2/records/topup/1e9afcdcbe55783550c4ca0f.json": "28077540657ab869c6b555b9791370f8d8a891bdb60062fe4343e3e528978cbf",
+    "outputs/correctness_replication_cycle33_r2/records/topup/64907d4efbaac50b786c2889.json": "b9d7778d397320da957c3c9a6811d6b6eab7fbff8a8f9178b8a56882647b61bd",
+    "outputs/correctness_replication_cycle33_r2/records/primary/7807d71c519dc5d75d1aebd2.json": "ef396e83acc9abee0da1d025ca35150053da0987098e0d38234d947aeab0a858",
+    "outputs/correctness_replication_cycle33_r2/records/topup/f44c80d2c6d73b9cded4d9a5.json": "2d0184c36aa244bbb65a1923f429d37fc4ad0687a9957f1eb8436cf73955a61f",
+    "outputs/correctness_replication_cycle33_r2/records/topup/f7e1fe3ba471f978ad1aced9.json": "26b889ffce049222ce64f49e9bcd977d70b121deeafb1474dfd5b4f2f20e7122",
+    "outputs/correctness_replication_cycle33_r2/records/primary/8906990c95d64155058ac9fe.json": "d387be7d8da0b7298bf1771aeda932014799eaf131d54e70e47f3d4bb69aa292",
+    "outputs/correctness_replication_cycle33_r2/records/primary/d2b575b4c5654e6163c0d441.json": "fdedf0b594f7fb202e22ce32832e2ae2c9f1ab9debe1a8fdf3bf494d4e3e6b26",
+    "outputs/correctness_replication_cycle33_r2/records/topup/314896aa2ceff4d554f73940.json": "1f1b9fb829d43a090a70c0b8e15a8bbc137af0b18957e19b9464bcb9fc5267b1",
+    "outputs/correctness_replication_cycle33_r2/records/topup/7f48db72a393dcc080c51e48.json": "9ad671455d0b0cdfe7b8ac33d33d61462233f114b8481430ab870d1b0f8ea0a6",
+    "outputs/correctness_replication_cycle33_r2/records/topup/88c1ddfc27f6f3948c7bf676.json": "5c62ec08653ab37f18eeceac7b7ad36460903139232a4f813a28f8a9f0e62ce3",
+    "outputs/correctness_replication_cycle33_r2/records/topup/b68832de8de846d42faac869.json": "0a8a5e05c1ccb25920649ea78bff3525d7d4a95da5625ac8ea65e2fc678e24d4",
+    "outputs/correctness_replication_cycle33_r2/records/primary/21cf391f441b4aa7a6c2331a.json": "d1790f7139ae760f304e3e59e279d19fb7413695957738fe12cc55132ea13ad4",
+    "outputs/correctness_replication_cycle33_r2/records/primary/46bb079e1ceae8d3b1a33843.json": "afb59b3db92330f203e128101b1e74c077fcd2da2170a8e05cfa60b6f8f0cbe5",
+    "outputs/correctness_replication_cycle33_r2/records/primary/757ca46e6658676e27c22888.json": "f1dead1341e9c7c05f75ac06d87b00e15524ff0b1151c3d77854a825e053f0cf",
+    "outputs/correctness_replication_cycle33_r2/records/primary/db2d791b65130d7cb12943c6.json": "48087ef227412c00f4d818329d64ca5011fbee8302e5605a285144b367535694",
+    "outputs/correctness_replication_cycle33_r2/records/topup/67767a658e626064199ca913.json": "cf10e374e7000e57366eff0faa01dfa30e536c0a4c26cd82a696d1f85d41c0ea",
+    "outputs/correctness_replication_cycle33_r2/records/topup/749bcfbe6d3d8051cb0e6a57.json": "4c9439c8d8d8e60113e0b56f1abbd0987780a5fe51e4cd8c343d2113f6ef0fbf",
+    "outputs/correctness_replication_cycle33_r2/records/topup/829e4cda2dc7024e0d3d46e3.json": "281c6cdc3ccfc6d6ec92d3e8d4005c737fcd15c8538af3ddec4540404e55dce2",
+    "outputs/correctness_replication_cycle33_r2/records/primary/056ca27d845a835e320496dd.json": "e48611fb76bf9686684ed147d1c0a70af131445a5912d490e5720785d84958df",
+    "outputs/correctness_replication_cycle33_r2/records/primary/6b5f6251d04567efb974a71c.json": "b96bdf9d8c62bfb871a09fd98f4ffdebf8b205307ed502a2ef58465c2fc31be2",
+    "outputs/correctness_replication_cycle33_r2/records/topup/1623c33c8aef219843f5e585.json": "1b3240e493d128e6a9a00162471ff2602c8da54ee10a73127acbd33fa254eea2",
+    "outputs/correctness_replication_cycle33_r2/records/primary/26f69c29f9e6a6551d8282e2.json": "4a8e94dc14cbab632c8b51b5c1ce34cdcbbb686372d33a6014ed129f6e9b367b",
+    "outputs/correctness_replication_cycle33_r2/records/primary/3ce0d2b38bfaab08d67347e1.json": "d53da3fc96da7d0dba63dc0f7257b6d40a3cf84aed4606d5227af7349bb46c01",
+    "outputs/correctness_replication_cycle33_r2/records/topup/691bb32b73a9a54fb7648b77.json": "96e3b62188a021227ef8ca3ec8e15f4f27c67b5c60171a738f53648d85c09a6b",
+    "outputs/correctness_replication_cycle33_r2/records/topup/8d29dc181d9740d72cbef1d5.json": "8e9fa257c9948a1187b8529619e18dfcd88297d970fbf7d14bfa10f3329a0c69",
+    "outputs/correctness_replication_cycle33_r2/records/topup/9cfb8128f2676b763eb5d35c.json": "b0266368f7ea317d82285521a87a09dfbcea91a5f0dd086c5cbfc75579f923ee",
+    "outputs/correctness_replication_cycle33_r2/records/primary/7569ea4bee8da8ea4fd39790.json": "5bbf14b9ea84af4493ee6d53ec404b33751533abbd96e6764dce719b7a9983a4",
+    "outputs/correctness_replication_cycle33_r2/records/primary/947b9a510e4e45f1ac50a6bf.json": "b5514a27804ade1d582d2ad84d28fcfed15b711c4b8b10859c618e9b83c7d3b5",
+    "outputs/correctness_replication_cycle33_r2/records/topup/7716e9c1453758f258c6bf55.json": "9608d86e043f63f37af3d2e6eedb14b6e4f9769ccb55cfd05974e625d5809a1d",
+    "outputs/correctness_replication_cycle33_r2/records/primary/2622f6d647bc46a9c3e058a0.json": "d2b04b9ededbe6357f652fdef7a6c1538f494bcec1001071bd504e2c8da5890b",
+    "outputs/correctness_replication_cycle33_r2/records/primary/9754f78d0003afb00d482eb4.json": "55f3ae04523d737c36c9a14a00b00afbe6dbbe57cbf9d17d9291af44e93e2722",
+    "outputs/correctness_replication_cycle33_r2/records/topup/2f08f67fc606635126957184.json": "7dcb4b0e35a7390efaf6dc55eedc9d36f3b92a4cb9436d10c4274f5ed03b9a17",
+    "outputs/correctness_replication_cycle33_r2/records/topup/3752f75a2737671353d4f0a3.json": "eed23490d9c4ab392adc878ec090f44519351b3f80a1883b37a870a59e74ab74",
+    "outputs/correctness_replication_cycle33_r2/records/topup/680f96019a1636ed5e0c28fa.json": "82d66d4a035f7945f638562d522bf1c9ef063a62535c71c4f31a1ecc078c837e",
+    "outputs/correctness_replication_cycle33_r2/records/primary/3e23b9bfccd3e4ab2fc97cf9.json": "7ce530989fb19b627540b6b72c253e2cd41b1d2124fdc1213f4993a1ea109786",
+    "outputs/correctness_replication_cycle33_r2/records/primary/4c144cb151fa6625b7a2adcf.json": "ee0bbf52cf9076c96efd07640a1206f2747ec7091c3bd24e433c8b0dbaee0754",
+    "outputs/correctness_replication_cycle33_r2/records/primary/08a67f0bdec8bca864006f15.json": "64e5a59406062e6380f20a1284166e0a3201bc827fb7013d8aa3e5881d79d3ac",
+    "outputs/correctness_replication_cycle33_r2/records/primary/4108720b5882f6022e9bd276.json": "cbd70aac9add480b6223d815597bd8e09dc051efcfc827d15dcc933d8c32e303",
+    "outputs/correctness_replication_cycle33_r2/records/primary/aabc2aab2d9774dcc2bb59be.json": "e4efa9512be636f9ad31b0d97afcb6221429bf9110c0d79c7f318a532f0f8d81",
+    "outputs/correctness_replication_cycle33_r2/records/topup/7437ee82630caafab0876f59.json": "af882fb26aeb6cef1bcc1c9e256fd01e56a4cf7744b4e7c6c40d883fdd07a9c2",
+    "outputs/correctness_replication_cycle33_r2/records/topup/cdfbcf08fc7109360212def3.json": "07d96cb684bb3791b1f51d02d523e31d0c058ac3d34a15d65432ed278c6639dc",
+    "outputs/correctness_replication_cycle33_r2/records/topup/d75bcedf9b4002837b590646.json": "8625b80bb2c614a9ae7ae987cea11f7dda92a8acee5bc0f36ec55b00c44c8bba",
+    "outputs/correctness_replication_cycle33_r2/records/primary/b267e537d1688827d4e03334.json": "e514e06cfe0bcd410a06bd6f568ad31eaa5766118146415cdfa8e16934220c34",
+    "outputs/correctness_replication_cycle33_r2/records/topup/d2b08b06c638272286da6b22.json": "22afd038d61192c9ae82b18cb8731b0f7e4d8d3302abae538de8e8f8620f991f",
+    "outputs/correctness_replication_cycle33_r2/records/primary/76ac3a75b605c794e8ce9277.json": "46abe11bd8e4dc4a3991ff1aeae734721d42cd4d9b204cc98feda0e9d3c364b6",
+    "outputs/correctness_replication_cycle33_r2/records/primary/974f395978227ac5494aa3c1.json": "bb7a43bdd556fb30298908425f9bc41bdc137e120074706f6d0f18dd1440c76d",
+    "outputs/correctness_replication_cycle33_r2/records/primary/bd8f5776d5ddffbe1ce65442.json": "e59aad0538b18d79ec3f05e4842d570b554962e76ffaa0856c8d148ff51caf2a",
+    "outputs/correctness_replication_cycle33_r2/records/topup/727ac938add124c1bf8d7afe.json": "e26f8eaf7b770cf1eb1fcf54c887404312e2cd06c100a6bbd7fdb2e225c6c2f6",
+    "outputs/correctness_replication_cycle33_r2/records/topup/b775dda4cb8ab017841012b6.json": "bbc9340e20a278303f791483d87a9b0328eda4146416d9355f741a28e52ec84d",
+    "outputs/correctness_replication_cycle33_r2/records/primary/26dace099fa0adaf1144797f.json": "35328b041839e0ff495742366a0dfe78a7a4aba6f1cc1481d0f6f03f6b4dd3b9",
+    "outputs/correctness_replication_cycle33_r2/records/topup/1e270b88cd3dfa43455bff4c.json": "9c13fb66a35b7c183c4b16dd7db2f45607b03763b3ac8fd2293e5a9dc1fe544f",
+    "outputs/correctness_replication_cycle33_r2/records/topup/66578ce715b6533f5328e7bc.json": "3539b13cf67fea6d49d73e5d18ece6e5f9d216736fc337d4751f23e981a6555f"
+  }
+}

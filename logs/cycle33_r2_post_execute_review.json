@@ -1,0 +1,56 @@
+{
+  "time_utc": "2026-10-08T16:00:41.137956+00:00",
+  "review_type": "Same-agent source and executable artifact review; no independent code-review tool available",
+  "frozen_source_config_environment_identity": "passed",
+  "completed_stage_and_review_replication_seals": "passed",
+  "replication_point_estimates_independently_recomputed": "exact_match",
+  "window_audit_counts_token_decode_and_provenance": "passed",
+  "no_candidate_or_causal_calls": true,
+  "completion": {
+    "status": {
+      "joint_passed": false,
+      "state": "REPLICATION_NO_GO",
+      "time": 1791474900.775415,
+      "verified": true
+    },
+    "verification": {
+      "complete_stages": {
+        "primary": 2048,
+        "qualification": 48,
+        "topup": 136
+      },
+      "generated_tokens_in_sealed_stages": 4667032,
+      "verified": true
+    }
+  },
+  "replication": {
+    "anchor_questions": 25,
+    "coordinate_overlap": 1,
+    "fresh_questions": 21,
+    "passed": false,
+    "polarity_bootstrap_failures": 0,
+    "raw_ci95": [
+      -0.4191171795129776,
+      0.4800804316997528
+    ],
+    "raw_cosine": 0.17583699524402618,
+    "resamples": 500,
+    "sparse_ci95": [
+      -0.09435664303600787,
+      0.11990684624761332
+    ],
+    "sparse_cosine": 0.018521713092923164
+  },
+  "prior_tests": "83 passed before inference; frozen source/config hashes still match",
+  "files": {
+    "outputs/correctness_replication_cycle33_r2/reports/replication.json": "8e16402894b39bdbeda6f8ee85a0165cb126ba4a67d7ca6258a978a8c2c14da7",
+    "outputs/correctness_replication_cycle33_r2/runtime/completion.json": "aedc27f971d3a29f32139c57b64236531e6f619938d37d629b3b2102a204d79a",
+    "logs/cycle33_r2_window_audit.json": "e70c60df757fe540a36be8caea50fd491fda636020f3012d0fb2ade6b364cb01"
+  },
+  "limitations": [
+    "Input/reference review is not process gold or independent human review.",
+    "21 fresh versus25 historical roots leave broad geometric uncertainty.",
+    "Post-result lexical divergence and length summaries are descriptive and not error-onset labels.",
+    "No causal intervention or efficiency benefit was evaluated in this completed cycle."
+  ]
+}
