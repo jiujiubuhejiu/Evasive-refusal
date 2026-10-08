@@ -393,3 +393,13 @@ The A95 official repository revision inspected was9ea9afbd2aa02052c7b3ee4995aa5f
 |---|---|---|---|
 | A107 | [Chen et al., Persona Vectors v3](https://arxiv.org/html/2507.21509v3), Sections2.1–2.2,8 and AppendixA/B.2 inspected | Trait descriptions generate contrasting system prompts, elicitation questions and a scoring rubric; filtered target-model responses supply mean activation differences. | Elicitation and valid scoring are prerequisites; the demonstrated traits do not establish correct-and-efficient reasoning or a universal control axis. |
 | A108 | [Panickssery et al., CAA v4](https://arxiv.org/html/2312.06681v4), Sections3–3.2 inspected | Paired behavioral completions, including synthetic hallucination/refusal datasets, supply residual activation contrasts without waiting for spontaneous opposite outcomes. | Choice-token and content cues can explain separation; synthetic contrast quality and natural open-ended causal transfer require evaluation. |
+
+
+## Reference-anchored synthetic process contrasts (2026-10-08)
+
+| ID | Primary source / read scope | Method and relevance | Boundary |
+|---|---|---|---|
+| A109 | [Song et al., PRMBench v1](https://arxiv.org/html/2501.03124v1), Sections3.1–3.3 inspected | Starts with completely correct PRM800K question/answer/step solutions, uses class-specific GPT-4o edits, structural filtering and sampled human checking; separates redundancy, circularity, correctness and missing-premise sensitivity. | A process-evaluator benchmark, not evidence that synthetic negatives yield a natural SER state or a useful steering vector. Reference solutions need not enumerate all valid routes. |
+| A110 | [Xia et al., ReasonEval v1](https://arxiv.org/html/2404.05692v1), abstract and Sections1–2 inspected | Separates validity from redundancy; final-answer accuracy need not reflect intermediate reasoning quality. | Correct but textually redundant reasoning is not automatically causally useless to the generating model; evaluator transfer to SER requires local qualification. |
+
+Reopened A107 Sections2.1–2.2 and A108 Sections3–3.2: generate intended behavioral contrasts, verify actual behavior, and distinguish response/choice-token contrast from an identical pre-branch prompt state. A108's ACL publication is listed under Nina Rimsky et al. at https://aclanthology.org/2024.acl-long.828/; the indexed arXiv revision uses Panickssery. These are bibliographic/source checks, not new subject-model evidence.
