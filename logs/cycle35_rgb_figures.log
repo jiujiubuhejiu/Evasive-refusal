@@ -1,0 +1,19 @@
+{
+  "source_sha256": {
+    "reports/behavior.json": "71565cb8ba7c457451374c33e34d1ba1440860f3f0e7cd13227ba36536bd9c02",
+    "reports/verification.json": "10d6bf73f916399f87a35507e926e02d19cc64b691327e73bc9a26b1c72f6610",
+    "audit/seal.json": "1a2b00f9f3f4140b7c730f3f9ec06cc412da4a5bf5dbbdcf058af4dbdab2b13e",
+    "reports/labels.jsonl": "145c7277a4e1297d973c4f061656c08b6aea4f832c5b2d6aea394e9997d86c52"
+  },
+  "script_sha256": "21c12e4e6defda9b9778602fedc999af15a58f360c676f442b44db118ec6a81a",
+  "n_roots": 64,
+  "scope": "Exposed64-root RGB development screen; supplied-draft primary, not independent confirmation.",
+  "cost_note": "Control tokens are included in generated_tokens, not added twice.",
+  "artifacts": [
+    "accuracy_cost.pdf",
+    "accuracy_cost.png",
+    "complete_cells.csv",
+    "paired_outcomes.pdf",
+    "paired_outcomes.png"
+  ]
+}

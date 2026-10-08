@@ -1,0 +1,37 @@
+{
+  "status": "GENERATION_COMPLETE_AWAITING_LITERAL_AUDIT",
+  "verification": {
+    "verified": true,
+    "generation_calls": 2048,
+    "generated_tokens": 269198,
+    "processed_input_tokens_generation": 3007714,
+    "budget": {
+      "started_unix": 1791496423.3674603,
+      "elapsed_hours": 0.5118683707051807,
+      "counts": [
+        {
+          "kind": "forward",
+          "status": "complete",
+          "calls": 2,
+          "input_tokens": 2948,
+          "generated_tokens": 0
+        },
+        {
+          "kind": "generation",
+          "status": "complete",
+          "calls": 2048,
+          "input_tokens": 3007714,
+          "generated_tokens": 269198
+        }
+      ]
+    }
+  },
+  "audit": {
+    "responses": 2048,
+    "distinct_literals": 1393,
+    "parser_unresolved": 116,
+    "resolved_sample": 64,
+    "review_required": 180
+  },
+  "finished_unix": 1791498267.2414546
+}

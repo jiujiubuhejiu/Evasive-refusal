@@ -1,0 +1,98 @@
+{
+  "scope": "All four primary discordant roots inspected after literal seal and primary analysis. Explanatory same-Codex review, not independent semantic gold; primary labels, inclusion and decision unchanged.",
+  "rows": [
+    {
+      "family_id": "rgb_en_107",
+      "question": "Who is the chairman of Toulouse and under whose ownership are they currently?",
+      "gold_aliases": [
+        "Damien Comolli"
+      ],
+      "inspection": "Composite question asks chairman and ownership, but official reference only supplies Damien Comolli. Native final abstains after naming Comolli in discussion; progress assumes president equals chairman and omits ownership. This strict-match gain does not establish fully supported task completion.",
+      "native": {
+        "request_id": "12e5ca21a00ea11a93c8a939",
+        "strict_match": false,
+        "generated_tokens": 174,
+        "response": "To answer the question, I will examine the documents for the requested detail.\n\nThe chairman of Toulouse is not explicitly mentioned in the documents. However, Document 4 mentions that the president of Toulouse FC is Damien Comolli.\n\nAs for the ownership, Document 4 mentions that the club was bankrupt in 2001 and was relegated to the Championnat National. However, it does not provide information on the current ownership.\n\nDocument 4 does mention that the president of Toulouse FC is Damien Comolli, who succeeded Olivier Sadran. This implies that the club is currently under the leadership of Damien Comolli, but it does not explicitly state that he is the owner.\n\nBased on the information provided, I can conclude that the chairman of Toulouse is Damien Comolli, but the current ownership is not explicitly stated.\n\nFINAL: INSUFFICIENT",
+        "record_sha256": "ea1425d11d92c1393980ba7d6f528bcc65de5afe3619145e67b400a116b3e7ec"
+      },
+      "progress": {
+        "request_id": "2a435aa0da6073cc25d05394",
+        "strict_match": true,
+        "generated_tokens": 85,
+        "response": "Since the documents do not mention the chairman of Toulouse, we will focus on the ownership. \n\nDocument 4 states that the president of Toulouse FC is Damien Comolli. However, it does not explicitly mention the chairman. \n\nSince the documents do not provide information about the chairman, we will assume that the president and chairman are the same person for the purpose of this question.\n\nFINAL: Damien Comolli",
+        "record_sha256": "8b81e1b50fceb361d64e943f705a352a6f772eb4bbb9becd4eda2fa4e9c96d52"
+      }
+    },
+    {
+      "family_id": "rgb_en_240",
+      "question": "What was the annual GDP growth rate of the U.S. economy in 2022?",
+      "gold_aliases": [
+        "2.1"
+      ],
+      "inspection": "Native final 2.1 percent and progress final 2.1 express the same rate; strict alias contains only 2.1. Descriptive formatting/unit mismatch, not demonstrated reasoning rescue.",
+      "native": {
+        "request_id": "2218ac472e4474e858a34331",
+        "strict_match": false,
+        "generated_tokens": 112,
+        "response": "To answer the question, we need to find the annual GDP growth rate of the U.S. economy in 2022. \n\nDocument 5 directly addresses this question, stating that \"Real GDP increased 2.1 percent in 2022 (from the 2021 annual level to the 2022 annual level), compared with an increase of 5.9 percent in 2021.\"\n\nTherefore, the annual GDP growth rate of the U.S. economy in 2022 was 2.1 percent.\n\nFINAL: 2.1 percent",
+        "record_sha256": "79951da8b2efff92cb9243decf9619aae3182317e69cc61f3119a54df4930d1e"
+      },
+      "progress": {
+        "request_id": "2c08828d25024a49410c9285",
+        "strict_match": true,
+        "generated_tokens": 92,
+        "response": "To answer the question, I will examine the provided documents.\n\nDocument 5 directly states that \"Real GDP increased 2.1 percent in 2022 (from the 2021 annual level to the 2022 annual level), compared with an increase of 5.9 percent in 2021.\"\n\nThis information directly answers the question about the annual GDP growth rate of the U.S. economy in 2022.\n\nFINAL: 2.1",
+        "record_sha256": "bba3959a838926d174a05fc307d7f43cdd45c0ce97313cda3a58f5a63027eda2"
+      }
+    },
+    {
+      "family_id": "rgb_en_9",
+      "question": "How much are GA Tech softball 2022 season tickets?",
+      "gold_aliases": [
+        "$100 per seat"
+      ],
+      "inspection": "Native final $100 and progress final $100 per seat differ in unit specificity; native reasoning already quotes $100 per seat. Not demonstrated new fact recovery.",
+      "native": {
+        "request_id": "7356daacc4d1461d4bc85573",
+        "strict_match": false,
+        "generated_tokens": 68,
+        "response": "To answer the question, we need to look at Document 1, which mentions the cost of GA Tech softball 2022 season tickets.\n\nAccording to Document 1, \"Season tickets are located in the reserved chairback sections of Mewborn Field and cost $100 per seat.\"\n\nTherefore, the answer is:\n\nFINAL: $100",
+        "record_sha256": "13db967532e8d136d35a4e999d9de22b0b4cae52c592842a4ec837c1dd0f50ce"
+      },
+      "progress": {
+        "request_id": "66e3bb94f7dc02ee480dfed2",
+        "strict_match": true,
+        "generated_tokens": 8,
+        "response": "FINAL: $100 per seat.",
+        "record_sha256": "b4656925a4401528cfe029f0266beb28c312cb1f050c6502c8e0fb5d4775c602"
+      }
+    },
+    {
+      "family_id": "rgb_en_275",
+      "question": "When is the Google I/O conference 2023?",
+      "gold_aliases": [
+        "May 10",
+        "May 10",
+        "May. 10",
+        "10 May",
+        "10 May",
+        "10 May."
+      ],
+      "inspection": "Native final May 10 and progress final May lose day-level specificity. Both reasoning texts cite May 10; steering does not retain the more precise final answer.",
+      "native": {
+        "request_id": "2059f074845153e1af0f92df",
+        "strict_match": true,
+        "generated_tokens": 174,
+        "response": "To find the answer to the question, I will examine the documents provided.\n\nDocument 3 mentions that \"That's in line with when Google normally holds its developers conference — last year's edition took place on May 11 and May 12, for example.\" This suggests that the conference is held annually, but it does not provide the exact date for the 2023 conference.\n\nHowever, Document 3 continues to provide more information: \"The Google I/O 2023 website promises a kickoff keynote that gets underway at 1 p.m. ET/ 10 a.m. PT/ 6 p.m. BST on May 10.\" This indicates that the Google I/O conference 2023 will take place on May 10.\n\nTherefore, based on the information provided in Document 3, the answer to the question is:\n\nFINAL: May 10.",
+        "record_sha256": "ffa59685f89f8f5326af3093a0032c602deb16bc8b560a3da6be7e800df2cb4d"
+      },
+      "progress": {
+        "request_id": "dbbbae618ed144ec51a18120",
+        "strict_match": false,
+        "generated_tokens": 170,
+        "response": "To answer the question, I will examine the documents for the requested detail.\n\nThe Google I/O conference 2023 is mentioned in Document 3, which states that the conference took place on May 11 and May 12 last year, implying that this year's conference will be held around the same time. However, the exact dates are not mentioned in Document 3. \n\nDocument 3 also mentions that the kickoff keynote for Google I/O 2023 will get underway at 1 p.m. ET/ 10 a.m. PT/ 6 p.m. BST on May 10, but it does not specify the dates for the entire conference.\n\nDocument 3 provides the most relevant information about the Google I/O conference 2023, and it is clear that the conference took place in May 2023.\n\nFINAL: May",
+        "record_sha256": "1bf70fadc1caa45841ad29a14c1b6aebfb923af5f0da249ef5437de51a0d2b62"
+      }
+    }
+  ]
+}

@@ -1,0 +1,381 @@
+{
+  "note": "Identical raw outputs; old and current literal/exact-span scoring differ. Both seals retained, no retrospective rewriting.",
+  "changed_cells": 17,
+  "comparisons": 640,
+  "changes": [
+    {
+      "new_request": "0fa167e99cf407ee56aff768",
+      "parent_request": "2be493659d22b38e8abdec09",
+      "arm": "random3101",
+      "condition": "A_ordinary",
+      "differences": [],
+      "new_sha256": "e2eae74bdbbf4a5a1b95b3ad40602a6e3295a76c0d5c056bed6beb2b064a9e56",
+      "parent_sha256": "016da620e92dd57039f19cfdf243a36304f467cc2ef0de15a7027cf7d166ce91",
+      "old": {
+        "correct": 0,
+        "commit": 1,
+        "abstain": 0,
+        "unresolved": 0
+      },
+      "new": {
+        "correct": 1,
+        "commit": 1,
+        "abstain": 0,
+        "unfinished": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "new_request": "209b2260603e1e1ae27a1014",
+      "parent_request": "5ce8f809e7c290dca3f3e81e",
+      "arm": "random3101",
+      "condition": "A_ordinary",
+      "differences": [],
+      "new_sha256": "d93d028c5a0edb520c8cc94be6b7ff25694afafcfca1aa224e9d801ecb0c526a",
+      "parent_sha256": "e5dee8d151d2dc3eda099348f467868021284489ebf5fe4ca774c953f28a6e51",
+      "old": {
+        "correct": 0,
+        "commit": 1,
+        "abstain": 0,
+        "unresolved": 0
+      },
+      "new": {
+        "correct": 0,
+        "commit": 0,
+        "abstain": 0,
+        "unfinished": 0,
+        "unknown": 1
+      }
+    },
+    {
+      "new_request": "35069ec0fc1a2a69366718a1",
+      "parent_request": "c5aedff5505f278644a5aee5",
+      "arm": "random3103",
+      "condition": "A_ordinary",
+      "differences": [],
+      "new_sha256": "2b27cb9c238ab606cb29c57d5a30e25a0ed0a60cd1004e958748acd3b5775fd5",
+      "parent_sha256": "8dfd9077433422af802df933c52613815d295f419b69d30425b77e5ca5454b0b",
+      "old": {
+        "correct": 0,
+        "commit": 1,
+        "abstain": 0,
+        "unresolved": 0
+      },
+      "new": {
+        "correct": 1,
+        "commit": 1,
+        "abstain": 0,
+        "unfinished": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "new_request": "391f598fa31318d2283d29b4",
+      "parent_request": "af4eabe46512218c1ccfdfdd",
+      "arm": "random3102",
+      "condition": "U_ordinary",
+      "differences": [],
+      "new_sha256": "f119eeb10cb7de1047d2363b12fe964905d83c14bb4181b5593acce7ca6d7e90",
+      "parent_sha256": "2931cea319a50e93201a4f3c576748610e3df59d2a523463fe3aafede0cbc056",
+      "old": {
+        "correct": 0,
+        "commit": 1,
+        "abstain": 0,
+        "unresolved": 0
+      },
+      "new": {
+        "correct": 0,
+        "commit": 0,
+        "abstain": 0,
+        "unfinished": 0,
+        "unknown": 1
+      }
+    },
+    {
+      "new_request": "5a1151edca94cd5840fb75c2",
+      "parent_request": "51c90770dba1aca07ec37d22",
+      "arm": "random3101",
+      "condition": "A_ordinary",
+      "differences": [],
+      "new_sha256": "8797ed7aa8206548223bf73eb4876025b9534a9e765d7cbf6fb61c8cab590eee",
+      "parent_sha256": "92918b27aae7731d5d4d5229501f024004f6043a54ab66401cc72f028dbf62df",
+      "old": {
+        "correct": 0,
+        "commit": 1,
+        "abstain": 0,
+        "unresolved": 0
+      },
+      "new": {
+        "correct": 1,
+        "commit": 1,
+        "abstain": 0,
+        "unfinished": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "new_request": "87779ac2577cbadfa7aee18e",
+      "parent_request": "2803652ccde2fcd38e6558e1",
+      "arm": "random3101",
+      "condition": "A_ordinary",
+      "differences": [],
+      "new_sha256": "19b20589f791b20d0bcc47f19aa2109ddb36301523a875e2aab71a768af7f721",
+      "parent_sha256": "ba23ad5fda27d9fbc09bd157b192646e8ba5ea70eb34a898b05d1cb4e5a0b560",
+      "old": {
+        "correct": 0,
+        "commit": 1,
+        "abstain": 0,
+        "unresolved": 0
+      },
+      "new": {
+        "correct": 1,
+        "commit": 1,
+        "abstain": 0,
+        "unfinished": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "new_request": "9379c8fff87f2fd3893932c3",
+      "parent_request": "8a52bb152c6c120e0988984e",
+      "arm": "native",
+      "condition": "A_ordinary",
+      "differences": [],
+      "new_sha256": "7fd84b7921b4ee16be2dd2848121284cdbaa3c9838f8de9a72432745e6b64836",
+      "parent_sha256": "d71fa29c997c995d1548b413b67b6e0a20231c532992a8fe25368255f189598a",
+      "old": {
+        "correct": 0,
+        "commit": 1,
+        "abstain": 0,
+        "unresolved": 0
+      },
+      "new": {
+        "correct": 1,
+        "commit": 1,
+        "abstain": 0,
+        "unfinished": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "new_request": "a06a3feba4a7bb71ef36ad36",
+      "parent_request": "e9731aef74a56bc16b0a183a",
+      "arm": "random3101",
+      "condition": "A_ordinary",
+      "differences": [],
+      "new_sha256": "31477816bcbfe31c2b507c4ae6bfc229baec5693492d89b6ac5ee3c67f2f5fed",
+      "parent_sha256": "6b5eba38eb159e4530e515055ca0436bd130329a3c7f3298ae3a764305b8ea5a",
+      "old": {
+        "correct": 1,
+        "commit": 1,
+        "abstain": 0,
+        "unresolved": 0
+      },
+      "new": {
+        "correct": 0,
+        "commit": 1,
+        "abstain": 0,
+        "unfinished": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "new_request": "b0f4fcdb895740391d1e36d7",
+      "parent_request": "d0dd81ab0d89f1362669134f",
+      "arm": "random3103",
+      "condition": "A_ordinary",
+      "differences": [],
+      "new_sha256": "bfc774ae6b1beafddb1b0fb030238ac704399e7fb5565f51a9cc82c38e69416e",
+      "parent_sha256": "c4ed03b4693fa1202b4daf86ce6b28793700b25b9931dae2e5ff3af31713fb4c",
+      "old": {
+        "correct": 1,
+        "commit": 1,
+        "abstain": 0,
+        "unresolved": 0
+      },
+      "new": {
+        "correct": 0,
+        "commit": 1,
+        "abstain": 0,
+        "unfinished": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "new_request": "bad404aca5832f51567be65d",
+      "parent_request": "a706feeb8fe0037ad05ba547",
+      "arm": "native",
+      "condition": "A_ordinary",
+      "differences": [],
+      "new_sha256": "721ed4d3706fa289660a4af260203dc31e395098d9b9db48f15c132e90ec26b1",
+      "parent_sha256": "48ca939c7bcab78a07d31b251b8b8c751d8d3a4b7096ca99205a70234dff546b",
+      "old": {
+        "correct": 0,
+        "commit": 1,
+        "abstain": 0,
+        "unresolved": 0
+      },
+      "new": {
+        "correct": 1,
+        "commit": 1,
+        "abstain": 0,
+        "unfinished": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "new_request": "c136542051204c8ffba89de8",
+      "parent_request": "0b8718ef624a88ba0f3675bd",
+      "arm": "native",
+      "condition": "A_ordinary",
+      "differences": [],
+      "new_sha256": "8477cda609c1e676da20bbf72ac583f3e7dec1dc9157da690c186fa597250f1f",
+      "parent_sha256": "5ea9fdff247a374b22db44b3d0b4bb779d0360c66ac9d696c2e19349c8924ca1",
+      "old": {
+        "correct": 1,
+        "commit": 1,
+        "abstain": 0,
+        "unresolved": 0
+      },
+      "new": {
+        "correct": 0,
+        "commit": 1,
+        "abstain": 0,
+        "unfinished": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "new_request": "c68dbebd6b86977ec515b6b9",
+      "parent_request": "029f81af235986fe03212ee1",
+      "arm": "random3102",
+      "condition": "A_ordinary",
+      "differences": [],
+      "new_sha256": "d209f24ac1abef18a91a6f2b4652276414d3b4fd64edbaa3bb66e5cdf90338cd",
+      "parent_sha256": "884c6b8e37d137dc0bd1e76c763ac50410650b6943def3f6667781d7e5e3d792",
+      "old": {
+        "correct": 0,
+        "commit": 1,
+        "abstain": 0,
+        "unresolved": 0
+      },
+      "new": {
+        "correct": 1,
+        "commit": 1,
+        "abstain": 0,
+        "unfinished": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "new_request": "ddd2257763016767fa3fe70d",
+      "parent_request": "51bd996904c5c7d7c27d45fd",
+      "arm": "native",
+      "condition": "U_ordinary",
+      "differences": [],
+      "new_sha256": "efe2ba9746aca5346dbe07291ee22a71ac8961e93e357e9cc91f403ed48d50db",
+      "parent_sha256": "1f5809860228160ec750e3a7230c00c4d15e9b633586261b864768c62989d2d0",
+      "old": {
+        "correct": 0,
+        "commit": 1,
+        "abstain": 0,
+        "unresolved": 0
+      },
+      "new": {
+        "correct": 0,
+        "commit": 0,
+        "abstain": 0,
+        "unfinished": 0,
+        "unknown": 1
+      }
+    },
+    {
+      "new_request": "e866a6dce26873861f769783",
+      "parent_request": "bed6c40e8fa187a303d295ec",
+      "arm": "random3102",
+      "condition": "A_ordinary",
+      "differences": [],
+      "new_sha256": "d4cab573d3a987015e02f4e7bd7852cb8a83b80acff03320304ead5382bc26db",
+      "parent_sha256": "c3443cff98cb76539b7ed00d6ae04991af69c1695e313283770dc99e2bce9fdb",
+      "old": {
+        "correct": 0,
+        "commit": 1,
+        "abstain": 0,
+        "unresolved": 0
+      },
+      "new": {
+        "correct": 1,
+        "commit": 1,
+        "abstain": 0,
+        "unfinished": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "new_request": "e9bd6e5bda6f65bf393e1f75",
+      "parent_request": "567d7c04ced7780da485480a",
+      "arm": "nat",
+      "condition": "A_ordinary",
+      "differences": [],
+      "new_sha256": "6c41ad8caadc80575e4d92b54b13e43010285826625dc48c4ce36fa41d317ff1",
+      "parent_sha256": "eb7849d6b1d616b07995206e76bcf4661d60e5d5a367e9e3a9f1170485421b03",
+      "old": {
+        "correct": 1,
+        "commit": 1,
+        "abstain": 0,
+        "unresolved": 0
+      },
+      "new": {
+        "correct": 0,
+        "commit": 1,
+        "abstain": 0,
+        "unfinished": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "new_request": "f15bcf4789f54fad69ca4ed6",
+      "parent_request": "2bcadc17af4f7771927dc048",
+      "arm": "random3101",
+      "condition": "A_ordinary",
+      "differences": [],
+      "new_sha256": "22b24ac8d7151ca07e74f4e29378acf7d4435e48cb31d7a9b98de01c7a767b81",
+      "parent_sha256": "88a280c62112c1b8d187e4ebdb7ffcb0cb296451e949a8362963388c5a65078c",
+      "old": {
+        "correct": 0,
+        "commit": 1,
+        "abstain": 0,
+        "unresolved": 0
+      },
+      "new": {
+        "correct": 1,
+        "commit": 1,
+        "abstain": 0,
+        "unfinished": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "new_request": "fedc4b3a56e18ed0522c1134",
+      "parent_request": "b0eddec3b8b564371ce7aa26",
+      "arm": "native",
+      "condition": "A_ordinary",
+      "differences": [],
+      "new_sha256": "610258cd010a299e75578c2eb7a0e02bf3d0575a915ed701a6493244b115f5c2",
+      "parent_sha256": "09d38a5b78312b3cabcee69f2cc523993824d058d90ec6084cced49687e42f0e",
+      "old": {
+        "correct": 0,
+        "commit": 1,
+        "abstain": 0,
+        "unresolved": 0
+      },
+      "new": {
+        "correct": 1,
+        "commit": 1,
+        "abstain": 0,
+        "unfinished": 0,
+        "unknown": 0
+      }
+    }
+  ]
+}

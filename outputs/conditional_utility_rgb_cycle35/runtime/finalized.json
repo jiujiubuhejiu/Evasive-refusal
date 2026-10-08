@@ -1,0 +1,26 @@
+{
+  "status": "COMPLETE_ANALYZED",
+  "completed_utc": "2026-10-08T22:35:07.022638+00:00",
+  "generation_calls": 2048,
+  "non_generation_forwards": 2,
+  "technical_integrity": "PASS",
+  "primary_decision": "INCONCLUSIVE_STOP_AT_FIXED_BUDGET",
+  "preservation_all_pass": false,
+  "outstanding_requests": 0,
+  "review_required": 180,
+  "review_completed": 180,
+  "new_model_calls_after_generation": 0,
+  "artifacts_sha256": {
+    "reports/behavior.json": "71565cb8ba7c457451374c33e34d1ba1440860f3f0e7cd13227ba36536bd9c02",
+    "reports/verification.json": "10d6bf73f916399f87a35507e926e02d19cc64b691327e73bc9a26b1c72f6610",
+    "reports/labels.jsonl": "145c7277a4e1297d973c4f061656c08b6aea4f832c5b2d6aea394e9997d86c52",
+    "reports/paired_mixture_supplement.json": "83279bda5aaa11e380e1dc1162f6a8040ceb2250d4036725bee0d073df19a267",
+    "reports/primary_discordance_inspection.json": "64f1d7d0186ea1bc7d29f09632d7d761c24447f0fc650761a17840e27446e2a6",
+    "reports/literal_audit_summary.json": "3aa2c66c6779add28c1a6d4a203badbf9f0b9a37466166ab955564346870d297",
+    "reports/replay_label_differences.json": "4601e8117a3d130ac8eadd4a29c9a4a63a468ed503ebb91c8baaccc90f126a63",
+    "audit/seal.json": "1a2b00f9f3f4140b7c730f3f9ec06cc412da4a5bf5dbbdcf058af4dbdab2b13e",
+    "runtime/completion.json": "8d425407b1de91f1dc1f78042ef3738fe2fd33f5f04c619103894132e9ab7675",
+    "figures/manifest.json": "45f9db2fb686b341ed2bdfbfb9762eb16056f01630f55d5af2d1b38b3d0ecb7d"
+  },
+  "note": "Generation completion marker intentionally retained as a historical stage snapshot. This file records completed audit and analysis; it does not authorize another campaign."
+}

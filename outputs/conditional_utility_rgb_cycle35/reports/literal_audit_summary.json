@@ -1,0 +1,33 @@
+{
+  "reviewed_distinct_literals": 180,
+  "total_distinct_literals": 1393,
+  "required_resolved_sample": 64,
+  "resolved_sample_state_overturns": 0,
+  "parser_unresolved_review_outcomes": {
+    "abstain": 27,
+    "commit": 23,
+    "unknown": 12,
+    "unfinished": 54
+  },
+  "reviewer": "same_Codex_literal_only_arm_reference_hidden_not_independent_human_gold",
+  "total_generation_outcomes": {
+    "commit": 1118,
+    "abstain": 864,
+    "unfinished": 54,
+    "unknown": 12
+  },
+  "length_stop_outcomes": {
+    "commit": 3,
+    "abstain": 0,
+    "unfinished": 53,
+    "unknown": 7
+  },
+  "generation_costs": {
+    "generated_tokens": 269198,
+    "control_tokens": 1985,
+    "prompt_tokens": 2740564,
+    "processed_tokens": 3007714,
+    "cap_contact": 63,
+    "length_stop": 63
+  }
+}

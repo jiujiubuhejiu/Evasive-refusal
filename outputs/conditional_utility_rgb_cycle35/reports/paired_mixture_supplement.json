@@ -1,0 +1,55 @@
+{
+  "scope": "Descriptive supplementary root-block bootstrap for predeclared complete-mixture endpoints; not a replacement primary or new acceptance criterion. Shared roots retain all four conditions in every resample.",
+  "seed": 20261010,
+  "resamples": 5000,
+  "source_sha256": "145c7277a4e1297d973c4f061656c08b6aea4f832c5b2d6aea394e9997d86c52",
+  "progress": {
+    "decision_correct": {
+      "native_mean": 0.77734375,
+      "treatment_mean": 0.67578125,
+      "delta": -0.1015625,
+      "root_paired_bootstrap95": [
+        -0.16015625,
+        -0.046875
+      ],
+      "unknown_point_range": [
+        -0.109375,
+        -0.09375
+      ]
+    },
+    "generated_tokens": {
+      "native_mean": 117.01171875,
+      "treatment_mean": 122.98828125,
+      "delta": 5.9765625,
+      "root_paired_bootstrap95": [
+        -21.65927734375,
+        36.1251953125
+      ]
+    }
+  },
+  "ideal_input_label_routing": {
+    "decision_correct": {
+      "native_mean": 0.77734375,
+      "treatment_mean": 0.79296875,
+      "delta": 0.015625,
+      "root_paired_bootstrap95": [
+        -0.00390625,
+        0.0390625
+      ],
+      "unknown_point_range": [
+        0.015625,
+        0.015625
+      ],
+      "unknown_note": "All ambiguity is in U, where routing and baseline use the identical output and its label must agree; it cancels from this difference. No A outcome is UNKNOWN for progress/native."
+    },
+    "generated_tokens": {
+      "native_mean": 117.01171875,
+      "treatment_mean": 97.38671875,
+      "delta": -19.625,
+      "root_paired_bootstrap95": [
+        -32.21513671875,
+        -9.886621093750001
+      ]
+    }
+  }
+}
