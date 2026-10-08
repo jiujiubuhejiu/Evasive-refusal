@@ -17,7 +17,7 @@ def readout(config_path):
         h=v['states'].astype(np.float64)
         scores[r['item_id']]={'nat':float(h[13,-1]@directions['nat']),
           'unans12':float(h[13,-1]@directions['unans12']),
-          'unans_selected_raw':float(h[int(directions['selected_layer']),-1]@directions['unans_selected_raw'])}
+          'unans_selected_raw':float(h[int(directions['selected_layer']),int(directions['selected_position'])]@directions['unans_selected_raw'])}
     report={};xs={}
     for name in ['nat','unans12','unans_selected_raw']:
         data={}
