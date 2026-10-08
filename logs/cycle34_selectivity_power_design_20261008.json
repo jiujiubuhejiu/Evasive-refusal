@@ -1,0 +1,90 @@
+{
+  "type": "prospective deterministic design calculation, not subject-model experiment",
+  "assumptions": "Independent root pairs; gain probability=(q+delta)/2, loss probability=(q-delta)/2; fixed candidate; exact one-sided conditional McNemar at alpha .05. q and delta are hypothetical planning values, not fitted efficacy forecasts. No multiple-comparison or preservation guarantee.",
+  "results": [
+    {
+      "independent_roots": 128,
+      "paired_discordance_probability": 0.1,
+      "true_accuracy_gain": 0.05,
+      "one_sided_alpha": 0.05,
+      "exact_McNemar_power": 0.46004987525145713
+    },
+    {
+      "independent_roots": 256,
+      "paired_discordance_probability": 0.1,
+      "true_accuracy_gain": 0.05,
+      "one_sided_alpha": 0.05,
+      "exact_McNemar_power": 0.7822217746713266
+    },
+    {
+      "independent_roots": 512,
+      "paired_discordance_probability": 0.1,
+      "true_accuracy_gain": 0.05,
+      "one_sided_alpha": 0.05,
+      "exact_McNemar_power": 0.9730705003818063
+    },
+    {
+      "independent_roots": 768,
+      "paired_discordance_probability": 0.1,
+      "true_accuracy_gain": 0.05,
+      "one_sided_alpha": 0.05,
+      "exact_McNemar_power": 0.997314420161656
+    },
+    {
+      "independent_roots": 128,
+      "paired_discordance_probability": 0.2,
+      "true_accuracy_gain": 0.05,
+      "one_sided_alpha": 0.05,
+      "exact_McNemar_power": 0.2875087466050145
+    },
+    {
+      "independent_roots": 256,
+      "paired_discordance_probability": 0.2,
+      "true_accuracy_gain": 0.05,
+      "one_sided_alpha": 0.05,
+      "exact_McNemar_power": 0.5085745547974304
+    },
+    {
+      "independent_roots": 512,
+      "paired_discordance_probability": 0.2,
+      "true_accuracy_gain": 0.05,
+      "one_sided_alpha": 0.05,
+      "exact_McNemar_power": 0.7891137643630461
+    },
+    {
+      "independent_roots": 768,
+      "paired_discordance_probability": 0.2,
+      "true_accuracy_gain": 0.05,
+      "one_sided_alpha": 0.05,
+      "exact_McNemar_power": 0.9190587740768841
+    },
+    {
+      "independent_roots": 128,
+      "paired_discordance_probability": 0.3,
+      "true_accuracy_gain": 0.05,
+      "one_sided_alpha": 0.05,
+      "exact_McNemar_power": 0.22407315402266048
+    },
+    {
+      "independent_roots": 256,
+      "paired_discordance_probability": 0.3,
+      "true_accuracy_gain": 0.05,
+      "one_sided_alpha": 0.05,
+      "exact_McNemar_power": 0.38219106588594814
+    },
+    {
+      "independent_roots": 512,
+      "paired_discordance_probability": 0.3,
+      "true_accuracy_gain": 0.05,
+      "one_sided_alpha": 0.05,
+      "exact_McNemar_power": 0.6354930714586681
+    },
+    {
+      "independent_roots": 768,
+      "paired_discordance_probability": 0.3,
+      "true_accuracy_gain": 0.05,
+      "one_sided_alpha": 0.05,
+      "exact_McNemar_power": 0.7964638208081956
+    }
+  ]
+}
