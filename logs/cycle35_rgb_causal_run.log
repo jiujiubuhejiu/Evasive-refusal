@@ -1,0 +1,35 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 397, in from_name
+    return next(cls.discover(name=name))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/common/users/wx139/code/LazyMode/lazymode/conditional_utility/cli.py", line 27, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/common/users/wx139/code/LazyMode/lazymode/conditional_utility/cli.py", line 17, in main
+    result = inference.worker(a.config, a.shard, a.shards) if a.command == 'worker' else getattr(inference, a.command)(a.config)
+                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/lazymode/conditional_utility/inference.py", line 81, in run
+    c, root, _ = frozen(config_path)
+                 ^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/lazymode/conditional_utility/common.py", line 41, in frozen
+    require(m['environment'] == environment(), 'Runtime environment changed')
+                                ^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/lazymode/answerability_sdt_rgb/guard.py", line 10, in environment
+    return {'python':sys.version,'packages':{p:importlib.metadata.version(p) for p in ['torch','transformers','transformer-lens','numpy','scipy']}}
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 889, in version
+    return distribution(distribution_name).version
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 862, in distribution
+    return Distribution.from_name(distribution_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 399, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: No package metadata was found for torch
