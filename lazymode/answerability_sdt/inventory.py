@@ -8,6 +8,8 @@ import csv
 import json
 from pathlib import Path
 import re
+import zipfile
+import xml.etree.ElementTree as ET
 from .contracts import *
 from lazymode.evidence_steering.data import historical_inventory, QID
 
@@ -18,6 +20,23 @@ CONSUMPTION_KEYS = {'model_output', 'response', 'output', 'generated_text', 'out
 RESERVED_ROLES = {'test', 'validation', 'val', 'holdout', 'heldout', 'sealed', 'development',
                   'dev', 'pilot', 'construct', 'construction', 'gate_fit', 'gate_dev',
                   'behavior_dev', 'representation', 'calibration', 'qualification', 'comparison'}
+
+
+def spreadsheet_mentions(path):
+    """Recover identities from an XLSX file even when named .csv.
+
+    A cell mention alone is not interpreted as a consumed model result.
+    """
+    values = []
+    with zipfile.ZipFile(path) as archive:
+        require('[Content_Types].xml' in archive.namelist(), 'Non-spreadsheet ZIP under CSV suffix')
+        for name in archive.namelist():
+            if name == 'xl/sharedStrings.xml' or (name.startswith('xl/worksheets/') and name.endswith('.xml')):
+                tree = ET.fromstring(archive.read(name))
+                for element in tree.iter():
+                    if element.tag.rsplit('}', 1)[-1] in {'si', 'is'}:
+                        values.append(''.join(x.text or '' for x in element.iter() if x.tag.rsplit('}',1)[-1]=='t'))
+    return {'worksheet_cells': [{'id': text, 'question': text} for text in values]}
 
 
 def load_native(c):
@@ -40,7 +59,9 @@ def object_hits(obj, qmap, known, path='$', inherited=None):
         reason = inherited
         if CONSUMPTION_KEYS & set(obj):
             reason = 'consumed_record'
-        if str(obj.get('role', obj.get('split', ''))).lower() in RESERVED_ROLES:
+        # A dataset's native split='dev' does not reserve it for this project.
+        # Only an explicit project role is sufficient without source review.
+        if str(obj.get('role', '')).lower() in RESERVED_ROLES:
             reason = reason or 'reserved_role'
         for key, value in obj.items():
             location = path + '.' + key
@@ -99,7 +120,7 @@ def census(config_path):
     write(root / 'data/nominal_fresh.json', {'native_sha256': native_hashes,
           'qids': sorted(nominal), 'historical_files': history, 'reserved': reserved_receipts})
     print(f'[census] nominal_fresh={len(nominal)}; expanding historical formats', flush=True)
-    hits, scanned, failures = [], Counter(), []
+    hits, scanned, failures, format_adaptations = [], Counter(), [], []
     for p in sorted(Path('outputs').rglob('*')):
         if not p.is_file() or root.resolve() in p.resolve().parents:
             continue
@@ -112,8 +133,12 @@ def census(config_path):
                 # Stream large files; previous partial writes are reported, not hidden.
                 objects = enumerate(rows(p), 1)
             elif p.suffix in {'.csv', '.tsv'}:
-                with p.open() as f:
-                    objects = list(enumerate(csv.DictReader(f, delimiter='\t' if p.suffix == '.tsv' else ','), 1))
+                if zipfile.is_zipfile(p):
+                    objects = [(None, spreadsheet_mentions(p))]
+                    format_adaptations.append({'path': str(p), 'sha256': sha(p), 'actual_format': 'XLSX', 'identity_read': 'shared and inline cell strings'})
+                else:
+                    with p.open() as f:
+                        objects = list(enumerate(csv.DictReader(f, delimiter='\t' if p.suffix == '.tsv' else ','), 1))
             else:
                 import yaml
                 with p.open() as f:
@@ -137,6 +162,7 @@ def census(config_path):
               'nominal_qids': sorted(nominal), 'expanded_scan_files': dict(scanned),
               'definite_new_exclusions': sorted(definite), 'unclassified_mentions': sorted(mentions),
               'remaining_after_definite': sorted(nominal-definite), 'hits': hits, 'read_failures': failures,
+              'format_adaptations': format_adaptations,
               'scope': 'JSON/JSONL/CSV/TSV/YAML structured historical records; binary tensors require their identity sidecars, not unsafe pickle inspection'}
     write(root / 'data/identity_census.json', report)
     return {k:v for k,v in report.items() if k not in {'hits', 'nominal_qids', 'remaining_after_definite', 'native_sha256', 'code_sha256'}}

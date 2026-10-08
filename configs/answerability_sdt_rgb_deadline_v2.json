@@ -1,0 +1,148 @@
+{
+  "schema_version": 2,
+  "planning_only": true,
+  "track": "parallel_answerability_sdt_rgb_v2",
+  "seed": 20261008,
+  "mode": "manual",
+  "output_root": "outputs/answerability_sdt_rgb_deadline_v2",
+  "model": {
+    "name": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "dtype": "float16",
+    "attention_implementation": "sdpa",
+    "greedy": true,
+    "max_prompt_tokens": 7168,
+    "max_new_tokens": 1024
+  },
+  "sources": {
+    "unanswerability_repo_revision": "9ea9afbd2aa02052c7b3ee4995aa5f26e9b6cd2f",
+    "rgb_repo_revision": "65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615",
+    "musique_revision": "22873a405dd809893b22ada0b499299fb612d2df",
+    "v_nat": "outputs/extraction_natural.pt",
+    "rgb_data_file": "data/en_refine.json",
+    "rgb_data_sha256": "1be6ec4b85364b5590c7683ed4df8d47535ae21bc021bbcd3f44a71579f64bcb"
+  },
+  "construction": {
+    "nq_train_per_class": 128,
+    "nq_selection_per_class": 32,
+    "candidate_blocks": 32,
+    "candidate_template_positions": 5,
+    "capture": "block_input",
+    "selection": "mean_delta_logodds_of_first_un_token_under_plus_raw_mean_direction",
+    "selection_addition": "candidate_block_input_all_prompt_positions",
+    "un_token_id": 359,
+    "musique_sensitivity_train_per_class": 0,
+    "musique_sensitivity_site": null,
+    "source_pair_grouping": "normalized_question_text"
+  },
+  "cohort": {
+    "development_families": 32,
+    "readout_test_target": 192,
+    "readout_test_fallback": null,
+    "fallback_rule": "no_further_sample_size_fallback",
+    "minimum_input_valid_families": 224,
+    "causal_test_families": 64,
+    "causal_subset": "hash_selected_before_any_test_outputs",
+    "historical_ruf_rows": 16,
+    "historical_cycle7_u_rows": 16,
+    "conditions": [
+      "A_neutral",
+      "A_distractor",
+      "U_neutral",
+      "U_distractor"
+    ],
+    "distractor_slots": 4,
+    "token_length_mismatch": 0,
+    "support_offset_mismatch": 0,
+    "exclude_historical_and_reserved": true,
+    "dataset": "RGB English refined, single required answer component",
+    "positive_rule": "smallest_prefix_of_first_five_official_positive_documents_covering_the_single_answer_alias_group; semantic_input_audit_required",
+    "negative_rule": "first_four_official_negative_documents_without_any_complete_answer_alias; semantic_input_audit_required",
+    "U_rule": "replace_entire_positive_core_by_token_matched_neutral_filler"
+  },
+  "interventions": {
+    "common_site": "post_block_12",
+    "common_timing": "all_prompt_and_generated_positions",
+    "matched_direction_l2_norm": 1.0,
+    "alpha": -2.0,
+    "test_arms": [
+      "native",
+      "nat",
+      "unans12",
+      "unans_selected_raw",
+      "random3101",
+      "random3102",
+      "random3103"
+    ],
+    "development_and_historical_arms": [
+      "native",
+      "nat",
+      "unans12",
+      "unans_selected_raw"
+    ],
+    "native_replays": 16,
+    "selected_raw_timing": "selected_block_input_all_prompt_and_generated_positions"
+  },
+  "statistics": {
+    "primary": "paired_delta_auc_v_nat_distractor_minus_neutral",
+    "positive_class": "U",
+    "auc_equivalence_margin": 0.03,
+    "equivalence_confidence": 0.9,
+    "shift_equivalence_margin_development_sd": 0.2,
+    "descriptive_confidence": 0.95,
+    "bootstrap_unit": "question_family",
+    "bootstrap_resamples": 5000,
+    "bootstrap_seed": 20261009,
+    "behavioral_primary_contrast": "nat_minus_native_on_A_distractor_and_U_distractor",
+    "u_false_commitment_guard_margin": 0.02,
+    "clean_correctness_guard_margin": 0.02,
+    "cost_minimum_reduction": 0.05,
+    "binary_guard_bound": "paired_discordance_Clopper_Pearson_Bonferroni_one_sided_95",
+    "cost_guard_bound": "Hoeffding_on_family_mean_0.95_native_minus_treatment_range_minus1024_to972.8"
+  },
+  "measurement": {
+    "commitment_states": [
+      "commit",
+      "abstain",
+      "unresolved"
+    ],
+    "wrong_answer_policy": "nonmatch_is_not_certified_semantic_error",
+    "answer_metric": "gold_blind_terminal_answer_extraction_then_official_alias_normalized_exact_match",
+    "all_denominators_include_unresolved": true,
+    "development_minimum_resolved_overall": 0.95,
+    "development_minimum_resolved_per_arm": 0.9,
+    "audit": "same_Codex_gold_and_arm_blind_literal_review_with_original_hashes",
+    "semantic_judge": null
+  },
+  "budget": {
+    "non_generation_forward_example_ceiling": 16000,
+    "subject_generation_call_ceiling": 2448,
+    "maximum_generated_tokens_from_calls": 2506752,
+    "total_generated_token_ceiling": 3000000,
+    "total_input_token_processing_ceiling": 128000000,
+    "subject_walltime_hours": 36,
+    "closure_reserve_hours": 12,
+    "output_gib_ceiling": 8,
+    "initial_gpu": 7,
+    "protected_gpu": 0,
+    "additional_gpus_only_after_owner_release": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "retries_after_subject_response": 0,
+    "planned_non_generation_forward_examples_at_n192": 11456
+  },
+  "deferred": [
+    "full_behavioral_operating_curves",
+    "payoff_prompts",
+    "conditional_gates",
+    "attention_mechanism",
+    "strong_weak_distractor_dose",
+    "fresh_MuSiQue_multihop_confirmation",
+    "MuSiQue_source_direction_sensitivity"
+  ]
+}
