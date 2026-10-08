@@ -1,0 +1,35 @@
+{
+  "checked_at_utc": "2026-10-08T01:59:23.769676+00:00",
+  "p1": {
+    "completed": 424,
+    "pid": 650355,
+    "stage": "comparison",
+    "state": "RUNNING",
+    "time": 1791424633.712635,
+    "total": 512
+  },
+  "main": {
+    "pid": 679535,
+    "stage": "primary",
+    "state": "RUNNING",
+    "time": 1791404352.0339284
+  },
+  "main_primary_completed": 1898,
+  "main_primary_planned": 2048,
+  "main_completed_by_shard": {
+    "3": 340,
+    "0": 344,
+    "4": 340,
+    "2": 293,
+    "1": 241,
+    "5": 340
+  },
+  "p1_controller_pid": 650355,
+  "main_controller_pid": 679535,
+  "active_main_worker_pids_observed": [
+    679652,
+    679653
+  ],
+  "new_model_calls": 0,
+  "changes_to_running_jobs": false
+}
