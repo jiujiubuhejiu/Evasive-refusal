@@ -1,0 +1,43 @@
+{
+  "time_utc": "2026-10-08T20:26:03.081184+00:00",
+  "scope": "Pre-execution continuation review; same Codex model, separate session; no independent-human or formal external-tool review claim",
+  "config_sha256": "7f11040af6346571e00dcea3f29064e8589a9628d0264a6683479af0877bc522",
+  "code_sha256": {
+    "lazymode/synthetic_ser_rgb/__init__.py": "3d42bf43baa53010940b9fc69c75c9bb7122712c7792b65d440c5b24922405dd",
+    "lazymode/synthetic_ser_rgb/analysis.py": "74cd010651fc4ffcc0f4c2e689a28ff4f0786f963a03ce72b24de18294fc576e",
+    "lazymode/synthetic_ser_rgb/cli.py": "b325e28d4d9a6b4301c9c74f478df57b1b3645c5fd687efb8984c17d725d6c07",
+    "lazymode/synthetic_ser_rgb/common.py": "5afd32ece84c0e850c2db9dd9f0e2a4af31e13dc9b02f2e900430b1f81a9cf52",
+    "lazymode/synthetic_ser_rgb/data.py": "72f238d1033c4c776687db891d2d015f474651478200ce8d672c57200eb324b8",
+    "lazymode/synthetic_ser_rgb/inference.py": "bdbf0f5061bd962a8be34913e3fc68d0e30feafe3670d200b49968deca16b2b9",
+    "lazymode/synthetic_ser_rgb/measurement.py": "085f81c57c627715c140c68b76d1242bece8a472eaf8b0adeea38504a004fa56"
+  },
+  "data_seal_sha256": "257a23ef2374f9c16cfdf441a9b7ea4d770171ef27dbd8de1fba398debc73ee6",
+  "tests": {
+    "command": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 .venv-qwen3/bin/python -m pytest -q tests/test_synthetic_ser_rgb.py tests/test_answerability_sdt_rgb.py",
+    "log": "logs/synthetic_ser_rgb_v1_continuation_tests.log",
+    "log_sha256": "aedbe49144283fc42a57072bb3c92e812c4ff78528d9375bde5702fc1c606e44",
+    "passed": 14
+  },
+  "checked": [
+    "paired all-root denominator and one-sided test orientation",
+    "unknowns preserved with conservative bounds",
+    "ordinary prompts inherited without change; wrapper in user turn",
+    "P/S share preceding prompt; W not in P mean; U uses separate insufficient input",
+    "all32 question/reference/witness/wrong-control summaries inspected",
+    "fixed post-block12 unit direction and inherited -v_nat/random controls",
+    "all-position hook calls and processed-input accounting",
+    "controller/GPU locks and durable no-retry reservation ledger",
+    "qualification depends on literal coverage/interface rather than efficacy",
+    "screen exposes original-reference strict matches, U commitments and full input/output/latency cost"
+  ],
+  "blocking_findings": [],
+  "limitations": [
+    "Frozen code/environment/input seals authenticate; live coordinate checks and outcome measurements still require their actual execution stages.",
+    "construction source excerpts reviewed; no new independent human semantic gold",
+    "supplied continuations can encode answer/style differences; causal screen is required",
+    "64 exposed roots and three fixed random directions remain developmental evidence",
+    "review does not inspect any new generated outcomes or change frozen primary"
+  ],
+  "execution_manifest_sha256": "d363ed7f46e771ebcca18412eb26047852fac7e621c0f8297e426463295a7341",
+  "frozen_identity_verified": true
+}
