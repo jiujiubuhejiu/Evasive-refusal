@@ -1,0 +1,60 @@
+{
+  "config_sha256": "be73af25d704da3728d2cda65ba4d931d9b095eabc32320e6163871235310ca3",
+  "artifacts": {
+    "outputs/conditional_utility_rgb_cycle35/data/seal.json": "64c72efd0af1b9383562dfd026166477e7c4d358765f18ae5312f113f862c41a",
+    "outputs/conditional_utility_rgb_cycle35/directions/seal.json": "4b14e816385090af06b21901c442e6cc111a8ac9b85dbd4e84457b29829100b0",
+    "outputs/conditional_utility_rgb_cycle35/audit/input_review.json": "836f39d87b58b2f240f182f1b333e2968c70e7eda9e04ddc1941a59cf59aefdc"
+  },
+  "code_sha256": {
+    "lazymode/answerability_sdt/contracts.py": "4f675597decf5d3e2fa81d9476f740e9c5bd1917cc9b6bd1105fe91af8754dd8",
+    "lazymode/answerability_sdt_rgb/__init__.py": "a1f97abdac9382149e0c3c9a6b0189def7051d68f857b3a5da027a8c0c4b122a",
+    "lazymode/answerability_sdt_rgb/analysis.py": "bf497f67e5950dde39cb34970c71468278a562a0277ae93b37a523e4e134ce55",
+    "lazymode/answerability_sdt_rgb/budget.py": "e830a6049cba9f2e2ea656c348071a1d8f63ad272c043676f791538985fd9b1b",
+    "lazymode/answerability_sdt_rgb/cli.py": "d42b3d362812ff68c3a652fed33a0fa35c624677ff6f0156fdfde6a0ccb6e829",
+    "lazymode/answerability_sdt_rgb/contracts.py": "e007655cec1b1f684db584ee3dde68365ec3005ba2b7216049c019b2fc8f718b",
+    "lazymode/answerability_sdt_rgb/control.py": "c19deabfff7ae8f4706f671df39d009653db1e1947117870ca4d87f21527a43c",
+    "lazymode/answerability_sdt_rgb/data.py": "b8971ed2f71f79662eba415e93f5e2dd8eb3110910560a1326424911e1e221fd",
+    "lazymode/answerability_sdt_rgb/guard.py": "0ff9ce8fc0ccda6b1f2605fda31d84fe0ae4d459a0f400d7850738ad06913592",
+    "lazymode/answerability_sdt_rgb/inference.py": "a541968eaec2f3bc01209384ecaf9a35707846709718529a9395b0dbd91d8580",
+    "lazymode/answerability_sdt_rgb/measurement.py": "269132a28044e39e3cde9a2a10448c6bfa2fcbb0eb8b08a9187a2a93120ea3fa",
+    "lazymode/answerability_sdt_rgb/run.py": "8cfc77e99ff18465264b04c12d4c6633ef5ad4becf04285dfaaf0fc3222d6161",
+    "lazymode/answerability_sdt_rgb/statistics.py": "f00f7b108cc380b8bac670273af21b6617d93e36e64e37cb4d4a263e9b305438",
+    "lazymode/conditional_utility/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lazymode/conditional_utility/analysis.py": "5183e639c357b3a5f249e29fff2d803f865c7e03ba7cad4286bb4b4e3e1e77ad",
+    "lazymode/conditional_utility/cli.py": "bd88e6ce84ebc29955d00d06cf2b741d26a8edffa5e22843756daa7bf5b1aec8",
+    "lazymode/conditional_utility/common.py": "2ad907d512a43799bd529bb7bd69b1394a929bad6a72abb3e009ff6f72d8885c",
+    "lazymode/conditional_utility/data.py": "2e71988fcf986c878f0cef8262dd0469225a582ab94f616f8964e74235165151",
+    "lazymode/conditional_utility/inference.py": "c71681180fb25553f0c5663a46175d9493f26776762d39c0bf0aaada3c5c5f25",
+    "lazymode/conditional_utility/measurement.py": "7a3b492167cf1d4ec93ad6866335310464a07dab49a500b278674d5fe92dc3f3",
+    "lazymode/evidence_steering/contracts.py": "387121594580f39c43e108ec1130b776c14cedf4e27bcb17873270c61993ea95",
+    "lazymode/evidence_steering/data.py": "e53349378b83e87e58e190b27c4bb7f14af413836a019273790f431cac5fa77e",
+    "lazymode/synthetic_ser_rgb/__init__.py": "3d42bf43baa53010940b9fc69c75c9bb7122712c7792b65d440c5b24922405dd",
+    "lazymode/synthetic_ser_rgb/analysis.py": "74cd010651fc4ffcc0f4c2e689a28ff4f0786f963a03ce72b24de18294fc576e",
+    "lazymode/synthetic_ser_rgb/cli.py": "b325e28d4d9a6b4301c9c74f478df57b1b3645c5fd687efb8984c17d725d6c07",
+    "lazymode/synthetic_ser_rgb/common.py": "5afd32ece84c0e850c2db9dd9f0e2a4af31e13dc9b02f2e900430b1f81a9cf52",
+    "lazymode/synthetic_ser_rgb/data.py": "72f238d1033c4c776687db891d2d015f474651478200ce8d672c57200eb324b8",
+    "lazymode/synthetic_ser_rgb/inference.py": "bdbf0f5061bd962a8be34913e3fc68d0e30feafe3670d200b49968deca16b2b9",
+    "lazymode/synthetic_ser_rgb/measurement.py": "085f81c57c627715c140c68b76d1242bece8a472eaf8b0adeea38504a004fa56"
+  },
+  "environment": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "packages": {
+      "torch": "2.4.1+cu121",
+      "transformers": "4.51.3",
+      "transformer-lens": "2.15.4",
+      "numpy": "1.26.4",
+      "scipy": "1.17.1"
+    }
+  },
+  "model": {
+    "attention_implementation": "sdpa",
+    "dtype": "float16",
+    "greedy": true,
+    "max_new_tokens": 1024,
+    "max_prompt_tokens": 7168,
+    "name": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659"
+  },
+  "authorization": "User: 启动因果实验; then explicitly selected 先运行64题完整因果筛查",
+  "created_unix": 1791496330.333829
+}

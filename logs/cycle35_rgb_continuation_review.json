@@ -1,0 +1,47 @@
+{
+  "kind": "read-only continuation implementation and inventory review",
+  "parent_input_hash": "08636225b2d150944b8368e507693f7bb85d695f0aee32319acea439c6fad9af",
+  "current_input_hash": "255562111354b7102079a0ed25cb9bd7460db6acd4c25472bfc54b19df1f1b37",
+  "all_256_inputs_exact_parent_match": true,
+  "roots": 64,
+  "condition_counts": {
+    "A_ordinary": 64,
+    "A_draft": 64,
+    "U_ordinary": 64,
+    "U_draft": 64
+  },
+  "direction_bytes_unchanged": true,
+  "vector_norms": {
+    "nat": 0.9999999403953552,
+    "random3101": 1.0,
+    "random3102": 0.9999999403953552,
+    "random3103": 1.0,
+    "progress": 1.0
+  },
+  "code_hashes": {
+    "lazymode/conditional_utility/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lazymode/conditional_utility/analysis.py": "5183e639c357b3a5f249e29fff2d803f865c7e03ba7cad4286bb4b4e3e1e77ad",
+    "lazymode/conditional_utility/cli.py": "bd88e6ce84ebc29955d00d06cf2b741d26a8edffa5e22843756daa7bf5b1aec8",
+    "lazymode/conditional_utility/common.py": "2ad907d512a43799bd529bb7bd69b1394a929bad6a72abb3e009ff6f72d8885c",
+    "lazymode/conditional_utility/data.py": "2e71988fcf986c878f0cef8262dd0469225a582ab94f616f8964e74235165151",
+    "lazymode/conditional_utility/inference.py": "c71681180fb25553f0c5663a46175d9493f26776762d39c0bf0aaada3c5c5f25",
+    "lazymode/conditional_utility/measurement.py": "7a3b492167cf1d4ec93ad6866335310464a07dab49a500b278674d5fe92dc3f3"
+  },
+  "reviewed_contracts": [
+    "unfinished_is_known_failure",
+    "cap_with_terminal_decision_preserved",
+    "unknown_adverse_and_favorable_full_root_denominators",
+    "ideal_route_uses_input_AU_only",
+    "original_all_position_operator_and_signed_controls_reused",
+    "ledger_reservation_precedes_generation",
+    "one_controller_lock_and_gpu_leases",
+    "no_completion_success_gate",
+    "primary_and_preservation_decisions_separate"
+  ],
+  "limitations": [
+    "Exposed64-root development cohort; not independent confirmation",
+    "No direction-population test from three random vectors",
+    "Same-Codex review, not external independent code review"
+  ],
+  "inference_launched_by_this_review": false
+}
