@@ -12135,6 +12135,13 @@ Replay supplied alternatives under the same neutral prompt. Extract one mean pai
 **Next authorized action:** Extract128 supplied states plus two zero-alpha/coordinate-check forwards on an idle leased device, freeze the single candidate, and run128 technical-qualification generations. Review all distinct literals with arm/reference fields hidden and apply the already frozen coverage thresholds; if they pass, automatically run the complete2048-output screen. No qualification accuracy selects the candidate or dose.
 
 
+### Parallel synthetic-SER RGB v1 — frozen candidate extraction
+
+**DONE, constructor only:** Implementation/input commit ebe7b7e precedes all130 subject forwards. `outputs/synthetic_ser_rgb_v1/runtime/fit.complete.json` records130 completed examples,169364 processed tokens and no generation at the extraction checkpoint. All128 supplied states use identical period-plus-blank-line boundary tokens; post-block12 equals pre-block13, and the separate zero-alpha check preserves logits/states exactly. `directions/frozen.npz` contains the single unit candidate and unchanged parent nat/random controls; `directions/seal.json` binds all130 forward artifacts, construction states and geometry.
+
+**Descriptive geometry, not an efficacy gate:** `reports/geometry.json` gives raw paired-mean norm4.1896699338 and candidate cosine with canonical v_nat=-0.0256695319. Mean supplied-state projections are P1.81990242, S-2.36976767, W1.65234256 and U-1.00155997. Thus the in-sample candidate separates the intended P/S contrast, but actively wrong answers project close to correct answers. This is a warning that assertive completion/content may dominate correctness; it is not a measured causal effect, proof of a distinct natural mechanism, or a reason to select another candidate. Every original pair remains included. The prescribed128-call interface stage follows unchanged, with efficacy interpretation reserved for the full screen.
+
+
 ### Cycle34 follow-up — convergence audit and a decision-oriented next study
 
 **Request / scope:** The user asks whether the programme needs adjustment because many explorations have not converged to a valuable conclusion or direction. This is a retrospective and prioritization recommendation, not an executable PLAN or authorization to launch. Root remains WAITING_HUMAN / INTERPRET. No subject calls, replay, fit, validation exposure or runtime-code change. Context sources and A81/A107–A110 discussions were reviewed; primary A81/A107/A109 were reopened. The synthetic-SER screen and Qwen repair study are separate proposals, not two automatically authorized experiments.
