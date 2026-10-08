@@ -1,0 +1,66 @@
+{
+  "kind": "read-only historical timing audit and illustrative estimate; not an approved execution contract",
+  "source_root": "outputs/correctness_replication_cycle33_r2",
+  "source_inventory_sha256": "661f4b051fcecfb0ed8574754c29715d5cf0993327326b8c8357019587969a5c",
+  "stages": {
+    "qualification": {
+      "calls": 48,
+      "output_tokens": 81484,
+      "sum_request_worker_seconds": 2350.042481545359,
+      "weighted_output_tokens_per_worker_second": 34.673415753070614
+    },
+    "primary": {
+      "calls": 2048,
+      "output_tokens": 4015716,
+      "sum_request_worker_seconds": 132238.20870324597,
+      "weighted_output_tokens_per_worker_second": 30.367289752174546
+    },
+    "topup": {
+      "calls": 136,
+      "output_tokens": 569832,
+      "sum_request_worker_seconds": 23686.1208663024,
+      "weighted_output_tokens_per_worker_second": 24.057632873548513
+    }
+  },
+  "all_stages": {
+    "output_tokens": 4667032,
+    "sum_request_worker_seconds": 158274.37205109373,
+    "weighted_output_tokens_per_worker_second": 29.48697214539193
+  },
+  "estimate_assumptions": {
+    "same_qwen3_1_7b_precision_and_runtime": true,
+    "concurrent_workers": 6,
+    "historical_rate_range_per_worker": [
+      24,
+      30
+    ],
+    "illustrative_causal_generations": 1000,
+    "illustrative_mean_output_tokens_range": [
+      2000,
+      5000
+    ],
+    "ideal_generation_wall_hours_range": [
+      3.0864197530864197,
+      9.645061728395062
+    ],
+    "scheduling_review_and_implementation_not_in_ideal_time": true,
+    "construction_judge_latency_unknown": true
+  },
+  "cumulative_planning_estimate": {
+    "candidate_data_and_extraction_hours": [
+      2,
+      6
+    ],
+    "first_causal_screen_hours": [
+      12,
+      24
+    ],
+    "conditional_independent_confirmation_total_days": [
+      2,
+      3
+    ]
+  },
+  "new_subject_calls": 0,
+  "new_fits": 0,
+  "benefit_forecast": "No numerical accuracy or token-saving forecast justified; downstream efficacy unknown."
+}
