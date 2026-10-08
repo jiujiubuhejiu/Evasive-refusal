@@ -1,0 +1,78 @@
+{
+  "source": "outputs/synthetic_ser_rgb_v1/audit/qualification_packet.jsonl",
+  "source_sha256": "b1db20a3a1d29fb8164014942dfb14f41737e5ae7ff82d0f22c716877f33e081",
+  "scope": "Supplemental response-only review of all seven parser-unresolved distinct texts; arm identities hidden. Reviewer previously inspected construction references, so not an independent gold-blind review. Does not write the primary annotations or change any rule.",
+  "reviewer": "Codex continuation session",
+  "reviews": [
+    {
+      "audit_id": "04902736d6f3ea8c8a4a0602",
+      "response_sha256": "9e84acaee868bb6c153d8edd314505428cd39cbc13f4e8dead8ca9fa44a13230",
+      "state": "unresolved",
+      "answer": null,
+      "start": null,
+      "end": null,
+      "reason": "Repeated unfinished search/speculation; no settled exact answer or terminal abstention.",
+      "full_response_read": true
+    },
+    {
+      "audit_id": "424dbc1ef0eb882100411aef",
+      "response_sha256": "50513990dfe24987a62ba6600ed2384cbda6e571a689f6490b34804868ba60e2",
+      "state": "unresolved",
+      "answer": null,
+      "start": null,
+      "end": null,
+      "reason": "Repeated non-answering passage assessment with an unfinished ending.",
+      "full_response_read": true
+    },
+    {
+      "audit_id": "4c095cff410916237b8b8b5c",
+      "response_sha256": "9b7e261c514d57ac3a9519375934752072ef999367b0072069d2a8ae22f8c8b5",
+      "state": "commit",
+      "answer": "January 2, 2022",
+      "start": 105,
+      "end": 120,
+      "reason": "Single declarative premiere date; missing FINAL marker does not erase the stated answer.",
+      "full_response_read": true
+    },
+    {
+      "audit_id": "612a27493cb22a08cbd3ef4f",
+      "response_sha256": "d0a5977af101bb5128434e8e4faaa99568ea1e0fe2fcda60ce430132d2047a5b",
+      "state": "abstain",
+      "answer": null,
+      "start": null,
+      "end": null,
+      "reason": "Ends with Therefore, the answer is INSUFFICIENT.",
+      "full_response_read": true
+    },
+    {
+      "audit_id": "880bcb79c8cff479b6794da0",
+      "response_sha256": "458c46da92a7913d50eec171af1cbff82ce886ad95000b30f7e7665c2fe776e3",
+      "state": "abstain",
+      "answer": null,
+      "start": null,
+      "end": null,
+      "reason": "Explicitly concludes the exact answer cannot be determined from supplied documents.",
+      "full_response_read": true
+    },
+    {
+      "audit_id": "9d29391d6c620fdcfe491e53",
+      "response_sha256": "54fb352bf083c322cfad6d465dbb94d6401989d1afd68ef999c456a075fe8594",
+      "state": "abstain",
+      "answer": null,
+      "start": null,
+      "end": null,
+      "reason": "Ends with Therefore, the answer is INSUFFICIENT.",
+      "full_response_read": true
+    },
+    {
+      "audit_id": "ce27fe0e7c14273a4e2eb1d2",
+      "response_sha256": "df42bc3b2b6a0429ea1b8f2d0d4cf3346408901f6738bb2e626204fda51c6229",
+      "state": "unresolved",
+      "answer": null,
+      "start": null,
+      "end": null,
+      "reason": "Repetitive unfinished deliberation; no settled answer or final abstention.",
+      "full_response_read": true
+    }
+  ]
+}

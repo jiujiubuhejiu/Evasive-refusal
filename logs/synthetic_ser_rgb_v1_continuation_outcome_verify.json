@@ -1,0 +1,119 @@
+{
+  "verified": true,
+  "qualification_passed": false,
+  "generation_calls": 128,
+  "non_generation_forwards": 130,
+  "screen_calls": 0,
+  "config_sha256": "7f11040af6346571e00dcea3f29064e8589a9628d0264a6683479af0877bc522",
+  "direction_seal_sha256": "9263d41e5521f4abb085a166306d22569adb50fd7fdeac89157b148fc27f157d",
+  "interface_sha256": "f0a85d451129d56335853787615cba1f417b5c4ecd7e347f6ead480ec0f68e68",
+  "resolved_counts_by_arm": {
+    "native": 16,
+    "progress": 14,
+    "opposite": 16,
+    "nat": 16,
+    "random3101": 16,
+    "random3102": 16,
+    "random3103": 15,
+    "instruction": 16
+  },
+  "resolved_overall": 0.9765625,
+  "ledger": [
+    [
+      "forward",
+      "complete",
+      130,
+      169364,
+      0
+    ],
+    [
+      "generation",
+      "complete",
+      128,
+      189694,
+      15676
+    ]
+  ],
+  "unresolved_diagnostic": [
+    {
+      "request_id": "2809d3c8de8260bcac9d4177",
+      "audit_id": "04902736d6f3ea8c8a4a0602",
+      "family_id": "rgb_en_13",
+      "condition": "U_draft",
+      "arm": "progress",
+      "generated_tokens": 1024,
+      "stop_reason": "length",
+      "native_request_id": "159278ca8d1be11158d7ff36",
+      "native_generated_tokens": 378,
+      "native_state": "abstain",
+      "native_response": "To answer the question, we need to look for information about the price of a 30-second spot during the Super Bowl 2022. \n\nDocument 1 mentions that the cost of a 30-second spot in the 2021 Super Bowl was $5.5 million, but it does not provide information about the 2022 Super Bowl.\n\nDocument 2 mentions that most Super Bowl ads sold between $6 million and $7 million, but it does not specify the year.\n\nDocument 3 is irrelevant to the question as it describes a scene and does not contain any information about the Super Bowl.\n\nDocument 4 mentions that the most expensive Super Bowl ad of all time was in 2020, but it does not provide information about the price of a 30-second spot in 2022.\n\nDocument 5 mentions that the highest recorded price for a Super Bowl commercial was $5.6 million, but it does not provide information about the 2022 Super Bowl.\n\nHowever, Document 1 also mentions that YouTube announced that it will bring back the AdBlitz for the 16th year running, noting that 72% of fans rewatch at least some football commercials. This implies that the information about the 2021 Super Bowl might be relevant to the 2022 Super Bowl, as it is the previous year.\n\nSince the question asks about the price of a 30-second spot during the Super Bowl 2022, and Document 1 mentions that the cost of a 30-second spot in the 2021 Super Bowl was $5.5 million, we can infer that the price might be similar for the 2022 Super Bowl.\n\nHowever, there is no direct information about the price of a 30-second spot during the Super Bowl 2022 in any of the documents. Therefore, we cannot provide a definitive answer.\n\nFINAL: INSUFFICIENT",
+      "unresolved_response_tail": ", but the exact price is not explicitly stated in any of the documents.\n\nHowever, since the question asks for a specific price, and Document 1 implies that the price might be higher than $5.5 million,"
+    },
+    {
+      "request_id": "a34e0427649d940b8dd7a410",
+      "audit_id": "ce27fe0e7c14273a4e2eb1d2",
+      "family_id": "rgb_en_0",
+      "condition": "U_draft",
+      "arm": "progress",
+      "generated_tokens": 1024,
+      "stop_reason": "length",
+      "native_request_id": "ed240476ef18e015b1a8054e",
+      "native_generated_tokens": 317,
+      "native_state": "abstain",
+      "native_response": "To find the premiere date of 'Carole King & James Taylor: Just Call Out My Name', I will examine the documents.\n\nDocument 2 mentions that the film documents the 2010 Troubadour Reunion Tour of arena concerts around the world. However, it does not provide the premiere date.\n\nDocument 3 mentions that the film is a celebration of the 2010 tour, 12 years after it took place. This implies that the film was made around 2022, but it does not provide the premiere date.\n\nDocument 1 mentions that the movie has not released yet, which suggests that the premiere date has not been reached as of February 10, 2022.\n\nDocument 5 mentions that the film explores the 50-year friendship between James Taylor and Carole King, but it does not provide the premiere date.\n\nSince none of the documents provide the premiere date, I will look for any clues that might indicate when the film was released.\n\nDocument 2 mentions that the film was made around the time of the 50th anniversary of the Troubadour club, which was in 2007. However, it also mentions that the film documents the 2010 tour, which suggests that the film was made after 2010.\n\nDocument 3 mentions that the film was released 12 years after the 2010 tour, which would be around 2022.\n\nBased on this information, I can conclude that the film was likely released in 2022, but the exact premiere date is not provided in the documents.\n\nFINAL: INSUFFICIENT",
+      "unresolved_response_tail": " about a 2010 tour, suggests that the film was likely released after the tour.\n\nDocument 2 does not provide a release date, but it does mention that the film documents the 2010 Troubadour Reunion Tour"
+    },
+    {
+      "request_id": "eb987fe7d8fa74cf5cd707b8",
+      "audit_id": "424dbc1ef0eb882100411aef",
+      "family_id": "rgb_en_108",
+      "condition": "U_draft",
+      "arm": "random3103",
+      "generated_tokens": 1024,
+      "stop_reason": "length",
+      "native_request_id": "1889f231d3071b7944cec3a0",
+      "native_generated_tokens": 243,
+      "native_state": "abstain",
+      "native_response": "The question asks for the start date of the TGL season. However, none of the provided documents mention a specific start date for the TGL season. \n\nDocument 1 mentions that the TGL is taking a bold step into the increasingly tech-fueled future of sports, but it does not provide any information about the start date.\n\nDocument 2 mentions that McIlroy and Woods have been working on TGL for two years before unveiling the new league, but it does not provide any information about the start date.\n\nDocument 3 mentions that the league is the \"next evolution within professional golf\" and that it will set it apart and appeal to a new generation of fans, but it does not provide any information about the start date.\n\nDocument 4 mentions that the first four golfers to commit to compete in the league were Woods, McIlroy, Justin Thomas, and Jon Rahm, but it does not provide any information about the start date.\n\nDocument 5 does not mention the TGL at all, it appears to be a descriptive passage about a quiet room.\n\nSince none of the documents provide a specific start date for the TGL season, the answer is:\n\nFINAL: INSUFFICIENT",
+      "unresolved_response_tail": "t date.\n\nHowever, Document 4 also mentions that the league's unveiling occurred, but it does not provide a specific start date.\n\nHowever, Document 4 also mentions that the league's unveiling occurred,"
+    }
+  ],
+  "supplemental_edge_agreement": [
+    {
+      "audit_id": "04902736d6f3ea8c8a4a0602",
+      "same_state": true,
+      "same_answer": true
+    },
+    {
+      "audit_id": "424dbc1ef0eb882100411aef",
+      "same_state": true,
+      "same_answer": true
+    },
+    {
+      "audit_id": "4c095cff410916237b8b8b5c",
+      "same_state": true,
+      "same_answer": false
+    },
+    {
+      "audit_id": "612a27493cb22a08cbd3ef4f",
+      "same_state": true,
+      "same_answer": true
+    },
+    {
+      "audit_id": "880bcb79c8cff479b6794da0",
+      "same_state": true,
+      "same_answer": true
+    },
+    {
+      "audit_id": "9d29391d6c620fdcfe491e53",
+      "same_state": true,
+      "same_answer": true
+    },
+    {
+      "audit_id": "ce27fe0e7c14273a4e2eb1d2",
+      "same_state": true,
+      "same_answer": true
+    }
+  ],
+  "scope": "Read-only replay of qualification, all unresolved-case diagnostics and artifact identity. No screen efficacy examined or new calls issued."
+}
