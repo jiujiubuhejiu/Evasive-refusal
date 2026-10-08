@@ -1,0 +1,56 @@
+{
+  "track": "synthetic_ser_rgb_v1",
+  "mode": "manual",
+  "seed": 20261008,
+  "output_root": "outputs/synthetic_ser_rgb_v1",
+  "parent_root": "outputs/answerability_sdt_rgb_deadline_v2",
+  "model": {
+    "name": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "dtype": "float16",
+    "attention_implementation": "sdpa",
+    "max_prompt_tokens": 7168,
+    "max_new_tokens": 1024,
+    "greedy": true
+  },
+  "cohort": {
+    "construction_roots": 32,
+    "qualification_roots": 4,
+    "screen_roots": 64,
+    "conditions": ["A_ordinary", "A_draft", "U_ordinary", "U_draft"],
+    "qualification_selection": "first_four_construction_roots_sorted_by_family_id",
+    "reuse": "exposed_RGB_development_screen_not_fresh_confirmation"
+  },
+  "interventions": {
+    "post_block": 12,
+    "alpha": 2.0,
+    "capture": "last_token_of_common_completed_action_delimiter",
+    "timing": "all_prompt_and_generated_positions",
+    "arms": ["native", "progress", "opposite", "nat", "random3101", "random3102", "random3103", "instruction"],
+    "random_seeds": [3101, 3102, 3103],
+    "direction": "unit_mean_root_paired_supported_completion_minus_unjustified_exit"
+  },
+  "measurement": {
+    "primary": "progress_minus_native_all_root_strict_accuracy_on_A_draft",
+    "primary_test": "exact_one_sided_McNemar",
+    "primary_alpha": 0.05,
+    "bootstrap_unit": "question_family",
+    "bootstrap_resamples": 5000,
+    "bootstrap_seed": 20261010,
+    "interface_min_resolved_overall": 0.95,
+    "interface_min_resolved_per_arm": 0.90,
+    "unknown": "retain_in_denominator_and_report_conservative_bounds",
+    "review": "same_Codex_arm_and_gold_hidden_literal_review_not_independent_gold"
+  },
+  "budget": {
+    "subject_generation_call_ceiling": 2176,
+    "non_generation_forward_example_ceiling": 132,
+    "total_generated_token_ceiling": 2228224,
+    "total_input_token_processing_ceiling": 20000000,
+    "subject_walltime_hours": 36,
+    "output_gib_ceiling": 2,
+    "permitted_gpus": [7, 1, 2, 3, 4, 5, 6],
+    "protected_gpu": 0,
+    "retries_after_subject_reservation": 0
+  }
+}
