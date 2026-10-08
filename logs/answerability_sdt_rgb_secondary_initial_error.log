@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/summarize_answerability_rgb_secondary.py", line 50, in <module>
+    area = float(np.trapezoid([p['TPR_U'] for p in points], [p['FPR_A'] for p in points]))
+                 ^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/numpy/__init__.py", line 333, in __getattr__
+    raise AttributeError("module {!r} has no attribute "
+AttributeError: module 'numpy' has no attribute 'trapezoid'
