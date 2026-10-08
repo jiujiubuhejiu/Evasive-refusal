@@ -1,0 +1,23 @@
+{
+  "planning_checks": "PASS",
+  "no_new_subject_inference": true,
+  "counts": {
+    "candidate_forwards": 10240,
+    "non_generation_forwards": 11968,
+    "development": 528,
+    "causal": 1792,
+    "historical": 128,
+    "generations": 2448
+  },
+  "main_status_unchanged": true,
+  "historical_rsd_preserved": true,
+  "literature_files_append_only": true,
+  "runtime_implementation": "not yet implemented; no runtime test claim",
+  "config_sha256": "25ca362b7c60663524d7999c3a9bc9aa4423fba0545a72652e8f1c3ae6658c96",
+  "rsd_sha256_before_compile": "9834d65714be0c86152b532de5f37b756ddcf4b35e852416903b49b59ec2878a",
+  "planned_max_prompt_token_work": 103333888,
+  "diff_check": "PASS",
+  "compiled_pdf_contains_final_plan": true,
+  "snapshot_md_sha256": "9834d65714be0c86152b532de5f37b756ddcf4b35e852416903b49b59ec2878a",
+  "snapshot_pdf_sha256": "abfad25bffdd8ef26f58116832aaffea4d13edeac842ada48ec0079db38fe9a2"
+}

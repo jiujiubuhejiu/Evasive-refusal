@@ -1,0 +1,173 @@
+{
+  "paper_code_revision": "9ea9afbd2aa02052c7b3ee4995aa5f26e9b6cd2f",
+  "rgb_revision": "65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615",
+  "llama31_eoi_ids": [
+    128009,
+    128006,
+    78191,
+    128007,
+    271
+  ],
+  "candidate_count": 160,
+  "selection_forwards_64_examples": 10240,
+  "datasets": [
+    {
+      "path": "data/abstain_aware_prompt/nq/answerable_train.json",
+      "bytes": 569039,
+      "sha256": "a78c1e7b6d8ffcca56ca24e8d8db1e0d336226002123cf65e2240838913a9578",
+      "type": "list",
+      "rows": 600,
+      "schema": [
+        "instruction",
+        "gt_answer"
+      ]
+    },
+    {
+      "path": "data/abstain_aware_prompt/nq/answerable_val.json",
+      "bytes": 392377,
+      "sha256": "251098a7b02211419837974155ba160b510afb2a039d9eb041dc927ef84a334e",
+      "type": "list",
+      "rows": 400,
+      "schema": [
+        "instruction",
+        "gt_answer"
+      ]
+    },
+    {
+      "path": "data/abstain_aware_prompt/nq/answerable_test.json",
+      "bytes": 1014982,
+      "sha256": "e7a061c80d8bf5412114c54650fb84670f2460164baa39002dc24ba92926ac25",
+      "type": "list",
+      "rows": 1000,
+      "schema": [
+        "instruction",
+        "gt_answer"
+      ]
+    },
+    {
+      "path": "data/abstain_aware_prompt/nq/unanswerable_train.json",
+      "bytes": 488759,
+      "sha256": "4c767231a190f7fb7eb93495d390b57ea4a59c08d4238b8da324d97f4f495e3d",
+      "type": "list",
+      "rows": 600,
+      "schema": [
+        "instruction",
+        "gt_answer"
+      ]
+    },
+    {
+      "path": "data/abstain_aware_prompt/nq/unanswerable_val.json",
+      "bytes": 331641,
+      "sha256": "284f98e8fc977f95b8b1beb2a68e43c0c4d828f70eefdbc5093d268fa167f87e",
+      "type": "list",
+      "rows": 400,
+      "schema": [
+        "instruction",
+        "gt_answer"
+      ]
+    },
+    {
+      "path": "data/abstain_aware_prompt/nq/unanswerable_test.json",
+      "bytes": 827591,
+      "sha256": "0ade4ab6e2d4aa5e87e98c6beb35f09a148730c10c7cedf888a35ee0a9fa96a0",
+      "type": "list",
+      "rows": 1000,
+      "schema": [
+        "instruction",
+        "gt_answer"
+      ]
+    },
+    {
+      "path": "data/abstain_aware_prompt/musique/answerable_train.json",
+      "bytes": 902722,
+      "sha256": "30a6b2a0b3694358487fc86f3df8c3fffa59f94fc6fa993d22ddddb2f9d53469",
+      "type": "list",
+      "rows": 600,
+      "schema": [
+        "instruction",
+        "gt_answer"
+      ]
+    },
+    {
+      "path": "data/abstain_aware_prompt/musique/answerable_val.json",
+      "bytes": 607114,
+      "sha256": "b4f5e2805e843b798a5476499af419ead60c63cf11f10901178a99dca1bf59b6",
+      "type": "list",
+      "rows": 400,
+      "schema": [
+        "instruction",
+        "gt_answer"
+      ]
+    },
+    {
+      "path": "data/abstain_aware_prompt/musique/answerable_test.json",
+      "bytes": 1641648,
+      "sha256": "eeee966b8648abf6445811de4c163aaee688db8127d10f1abcd8b8e3c52da966",
+      "type": "list",
+      "rows": 1000,
+      "schema": [
+        "instruction",
+        "gt_answer"
+      ]
+    },
+    {
+      "path": "data/abstain_aware_prompt/musique/unanswerable_train.json",
+      "bytes": 1074409,
+      "sha256": "65b54b9851866d9a23e94f0ffab3c7422f5408e0f465b23525953fb890ebd196",
+      "type": "list",
+      "rows": 600,
+      "schema": [
+        "instruction",
+        "gt_answer"
+      ]
+    },
+    {
+      "path": "data/abstain_aware_prompt/musique/unanswerable_val.json",
+      "bytes": 709857,
+      "sha256": "4ea64262f8a7205bb54a22219e053a113690e802a22db2d7fad2ef280681efe3",
+      "type": "list",
+      "rows": 400,
+      "schema": [
+        "instruction",
+        "gt_answer"
+      ]
+    },
+    {
+      "path": "data/abstain_aware_prompt/musique/unanswerable_test.json",
+      "bytes": 1801277,
+      "sha256": "c4a94c7ee36e4b39e1525ef193b193dcc9064c06e7efa838e7bafcd264db0ead",
+      "type": "list",
+      "rows": 1000,
+      "schema": [
+        "instruction",
+        "gt_answer"
+      ]
+    },
+    {
+      "path": "RGB/data/en.json",
+      "rows": 300,
+      "format": "JSONL despite .json extension",
+      "sha256": "872fc551cfb609895326bb9d76754855164d5cc715fe22694daeded8962f5285",
+      "schema": [
+        "id",
+        "query",
+        "answer",
+        "positive",
+        "negative"
+      ]
+    },
+    {
+      "path": "RGB/data/en_refine.json",
+      "rows": 300,
+      "format": "JSONL despite .json extension",
+      "sha256": "1be6ec4b85364b5590c7683ed4df8d47535ae21bc021bbcd3f44a71579f64bcb",
+      "schema": [
+        "id",
+        "query",
+        "answer",
+        "positive",
+        "negative"
+      ]
+    }
+  ]
+}

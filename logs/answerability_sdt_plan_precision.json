@@ -1,0 +1,118 @@
+{
+  "kind": "prospective synthetic design calculation, not empirical model evidence",
+  "seed": 20261008,
+  "repetitions": 2000,
+  "assumptions": "Equal-variance Gaussian scores; true AUC .8 in both conditions, common shift -.4; within-family cross-label correlation .2; paired influence-function normal intervals. Final analysis uses family-cluster bootstrap, so powers here are illustrative, not exact or guaranteed.",
+  "monte_carlo_se_upper": 0.011180339887498949,
+  "grid": [
+    {
+      "n_families": 128,
+      "within_label_condition_correlation": 0.3,
+      "mean_halfwidth90": 0.05446225567020866,
+      "approximate_equivalence_probability_margin_003": 0.0,
+      "approximate_equivalence_probability_margin_005": 0.0065
+    },
+    {
+      "n_families": 128,
+      "within_label_condition_correlation": 0.7,
+      "mean_halfwidth90": 0.03725501833479284,
+      "approximate_equivalence_probability_margin_003": 0.0,
+      "approximate_equivalence_probability_margin_005": 0.4395
+    },
+    {
+      "n_families": 128,
+      "within_label_condition_correlation": 0.9,
+      "mean_halfwidth90": 0.02217615436856848,
+      "approximate_equivalence_probability_margin_003": 0.441,
+      "approximate_equivalence_probability_margin_005": 0.9555
+    },
+    {
+      "n_families": 192,
+      "within_label_condition_correlation": 0.3,
+      "mean_halfwidth90": 0.04451934725149232,
+      "approximate_equivalence_probability_margin_003": 0.0,
+      "approximate_equivalence_probability_margin_005": 0.164
+    },
+    {
+      "n_families": 192,
+      "within_label_condition_correlation": 0.7,
+      "mean_halfwidth90": 0.030329768435930632,
+      "approximate_equivalence_probability_margin_003": 0.031,
+      "approximate_equivalence_probability_margin_005": 0.727
+    },
+    {
+      "n_families": 192,
+      "within_label_condition_correlation": 0.9,
+      "mean_halfwidth90": 0.018011505215237544,
+      "approximate_equivalence_probability_margin_003": 0.7185,
+      "approximate_equivalence_probability_margin_005": 0.993
+    },
+    {
+      "n_families": 256,
+      "within_label_condition_correlation": 0.3,
+      "mean_halfwidth90": 0.038472607293175344,
+      "approximate_equivalence_probability_margin_003": 0.0,
+      "approximate_equivalence_probability_margin_005": 0.3635
+    },
+    {
+      "n_families": 256,
+      "within_label_condition_correlation": 0.7,
+      "mean_halfwidth90": 0.026222570165435947,
+      "approximate_equivalence_probability_margin_003": 0.189,
+      "approximate_equivalence_probability_margin_005": 0.866
+    },
+    {
+      "n_families": 256,
+      "within_label_condition_correlation": 0.9,
+      "mean_halfwidth90": 0.01556245474608714,
+      "approximate_equivalence_probability_margin_003": 0.876,
+      "approximate_equivalence_probability_margin_005": 1.0
+    },
+    {
+      "n_families": 400,
+      "within_label_condition_correlation": 0.3,
+      "mean_halfwidth90": 0.030707702007749346,
+      "approximate_equivalence_probability_margin_003": 0.012,
+      "approximate_equivalence_probability_margin_005": 0.6985
+    },
+    {
+      "n_families": 400,
+      "within_label_condition_correlation": 0.7,
+      "mean_halfwidth90": 0.020904872382981544,
+      "approximate_equivalence_probability_margin_003": 0.5095,
+      "approximate_equivalence_probability_margin_005": 0.9735
+    },
+    {
+      "n_families": 400,
+      "within_label_condition_correlation": 0.9,
+      "mean_halfwidth90": 0.012382319214423197,
+      "approximate_equivalence_probability_margin_003": 0.98,
+      "approximate_equivalence_probability_margin_005": 1.0
+    },
+    {
+      "n_families": 800,
+      "within_label_condition_correlation": 0.3,
+      "mean_halfwidth90": 0.021723091505984983,
+      "approximate_equivalence_probability_margin_003": 0.467,
+      "approximate_equivalence_probability_margin_005": 0.9665
+    },
+    {
+      "n_families": 800,
+      "within_label_condition_correlation": 0.7,
+      "mean_halfwidth90": 0.014770060278124586,
+      "approximate_equivalence_probability_margin_003": 0.9125,
+      "approximate_equivalence_probability_margin_005": 1.0
+    },
+    {
+      "n_families": 800,
+      "within_label_condition_correlation": 0.9,
+      "mean_halfwidth90": 0.008726364717191034,
+      "approximate_equivalence_probability_margin_003": 1.0,
+      "approximate_equivalence_probability_margin_005": 1.0
+    }
+  ],
+  "paired_binary": {
+    "n400_halfwidth90_at_discordance01": 0.02600741939377787,
+    "approximate_n_for_80pct_equivalence_margin002_discordance01": 2141
+  }
+}
