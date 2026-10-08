@@ -1,0 +1,16 @@
+{
+  "correction": "Text audit used zero-based[64,127]; frozen decoder actually consumes zero-based[63,126]. Corrected text audit only.",
+  "original_report_preserved": "logs/cycle33_r2_window_audit.json",
+  "corrected_report": "logs/cycle33_r2_window_audit_v2.json",
+  "frozen_runtime_config_and_replication_seal": "passed unchanged",
+  "unchanged_counts": [
+    "21 roots",
+    "166 traces",
+    "230 pairs",
+    "209 before /21 within /0 after"
+  ],
+  "corrected_median_window_end_fraction": 0.03295416298635715,
+  "new_subject_forwards": 0,
+  "new_generations": 0,
+  "new_fits": 0
+}

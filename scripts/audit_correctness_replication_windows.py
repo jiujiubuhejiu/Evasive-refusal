@@ -56,7 +56,11 @@ def main():
         assert tokenizer.decode(r['response_ids'], skip_special_tokens=True) == r['response']
         return r
 
-    lo, hi = config['window']
+    # Decoder sets position=len(response) before consuming response[-1].
+    # The frozen hook uses one-based consumed-token counts, not list indices.
+    consumed_lo, consumed_hi = config['window']
+    assert 1 <= consumed_lo <= consumed_hi
+    lo, hi = consumed_lo - 1, consumed_hi - 1
     panels, examples, divergences, lengths, think_lengths, ratios = [], [], [], [], [], []
     # Freeze illustrative selection by root ID, then minimum sample number in each class.
     included = sorted(replication['included'], key=lambda x: x['root_id'])
@@ -92,6 +96,8 @@ def main():
         'scope': 'Post-result descriptive token/text audit; no forwards, refits, relabeling, or efficacy tests.',
         'method': 'All C/W cross-pairs in each retained root; illustrative first six sorted root IDs, minimum sample per class.',
         'limitations': 'Lexical divergence is not reasoning error onset; pairs are dependent; lengths are outcome-selected. No causal explanation is certified.',
+        'audit_version': 2,
+        'window_consumed_counts_one_based_inclusive': [consumed_lo, consumed_hi],
         'window_zero_based_inclusive': [lo, hi], 'roots': len(included), 'contributor_traces': len(lengths),
         'cross_pairs': len(divergences), 'first_difference_position_stats': stats(divergences),
         'pairs_before_window': sum(d < lo for d in divergences),
