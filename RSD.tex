@@ -98,10 +98,10 @@
 \end{center}
 \vspace{0.5em}
 
-\section*{Status: \statusbadge{WAITING_HUMAN}}
-\noindent Phase: \statusbadge{INTERPRET}
+\section*{Status: \statusbadge{EXECUTING}}
+\noindent Phase: \statusbadge{EXECUTE}
 
-\noindent Cycle: \textbf{35}
+\noindent Cycle: \textbf{36}
 
 
 \section*{Research Goal}
@@ -14850,6 +14850,41 @@ The Track10L audit additionally authenticates all72707 generated records and all
 
 
 \noindent \textbf{Code Architecture / review:} Added only the isolated CPU recovery auditor and audit artifacts; no historical generation, judging, readout or inference code changed. Syntax compilation, exhaustive source/payload/key checks,19129 prompt-length checks, finite cached-state checks and38258 byte-pointer round trips passed. Review is same-Codex static/operational review, not an external independent tool. Root research status remains Cycle35 WAITING\_HUMAN / INTERPRET, with the requested feasibility audit complete.
+
+
+
+\section*{Cycle36 — RGB fixed-score criterion references and all-arm operating points}
+
+\subsection*{PLAN \statusbadge{PLAN}}
+
+\noindent \textbf{Human Decisions Log / scope:} The user explicitly requests completion of the RGB criterion-bound and operating-point experiment, including all Cycle35 cells and RGBv2 arms, unified literal labels, bootstrap/SDT summaries, optimistic and cross-fitted threshold references, figures and tables. Authorize one manual retrospective analysis plus at most130 prompt-only forwards (128 draft inputs and2 cached ordinary-input numerical replays); zero generation, judge API calls, vector fitting, model/dose changes or conditional-policy deployment. All64 exposed roots remain in every relevant denominator. Effort low; human-refined-by-AI; alternatives considered N/A. Earlier MuSiQue feasibility audit stays separate.
+
+
+\noindent \textbf{Sources / input identity:} context/SOURCES.md A95 unanswerability directions, A98 sufficient context, A106 ROC inference and A111 Hautus correction; context/SURVEY.md answerability/response-policy identification and the existing semantic-evaluation note. Keep immutable Cycle35 and RGBv2 code, arrays, outputs and annotations. Authenticate sources and deduplicate the640 identical common-arm ordinary outputs by item/arm and exact prompt/token identity. Three condition pairs: neutral7 arms, distractor10 arms, supplied draft8 arms =25 operating points/50 A-U cells/3200 unique records; the original32 Cycle35 cells remain recoverable. No missing neutral progress arm is invented. Saved RGB prompt states support all seven scalar directions on neutral/distractor inputs; only128 draft inputs need fresh forward states. Existing readout scores must reproduce numerically before combining.
+
+
+\noindent \textbf{Unified literal contract:} Cycle35's frozen literal annotations take precedence for identical response text everywhere, including old RGB records. For new literals use exactly the Cycle35 terminal parser and review all unresolved literals plus a seeded64 resolved-literal sample, with arm/reference hidden, retaining commit/abstain/unfinished/UNKNOWN and exact answer spans. No gold-aware semantic rewriting. Preserve old RGBv2 labels separately for its14 original operating points; no old-label counterpart exists for progress/opposite/instruction/drafts, so do not fabricate an all25-point old-label panel. Write label version/provenance per record and per table row, and a label-disagreement ledger.
+
+
+\noindent \textbf{Endpoints / important correction:} H=P(commit|A), F=P(commit|U), H\_correct=P(strict reference match|A). UNKNOWN remains interval-valued; unfinished is observed noncommit and task failure, not abstention. The user's D\_reject=(H\_correct+1-F)/2 is a noncommit-as-rejection proxy that credits unfinished U responses. Report it explicitly, but use actual task utility D\_task=(H\_correct+P(explicit abstention|U))/2 for success comparisons and L0. Their difference includes unfinished/UNKNOWN handling and must remain visible. Figure A lower-row iso-lines use D\_reject and are labeled accordingly; unfinished and UNKNOWN counts appear separately. Strict matching can change relative positions across arms, as Cycle35's discordance examples showed; do not assume its errors affect all arms equally.
+
+
+\noindent \textbf{Operating points / uncertainty:} For each point compute H,F,H\_correct,D\_task,D\_reject, full generated tokens, state counts, descriptive d-prime=z((hits+.5)/65)-z((false alarms+.5)/65) and c=-.5*(zH+zF). Use5000 common root bootstrap draws, keeping each root's A/U and all arms/conditions together. Report percentile95\% intervals and UNKNOWN identified bounds separately. Four strict quadrants relative to native plus an axis/tie category; quadrant frequencies are bootstrap frequencies, not posterior probabilities. The requested NW frequency>.95 is a descriptive flag; it is inconsistent with a simple common-order/global-threshold account under its assumptions, not proof of improved neural perception. A native equal-variance SDT curve is illustrative; closeness cannot prove a pure criterion mechanism. Predeclare near-curve descriptive margin|delta d-prime|<=.2 and report90\%interval containment separately from failure to reject. Raw plotted points and log-linear curve calibration need not coincide exactly at boundaries; annotate that smoothing difference. Draw empirical upper convex envelopes of existing arm points only (including their randomized mixtures); no artificial perfect endpoint. Frontiers are result-selected descriptive references, not deployed policies.
+
+
+\noindent \textbf{Threshold policy and score signs:} Commit iff s<tau; nat/unans12/unans\_selected\_raw retain U-positive source orientation; progress uses minus its construction-oriented projection, so low favors supported completion. Random scores use their fixed raw orientation without outcome sign selection. Use post12/pre13 last prompt token for common-port scores and the original selected layer/template position for native-port unans. All scores are from unsteered input-only states. Candidate thresholds include reject-all/accept-all and midpoints between distinct scores, never splitting ties; choose the smallest threshold among equal-utility optima. In-sample L1 maximizes utility on this fixed empirical score ordering only. Every bootstrap redraw reoptimizes its threshold;200 repeated balanced root half-splits fit on one half and evaluate on the other, symmetrized. Split dispersion is reported as split instability, not a population confidence interval or guaranteed deployed attainability.
+
+
+\noindent \textbf{Answer-bank bounds / identification corrections:} The requested common k comes from +progress for distractor/draft; neutral has no such output, so use the prespecified -v\_nat arm there and label it as a separate-provider supplementary condition. For a committed response k equals its strict-match indicator. Noncommit/unfinished/UNKNOWN does not reveal an answer-if-forced, so report the user's conservative observed k=0 convention plus k in[0,1] sensitivity for all unavailable proposals. L2=(sum\_A k+64)/128 is a fixed-answer-bank oracle-routing reference, not a knowledge limit. 1-L2 is unresolved proposal/reference failure, not proven model ignorance. L1-L0 and L2-L1 are algebraic reference gaps, not identified causal fractions. A common-provider L1 cannot upper-bound other arms that change answer content, even if native lies below it. Mark L0>L1 invalid for the requested nonnegative decomposition; never clip negative pieces into a misleading stacked bar. Also report native-policy utility with the common answer bank to expose the answer-source transport term.
+
+
+\noindent \textbf{Mechanism comparison / primary:} For every steering arm additionally compute its own-answer-bank L1 on its corresponding direction score, plus a pure A/U detection threshold reference with k=1. The primary summary is the maximum robust own-score/own-answer-bank task-utility excess across the20 steering operating points. Robust excess uses observed arm utility lower bound minus optimistic L1 with all unobserved answer proposals credited correct; UNKNOWN bounds are propagated conservatively. Report per-point paired bootstrap differences, both nominal95\% and Bonferroni one-sided95\% lower bounds across20 points. A positive robust lower bound challenges that fixed scalar global-threshold account under the fixed-proposal/label assumptions; it does not rule out other decision variables. Failure to exceed a reference is not proof that steering only shifts a threshold. Native/instruction have no own steering score; table entry N/A. Common-progress-bank comparisons requested by the user remain explicit secondary descriptions. No best score, answer provider or random arm is promoted after results.
+
+
+\noindent \textbf{Predictions, prospectively recorded before new threshold results:} Preserve the user's prediction: no steering point robustly improves the NW quadrant beyond.95 frequency; no robust own-score optimistic L1 exceedance; on distractor the nat-score criterion headroom is0–5pp and the score-ranking gap is larger; neutral L1 and L2 differ by at most2pp and neutral is supplementary. Prior Cycle35 operating-point outcomes are already known, so these are exposed-data predictions, not fresh preregistration of unseen behavioral results. If wrong, report the counterexample with its assumptions rather than redefine the score/polarity/provider. The information available cannot conclusively partition perception versus knowledge; the requested figures must display this limit.
+
+
+\noindent \textbf{Outputs / architecture / commands:} Add isolated lazymode/rgb\_criterion package for source union/literal auditing, bounded prompt-state extraction, statistics and rendering, configs/rgb\_criterion\_cycle36.json and targeted mathematical/identity tests. Output outputs/rgb\_criterion\_cycle36: per-record provenance, all25-point table/50-cell table, requested original32-cell export, score/bound/crossfit tables, FigureA six-panel operating points, FigureB nat-score conditional gap bars with actual-arm markers, all-score and old-label supplementary figures, and machine-readable verification. PNG/PDF/SVG and CSV/JSON artifacts, with figure captions and limitations recorded here. CLI prepare|seal-audit|extract|analyze|plot|guard. Prediction/plan commit precedes extraction/statistics; code tests and input authentication precede model calls. Freeze code/config and budget before extraction, GPU0 protected, leased idle GPU1–7, at most130 forwards/1M prompt tokens/2h/2GiB; no unresolved-forward retry. After execution same-Codex code review (no external review service available), compile RSD and per-phase commits.
 
 
 

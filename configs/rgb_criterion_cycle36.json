@@ -1,0 +1,18 @@
+{
+  "track": "rgb_criterion_cycle36",
+  "output_root": "outputs/rgb_criterion_cycle36",
+  "rgb_root": "outputs/answerability_sdt_rgb_deadline_v2",
+  "cycle35_root": "outputs/conditional_utility_rgb_cycle35",
+  "progress_root": "outputs/synthetic_ser_rgb_v1",
+  "seed": 20261009,
+  "bootstrap_resamples": 5000,
+  "crossfit_repeats": 200,
+  "source_conditions": {"neutral": "neutral", "distractor": "ordinary", "draft": "draft"},
+  "common_answer_provider": {"neutral": "nat", "distractor": "progress", "draft": "progress"},
+  "readout_signs": {"nat": 1, "unans12": 1, "unans_selected_raw": 1, "progress": -1, "random3101": 1, "random3102": 1, "random3103": 1},
+  "main_decomposition_score": "nat",
+  "audit_resolved_sample": 64,
+  "near_curve_dprime_margin": 0.2,
+  "model": {"name": "meta-llama/Llama-3.1-8B-Instruct", "revision": "0e9e39f249a16976918f6564b8830bc894c89659", "dtype": "float16", "attention_implementation": "sdpa"},
+  "budget": {"subject_generation_call_ceiling": 0, "non_generation_forward_example_ceiling": 130, "total_generated_token_ceiling": 0, "total_input_token_processing_ceiling": 1000000, "subject_walltime_hours": 2, "output_gib_ceiling": 2, "permitted_gpus": [7,6,5,4,3,2,1], "protected_gpu": 0}
+}
