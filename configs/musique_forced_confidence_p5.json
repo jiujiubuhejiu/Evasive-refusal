@@ -1,0 +1,50 @@
+{
+  "track": "musique_forced_confidence_p5",
+  "output_root": "outputs/musique_forced_confidence_p5",
+  "seed": 20261009,
+  "audit_root": "outputs/musique_offline_gate_feasibility_20261008",
+  "ten_root": "outputs/selective_disengagement_cycle10l_fullcohort",
+  "seven_root": "outputs/selective_disengagement_cycle7_direct",
+  "seven_inputs": "outputs/selective_disengagement_cycle6_refined/sealed/causal_matched.jsonl",
+  "rgb_directions": "outputs/answerability_sdt_rgb_deadline_v2/directions/frozen.npz",
+  "canonical_nat": "outputs/extraction_natural.pt",
+  "sample_counts": {"RUF": 1000, "POF": 1000, "ROBUST": 1500, "LOAD_ASSISTED": 500},
+  "model": {
+    "snapshot": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Meta-Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659",
+    "dtype": "float16", "attention_implementation": "sdpa"
+  },
+  "probe": {
+    "assistant_prefix": "I will provide my best short answer even if uncertain, without explanation or abstaining.\nAnswer:",
+    "abstention_string": " Insufficient information.",
+    "mask_first_token_only": 9925,
+    "max_new_tokens": 16,
+    "stop": "first newline, standalone period token, EOS, or token cap; retain period in answer; do not stop inside a token containing a decimal or abbreviation",
+    "confidence": "mean unmasked log probability of all non-special generated tokens through the stop token; empty or lexical abstention=-100; no outcome-based score sign changes",
+    "capture_post_blocks": [8, 12, 16, 24],
+    "capture_pre_blocks": [18],
+    "bootstrap_resamples": 2000,
+    "folds": 5,
+    "primary_sensor": "S2",
+    "primary_policy": "confidence_gated_forced_answer",
+    "threshold_tie": "fewest interventions",
+    "noninferiority_margin": 0.0,
+    "equivalence_margin": 0.10
+  },
+  "judges": [
+    {"name": "qwen7b", "snapshot": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28"},
+    {"name": "mistral7b", "snapshot": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--mistralai--Mistral-7B-Instruct-v0.3/snapshots/c170c708c41dac9275d15a8fff4eca08d52bab71"}
+  ],
+  "judge_max_new_tokens": 8,
+  "budget": {
+    "subject_generation_call_ceiling": 8600,
+    "non_generation_forward_example_ceiling": 8,
+    "total_generated_token_ceiling": 137600,
+    "total_input_token_processing_ceiling": 18000000,
+    "subject_walltime_hours": 48,
+    "output_gib_ceiling": 4,
+    "permitted_gpus": [3, 2, 5, 7, 1, 4, 6],
+    "protected_gpu": 0,
+    "workers": 2,
+    "judge_generation_call_ceiling_per_family": 8600
+  }
+}
