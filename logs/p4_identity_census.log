@@ -1,0 +1,40 @@
+IDENTITY_CENSUS 5000 / 63639 excluded 94 read_failures 1
+IDENTITY_CENSUS 10000 / 63639 excluded 94 read_failures 1
+IDENTITY_CENSUS 15000 / 63639 excluded 94 read_failures 1
+IDENTITY_CENSUS 20000 / 63639 excluded 94 read_failures 1
+IDENTITY_CENSUS 25000 / 63639 excluded 94 read_failures 1
+IDENTITY_CENSUS 30000 / 63639 excluded 94 read_failures 1
+IDENTITY_CENSUS 35000 / 63639 excluded 94 read_failures 1
+IDENTITY_CENSUS 40000 / 63639 excluded 94 read_failures 1
+IDENTITY_CENSUS 45000 / 63639 excluded 94 read_failures 1
+IDENTITY_CENSUS 50000 / 63639 excluded 94 read_failures 1
+IDENTITY_CENSUS 55000 / 63639 excluded 94 read_failures 2
+IDENTITY_CENSUS 60000 / 63639 excluded 94 read_failures 2
+{
+  "source_count": 582,
+  "official_split": "test",
+  "original_references_exact": 582,
+  "scanned_files": 63637,
+  "scanned_formats": {
+    ".json": 62876,
+    ".yaml": 40,
+    ".tsv": 1,
+    ".jsonl": 641,
+    ".csv": 78,
+    ".parquet": 1
+  },
+  "remaining": 488,
+  "read_failures": [
+    {
+      "path": "outputs/answerability_sdt_rgb_deadline_v2/sources/en_refine.json",
+      "error": "JSONDecodeError: Extra data: line 2 column 1 (char 20184)"
+    },
+    {
+      "path": "outputs/selective_disengagement_cycle10p_semantic_answer_20261004_r2/human/reviewer_A.completed.csv",
+      "error": "GuardError: Non-spreadsheet ZIP under CSV suffix"
+    }
+  ],
+  "spreadsheet_adaptations": [],
+  "elapsed_seconds": 829.5190336070955,
+  "rule": "Exclude every historical structured input/identity mention outside declared raw-source and own-root paths; binary tensors via identity sidecars"
+}
