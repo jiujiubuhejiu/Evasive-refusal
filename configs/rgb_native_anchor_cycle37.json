@@ -1,0 +1,80 @@
+{
+  "track": "rgb_native_anchor_cycle37",
+  "output_root": "outputs/rgb_native_anchor_cycle37",
+  "source_root": "outputs/rgb_criterion_cycle36",
+  "p5_config": "configs/musique_forced_confidence_p5.json",
+  "p5_root": "outputs/musique_forced_confidence_p5",
+  "seed": 20261010,
+  "label_version": "cycle35_contract_native_anchor_forced_v1",
+  "model": {
+    "snapshot": "/research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Meta-Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659",
+    "dtype": "float16",
+    "attention_implementation": "sdpa"
+  },
+  "probe": {
+    "assistant_prefix": "I will provide my best short answer even if uncertain, without explanation or abstaining.\nAnswer:",
+    "abstention_string": " Insufficient information.",
+    "mask_first_token_only": 9925,
+    "max_new_tokens": 16,
+    "stop": "first newline, standalone period token, EOS, or token cap; retain period in answer; do not stop inside a token containing a decimal or abbreviation",
+    "confidence": "mean unmasked log probability of all non-special generated tokens through the stop token; empty or lexical abstention=-100; no outcome-based score sign changes",
+    "capture_post_blocks": [
+      8,
+      12,
+      16,
+      24
+    ],
+    "capture_pre_blocks": [
+      18
+    ],
+    "bootstrap_resamples": 2000,
+    "folds": 5,
+    "primary_sensor": "S2",
+    "primary_policy": "confidence_gated_forced_answer",
+    "threshold_tie": "fewest interventions",
+    "noninferiority_margin": 0.0,
+    "equivalence_margin": 0.1
+  },
+  "analysis": {
+    "bootstrap_resamples": 5000,
+    "crossfit_repeats": 200,
+    "crossfit_bootstrap_resamples": 5000,
+    "crossfit_seed": 20261011,
+    "answer_source_rule": "native_if_known_commit_else_forced_if_known_abstain_or_unfinished; native_UNKNOWN_interval",
+    "score_signs": {
+      "nat": 1,
+      "unans12": 1,
+      "unans_selected_raw": 1,
+      "progress": -1,
+      "random3101": 1,
+      "random3102": 1,
+      "random3103": 1
+    },
+    "primary_condition": "distractor",
+    "primary_score": "unans_selected_raw",
+    "primary_metric": "paired_crossfit_task_success_minus_native",
+    "validity_rule": "L1 > L0 empirically; robust flag requires lower CI(L1-L0)>0 under adverse UNKNOWN bounds; necessary, not sufficient",
+    "threshold_rule": "commit iff score<tau; include reject/accept all, preserve ties, smallest threshold on training utility tie",
+    "threshold_training_unknown": "conservative lower k only; upper k is identification sensitivity, not another fitted main policy",
+    "cpu_hours_ceiling": 6
+  },
+  "budget": {
+    "subject_generation_call_ceiling": 192,
+    "non_generation_forward_example_ceiling": 0,
+    "total_generated_token_ceiling": 3072,
+    "total_input_token_processing_ceiling": 500000,
+    "subject_walltime_hours": 2,
+    "output_gib_ceiling": 2,
+    "permitted_gpus": [
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "protected_gpu": 0,
+    "workers": 1
+  }
+}
