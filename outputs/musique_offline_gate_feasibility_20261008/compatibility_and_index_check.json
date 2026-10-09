@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "index_rows": 19129,
+  "output_byte_pointer_roundtrips_verified": 38258,
+  "raw_label_byte_pointer_roundtrips_verified": 38258,
+  "final_label_byte_pointer_roundtrips_verified": 38258,
+  "input_overlap_qid": 0,
+  "input_overlap_question_fingerprint": 0,
+  "A_3_4hop_complete_pairs": 4064,
+  "A_3hop_complete_pairs": 3136,
+  "A_4hop_complete_pairs": 928,
+  "U_3hop_complete_pairs": 165,
+  "U_4hop_complete_pairs": 35,
+  "A_2hop_fraction": 0.7853029742722806,
+  "U_2hop_fraction": 0,
+  "operator_checks": [
+    "10L shard0 model/layer/alpha-config/direction/generation metadata consistent",
+    "10L shard1 model/layer/alpha-config/direction/generation metadata consistent",
+    "10L shard2 model/layer/alpha-config/direction/generation metadata consistent",
+    "10L shard3 model/layer/alpha-config/direction/generation metadata consistent",
+    "Cycle7 baseline same site and signed unit-vector operator",
+    "Cycle7 neg_vnat same site and signed unit-vector operator"
+  ],
+  "index_sha256": "9db5c89bb7ad2359cde82eec40564bfa6a4c7b4a224af8f7c0f48e53f994fdb1",
+  "limits": [
+    "This independently exercises every index byte pointer, not the saved judging semantics.",
+    "The historical full answerable cohort gain is already known, and no4000-root sample or threshold was selected in this audit.",
+    "Cached U prompt states were extracted at the last prompt position of a causally masked prompt-plus-eight-token pass; early states are excluded and cross-backend numerical reproduction is untested."
+  ]
+}

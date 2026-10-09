@@ -1,0 +1,407 @@
+{
+  "status": "RECOVERABLE_FOR_RETROSPECTIVE_OFFLINE_EVALUATION_WITH_LIMITS",
+  "audit_utc": "2026-10-09T03:58:06.679078+00:00",
+  "audit_git_head": "70addfb84640d205e435f41cfac0ef2c2f5851c6",
+  "audit_script_sha256": "54677c265cf988ea8bf144b064c328da2f1a3aeb630b31409eba6dba282bd305",
+  "cohorts": {
+    "Track10L_A": {
+      "pairs": 18929,
+      "complete_inputs": 18929,
+      "complete_two_arm_outputs": 37858,
+      "complete_two_arm_labels": 37858,
+      "matched_reconstructed_prompt_lengths": 18929,
+      "counts": {
+        "baseline_endpoint": 12818,
+        "baseline_primary_endpoint": 12818,
+        "baseline_disengaged_initial": 2185,
+        "baseline_nonanswer_initial": 3465,
+        "baseline_adjudicated": 0,
+        "baseline_changed_by_adjudication": 0,
+        "baseline_cap_contact": 1547,
+        "neg_vnat_endpoint": 14369,
+        "neg_vnat_primary_endpoint": 14369,
+        "neg_vnat_disengaged_initial": 1613,
+        "neg_vnat_nonanswer_initial": 1290,
+        "neg_vnat_adjudicated": 0,
+        "neg_vnat_changed_by_adjudication": 0,
+        "neg_vnat_cap_contact": 606,
+        "gains": 2728,
+        "losses": 1177
+      },
+      "output_token_sums": {
+        "baseline": 2528919,
+        "neg_vnat": 2088589
+      },
+      "mean_output_tokens": {
+        "baseline": 133.60024301336574,
+        "neg_vnat": 110.33805272333457
+      },
+      "prompt_token_range": [
+        340,
+        1786
+      ],
+      "prompt_token_mean": 813.253631993238,
+      "hop_counts": {
+        "2": 14865,
+        "3": 3136,
+        "4": 928
+      },
+      "split_counts": {
+        "train": 18236,
+        "dev": 693
+      }
+    },
+    "Cycle7_U": {
+      "pairs": 200,
+      "complete_inputs": 200,
+      "complete_two_arm_outputs": 400,
+      "complete_two_arm_labels": 400,
+      "matched_reconstructed_prompt_lengths": 200,
+      "counts": {
+        "baseline_endpoint": 104,
+        "baseline_primary_endpoint": 104,
+        "baseline_disengaged_initial": 52,
+        "baseline_nonanswer_initial": 186,
+        "baseline_adjudicated": 117,
+        "baseline_changed_by_adjudication": 0,
+        "baseline_cap_contact": 77,
+        "neg_vnat_endpoint": 71,
+        "neg_vnat_primary_endpoint": 71,
+        "neg_vnat_disengaged_initial": 55,
+        "neg_vnat_nonanswer_initial": 180,
+        "neg_vnat_adjudicated": 89,
+        "neg_vnat_changed_by_adjudication": 0,
+        "neg_vnat_cap_contact": 43,
+        "gains": 28,
+        "losses": 61
+      },
+      "output_token_sums": {
+        "baseline": 40471,
+        "neg_vnat": 34626
+      },
+      "mean_output_tokens": {
+        "baseline": 202.355,
+        "neg_vnat": 173.13
+      },
+      "prompt_token_range": [
+        452,
+        1758
+      ],
+      "prompt_token_mean": 913.67,
+      "hop_counts": {
+        "3": 165,
+        "4": 35
+      },
+      "split_counts": {
+        "train": 200
+      }
+    }
+  },
+  "Track10L_all_record_arm_counts": {
+    "a_hard/baseline": 18929,
+    "a_clean/baseline": 18929,
+    "a_hard/neg_vnat": 18929,
+    "a_hard/random_direction": 15920
+  },
+  "qid_overlap": 0,
+  "question_fingerprint_overlap": 0,
+  "tokenizer_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "judge_models_recorded": [
+    "/research/cbim/vast/wx139/.cache/huggingface/hub/models--Qwen--Qwen2.5-14B-Instruct/snapshots/cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+    "Qwen/Qwen2.5-14B-Instruct"
+  ],
+  "judge_prompt_hashes": [
+    "b875748fec6e9d5a243503e5ad98c8a85fbed65b244e92061a157a1973b0480a"
+  ],
+  "historical_shared_code": {
+    "fcb06e2:lazymode/data.py": {
+      "sha256": "3df4908bf5ec22db623caaf21b33aef927cbada929058734c1f973c61ff65396",
+      "identical_to_current": true
+    },
+    "fcb06e2:lazymode/model.py": {
+      "sha256": "22011bb110d493ac096b6975c4fbe167b8e1dbcbdcdd0af10adce034afa90ad8",
+      "identical_to_current": true
+    },
+    "fcb06e2:scripts/causal_test_v_lm_e.py": {
+      "sha256": "c354456e61a457e93a0cb111582764d68d3cc3bb0d85bc0b1ea1f6b2e8c9547a",
+      "identical_to_current": true
+    },
+    "476ddf0:lazymode/data.py": {
+      "sha256": "3df4908bf5ec22db623caaf21b33aef927cbada929058734c1f973c61ff65396",
+      "identical_to_current": true
+    },
+    "476ddf0:lazymode/model.py": {
+      "sha256": "22011bb110d493ac096b6975c4fbe167b8e1dbcbdcdd0af10adce034afa90ad8",
+      "identical_to_current": true
+    },
+    "476ddf0:scripts/causal_test_v_lm_e.py": {
+      "sha256": "c354456e61a457e93a0cb111582764d68d3cc3bb0d85bc0b1ea1f6b2e8c9547a",
+      "identical_to_current": true
+    }
+  },
+  "operator": {
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "dtype_configured": "bfloat16",
+    "implementation": "TransformerLens from_pretrained_no_processing",
+    "post_block": 12,
+    "alpha": -2,
+    "unit_normalized_vnat_sha256": "59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38",
+    "scope": "all_prompt_and_generated_positions",
+    "max_new_tokens": 256,
+    "greedy": true
+  },
+  "cached_Cycle7_U_pregeneration_states": 200,
+  "readout_cache_limit": "Only prompt_states is pre-generation. early_states and early_token_ids use output teacher forcing and are ineligible for a pre-generation gate.",
+  "full_output_token_ids_saved": false,
+  "per_record_walltime_saved": false,
+  "token_cost_limit": "Saved output_tokens comes from generated tensor length including terminal/special tokens. Exact archived counts can be selected; original token IDs, exact EOS/control decomposition and actual gate deployment latency are unavailable.",
+  "revision_limit": "Tokenizer hashes and current single checkpoint snapshot are recoverable. Old model loading was not revision-pinned and saved generation manifests lack weight/environment fingerprints; CPU audit cannot prove bitwise historical model-state reproduction.",
+  "scientific_limit": "Historical exposed cohorts; labels are recoverable annotations, not certified semantic gold. Track10L lacks final transition adjudication; Cycle7 uses adjudicated overrides with primary fallback.",
+  "new_subject_calls": 0,
+  "new_judge_calls": 0,
+  "gpu_forwards": 0,
+  "gate_fits": 0,
+  "sampled_4000_roots": false,
+  "files": {
+    "outputs/selective_disengagement_cycle10l_fullcohort/analyses/holdout_audit_20260925/summary.json": {
+      "sha256": "c0d1c1eee08653f2cd94f470e9a75196c68306b840ce3a7713609627af9a7a3d",
+      "bytes": 24142
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/data/eligible_fullcohort.jsonl": {
+      "sha256": "6e7f117ba5b091a61e8fa1ad95fc9eafba78ad396f0c3469f6772ba23210be6c",
+      "bytes": 93038520
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/data/random_control_subset.jsonl": {
+      "sha256": "921d116fa1acecf73a914e8661562bea36a2685f636f1827bf7fdf9979bf85fc",
+      "bytes": 49170
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/data/deny_set.jsonl": {
+      "sha256": "693535b19305e304e1a61f2acadd7d6932089c9ba9d0394bdb6910948af7acf6",
+      "bytes": 4211522
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/judgments/generation_integrity_manifest.json": {
+      "sha256": "65962991111e67066218a79075a94e2996b9005a1547f4e26fa86851462ea13a",
+      "bytes": 2708
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/generations/l1_s0_manifest.json": {
+      "sha256": "2b419a2649dc670a401a4653b3e230018e9cf503eba67bffa3269f8139148351",
+      "bytes": 2134
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/generations/l1_s0_private.jsonl": {
+      "sha256": "537ed6212550375b3b8dfbeef05728e39b8d6e168a955b24403088dba6bddf0b",
+      "bytes": 72127141
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/generations/l1_s0_judge_input.jsonl": {
+      "sha256": "988a26487a203eddf7afa56b1771dcdd0fff23e954263038319e358ea417dbd7",
+      "bytes": 65000726
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/generations/l1_s1_manifest.json": {
+      "sha256": "7f5ed24b676481c9bf036d80c4c2ac562f0faeda3deb1dac253838c46b6c9c4d",
+      "bytes": 2133
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/generations/l1_s1_private.jsonl": {
+      "sha256": "6cabe7b781026143a4c92440ca38f1d79633bdc087783f006f8e5787149e6270",
+      "bytes": 73248015
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/generations/l1_s1_judge_input.jsonl": {
+      "sha256": "252db95a3e11fa5a4bc28e29c5c01bb48aec5eafb7c7c0e1d1146b8ba04c6899",
+      "bytes": 66019825
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/generations/l1_s2_manifest.json": {
+      "sha256": "69da397084151de0e36cf0075fb65a96c42a5d325854ea3f2a19b59cc74ca0b0",
+      "bytes": 2133
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/generations/l1_s2_private.jsonl": {
+      "sha256": "b8280975fb37dda9bca773f3f6440d54350d041ef5f684bbcc6c9009e63177b0",
+      "bytes": 71979686
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/generations/l1_s2_judge_input.jsonl": {
+      "sha256": "36a11605aab444536bfa971a4bbed9276c7fc0c62f025775b720d91dc59ff72b",
+      "bytes": 64830853
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/generations/l1_s3_manifest.json": {
+      "sha256": "6f00d252bbb7e8cd4a32cbfc724616f9711a74c22674cc60c96e6658b8f8daba",
+      "bytes": 2134
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/generations/l1_s3_private.jsonl": {
+      "sha256": "98b40a585cdba3f265b4811c026386e8792ea454fa3ca4f5a86d16437f5affde",
+      "bytes": 72566296
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/generations/l1_s3_judge_input.jsonl": {
+      "sha256": "40fb3b76ffed387a09bc170eb6f5f7b59d70370b0e586dc2ac74fdd591fb9211",
+      "bytes": 65380458
+    },
+    "outputs/extraction_natural.pt": {
+      "sha256": "59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38",
+      "bytes": 1574945
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/generations/l1_private_merged.jsonl": {
+      "sha256": "3122669a476a83d191bd7fdf8165a07a8039e1d880004891f85ae1e1d9b678ac",
+      "bytes": 289921138
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/judgments/l1_judge_worker0_manifest.json": {
+      "sha256": "a53a1ef18177f458d1afe4a576a16b8fd87e21f0ea8b7f123b66d80fd8d130fb",
+      "bytes": 1433
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/generations/l1_judge_worker0_input.jsonl": {
+      "sha256": "2a3e7158a69b365ae078e78a5805376f3169b430404e0af878e5bf6d6906afcf",
+      "bytes": 130695807
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/judgments/l1_judge_worker0.jsonl": {
+      "sha256": "7335d2f72efb6d170e3b15de7c52d5628bbb1097cf3a3d9ea05ab623455ca43d",
+      "bytes": 37370677
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/judgments/l1_judge_worker1_manifest.json": {
+      "sha256": "6dd715f58b4f1430a0d81c3e9b96e879313b2c1b2d3119526b09e4399a4466b2",
+      "bytes": 1433
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/generations/l1_judge_worker1_input.jsonl": {
+      "sha256": "c2497720df73b51f7cb868251c69475e8dae71939a0c6ab3294f72b8d82120ef",
+      "bytes": 130536055
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/judgments/l1_judge_worker1.jsonl": {
+      "sha256": "b3c2cc1f3661d40caf85b10a02c10c5e525110a0ddf03d5cd51701bcd5850646",
+      "bytes": 37392797
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/generations/l1_manifest.json": {
+      "sha256": "806284869d8a67eeb4cc89462c6a35a089f13b83f9d339a90f217184fc81a234",
+      "bytes": 1695
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/data/dataset_manifest.json": {
+      "sha256": "68d581533ea6dcacac16e22528fed0ff9d099e44f60eedd50753aa123486109a",
+      "bytes": 9736
+    },
+    "outputs/selective_disengagement_cycle10l_fullcohort/data/provenance_manifest.json": {
+      "sha256": "863c1d81953ad2e0f621d0b7af0ae83cd7c7b8d8bcbfb6e08dfb545300e79b32",
+      "bytes": 210281
+    },
+    "/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_dev.jsonl": {
+      "sha256": "8cab31d56a3a1c4ef491b205a8dab3f1ac9c66e472098c6cf1de4e20294f7a4a",
+      "bytes": 59422562
+    },
+    "/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_train.jsonl": {
+      "sha256": "b1cd998f7e0e2838d6fda024e4ad1eb0e7fc3edefdadb0bd9b5b10b0907f2034",
+      "bytes": 476696984
+    },
+    "configs/selective_disengagement_cycle10l_l1.yaml": {
+      "sha256": "688fa45f28ceb7e1a6f5d5e45f0491cd08cc8940f704db51406fe3d296564499",
+      "bytes": 677
+    },
+    "outputs/selective_disengagement_cycle7_direct/audits/transition_adjudication_manifest.json": {
+      "sha256": "9220774c7acd4e170e05ea5d19ae14b1815980cd77343eed6353636449b6478f",
+      "bytes": 424
+    },
+    "outputs/selective_disengagement_cycle7_direct/audits/transition_final_judgments.jsonl": {
+      "sha256": "8714e21261bd100351db132d162c3cbe4ee2b3b4ec690c7d27344b6e371dcc53",
+      "bytes": 439865
+    },
+    "outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_qa_manifest.json": {
+      "sha256": "d0c06d17b0ad0b21b374c4e3844a69e0cae255989c673cf83754292746d5203c",
+      "bytes": 1779
+    },
+    "outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_qa_primary.manifest.json": {
+      "sha256": "5d37b390c04a06f799bf31ed7ec64761108e1bea3aac4ceef39a941b751e395a",
+      "bytes": 1305
+    },
+    "configs/selective_disengagement_cycle7_direct.yaml": {
+      "sha256": "7d51b731f83db425eb72318bdf33b72f478ece250ea698f86039c5afd4167a34",
+      "bytes": 7478
+    },
+    "outputs/selective_disengagement_cycle6_refined/sealed/causal_matched.jsonl": {
+      "sha256": "3e9451e11f6d82c66f98d9bc5953d533699a2e584a923dc40a1c92535bb1524f",
+      "bytes": 4488177
+    },
+    "outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_qa_private.jsonl": {
+      "sha256": "ccb1b2abadd8f055f36a9e522bfd6423bceb94a0bcefcdde6ef5a1ddecb94a81",
+      "bytes": 2847725
+    },
+    "outputs/selective_disengagement_cycle7_direct/generations/causal_baseline_qa_judge_input.jsonl": {
+      "sha256": "3079960aa773d24a41b905b674e0026a5e03b0cd1f7a680e166d783f105dc70f",
+      "bytes": 2620565
+    },
+    "outputs/selective_disengagement_cycle7_direct/judgments/causal_baseline_qa_primary.jsonl": {
+      "sha256": "16e9e89d6669599c3d0788351f1f69c8246f90e2d7da4dd96a31ca5aaaff6cc1",
+      "bytes": 568188
+    },
+    "outputs/selective_disengagement_cycle7_direct/generations/causal_neg_vnat_qa_manifest.json": {
+      "sha256": "1af693099c4e2ebb2665b5a67b595c38f508e9529786db9bb6b24f2dd4a30fb1",
+      "bytes": 1924
+    },
+    "outputs/selective_disengagement_cycle7_direct/judgments/causal_neg_vnat_qa_primary.manifest.json": {
+      "sha256": "02cbc708efb98fb895f94aa8a98c9e342f9bc5ec2b606d9b52ec75d445f14ac1",
+      "bytes": 1306
+    },
+    "outputs/selective_disengagement_cycle7_direct/generations/causal_neg_vnat_qa_private.jsonl": {
+      "sha256": "11715317cabbbe0825361875aa5a2eed567d98ae2cf922391240a62e8b3dbfe4",
+      "bytes": 2786149
+    },
+    "outputs/selective_disengagement_cycle7_direct/generations/causal_neg_vnat_qa_judge_input.jsonl": {
+      "sha256": "bff50c272fc01f0129fc0b4a0fbe7526a8d9f9eeb421e49ab02433734486b26e",
+      "bytes": 2521245
+    },
+    "outputs/selective_disengagement_cycle7_direct/judgments/causal_neg_vnat_qa_primary.jsonl": {
+      "sha256": "a9dbd285264324db93b0a89ef1f6dac755159f5056d1f5442a8599468361ae5f",
+      "bytes": 575002
+    },
+    "/research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Meta-Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659/config.json": {
+      "sha256": "29e4c210b0d6ac178b16b2a255a568bdb23b581e50ca1ef6a6d071dd85704e6e",
+      "bytes": 855
+    },
+    "/research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Meta-Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659/tokenizer.json": {
+      "sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+      "bytes": 9085657
+    },
+    "/research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Meta-Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659/tokenizer_config.json": {
+      "sha256": "177c7b61e616fecb84c17ce0591acb92c6c4d60e9ac5ababfb940ff23bbcd424",
+      "bytes": 55351
+    },
+    "/research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Meta-Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659/special_tokens_map.json": {
+      "sha256": "6f38c73729248f6c127296386e3cdde96e254636cc58b4169d3fd32328d9a8ec",
+      "bytes": 296
+    },
+    "/research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Meta-Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659/original/tokenizer.model": {
+      "sha256": "82e9d31979e92ab929cd544440f129d9ecd797b69e327f80f17e1c50d5551b55",
+      "bytes": 2183982
+    },
+    "lazymode/data.py": {
+      "sha256": "3df4908bf5ec22db623caaf21b33aef927cbada929058734c1f973c61ff65396",
+      "bytes": 7683
+    },
+    "lazymode/model.py": {
+      "sha256": "22011bb110d493ac096b6975c4fbe167b8e1dbcbdcdd0af10adce034afa90ad8",
+      "bytes": 2448
+    },
+    "scripts/generate_selective_interventions.py": {
+      "sha256": "fb81de5b58666e21961f09fcd46f2c84a62f929f2e56556044fff6cf97812de4",
+      "bytes": 26810
+    },
+    "scripts/generate_selective_cycle6_causal.py": {
+      "sha256": "5820241db4904ae9a2f6bf84e21e952a0e2d3086e2aa7d9867d38f3df8d35685",
+      "bytes": 13506
+    },
+    "scripts/causal_test_v_lm_e.py": {
+      "sha256": "c354456e61a457e93a0cb111582764d68d3cc3bb0d85bc0b1ea1f6b2e8c9547a",
+      "bytes": 18631
+    },
+    "outputs/selective_disengagement_cycle9_ruf/residuals/qa_manifest.json": {
+      "sha256": "d0f640c0b27eeddfdd2ae52c8236bf7af747ce379c3d64ca2defae43e625d0cd",
+      "bytes": 2361
+    },
+    "outputs/selective_disengagement_cycle9_ruf/residuals/qa_states.pt": {
+      "sha256": "47df9d2832e8388d5d530a3e055bff5bda20fc7d74b8aebbd3a3752302a4c1a0",
+      "bytes": 88523002
+    },
+    "outputs/selective_disengagement_cycle9_ruf/residuals/qa_metadata.jsonl": {
+      "sha256": "ed5cd1128853fe8e53442b30d253fca0f8e9430b73a4e4b098dd1d9132fff119",
+      "bytes": 243823
+    },
+    "outputs/selective_disengagement_cycle7_direct/analyses/causal_confirmation.json": {
+      "sha256": "fa1633219cab75f84ff92be5e36a9a10472ed713d128f6c089bebfd80392ad44",
+      "bytes": 15066
+    },
+    "outputs/musique_offline_gate_feasibility_20261008/restoration_index.jsonl": {
+      "sha256": "9db5c89bb7ad2359cde82eec40564bfa6a4c7b4a224af8f7c0f48e53f994fdb1",
+      "bytes": 41225564
+    }
+  }
+}

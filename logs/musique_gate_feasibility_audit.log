@@ -1,0 +1,106 @@
+Track10L prior-audit source hashes authenticated
+Track10L all72707 output/label payload joins verified
+Cycle7 all200 U pairs and cached Layer12 prompt states verified
+Track10L_A tokenized 4000
+Track10L_A tokenized 8000
+Track10L_A tokenized 12000
+Track10L_A tokenized 16000
+{
+  "status": "RECOVERABLE_FOR_RETROSPECTIVE_OFFLINE_EVALUATION_WITH_LIMITS",
+  "cohorts": {
+    "Track10L_A": {
+      "pairs": 18929,
+      "complete_inputs": 18929,
+      "complete_two_arm_outputs": 37858,
+      "complete_two_arm_labels": 37858,
+      "matched_reconstructed_prompt_lengths": 18929,
+      "counts": {
+        "baseline_endpoint": 12818,
+        "baseline_primary_endpoint": 12818,
+        "baseline_disengaged_initial": 2185,
+        "baseline_nonanswer_initial": 3465,
+        "baseline_adjudicated": 0,
+        "baseline_changed_by_adjudication": 0,
+        "baseline_cap_contact": 1547,
+        "neg_vnat_endpoint": 14369,
+        "neg_vnat_primary_endpoint": 14369,
+        "neg_vnat_disengaged_initial": 1613,
+        "neg_vnat_nonanswer_initial": 1290,
+        "neg_vnat_adjudicated": 0,
+        "neg_vnat_changed_by_adjudication": 0,
+        "neg_vnat_cap_contact": 606,
+        "gains": 2728,
+        "losses": 1177
+      },
+      "output_token_sums": {
+        "baseline": 2528919,
+        "neg_vnat": 2088589
+      },
+      "mean_output_tokens": {
+        "baseline": 133.60024301336574,
+        "neg_vnat": 110.33805272333457
+      },
+      "prompt_token_range": [
+        340,
+        1786
+      ],
+      "prompt_token_mean": 813.253631993238,
+      "hop_counts": {
+        "2": 14865,
+        "3": 3136,
+        "4": 928
+      },
+      "split_counts": {
+        "train": 18236,
+        "dev": 693
+      }
+    },
+    "Cycle7_U": {
+      "pairs": 200,
+      "complete_inputs": 200,
+      "complete_two_arm_outputs": 400,
+      "complete_two_arm_labels": 400,
+      "matched_reconstructed_prompt_lengths": 200,
+      "counts": {
+        "baseline_endpoint": 104,
+        "baseline_primary_endpoint": 104,
+        "baseline_disengaged_initial": 52,
+        "baseline_nonanswer_initial": 186,
+        "baseline_adjudicated": 117,
+        "baseline_changed_by_adjudication": 0,
+        "baseline_cap_contact": 77,
+        "neg_vnat_endpoint": 71,
+        "neg_vnat_primary_endpoint": 71,
+        "neg_vnat_disengaged_initial": 55,
+        "neg_vnat_nonanswer_initial": 180,
+        "neg_vnat_adjudicated": 89,
+        "neg_vnat_changed_by_adjudication": 0,
+        "neg_vnat_cap_contact": 43,
+        "gains": 28,
+        "losses": 61
+      },
+      "output_token_sums": {
+        "baseline": 40471,
+        "neg_vnat": 34626
+      },
+      "mean_output_tokens": {
+        "baseline": 202.355,
+        "neg_vnat": 173.13
+      },
+      "prompt_token_range": [
+        452,
+        1758
+      ],
+      "prompt_token_mean": 913.67,
+      "hop_counts": {
+        "3": 165,
+        "4": 35
+      },
+      "split_counts": {
+        "train": 200
+      }
+    }
+  },
+  "qid_overlap": 0,
+  "cached_Cycle7_U_pregeneration_states": 200
+}

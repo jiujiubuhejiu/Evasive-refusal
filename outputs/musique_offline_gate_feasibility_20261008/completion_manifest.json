@@ -1,0 +1,17 @@
+{
+  "status": "COMPLETE_CPU_ONLY_FEASIBILITY_AUDIT",
+  "result": "Data recovery GO; scientific and deployment claims conditional, with no gate fitted",
+  "subject_calls": 0,
+  "judge_calls": 0,
+  "gpu_forwards": 0,
+  "sources_verified": 60,
+  "restored_pair_count": 19129,
+  "artifacts_sha256": {
+    "compatibility_and_index_check.json": "8dbeb94803ea751a6dd8fd97239b87be059e8d49dd7ff85956e77362d690c99b",
+    "matched_hop_label_inventory.json": "7dff0e3d45fe6fa9b8f0bbea3ecee374e351a9b2a2ac1b28159b119c5fc71d7a",
+    "restoration_index.jsonl": "9db5c89bb7ad2359cde82eec40564bfa6a4c7b4a224af8f7c0f48e53f994fdb1",
+    "summary.json": "23934815ee9219375e516d404722e51344bde904b3a62a6af1d5c2597e4caa73"
+  },
+  "script_sha256": "54677c265cf988ea8bf144b064c328da2f1a3aeb630b31409eba6dba282bd305",
+  "rsd_result_start_line": 12468
+}
