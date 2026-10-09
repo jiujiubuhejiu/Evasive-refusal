@@ -1,0 +1,34 @@
+{
+  "unix": 1791526808.274054,
+  "counts": [
+    [
+      "forward",
+      "complete",
+      8
+    ],
+    [
+      "generation",
+      "complete",
+      2555
+    ],
+    [
+      "generation",
+      "reserved",
+      1
+    ]
+  ],
+  "workers": [
+    {
+      "gpu": 2,
+      "items": 4300,
+      "pid": 2931668,
+      "started_unix": 1791526367.9571335
+    },
+    {
+      "gpu": 3,
+      "items": 4300,
+      "pid": 2931669,
+      "started_unix": 1791526367.8295379
+    }
+  ]
+}
