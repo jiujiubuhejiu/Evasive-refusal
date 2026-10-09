@@ -1,0 +1,26 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:04<00:13,  4.53s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:09<00:09,  4.62s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:13<00:04,  4.60s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:14<00:00,  3.19s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:14<00:00,  3.70s/it]
+RGB_FORCED_PROBES 16 /192
+RGB_FORCED_PROBES 32 /192
+RGB_FORCED_PROBES 48 /192
+RGB_FORCED_PROBES 64 /192
+RGB_FORCED_PROBES 80 /192
+RGB_FORCED_PROBES 96 /192
+RGB_FORCED_PROBES 112 /192
+RGB_FORCED_PROBES 128 /192
+RGB_FORCED_PROBES 144 /192
+RGB_FORCED_PROBES 160 /192
+RGB_FORCED_PROBES 176 /192
+RGB_FORCED_PROBES 192 /192
+{
+  "started_unix": 1791562375.5721233,
+  "elapsed_hours": 0.02855787840154436,
+  "counts": [
+    {
+      "kind": "generation",
+      "status": "complete",
+      "calls": 192,
+      "input_tokens": 259322,
+      "generated_tokens": 1143
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+WAIT_IDLE_GPU
+WAIT_IDLE_GPU
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/common/users/wx139/code/LazyMode/lazymode/rgb_anchor/cli.py", line 19, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/common/users/wx139/code/LazyMode/lazymode/rgb_anchor/cli.py", line 10, in main
+    r=run(a.config)
+      ^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/lazymode/rgb_anchor/probe.py", line 18, in run
+    with exclusive(root/'runtime/worker.lock'),gpu_lease(c,wait_seconds=60) as gpu:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/lazymode/forced_confidence/common.py", line 89, in gpu_lease
+    require(time.time() < deadline, 'No idle GPU lease within finite wait')
+  File "/common/users/wx139/code/LazyMode/lazymode/evidence_steering/contracts.py", line 19, in require
+    raise GuardError(message)
+lazymode.evidence_steering.contracts.GuardError: No idle GPU lease within finite wait
