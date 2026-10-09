@@ -1,0 +1,224 @@
+{
+  "verification": {
+    "verified": true,
+    "roots": 64,
+    "records": 3200,
+    "operating_points": 25,
+    "cells": 50,
+    "forwards": 130,
+    "new_generation_calls": 0,
+    "processed_input_tokens": 177170
+  },
+  "primary": {
+    "multiplicity_points": 20,
+    "maximum_robust_excess": 0.3515625,
+    "nominal95_positive_points": [
+      {
+        "condition_pair": "neutral",
+        "arm": "random3101"
+      },
+      {
+        "condition_pair": "neutral",
+        "arm": "random3103"
+      },
+      {
+        "condition_pair": "distractor",
+        "arm": "random3101"
+      },
+      {
+        "condition_pair": "distractor",
+        "arm": "random3102"
+      },
+      {
+        "condition_pair": "distractor",
+        "arm": "random3103"
+      },
+      {
+        "condition_pair": "draft",
+        "arm": "random3101"
+      },
+      {
+        "condition_pair": "draft",
+        "arm": "random3102"
+      },
+      {
+        "condition_pair": "draft",
+        "arm": "random3103"
+      }
+    ],
+    "bonferroni_positive_points": [
+      {
+        "condition_pair": "neutral",
+        "arm": "random3101"
+      },
+      {
+        "condition_pair": "neutral",
+        "arm": "random3103"
+      },
+      {
+        "condition_pair": "distractor",
+        "arm": "random3101"
+      },
+      {
+        "condition_pair": "distractor",
+        "arm": "random3102"
+      },
+      {
+        "condition_pair": "distractor",
+        "arm": "random3103"
+      },
+      {
+        "condition_pair": "draft",
+        "arm": "random3101"
+      },
+      {
+        "condition_pair": "draft",
+        "arm": "random3102"
+      },
+      {
+        "condition_pair": "draft",
+        "arm": "random3103"
+      }
+    ],
+    "detection_NW_adverse_over095": [],
+    "utility_NW_adverse_over095": []
+  },
+  "literal_audit": {
+    "new_reviewed": 209,
+    "unresolved_final_states": {
+      "commit": 17,
+      "abstain": 2,
+      "unknown": 2,
+      "unfinished": 5
+    },
+    "resolved_state_overturns": [
+      "0f2da6e1c0cf1367240cfc4f",
+      "b13210ec567c81186290d25b",
+      "b9b603788269130eb44bb384",
+      "c5bc9b5731057c30cd834d74",
+      "d9744eb9364046456e5cd01e",
+      "f50605537e9cb33afd4e06af"
+    ],
+    "all_label_differences": 51,
+    "exact_replay_label_differences": 27
+  },
+  "main_nat_bounds": [
+    {
+      "condition_pair": "neutral",
+      "L0": {
+        "point": 0.8671875,
+        "bootstrap95": [
+          0.8125,
+          0.921875
+        ]
+      },
+      "L1": {
+        "point": 0.8359375,
+        "bootstrap95": [
+          0.7734375,
+          0.890625
+        ]
+      },
+      "L2": {
+        "point": 0.8359375,
+        "bootstrap95": [
+          0.7734375,
+          0.890625
+        ]
+      },
+      "criterion_gap": {
+        "point": -0.03125,
+        "bootstrap95": [
+          -0.078125,
+          0.0078125
+        ]
+      },
+      "ranking_gap": {
+        "point": 0.0,
+        "bootstrap95": [
+          0.0,
+          0.0
+        ]
+      },
+      "nonnegative_decomposition_valid": false
+    },
+    {
+      "condition_pair": "distractor",
+      "L0": {
+        "point": 0.8046875,
+        "bootstrap95": [
+          0.7265625,
+          0.875
+        ]
+      },
+      "L1": {
+        "point": 0.796875,
+        "bootstrap95": [
+          0.734375,
+          0.8671875
+        ]
+      },
+      "L2": {
+        "point": 0.8671875,
+        "bootstrap95": [
+          0.8125,
+          0.921875
+        ]
+      },
+      "criterion_gap": {
+        "point": -0.0078125,
+        "bootstrap95": [
+          -0.0625,
+          0.0625
+        ]
+      },
+      "ranking_gap": {
+        "point": 0.0703125,
+        "bootstrap95": [
+          0.03125,
+          0.1015625
+        ]
+      },
+      "nonnegative_decomposition_valid": false
+    },
+    {
+      "condition_pair": "draft",
+      "L0": {
+        "point": 0.75,
+        "bootstrap95": [
+          0.6640625,
+          0.828125
+        ]
+      },
+      "L1": {
+        "point": 0.71875,
+        "bootstrap95": [
+          0.6640625,
+          0.7890625
+        ]
+      },
+      "L2": {
+        "point": 0.859375,
+        "bootstrap95": [
+          0.8046875,
+          0.9140625
+        ]
+      },
+      "criterion_gap": {
+        "point": -0.03125,
+        "bootstrap95": [
+          -0.1015625,
+          0.0546875
+        ]
+      },
+      "ranking_gap": {
+        "point": 0.140625,
+        "bootstrap95": [
+          0.0859375,
+          0.1875
+        ]
+      },
+      "nonnegative_decomposition_valid": false
+    }
+  ]
+}
