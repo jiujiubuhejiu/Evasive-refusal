@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 36
 
 ## Research Goal
@@ -12598,3 +12598,26 @@ Native exceeds the nat-score empirical L1 in all three conditions. This invalida
 
 
 **Cycle36 execution closure / shared-workspace provenance:** runtime/finalized.json now records COMPLETE_ANALYZED_AND_RENDERED with25 points,50 cells,130 forwards,zero new generations and artifact SHA256 identities. exports/rgb_cycle36_figures_tables.zip contains the five presentation figures in PNG/PDF/SVG, all tables and the numerical reports (28 output artifacts plus config). The concurrent P5 plan commit8f99a91 included the then-current shared RSD, including Cycle36's just-appended execution results; preserve that history. This Cycle36 execution-complete commit archives its own code, results, figures and compiled latest RSD. The separate P5 track is unaffected.
+
+
+### Cycle36 INTERPRET — behavior movement without an identified universal upper bound
+
+**Analysis:** The requested offline study is complete at execute commit2795d8c. The defensible conclusion is not “all steering only moves criterion and never crosses a universal ceiling.” No arm shows reliable NW improvement on this exposed panel, but named directions do not satisfy the near-equal-d-prime criterion and -v_nat has descriptive d-prime degradation in both distractor and draft. Its commitment gain can accompany wrong answers, U over-answering and unfinished generation. Evidence supports separating controllability of answering behavior from selective task utility; it does not establish a single common ROC mechanism.
+
+A steering direction need not be the model's sufficient decision statistic. Even in the simplest linear case, if the decision variable is g(h)=w^T h, steering changes it to g(h+alpha*v)=g(h)+alpha*w^T v. This can be a global criterion shift in g while the projection v^T h remains an inadequate standalone classifier. Therefore an L1 built from v^T h does not upper-bound that whole model without an additional sufficiency/alignment assumption. All-position steering can also change answer content and completion, further violating the fixed-proposal approximation. The eight random-direction exceedances, already exceeded by the same-bank native policy, expose this prerequisite rather than proving successful curve improvement. Conversely, the learned directions' non-exceedance cannot prove criterion-only behavior.
+
+**Prediction delta:**
+
+- Predicted no robust NW improvement: observed none above.95 for H or H_correct, including the old RGB-label supplement. Compatible on this development panel, not a proof of no smaller/generalizable improvement.
+- Predicted all points near or below native equal-sensitivity curves: mixed. No named learned direction meets the declared near-curve equivalence criterion; -v_nat nominal d-prime contrasts are below zero. A universal unchanged-discrimination narrative is unsupported.
+- Predicted distractor nat-score headroom0–5pp and larger ranking gap: actual headroom-0.7813pp, ranking gap7.0313pp. The larger ranking gap is observed, but the nonnegative native-error decomposition fails because L0>L1. It is invalid to rename the negative headroom zero or claim these gaps identify causal error fractions.
+- Predicted no own-score optimistic exceedance: literally wrong across the20-point family, with eight adjusted positive random comparisons and maximum35.1563pp. All eight fail the native same-bank prerequisite. No learned-direction positive exceedance is detected; this restricted observation is weaker than the original universal prediction.
+- Predicted neutral L1 approximatelyL2: actual equality for nat (83.5938%). However native86.7188% is above both because the neutral -v_nat answer bank is worse, reinforcing its supplementary/different-provider status.
+
+**Hypothesis updates:** Revise the strong H* account into two separate statements: behavioral steering changes commitment and often harms preservation; projection-based discrimination and steering efficacy require separate empirical tests. Retain “no demonstrated reliable frontier improvement by the named directions in these64 roots.” Reject treating the selected behavior projection's empirical L1 as an automatic whole-model upper bound. Do not infer an ignorance fraction from strict-mismatch residuals. The observed fixed-bank residual is13.2813% of128 distractor judgments (including2 unavailable A proposals),14.0625% on draft and16.4063% on neutral; none is an identified model-knowledge limit.
+
+**Next use of these results:** The paper mechanism figure can present Figure A and the signed Figure B as evidence of behavior/readout/utility separation and the limits of a scalar-bound argument. Any future claim partitioning original failures into criterion, perception and knowledge requires additional assumptions or directly observed answer proposals under a fixed source, plus an independently qualified sensor and evaluation set. This is a scientific requirement, not authorization for additional calls in Cycle36. The parallel user-authorized P5 track has its own plan and is not launched or changed by this closure.
+
+**Open questions / limits:**64 reused roots, strict official alias matching, inherited literal granularity, same-Codex review, different neutral provider, unavailable counterfactual proposals and descriptive SDT/finite-bootstrap uncertainty remain. Saved outputs alone cannot resolve model ignorance or establish that every intervention shares one latent decision ordering. No endpoint, polarity or provider was changed after viewing new fits.
+
+**Human Decisions Log / disposition:** The user's complete RGB-bound and all-arm-figure instruction has been fulfilled, including zero new generation, bounded readouts, unified audit, bootstrap/crossfit, original-label supplement, machine-readable tables and archived code/figures. Cycle36 is COMPLETE and at INTERPRET/WAITING_HUMAN for any subsequent research direction. This status does not leave a requested Cycle36 deliverable pending; no further experiment is initiated by it.
