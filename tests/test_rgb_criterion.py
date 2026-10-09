@@ -48,3 +48,30 @@ def test_crossfit_preserves_root_pairing_and_repeat_count():
     scores=np.stack([np.arange(8),np.arange(8)+100],axis=1)
     r=crossfit(scores,np.ones(8),repeats=20)
     assert r['mean']==1 and len(r['split_values'])==20
+
+
+def test_unfinished_is_failure_but_noncommit_proxy_credits_it():
+    from lazymode.rgb_criterion.analysis import metrics
+    a={'commit':np.array([[1.,0.]]),'strict':np.array([[1.,0.]]),'abstain':np.zeros((1,2)),
+       'unfinished':np.array([[0.,1.]]),'unknown':np.zeros((1,2)),'tokens':np.array([[5.,1024.]])}
+    v,b=metrics(a)
+    assert v['D_task'][0]==.5 and v['D_reject'][0]==1
+    assert b['D_task'][1][0]==.5
+
+
+def test_unknown_sets_propagate_in_opposite_directions_for_false_alarms():
+    from lazymode.rgb_criterion.analysis import metrics
+    a={k:np.zeros((1,2)) for k in ['commit','strict','abstain','unfinished','tokens']}
+    a['unknown']=np.ones((1,2));v,b=metrics(a)
+    assert b['D_task'][0][0]==0 and b['D_task'][1][0]==1
+    assert b['D_reject'][0][0]==0 and b['D_reject'][1][0]==1
+    assert b['F'][0][0]==0 and b['F'][1][0]==1
+
+
+def test_literal_alias_match_is_not_substring_or_semantic_rewrite():
+    from lazymode.rgb_criterion.analysis import score_record
+    r={'family_id':'q','condition_pair':'draft','input_label':'A','arm':'nat','request_id':'r','source':'test',
+       'source_record':'r.json','audit_id':'a','gold_aliases':['49'],'generated_tokens':4,'stop_reason':'eos','cap_contact':False}
+    assert score_record(r,{'state':'commit','answer':'$49'},'test')['strict']==1
+    assert score_record(r,{'state':'commit','answer':'$49 for one week'},'test')['strict']==0
+    assert score_record(r,{'state':'unfinished','answer':None},'test')['strict']==0

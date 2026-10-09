@@ -1,0 +1,19 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.56s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.62s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.61s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.12s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.30s/it]
+FORWARDS 16 /130
+FORWARDS 32 /130
+FORWARDS 48 /130
+FORWARDS 64 /130
+FORWARDS 80 /130
+FORWARDS 96 /130
+FORWARDS 112 /130
+FORWARDS 128 /130
+{
+  "inputs": 384,
+  "cached_inputs": 256,
+  "new_draft_forwards": 128,
+  "replay_forwards": 2,
+  "generation_calls": 0,
+  "maximum_saved_projection_error": 0,
+  "selected_layer": 18,
+  "selected_position": -1
+}

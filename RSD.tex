@@ -14900,4 +14900,13 @@ The Track10L audit additionally authenticates all72707 generated records and all
 
 
 
+\subsection*{Cycle36 EXECUTE — prompt readouts complete, statistical implementation frozen}
+
+\noindent \textbf{Forward accounting:} outputs/rgb\_criterion\_cycle36/reports/forward\_verification.json records130/130 prompt-only forwards completed,177170 processed input tokens,zero generated tokens, and43.2seconds from first ledger reservation (model loading excluded). Both anchor forwards reproduce common-port states, native-port states and next-token logits exactly. All256 cached projections reproduce saved scalar readouts with maximum absolute error0. Draft128 plus cached256 inputs now have all seven fixed scores; native unans uses saved pre-block18,last-position port.
+
+
+\noindent \textbf{Statistical implementation / code review:} Added analysis.py and plot.py, with25 working points,50 cells,21 common-answer-bank bounds,21 pure-detection bounds,20 own-score/own-answer-bank comparisons, paired-root5000 bootstrap draws and200 repeated half-split crossfits. Targeted suite logs/cycle36\_tests\_analysis.log passes11 tests, including unfinished-vs-rejection accounting, UNKNOWN directionality and literal strict matching. Same-Codex review verified all/none endpoints, tie-preserving thresholds, reoptimization inside every bootstrap, no post-outcome score sign/provider choice, no treating UNKNOWN as known abstention and no clipping invalid decompositions. No external code-review service is available. Freeze this implementation before computing numerical results; prior predictions and all endpoints remain unchanged.
+
+
+
 \end{document}
