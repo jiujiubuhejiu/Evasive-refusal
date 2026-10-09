@@ -412,3 +412,9 @@ Reopened A107 Sections2.1–2.2 and A108 Sections3–3.2: generate intended beha
 | A111 | [Hautus (1995), Corrections for extreme proportions](https://link.springer.com/article/10.3758/BF03203619); official abstract and correction description | Add0.5 to all four contingency counts for finite descriptive d-prime at extreme proportions. | Finite correction does not validate equal-variance Gaussian SDT or identify a neural criterion. |
 
 A95/A98/A106 were reopened for this analysis. A fixed-score empirical threshold frontier differs from an equal-variance SDT curve fitted to one behavioral operating point. Fixed-answer-bank utility bounds require an invariant answer proposal; single-arm strict failure does not demonstrate absent model knowledge. These are mathematical/identification qualifications, not paper-reported steering results.
+
+## Missing-premise long reasoning (2026-10-09)
+
+| ID | Primary source / read scope | Relevance | Boundary |
+|---|---|---|---|
+| A112 | [Fan et al., MiP-Overthinking v1](https://arxiv.org/html/2504.06514v1), Sections2.2,3.1,4.1 and AppendixD; [official repository](https://github.com/tianyi-lab/MiP-Overthinking), data/gsm8k.json and eval.py inspected | Paired premise removal supports answerable/unanswerable comparisons; the paper reports early expressed suspicion followed by continued reasoning and failed abstention. | Reported models differ from Qwen3-1.7B. Expressed suspicion is not direct evidence of an internal belief, and the paper does not establish the causal effect of this project's frozen deadline operator. |
