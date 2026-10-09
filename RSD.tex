@@ -15089,4 +15089,13 @@ A steering direction need not be the model's sufficient decision statistic. Even
 
 
 
+\subsection*{Cycle37 EXECUTE — exact P5 interface and192 RGB inputs prepared}
+
+\noindent \textbf{Prelaunch evidence:} outputs/rgb\_native\_anchor\_cycle37/reports/preparation.json authenticates192 A inputs across64 roots and three conditions. Original RGB prompt/token IDs are exact; appending the frozen P5 prefix preserves every original token boundary. Worst-case261251 processed input tokens fit the500000 cap. logs/cycle37\_probe\_reuse\_tests.log reports9/9 existing P5 tests passed, including recording noninterference, suffix-KV cropping and stopping/measurement behavior. No RGB forced answer has been generated at this checkpoint.
+
+
+\noindent \textbf{Code Architecture / freeze:} lazymode/rgb\_anchor isolates source authentication, input preparation, a192-call wrapper invoking P5 Subject.probe verbatim, immutable receipts/hidden states and blind literal packets. The reused P5 model/decoding methods and files remain unchanged; old Cycle36 artifacts authenticate before source preparation and before generation. Stage hashes bind both adapter and reused subject code. Existing P5 qualification is reused without extra model forwards; one idle leased GPU, no intervention, no semantic judge calls and no retry of unresolved reservations. Generic decision\_frontier schema/statistics development is separate and will be frozen before analysis.
+
+
+
 \end{document}
