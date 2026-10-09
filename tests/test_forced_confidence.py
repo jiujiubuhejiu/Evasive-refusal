@@ -29,6 +29,68 @@ def test_vector_sign_and_norm():
     assert p['cosine'] == .8
 
 
+def test_threshold_ties_none_and_neutral():
+    from lazymode.forced_confidence.statistics import threshold
+    assert np.isinf(threshold([1, 1], [1, 0], [0, 1]))
+    assert threshold([1, 2, 3], [0, 1, 1], [1, 0, 1]) == 2
+    assert np.isinf(threshold([1, 2], [0, 0], [1, 1]))
+    assert threshold([1, 2], [1, 1], [0, 0]) == 1
+
+
+def test_test_labels_cannot_affect_own_fold_route():
+    from lazymode.forced_confidence.statistics import crossfit
+    rng = np.random.default_rng(3)
+    features = rng.normal(size=(50, 2))
+    folds = np.arange(50) % 5
+    y = (features[:, 0] > 0).astype(float)
+    a = crossfit(features, folds, y, np.zeros(50), np.zeros(50))
+    changed = y.copy(); changed[folds == 0] = 1 - changed[folds == 0]
+    b = crossfit(features, folds, changed, np.zeros(50), np.zeros(50))
+    for name in a[0]:
+        assert np.array_equal(a[0][name][folds == 0], b[0][name][folds == 0])
+        assert np.array_equal(a[1][name][folds == 0], b[1][name][folds == 0])
+
+
+def test_unknown_and_unanswerable_are_different_endpoints():
+    from lazymode.forced_confidence.analysis import bounds
+    assert bounds('UNKNOWN') == (0, 1)
+    assert bounds('CORRECT', unanswerable=True) == (0, 0)
+    assert bounds('ABSTAIN', unanswerable=True) == (1, 1)
+    assert bounds('ABSTAIN') == (0, 0)
+
+
+def test_grouped_auc_and_root_means():
+    from lazymode.forced_confidence.statistics import auc_interval, root_means
+    assert np.array_equal(root_means([1, -1, 1, 1], ['a', 'a', 'b', 'b']), [0, 1])
+    r = auc_interval([0, 1, 0, 1], [0, 1, 0, 1], ['a', 'a', 'b', 'b'], resamples=20)
+    assert r['estimate'] == 1 and r['ci95'] == [1, 1]
+
+
+def test_fallback_policy_pays_probe_even_when_it_never_triggers():
+    from lazymode.forced_confidence.analysis import policies
+    rs = []
+    for root in range(10):
+        for u in [False, True]:
+            rs.append({'qid': str(root), 'item_id': f'{root}/{u}', 'fold': root % 5,
+                'condition': 'u_official' if u else 'a_hard', 'low': float(not u),
+                'high': float(not u), 'native': 1., 'label': 'CORRECT',
+                'arms': {'baseline': {'output_tokens': 20, 'final_judgment':
+                    {'response_action': 'NONANSWER' if u else 'ANSWER'}}},
+                'probe': {'S2': -2. if u else -.1, 'p_abs_literal_logprob': -1. if u else -8.,
+                    'answer_text': 'entity', 'cost': {'generated_tokens': 3, 'original_prompt_tokens': 100,
+                        'forced_prefix_tokens': 19, 'abstention_teacher_forced_suffix_processed': 3},
+                    'projections': {n: {'original': {'unit_dot': float(u)}}
+                                    for n in ['nat', 'unans12', 'unans_native']}}})
+    result, _ = policies(rs, {'probe': {'bootstrap_resamples': 10}})
+    p = result['policies']['S2/native_fallback']
+    assert p['trigger_rate'] == 0
+    assert p['mean_generated_tokens'] == 23
+    assert p['generation_token_savings']['estimate'] == -3
+    assert p['U_answer_or_nonempty_nonabstention_proposal_bounds'] == [0, 0]
+    assert p['mean_input_tokens_shared'] == 122
+    assert p['mean_input_tokens_no_sharing'] == 222
+
+
 def test_causal_suffix_crop_and_capture_noninterference():
     import torch
     from transformers import LlamaConfig, LlamaForCausalLM
@@ -58,4 +120,3 @@ def test_causal_suffix_crop_and_capture_noninterference():
         a = m(torch.tensor([[13]]), past_key_values=captured.past_key_values, use_cache=True).logits
         b = m(torch.tensor([[13]]), past_key_values=fresh.past_key_values, use_cache=True).logits
         assert torch.allclose(a, b, atol=1e-6)
-
