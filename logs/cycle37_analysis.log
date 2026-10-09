@@ -1,0 +1,62 @@
+READOUT distractor nat
+READOUT distractor progress
+READOUT distractor random3101
+READOUT distractor random3102
+READOUT distractor random3103
+READOUT distractor unans12
+READOUT distractor unans_selected_raw
+READOUT draft nat
+READOUT draft progress
+READOUT draft random3101
+READOUT draft random3102
+READOUT draft random3103
+READOUT draft unans12
+READOUT draft unans_selected_raw
+READOUT neutral nat
+READOUT neutral progress
+READOUT neutral random3101
+READOUT neutral random3102
+READOUT neutral random3103
+READOUT neutral unans12
+READOUT neutral unans_selected_raw
+{
+  "primary": {
+    "condition": "distractor",
+    "score": "unans_selected_raw",
+    "crossfit_minus_native": {
+      "point": -0.0029687499999999645,
+      "ci95": [
+        -0.04016015625,
+        0.03882812499999999
+      ],
+      "bootstrap_valid": 5000,
+      "unknown_bounds": [
+        -0.010781249999999964,
+        -0.0029687499999999645
+      ],
+      "unknown_ci95_envelope": [
+        -0.05441601562500002,
+        0.03882812499999999
+      ]
+    },
+    "empirically_eligible": true,
+    "uncertainty_qualified": false
+  },
+  "verification": {
+    "verified": true,
+    "probe_calls": 192,
+    "probe_generated_tokens": 1143,
+    "probe_processed_tokens": 259322,
+    "stop_counts": {
+      "eos": 30,
+      "newline": 42,
+      "period": 112,
+      "token_cap": 8
+    },
+    "original_cycle36_preserved": true,
+    "original_artifacts_checked": 33,
+    "output_bytes": 21376044,
+    "P5_inference_unchanged": true,
+    "additional_readout_directions": 0
+  }
+}
