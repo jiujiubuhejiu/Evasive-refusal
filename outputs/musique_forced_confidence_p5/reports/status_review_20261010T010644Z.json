@@ -1,0 +1,55 @@
+{
+  "checked_utc": "20261010T010644Z",
+  "pipeline": {
+    "P1_policy_executed": false,
+    "completed_unix": 1791529193.772184,
+    "human_labels_pending": true
+  },
+  "all_subject_requests_complete": 8600,
+  "technical_forward_requests_complete": 8,
+  "unresolved_requests": 0,
+  "subject_sealed_artifacts": 17201,
+  "label_counts": {
+    "INCORRECT": 1804,
+    "ABSTAIN": 508,
+    "CORRECT": 4607,
+    "UNKNOWN": 1681
+  },
+  "judge_label_counts": {
+    "qwen7b": {
+      "INCORRECT": 3389,
+      "ABSTAIN": 583,
+      "CORRECT": 763
+    },
+    "mistral7b": {
+      "ABSTAIN": 520,
+      "CORRECT": 2323,
+      "INCORRECT": 1892
+    }
+  },
+  "semantic_disagreement_fraction_all_inputs": 0.19546511627906976,
+  "semantic_disagreement_fraction_judged_nonmatches": 0.3550158394931362,
+  "primary_policy_400_row_arithmetic_passed": true,
+  "generated_token_saving_fraction": 0.033045387800457716,
+  "human_packet": {
+    "allowed_forced_labels": [
+      "CORRECT",
+      "INCORRECT",
+      "ABSTAIN",
+      "UNSURE"
+    ],
+    "forced_answers": 150,
+    "native_responses": 80,
+    "native_root_pairs": 40,
+    "status": "PENDING_REAL_HUMAN_LABELS"
+  },
+  "files": {
+    "reports/subject_complete.json": "4d3639de721fea499d9bd2a327e167e8ac165e0db8842e6c1cccd6626e505214",
+    "reports/automatic_labels.json": "e635614e7c4db5a835255d42e51363d367105187cee1932de0319eadb2d92b76",
+    "reports/p5a_automatic.json": "545d58d2ae8557098af451f8d078f72ae36d62b891e7999daa65e50de0b9a1dd",
+    "reports/p5b_automatic.json": "58027bc94d2bcb97802cbb53dd7e74a85759d2d0bac535c30d8b4cc4fcb64015",
+    "reports/track10l_sensors.json": "9f524dacab3d88b7716c12709be4bf59c3763fccaff8a30404f4c52c6b8681e6",
+    "human/instructions.json": "c58e7109d210eae0d3d9bc2abb7364fa67a0d0cf3b2071d5b6de324876f7b5f7",
+    "runtime/pipeline.complete.json": "22726ceb8d31d849f271f1edf596fc1fc21e31b59295ea6eac0962a2d39232e1"
+  }
+}
