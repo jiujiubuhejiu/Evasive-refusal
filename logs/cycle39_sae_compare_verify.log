@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "rows": 800,
+  "questions": 200,
+  "paired_bootstrap_draws_verified": 10000,
+  "bootstrap_scalar_checks": 30000,
+  "historical_sae_point_and_interval_reproduced": true,
+  "sources_unchanged": true,
+  "figure_points_match_comparison": true,
+  "model_calls": 0,
+  "method": "SciPy midranks and rng.choice replay independent of analysis functions; same Codex author.",
+  "artifacts": {
+    "sae_readout_compare.json": {
+      "bytes": 1552,
+      "sha256": "7f29d5a8711abab19c80f2d5fdeed2e4f7dc454ed057eca1c7241db7f6fb0761"
+    },
+    "sae_readout_compare_bootstrap.npz": {
+      "bytes": 218043,
+      "sha256": "48f40f1b5404c9f3872643eb4b29c2608b178e059b508750c3358533dcbe5d26"
+    },
+    "signal_organization_values.json": {
+      "bytes": 2171,
+      "sha256": "6e1b8be46d61863fcaba389d2b486345e73c8109e2445758eee2c469b2340d25"
+    },
+    "signal_organization.pdf": {
+      "bytes": 17917,
+      "sha256": "b9cc37415402264c5c668b8442cc0720862c809da70d6e665421259a990ce89e"
+    },
+    "signal_organization.png": {
+      "bytes": 120815,
+      "sha256": "75680e81a16646ef0f7231687b628a94b3f8dd365a5b88fa32ec854a5abefd30"
+    }
+  }
+}

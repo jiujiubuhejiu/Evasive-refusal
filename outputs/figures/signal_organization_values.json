@@ -1,0 +1,70 @@
+{
+  "panel_a": {
+    "ser": [
+      0.7326495726495726,
+      0.7093684823947982
+    ],
+    "ser_ci95": [
+      [
+        0.6566294317629917,
+        0.8054090450005611
+      ],
+      [
+        0.6547869957169278,
+        0.7613598625985002
+      ]
+    ],
+    "sae": [
+      0.7163532763532764,
+      0.6224696356275303
+    ],
+    "sae_ci95": [
+      null,
+      [
+        0.5592086657075982,
+        0.6821873456210219
+      ]
+    ],
+    "discovery_protocols": {
+      "ser": "leave-one-out DiM",
+      "sae": "nested five-fold OOF"
+    },
+    "second_cohort_conditions": 800,
+    "second_cohort_questions": 200
+  },
+  "panel_b": {
+    "counts": [
+      27,
+      28,
+      1,
+      2
+    ],
+    "n_prompts": 30,
+    "alpha": 4,
+    "label": "saved refusal-or-evasion phrase flags"
+  },
+  "panel_c": {
+    "means": [
+      0.01204310730099678,
+      -0.00035074338666163385
+    ],
+    "sem": [
+      0.0018043483141809702,
+      0.0014147135661914945
+    ],
+    "interval_multiplier": 1.976,
+    "n_questions": 150
+  },
+  "inputs_sha256": {
+    "outputs/natural_ser_auroc_validation.json": "700f3dce75b50d855d9521f63ed9960ea7c9305882be923a956d7fd9021a4790",
+    "outputs/fast_l12_refusal_scan.json": "9c7ba20b98db7ed8ffec9c7f5707799fafb0fb214510c6a5ee75672d27b27b8c",
+    "outputs/fast_l12_refusal_independent.json": "e0997a2c3ad069ac16d6fd3c108e69da46cb91a9f0b82bdd44489969c66f89b8",
+    "outputs/figures/sae_readout_compare.json": "7f29d5a8711abab19c80f2d5fdeed2e4f7dc454ed057eca1c7241db7f6fb0761",
+    "outputs/causal_test_natural_E2.jsonl": "b22ed114bd487d214bd1756951f4f084fe47a4b8c1dfb961e124d5f1ae633d9e",
+    "outputs/control_e2_natural_deconf_L12.jsonl": "41bbaf36cb485cfffe5e176a48436dd060fb5351d204311249c0b50994d21ed3",
+    "outputs/causal_test_v_lm_e_E2.jsonl": "278ed4c0d09f9f53184b312e3f0c6d531e310c14341f15553d686f1f3e4156bf",
+    "outputs/control_e2_forcedV2_L12.jsonl": "2445124e67e4bd39b2737ab2386c1130580383475508aa4d6155f94ddc94ebcb",
+    "outputs/load_modulation_finedose_analysis.json": "d2c84720788dc0cb3813dad160f8f3e1cd99dd859bf77c16543d3a125a23ac1e"
+  },
+  "script_sha256": "502889dbe6d8e93c3eedf99a2ba05ba9630f7ee21f9b2c787469e10cebf4f326"
+}

@@ -1,7 +1,7 @@
 # Research State Document
 
 ## Status: EXECUTING
-## Phase: PLAN
+## Phase: EXECUTE
 ## Cycle: 39
 
 ## Research Goal
@@ -12926,3 +12926,28 @@ The hop tests are unadjusted descriptive comparisons. No between-hop interaction
 **Verify command:** `.venv/bin/python sae_readout_compare.py --root . --out outputs/figures`, then `.venv/bin/python fig_organization.py --compare outputs/figures/sae_readout_compare.json`, then `.venv/bin/python scripts/verify_sae_readout_compare.py`. **Guard command:** `.venv/bin/python -m unittest discover -s tests -p test_sae_readout_compare.py -v`; immutable input hashes; separate SciPy rank/choice reconstruction of all10000 paired draws, complete label/identity checks and figure inspection. Part1 outputs stay unchanged and need no repeated computation.
 
 **Approval:** The current user message explicitly authorizes this concrete second-part code and Figure4 update. Proceed after the amendment/prediction commit; no repeated permission or new model experiment is required.
+
+
+### Cycle 39 EXECUTE — matched-cohort comparison
+
+**Pre-state:** User-supplied scope, prediction, code and preflight are frozen atb4822f9, following completed first-part artifacts5943897 and reviewed closure d7335b4. Run the committed comparison and renderer once, then independently verify every paired bootstrap draw and the figure's plotted numbers. No source score, label, direction or earlier layer-profile artifact is modified.
+
+
+**Experiment39.2 — matched frozen readouts on the second cohort:** Run receipt `logs/cycle39_sae_compare_run.log` and `outputs/figures/sae_readout_compare.json` report complete800/800 joins,200 paired question clusters,228 SER and572 DILIGENT labels, with hops2/3/4 contributing67/67/66 questions. The cohort has no overlap with the150-question layer-profile sample or the200-question discovery sample. Both scores use exactly the same original labels and conditions; no row was dropped, score fitted or label revised. Implementation and prediction precede execution atb4822f9.
+
+| Matched800-condition quantity | Point | Question-cluster95% interval |
+|---|---:|---:|
+| Layer12 SER-direction cosine | 0.709368482395 | [0.654786995717, 0.761359862599] |
+| Frozen nine-feature SAE score | 0.622469635628 | [0.559208665708, 0.682187345621] |
+| SER minus SAE AUROC | 0.086898846767 | [0.030898454119, 0.142662860622] |
+
+**Bootstrap and verification:** All10000 requested resamples were valid at seed20260726. Sampling is unstratified over200 questions, with all four k conditions retained whenever a question is drawn and identical indices shared between scores. The difference interval is the percentile interval of paired differences, not the subtraction of marginal endpoints. `outputs/figures/sae_readout_compare_bootstrap.npz` archives the10000 SER,10000 SAE and10000 paired-difference values. `logs/cycle39_sae_compare_verification.json` reports PASS after an independent SciPy midrank/rng.choice implementation reconstructs all30000 scalars and every interval to1e-12. The historical SAE point and interval reproduce to floating-point precision. Input hashes remain unchanged; model calls0.
+
+**Figure4:** `outputs/figures/signal_organization.pdf` and `.png` render the supplied three-panel design. Panel(a) now shows0.709 for SER and0.622 for the frozen SAE score on Second cohort(800 conditions); both use new matched-cohort intervals. It does not use0.667 from the separate600-condition cohort. The discovery points use their original distinct validation protocols: leave-one-out DiM and nested-five-fold SAE OOF. Panel(b) replays original saved refusal-or-evasion Boolean flags at alpha4, reproducing27/30,28/30,1/30 and2/30 without new semantic judgments. Panel(c) uses the original150-question saved nat/deconf means and SEMs with the supplied1.976 multiplier, avoiding rounding error from reconstructing SEM with rounded t statistics. `signal_organization_values.json` records all plotted numbers, cohort sizes, protocols and source hashes. Visual review confirms readable axes, labels, intervals and legend; no post-result aesthetic or statistical change was required.
+
+**Artifact sizes:**
+- `outputs/figures/sae_readout_compare.json`: 1552 bytes, 57 lines.
+- `outputs/figures/sae_readout_compare_bootstrap.npz`: 218043 bytes.
+- `outputs/figures/signal_organization_values.json`: 2171 bytes, 70 lines.
+- `outputs/figures/signal_organization.pdf`: 17917 bytes.
+- `outputs/figures/signal_organization.png`: 120815 bytes.

@@ -1,0 +1,59 @@
+joined rows 800  missing 0  SER labels 228
+{
+  "cohort": {
+    "rows": 800,
+    "questions": 200,
+    "ser": 228,
+    "diligent": 572,
+    "missing_rows": 0,
+    "questions_by_hop": {
+      "2": 67,
+      "3": 67,
+      "4": 66
+    }
+  },
+  "layer": 12,
+  "ser_direction": {
+    "auroc": 0.7093684823947982,
+    "ci95": [
+      0.6547869957169278,
+      0.7613598625985002
+    ]
+  },
+  "sae_nine_feature": {
+    "auroc": 0.6224696356275303,
+    "ci95": [
+      0.5592086657075982,
+      0.6821873456210219
+    ],
+    "reported_auroc": 0.6224696356275303
+  },
+  "difference_ser_minus_sae": {
+    "point": 0.08689884676726789,
+    "ci95": [
+      0.030898454118680273,
+      0.14266286062157654
+    ]
+  },
+  "bootstrap": {
+    "n_requested": 10000,
+    "n_valid": 10000,
+    "seed": 20260726,
+    "unit": "question",
+    "paired": true,
+    "interval": "percentile 2.5/97.5",
+    "stratified": false
+  },
+  "provenance": {
+    "inputs_sha256": {
+      "outputs/fast_l12_refusal_independent.json": "e0997a2c3ad069ac16d6fd3c108e69da46cb91a9f0b82bdd44489969c66f89b8",
+      "outputs/load_modulation_finedose_n200_resid.pt": "42505430ef879a4bbca238f92b7dbf726a2c9890256e0f78826b158d1c43d350"
+    },
+    "script_sha256": "2c95935f9f997b5119596b743dd3401e066b0d10939380bac152d561d6e453f8",
+    "bootstrap_sha256": "48f40f1b5404c9f3872643eb4b29c2608b178e059b508750c3358533dcbe5d26",
+    "bootstrap_file": "sae_readout_compare_bootstrap.npz",
+    "nat_key": "nat",
+    "note": "Frozen scores on identical rows/labels; all four conditions follow each resampled question. No refitting or new labels."
+  }
+}
+wrote /common/users/wx139/code/LazyMode/outputs/figures/sae_readout_compare.json
