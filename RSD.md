@@ -1,7 +1,7 @@
 # Research State Document
 
 ## Status: EXECUTING
-## Phase: EXECUTE
+## Phase: INTERPRET
 ## Cycle: 39
 
 ## Research Goal
@@ -12951,3 +12951,10 @@ The hop tests are unadjusted descriptive comparisons. No between-hop interaction
 - `outputs/figures/signal_organization_values.json`: 2171 bytes, 70 lines.
 - `outputs/figures/signal_organization.pdf`: 17917 bytes.
 - `outputs/figures/signal_organization.png`: 120815 bytes.
+
+
+### Cycle 39 EXECUTE complete — both requested parts
+
+**Post-state and review:** The matched-cohort evidence,10000 paired bootstrap draws and updated Figure4 are committed atf0df7e0; prospective code/prediction isb4822f9. Both requested analyses are complete. Same-Codex code review verified keyed one-to-one matching, original-label reuse, fixed200-question composition, complete four-condition clusters, shared sampling between scores, zero refitting, correct SER-minus-SAE sign and empirical paired-difference intervals. Four focused second-part tests passed before execution. Independently implemented arithmetic replay passed all30000 saved bootstrap values and all three intervals; Figure4 values match their sources. No external reviewer or new semantic annotation is claimed.
+
+**Code Architecture closure:** New root scripts expose the exact user-requested commands; two separate CPU verification scripts and the eleven total focused tests support both analyses. JSON outputs preserve the user's required schema and add provenance. Bootstrap NPZ and plotted-value JSON provide audit detail without changing scores. The original scanning/transfer scripts, frozen nine features, direction tensors, cohorts and all historical reports remain unchanged. No manuscript file is edited; no new LaTeX is authored. No blocking code or data discrepancy remains.
