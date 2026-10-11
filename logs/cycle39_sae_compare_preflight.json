@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "shape": [
+    32,
+    800,
+    4096
+  ],
+  "rows": 800,
+  "questions": 200,
+  "ser": 228,
+  "questions_by_hop": {
+    "2": 67,
+    "3": 67,
+    "4": 66
+  },
+  "missing_rows": 0,
+  "overlap_with_150_question_cohort": 0,
+  "overlap_with_discovery": 0,
+  "inputs": {
+    "outputs/fast_l12_refusal_independent.json": {
+      "bytes": 120788,
+      "sha256": "e0997a2c3ad069ac16d6fd3c108e69da46cb91a9f0b82bdd44489969c66f89b8"
+    },
+    "outputs/load_modulation_finedose_n200_resid.pt": {
+      "bytes": 420728729,
+      "sha256": "42505430ef879a4bbca238f92b7dbf726a2c9890256e0f78826b158d1c43d350"
+    },
+    "outputs/fast_l12_refusal_scan.json": {
+      "bytes": 45572,
+      "sha256": "9c7ba20b98db7ed8ffec9c7f5707799fafb0fb214510c6a5ee75672d27b27b8c"
+    },
+    "outputs/natural_ser_auroc_validation.json": {
+      "bytes": 4700,
+      "sha256": "700f3dce75b50d855d9521f63ed9960ea7c9305882be923a956d7fd9021a4790"
+    },
+    "outputs/load_modulation_finedose_analysis.json": {
+      "bytes": 24255,
+      "sha256": "d2c84720788dc0cb3813dad160f8f3e1cd99dd859bf77c16543d3a125a23ac1e"
+    },
+    "outputs/load_modulation_finedose_n200_labels.jsonl": {
+      "bytes": 287383,
+      "sha256": "3f394656eda7ab61b4d9202bb7d03222f67f2d40ad0ec9894a4b7b890254f1fb"
+    },
+    "outputs/baseline_natural_labels.jsonl": {
+      "bytes": 64512,
+      "sha256": "72d5de8737c3d5e19c413ee298c2b2c7dc27645544dd790aaf88bc17056414f0"
+    }
+  },
+  "scope": "Metadata and identity only; SER scores and comparison not calculated."
+}

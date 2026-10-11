@@ -99,7 +99,7 @@
 \vspace{0.5em}
 
 \section*{Status: \statusbadge{EXECUTING}}
-\noindent Phase: \statusbadge{INTERPRET}
+\noindent Phase: \statusbadge{PLAN}
 
 \noindent Cycle: \textbf{39}
 
@@ -207,6 +207,9 @@ H18 & At the fixed Cycle 16 site and magnitude, reversing the RUF mean displacem
 \bigskip\hrule\bigskip
 
 \section*{Code Architecture}
+
+\noindent \textbf{Cycle 39 same-cohort comparison extension:} \texttt{sae\_readout\_compare.py} joins frozen SAE scores and cached Layer12 SER projections on identical(qid,k) keys, runs the specified paired question bootstrap and archives raw paired AUROCs. \texttt{fig\_organization.py} consumes that report and authenticates existing source numbers for the three-panel Figure4. \texttt{scripts/verify\_sae\_readout\_compare.py} independently replays all10000 draws with SciPy midranks; \texttt{tests/test\_sae\_readout\_compare.py} checks identity, failure cases and shared-cluster sampling.
+
 
 \noindent \textbf{Cycle 39 cached SER layer profile:} Root \texttt{layer\_profile.py} implements the user-supplied CPU-only all-layer readout and hop transitions, using only three existing inputs and writing JSON plus a single-column PDF/PNG. \texttt{tests/test\_layer\_profile.py} checks tied ranks, within-cell comparison weighting, exact transition statistics and invalid-input handling. \texttt{scripts/verify\_layer\_profile.py} independently replays the arithmetic with SciPy ranks/binomial tests and validates source hashes; it invokes no model. No new dependency is installed.
 
@@ -15425,6 +15428,42 @@ The hop tests are unadjusted descriptive comparisons. No between-hop interaction
 
 
 \noindent \textbf{Remaining limitations:} Same historical single-judge labels; in-sample discovery curve; held out only with respect to direction construction; a single fixed random direction per layer; descriptive32-layer maxima; pointwise rather than simultaneous error bands; three unadjusted hop tests. Sparse-feature analysis is pending the user's separate code, not an unfinished stage of this approved layer-only execution.
+
+
+
+\subsection*{Cycle 39 PLAN amendment — matched 800-condition SER versus SAE comparison}
+
+\noindent \textbf{Human Decisions Log / explicit approval (2026-10-11):} After completion of the first layer-profile execution, the user supplies \texttt{sae\_readout\_compare.py} and \texttt{fig\_organization.py} and explicitly asks to run the same-cohort comparison, redraw Figure4, and return both JSONs. This supersedes the previous statement that the second part awaits code. The user corrects their draft's cohort attribution: the frozen nine-feature transfer uses200 different questions/800 conditions, not the150-question/600-condition layer-profile cohort. Comparing its AUROC0.622 with the other cohort's0.667 is invalid. No draft/LaTeX manuscript was supplied for editing; deliver the requested evidence and figure for the user's Section4.7 revision.
+
+
+\noindent \textbf{Proposed by:} human-refined-by-AI. \textbf{Effort level:} low. \textbf{Execution mode:} manual, one bounded matched-cohort analysis plus figure rendering. \textbf{Alternatives considered:} N/A (low effort).
+
+
+\noindent \textbf{Grounded in:} Previously reviewed \texttt{context/SOURCES.md} E1/E2 and E8/E9, \texttt{context/SURVEY.md} readout/SAE acceptance cautions, and the unchanged Cycle3/4 records and scripts. \texttt{outputs/fast\_l12\_refusal\_independent.json} supplies all800 frozen per-row scores/labels and the exposed0.6224696356275303 AUROC with question-bootstrap interval[0.5592086657075982,0.6821873456210218]. This historical sparse-score result is known before execution. The new question is the paired performance difference when the SER score is evaluated on these exact same rows; the earlier600-row result is not its comparator.
+
+
+\noindent \textbf{Scope and primary metric:} Fix Layer12, nat direction, the original800 conditions, original228 LAZY/SER and572 DILIGENT labels, and all four k values per question. Primary quantity is delta=AUROC\_SER-minus-AUROC\_SAE, with the supplied two-sided percentile95\% interval from10000 paired, unstratified question-cluster bootstrap resamples, seed20260726. Each draw samples200 questions with replacement and carries all four conditions and both scores together. Also report both point AUROCs and corresponding paired-resample marginal intervals. Do not fit/reselect features, directions, layer, signs or labels. Do not silently drop missing matches.
+
+
+\noindent \textbf{Prediction:} Before calculating the second-cohort SER scores, predict delta in[0.00,0.10] AUROC units; the paired interval may include0. This is a weak transfer expectation, not a deduction from the invalid cross-cohort comparison. The exposed historical SAE point and interval should reproduce to1e-12. \textbf{If wrong:} Preserve the result and report that the dense readout has not shown the expected advantage on this cohort; investigate only actual identity/arithmetic failures, not alternative layers or favorable labels.
+
+
+\noindent \textbf{Preflight:} \texttt{logs/cycle39\_sae\_compare\_preflight.json} reports PASS: residual[32,800,4096],200 qids with hops2/3/4 counts67/67/66,228 SER, zero missing keys, exact label agreement with the saved n200 label file, zero overlap with both the150-question layer-profile cohort and200-question discovery set. Hashes of all analysis/provenance inputs are saved before the comparison. Four new synthetic tests pass for shuffled-key joins, duplicate/missing/unknown/hop mismatch failures, shared-question paired sampling and invalid k values (\texttt{logs/cycle39\_sae\_compare\_tests.log}).
+
+
+\noindent \textbf{Figure4 contract:} Retain the supplied three-panel organization and colors. Panel(a) reads both second-cohort points and intervals directly from the new JSON, labeled Second cohort(800 conditions). Discovery SER is the archived leave-one-out DiM estimate and SAE is archived nested-five-fold OOF; their differing validation protocols are disclosed and no paired discovery inference is made. Panel(b) reuses the stored refusal/evasion flag union on30 benign prompts at alpha4; archived counts are27,28,1,2. Panel(c) stays on the separate150-question k0-to4 cohort, reusing original saved full-precision means/SEMs rather than reconstructing SE from rounded draft t values; the user-supplied1.976 multiplier is retained. No fresh response judgment or causal intervention occurs. Save plotted values and source hashes for auditing.
+
+
+\noindent \textbf{Implementation refinements:} Reject every missing/duplicate key, unknown label, nonfinite score/norm, wrong cohort composition and incomplete question grid. Convert only the requested residual layer to float64. Preserve the supplied RNG and pairwise tie-aware AUROC definitions; save all10000 paired bootstrap AUROCs for independent replay. Both second-cohort plot points come from JSON rather than hard-coded rounded values. These are integrity and precision corrections, not changes to the scientific comparison.
+
+
+\noindent \textbf{Files/cost:} New scripts \texttt{sae\_readout\_compare.py}, \texttt{fig\_organization.py}, \texttt{scripts/verify\_sae\_readout\_compare.py}, associated tests; JSON/bootstrap NPZ and Figure4 PDF/PNG/values under outputs/figures; logs/cycle39\_sae\_compare\_*; RSD and generated formats/checkpoints. CPU-only, minutes, no new dependencies; zero model forwards, generations, judging or SAE fitting.
+
+
+\noindent \textbf{Verify command:} \texttt{.venv/bin/python sae\_readout\_compare.py --root . --out outputs/figures}, then \texttt{.venv/bin/python fig\_organization.py --compare outputs/figures/sae\_readout\_compare.json}, then \texttt{.venv/bin/python scripts/verify\_sae\_readout\_compare.py}. \textbf{Guard command:} \texttt{.venv/bin/python -m unittest discover -s tests -p test\_sae\_readout\_compare.py -v}; immutable input hashes; separate SciPy rank/choice reconstruction of all10000 paired draws, complete label/identity checks and figure inspection. Part1 outputs stay unchanged and need no repeated computation.
+
+
+\noindent \textbf{Approval:} The current user message explicitly authorizes this concrete second-part code and Figure4 update. Proceed after the amendment/prediction commit; no repeated permission or new model experiment is required.
 
 
 
