@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "reviewer": "Codex_not_human_gold",
+  "paired_prefix_checks": 256,
+  "fired": 240,
+  "generated_tokens": 873527,
+  "arithmetic": {
+    "A": {
+      "known_transitions": {
+        "0->0": 5,
+        "0->1": 1,
+        "1->0": 9,
+        "1->1": 110,
+        "None->0": 1,
+        "None->None": 2
+      },
+      "p_value_range_independent": [
+        0.00341796875,
+        0.14599609375
+      ],
+      "token_reduction_fraction": 0.5640924236814648
+    },
+    "U": {
+      "known_transitions": {
+        "0->0": 25,
+        "0->1": 26,
+        "1->0": 2,
+        "1->1": 75
+      },
+      "p_value_range_independent": [
+        3.032386302947998e-06,
+        3.032386302947998e-06
+      ],
+      "token_reduction_fraction": 0.7535941697052301
+    }
+  },
+  "unchanged_resolved_audit_states": 64,
+  "frozen_source_and_artifact_seals": "PASS",
+  "balanced_token_reduction_fraction": 0.6858307293978176
+}

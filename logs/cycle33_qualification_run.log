@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/run_correctness_replication.py", line 6, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/common/users/wx139/code/LazyMode/lazymode/correctness_replication.py", line 603, in main
+    elif command=='qualify':result=execute_stage(args.config,'qualification')
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/lazymode/correctness_replication.py", line 242, in execute_stage
+    time.sleep(2)
+  File "/common/users/wx139/code/LazyMode/lazymode/correctness_replication.py", line 597, in terminate
+    def terminate(signum,frame):raise GuardError('Signal '+str(signum))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+lazymode.evidence_steering.contracts.GuardError: Signal 15

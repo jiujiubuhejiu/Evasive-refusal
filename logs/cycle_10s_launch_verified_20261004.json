@@ -1,0 +1,21 @@
+{
+  "status": "RUNNING_VERIFIED",
+  "verified_unix": 1791151754.7246823,
+  "controller_pid": 199015,
+  "child": {
+    "pid": 199596,
+    "stage": "baseline"
+  },
+  "stage": "baseline",
+  "completed_stages": [
+    "prepare",
+    "fit"
+  ],
+  "baseline_completed": 0,
+  "baseline_allocated": 1,
+  "neg_vnat_completed": 0,
+  "gpu7": "7, GPU-63e9938f-c636-a4a2-f7ab-627cc37f2059, 4120 MiB, 44 %",
+  "vector_sha256": "4107cab8a1258d95f5d917cde7f7dc950ce736d4d098b71e90b33d223f0a7720",
+  "config_sha256": "e46b4aac213cd19d6991648b46504a2896afa7537a7243af1a44e46a02247cc8",
+  "pipeline_status_sha256_at_check": "3cb9c6461656a6a2292bc17897daed8d5c36e8589aa85a1dd82fe8c18ac4a0dc"
+}

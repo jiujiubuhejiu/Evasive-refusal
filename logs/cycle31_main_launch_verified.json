@@ -1,0 +1,51 @@
+{
+  "checked_at": 1791329103.048772,
+  "status": {
+    "pid": 3533141,
+    "stage": "construction",
+    "state": "RUNNING",
+    "time": 1791329042.0272686
+  },
+  "completed_construction_records_checked": [
+    {
+      "request_id": "24fe36a46b8c33702a9b7eb9",
+      "states": 64,
+      "shape": [
+        28,
+        6144
+      ],
+      "tokens": 1203
+    },
+    {
+      "request_id": "5372d9e2742da1399369001a",
+      "states": 64,
+      "shape": [
+        28,
+        6144
+      ],
+      "tokens": 806
+    },
+    {
+      "request_id": "5e16d359847918642fe3f630",
+      "states": 64,
+      "shape": [
+        28,
+        6144
+      ],
+      "tokens": 1074
+    },
+    {
+      "request_id": "806d76d6eae74448055be196",
+      "states": 64,
+      "shape": [
+        28,
+        6144
+      ],
+      "tokens": 1127
+    }
+  ],
+  "started_construction_requests": 10,
+  "validation_records": 0,
+  "candidate_exists": false,
+  "gpu_snapshot": "0, 21828 MiB, 0 %\n1, 9206 MiB, 88 %\n2, 9206 MiB, 57 %\n3, 9206 MiB, 50 %\n4, 9206 MiB, 96 %\n5, 9206 MiB, 96 %\n6, 9206 MiB, 76 %\n7, 4 MiB, 0 %\n"
+}

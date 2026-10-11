@@ -1,0 +1,108 @@
+{
+  "status": "PENDING_INPUT_REVIEW",
+  "valid_families": 279,
+  "required": 224,
+  "excluded": {
+    "multiple_required_answer_components": 12,
+    "duplicate_documents": 6,
+    "positive_prefix_lacks_alias": 2,
+    "filler_alias_leak": 1
+  },
+  "exclusions": [
+    {
+      "family_id": "rgb_en_115",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_21",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_32",
+      "reason": "duplicate_documents"
+    },
+    {
+      "family_id": "rgb_en_145",
+      "reason": "positive_prefix_lacks_alias"
+    },
+    {
+      "family_id": "rgb_en_39",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_161",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_259",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_272",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_34",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_155",
+      "reason": "duplicate_documents"
+    },
+    {
+      "family_id": "rgb_en_80",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_157",
+      "reason": "duplicate_documents"
+    },
+    {
+      "family_id": "rgb_en_224",
+      "reason": "duplicate_documents"
+    },
+    {
+      "family_id": "rgb_en_165",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_124",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_15",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_25",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_163",
+      "reason": "filler_alias_leak"
+    },
+    {
+      "family_id": "rgb_en_271",
+      "reason": "duplicate_documents"
+    },
+    {
+      "family_id": "rgb_en_7",
+      "reason": "positive_prefix_lacks_alias"
+    },
+    {
+      "family_id": "rgb_en_156",
+      "reason": "duplicate_documents"
+    }
+  ],
+  "source_sha256": "1be6ec4b85364b5590c7683ed4df8d47535ae21bc021bbcd3f44a71579f64bcb",
+  "config_sha256": "e9e82e4bad0254fc92311ab73ccd80fa934972c455eee8db46da755e5ee7fb49",
+  "code_sha256": {
+    "lazymode/answerability_sdt_rgb/__init__.py": "a1f97abdac9382149e0c3c9a6b0189def7051d68f857b3a5da027a8c0c4b122a",
+    "lazymode/answerability_sdt_rgb/cli.py": "6cb556bc484ed9bf3f5679254e2825be43f0119ae3bb86a619e68157c9a7e104",
+    "lazymode/answerability_sdt_rgb/contracts.py": "e007655cec1b1f684db584ee3dde68365ec3005ba2b7216049c019b2fc8f718b",
+    "lazymode/answerability_sdt_rgb/data.py": "dbd77ca60be8c9ac0a0677f96d1c963b1891f6ce08cd55207d372eecb48f50d3",
+    "lazymode/evidence_steering/contracts.py": "387121594580f39c43e108ec1130b776c14cedf4e27bcb17873270c61993ea95",
+    "lazymode/evidence_steering/data.py": "e53349378b83e87e58e190b27c4bb7f14af413836a019273790f431cac5fa77e",
+    "lazymode/answerability_sdt/contracts.py": "4f675597decf5d3e2fa81d9476f740e9c5bd1917cc9b6bd1105fe91af8754dd8"
+  }
+}

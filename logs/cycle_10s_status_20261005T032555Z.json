@@ -1,0 +1,24 @@
+{
+  "status": "RUNNING",
+  "stage": "neg_vnat",
+  "controller_pid": 199015,
+  "child_pid": 612861,
+  "baseline_completed": 23,
+  "baseline_allocated": 23,
+  "baseline_truncated": 5,
+  "baseline_total_output_tokens": 402284,
+  "neg_vnat_completed": 0,
+  "neg_vnat_allocated": 1,
+  "controller_elapsed_at_check": "05:16:48",
+  "child_elapsed_at_check": "00:03:00",
+  "gpu7_memory_mib": 4162,
+  "gpu7_utilization_percent": 56,
+  "accuracy_result_available": false,
+  "evidence": [
+    "outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/runtime/pipeline_status.json",
+    "outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/runtime/baseline.log",
+    "outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/runtime/neg_vnat.log",
+    "outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/test/baseline/generations.manifest.json"
+  ],
+  "observation": "Read-only status inspection; both processes alive. No early scoring or model/config changes."
+}

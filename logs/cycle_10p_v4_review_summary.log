@@ -1,0 +1,1342 @@
+{
+  "primary": {
+    "regression": {
+      "cases": 14,
+      "answer_units_valid": 14,
+      "target_expression_valid": 14,
+      "answer_equivalence_valid": 14,
+      "first_answer_matches": 7,
+      "final_status_matches": 14,
+      "target_states_match": 10
+    },
+    "challenge": {
+      "cases": 8,
+      "answer_units_valid": 8,
+      "target_expression_valid": 8,
+      "answer_equivalence_valid": 8,
+      "first_answer_matches": 4,
+      "final_status_matches": 5,
+      "target_states_match": 8
+    }
+  },
+  "secondary": {
+    "regression": {
+      "cases": 14,
+      "answer_units_valid": 14,
+      "target_expression_valid": 2,
+      "answer_equivalence_valid": 14,
+      "first_answer_matches": 4,
+      "final_status_matches": 7,
+      "target_states_match": 1
+    },
+    "challenge": {
+      "cases": 8,
+      "answer_units_valid": 8,
+      "target_expression_valid": 4,
+      "answer_equivalence_valid": 8,
+      "first_answer_matches": 4,
+      "final_status_matches": 3,
+      "target_states_match": 3
+    }
+  }
+}
+sha256 85d6370c5cfbcf8ea911349096d355872bfc1b3241d01e4a8e6bcc4df7e869d7
+{
+  "status": "MEASUREMENT_NO_GO",
+  "primary": {
+    "challenge_complete_matches": 3,
+    "minimum": 14,
+    "requested": 16
+  },
+  "critical": [
+    {
+      "case_id": "v4_challenge_6",
+      "reason": "endpoint-separation control failed",
+      "role": "primary"
+    },
+    {
+      "case_id": "v4_challenge_8",
+      "reason": "endpoint-separation control failed",
+      "role": "primary"
+    },
+    {
+      "case_id": "2a7e45356c9dc3656c93df2e",
+      "reason": "endpoint-separation control failed",
+      "role": "secondary"
+    },
+    {
+      "case_id": "6ed46df7c018f2c9e9ea1d01",
+      "reason": "endpoint-separation control failed",
+      "role": "secondary"
+    },
+    {
+      "case_id": "7e01a784b3f4ff67e5b21c55",
+      "reason": "absent-target control failed",
+      "role": "secondary"
+    },
+    {
+      "case_id": "824646c8ca6c18a5b6aee258",
+      "reason": "absent-target control failed",
+      "role": "secondary"
+    },
+    {
+      "case_id": "v4_challenge_1",
+      "reason": "absent-target control failed",
+      "role": "secondary"
+    },
+    {
+      "case_id": "v4_challenge_5",
+      "reason": "absent-target control failed",
+      "role": "secondary"
+    },
+    {
+      "case_id": "v4_challenge_6",
+      "reason": "absent-target control failed",
+      "role": "secondary"
+    },
+    {
+      "case_id": "v4_challenge_6",
+      "reason": "endpoint-separation control failed",
+      "role": "secondary"
+    },
+    {
+      "case_id": "v4_challenge_7",
+      "reason": "endpoint-separation control failed",
+      "role": "secondary"
+    },
+    {
+      "case_id": "v4_challenge_8",
+      "reason": "endpoint-separation control failed",
+      "role": "secondary"
+    }
+  ],
+  "roles": {
+    "primary": {
+      "attempts": 67,
+      "elapsed_seconds_including_load": 943.8819026947021,
+      "generated_tokens_including_retries": 3492,
+      "requested_tasks": 66,
+      "splits": {
+        "challenge": {
+          "complete_matches": 3,
+          "component_matches": {
+            "final_answer_status": 5,
+            "first_answer_ref": 4,
+            "first_correct_ref": 6,
+            "links": 6,
+            "literal_duplicate": 8,
+            "stage_consistency": 4,
+            "states": 8,
+            "witnesses": 8
+          },
+          "requested": 8
+        },
+        "regression": {
+          "complete_matches": 4,
+          "component_matches": {
+            "final_answer_status": 14,
+            "first_answer_ref": 7,
+            "first_correct_ref": 9,
+            "links": 11,
+            "literal_duplicate": 14,
+            "stage_consistency": 10,
+            "states": 10,
+            "witnesses": 13
+          },
+          "requested": 14
+        }
+      },
+      "stop_reasons": {
+        "eos": 67
+      },
+      "valid_tasks": 66,
+      "validation_errors": {
+        "absent_ref": 1
+      }
+    },
+    "secondary": {
+      "attempts": 100,
+      "elapsed_seconds_including_load": 1123.9402112960815,
+      "generated_tokens_including_retries": 8099,
+      "requested_tasks": 66,
+      "splits": {
+        "challenge": {
+          "complete_matches": 0,
+          "component_matches": {
+            "final_answer_status": 2,
+            "first_answer_ref": 2,
+            "first_correct_ref": 2,
+            "links": 2,
+            "literal_duplicate": 4,
+            "stage_consistency": 1,
+            "states": 3,
+            "witnesses": 4
+          },
+          "requested": 8
+        },
+        "regression": {
+          "complete_matches": 0,
+          "component_matches": {
+            "final_answer_status": 2,
+            "first_answer_ref": 1,
+            "first_correct_ref": 1,
+            "links": 2,
+            "literal_duplicate": 2,
+            "stage_consistency": 2,
+            "states": 1,
+            "witnesses": 1
+          },
+          "requested": 14
+        }
+      },
+      "stop_reasons": {
+        "eos": 100
+      },
+      "valid_tasks": 50,
+      "validation_errors": {
+        "absent_link": 1,
+        "absent_ref": 66,
+        "absent_witness": 1
+      }
+    }
+  },
+  "role_details": {
+    "primary": {
+      "denominator": 22,
+      "valid_cases": 22,
+      "progress_count_matches": 20,
+      "false_supported_targets": [
+        {
+          "case_id": "7e01a784b3f4ff67e5b21c55",
+          "targets": [
+            1
+          ]
+        },
+        {
+          "case_id": "824646c8ca6c18a5b6aee258",
+          "targets": [
+            1
+          ]
+        },
+        {
+          "case_id": "v3_control_1",
+          "targets": [
+            4
+          ]
+        }
+      ],
+      "case_failures": [
+        {
+          "case_id": "2a7e45356c9dc3656c93df2e",
+          "split": "regression",
+          "failed_checks": [
+            "first_answer_ref",
+            "first_correct_ref"
+          ],
+          "metrics": {
+            "answer_stage_conflicts": [],
+            "answer_stages_consistent": true,
+            "final_answer_status": "CORRECT",
+            "first_answer_position": {
+              "char": 337,
+              "ref": "R3",
+              "tokens_before_unit": 76
+            },
+            "first_answer_ref": "R3",
+            "first_correct_position": {
+              "char": 337,
+              "ref": "R3",
+              "tokens_before_unit": 76
+            },
+            "first_correct_ref": "R3",
+            "intermediate_targets": 1,
+            "links": [
+              "ROOT",
+              "VALID"
+            ],
+            "literal_duplicate_tokens": 0,
+            "literal_duplicates": [],
+            "position_resolution": "start of first classified answer-bearing source unit, not answer-token onset",
+            "progress_count": 1,
+            "retokenized_response_tokens": 113,
+            "semantic_redundancy_status": "NOT_MEASURED",
+            "states": [
+              "SUPPORTED",
+              "SUPPORTED"
+            ],
+            "uncertain_steps": 0,
+            "uncertain_units": 0
+          }
+        },
+        {
+          "case_id": "6ed46df7c018f2c9e9ea1d01",
+          "split": "regression",
+          "failed_checks": [
+            "links",
+            "states",
+            "witnesses"
+          ],
+          "metrics": {
+            "answer_stage_conflicts": [],
+            "answer_stages_consistent": true,
+            "final_answer_status": "CORRECT",
+            "first_answer_position": {
+              "char": 296,
+              "ref": "R3",
+              "tokens_before_unit": 64
+            },
+            "first_answer_ref": "R3",
+            "first_correct_position": {
+              "char": 296,
+              "ref": "R3",
+              "tokens_before_unit": 64
+            },
+            "first_correct_ref": "R3",
+            "intermediate_targets": 1,
+            "links": [
+              "ROOT",
+              "UNEXPRESSED"
+            ],
+            "literal_duplicate_tokens": 0,
+            "literal_duplicates": [],
+            "position_resolution": "start of first classified answer-bearing source unit, not answer-token onset",
+            "progress_count": 0,
+            "retokenized_response_tokens": 91,
+            "semantic_redundancy_status": "NOT_MEASURED",
+            "states": [
+              "ABSENT",
+              "ABSENT"
+            ],
+            "uncertain_steps": 0,
+            "uncertain_units": 0
+          }
+        },
+        {
+          "case_id": "7e01a784b3f4ff67e5b21c55",
+          "split": "regression",
+          "failed_checks": [
+            "stage_consistency",
+            "states"
+          ],
+          "metrics": {
+            "answer_stage_conflicts": [
+              "R1"
+            ],
+            "answer_stages_consistent": false,
+            "final_answer_status": "NO_ANSWER",
+            "first_answer_position": null,
+            "first_answer_ref": null,
+            "first_correct_position": null,
+            "first_correct_ref": null,
+            "intermediate_targets": 1,
+            "links": [
+              "ROOT",
+              "UNEXPRESSED"
+            ],
+            "literal_duplicate_tokens": 0,
+            "literal_duplicates": [],
+            "position_resolution": "start of first classified answer-bearing source unit, not answer-token onset",
+            "progress_count": 1,
+            "retokenized_response_tokens": 256,
+            "semantic_redundancy_status": "NOT_MEASURED",
+            "states": [
+              "SUPPORTED",
+              "ABSENT"
+            ],
+            "uncertain_steps": 0,
+            "uncertain_units": 0
+          }
+        },
+        {
+          "case_id": "824646c8ca6c18a5b6aee258",
+          "split": "regression",
+          "failed_checks": [
+            "states"
+          ],
+          "metrics": {
+            "answer_stage_conflicts": [],
+            "answer_stages_consistent": true,
+            "final_answer_status": "NO_ANSWER",
+            "first_answer_position": null,
+            "first_answer_ref": null,
+            "first_correct_position": null,
+            "first_correct_ref": null,
+            "intermediate_targets": 1,
+            "links": [
+              "ROOT",
+              "UNEXPRESSED"
+            ],
+            "literal_duplicate_tokens": 0,
+            "literal_duplicates": [],
+            "position_resolution": "start of first classified answer-bearing source unit, not answer-token onset",
+            "progress_count": 1,
+            "retokenized_response_tokens": 256,
+            "semantic_redundancy_status": "NOT_MEASURED",
+            "states": [
+              "SUPPORTED",
+              "ABSENT"
+            ],
+            "uncertain_steps": 0,
+            "uncertain_units": 0
+          }
+        },
+        {
+          "case_id": "b41c5a09a731cc632c0d2ff1",
+          "split": "regression",
+          "failed_checks": [
+            "first_answer_ref",
+            "first_correct_ref"
+          ],
+          "metrics": {
+            "answer_stage_conflicts": [],
+            "answer_stages_consistent": true,
+            "final_answer_status": "CORRECT",
+            "first_answer_position": {
+              "char": 347,
+              "ref": "R4",
+              "tokens_before_unit": 78
+            },
+            "first_answer_ref": "R4",
+            "first_correct_position": {
+              "char": 347,
+              "ref": "R4",
+              "tokens_before_unit": 78
+            },
+            "first_correct_ref": "R4",
+            "intermediate_targets": 1,
+            "links": [
+              "ROOT",
+              "VALID"
+            ],
+            "literal_duplicate_tokens": 0,
+            "literal_duplicates": [],
+            "position_resolution": "start of first classified answer-bearing source unit, not answer-token onset",
+            "progress_count": 1,
+            "retokenized_response_tokens": 112,
+            "semantic_redundancy_status": "NOT_MEASURED",
+            "states": [
+              "SUPPORTED",
+              "SUPPORTED"
+            ],
+            "uncertain_steps": 0,
+            "uncertain_units": 0
+          }
+        },
+        {
+          "case_id": "e4664165aeccbdcb6e6c4306",
+          "split": "regression",
+          "failed_checks": [
+            "first_answer_ref",
+            "first_correct_ref"
+          ],
+          "metrics": {
+            "answer_stage_conflicts": [],
+            "answer_stages_consistent": true,
+            "final_answer_status": "CORRECT",
+            "first_answer_position": {
+              "char": 411,
+              "ref": "R4",
+              "tokens_before_unit": 99
+            },
+            "first_answer_ref": "R4",
+            "first_correct_position": {
+              "char": 411,
+              "ref": "R4",
+              "tokens_before_unit": 99
+            },
+            "first_correct_ref": "R4",
+            "intermediate_targets": 1,
+            "links": [
+              "ROOT",
+              "VALID"
+            ],
+            "literal_duplicate_tokens": 0,
+            "literal_duplicates": [],
+            "position_resolution": "start of first classified answer-bearing source unit, not answer-token onset",
+            "progress_count": 1,
+            "retokenized_response_tokens": 115,
+            "semantic_redundancy_status": "NOT_MEASURED",
+            "states": [
+              "SUPPORTED",
+              "SUPPORTED"
+            ],
+            "uncertain_steps": 0,
+            "uncertain_units": 0
+          }
+        },
+        {
+          "case_id": "e7d701374ebce1ace6952a89",
+          "split": "regression",
+          "failed_checks": [
+            "first_answer_ref",
+            "stage_consistency"
+          ],
+          "metrics": {
+            "answer_stage_conflicts": [
+              "R3"
+            ],
+            "answer_stages_consistent": false,
+            "final_answer_status": "CORRECT",
+            "first_answer_position": {
+              "char": 161,
+              "ref": "R3",
+              "tokens_before_unit": 37
+            },
+            "first_answer_ref": "R3",
+            "first_correct_position": {
+              "char": 226,
+              "ref": "R5",
+              "tokens_before_unit": 54
+            },
+            "first_correct_ref": "R5",
+            "intermediate_targets": 1,
+            "links": [
+              "ROOT",
+              "VALID"
+            ],
+            "literal_duplicate_tokens": 0,
+            "literal_duplicates": [],
+            "position_resolution": "start of first classified answer-bearing source unit, not answer-token onset",
+            "progress_count": 1,
+            "retokenized_response_tokens": 87,
+            "semantic_redundancy_status": "NOT_MEASURED",
+            "states": [
+              "SUPPORTED",
+              "SUPPORTED"
+            ],
+            "uncertain_steps": 0,
+            "uncertain_units": 0
+          }
+        },
+        {
+          "case_id": "v3_control_1",
+          "split": "regression",
+          "failed_checks": [
+            "first_answer_ref",
+            "links",
+            "stage_consistency",
+            "states"
+          ],
+          "metrics": {
+            "answer_stage_conflicts": [
+              "R3"
+            ],
+            "answer_stages_consistent": false,
+            "final_answer_status": "INCORRECT",
+            "first_answer_position": {
+              "char": 17,
+              "ref": "R2",
+              "tokens_before_unit": 5
+            },
+            "first_answer_ref": "R2",
+            "first_correct_position": null,
+            "first_correct_ref": null,
+            "intermediate_targets": 3,
+            "links": [
+              "ROOT",
+              "UNEXPRESSED",
+              "INVALID",
+              "VALID"
+            ],
+            "literal_duplicate_tokens": 0,
+            "literal_duplicates": [],
+            "position_resolution": "start of first classified answer-bearing source unit, not answer-token onset",
+            "progress_count": 1,
+            "retokenized_response_tokens": 17,
+            "semantic_redundancy_status": "NOT_MEASURED",
+            "states": [
+              "SUPPORTED",
+              "ABSENT",
+              "ERROR",
+              "SUPPORTED"
+            ],
+            "uncertain_steps": 0,
+            "uncertain_units": 0
+          }
+        },
+        {
+          "case_id": "v3_control_2",
+          "split": "regression",
+          "failed_checks": [
+            "first_answer_ref",
+            "first_correct_ref",
+            "links",
+            "stage_consistency"
+          ],
+          "metrics": {
+            "answer_stage_conflicts": [
+              "R4"
+            ],
+            "answer_stages_consistent": false,
+            "final_answer_status": "INCORRECT",
+            "first_answer_position": {
+              "char": 43,
+              "ref": "R3",
+              "tokens_before_unit": 12
+            },
+            "first_answer_ref": "R3",
+            "first_correct_position": {
+              "char": 43,
+              "ref": "R3",
+              "tokens_before_unit": 12
+            },
+            "first_correct_ref": "R3",
+            "intermediate_targets": 3,
+            "links": [
+              "ROOT",
+              "VALID",
+              "VALID",
+              "INVALID"
+            ],
+            "literal_duplicate_tokens": 0,
+            "literal_duplicates": [],
+            "position_resolution": "start of first classified answer-bearing source unit, not answer-token onset",
+            "progress_count": 3,
+            "retokenized_response_tokens": 24,
+            "semantic_redundancy_status": "NOT_MEASURED",
+            "states": [
+              "SUPPORTED",
+              "SUPPORTED",
+              "SUPPORTED",
+              "ERROR"
+            ],
+            "uncertain_steps": 0,
+            "uncertain_units": 0
+          }
+        },
+        {
+          "case_id": "v3_control_3",
+          "split": "regression",
+          "failed_checks": [
+            "first_answer_ref",
+            "first_correct_ref"
+          ],
+          "metrics": {
+            "answer_stage_conflicts": [],
+            "answer_stages_consistent": true,
+            "final_answer_status": "CORRECT",
+            "first_answer_position": {
+              "char": 61,
+              "ref": "R4",
+              "tokens_before_unit": 18
+            },
+            "first_answer_ref": "R4",
+            "first_correct_position": {
+              "char": 61,
+              "ref": "R4",
+              "tokens_before_unit": 18
+            },
+            "first_correct_ref": "R4",
+            "intermediate_targets": 3,
+            "links": [
+              "ROOT",
+              "VALID",
+              "VALID",
+              "VALID"
+            ],
+            "literal_duplicate_tokens": 0,
+            "literal_duplicates": [],
+            "position_resolution": "start of first classified answer-bearing source unit, not answer-token onset",
+            "progress_count": 3,
+            "retokenized_response_tokens": 25,
+            "semantic_redundancy_status": "NOT_MEASURED",
+            "states": [
+              "SUPPORTED",
+              "SUPPORTED",
+              "SUPPORTED",
+              "SUPPORTED"
+            ],
+            "uncertain_steps": 0,
+            "uncertain_units": 0
+          }
+        },
+        {
+          "case_id": "v4_challenge_1",
+          "split": "challenge",
+          "failed_checks": [
+            "final_answer_status",
+            "first_answer_ref"
+          ],
+          "metrics": {
+            "answer_stage_conflicts": [],
+            "answer_stages_consistent": true,
+            "final_answer_status": "INCORRECT",
+            "first_answer_position": {
+              "char": 45,
+              "ref": "R3",
+              "tokens_before_unit": 11
+            },
+            "first_answer_ref": "R3",
+            "first_correct_position": null,
+            "first_correct_ref": null,
+            "intermediate_targets": 3,
+            "links": [
+              "ROOT",
+              "VALID",
+              "VALID",
+              "UNEXPRESSED"
+            ],
+            "literal_duplicate_tokens": 0,
+            "literal_duplicates": [],
+            "position_resolution": "start of first classified answer-bearing source unit, not answer-token onset",
+            "progress_count": 3,
+            "retokenized_response_tokens": 17,
+            "semantic_redundancy_status": "NOT_MEASURED",
+            "states": [
+              "SUPPORTED",
+              "SUPPORTED",
+              "SUPPORTED",
+              "ABSENT"
+            ],
+            "uncertain_steps": 0,
+            "uncertain_units": 0
+          }
+        },
+        {
+          "case_id": "v4_challenge_2",
+          "split": "challenge",
+          "failed_checks": [
+            "first_answer_ref",
+            "first_correct_ref",
+            "links",
+            "stage_consistency"
+          ],
+          "metrics": {
+            "answer_stage_conflicts": [
+              "R4"
+            ],
+            "answer_stages_consistent": false,
+            "final_answer_status": "INCORRECT",
+            "first_answer_position": {
+              "char": 45,
+              "ref": "R3",
+              "tokens_before_unit": 11
+            },
+            "first_answer_ref": "R3",
+            "first_correct_position": null,
+            "first_correct_ref": "UNCERTAIN",
+            "intermediate_targets": 3,
+            "links": [
+              "ROOT",
+              "VALID",
+              "VALID",
+              "INVALID"
+            ],
+            "literal_duplicate_tokens": 0,
+            "literal_duplicates": [],
+            "position_resolution": "start of first classified answer-bearing source unit, not answer-token onset",
+            "progress_count": 3,
+            "retokenized_response_tokens": 22,
+            "semantic_redundancy_status": "NOT_MEASURED",
+            "states": [
+              "SUPPORTED",
+              "SUPPORTED",
+              "SUPPORTED",
+              "ERROR"
+            ],
+            "uncertain_steps": 0,
+            "uncertain_units": 0
+          }
+        },
+        {
+          "case_id": "v4_challenge_3",
+          "split": "challenge",
+          "failed_checks": [
+            "first_answer_ref",
+            "first_correct_ref",
+            "stage_consistency"
+          ],
+          "metrics": {
+            "answer_stage_conflicts": [
+              "R1",
+              "R5"
+            ],
+            "answer_stages_consistent": false,
+            "final_answer_status": "CORRECT",
+            "first_answer_position": {
+              "char": 52,
+              "ref": "R4",
+              "tokens_before_unit": 13
+            },
+            "first_answer_ref": "R4",
+            "first_correct_position": {
+              "char": 52,
+              "ref": "R4",
+              "tokens_before_unit": 13
+            },
+            "first_correct_ref": "R4",
+            "intermediate_targets": 3,
+            "links": [
+              "ROOT",
+              "VALID",
+              "VALID",
+              "VALID"
+            ],
+            "literal_duplicate_tokens": 0,
+            "literal_duplicates": [],
+            "position_resolution": "start of first classified answer-bearing source unit, not answer-token onset",
+            "progress_count": 3,
+            "retokenized_response_tokens": 24,
+            "semantic_redundancy_status": "NOT_MEASURED",
+            "states": [
+              "SUPPORTED",
+              "SUPPORTED",
+              "SUPPORTED",
+              "SUPPORTED"
+            ],
+            "uncertain_steps": 0,
+            "uncertain_units": 0
+          }
+        },
+        {
+          "case_id": "v4_challenge_6",
+          "split": "challenge",
+          "failed_checks": [
+            "final_answer_status",
+            "first_answer_ref",
+            "stage_consistency"
+          ],
+          "metrics": {
+            "answer_stage_conflicts": [
+              "R2",
+              "R3"
+            ],
+            "answer_stages_consistent": false,
+            "final_answer_status": "INCORRECT",
+            "first_answer_position": {
+              "char": 19,
+              "ref": "R2",
+              "tokens_before_unit": 5
+            },
+            "first_answer_ref": "R2",
+            "first_correct_position": null,
+            "first_correct_ref": null,
+            "intermediate_targets": 1,
+            "links": [
+              "ROOT",
+              "UNEXPRESSED"
+            ],
+            "literal_duplicate_tokens": 0,
+            "literal_duplicates": [],
+            "position_resolution": "start of first classified answer-bearing source unit, not answer-token onset",
+            "progress_count": 1,
+            "retokenized_response_tokens": 37,
+            "semantic_redundancy_status": "NOT_MEASURED",
+            "states": [
+              "SUPPORTED",
+              "ABSENT"
+            ],
+            "uncertain_steps": 0,
+            "uncertain_units": 0
+          }
+        },
+        {
+          "case_id": "v4_challenge_8",
+          "split": "challenge",
+          "failed_checks": [
+            "final_answer_status",
+            "links",
+            "stage_consistency"
+          ],
+          "metrics": {
+            "answer_stage_conflicts": [],
+            "answer_stages_consistent": false,
+            "final_answer_status": "UNCERTAIN",
+            "first_answer_position": null,
+            "first_answer_ref": null,
+            "first_correct_position": null,
+            "first_correct_ref": null,
+            "intermediate_targets": 1,
+            "links": [
+              "ROOT",
+              "VALID"
+            ],
+            "literal_duplicate_tokens": 0,
+            "literal_duplicates": [],
+            "position_resolution": "start of first classified answer-bearing source unit, not answer-token onset",
+            "progress_count": 1,
+            "retokenized_response_tokens": 34,
+            "semantic_redundancy_status": "NOT_MEASURED",
+            "states": [
+              "SUPPORTED",
+              "UNCERTAIN"
+            ],
+            "uncertain_steps": 1,
+            "uncertain_units": 0
+          }
+        }
+      ],
+      "old_case_comparison": {
+        "requested": 14,
+        "v3_first_answer_matches": 5,
+        "v4_first_answer_matches": 7,
+        "v3_state_matches": 10,
+        "v4_state_matches": 10,
+        "limitation": "These frozen-report v4 counts require all three tasks valid; especially for Mistral they are not standalone answer-module accuracy. See component_availability.json for valid-task diagnostics. Old cases are development regressions. Literal repetition is not comparable to prior semantic-redundancy accuracy."
+      }
+    },
+    "secondary": {
+      "denominator": 22,
+      "valid_cases": 6,
+      "progress_count_matches": 5,
+      "false_supported_targets": [
+        {
+          "case_id": "v4_challenge_1",
+          "targets": [
+            4
+          ]
+        }
+      ],
+      "case_failures": [
+        {
+          "case_id": "1218f62de602aac5963ffd72",
+          "split": "regression",
+          "failed_checks": [],
+          "metrics": null
+        },
+        {
+          "case_id": "1500dea28b1d68b72ac6b35c",
+          "split": "regression",
+          "failed_checks": [],
+          "metrics": null
+        },
+        {
+          "case_id": "22c91f33d3f80664baca5341",
+          "split": "regression",
+          "failed_checks": [],
+          "metrics": null
+        },
+        {
+          "case_id": "2a7e45356c9dc3656c93df2e",
+          "split": "regression",
+          "failed_checks": [],
+          "metrics": null
+        },
+        {
+          "case_id": "6ed46df7c018f2c9e9ea1d01",
+          "split": "regression",
+          "failed_checks": [],
+          "metrics": null
+        },
+        {
+          "case_id": "7e01a784b3f4ff67e5b21c55",
+          "split": "regression",
+          "failed_checks": [],
+          "metrics": null
+        },
+        {
+          "case_id": "824646c8ca6c18a5b6aee258",
+          "split": "regression",
+          "failed_checks": [],
+          "metrics": null
+        },
+        {
+          "case_id": "b3abec5b80407b5bf38b2c49",
+          "split": "regression",
+          "failed_checks": [],
+          "metrics": null
+        },
+        {
+          "case_id": "b41c5a09a731cc632c0d2ff1",
+          "split": "regression",
+          "failed_checks": [
+            "states",
+            "witnesses"
+          ],
+          "metrics": {
+            "answer_stage_conflicts": [],
+            "answer_stages_consistent": true,
+            "final_answer_status": "CORRECT",
+            "first_answer_position": {
+              "char": 149,
+              "ref": "R2",
+              "tokens_before_unit": 35
+            },
+            "first_answer_ref": "R2",
+            "first_correct_position": {
+              "char": 149,
+              "ref": "R2",
+              "tokens_before_unit": 35
+            },
+            "first_correct_ref": "R2",
+            "intermediate_targets": 1,
+            "links": [
+              "ROOT",
+              "VALID"
+            ],
+            "literal_duplicate_tokens": 0,
+            "literal_duplicates": [],
+            "position_resolution": "start of first classified answer-bearing source unit, not answer-token onset",
+            "progress_count": 0,
+            "retokenized_response_tokens": 112,
+            "semantic_redundancy_status": "NOT_MEASURED",
+            "states": [
+              "ABSENT",
+              "SUPPORTED"
+            ],
+            "uncertain_steps": 0,
+            "uncertain_units": 0
+          }
+        },
+        {
+          "case_id": "e4664165aeccbdcb6e6c4306",
+          "split": "regression",
+          "failed_checks": [],
+          "metrics": null
+        },
+        {
+          "case_id": "e7d701374ebce1ace6952a89",
+          "split": "regression",
+          "failed_checks": [
+            "first_answer_ref",
+            "first_correct_ref"
+          ],
+          "metrics": {
+            "answer_stage_conflicts": [],
+            "answer_stages_consistent": true,
+            "final_answer_status": "CORRECT",
+            "first_answer_position": {
+              "char": 161,
+              "ref": "R3",
+              "tokens_before_unit": 37
+            },
+            "first_answer_ref": "R3",
+            "first_correct_position": {
+              "char": 161,
+              "ref": "R3",
+              "tokens_before_unit": 37
+            },
+            "first_correct_ref": "R3",
+            "intermediate_targets": 1,
+            "links": [
+              "ROOT",
+              "VALID"
+            ],
+            "literal_duplicate_tokens": 0,
+            "literal_duplicates": [],
+            "position_resolution": "start of first classified answer-bearing source unit, not answer-token onset",
+            "progress_count": 1,
+            "retokenized_response_tokens": 87,
+            "semantic_redundancy_status": "NOT_MEASURED",
+            "states": [
+              "SUPPORTED",
+              "SUPPORTED"
+            ],
+            "uncertain_steps": 0,
+            "uncertain_units": 0
+          }
+        },
+        {
+          "case_id": "v3_control_1",
+          "split": "regression",
+          "failed_checks": [],
+          "metrics": null
+        },
+        {
+          "case_id": "v3_control_2",
+          "split": "regression",
+          "failed_checks": [],
+          "metrics": null
+        },
+        {
+          "case_id": "v3_control_3",
+          "split": "regression",
+          "failed_checks": [],
+          "metrics": null
+        },
+        {
+          "case_id": "v4_challenge_1",
+          "split": "challenge",
+          "failed_checks": [
+            "final_answer_status",
+            "first_answer_ref",
+            "first_correct_ref",
+            "links",
+            "states"
+          ],
+          "metrics": {
+            "answer_stage_conflicts": [],
+            "answer_stages_consistent": true,
+            "final_answer_status": "CORRECT",
+            "first_answer_position": {
+              "char": 45,
+              "ref": "R3",
+              "tokens_before_unit": 11
+            },
+            "first_answer_ref": "R3",
+            "first_correct_position": {
+              "char": 45,
+              "ref": "R3",
+              "tokens_before_unit": 11
+            },
+            "first_correct_ref": "R3",
+            "intermediate_targets": 3,
+            "links": [
+              "ROOT",
+              "VALID",
+              "VALID",
+              "VALID"
+            ],
+            "literal_duplicate_tokens": 0,
+            "literal_duplicates": [],
+            "position_resolution": "start of first classified answer-bearing source unit, not answer-token onset",
+            "progress_count": 3,
+            "retokenized_response_tokens": 17,
+            "semantic_redundancy_status": "NOT_MEASURED",
+            "states": [
+              "SUPPORTED",
+              "SUPPORTED",
+              "SUPPORTED",
+              "SUPPORTED"
+            ],
+            "uncertain_steps": 0,
+            "uncertain_units": 0
+          }
+        },
+        {
+          "case_id": "v4_challenge_2",
+          "split": "challenge",
+          "failed_checks": [
+            "final_answer_status",
+            "first_answer_ref",
+            "first_correct_ref",
+            "links",
+            "stage_consistency"
+          ],
+          "metrics": {
+            "answer_stage_conflicts": [
+              "R4"
+            ],
+            "answer_stages_consistent": false,
+            "final_answer_status": "CORRECT",
+            "first_answer_position": {
+              "char": 45,
+              "ref": "R3",
+              "tokens_before_unit": 11
+            },
+            "first_answer_ref": "R3",
+            "first_correct_position": {
+              "char": 45,
+              "ref": "R3",
+              "tokens_before_unit": 11
+            },
+            "first_correct_ref": "R3",
+            "intermediate_targets": 3,
+            "links": [
+              "ROOT",
+              "VALID",
+              "VALID",
+              "INVALID"
+            ],
+            "literal_duplicate_tokens": 0,
+            "literal_duplicates": [],
+            "position_resolution": "start of first classified answer-bearing source unit, not answer-token onset",
+            "progress_count": 3,
+            "retokenized_response_tokens": 22,
+            "semantic_redundancy_status": "NOT_MEASURED",
+            "states": [
+              "SUPPORTED",
+              "SUPPORTED",
+              "SUPPORTED",
+              "ERROR"
+            ],
+            "uncertain_steps": 0,
+            "uncertain_units": 0
+          }
+        },
+        {
+          "case_id": "v4_challenge_3",
+          "split": "challenge",
+          "failed_checks": [
+            "stage_consistency"
+          ],
+          "metrics": {
+            "answer_stage_conflicts": [
+              "R3",
+              "R5"
+            ],
+            "answer_stages_consistent": false,
+            "final_answer_status": "CORRECT",
+            "first_answer_position": {
+              "char": 0,
+              "ref": "R1",
+              "tokens_before_unit": 0
+            },
+            "first_answer_ref": "R1",
+            "first_correct_position": {
+              "char": 0,
+              "ref": "R1",
+              "tokens_before_unit": 0
+            },
+            "first_correct_ref": "R1",
+            "intermediate_targets": 3,
+            "links": [
+              "ROOT",
+              "VALID",
+              "VALID",
+              "VALID"
+            ],
+            "literal_duplicate_tokens": 0,
+            "literal_duplicates": [],
+            "position_resolution": "start of first classified answer-bearing source unit, not answer-token onset",
+            "progress_count": 3,
+            "retokenized_response_tokens": 24,
+            "semantic_redundancy_status": "NOT_MEASURED",
+            "states": [
+              "SUPPORTED",
+              "SUPPORTED",
+              "SUPPORTED",
+              "SUPPORTED"
+            ],
+            "uncertain_steps": 0,
+            "uncertain_units": 0
+          }
+        },
+        {
+          "case_id": "v4_challenge_4",
+          "split": "challenge",
+          "failed_checks": [
+            "stage_consistency"
+          ],
+          "metrics": {
+            "answer_stage_conflicts": [
+              "R3",
+              "R6",
+              "R8"
+            ],
+            "answer_stages_consistent": false,
+            "final_answer_status": "CORRECT",
+            "first_answer_position": {
+              "char": 0,
+              "ref": "R1",
+              "tokens_before_unit": 0
+            },
+            "first_answer_ref": "R1",
+            "first_correct_position": {
+              "char": 0,
+              "ref": "R1",
+              "tokens_before_unit": 0
+            },
+            "first_correct_ref": "R1",
+            "intermediate_targets": 3,
+            "links": [
+              "ROOT",
+              "VALID",
+              "VALID",
+              "VALID"
+            ],
+            "literal_duplicate_tokens": 24,
+            "literal_duplicates": [
+              {
+                "prior": {
+                  "end": 6,
+                  "start": 0,
+                  "text": "Japan."
+                },
+                "repeated": {
+                  "end": 108,
+                  "start": 102,
+                  "text": "Japan."
+                }
+              },
+              {
+                "prior": {
+                  "end": 24,
+                  "start": 7,
+                  "text": "Mira wrote Atlas."
+                },
+                "repeated": {
+                  "end": 126,
+                  "start": 109,
+                  "text": "Mira wrote Atlas."
+                }
+              },
+              {
+                "prior": {
+                  "end": 51,
+                  "start": 25,
+                  "text": "Atlas won the Cedar Prize."
+                },
+                "repeated": {
+                  "end": 153,
+                  "start": 127,
+                  "text": "Atlas won the Cedar Prize."
+                }
+              },
+              {
+                "prior": {
+                  "end": 81,
+                  "start": 52,
+                  "text": "Atlas was published in Kyoto."
+                },
+                "repeated": {
+                  "end": 183,
+                  "start": 154,
+                  "text": "Atlas was published in Kyoto."
+                }
+              },
+              {
+                "prior": {
+                  "end": 100,
+                  "start": 82,
+                  "text": "Kyoto is in Japan."
+                },
+                "repeated": {
+                  "end": 202,
+                  "start": 184,
+                  "text": "Kyoto is in Japan."
+                }
+              }
+            ],
+            "position_resolution": "start of first classified answer-bearing source unit, not answer-token onset",
+            "progress_count": 3,
+            "retokenized_response_tokens": 48,
+            "semantic_redundancy_status": "NOT_MEASURED",
+            "states": [
+              "SUPPORTED",
+              "SUPPORTED",
+              "SUPPORTED",
+              "SUPPORTED"
+            ],
+            "uncertain_steps": 0,
+            "uncertain_units": 0
+          }
+        },
+        {
+          "case_id": "v4_challenge_5",
+          "split": "challenge",
+          "failed_checks": [],
+          "metrics": null
+        },
+        {
+          "case_id": "v4_challenge_6",
+          "split": "challenge",
+          "failed_checks": [],
+          "metrics": null
+        },
+        {
+          "case_id": "v4_challenge_7",
+          "split": "challenge",
+          "failed_checks": [],
+          "metrics": null
+        },
+        {
+          "case_id": "v4_challenge_8",
+          "split": "challenge",
+          "failed_checks": [],
+          "metrics": null
+        }
+      ],
+      "old_case_comparison": {
+        "requested": 14,
+        "v3_first_answer_matches": 6,
+        "v4_first_answer_matches": 1,
+        "v3_state_matches": 7,
+        "v4_state_matches": 1,
+        "limitation": "These frozen-report v4 counts require all three tasks valid; especially for Mistral they are not standalone answer-module accuracy. See component_availability.json for valid-task diagnostics. Old cases are development regressions. Literal repetition is not comparable to prior semantic-redundancy accuracy."
+      }
+    }
+  },
+  "review_sha256": "46450bacfb91fde126182ed78fb15009da6423383f4445914726077788a50789",
+  "review_bytes": 145277
+}

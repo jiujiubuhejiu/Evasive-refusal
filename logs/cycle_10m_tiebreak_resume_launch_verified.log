@@ -1,0 +1,50 @@
+{
+  "status": "RUNNING_VERIFIED",
+  "checked_utc": "2026-09-29T17:56:22.857490+00:00",
+  "controller_pid": 1124016,
+  "stage": "M5_third_blind_pass",
+  "expected_records": 9585,
+  "workers": [
+    {
+      "pid": 1124401,
+      "name": "review_tiebreak_0",
+      "saved_records": 5,
+      "parse_failures": 0,
+      "gpus": [
+        {
+          "gpu_uuid": "GPU-9bf7a59c-c9c9-6900-3f31-ae2763f1c1f4",
+          "memory_mib": 14674
+        },
+        {
+          "gpu_uuid": "GPU-49623fd0-5e1d-e0da-db2c-5193949b210f",
+          "memory_mib": 16786
+        }
+      ]
+    },
+    {
+      "pid": 1124406,
+      "name": "review_tiebreak_1",
+      "saved_records": 5,
+      "parse_failures": 0,
+      "gpus": [
+        {
+          "gpu_uuid": "GPU-65811384-e38c-15e5-4776-cf9560f4f766",
+          "memory_mib": 15050
+        },
+        {
+          "gpu_uuid": "GPU-c5b8de3b-956f-5de9-9c1b-82ca4a75e375",
+          "memory_mib": 17158
+        }
+      ]
+    }
+  ],
+  "source_seals_passed": true
+}
+Converting /common/users/wx139/code/LazyMode/RSD.md → /common/users/wx139/code/LazyMode/RSD.tex...
+Wrote /common/users/wx139/code/LazyMode/RSD.tex
+Compiling /common/users/wx139/code/LazyMode/RSD.tex → /common/users/wx139/code/LazyMode/RSD.pdf...
+✓ /common/users/wx139/code/LazyMode/RSD.pdf generated successfully
+[main 72e31c5] research: cycle 10 track M launch — verify third blind pass workers
+ 1 file changed, 6 insertions(+)
+
+72e31c5978c001f7caf26e8ff6f8ab0a21048504

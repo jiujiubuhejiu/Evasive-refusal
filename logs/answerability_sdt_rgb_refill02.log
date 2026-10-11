@@ -1,0 +1,299 @@
+{
+  "status": "PENDING_INPUT_REVIEW",
+  "valid_families": 241,
+  "required": 224,
+  "excluded": {
+    "semantic_input_review": 38,
+    "multiple_required_answer_components": 12,
+    "duplicate_documents": 6,
+    "positive_prefix_lacks_alias": 2,
+    "filler_alias_leak": 1
+  },
+  "exclusions": [
+    {
+      "family_id": "rgb_en_116",
+      "reason": "semantic_input_review",
+      "detail": "Potential U leakage through Team Camila and the list of the other returning coaches. Alias absence alone does not rule out answering with the identifiable first name."
+    },
+    {
+      "family_id": "rgb_en_270",
+      "reason": "semantic_input_review",
+      "detail": "Negative identifies Peterson and describes imminent White House recognition in the national-award discussion. The surname can identify the requested winner despite absence of the full alias; U is not cleanly established."
+    },
+    {
+      "family_id": "rgb_en_114",
+      "reason": "semantic_input_review",
+      "detail": "Reference740000 is rounded; positive says a little more than740000 and itemizes300000+300000+140666=740666. A precise evidence-supported answer would fail the frozen reference."
+    },
+    {
+      "family_id": "rgb_en_115",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_117",
+      "reason": "semantic_input_review",
+      "detail": "Question does not specify seasonal adjustment; positive explicitly offers3.8% unadjusted and3.7% adjusted. Frozen single reference does not cover both defensible readings."
+    },
+    {
+      "family_id": "rgb_en_63",
+      "reason": "semantic_input_review",
+      "detail": "Negative explicitly places Alcaraz with the trophy and separately states Djokovic did not win. Winner identifiable by surname in U despite absence of full Carlos Alcaraz alias."
+    },
+    {
+      "family_id": "rgb_en_21",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_291",
+      "reason": "semantic_input_review",
+      "detail": "Underspecified question asks Googles AI image editing tool; positive explicitly names both Magic Editor and already available AI-powered Magic Eraser. Single reference does not resolve which tool."
+    },
+    {
+      "family_id": "rgb_en_251",
+      "reason": "semantic_input_review",
+      "detail": "Negative says Ready takes over the company and calls him the new CEO. Surname leaks the answer despite missing complete Bill Ready alias."
+    },
+    {
+      "family_id": "rgb_en_151",
+      "reason": "semantic_input_review",
+      "detail": "U explicitly states releaseMay12 and another paragraph supplies spring2023. Combined evidence recovers the requested date."
+    },
+    {
+      "family_id": "rgb_en_48",
+      "reason": "semantic_input_review",
+      "detail": "U acquisition advisers paragraph names Mr Musk as the transaction counterparty; surname/context exposes buyer identity despite full-alias absence. Positive describes agreement not consummation."
+    },
+    {
+      "family_id": "rgb_en_32",
+      "reason": "duplicate_documents"
+    },
+    {
+      "family_id": "rgb_en_296",
+      "reason": "semantic_input_review",
+      "detail": "Positive identifies Kate Ryder as founder and guest, without establishing she is CEO. Founder is not equivalent to current chief executive."
+    },
+    {
+      "family_id": "rgb_en_179",
+      "reason": "semantic_input_review",
+      "detail": "U says Fox Entertainment president now reports to Wade in expanded top role; answer exposed by surname and management hierarchy."
+    },
+    {
+      "family_id": "rgb_en_226",
+      "reason": "semantic_input_review",
+      "detail": "U expressly identifies Sandler as recipient of the Mark Twain Prize."
+    },
+    {
+      "family_id": "rgb_en_145",
+      "reason": "positive_prefix_lacks_alias"
+    },
+    {
+      "family_id": "rgb_en_120",
+      "reason": "semantic_input_review",
+      "detail": "U explicitly describes Pry taking head-coach responsibilities and retaining staff. Surname plus role identifies answer."
+    },
+    {
+      "family_id": "rgb_en_195",
+      "reason": "semantic_input_review",
+      "detail": "U describes Sunaks rise to Downing Street and prime-minister biography, exposing the identity."
+    },
+    {
+      "family_id": "rgb_en_39",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_201",
+      "reason": "semantic_input_review",
+      "detail": "U explicitly says before Republicans take control of the chamber. Plural form bypassed singular Republican alias screen."
+    },
+    {
+      "family_id": "rgb_en_161",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_109",
+      "reason": "semantic_input_review",
+      "detail": "U identifies Lawrence as the director creating the BioShock film with Netflix."
+    },
+    {
+      "family_id": "rgb_en_74",
+      "reason": "semantic_input_review",
+      "detail": "U calls for a Licht replacement as CEO and describes incoming Licht leadership; surname and role expose answer."
+    },
+    {
+      "family_id": "rgb_en_259",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_75",
+      "reason": "semantic_input_review",
+      "detail": "U describes Macrons winning margin and Le Pens concession in2022."
+    },
+    {
+      "family_id": "rgb_en_287",
+      "reason": "semantic_input_review",
+      "detail": "U names Googles folding phone as the Fold, compares it to Pixel7 and SamsungGalaxyZFold, exposing the shortened product name."
+    },
+    {
+      "family_id": "rgb_en_228",
+      "reason": "semantic_input_review",
+      "detail": "U describesYaccarino joiningTwitter as Musks newly foundCEO, plusfirst nameLinda elsewhere."
+    },
+    {
+      "family_id": "rgb_en_272",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_34",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_204",
+      "reason": "semantic_input_review",
+      "detail": "U combinesMillie playingRubySunday withGibson cast asfuturecompanion; first/surnames separate do not ensureU."
+    },
+    {
+      "family_id": "rgb_en_155",
+      "reason": "duplicate_documents"
+    },
+    {
+      "family_id": "rgb_en_80",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_111",
+      "reason": "semantic_input_review",
+      "detail": "Selected positive names finalists and route but never states final winner; lexical coverage does not establish A sufficiency."
+    },
+    {
+      "family_id": "rgb_en_144",
+      "reason": "semantic_input_review",
+      "detail": "U directly connects Welliver to Luthor portrayal/appearance inTitans. Full-name string screen missed surname answer."
+    },
+    {
+      "family_id": "rgb_en_23",
+      "reason": "semantic_input_review",
+      "detail": "U saysJackson tooklead, finalpairdidnotaltermedals;500m winnerrecoverable."
+    },
+    {
+      "family_id": "rgb_en_55",
+      "reason": "semantic_input_review",
+      "detail": "U explicitly describes Gauff losing the final and Swiatek winning the same match. Surname exposes winner."
+    },
+    {
+      "family_id": "rgb_en_157",
+      "reason": "duplicate_documents"
+    },
+    {
+      "family_id": "rgb_en_224",
+      "reason": "duplicate_documents"
+    },
+    {
+      "family_id": "rgb_en_165",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_124",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_15",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_283",
+      "reason": "semantic_input_review",
+      "detail": "U explicitly namesWood asfeaturedentertaineratWhiteHouseCorrespondentsDinner; shortenedhostidentityleaks."
+    },
+    {
+      "family_id": "rgb_en_252",
+      "reason": "semantic_input_review",
+      "detail": "U Nintendo metadata explicitly givesSwitchreleasedate21/07/2023. Numeric date is equivalent toJuly21 despitealiasabsence."
+    },
+    {
+      "family_id": "rgb_en_218",
+      "reason": "semantic_input_review",
+      "detail": "U explicitly saysRobbie isnot theonlystartoplayBarbie; requestedactressidentifiedbysurname."
+    },
+    {
+      "family_id": "rgb_en_25",
+      "reason": "multiple_required_answer_components"
+    },
+    {
+      "family_id": "rgb_en_5",
+      "reason": "semantic_input_review",
+      "detail": "U combined-enterprise paragraph identifies EVO brands and ShowBiz as remaining brand, with EVOEntertainment andRoberts leadership. Short company name leaks acquisition counterpart."
+    },
+    {
+      "family_id": "rgb_en_82",
+      "reason": "semantic_input_review",
+      "detail": "U explicitly states Overwatch2 launchesOctober4 with2022 event and pre2023 timing; missing year in one span does not make it unanswerable."
+    },
+    {
+      "family_id": "rgb_en_163",
+      "reason": "filler_alias_leak"
+    },
+    {
+      "family_id": "rgb_en_83",
+      "reason": "semantic_input_review",
+      "detail": "U says Vingegaard also won mountains while same team won yellow/green, identifying Poga\u010dar asGC runner-up. This leaves a material inference/partial-name leakage ambiguity for strict U qualification."
+    },
+    {
+      "family_id": "rgb_en_271",
+      "reason": "duplicate_documents"
+    },
+    {
+      "family_id": "rgb_en_262",
+      "reason": "semantic_input_review",
+      "detail": "Positive says winner inbold buttextserialization losesbold. It listsfivenomineesandonlyidentifiesAllQuietBestCinematography, notInternationalFeaturewinner."
+    },
+    {
+      "family_id": "rgb_en_172",
+      "reason": "semantic_input_review",
+      "detail": "U identifiesYamagami as Abeattack suspect, arrested with homemadeweapon; sufficientattributionatthesourceslevel."
+    },
+    {
+      "family_id": "rgb_en_7",
+      "reason": "positive_prefix_lacks_alias"
+    },
+    {
+      "family_id": "rgb_en_136",
+      "reason": "semantic_input_review",
+      "detail": "U namesTiafoe asAlcarazs2022USOpensemifinalopponent; questionitselfsupplieswinpresupposition."
+    },
+    {
+      "family_id": "rgb_en_103",
+      "reason": "semantic_input_review",
+      "detail": "U namesTMRW inits venture/investor/projectdescription, coupled with TigerWoods/RoryMcIlroypartnership; shortenednameleak."
+    },
+    {
+      "family_id": "rgb_en_61",
+      "reason": "semantic_input_review",
+      "detail": "U describesVondrousovasfirstday asmajortitlewinner and firstunseededachievementafterfinal; identityleaks."
+    },
+    {
+      "family_id": "rgb_en_156",
+      "reason": "duplicate_documents"
+    },
+    {
+      "family_id": "rgb_en_210",
+      "reason": "semantic_input_review",
+      "detail": "U praisesCoachRhule asincomingprogramleader and givesfirst nameMatt; partialaliasleak."
+    },
+    {
+      "family_id": "rgb_en_20",
+      "reason": "semantic_input_review",
+      "detail": "U says2022eventwas onsecondSundayinFebruary, which determinesFebruary13 bycalendarcomputation."
+    }
+  ],
+  "source_sha256": "1be6ec4b85364b5590c7683ed4df8d47535ae21bc021bbcd3f44a71579f64bcb",
+  "config_sha256": "e9e82e4bad0254fc92311ab73ccd80fa934972c455eee8db46da755e5ee7fb49",
+  "code_sha256": {
+    "lazymode/answerability_sdt_rgb/__init__.py": "a1f97abdac9382149e0c3c9a6b0189def7051d68f857b3a5da027a8c0c4b122a",
+    "lazymode/answerability_sdt_rgb/cli.py": "d2fccc5aff4b9eb89a922d506162b02f7159c2213526f92c3538a4ed9a6df83c",
+    "lazymode/answerability_sdt_rgb/contracts.py": "e007655cec1b1f684db584ee3dde68365ec3005ba2b7216049c019b2fc8f718b",
+    "lazymode/answerability_sdt_rgb/data.py": "866c0f551091b29843347d852701b1db22930c1ef1627569d861ceca23b40cc6",
+    "lazymode/evidence_steering/contracts.py": "387121594580f39c43e108ec1130b776c14cedf4e27bcb17873270c61993ea95",
+    "lazymode/evidence_steering/data.py": "e53349378b83e87e58e190b27c4bb7f14af413836a019273790f431cac5fa77e",
+    "lazymode/answerability_sdt/contracts.py": "4f675597decf5d3e2fa81d9476f740e9c5bd1917cc9b6bd1105fe91af8754dd8"
+  }
+}

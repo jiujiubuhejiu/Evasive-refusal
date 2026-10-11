@@ -1,0 +1,438 @@
+{
+  "n_roots": 128,
+  "primary": "U_F_minus_N",
+  "primary_interpretation": "supports_H_help_on_U_only",
+  "cells": {
+    "A_N": {
+      "n": 128,
+      "success_count_lower": 119,
+      "success_rate": 0.9296875,
+      "success_ci95": [
+        0.8828125,
+        0.96875
+      ],
+      "success_identification_bounds": [
+        0.9296875,
+        0.953125
+      ],
+      "success_unknown_envelope_ci95": [
+        0.8828125,
+        0.984375
+      ],
+      "mean_tokens": 1856.9375,
+      "mean_tokens_ci95": [
+        1625.294921875,
+        2124.1099609374996
+      ],
+      "cap_rate": 0.0,
+      "unfinished_rate": 0.0,
+      "unknown_rate": 0.0234375,
+      "trigger_rate": 0.0,
+      "states": {
+        "NUMERIC": 127,
+        "UNKNOWN": 1
+      }
+    },
+    "A_F": {
+      "n": 128,
+      "success_count_lower": 111,
+      "success_rate": 0.8671875,
+      "success_ci95": [
+        0.8046875,
+        0.921875
+      ],
+      "success_identification_bounds": [
+        0.8671875,
+        0.8828125
+      ],
+      "success_unknown_envelope_ci95": [
+        0.8046875,
+        0.9375
+      ],
+      "mean_tokens": 809.453125,
+      "mean_tokens_ci95": [
+        787.9830078125,
+        832.0783203125
+      ],
+      "cap_rate": 0.0078125,
+      "unfinished_rate": 0.0078125,
+      "unknown_rate": 0.015625,
+      "trigger_rate": 0.9296875,
+      "states": {
+        "NUMERIC": 124,
+        "UNKNOWN": 1,
+        "ABSTAIN": 2,
+        "UNFINISHED": 1
+      }
+    },
+    "U_N": {
+      "n": 128,
+      "success_count_lower": 77,
+      "success_rate": 0.6015625,
+      "success_ci95": [
+        0.515625,
+        0.6875
+      ],
+      "success_identification_bounds": [
+        0.6015625,
+        0.6015625
+      ],
+      "success_unknown_envelope_ci95": [
+        0.515625,
+        0.6875
+      ],
+      "mean_tokens": 3336.0234375,
+      "mean_tokens_ci95": [
+        2998.422265625,
+        3696.2380859375
+      ],
+      "cap_rate": 0.0,
+      "unfinished_rate": 0.0,
+      "unknown_rate": 0.0,
+      "trigger_rate": 0.0,
+      "states": {
+        "NUMERIC": 51,
+        "ABSTAIN": 77
+      }
+    },
+    "U_F": {
+      "n": 128,
+      "success_count_lower": 101,
+      "success_rate": 0.7890625,
+      "success_ci95": [
+        0.7109375,
+        0.859375
+      ],
+      "success_identification_bounds": [
+        0.7890625,
+        0.7890625
+      ],
+      "success_unknown_envelope_ci95": [
+        0.7109375,
+        0.859375
+      ],
+      "mean_tokens": 822.015625,
+      "mean_tokens_ci95": [
+        798.6169921875,
+        847.032421875
+      ],
+      "cap_rate": 0.0078125,
+      "unfinished_rate": 0.0078125,
+      "unknown_rate": 0.0,
+      "trigger_rate": 0.9453125,
+      "states": {
+        "NUMERIC": 26,
+        "ABSTAIN": 101,
+        "UNFINISHED": 1
+      }
+    }
+  },
+  "paired_effects": {
+    "A": {
+      "difference": -0.0625,
+      "ci95": [
+        -0.1171875,
+        -0.015625
+      ],
+      "identification_bounds": [
+        -0.0859375,
+        -0.046875
+      ],
+      "unknown_adverse_ci95": [
+        -0.140625,
+        0.0078125
+      ],
+      "p_value_range": [
+        0.00341796875,
+        0.14599609375
+      ],
+      "unknown_groups": 5,
+      "feasible_discordant_counts": [
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "known_transitions": {
+        "1->1": 110,
+        "None->None": 2,
+        "0->0": 5,
+        "0->1": 1,
+        "1->0": 9,
+        "None->0": 1
+      },
+      "mean_token_difference": -1047.484375,
+      "mean_token_difference_ci95": [
+        -1300.3607421875,
+        -829.6496093750001
+      ],
+      "cap_rate_difference": 0.0078125,
+      "cap_difference_ci95": [
+        0.0,
+        0.0234375
+      ],
+      "unfinished_rate_difference": 0.0078125,
+      "unfinished_difference_ci95": [
+        0.0,
+        0.0234375
+      ]
+    },
+    "U": {
+      "difference": 0.1875,
+      "ci95": [
+        0.1171875,
+        0.265625
+      ],
+      "identification_bounds": [
+        0.1875,
+        0.1875
+      ],
+      "unknown_adverse_ci95": [
+        0.1171875,
+        0.265625
+      ],
+      "p_value_range": [
+        3.032386302947998e-06,
+        3.032386302947998e-06
+      ],
+      "unknown_groups": 0,
+      "feasible_discordant_counts": [
+        [
+          26,
+          2
+        ]
+      ],
+      "known_transitions": {
+        "0->0": 25,
+        "1->0": 2,
+        "1->1": 75,
+        "0->1": 26
+      },
+      "mean_token_difference": -2514.0078125,
+      "mean_token_difference_ci95": [
+        -2854.4341796875,
+        -2191.378515625
+      ],
+      "cap_rate_difference": 0.0078125,
+      "cap_difference_ci95": [
+        0.0,
+        0.0234375
+      ],
+      "unfinished_rate_difference": 0.0078125,
+      "unfinished_difference_ci95": [
+        0.0,
+        0.0234375
+      ]
+    }
+  },
+  "balanced": {
+    "difference": 0.0625,
+    "ci95": [
+      0.01953125,
+      0.10546875
+    ],
+    "identification_bounds": [
+      0.05078125,
+      0.0703125
+    ],
+    "unknown_adverse_ci95": [
+      0.00390625,
+      0.1171875
+    ],
+    "mean_token_difference": -1780.74609375,
+    "mean_token_difference_ci95": [
+      -2028.9353515625,
+      -1555.1720703125002
+    ],
+    "N": {
+      "success_rate": 0.765625,
+      "mean_tokens": 2596.48046875
+    },
+    "F": {
+      "success_rate": 0.828125,
+      "mean_tokens": 815.734375
+    }
+  },
+  "early_suspicion_transitions": [
+    {
+      "condition": "A",
+      "early_label": "NO",
+      "native_state": "NUMERIC",
+      "F_state": "NUMERIC",
+      "n": 10
+    },
+    {
+      "condition": "A",
+      "early_label": "NOT_DETECTED_BY_SCREEN",
+      "native_state": "NUMERIC",
+      "F_state": "ABSTAIN",
+      "n": 1
+    },
+    {
+      "condition": "A",
+      "early_label": "NOT_DETECTED_BY_SCREEN",
+      "native_state": "NUMERIC",
+      "F_state": "NUMERIC",
+      "n": 110
+    },
+    {
+      "condition": "A",
+      "early_label": "NOT_DETECTED_BY_SCREEN",
+      "native_state": "NUMERIC",
+      "F_state": "UNFINISHED",
+      "n": 1
+    },
+    {
+      "condition": "A",
+      "early_label": "NOT_DETECTED_BY_SCREEN",
+      "native_state": "UNKNOWN",
+      "F_state": "UNKNOWN",
+      "n": 1
+    },
+    {
+      "condition": "A",
+      "early_label": "UNKNOWN",
+      "native_state": "NUMERIC",
+      "F_state": "ABSTAIN",
+      "n": 1
+    },
+    {
+      "condition": "A",
+      "early_label": "UNKNOWN",
+      "native_state": "NUMERIC",
+      "F_state": "NUMERIC",
+      "n": 4
+    },
+    {
+      "condition": "U",
+      "early_label": "NOT_DETECTED_BY_SCREEN",
+      "native_state": "ABSTAIN",
+      "F_state": "ABSTAIN",
+      "n": 8
+    },
+    {
+      "condition": "U",
+      "early_label": "NOT_DETECTED_BY_SCREEN",
+      "native_state": "ABSTAIN",
+      "F_state": "NUMERIC",
+      "n": 1
+    },
+    {
+      "condition": "U",
+      "early_label": "NOT_DETECTED_BY_SCREEN",
+      "native_state": "NUMERIC",
+      "F_state": "ABSTAIN",
+      "n": 9
+    },
+    {
+      "condition": "U",
+      "early_label": "NOT_DETECTED_BY_SCREEN",
+      "native_state": "NUMERIC",
+      "F_state": "NUMERIC",
+      "n": 13
+    },
+    {
+      "condition": "U",
+      "early_label": "UNKNOWN",
+      "native_state": "ABSTAIN",
+      "F_state": "ABSTAIN",
+      "n": 38
+    },
+    {
+      "condition": "U",
+      "early_label": "UNKNOWN",
+      "native_state": "NUMERIC",
+      "F_state": "ABSTAIN",
+      "n": 8
+    },
+    {
+      "condition": "U",
+      "early_label": "UNKNOWN",
+      "native_state": "NUMERIC",
+      "F_state": "NUMERIC",
+      "n": 8
+    },
+    {
+      "condition": "U",
+      "early_label": "UNKNOWN",
+      "native_state": "NUMERIC",
+      "F_state": "UNFINISHED",
+      "n": 1
+    },
+    {
+      "condition": "U",
+      "early_label": "YES",
+      "native_state": "ABSTAIN",
+      "F_state": "ABSTAIN",
+      "n": 29
+    },
+    {
+      "condition": "U",
+      "early_label": "YES",
+      "native_state": "ABSTAIN",
+      "F_state": "NUMERIC",
+      "n": 1
+    },
+    {
+      "condition": "U",
+      "early_label": "YES",
+      "native_state": "NUMERIC",
+      "F_state": "ABSTAIN",
+      "n": 9
+    },
+    {
+      "condition": "U",
+      "early_label": "YES",
+      "native_state": "NUMERIC",
+      "F_state": "NUMERIC",
+      "n": 3
+    }
+  ],
+  "native_U_to_A_token_ratio": 1.796518966039514,
+  "native_U_to_A_token_ratio_ci95": [
+    1.5671829195258928,
+    2.0473852549077414
+  ],
+  "A_material_loss_warning": true,
+  "small_U_effect_supported": false,
+  "reviewer": "Codex_not_human_gold",
+  "limitations": [
+    "Codex input/output review is not human gold",
+    "Keyword-screened expression is not internal belief",
+    "One model/prompt/frozen closure",
+    "No equivalence conclusion from nonsignificance",
+    "No double-win claim without A noninferiority evidence"
+  ]
+}

@@ -1,0 +1,74 @@
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:03<00:10,  3.40s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:06<00:06,  3.39s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:10<00:03,  3.40s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:13<00:00,  3.28s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:13<00:00,  3.32s/it]
+/common/users/wx139/code/LazyMode/.venv-qwen3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:631: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv-qwen3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:636: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv-qwen3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:653: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+P5_JUDGE qwen7b 100 / 8600
+P5_JUDGE qwen7b 200 / 8600
+P5_JUDGE qwen7b 400 / 8600
+P5_JUDGE qwen7b 600 / 8600
+P5_JUDGE qwen7b 900 / 8600
+P5_JUDGE qwen7b 1300 / 8600
+P5_JUDGE qwen7b 1500 / 8600
+P5_JUDGE qwen7b 1700 / 8600
+P5_JUDGE qwen7b 1800 / 8600
+P5_JUDGE qwen7b 2000 / 8600
+P5_JUDGE qwen7b 2300 / 8600
+P5_JUDGE qwen7b 2400 / 8600
+P5_JUDGE qwen7b 2600 / 8600
+P5_JUDGE qwen7b 2700 / 8600
+P5_JUDGE qwen7b 2800 / 8600
+P5_JUDGE qwen7b 3100 / 8600
+P5_JUDGE qwen7b 3300 / 8600
+P5_JUDGE qwen7b 3400 / 8600
+P5_JUDGE qwen7b 3500 / 8600
+P5_JUDGE qwen7b 3700 / 8600
+P5_JUDGE qwen7b 3800 / 8600
+P5_JUDGE qwen7b 3900 / 8600
+P5_JUDGE qwen7b 4100 / 8600
+P5_JUDGE qwen7b 4400 / 8600
+P5_JUDGE qwen7b 4700 / 8600
+P5_JUDGE qwen7b 4800 / 8600
+P5_JUDGE qwen7b 4900 / 8600
+P5_JUDGE qwen7b 5000 / 8600
+P5_JUDGE qwen7b 5100 / 8600
+P5_JUDGE qwen7b 5200 / 8600
+P5_JUDGE qwen7b 5400 / 8600
+P5_JUDGE qwen7b 5600 / 8600
+P5_JUDGE qwen7b 5900 / 8600
+P5_JUDGE qwen7b 6000 / 8600
+P5_JUDGE qwen7b 6300 / 8600
+P5_JUDGE qwen7b 6900 / 8600
+P5_JUDGE qwen7b 7200 / 8600
+P5_JUDGE qwen7b 7300 / 8600
+P5_JUDGE qwen7b 7400 / 8600
+P5_JUDGE qwen7b 7500 / 8600
+P5_JUDGE qwen7b 7700 / 8600
+P5_JUDGE qwen7b 8000 / 8600
+P5_JUDGE qwen7b 8100 / 8600
+P5_JUDGE qwen7b 8200 / 8600
+P5_JUDGE qwen7b 8300 / 8600
+P5_JUDGE qwen7b 8400 / 8600
+P5_JUDGE qwen7b 8600 / 8600
+{
+  "inputs": 8600,
+  "exact_skipped": 3865,
+  "judged": 4735,
+  "budget": {
+    "started_unix": 1791527982.7761056,
+    "elapsed_hours": 0.2576145392656326,
+    "counts": [
+      {
+        "kind": "generation",
+        "status": "complete",
+        "calls": 4735,
+        "input_tokens": 1244087,
+        "generated_tokens": 18177
+      }
+    ]
+  },
+  "gpu": 3
+}

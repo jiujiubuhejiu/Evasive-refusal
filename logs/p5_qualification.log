@@ -1,0 +1,29 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.32s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.33s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.46s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.03s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.16s/it]
+{
+  "config_sha256": "05b3c6c98aaa966c5b78d46f30211104b32c7644b16dc39cf4c7d6880e39bd94",
+  "artifacts": {
+    "outputs/musique_forced_confidence_p5/qualification/report.json": "db7f4e84cf88ada77675081ceb7d1db89a8b6b660ac049ebdd3cc0a6df1b468a"
+  },
+  "checks": [
+    {
+      "item_id": "Cycle7:4hop1__40627_221169_833580_61459:a_clean",
+      "recording_logits_exact": true,
+      "post12_pre13_exact": true
+    },
+    {
+      "item_id": "Cycle7:3hop1__780836_369053_59330:a_hard",
+      "recording_logits_exact": true,
+      "post12_pre13_exact": true
+    },
+    {
+      "item_id": "Cycle7:3hop1__750125_183029_831331:u_official",
+      "recording_logits_exact": true,
+      "post12_pre13_exact": true
+    },
+    {
+      "item_id": "Track10L:2hop__652626_3004:a_hard",
+      "recording_logits_exact": true,
+      "post12_pre13_exact": true
+    }
+  ]
+}

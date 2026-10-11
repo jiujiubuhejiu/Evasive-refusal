@@ -1,0 +1,27 @@
+{
+  "config_sha256": "05b3c6c98aaa966c5b78d46f30211104b32c7644b16dc39cf4c7d6880e39bd94",
+  "artifacts": {
+    "outputs/musique_forced_confidence_p5/data/seal.json": "0e0de01956342d468d8909194bfd6a37506a05fdb34d76b5df4c9a6734014d6c",
+    "outputs/answerability_sdt_rgb_deadline_v2/directions/frozen.npz": "602e94cdc19e19db78b4e2005e060e2f5f2f36692f6d8a10e6b8a51ac0d7f6d7",
+    "outputs/extraction_natural.pt": "59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38",
+    "/research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Meta-Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659/model-00002-of-00004.safetensors": "09d433f650646834a83c580877bd60c6d1f88f7755305c12576b5c7058f9af15",
+    "/research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Meta-Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659/model-00004-of-00004.safetensors": "92ecfe1a2414458b4821ac8c13cf8cb70aed66b5eea8dc5ad9eeb4ff309d6d7b",
+    "/research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Meta-Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659/model-00003-of-00004.safetensors": "fc1cdddd6bfa91128d6e94ee73d0ce62bfcdb7af29e978ddcab30c66ae9ea7fa",
+    "/research/cbim/vast/wx139/.cache/huggingface/hub/models--meta-llama--Meta-Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659/model-00001-of-00004.safetensors": "2b1879f356aed350030bb40eb45ad362c89d9891096f79a3ab323d3ba5607668"
+  },
+  "code_sha256": {
+    "/common/users/wx139/code/LazyMode/lazymode/forced_confidence/common.py": "fe2c995d107d3c366bdd22fb66be5110a7f05669f348f80a0e89cfb2052620b1",
+    "/common/users/wx139/code/LazyMode/lazymode/forced_confidence/data.py": "e20ec451cb3e0e0e5febf98a06126df170887b0944807dee7e8059f44829525e",
+    "/common/users/wx139/code/LazyMode/lazymode/forced_confidence/measurement.py": "06de4386a8a4df4a3943a6aacaca336e77a7415a2ed26e8c77d43ed59edf4abb",
+    "/common/users/wx139/code/LazyMode/lazymode/forced_confidence/inference.py": "b3af0cfe70952023ec55c05d60a43fe36a38c6e024e1f9642dc447a8df6f0a0b",
+    "lazymode/evidence_steering/contracts.py": "387121594580f39c43e108ec1130b776c14cedf4e27bcb17873270c61993ea95",
+    "lazymode/answerability_sdt_rgb/budget.py": "e830a6049cba9f2e2ea656c348071a1d8f63ad272c043676f791538985fd9b1b",
+    "lazymode/data.py": "3df4908bf5ec22db623caaf21b33aef927cbada929058734c1f973c61ff65396"
+  },
+  "environment": {
+    "torch": "2.4.1+cu121",
+    "transformers": "4.51.3",
+    "numpy": "1.26.4"
+  },
+  "authority": "P5 user execution request; RSD P5 PLAN; plan commit8f99a91"
+}

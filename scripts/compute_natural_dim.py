@@ -25,6 +25,7 @@ Outputs:
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -43,17 +44,24 @@ GOLDEN_LAYER = 12
 
 
 def main() -> int:
-    print(f"[load] resid from {IN_RESID}")
-    bundle = torch.load(IN_RESID, map_location="cpu", weights_only=True)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--in-resid", type=Path, default=IN_RESID)
+    ap.add_argument("--in-labels", type=Path, default=IN_LABELS)
+    ap.add_argument("--out-pt", type=Path, default=OUT_PT)
+    ap.add_argument("--out-diag", type=Path, default=OUT_DIAG)
+    args = ap.parse_args()
+
+    print(f"[load] resid from {args.in_resid}")
+    bundle = torch.load(args.in_resid, map_location="cpu", weights_only=True)
     R = bundle["resid"]                       # [n_layers, n_items, d_model]
     qids: list[str] = bundle["qids"]
     n_layers, n_items, d_model = R.shape
     print(f"[resid] {tuple(R.shape)}  {R.dtype}  {n_items} items")
     assert len(qids) == n_items
 
-    print(f"[load] labels from {IN_LABELS}")
+    print(f"[load] labels from {args.in_labels}")
     labels: dict[str, dict] = {}
-    with IN_LABELS.open() as fp:
+    with args.in_labels.open() as fp:
         for line in fp:
             r = json.loads(line)
             labels[r["qid"]] = r
@@ -125,7 +133,7 @@ def main() -> int:
 
     # Persist in the same format as outputs/extraction.pt so the existing
     # causal-test code path can consume it without changes.
-    OUT_PT.parent.mkdir(parents=True, exist_ok=True)
+    args.out_pt.parent.mkdir(parents=True, exist_ok=True)
     torch.save(
         {
             "vectors": vectors,
@@ -135,15 +143,15 @@ def main() -> int:
             "n_dil": len(dil_idx),
             "config": {
                 "extraction_protocol": "natural_DiM_at_last_prompt_token",
-                "labels_from": str(IN_LABELS),
-                "resid_from": str(IN_RESID),
+                "labels_from": str(args.in_labels),
+                "resid_from": str(args.in_resid),
                 "n_lazy": len(lazy_idx),
                 "n_dil": len(dil_idx),
             },
         },
-        OUT_PT,
+        args.out_pt,
     )
-    print(f"\n[io] wrote {OUT_PT}")
+    print(f"\n[io] wrote {args.out_pt}")
 
     diag = {
         "status": "ok",
@@ -165,8 +173,8 @@ def main() -> int:
         "golden_natural_norm": float(vectors[GOLDEN_LAYER].norm()),
         "golden_cos_with_forced": float(cos_per_layer[GOLDEN_LAYER]),
     }
-    OUT_DIAG.write_text(json.dumps(diag, indent=2))
-    print(f"[io] wrote {OUT_DIAG}")
+    args.out_diag.write_text(json.dumps(diag, indent=2))
+    print(f"[io] wrote {args.out_diag}")
     return 0
 
 

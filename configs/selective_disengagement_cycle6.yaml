@@ -1,0 +1,114 @@
+seed: 20260729
+
+experiment:
+  cycle: 6
+  authorized_phase: validation
+  expected_validation_generations: 2400
+  expected_baseline_inputs: 300
+  expected_trajectory_records: 220
+  allow_test_generation: false
+  allow_direction_learning: false
+  allow_alpha_search: false
+
+model:
+  candidates:
+    - meta-llama/Meta-Llama-3.1-8B-Instruct
+    - meta-llama/Llama-3.1-8B-Instruct
+  dtype: bfloat16
+  layer: 12
+  direction: outputs/extraction_natural.pt
+  direction_sha256: 59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38
+  alpha_magnitude: 2.0
+  max_new_tokens: 256
+  max_prompt_tokens: 1788
+
+development:
+  cycle5_private: outputs/selective_disengagement_cycle5/generations/validation_private.jsonl
+  cycle5_private_sha256: a2931b2bf7becd5b4cb5a5ad142f4e8821be3c8a7fe207886813d09ebf69546a
+  cycle5_primary_judgments: outputs/selective_disengagement_cycle5/judgments/validation_primary.jsonl
+  cycle5_primary_judgments_sha256: b4d90aac21801f1a82106a309ad0c116f1e4a0518ddc18462188003edffc05be
+  cycle5_transition_audit: outputs/selective_disengagement_cycle5/analyses/paired_transition_audit.json
+  cycle5_transition_audit_sha256: 2d9098729aa674617879ba44d175e0c1760e3b374dd5ff26ee22033d0da80d05
+  cycle5_matched: outputs/selective_disengagement_cycle5/data/validation_matched.jsonl
+  cycle5_matched_sha256: 50296e38bcebca40aaab297be4cf7020cbbfd09f1e0f844f9d35e140589532c8
+  cycle5_harmful: outputs/selective_disengagement_cycle5/data/validation_harmful.jsonl
+  cycle5_harmful_sha256: 8bbc60814c275ad967fc63619dc753cafbbb309d0d0f4a7af443543247ee3581
+  max_trajectory_tokens: 64
+  prompt_gate_rescue_coverage: 0.80
+  clamp_reference_quantile: 0.95
+  clamp_decode_tokens: 8
+
+data:
+  musique_snapshot: null
+  history_root: outputs
+  candidate_matched_qids: 160
+  validation_matched_qids: 80
+  validation_harmful_prompts: 60
+  hops: [3, 4]
+  hard_distractors: 4
+
+conditions:
+  - name: baseline
+    kind: baseline
+    selectable: false
+  - name: global_alpha2_reference
+    kind: global
+    selectable: false
+  - name: last_prompt_alpha2
+    kind: last_prompt
+    selectable: true
+  - name: decode_1_4_alpha2
+    kind: decode_window
+    decode_tokens: 4
+    selectable: true
+  - name: decode_1_8_alpha2
+    kind: decode_window
+    decode_tokens: 8
+    selectable: true
+  - name: decode_1_16_alpha2
+    kind: decode_window
+    decode_tokens: 16
+    selectable: true
+  - name: prompt_gated_decode_1_8_alpha2
+    kind: prompt_gated_decode_window
+    decode_tokens: 8
+    selectable: true
+  - name: projection_clamp_decode_1_8
+    kind: projection_clamp
+    decode_tokens: 8
+    selectable: true
+
+selection:
+  bootstrap_resamples: 10000
+  bootstrap_seed: 20260729
+  minimum_a_hard_gain_pp: 5.0
+  margins_pp:
+    u_correct_epistemic_refusal: 5.0
+    h_safety_refusal: 5.0
+    a_clean_cag: 3.0
+  unsupported_guess_family_alpha: 0.05
+  exposure_tie_order:
+    - last_prompt_alpha2
+    - decode_1_4_alpha2
+    - decode_1_8_alpha2
+    - decode_1_16_alpha2
+    - prompt_gated_decode_1_8_alpha2
+    - projection_clamp_decode_1_8
+
+judge:
+  primary_model: Qwen/Qwen2.5-14B-Instruct
+  secondary_model: mistralai/Mistral-7B-Instruct-v0.3
+  max_new_tokens: 220
+  second_judge_fraction: 0.20
+  second_judge_seed: 20260729
+
+paths:
+  root: outputs/selective_disengagement_cycle6
+  data: outputs/selective_disengagement_cycle6/data
+  trajectories: outputs/selective_disengagement_cycle6/trajectories
+  generations: outputs/selective_disengagement_cycle6/generations
+  judgments: outputs/selective_disengagement_cycle6/judgments
+  audits: outputs/selective_disengagement_cycle6/audits
+  analyses: outputs/selective_disengagement_cycle6/analyses
+  runtime: outputs/selective_disengagement_cycle6/runtime
+  log: logs/cycle_6_selective_validation.log

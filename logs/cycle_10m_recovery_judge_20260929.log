@@ -1,0 +1,8 @@
+[plan] task=outputs judge=secondary model=/research/cbim/vast/wx139/.cache/huggingface/hub/models--mistralai--Mistral-7B-Instruct-v0.3/snapshots/c170c708c41dac9275d15a8fff4eca08d52bab71 records=20 done=0 todo=20
+[load] /research/cbim/vast/wx139/.cache/huggingface/hub/models--mistralai--Mistral-7B-Instruct-v0.3/snapshots/c170c708c41dac9275d15a8fff4eca08d52bab71
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:01<00:03,  1.58s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:03<00:01,  1.74s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:05<00:00,  1.70s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:05<00:00,  1.69s/it]
+[progress] 10/20 parse_failures=4 rate=0.050/s ETA=3.3m
+[progress] 20/20 parse_failures=10 rate=0.049/s ETA=0.0m
+[done] status=NEEDS_REVIEW rows=20/20 parse_failures=10
+[output] outputs/selective_disengagement_cycle10m_supervision/audits/recovery_20260929/judgments.jsonl sha256=5ea504fa494942d02bb57899ed3124a8abc9c5baa4b43480361ac6f80df2c268
+[manifest] outputs/selective_disengagement_cycle10m_supervision/audits/recovery_20260929/judge_manifest.json

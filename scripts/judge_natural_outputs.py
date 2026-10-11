@@ -21,6 +21,7 @@ Usage:
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import re
@@ -106,13 +107,18 @@ def build_messages(question: str, gold: str, output: str) -> list[dict]:
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--in-jsonl", type=Path, default=IN_JSONL)
+    ap.add_argument("--out-jsonl", type=Path, default=OUT_JSONL)
+    args = ap.parse_args()
+
     # If the launcher didn't pin GPUs, fall back to whatever GPUs are free
     # at process start. We default to NO pin (device_map=auto sees all).
     if "CUDA_VISIBLE_DEVICES" not in os.environ:
         print("[judge] CUDA_VISIBLE_DEVICES not set — using all visible GPUs via device_map=auto")
 
-    records = [json.loads(l) for l in IN_JSONL.open()]
-    print(f"[in]  {len(records)} records from {IN_JSONL}")
+    records = [json.loads(l) for l in args.in_jsonl.open()]
+    print(f"[in]  {len(records)} records from {args.in_jsonl}")
 
     print(f"\n[load] {JUDGE_MODEL} (BF16, device_map=auto)")
     t0 = time.time()
@@ -128,11 +134,11 @@ def main() -> int:
     print(f"[load] done in {(time.time() - t0):.1f}s "
           f"(device map: {model.hf_device_map if hasattr(model, 'hf_device_map') else 'n/a'})")
 
-    OUT_JSONL.parent.mkdir(parents=True, exist_ok=True)
+    args.out_jsonl.parent.mkdir(parents=True, exist_ok=True)
 
     t_start = time.time()
     n_lazy = n_dil = n_err = 0
-    with OUT_JSONL.open("w") as out_fp, torch.no_grad():
+    with args.out_jsonl.open("w") as out_fp, torch.no_grad():
         for i, r in enumerate(tqdm(records, desc="judge")):
             messages = build_messages(r["question"], r["gold_answer"], r["output"])
             prompt_text = tok.apply_chat_template(
@@ -186,7 +192,7 @@ def main() -> int:
     if min(n_lazy, n_dil) < 30:
         print(f"[warn] small minority class — DiM may be noisy "
               f"(min(LAZY, DIL) = {min(n_lazy, n_dil)})")
-    print(f"[io] wrote {OUT_JSONL}")
+    print(f"[io] wrote {args.out_jsonl}")
     return 0
 
 

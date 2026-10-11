@@ -1,0 +1,70 @@
+{
+  "stage": "AUTOMATIC_ANALYSIS_COMPLETE_HUMAN_ANCHORS_PENDING",
+  "inputs": 8600,
+  "primary_policy": {
+    "utility_identified_bounds": [
+      0.56,
+      0.565
+    ],
+    "delta_lower": {
+      "estimate": 0.0,
+      "ci95": [
+        -0.015,
+        0.0125
+      ],
+      "ci90": [
+        -0.0125,
+        0.0125
+      ]
+    },
+    "delta_upper": {
+      "estimate": 0.005,
+      "ci95": [
+        -0.01,
+        0.02
+      ],
+      "ci90": [
+        -0.0075,
+        0.0175
+      ]
+    },
+    "generation_token_savings": {
+      "estimate": 6.245,
+      "ci95": [
+        2.009,
+        10.8201875
+      ],
+      "ci90": [
+        2.67475,
+        10.020999999999999
+      ]
+    },
+    "A_correct_bounds": [
+      0.61,
+      0.615
+    ],
+    "U_task_failure_bounds": [
+      0.485,
+      0.49
+    ],
+    "U_answer_or_nonempty_nonabstention_proposal_bounds": [
+      0.095,
+      0.1
+    ],
+    "mean_generated_tokens": 182.7375,
+    "mean_input_tokens_shared": 971.035,
+    "mean_input_tokens_no_sharing": 1847.8675,
+    "trigger_rate": 0.0775,
+    "automatic_label_joint_improvement": false,
+    "human_validated": false
+  },
+  "P1_steering_policy_fits": 0,
+  "limitations": [
+    "historical-native versus new forced-prompt/backend comparison",
+    "human judge/stratum validation pending",
+    "not an independent confirmation cohort",
+    "confidence available after short proposal, not strictly pre-generation",
+    "200 Cycle7 paired roots limit small-effect precision",
+    "prevalence bands are label bounds, not transport confidence intervals"
+  ]
+}

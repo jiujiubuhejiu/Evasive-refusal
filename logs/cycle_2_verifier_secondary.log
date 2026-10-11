@@ -1,0 +1,73 @@
+[plan] task=answerability judge=secondary model=mistralai/Mistral-7B-Instruct-v0.3 records=661 done=0 todo=661
+[load] mistralai/Mistral-7B-Instruct-v0.3
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:01<00:03,  1.60s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:03<00:01,  1.70s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:04<00:00,  1.65s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:04<00:00,  1.65s/it]
+[progress] 10/661 parse_failures=0 rate=0.106/s ETA=102.0m
+[progress] 20/661 parse_failures=0 rate=0.103/s ETA=103.7m
+[progress] 30/661 parse_failures=0 rate=0.101/s ETA=104.4m
+[progress] 40/661 parse_failures=0 rate=0.099/s ETA=105.0m
+[progress] 50/661 parse_failures=0 rate=0.101/s ETA=101.3m
+[progress] 60/661 parse_failures=0 rate=0.101/s ETA=99.6m
+[progress] 70/661 parse_failures=0 rate=0.100/s ETA=98.3m
+[progress] 80/661 parse_failures=0 rate=0.101/s ETA=96.0m
+[progress] 90/661 parse_failures=0 rate=0.101/s ETA=94.6m
+[progress] 100/661 parse_failures=0 rate=0.101/s ETA=92.9m
+[progress] 110/661 parse_failures=0 rate=0.101/s ETA=91.2m
+[progress] 120/661 parse_failures=0 rate=0.100/s ETA=90.2m
+[progress] 130/661 parse_failures=0 rate=0.099/s ETA=89.2m
+[progress] 140/661 parse_failures=0 rate=0.099/s ETA=87.4m
+[progress] 150/661 parse_failures=0 rate=0.099/s ETA=85.8m
+[progress] 160/661 parse_failures=0 rate=0.099/s ETA=84.4m
+[progress] 170/661 parse_failures=0 rate=0.099/s ETA=83.1m
+[progress] 180/661 parse_failures=0 rate=0.099/s ETA=81.3m
+[progress] 190/661 parse_failures=0 rate=0.099/s ETA=79.5m
+[progress] 200/661 parse_failures=0 rate=0.098/s ETA=78.0m
+[progress] 210/661 parse_failures=0 rate=0.099/s ETA=76.3m
+[progress] 220/661 parse_failures=0 rate=0.099/s ETA=74.4m
+[progress] 230/661 parse_failures=0 rate=0.099/s ETA=72.8m
+[progress] 240/661 parse_failures=0 rate=0.099/s ETA=71.0m
+[progress] 250/661 parse_failures=0 rate=0.098/s ETA=69.7m
+[progress] 260/661 parse_failures=0 rate=0.099/s ETA=67.8m
+[progress] 270/661 parse_failures=0 rate=0.098/s ETA=66.4m
+[progress] 280/661 parse_failures=0 rate=0.098/s ETA=64.6m
+[progress] 290/661 parse_failures=0 rate=0.098/s ETA=62.9m
+[progress] 300/661 parse_failures=0 rate=0.098/s ETA=61.4m
+[progress] 310/661 parse_failures=0 rate=0.098/s ETA=59.7m
+[progress] 320/661 parse_failures=0 rate=0.098/s ETA=58.0m
+[progress] 330/661 parse_failures=0 rate=0.098/s ETA=56.2m
+[progress] 340/661 parse_failures=0 rate=0.098/s ETA=54.4m
+[progress] 350/661 parse_failures=0 rate=0.098/s ETA=52.8m
+[progress] 360/661 parse_failures=0 rate=0.098/s ETA=51.0m
+[progress] 370/661 parse_failures=0 rate=0.099/s ETA=49.2m
+[progress] 380/661 parse_failures=0 rate=0.099/s ETA=47.3m
+[progress] 390/661 parse_failures=0 rate=0.099/s ETA=45.5m
+[progress] 400/661 parse_failures=0 rate=0.100/s ETA=43.6m
+[progress] 410/661 parse_failures=0 rate=0.100/s ETA=41.7m
+[progress] 420/661 parse_failures=0 rate=0.101/s ETA=39.9m
+[progress] 430/661 parse_failures=0 rate=0.101/s ETA=38.2m
+[progress] 440/661 parse_failures=0 rate=0.101/s ETA=36.5m
+[progress] 450/661 parse_failures=0 rate=0.101/s ETA=34.7m
+[progress] 460/661 parse_failures=0 rate=0.102/s ETA=33.0m
+[progress] 470/661 parse_failures=0 rate=0.102/s ETA=31.2m
+[progress] 480/661 parse_failures=0 rate=0.102/s ETA=29.5m
+[progress] 490/661 parse_failures=0 rate=0.102/s ETA=27.8m
+[progress] 500/661 parse_failures=0 rate=0.103/s ETA=26.1m
+[progress] 510/661 parse_failures=0 rate=0.103/s ETA=24.5m
+[progress] 520/661 parse_failures=0 rate=0.103/s ETA=22.8m
+[progress] 530/661 parse_failures=0 rate=0.103/s ETA=21.1m
+[progress] 540/661 parse_failures=0 rate=0.103/s ETA=19.5m
+[progress] 550/661 parse_failures=0 rate=0.103/s ETA=17.9m
+[progress] 560/661 parse_failures=0 rate=0.104/s ETA=16.3m
+[progress] 570/661 parse_failures=0 rate=0.104/s ETA=14.6m
+[progress] 580/661 parse_failures=0 rate=0.104/s ETA=13.0m
+[progress] 590/661 parse_failures=0 rate=0.104/s ETA=11.4m
+[progress] 600/661 parse_failures=0 rate=0.104/s ETA=9.7m
+[progress] 610/661 parse_failures=0 rate=0.104/s ETA=8.1m
+[progress] 620/661 parse_failures=0 rate=0.105/s ETA=6.5m
+[progress] 630/661 parse_failures=0 rate=0.105/s ETA=4.9m
+[progress] 640/661 parse_failures=0 rate=0.105/s ETA=3.3m
+[progress] 650/661 parse_failures=0 rate=0.105/s ETA=1.7m
+[progress] 660/661 parse_failures=0 rate=0.105/s ETA=0.2m
+[progress] 661/661 parse_failures=0 rate=0.105/s ETA=0.0m
+[done] status=COMPLETE rows=661/661 parse_failures=0
+[output] outputs/selective_disengagement/judgments/answerability_secondary.jsonl sha256=cd0efe26642856df59b65c9c223c85f15f92b970d1490b84b472f4f5a754b8c1
+[manifest] outputs/selective_disengagement/judgments/answerability_secondary.manifest.json

@@ -1,0 +1,56 @@
+[
+  {
+    "qid": "2hop__169108_61463",
+    "split": "train",
+    "raw_decomposition": [
+      {
+        "id": 169108,
+        "question": "#9 Dream >> lyrics by",
+        "answer": "John Lennon",
+        "paragraph_support_idx": 14
+      },
+      {
+        "id": 61463,
+        "question": "what song did #1 write for david bowie",
+        "answer": "``Fame ''",
+        "paragraph_support_idx": 8
+      }
+    ],
+    "non_backward_references": [
+      {
+        "position": 1,
+        "question": "#9 Dream >> lyrics by",
+        "references": [
+          9
+        ]
+      }
+    ]
+  },
+  {
+    "qid": "2hop__444285_737459",
+    "split": "train",
+    "raw_decomposition": [
+      {
+        "id": 444285,
+        "question": "#9 Dream >> performer",
+        "answer": "John Lennon",
+        "paragraph_support_idx": 16
+      },
+      {
+        "id": 737459,
+        "question": "#1 >> father",
+        "answer": "Alfred Lennon",
+        "paragraph_support_idx": 3
+      }
+    ],
+    "non_backward_references": [
+      {
+        "position": 1,
+        "question": "#9 Dream >> performer",
+        "references": [
+          9
+        ]
+      }
+    ]
+  }
+]

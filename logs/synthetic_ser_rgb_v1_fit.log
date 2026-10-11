@@ -1,0 +1,17 @@
+{
+  "status": "COMPLETE",
+  "output_bytes": 26953799,
+  "budget": {
+    "started_unix": 1791491173.6606276,
+    "elapsed_hours": 0.01676552931467692,
+    "counts": [
+      {
+        "kind": "forward",
+        "status": "complete",
+        "calls": 130,
+        "input_tokens": 169364,
+        "generated_tokens": 0
+      }
+    ]
+  }
+}

@@ -3,7 +3,7 @@ experiment:
   expected_generations: 72707
 seed: 20260910
 model:
-  candidates: [meta-llama/Meta-Llama-3.1-8B-Instruct]
+  candidates: [meta-llama/Llama-3.1-8B-Instruct]
   dtype: bfloat16
   layer: 12
   direction: outputs/extraction_natural.pt

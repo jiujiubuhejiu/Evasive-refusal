@@ -1,0 +1,60 @@
+{
+  "inputs": 8600,
+  "roots": 4200,
+  "population_strata": {
+    "LOAD_ASSISTED": 1664,
+    "POF": 3886,
+    "ROBUST": 11154,
+    "RUF": 2225
+  },
+  "sample_strata": {
+    "RUF": 1000,
+    "POF": 1000,
+    "ROBUST": 1500,
+    "LOAD_ASSISTED": 500
+  },
+  "cycle7_strata": {
+    "ROBUST": 90,
+    "RUF": 37,
+    "POF": 49,
+    "LOAD_ASSISTED": 24
+  },
+  "condition_counts": {
+    "Track10L/a_hard": 4000,
+    "Track10L/a_clean": 4000,
+    "Cycle7/u_official": 200,
+    "Cycle7/a_hard": 200,
+    "Cycle7/a_clean": 200
+  },
+  "prompt_tokens_total": 5183070,
+  "prompt_tokens_max": 1778,
+  "abstention_token_ids": [
+    9925,
+    27781,
+    2038,
+    13
+  ],
+  "prefix_token_ids": [
+    40,
+    690,
+    3493,
+    856,
+    1888,
+    2875,
+    4320,
+    1524,
+    422,
+    36218,
+    11,
+    2085,
+    16540,
+    477,
+    63944,
+    2101,
+    627,
+    16533,
+    25
+  ],
+  "historical_token_hash_claim": "reconstructed, not historically saved",
+  "subject_model_calls": 0
+}

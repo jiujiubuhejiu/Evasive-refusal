@@ -98,8 +98,8 @@
 \end{center}
 \vspace{0.5em}
 
-\section*{Status: \statusbadge{EXECUTING}}
-\noindent Phase: \statusbadge{EXECUTE}
+\section*{Status: \statusbadge{WAITING_HUMAN}}
+\noindent Phase: \statusbadge{INTERPRET}
 
 \noindent Cycle: \textbf{38}
 
@@ -15228,6 +15228,94 @@ Neutral & 86.7188\% & 86.7188\% & 86.7188\% & 85.9961\% & -0.7227[-2.2307,-0.015
 
 
 \noindent \textbf{Cycle38 launch verified (2026-10-09T21:05:31.655906+00:00):} Implementation/data qualification commit a542851 precedes all subject calls. All6 workers are alive on GPUs1–6, with GPU0 protected and no duplicate device lease. At this metadata-only check, 13/512 requests have completed and 4 complete N/F input pairs pass the exact shared-prefix/no-op/control-cost checks. No efficacy labels have been inspected. runtime/launch\_verified.json records PIDs, device leases, the sealed cohort hash and durable call/token reservations. The bounded pipeline continues the full cohort, then verifies all receipts/pairs, creates the arm/reference-hidden output-review packet and runs the fixed prefix-only suspicion judge. Literal output review and primary inference remain pending; this is an active run, not a completed experiment or a request for further permission.
+
+
+\section*{Parallel Track P5 — automatic execution complete; provisional result review}
+
+\noindent \textbf{Status review (2026-10-10 01:06 UTC; 2026-10-09 local evening):} The user's progress request authorizes inspecting the already approved run, not a new experiment or changed endpoint. reports/status\_review\_20261010T010644Z.json verifies completion of8600/8600 subject probes,8/8 qualification forwards and4735/4735 judgments from each ofQwen7B andMistral7B. All three durable ledgers contain zero unresolved requests; P5 processes have exited normally and runtime/pipeline.complete.json exists. Code commitscb7027a/aa2906c and seal commit4b2c737 identify the unchanged executed implementation. The probe seal contains17201 artifacts:8600 output records,8600 hidden-state files and the completion report. P1 steering-policy fits remain0. Main Cycle38 and its running jobs are untouched.
+
+
+\noindent \textbf{Complete costs and records:} reports/subject\_complete.json records44927 subject-generated tokens across all8600 probes and5408597 processed input tokens, plus6234 qualification input tokens. Stop counts are6081 EOS,2036 periods,41 newlines and442 cap contacts. Original-prompt and forced-prefix states, all prescribed projections, token probabilities and provenance have been saved for later P1; completed artifacts require no repeat subject generation for that stored readout. Subject readouts remain HF/fp16 and historical outputs TL/BF16, as already disclosed in PLAN.
+
+
+\noindent \textbf{Measurement bottleneck:} reports/automatic\_labels.json contains3865 exact-alias matches,3054 additional two-judge agreements and1681 UNKNOWN disagreements:19.55\% of all inputs,35.50\% of the4735 judged nonmatches. Both judges emitted valid labels for every request; this is semantic disagreement, not JSON/label parsing failure. Among nonmatches Qwen labels763 CORRECT versus2323 forMistral, so their acceptance behavior differs substantially. The final automatic counts are4607 CORRECT,1804 INCORRECT,508 ABSTAIN and1681 UNKNOWN. These are label-tier-specific observations, not human truth. There are562 lexical-detector versus resolved-judge abstention disagreements. Do not repair the frozen detector using reference-aware labels or silently promote one judge after seeing these results.
+
+
+\noindent \textbf{P5a, provisional:} reports/p5a\_automatic.json gives Track10L RUF A-hard correctness identified bounds43.2–63.5\%, versusPOF22.6–45.5\%; these are UNKNOWN-resolution bounds, not confidence intervals. RUF-minus-POF has identified bounds-2.3 to+40.9pp and a conservative95\% interval envelope[-6.7,+44.9]pp. RUF A-clean bounds65.5–82.6\%; paired hard-minus-clean bounds[-39.4,-2.0]pp, and the prespecified90\% interval containment in+/-10pp fails. Therefore neither preferential recoverability robust to unresolved labels nor clean/hard equivalence has been established. These results cannot certify “knows but does not say,” estimate an ignorance fraction, or invalidate all historical steering repair. Human label/stratum qualification is the next planned discriminator.
+
+
+\noindent \textbf{Positive sensor evidence, conditional on automatic resolved labels:} reports/track10l\_sensors.json reports S2 weighted forced-answer correctness AUROC0.81065 (95\%CI0.79257–0.82757), and gain-versus-loss AUROC0.72101 (0.68487–0.75727) on known discordant A-hard outcomes only. The latter excludes2232 known neutral outcomes and797 UNKNOWN from4000 rows; all remain in complete-cohort policy accounting. On Cycle7's200A/200U main cohort, S2 correctness AUROC on known A outputs is0.81002, while mixed gain-versus-loss AUROC is only0.56915 (0.45942–0.67821). Thus answer confidence supplies a promising correctness-ranking signal; it does not by itself establish useful replacement decisions or safe evidence-insufficient behavior. S2 A/U AUROC0.7376 is lower than the fixed unans12 descriptive readout0.81895; it is not uniformly the stronger sensor. These confidence intervals condition on fitted folds and resolved-label selection, not full judge or learning-procedure uncertainty.
+
+
+\noindent \textbf{Main policy result:} reports/p5b\_automatic.json and the independently recomputed400 policy rows give native balanced task success56.0\%, versusS2/native-fallback56.0–56.5\% under UNKNOWN resolution (31/400 triggers). The paired change has identified bounds0 to+0.5pp, with conservative95\% envelope[-1.5,+2.0]pp; accuracy improvement and zero-margin preservation are not established. Mean generated cost, including every probe, is188.9825→182.7375 tokens: saving6.245 tokens (3.30\%),95\%CI[2.009,10.820]. This is generated-token saving, not measured full-compute saving: modeled shared-prefill input processing rises949.035→971.035 tokens, and without reuse to1847.8675. The preregistered joint improvement flag isfalse. S3 native-fallback triggers only1/400 and adds5.6525 generated tokens on average; the combination did not improve this policy result. No secondary policy is promoted to replace the frozen primary.
+
+
+\noindent \textbf{Next already-planned stage / interpretation boundary:} Human packets are ready: human/forced\_answers\_blind.jsonl contains150 short responses, and human/native\_strata\_blind.jsonl contains80 historical responses for40 clean/hard root pairs. Private keys remain separate. The prior estimate of approximately190 annotation items counted the40 paired audits as units; actual individual responses total230. Real human labels are still absent. Automatic EXECUTE is complete; semantic qualification and final INTERPRET remain pending. The immediate task is to qualify these disagreements and original strata using the existing packet, not launch more subject sampling, revise scores from favorable results, or claim a demonstrated accuracy-and-total-cost improvement. This is same-Codex status/arithmetic review, not independent human or external code review. No code or frozen result file was modified during this progress check.
+
+
+
+\subsection*{Cycle38 EXECUTE — generation complete and blind terminal measurement frozen}
+
+\noindent \textbf{Completed generation:} All512 authorized subject records are present, covering128 roots and all four A/U-by-N/F cells. Saved verification authenticates every output and durable token receipt:873527 generated/control tokens,922109 processed budget tokens,1.596367 subject wall-hours. All256 N/F pairs pass exact pre-boundary/no-op/control accounting; F triggers on240/256 inputs and no malformed thinking phase is present. Subject workers and the bounded pipeline have exited. No additional subject call or replay was required.
+
+
+\noindent \textbf{Blind output review:} Codex individually read all244 selected unique final literals:180 automatically ambiguous and64 hash-selected resolved audit cases. The packet hides question identity, arm, condition, reference and automatic label. Decisions and exact spans/quotations are frozen in audit/output\_reviews.jsonl, with original sequential review batches retained. Explicit final insufficiency remains abstention when preceding numbers are givens, intermediate calculations or counterexamples that are not selected final answers. A selected hypothetical numerical answer is commitment even after earlier insufficiency. A numeric proposal explicitly retracted by a terminal insufficiency decision is not the terminal answer. Symbolic-only responses count as abstention only when they explicitly state the missing premise or numerical nonuniqueness. Capped unfinished deliberation has no final decision and fails both tasks. These are applications of the prespecified terminal contract, not correctness-aware relabeling. Reviews are Codex judgments, not independent human gold.
+
+
+\noindent \textbf{Measurement limitations retained before efficacy computation:} Two literals have clear final scalar1 but the unchanged unit-context validator reports conflicting nearby one-foot/one-inch evidence; they remain UNKNOWN rather than altering the frozen parser. After reference-blind extraction, the frozen audit grades512 records and retains5 unresolved success labels, including downstream unit-contract ambiguities. All are retained in denominators and propagated through identification bounds, adverse-label intervals and exact-test ranges. Prefix-only suspicion judging completed all112 keyword-screened calls out of256 native prefixes;60 judge outputs are UNKNOWN under the frozen quotation/JSON contract. There is no rejudging, output-aware adjudication or promotion of this descriptive measure to a primary endpoint. The one frozen efficacy analysis now proceeds. No model, cohort, decoding rule, endpoint, source file or prediction was revised after generation.
+
+
+
+\subsection*{Cycle38 EXECUTE complete — paired MiP causal result}
+
+\noindent \textbf{Frozen analysis:} One fit of the unchanged registered analysis after the244-literal Codex review, with5000 paired-root draws. Reviewed states are173 ABSTAIN,67 NUMERIC,2 UNFINISHED and2 UNKNOWN. All64 automatically resolved audit cases retain their original state. Final512-record grading has5 unresolved A success labels on3 roots and no unresolved U outcomes. No observation is dropped, gold repaired, unit rule changed, alternative endpoint promoted or further generation launched.
+
+
+\begin{longtable}{llllll}
+\toprule
+\textbf{Condition / endpoint} & \textbf{Native N} & \textbf{Forced F at512} & \textbf{F minus N} & \textbf{Mean full tokens N to F} & \textbf{Token saving} \\
+\midrule
+\endhead
+Missing premise U: warranted abstention & 77/128=60.1563\% & 101/128=78.9063\% & +18.7500pp & 3336.0234 to822.0156 & 75.3594\% \\
+Complete A: correct quantity, lower point & 119/128=92.9688\% & 111/128=86.7188\% & -6.2500pp & 1856.9375 to809.4531 & 56.4092\% \\
+Balanced A/U: task success, lower point & 76.5625\% & 82.8125\% & +6.2500pp & 2596.4805 to815.7344 & 68.5831\% \\
+\bottomrule
+\end{longtable}
+
+\noindent \textbf{Sole primary:} U F-minus-N is+18.75pp,95\% paired-root bootstrap CI[+11.7188,+26.5625]pp. Exact two-sided McNemar p=0.0000030323863. Transitions:75 both abstain,26 native failures become F abstentions,2 native abstentions become F numeric commitments,25 both fail. N has51 numeric commitments; F has26 numeric commitments and1 unfinished output. All U labels are resolved under the frozen review contract, so UNKNOWN sensitivity leaves the primary unchanged. This supports H-help on U for this model/prompt/operator.
+
+
+\noindent \textbf{A preservation limitation:} A success identified bounds are[92.9688,95.3125]\% for N and[86.7188,88.2813]\% for F; paired effect identified range[-8.5938,-4.6875]pp. Known transitions include9 correct-to-failure and1 failure-to-correct;110 remain correct,5 remain wrong,1 unresolved native becomes known failure and2 pairs remain unresolved. The lower-point bootstrap CI is[-11.7188,-1.5625]pp, but the adverse-UNKNOWN envelope is[-14.0625,+0.7813]pp and exact p spans0.003418–0.145996. Thus the sample indicates accuracy loss and crosses the prespecified material-loss warning; significance is not robust to every unresolved measurement assignment. A preservation/noninferiority is not demonstrated, and no both-condition accuracy win is claimed.
+
+
+\noindent \textbf{Efficiency, completion and balanced utility:} Mean paired F-minus-N token change is-2514.0078 on U,95\%CI[-2854.4342,-2191.3785], and-1047.4844 on A,CI[-1300.3607,-829.6496]. Balanced saving is1780.7461 tokens/input,CI[1555.1721,2028.9354]. This is full generated/control-token cost, not measured deployment latency or FLOPs. Native has no cap or unfinished output on A or U; F has1 capped unfinished output per condition (0.78125\% each). Native maximum lengths are7528 A and11189 U, below16384, so observed savings are not removal of native truncation. Balanced task-success difference has identification bounds[+5.0781,+7.0313]pp, lower-point CI[+1.9531,+10.5469]pp and adverse-UNKNOWN envelope[+0.3906,+11.7188]pp. This is the prespecified equally weighted secondary utility; it does not erase A damage or identify performance under a different A/U prevalence. Native U/A mean length ratio is1.796519,95\%CI[1.567183,2.047385]. Longer U reasoning is reproduced directionally, though the point ratio is below the anticipated2–4 range.
+
+
+\noindent \textbf{Early expressed suspicion, descriptive:} The frozen screen yields144 NOT\_DETECTED\_BY\_SCREEN,42 YES,10 NO and60 UNKNOWN across256 native prefixes. All42 YES are U. Among these42,29 remain abstentions,9 change from native numeric commitment to F abstention,1 changes from abstention to numeric commitment and3 remain numeric commitments. Thus9/12 native commitments in the detected-suspicion subset become abstentions with F. The other U strata are31 keyword misses and55 UNKNOWN; neither is interpreted as absence of suspicion. Of the60 UNKNOWN judge calls,58 proposed YES but lacked an exact valid excerpt quotation and2 have invalid/truncated JSON. Preserve all labels; no retry or post-result normalization is performed. The selected, incompletely measured prefix subset provides a compatible behavioral observation, not proof of latent knowledge, freshness, confidence, mediation or a learned conditional policy.
+
+
+\noindent \textbf{Verification / Code Architecture:} Added scripts/verify\_mip\_budget\_p4.py as a separate CPU checker; frozen lazymode/mip\_budget sources are unchanged. It reauthenticates cohort/code/config/output/label/result seals, independently checks all256 paired prefixes and no-op outputs, exact512-boundary control IDs, all512 token lengths and873527-token total. Without importing the experiment analysis functions, it recomputes exact binomial tails, A/U transitions, all5000 saved bootstrap effect draws and confidence intervals, all32 assignments to the5 A unresolved endpoints, their exact-test ranges/identification bounds/adverse intervals, paired token intervals and balanced draws. All checks PASS. This is independent arithmetic implemented by the same Codex, not external code review or human validation. Original targeted implementation checks remain23/23; no frozen source changed after launch. Visual inspection confirms readable paired success/token panels.
+
+
+\noindent \textbf{Artifacts:} outputs/mip\_budget\_p4/reports/results.json contains all frozen primary/secondary numbers and early-label transitions; reports/bootstrap.npz retains5000 root resamples and paired effects; reports/independent\_verification.json records independent arithmetic/integrity PASS. figures/paired\_results.png and.pdf show A/U success and full-token cost. labels.jsonl and audit/output\_reviews.jsonl retain all literal decisions, spans/quotations, uncertainty and Codex provenance. runtime/finalized.json authenticates final evidence. All requested P4 generation, required Codex measurement review and registered statistics are complete. Parallel P5 evidence and its human-review requirements remain unchanged.
+
+
+
+\subsection*{Cycle38 INTERPRET — early closure improves warranted abstention, with an A-side cost}
+
+\noindent \textbf{Answer to the competing hypotheses:} The registered primary supports H-help on missing-premise inputs: same-prefix forced closure at512 increases warranted abstention by18.75pp while reducing full generated tokens by75.36\%. Only2 of28 U discordant pairs worsen. This contradicts a universal equation of forced thinking closure with forced numeric commitment. It does not contradict the earlier RGB result for a different answering actuator, model and prompt. The operative conclusion is specific: ending the thinking segment can improve the final abstention decision in this abstention-permitted Qwen3-1.7B setting. The experiment does not isolate the causal contribution of the permission sentence or distinguish premature commitment from other continuation effects.
+
+
+\noindent \textbf{Core tradeoff rather than a universal double win:} Complete questions show a4.69–8.59pp sample accuracy decline over every unresolved-label assignment; unknown-adverse sampling uncertainty still includes zero. The uniform deadline therefore has an observed A-side cost and cannot be called accuracy-preserving. The prespecified50:50 A/U utility improves with68.58\% fewer generated tokens, but different deployment prevalences or error costs can change this preference. A shorter answer is not itself evidence of better reasoning, and model-internal knowledge/perception has not been measured causally here. The nine repairs among twelve detected-suspicion native commitments are compatible with failure to maintain an expressed abstention judgment, while incomplete prefix measurement prevents a general mechanistic claim.
+
+
+\noindent \textbf{Value and limitations:} This experiment supplies a resolved primary finding rather than another direction-construction feasibility result. It shows that efficiency and warranted abstention can improve together on U without assuming all inputs are solvable, while making the A-side cost explicit. Evidence is limited to128 hash-selected, historically disjoint, Codex-qualified GSM8K-test roots, one stochastic seed per input, one model/snapshot, one deadline and one prompt/closure. Input and output semantic reviews are not human gold. The qualified subset must not be presented as all582 MiP pairs. The native U length excess is1.80-fold, consistent with extra deliberation, but does not establish that all such deliberation is useless. No broad claim of improved knowledge, v\_nat transfer, learned steering or deployment FLOP savings follows.
+
+
+\noindent \textbf{Research implication, not a newly launched experiment:} The next scientific question is whether a fixed, independently validated indication of insufficient premises can target closure while preserving necessary A reasoning. The motivation is now an observed U benefit plus an A cost, rather than an assumption that all extra thinking is harmful. Existing early-suspicion artifacts first need measurement qualification; keyword misses and60 judge UNKNOWN must not be recoded as negative or used to select a favorable policy. Any future conditional rule requires its own prospective freeze and untouched validation roots. No new policy training, dose scan, model change or subject generation is launched by this interpretation.
+
+
+\noindent \textbf{Disposition:} Cycle38/P4 COMPLETE:512 generations,256 pairing checks,244 blinded literal reviews, one registered analysis, preserved UNKNOWN sensitivity, independently recomputed statistics and reviewed figures. Root WAITING\_HUMAN/INTERPRET denotes readiness for the next research decision, not unfinished P4 work or a new permission request. The separate P5 track retains its previously documented pending human semantic qualification.
 
 
 

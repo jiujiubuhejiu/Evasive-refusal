@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-10-07T04:01:16.373973+00:00",
+  "controller_pid": 3533141,
+  "controller_alive": true,
+  "stage": "construction",
+  "qualification_completed": 48,
+  "construction_completed": 1324,
+  "construction_planned": 2560,
+  "construction_started": 1330,
+  "latest_record_age_seconds": 0.1,
+  "controller_elapsed_seconds": 16635,
+  "workers_alive": 6,
+  "global_started_requests": 1378,
+  "global_completed_tokens": 2975384,
+  "reserved_tokens": 196114,
+  "candidate_fit_complete": false,
+  "independent_validation_started": false,
+  "gpu_utilization_percent": {
+    "1": 97,
+    "2": 98,
+    "3": 97,
+    "4": 97,
+    "5": 72,
+    "6": 94
+  }
+}

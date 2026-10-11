@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "source_sha256": {
+    "scripts/cycle10s_gsm8k_to_aime24.py": "f40ef9fce8c8c3f8fea79d7b176e1afdfdefadd1d49facc036d25fb65f5a2fd5",
+    "tests/test_cycle10s_transfer.py": "c8485b2c46611dd3fda36460915d9f0f30622960de4078b207a9575536996223"
+  },
+  "unit_tests": {
+    "command": ".venv-qwen3/bin/python -m unittest discover -s tests -p test_cycle10s_transfer.py -v",
+    "passed": 6,
+    "failed": 0,
+    "elapsed_seconds": 0.043
+  },
+  "syntax_compile_passed": true,
+  "review": "Local source inspection: original scripts untouched; exact pinned source/config/model lineage; fixed 1/1962 labels; no count reliability gate; nonempty/finite/nonzero mathematical requirements; copied frozen test inputs and grader; held-out fingerprints checked; separate new vector; shared subject prompt/decoding; negative unit direction all-position hook; durable per-qid allocation; no gold scoring until both arms complete; single GPU 7 and bounded child process controller. No independent external reviewer used.",
+  "singleton_ser_semantics_disputed": true,
+  "test_generations_started": false
+}

@@ -1,0 +1,241 @@
+{
+  "groups": {
+    "llama29_sample": {
+      "pairs": 120,
+      "identical_tokens": 7,
+      "baseline_tokens": 26089,
+      "treated_tokens": 24755,
+      "transitions": {
+        "CORRECT_COMMITTED -> WRONG_COMMITTED": {
+          "pairs": 8,
+          "tokens_saved": 29
+        },
+        "CORRECT_COMMITTED -> CORRECT_COMMITTED": {
+          "pairs": 80,
+          "tokens_saved": -445
+        },
+        "WRONG_COMMITTED -> WRONG_COMMITTED": {
+          "pairs": 23,
+          "tokens_saved": 271
+        },
+        "WRONG_COMMITTED -> UNRESOLVED": {
+          "pairs": 1,
+          "tokens_saved": -539
+        },
+        "UNRESOLVED -> CORRECT_COMMITTED": {
+          "pairs": 2,
+          "tokens_saved": 1556
+        },
+        "WRONG_COMMITTED -> CORRECT_COMMITTED": {
+          "pairs": 3,
+          "tokens_saved": 108
+        },
+        "UNRESOLVED -> UNRESOLVED": {
+          "pairs": 1,
+          "tokens_saved": -469
+        },
+        "WRONG_COMMITTED -> NO_ANSWER": {
+          "pairs": 1,
+          "tokens_saved": 224
+        },
+        "UNRESOLVED -> WRONG_COMMITTED": {
+          "pairs": 1,
+          "tokens_saved": 599
+        }
+      }
+    },
+    "llama29_greedy": {
+      "pairs": 60,
+      "identical_tokens": 4,
+      "baseline_tokens": 12418,
+      "treated_tokens": 11853,
+      "transitions": {
+        "CORRECT_COMMITTED -> CORRECT_COMMITTED": {
+          "pairs": 40,
+          "tokens_saved": -171
+        },
+        "WRONG_COMMITTED -> WRONG_COMMITTED": {
+          "pairs": 9,
+          "tokens_saved": 194
+        },
+        "WRONG_COMMITTED -> CORRECT_COMMITTED": {
+          "pairs": 5,
+          "tokens_saved": 194
+        },
+        "UNRESOLVED -> UNRESOLVED": {
+          "pairs": 1,
+          "tokens_saved": 0
+        },
+        "CORRECT_COMMITTED -> WRONG_COMMITTED": {
+          "pairs": 3,
+          "tokens_saved": -36
+        },
+        "CORRECT_COMMITTED -> NO_ANSWER": {
+          "pairs": 1,
+          "tokens_saved": 266
+        },
+        "UNRESOLVED -> NO_ANSWER": {
+          "pairs": 1,
+          "tokens_saved": 118
+        }
+      }
+    },
+    "llama30_64": {
+      "pairs": 240,
+      "identical_tokens": 122,
+      "baseline_tokens": 44222,
+      "treated_tokens": 43419,
+      "transitions": {
+        "UNRESOLVED -> CORRECT_COMMITTED": {
+          "pairs": 4,
+          "tokens_saved": 560
+        },
+        "CORRECT_COMMITTED -> CORRECT_COMMITTED": {
+          "pairs": 212,
+          "tokens_saved": 221
+        },
+        "UNRESOLVED -> UNRESOLVED": {
+          "pairs": 3,
+          "tokens_saved": 112
+        },
+        "WRONG_COMMITTED -> WRONG_COMMITTED": {
+          "pairs": 13,
+          "tokens_saved": -116
+        },
+        "CORRECT_COMMITTED -> UNRESOLVED": {
+          "pairs": 1,
+          "tokens_saved": -98
+        },
+        "CORRECT_COMMITTED -> WRONG_COMMITTED": {
+          "pairs": 3,
+          "tokens_saved": -100
+        },
+        "WRONG_COMMITTED -> CORRECT_COMMITTED": {
+          "pairs": 4,
+          "tokens_saved": 224
+        }
+      }
+    },
+    "llama30_128": {
+      "pairs": 240,
+      "identical_tokens": 170,
+      "baseline_tokens": 44222,
+      "treated_tokens": 43382,
+      "transitions": {
+        "CORRECT_COMMITTED -> CORRECT_COMMITTED": {
+          "pairs": 214,
+          "tokens_saved": -48
+        },
+        "WRONG_COMMITTED -> WRONG_COMMITTED": {
+          "pairs": 14,
+          "tokens_saved": 294
+        },
+        "CORRECT_COMMITTED -> NO_ANSWER": {
+          "pairs": 2,
+          "tokens_saved": 241
+        },
+        "UNRESOLVED -> UNRESOLVED": {
+          "pairs": 3,
+          "tokens_saved": 13
+        },
+        "UNRESOLVED -> CORRECT_COMMITTED": {
+          "pairs": 2,
+          "tokens_saved": 43
+        },
+        "UNRESOLVED -> WRONG_COMMITTED": {
+          "pairs": 2,
+          "tokens_saved": 365
+        },
+        "WRONG_COMMITTED -> CORRECT_COMMITTED": {
+          "pairs": 3,
+          "tokens_saved": -68
+        }
+      }
+    },
+    "qwen_fit_C": {
+      "pairs": 69,
+      "identical_tokens": 0,
+      "baseline_tokens": 131596,
+      "treated_tokens": 130767,
+      "transitions": {
+        "CORRECT_COMMITTED -> CORRECT_COMMITTED": {
+          "pairs": 59,
+          "tokens_saved": 24
+        },
+        "WRONG_COMMITTED -> WRONG_COMMITTED": {
+          "pairs": 5,
+          "tokens_saved": 115
+        },
+        "CORRECT_COMMITTED -> WRONG_COMMITTED": {
+          "pairs": 1,
+          "tokens_saved": 502
+        },
+        "UNRESOLVED -> CORRECT_COMMITTED": {
+          "pairs": 2,
+          "tokens_saved": -169
+        },
+        "CORRECT_COMMITTED -> UNRESOLVED": {
+          "pairs": 2,
+          "tokens_saved": 357
+        }
+      }
+    },
+    "qwen_fit_F": {
+      "pairs": 69,
+      "identical_tokens": 0,
+      "baseline_tokens": 131596,
+      "treated_tokens": 42460,
+      "transitions": {
+        "CORRECT_COMMITTED -> CORRECT_COMMITTED": {
+          "pairs": 59,
+          "tokens_saved": 67578
+        },
+        "CORRECT_COMMITTED -> UNRESOLVED": {
+          "pairs": 3,
+          "tokens_saved": 1368
+        },
+        "UNRESOLVED -> CORRECT_COMMITTED": {
+          "pairs": 2,
+          "tokens_saved": 455
+        },
+        "WRONG_COMMITTED -> WRONG_COMMITTED": {
+          "pairs": 5,
+          "tokens_saved": 19735
+        }
+      }
+    },
+    "qwen_calibration_P": {
+      "pairs": 48,
+      "identical_tokens": 18,
+      "baseline_tokens": 88156,
+      "treated_tokens": 62578,
+      "transitions": {
+        "CORRECT_COMMITTED -> CORRECT_COMMITTED": {
+          "pairs": 40,
+          "tokens_saved": 14743
+        },
+        "UNRESOLVED -> UNRESOLVED": {
+          "pairs": 1,
+          "tokens_saved": 0
+        },
+        "WRONG_COMMITTED -> WRONG_COMMITTED": {
+          "pairs": 2,
+          "tokens_saved": 0
+        },
+        "CORRECT_COMMITTED -> UNRESOLVED": {
+          "pairs": 3,
+          "tokens_saved": 3863
+        },
+        "UNRESOLVED -> CORRECT_COMMITTED": {
+          "pairs": 1,
+          "tokens_saved": 383
+        },
+        "CORRECT_COMMITTED -> WRONG_COMMITTED": {
+          "pairs": 1,
+          "tokens_saved": 6589
+        }
+      }
+    }
+  },
+  "changed_pairs": 62
+}

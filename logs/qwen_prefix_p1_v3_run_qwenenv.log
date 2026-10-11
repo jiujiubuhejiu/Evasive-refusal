@@ -1,0 +1,525 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.46s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.23s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.42s/it]
+{"event": "decode", "tokens": 256, "intervention": null}
+{"event": "decode", "tokens": 512, "intervention": null}
+{"event": "decode", "tokens": 768, "intervention": null}
+{"event": "decode", "tokens": 1024, "intervention": null}
+{"event": "decode", "tokens": 1280, "intervention": null}
+{"stage": "pilot", "request": "N", "calls": 1, "charged_tokens": 1533, "label": "UNRESOLVED", "tokens": 1533, "phases": {"thinking_tokens": 1227, "answer_tokens": 306, "control_tokens": 0, "first_close_index": 1226, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": null}
+{"event": "decode", "tokens": 512, "intervention": null}
+{"event": "decode", "tokens": 768, "intervention": null}
+{"event": "decode", "tokens": 1024, "intervention": null}
+{"event": "decode", "tokens": 1280, "intervention": null}
+{"stage": "pilot", "request": "replay-128", "calls": 2, "charged_tokens": 2935, "label": "UNRESOLVED", "tokens": 1533, "phases": {"thinking_tokens": 1227, "answer_tokens": 306, "control_tokens": 0, "first_close_index": 1226, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": {"action": "C", "checkpoint": 128, "t": 131}}
+{"event": "decode", "tokens": 512, "intervention": {"action": "C", "checkpoint": 128, "t": 131}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "C", "checkpoint": 128, "t": 131}}
+{"event": "decode", "tokens": 1024, "intervention": {"action": "C", "checkpoint": 128, "t": 131}}
+{"event": "decode", "tokens": 1280, "intervention": {"action": "C", "checkpoint": 128, "t": 131}}
+{"stage": "pilot", "request": "128:C", "calls": 3, "charged_tokens": 4245, "label": "UNRESOLVED", "tokens": 1441, "phases": {"thinking_tokens": 1074, "answer_tokens": 358, "control_tokens": 9, "first_close_index": 1082, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": {"action": "F", "checkpoint": 128, "t": 131}}
+{"stage": "pilot", "request": "128:F", "calls": 4, "charged_tokens": 4585, "label": "UNRESOLVED", "tokens": 471, "phases": {"thinking_tokens": 131, "answer_tokens": 337, "control_tokens": 3, "first_close_index": 132, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "F", "checkpoint": 512, "t": 545}}
+{"stage": "pilot", "request": "512:F", "calls": 5, "charged_tokens": 4952, "label": "UNRESOLVED", "tokens": 912, "phases": {"thinking_tokens": 545, "answer_tokens": 364, "control_tokens": 3, "first_close_index": 546, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "C", "checkpoint": 512, "t": 545}}
+{"event": "decode", "tokens": 1024, "intervention": {"action": "C", "checkpoint": 512, "t": 545}}
+{"event": "decode", "tokens": 1280, "intervention": {"action": "C", "checkpoint": 512, "t": 545}}
+{"event": "decode", "tokens": 1536, "intervention": {"action": "C", "checkpoint": 512, "t": 545}}
+{"event": "decode", "tokens": 1792, "intervention": {"action": "C", "checkpoint": 512, "t": 545}}
+{"stage": "pilot", "request": "512:C", "calls": 6, "charged_tokens": 6365, "label": "UNRESOLVED", "tokens": 1958, "phases": {"thinking_tokens": 1627, "answer_tokens": 322, "control_tokens": 9, "first_close_index": 1635, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": null}
+{"event": "decode", "tokens": 512, "intervention": null}
+{"event": "decode", "tokens": 768, "intervention": null}
+{"event": "decode", "tokens": 1024, "intervention": null}
+{"event": "decode", "tokens": 1280, "intervention": null}
+{"event": "decode", "tokens": 1536, "intervention": null}
+{"event": "decode", "tokens": 1792, "intervention": null}
+{"event": "decode", "tokens": 2048, "intervention": null}
+{"stage": "pilot", "request": "N", "calls": 7, "charged_tokens": 8542, "label": "UNRESOLVED", "tokens": 2177, "phases": {"thinking_tokens": 1864, "answer_tokens": 313, "control_tokens": 0, "first_close_index": 1863, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": null}
+{"event": "decode", "tokens": 512, "intervention": null}
+{"event": "decode", "tokens": 768, "intervention": null}
+{"event": "decode", "tokens": 1024, "intervention": null}
+{"event": "decode", "tokens": 1280, "intervention": null}
+{"event": "decode", "tokens": 1536, "intervention": null}
+{"event": "decode", "tokens": 1792, "intervention": null}
+{"event": "decode", "tokens": 2048, "intervention": null}
+{"stage": "pilot", "request": "replay-128", "calls": 8, "charged_tokens": 10591, "label": "UNRESOLVED", "tokens": 2177, "phases": {"thinking_tokens": 1864, "answer_tokens": 313, "control_tokens": 0, "first_close_index": 1863, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": {"action": "C", "checkpoint": 128, "t": 128}}
+{"event": "decode", "tokens": 512, "intervention": {"action": "C", "checkpoint": 128, "t": 128}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "C", "checkpoint": 128, "t": 128}}
+{"event": "decode", "tokens": 1024, "intervention": {"action": "C", "checkpoint": 128, "t": 128}}
+{"event": "decode", "tokens": 1280, "intervention": {"action": "C", "checkpoint": 128, "t": 128}}
+{"event": "decode", "tokens": 1536, "intervention": {"action": "C", "checkpoint": 128, "t": 128}}
+{"stage": "pilot", "request": "128:C", "calls": 9, "charged_tokens": 12067, "label": "UNRESOLVED", "tokens": 1604, "phases": {"thinking_tokens": 1268, "answer_tokens": 327, "control_tokens": 9, "first_close_index": 1276, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": {"action": "F", "checkpoint": 128, "t": 128}}
+{"stage": "pilot", "request": "128:F", "calls": 10, "charged_tokens": 12345, "label": "UNRESOLVED", "tokens": 406, "phases": {"thinking_tokens": 128, "answer_tokens": 275, "control_tokens": 3, "first_close_index": 129, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "C", "checkpoint": 512, "t": 513}}
+{"event": "decode", "tokens": 1024, "intervention": {"action": "C", "checkpoint": 512, "t": 513}}
+{"event": "decode", "tokens": 1280, "intervention": {"action": "C", "checkpoint": 512, "t": 513}}
+{"event": "decode", "tokens": 1536, "intervention": {"action": "C", "checkpoint": 512, "t": 513}}
+{"event": "decode", "tokens": 1792, "intervention": {"action": "C", "checkpoint": 512, "t": 513}}
+{"stage": "pilot", "request": "512:C", "calls": 11, "charged_tokens": 13754, "label": "UNRESOLVED", "tokens": 1922, "phases": {"thinking_tokens": 1620, "answer_tokens": 293, "control_tokens": 9, "first_close_index": 1628, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "F", "checkpoint": 512, "t": 513}}
+{"stage": "pilot", "request": "512:F", "calls": 12, "charged_tokens": 14099, "label": "UNRESOLVED", "tokens": 858, "phases": {"thinking_tokens": 513, "answer_tokens": 342, "control_tokens": 3, "first_close_index": 514, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": null}
+{"event": "decode", "tokens": 512, "intervention": null}
+{"event": "decode", "tokens": 768, "intervention": null}
+{"event": "decode", "tokens": 1024, "intervention": null}
+{"event": "decode", "tokens": 1280, "intervention": null}
+{"event": "decode", "tokens": 1536, "intervention": null}
+{"event": "decode", "tokens": 1792, "intervention": null}
+{"stage": "pilot", "request": "N", "calls": 13, "charged_tokens": 15951, "label": "UNRESOLVED", "tokens": 1852, "phases": {"thinking_tokens": 1540, "answer_tokens": 312, "control_tokens": 0, "first_close_index": 1539, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": null}
+{"event": "decode", "tokens": 512, "intervention": null}
+{"event": "decode", "tokens": 768, "intervention": null}
+{"event": "decode", "tokens": 1024, "intervention": null}
+{"event": "decode", "tokens": 1280, "intervention": null}
+{"event": "decode", "tokens": 1536, "intervention": null}
+{"event": "decode", "tokens": 1792, "intervention": null}
+{"stage": "pilot", "request": "replay-128", "calls": 14, "charged_tokens": 17653, "label": "UNRESOLVED", "tokens": 1852, "phases": {"thinking_tokens": 1540, "answer_tokens": 312, "control_tokens": 0, "first_close_index": 1539, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": {"action": "F", "checkpoint": 128, "t": 150}}
+{"event": "decode", "tokens": 512, "intervention": {"action": "F", "checkpoint": 128, "t": 150}}
+{"stage": "pilot", "request": "128:F", "calls": 15, "charged_tokens": 18135, "label": "UNRESOLVED", "tokens": 632, "phases": {"thinking_tokens": 150, "answer_tokens": 479, "control_tokens": 3, "first_close_index": 151, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": {"action": "C", "checkpoint": 128, "t": 150}}
+{"event": "decode", "tokens": 512, "intervention": {"action": "C", "checkpoint": 128, "t": 150}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "C", "checkpoint": 128, "t": 150}}
+{"event": "decode", "tokens": 1024, "intervention": {"action": "C", "checkpoint": 128, "t": 150}}
+{"event": "decode", "tokens": 1280, "intervention": {"action": "C", "checkpoint": 128, "t": 150}}
+{"event": "decode", "tokens": 1536, "intervention": {"action": "C", "checkpoint": 128, "t": 150}}
+{"event": "decode", "tokens": 1792, "intervention": {"action": "C", "checkpoint": 128, "t": 150}}
+{"stage": "pilot", "request": "128:C", "calls": 16, "charged_tokens": 20003, "label": "UNRESOLVED", "tokens": 2018, "phases": {"thinking_tokens": 1676, "answer_tokens": 333, "control_tokens": 9, "first_close_index": 1684, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "C", "checkpoint": 512, "t": 519}}
+{"event": "decode", "tokens": 1024, "intervention": {"action": "C", "checkpoint": 512, "t": 519}}
+{"event": "decode", "tokens": 1280, "intervention": {"action": "C", "checkpoint": 512, "t": 519}}
+{"event": "decode", "tokens": 1536, "intervention": {"action": "C", "checkpoint": 512, "t": 519}}
+{"event": "decode", "tokens": 1792, "intervention": {"action": "C", "checkpoint": 512, "t": 519}}
+{"event": "decode", "tokens": 2048, "intervention": {"action": "C", "checkpoint": 512, "t": 519}}
+{"event": "decode", "tokens": 2304, "intervention": {"action": "C", "checkpoint": 512, "t": 519}}
+{"stage": "pilot", "request": "512:C", "calls": 17, "charged_tokens": 21997, "label": "UNRESOLVED", "tokens": 2513, "phases": {"thinking_tokens": 2190, "answer_tokens": 314, "control_tokens": 9, "first_close_index": 2198, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "F", "checkpoint": 512, "t": 519}}
+{"stage": "pilot", "request": "512:F", "calls": 18, "charged_tokens": 22402, "label": "UNRESOLVED", "tokens": 924, "phases": {"thinking_tokens": 519, "answer_tokens": 402, "control_tokens": 3, "first_close_index": 520, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": null}
+{"event": "decode", "tokens": 512, "intervention": null}
+{"event": "decode", "tokens": 768, "intervention": null}
+{"event": "decode", "tokens": 1024, "intervention": null}
+{"event": "decode", "tokens": 1280, "intervention": null}
+{"event": "decode", "tokens": 1536, "intervention": null}
+{"event": "decode", "tokens": 1792, "intervention": null}
+{"event": "decode", "tokens": 2048, "intervention": null}
+{"stage": "pilot", "request": "N", "calls": 19, "charged_tokens": 24523, "label": "UNRESOLVED", "tokens": 2121, "phases": {"thinking_tokens": 1864, "answer_tokens": 257, "control_tokens": 0, "first_close_index": 1863, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 768, "intervention": null}
+{"event": "decode", "tokens": 1024, "intervention": null}
+{"event": "decode", "tokens": 1280, "intervention": null}
+{"event": "decode", "tokens": 1536, "intervention": null}
+{"event": "decode", "tokens": 1792, "intervention": null}
+{"event": "decode", "tokens": 2048, "intervention": null}
+{"stage": "pilot", "request": "replay-512", "calls": 20, "charged_tokens": 26123, "label": "UNRESOLVED", "tokens": 2121, "phases": {"thinking_tokens": 1864, "answer_tokens": 257, "control_tokens": 0, "first_close_index": 1863, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "C", "checkpoint": 512, "t": 521}}
+{"event": "decode", "tokens": 1024, "intervention": {"action": "C", "checkpoint": 512, "t": 521}}
+{"event": "decode", "tokens": 1280, "intervention": {"action": "C", "checkpoint": 512, "t": 521}}
+{"event": "decode", "tokens": 1536, "intervention": {"action": "C", "checkpoint": 512, "t": 521}}
+{"event": "decode", "tokens": 1792, "intervention": {"action": "C", "checkpoint": 512, "t": 521}}
+{"event": "decode", "tokens": 2048, "intervention": {"action": "C", "checkpoint": 512, "t": 521}}
+{"event": "decode", "tokens": 2304, "intervention": {"action": "C", "checkpoint": 512, "t": 521}}
+{"event": "decode", "tokens": 2560, "intervention": {"action": "C", "checkpoint": 512, "t": 521}}
+{"event": "decode", "tokens": 2816, "intervention": {"action": "C", "checkpoint": 512, "t": 521}}
+{"stage": "pilot", "request": "512:C", "calls": 21, "charged_tokens": 28524, "label": "UNRESOLVED", "tokens": 2922, "phases": {"thinking_tokens": 2580, "answer_tokens": 333, "control_tokens": 9, "first_close_index": 2588, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "F", "checkpoint": 512, "t": 521}}
+{"stage": "pilot", "request": "512:F", "calls": 22, "charged_tokens": 28956, "label": "UNRESOLVED", "tokens": 953, "phases": {"thinking_tokens": 521, "answer_tokens": 429, "control_tokens": 3, "first_close_index": 522, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": null}
+{"event": "decode", "tokens": 512, "intervention": null}
+{"event": "decode", "tokens": 768, "intervention": null}
+{"stage": "pilot", "request": "N", "calls": 23, "charged_tokens": 29853, "label": "UNRESOLVED", "tokens": 897, "phases": {"thinking_tokens": 662, "answer_tokens": 235, "control_tokens": 0, "first_close_index": 661, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": {"action": "C", "checkpoint": 128, "t": 165}}
+{"event": "decode", "tokens": 512, "intervention": {"action": "C", "checkpoint": 128, "t": 165}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "C", "checkpoint": 128, "t": 165}}
+{"event": "decode", "tokens": 1024, "intervention": {"action": "C", "checkpoint": 128, "t": 165}}
+{"event": "decode", "tokens": 1280, "intervention": {"action": "C", "checkpoint": 128, "t": 165}}
+{"stage": "pilot", "request": "128:C", "calls": 24, "charged_tokens": 31046, "label": "UNRESOLVED", "tokens": 1358, "phases": {"thinking_tokens": 1112, "answer_tokens": 237, "control_tokens": 9, "first_close_index": 1120, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": {"action": "F", "checkpoint": 128, "t": 165}}
+{"stage": "pilot", "request": "128:F", "calls": 25, "charged_tokens": 31284, "label": "UNRESOLVED", "tokens": 403, "phases": {"thinking_tokens": 165, "answer_tokens": 235, "control_tokens": 3, "first_close_index": 166, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "C", "checkpoint": 512, "t": 524}}
+{"event": "decode", "tokens": 1024, "intervention": {"action": "C", "checkpoint": 512, "t": 524}}
+{"stage": "pilot", "request": "512:C", "calls": 26, "charged_tokens": 31982, "label": "UNRESOLVED", "tokens": 1222, "phases": {"thinking_tokens": 972, "answer_tokens": 241, "control_tokens": 9, "first_close_index": 980, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"stage": "pilot", "request": "512:F", "calls": 27, "charged_tokens": 32208, "label": "UNRESOLVED", "tokens": 750, "phases": {"thinking_tokens": 524, "answer_tokens": 223, "control_tokens": 3, "first_close_index": 525, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": null}
+{"event": "decode", "tokens": 512, "intervention": null}
+{"event": "decode", "tokens": 768, "intervention": null}
+{"event": "decode", "tokens": 1024, "intervention": null}
+{"event": "decode", "tokens": 1280, "intervention": null}
+{"event": "decode", "tokens": 1536, "intervention": null}
+{"stage": "pilot", "request": "N", "calls": 28, "charged_tokens": 33811, "label": "UNRESOLVED", "tokens": 1603, "phases": {"thinking_tokens": 1254, "answer_tokens": 349, "control_tokens": 0, "first_close_index": 1253, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": {"action": "C", "checkpoint": 128, "t": 134}}
+{"event": "decode", "tokens": 512, "intervention": {"action": "C", "checkpoint": 128, "t": 134}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "C", "checkpoint": 128, "t": 134}}
+{"event": "decode", "tokens": 1024, "intervention": {"action": "C", "checkpoint": 128, "t": 134}}
+{"event": "decode", "tokens": 1280, "intervention": {"action": "C", "checkpoint": 128, "t": 134}}
+{"event": "decode", "tokens": 1536, "intervention": {"action": "C", "checkpoint": 128, "t": 134}}
+{"event": "decode", "tokens": 1792, "intervention": {"action": "C", "checkpoint": 128, "t": 134}}
+{"event": "decode", "tokens": 2048, "intervention": {"action": "C", "checkpoint": 128, "t": 134}}
+{"event": "decode", "tokens": 2304, "intervention": {"action": "C", "checkpoint": 128, "t": 134}}
+{"event": "decode", "tokens": 2560, "intervention": {"action": "C", "checkpoint": 128, "t": 134}}
+{"stage": "pilot", "request": "128:C", "calls": 29, "charged_tokens": 36273, "label": "UNRESOLVED", "tokens": 2596, "phases": {"thinking_tokens": 2170, "answer_tokens": 417, "control_tokens": 9, "first_close_index": 2178, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": {"action": "F", "checkpoint": 128, "t": 134}}
+{"event": "decode", "tokens": 512, "intervention": {"action": "F", "checkpoint": 128, "t": 134}}
+{"stage": "pilot", "request": "128:F", "calls": 30, "charged_tokens": 36718, "label": "UNRESOLVED", "tokens": 579, "phases": {"thinking_tokens": 134, "answer_tokens": 442, "control_tokens": 3, "first_close_index": 135, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "C", "checkpoint": 512, "t": 530}}
+{"event": "decode", "tokens": 1024, "intervention": {"action": "C", "checkpoint": 512, "t": 530}}
+{"event": "decode", "tokens": 1280, "intervention": {"action": "C", "checkpoint": 512, "t": 530}}
+{"event": "decode", "tokens": 1536, "intervention": {"action": "C", "checkpoint": 512, "t": 530}}
+{"stage": "pilot", "request": "512:C", "calls": 31, "charged_tokens": 37959, "label": "UNRESOLVED", "tokens": 1771, "phases": {"thinking_tokens": 1378, "answer_tokens": 384, "control_tokens": 9, "first_close_index": 1386, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "F", "checkpoint": 512, "t": 530}}
+{"stage": "pilot", "request": "512:F", "calls": 32, "charged_tokens": 38307, "label": "UNRESOLVED", "tokens": 878, "phases": {"thinking_tokens": 530, "answer_tokens": 345, "control_tokens": 3, "first_close_index": 531, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": null}
+{"event": "decode", "tokens": 512, "intervention": null}
+{"stage": "pilot", "request": "N", "calls": 33, "charged_tokens": 39045, "label": "UNRESOLVED", "tokens": 738, "phases": {"thinking_tokens": 525, "answer_tokens": 213, "control_tokens": 0, "first_close_index": 524, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": {"action": "C", "checkpoint": 128, "t": 144}}
+{"event": "decode", "tokens": 512, "intervention": {"action": "C", "checkpoint": 128, "t": 144}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "C", "checkpoint": 128, "t": 144}}
+{"stage": "pilot", "request": "128:C", "calls": 34, "charged_tokens": 39696, "label": "UNRESOLVED", "tokens": 795, "phases": {"thinking_tokens": 576, "answer_tokens": 210, "control_tokens": 9, "first_close_index": 584, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": {"action": "F", "checkpoint": 128, "t": 144}}
+{"stage": "pilot", "request": "128:F", "calls": 35, "charged_tokens": 39833, "label": "UNRESOLVED", "tokens": 281, "phases": {"thinking_tokens": 144, "answer_tokens": 134, "control_tokens": 3, "first_close_index": 145, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "C", "checkpoint": 512, "t": 524}}
+{"stage": "pilot", "request": "512:C", "calls": 36, "charged_tokens": 40128, "label": "UNRESOLVED", "tokens": 819, "phases": {"thinking_tokens": 601, "answer_tokens": 209, "control_tokens": 9, "first_close_index": 609, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"stage": "pilot", "request": "512:F", "calls": 37, "charged_tokens": 40336, "label": "UNRESOLVED", "tokens": 732, "phases": {"thinking_tokens": 524, "answer_tokens": 205, "control_tokens": 3, "first_close_index": 525, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": null}
+{"event": "decode", "tokens": 512, "intervention": null}
+{"event": "decode", "tokens": 768, "intervention": null}
+{"event": "decode", "tokens": 1024, "intervention": null}
+{"event": "decode", "tokens": 1280, "intervention": null}
+{"event": "decode", "tokens": 1536, "intervention": null}
+{"event": "decode", "tokens": 1792, "intervention": null}
+{"event": "decode", "tokens": 2048, "intervention": null}
+{"event": "decode", "tokens": 2304, "intervention": null}
+{"event": "decode", "tokens": 2560, "intervention": null}
+{"event": "decode", "tokens": 2816, "intervention": null}
+{"event": "decode", "tokens": 3072, "intervention": null}
+{"event": "decode", "tokens": 3328, "intervention": null}
+{"event": "decode", "tokens": 3584, "intervention": null}
+{"event": "decode", "tokens": 3840, "intervention": null}
+{"event": "decode", "tokens": 4096, "intervention": null}
+{"event": "decode", "tokens": 4352, "intervention": null}
+{"event": "decode", "tokens": 4608, "intervention": null}
+{"stage": "pilot", "request": "N", "calls": 38, "charged_tokens": 45027, "label": "UNRESOLVED", "tokens": 4691, "phases": {"thinking_tokens": 4334, "answer_tokens": 357, "control_tokens": 0, "first_close_index": 4333, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": {"action": "C", "checkpoint": 128, "t": 175}}
+{"event": "decode", "tokens": 512, "intervention": {"action": "C", "checkpoint": 128, "t": 175}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "C", "checkpoint": 128, "t": 175}}
+{"event": "decode", "tokens": 1024, "intervention": {"action": "C", "checkpoint": 128, "t": 175}}
+{"event": "decode", "tokens": 1280, "intervention": {"action": "C", "checkpoint": 128, "t": 175}}
+{"event": "decode", "tokens": 1536, "intervention": {"action": "C", "checkpoint": 128, "t": 175}}
+{"event": "decode", "tokens": 1792, "intervention": {"action": "C", "checkpoint": 128, "t": 175}}
+{"event": "decode", "tokens": 2048, "intervention": {"action": "C", "checkpoint": 128, "t": 175}}
+{"event": "decode", "tokens": 2304, "intervention": {"action": "C", "checkpoint": 128, "t": 175}}
+{"event": "decode", "tokens": 2560, "intervention": {"action": "C", "checkpoint": 128, "t": 175}}
+{"event": "decode", "tokens": 2816, "intervention": {"action": "C", "checkpoint": 128, "t": 175}}
+{"event": "decode", "tokens": 3072, "intervention": {"action": "C", "checkpoint": 128, "t": 175}}
+{"event": "decode", "tokens": 3328, "intervention": {"action": "C", "checkpoint": 128, "t": 175}}
+{"stage": "pilot", "request": "128:C", "calls": 39, "charged_tokens": 48189, "label": "UNRESOLVED", "tokens": 3337, "phases": {"thinking_tokens": 2968, "answer_tokens": 360, "control_tokens": 9, "first_close_index": 2976, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": {"action": "F", "checkpoint": 128, "t": 175}}
+{"event": "decode", "tokens": 512, "intervention": {"action": "F", "checkpoint": 128, "t": 175}}
+{"stage": "pilot", "request": "128:F", "calls": 40, "charged_tokens": 48532, "label": "UNRESOLVED", "tokens": 518, "phases": {"thinking_tokens": 175, "answer_tokens": 340, "control_tokens": 3, "first_close_index": 176, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "F", "checkpoint": 512, "t": 559}}
+{"stage": "pilot", "request": "512:F", "calls": 41, "charged_tokens": 48888, "label": "UNRESOLVED", "tokens": 915, "phases": {"thinking_tokens": 559, "answer_tokens": 353, "control_tokens": 3, "first_close_index": 560, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "C", "checkpoint": 512, "t": 559}}
+{"event": "decode", "tokens": 1024, "intervention": {"action": "C", "checkpoint": 512, "t": 559}}
+{"event": "decode", "tokens": 1280, "intervention": {"action": "C", "checkpoint": 512, "t": 559}}
+{"event": "decode", "tokens": 1536, "intervention": {"action": "C", "checkpoint": 512, "t": 559}}
+{"event": "decode", "tokens": 1792, "intervention": {"action": "C", "checkpoint": 512, "t": 559}}
+{"event": "decode", "tokens": 2048, "intervention": {"action": "C", "checkpoint": 512, "t": 559}}
+{"event": "decode", "tokens": 2304, "intervention": {"action": "C", "checkpoint": 512, "t": 559}}
+{"event": "decode", "tokens": 2560, "intervention": {"action": "C", "checkpoint": 512, "t": 559}}
+{"event": "decode", "tokens": 2816, "intervention": {"action": "C", "checkpoint": 512, "t": 559}}
+{"event": "decode", "tokens": 3072, "intervention": {"action": "C", "checkpoint": 512, "t": 559}}
+{"stage": "pilot", "request": "512:C", "calls": 42, "charged_tokens": 51448, "label": "UNRESOLVED", "tokens": 3119, "phases": {"thinking_tokens": 2720, "answer_tokens": 390, "control_tokens": 9, "first_close_index": 2728, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": null}
+{"event": "decode", "tokens": 512, "intervention": null}
+{"event": "decode", "tokens": 768, "intervention": null}
+{"event": "decode", "tokens": 1024, "intervention": null}
+{"stage": "pilot", "request": "N", "calls": 43, "charged_tokens": 52593, "label": "UNRESOLVED", "tokens": 1145, "phases": {"thinking_tokens": 746, "answer_tokens": 399, "control_tokens": 0, "first_close_index": 745, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": {"action": "C", "checkpoint": 128, "t": 137}}
+{"event": "decode", "tokens": 512, "intervention": {"action": "C", "checkpoint": 128, "t": 137}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "C", "checkpoint": 128, "t": 137}}
+{"event": "decode", "tokens": 1024, "intervention": {"action": "C", "checkpoint": 128, "t": 137}}
+{"event": "decode", "tokens": 1280, "intervention": {"action": "C", "checkpoint": 128, "t": 137}}
+{"stage": "pilot", "request": "128:C", "calls": 44, "charged_tokens": 53760, "label": "UNRESOLVED", "tokens": 1304, "phases": {"thinking_tokens": 875, "answer_tokens": 420, "control_tokens": 9, "first_close_index": 883, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": {"action": "F", "checkpoint": 128, "t": 137}}
+{"stage": "pilot", "request": "128:F", "calls": 45, "charged_tokens": 54000, "label": "UNRESOLVED", "tokens": 377, "phases": {"thinking_tokens": 137, "answer_tokens": 237, "control_tokens": 3, "first_close_index": 138, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "F", "checkpoint": 512, "t": 560}}
+{"stage": "pilot", "request": "512:F", "calls": 46, "charged_tokens": 54406, "label": "UNRESOLVED", "tokens": 966, "phases": {"thinking_tokens": 560, "answer_tokens": 403, "control_tokens": 3, "first_close_index": 561, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "C", "checkpoint": 512, "t": 560}}
+{"event": "decode", "tokens": 1024, "intervention": {"action": "C", "checkpoint": 512, "t": 560}}
+{"stage": "pilot", "request": "512:C", "calls": 47, "charged_tokens": 54946, "label": "UNRESOLVED", "tokens": 1100, "phases": {"thinking_tokens": 671, "answer_tokens": 420, "control_tokens": 9, "first_close_index": 679, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": null}
+{"event": "decode", "tokens": 512, "intervention": null}
+{"event": "decode", "tokens": 768, "intervention": null}
+{"event": "decode", "tokens": 1024, "intervention": null}
+{"event": "decode", "tokens": 1280, "intervention": null}
+{"event": "decode", "tokens": 1536, "intervention": null}
+{"stage": "pilot", "request": "N", "calls": 48, "charged_tokens": 56628, "label": "UNRESOLVED", "tokens": 1682, "phases": {"thinking_tokens": 1330, "answer_tokens": 352, "control_tokens": 0, "first_close_index": 1329, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": {"action": "F", "checkpoint": 128, "t": 147}}
+{"stage": "pilot", "request": "128:F", "calls": 49, "charged_tokens": 56865, "label": "UNRESOLVED", "tokens": 384, "phases": {"thinking_tokens": 147, "answer_tokens": 234, "control_tokens": 3, "first_close_index": 148, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": {"action": "C", "checkpoint": 128, "t": 147}}
+{"event": "decode", "tokens": 512, "intervention": {"action": "C", "checkpoint": 128, "t": 147}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "C", "checkpoint": 128, "t": 147}}
+{"event": "decode", "tokens": 1024, "intervention": {"action": "C", "checkpoint": 128, "t": 147}}
+{"event": "decode", "tokens": 1280, "intervention": {"action": "C", "checkpoint": 128, "t": 147}}
+{"stage": "pilot", "request": "128:C", "calls": 50, "charged_tokens": 58233, "label": "UNRESOLVED", "tokens": 1515, "phases": {"thinking_tokens": 1191, "answer_tokens": 315, "control_tokens": 9, "first_close_index": 1199, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "C", "checkpoint": 512, "t": 521}}
+{"event": "decode", "tokens": 1024, "intervention": {"action": "C", "checkpoint": 512, "t": 521}}
+{"event": "decode", "tokens": 1280, "intervention": {"action": "C", "checkpoint": 512, "t": 521}}
+{"event": "decode", "tokens": 1536, "intervention": {"action": "C", "checkpoint": 512, "t": 521}}
+{"stage": "pilot", "request": "512:C", "calls": 51, "charged_tokens": 59428, "label": "UNRESOLVED", "tokens": 1716, "phases": {"thinking_tokens": 1294, "answer_tokens": 413, "control_tokens": 9, "first_close_index": 1302, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "F", "checkpoint": 512, "t": 521}}
+{"stage": "pilot", "request": "512:F", "calls": 52, "charged_tokens": 59694, "label": "UNRESOLVED", "tokens": 787, "phases": {"thinking_tokens": 521, "answer_tokens": 263, "control_tokens": 3, "first_close_index": 522, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": null}
+{"event": "decode", "tokens": 512, "intervention": null}
+{"stage": "pilot", "request": "N", "calls": 53, "charged_tokens": 60370, "label": "UNRESOLVED", "tokens": 676, "phases": {"thinking_tokens": 520, "answer_tokens": 156, "control_tokens": 0, "first_close_index": 519, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": {"action": "C", "checkpoint": 128, "t": 133}}
+{"event": "decode", "tokens": 512, "intervention": {"action": "C", "checkpoint": 128, "t": 133}}
+{"stage": "pilot", "request": "128:C", "calls": 54, "charged_tokens": 60999, "label": "UNRESOLVED", "tokens": 762, "phases": {"thinking_tokens": 576, "answer_tokens": 177, "control_tokens": 9, "first_close_index": 584, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": {"action": "F", "checkpoint": 128, "t": 133}}
+{"stage": "pilot", "request": "128:F", "calls": 55, "charged_tokens": 61134, "label": "UNRESOLVED", "tokens": 268, "phases": {"thinking_tokens": 133, "answer_tokens": 132, "control_tokens": 3, "first_close_index": 134, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"stage": "pilot", "request": "512:F", "calls": 56, "charged_tokens": 61315, "label": "UNRESOLVED", "tokens": 694, "phases": {"thinking_tokens": 513, "answer_tokens": 178, "control_tokens": 3, "first_close_index": 514, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"stage": "pilot", "request": "512:C", "calls": 57, "charged_tokens": 61545, "label": "UNRESOLVED", "tokens": 743, "phases": {"thinking_tokens": 581, "answer_tokens": 153, "control_tokens": 9, "first_close_index": 589, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": null}
+{"event": "decode", "tokens": 512, "intervention": null}
+{"event": "decode", "tokens": 768, "intervention": null}
+{"event": "decode", "tokens": 1024, "intervention": null}
+{"event": "decode", "tokens": 1280, "intervention": null}
+{"event": "decode", "tokens": 1536, "intervention": null}
+{"event": "decode", "tokens": 1792, "intervention": null}
+{"event": "decode", "tokens": 2048, "intervention": null}
+{"event": "decode", "tokens": 2304, "intervention": null}
+{"event": "decode", "tokens": 2560, "intervention": null}
+{"event": "decode", "tokens": 2816, "intervention": null}
+{"event": "decode", "tokens": 3072, "intervention": null}
+{"event": "decode", "tokens": 3328, "intervention": null}
+{"event": "decode", "tokens": 3584, "intervention": null}
+{"event": "decode", "tokens": 3840, "intervention": null}
+{"event": "decode", "tokens": 4096, "intervention": null}
+{"event": "decode", "tokens": 4352, "intervention": null}
+{"event": "decode", "tokens": 4608, "intervention": null}
+{"stage": "pilot", "request": "N", "calls": 58, "charged_tokens": 66288, "label": "UNRESOLVED", "tokens": 4743, "phases": {"thinking_tokens": 4476, "answer_tokens": 267, "control_tokens": 0, "first_close_index": 4475, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": {"action": "C", "checkpoint": 128, "t": 166}}
+{"event": "decode", "tokens": 512, "intervention": {"action": "C", "checkpoint": 128, "t": 166}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "C", "checkpoint": 128, "t": 166}}
+{"event": "decode", "tokens": 1024, "intervention": {"action": "C", "checkpoint": 128, "t": 166}}
+{"event": "decode", "tokens": 1280, "intervention": {"action": "C", "checkpoint": 128, "t": 166}}
+{"event": "decode", "tokens": 1536, "intervention": {"action": "C", "checkpoint": 128, "t": 166}}
+{"event": "decode", "tokens": 1792, "intervention": {"action": "C", "checkpoint": 128, "t": 166}}
+{"event": "decode", "tokens": 2048, "intervention": {"action": "C", "checkpoint": 128, "t": 166}}
+{"event": "decode", "tokens": 2304, "intervention": {"action": "C", "checkpoint": 128, "t": 166}}
+{"event": "decode", "tokens": 2560, "intervention": {"action": "C", "checkpoint": 128, "t": 166}}
+{"event": "decode", "tokens": 2816, "intervention": {"action": "C", "checkpoint": 128, "t": 166}}
+{"event": "decode", "tokens": 3072, "intervention": {"action": "C", "checkpoint": 128, "t": 166}}
+{"event": "decode", "tokens": 3328, "intervention": {"action": "C", "checkpoint": 128, "t": 166}}
+{"event": "decode", "tokens": 3584, "intervention": {"action": "C", "checkpoint": 128, "t": 166}}
+{"event": "decode", "tokens": 3840, "intervention": {"action": "C", "checkpoint": 128, "t": 166}}
+{"event": "decode", "tokens": 4096, "intervention": {"action": "C", "checkpoint": 128, "t": 166}}
+{"event": "decode", "tokens": 4352, "intervention": {"action": "C", "checkpoint": 128, "t": 166}}
+{"event": "decode", "tokens": 4608, "intervention": {"action": "C", "checkpoint": 128, "t": 166}}
+{"event": "decode", "tokens": 4864, "intervention": {"action": "C", "checkpoint": 128, "t": 166}}
+{"event": "decode", "tokens": 5120, "intervention": {"action": "C", "checkpoint": 128, "t": 166}}
+{"stage": "pilot", "request": "128:C", "calls": 59, "charged_tokens": 71289, "label": "UNRESOLVED", "tokens": 5167, "phases": {"thinking_tokens": 4781, "answer_tokens": 377, "control_tokens": 9, "first_close_index": 4789, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 256, "intervention": {"action": "F", "checkpoint": 128, "t": 166}}
+{"stage": "pilot", "request": "128:F", "calls": 60, "charged_tokens": 71629, "label": "UNRESOLVED", "tokens": 506, "phases": {"thinking_tokens": 166, "answer_tokens": 337, "control_tokens": 3, "first_close_index": 167, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "F", "checkpoint": 512, "t": 554}}
+{"stage": "pilot", "request": "512:F", "calls": 61, "charged_tokens": 71881, "label": "UNRESOLVED", "tokens": 806, "phases": {"thinking_tokens": 554, "answer_tokens": 249, "control_tokens": 3, "first_close_index": 555, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "decode", "tokens": 768, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 1024, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 1280, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 1536, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 1792, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 2048, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 2304, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 2560, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 2816, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 3072, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 3328, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 3584, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 3840, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 4096, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 4352, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 4608, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 4864, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 5120, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 5376, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 5632, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 5888, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 6144, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 6400, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"event": "decode", "tokens": 6656, "intervention": {"action": "C", "checkpoint": 512, "t": 554}}
+{"stage": "pilot", "request": "512:C", "calls": 62, "charged_tokens": 77987, "label": "UNRESOLVED", "tokens": 6660, "phases": {"thinking_tokens": 6245, "answer_tokens": 406, "control_tokens": 9, "first_close_index": 6253, "reopened_thinking": false, "open_count": 1, "close_count": 1}}
+{"event": "stage_complete", "stage": "pilot", "report": {"role": "pilot", "roots": 12, "opportunity_roots": 12, "no_opportunity_roots": 0, "passed": false, "gates": {"opportunity_support": true, "measurement": false, "exact_replay": true, "F_finalization": false, "F_no_reopening": true, "net_cost_not_displaced": true}, "replays": [{"root_id": "1b7f97367e68178a896f1cbe9faf52df3dffed895b469a67363b59bf3dfe6721", "request_id": "72f8c8582e8d2e451c2ebaf4", "passed": true}, {"root_id": "447e98c9efafb08d85fa86273167e01ffc356e5e977fd9cad06cde9642a7d5ee", "request_id": "a9bef01ce9d3652274fe3791", "passed": true}, {"root_id": "b7f46e0c7fa27f3c26afce508caa9a458c1b641997b0543a7677425f1be8910c", "request_id": "55f0420f191c9de5344167b7", "passed": true}, {"root_id": "fa0fc14e9858efbd4b8034a2181c00a1ae8640a403da446b9eda4874f8b382b3", "request_id": "23c993768c1483774c54b161", "passed": true}], "arms": {"N": {"n": 12, "labels": {"UNRESOLVED": 12}, "verified_accuracy": 0.0, "coverage": 0.0, "cap_rate": 0.0, "mean_tokens": 1988.1666666666667, "mean_seconds": 59.409225782069065, "finalization_success_rate": 0.0, "reopened_thinking": 0, "mean_phase_tokens": {"thinking_tokens": 1695.1666666666667, "answer_tokens": 293.0, "control_tokens": 0.0}, "precommit_answer_tokens": [null, null, null, null, null, null, null, null, null, null, null, null]}, "F": {"n": 23, "labels": {"UNRESOLVED": 23}, "verified_accuracy": 0.0, "coverage": 0.0, "cap_rate": 0.0, "mean_tokens": 652.1739130434783, "mean_seconds": 15.524236122713141, "finalization_success_rate": 0.0, "reopened_thinking": 0, "mean_phase_tokens": {"thinking_tokens": 347.5217391304348, "answer_tokens": 301.6521739130435, "control_tokens": 3.0}, "precommit_answer_tokens": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}, "C": {"n": 23, "labels": {"UNRESOLVED": 23}, "verified_accuracy": 0.0, "coverage": 0.0, "cap_rate": 0.0, "mean_tokens": 2102.695652173913, "mean_seconds": 62.40408049378058, "finalization_success_rate": 0.0, "reopened_thinking": 0, "mean_phase_tokens": {"thinking_tokens": 1771.5652173913043, "answer_tokens": 322.1304347826087, "control_tokens": 9.0}, "precommit_answer_tokens": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]}}, "migration": {"opportunity_roots": 12, "native_mean_total": 1988.1666666666667, "F_mean_total": 664.7083333333334, "total_cost_ratio": 0.3343322994383435, "mean_thinking_saved": 1340.4166666666667, "mean_answer_growth": 13.958333333333334, "mean_net_tokens_saved": 1323.4583333333335, "retained_savings_fraction": 0.9873484612993473, "passed": true}, "F_vs_parent_outcome_transitions": {"UNRESOLVED -> UNRESOLVED": 23}}}
+{
+  "role": "pilot",
+  "roots": 12,
+  "opportunity_roots": 12,
+  "no_opportunity_roots": 0,
+  "passed": false,
+  "gates": {
+    "opportunity_support": true,
+    "measurement": false,
+    "exact_replay": true,
+    "F_finalization": false,
+    "F_no_reopening": true,
+    "net_cost_not_displaced": true
+  },
+  "replays": [
+    {
+      "root_id": "1b7f97367e68178a896f1cbe9faf52df3dffed895b469a67363b59bf3dfe6721",
+      "request_id": "72f8c8582e8d2e451c2ebaf4",
+      "passed": true
+    },
+    {
+      "root_id": "447e98c9efafb08d85fa86273167e01ffc356e5e977fd9cad06cde9642a7d5ee",
+      "request_id": "a9bef01ce9d3652274fe3791",
+      "passed": true
+    },
+    {
+      "root_id": "b7f46e0c7fa27f3c26afce508caa9a458c1b641997b0543a7677425f1be8910c",
+      "request_id": "55f0420f191c9de5344167b7",
+      "passed": true
+    },
+    {
+      "root_id": "fa0fc14e9858efbd4b8034a2181c00a1ae8640a403da446b9eda4874f8b382b3",
+      "request_id": "23c993768c1483774c54b161",
+      "passed": true
+    }
+  ],
+  "arms": {
+    "N": {
+      "n": 12,
+      "labels": {
+        "UNRESOLVED": 12
+      },
+      "verified_accuracy": 0.0,
+      "coverage": 0.0,
+      "cap_rate": 0.0,
+      "mean_tokens": 1988.1666666666667,
+      "mean_seconds": 59.409225782069065,
+      "finalization_success_rate": 0.0,
+      "reopened_thinking": 0,
+      "mean_phase_tokens": {
+        "thinking_tokens": 1695.1666666666667,
+        "answer_tokens": 293.0,
+        "control_tokens": 0.0
+      },
+      "precommit_answer_tokens": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "F": {
+      "n": 23,
+      "labels": {
+        "UNRESOLVED": 23
+      },
+      "verified_accuracy": 0.0,
+      "coverage": 0.0,
+      "cap_rate": 0.0,
+      "mean_tokens": 652.1739130434783,
+      "mean_seconds": 15.524236122713141,
+      "finalization_success_rate": 0.0,
+      "reopened_thinking": 0,
+      "mean_phase_tokens": {
+        "thinking_tokens": 347.5217391304348,
+        "answer_tokens": 301.6521739130435,
+        "control_tokens": 3.0
+      },
+      "precommit_answer_tokens": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "C": {
+      "n": 23,
+      "labels": {
+        "UNRESOLVED": 23
+      },
+      "verified_accuracy": 0.0,
+      "coverage": 0.0,
+      "cap_rate": 0.0,
+      "mean_tokens": 2102.695652173913,
+      "mean_seconds": 62.40408049378058,
+      "finalization_success_rate": 0.0,
+      "reopened_thinking": 0,
+      "mean_phase_tokens": {
+        "thinking_tokens": 1771.5652173913043,
+        "answer_tokens": 322.1304347826087,
+        "control_tokens": 9.0
+      },
+      "precommit_answer_tokens": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  "migration": {
+    "opportunity_roots": 12,
+    "native_mean_total": 1988.1666666666667,
+    "F_mean_total": 664.7083333333334,
+    "total_cost_ratio": 0.3343322994383435,
+    "mean_thinking_saved": 1340.4166666666667,
+    "mean_answer_growth": 13.958333333333334,
+    "mean_net_tokens_saved": 1323.4583333333335,
+    "retained_savings_fraction": 0.9873484612993473,
+    "passed": true
+  },
+  "F_vs_parent_outcome_transitions": {
+    "UNRESOLVED -> UNRESOLVED": 23
+  }
+}

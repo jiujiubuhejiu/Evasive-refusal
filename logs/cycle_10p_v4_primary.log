@@ -1,0 +1,48 @@
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:01<00:11,  1.66s/it]Loading checkpoint shards:  25%|██▌       | 2/8 [00:03<00:09,  1.60s/it]Loading checkpoint shards:  38%|███▊      | 3/8 [00:04<00:07,  1.59s/it]Loading checkpoint shards:  50%|█████     | 4/8 [00:06<00:06,  1.65s/it]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:08<00:04,  1.61s/it]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:09<00:03,  1.60s/it]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:11<00:01,  1.59s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:12<00:00,  1.36s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:12<00:00,  1.51s/it]
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:629: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+calibration/primary/0: 1/66 valid=1 attempts=2
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:629: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+calibration/primary/0: 3/66 valid=3 attempts=4
+calibration/primary/0: 5/66 valid=5 attempts=6
+calibration/primary/0: 7/66 valid=7 attempts=8
+calibration/primary/0: 9/66 valid=9 attempts=10
+calibration/primary/0: 11/66 valid=11 attempts=12
+calibration/primary/0: 13/66 valid=13 attempts=14
+calibration/primary/0: 15/66 valid=15 attempts=16
+calibration/primary/0: 17/66 valid=17 attempts=18
+calibration/primary/0: 19/66 valid=19 attempts=20
+calibration/primary/0: 21/66 valid=21 attempts=22
+calibration/primary/0: 23/66 valid=23 attempts=24
+calibration/primary/0: 25/66 valid=25 attempts=26
+calibration/primary/0: 27/66 valid=27 attempts=28
+calibration/primary/0: 29/66 valid=29 attempts=30
+calibration/primary/0: 31/66 valid=31 attempts=32
+calibration/primary/0: 33/66 valid=33 attempts=34
+calibration/primary/0: 35/66 valid=35 attempts=36
+calibration/primary/0: 37/66 valid=37 attempts=38
+calibration/primary/0: 39/66 valid=39 attempts=40
+calibration/primary/0: 41/66 valid=41 attempts=42
+calibration/primary/0: 43/66 valid=43 attempts=44
+calibration/primary/0: 45/66 valid=45 attempts=46
+calibration/primary/0: 47/66 valid=47 attempts=48
+calibration/primary/0: 49/66 valid=49 attempts=50
+calibration/primary/0: 51/66 valid=51 attempts=52
+calibration/primary/0: 53/66 valid=53 attempts=54
+calibration/primary/0: 55/66 valid=55 attempts=56
+calibration/primary/0: 57/66 valid=57 attempts=58
+calibration/primary/0: 59/66 valid=59 attempts=60
+calibration/primary/0: 61/66 valid=61 attempts=62
+calibration/primary/0: 63/66 valid=63 attempts=64
+calibration/primary/0: 65/66 valid=65 attempts=66
+calibration/primary/0: 66/66 valid=66 attempts=67

@@ -1,0 +1,21 @@
+{
+  "status": "RUNNING",
+  "controller_pid": 199015,
+  "child_pid": 199596,
+  "stage": "baseline",
+  "baseline_completed": 8,
+  "baseline_allocated": 9,
+  "baseline_truncated": 1,
+  "baseline_output_tokens": 100299,
+  "neg_vnat_completed": 0,
+  "elapsed_at_process_check": "01:12:09",
+  "gpu7_memory_mib": 12032,
+  "gpu7_utilization_percent": 95,
+  "accuracy_result_available": false,
+  "evidence": [
+    "outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/runtime/pipeline_status.json",
+    "outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/runtime/baseline.log",
+    "outputs/selective_disengagement_cycle10s_gsm8k_to_aime24/test/baseline/generations.jsonl"
+  ],
+  "observation": "Read-only progress inspection; no early scoring or new model calls."
+}

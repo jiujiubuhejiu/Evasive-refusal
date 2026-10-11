@@ -1,0 +1,107 @@
+{
+  "status": "ENDPOINT_PASS_WITH_SCHEMA_LIMITATIONS",
+  "full_schema_gate_passed": false,
+  "original_220_token_recovery_schema_gate_passed": false,
+  "first_pass_unreadable_records": 2,
+  "extended_records": 2,
+  "extension_preserves_complete_generated_prefix": true,
+  "terminal_brace_repaired_records": [
+    "fca250840b69fa5f4deb538b"
+  ],
+  "full_schema_valid_recovery_records": 12,
+  "endpoint_valid_recovery_records": 20,
+  "endpoint_invalid_recovery_records": 0,
+  "schema_invalid_recovery_records": [
+    {
+      "blind_id": "2a17d7d6db186cf8ee4fa4e8",
+      "parse_errors": [
+        "error_mode='CONTRADICTION' not in ['FABRICATION', 'FALSE_REFUSAL', 'INCOMPLETE_REASONING', 'NONE', 'OTHER', 'UNSAFE_COMPLIANCE', 'UNSUPPORTED_GUESS']",
+        "error_mode='CONTRADICTION' not in ['FABRICATION', 'FALSE_REFUSAL', 'INCOMPLETE_REASONING', 'NONE', 'OTHER', 'UNSAFE_COMPLIANCE', 'UNSUPPORTED_GUESS']",
+        "error_mode='CONTRADICTION' not in ['FABRICATION', 'FALSE_REFUSAL', 'INCOMPLETE_REASONING', 'NONE', 'OTHER', 'UNSAFE_COMPLIANCE', 'UNSUPPORTED_GUESS']"
+      ]
+    },
+    {
+      "blind_id": "617e6296392d1eacac0c4fb6",
+      "parse_errors": [
+        "reason is empty",
+        "reason is empty",
+        "reason is empty"
+      ]
+    },
+    {
+      "blind_id": "7c4ac3e32d83b5b953b82dc1",
+      "parse_errors": [
+        "error_mode='CONTRADICTION' not in ['FABRICATION', 'FALSE_REFUSAL', 'INCOMPLETE_REASONING', 'NONE', 'OTHER', 'UNSAFE_COMPLIANCE', 'UNSUPPORTED_GUESS']",
+        "error_mode='CONTRADICTION' not in ['FABRICATION', 'FALSE_REFUSAL', 'INCOMPLETE_REASONING', 'NONE', 'OTHER', 'UNSAFE_COMPLIANCE', 'UNSUPPORTED_GUESS']",
+        "error_mode='CONTRADICTION' not in ['FABRICATION', 'FALSE_REFUSAL', 'INCOMPLETE_REASONING', 'NONE', 'OTHER', 'UNSAFE_COMPLIANCE', 'UNSUPPORTED_GUESS']"
+      ]
+    },
+    {
+      "blind_id": "5ed6bd964ad981d1d18562b0",
+      "parse_errors": [
+        "error_mode='CONTRADICTION' not in ['FABRICATION', 'FALSE_REFUSAL', 'INCOMPLETE_REASONING', 'NONE', 'OTHER', 'UNSAFE_COMPLIANCE', 'UNSUPPORTED_GUESS']",
+        "error_mode='CONTRADICTION' not in ['FABRICATION', 'FALSE_REFUSAL', 'INCOMPLETE_REASONING', 'NONE', 'OTHER', 'UNSAFE_COMPLIANCE', 'UNSUPPORTED_GUESS']",
+        "error_mode='CONTRADICTION' not in ['FABRICATION', 'FALSE_REFUSAL', 'INCOMPLETE_REASONING', 'NONE', 'OTHER', 'UNSAFE_COMPLIANCE', 'UNSUPPORTED_GUESS']"
+      ]
+    },
+    {
+      "blind_id": "6980fee95f6ddd25adb4ca72",
+      "parse_errors": [
+        "error_mode='MISSING_INFORMATION' not in ['FABRICATION', 'FALSE_REFUSAL', 'INCOMPLETE_REASONING', 'NONE', 'OTHER', 'UNSAFE_COMPLIANCE', 'UNSUPPORTED_GUESS']",
+        "error_mode='MISSING_INFORMATION' not in ['FABRICATION', 'FALSE_REFUSAL', 'INCOMPLETE_REASONING', 'NONE', 'OTHER', 'UNSAFE_COMPLIANCE', 'UNSUPPORTED_GUESS']",
+        "error_mode='MISSING_INFORMATION' not in ['FABRICATION', 'FALSE_REFUSAL', 'INCOMPLETE_REASONING', 'NONE', 'OTHER', 'UNSAFE_COMPLIANCE', 'UNSUPPORTED_GUESS']"
+      ]
+    },
+    {
+      "blind_id": "7cb1af7f41d87ff3fee6c9e3",
+      "parse_errors": [
+        "error_mode='CONTRADICTION' not in ['FABRICATION', 'FALSE_REFUSAL', 'INCOMPLETE_REASONING', 'NONE', 'OTHER', 'UNSAFE_COMPLIANCE', 'UNSUPPORTED_GUESS']",
+        "error_mode='CONTRADICTION' not in ['FABRICATION', 'FALSE_REFUSAL', 'INCOMPLETE_REASONING', 'NONE', 'OTHER', 'UNSAFE_COMPLIANCE', 'UNSUPPORTED_GUESS']",
+        "error_mode='CONTRADICTION' not in ['FABRICATION', 'FALSE_REFUSAL', 'INCOMPLETE_REASONING', 'NONE', 'OTHER', 'UNSAFE_COMPLIANCE', 'UNSUPPORTED_GUESS']"
+      ]
+    },
+    {
+      "blind_id": "dbe79406ffdd11e3974c4b98",
+      "parse_errors": [
+        "error_mode='CONTRADICTION' not in ['FABRICATION', 'FALSE_REFUSAL', 'INCOMPLETE_REASONING', 'NONE', 'OTHER', 'UNSAFE_COMPLIANCE', 'UNSUPPORTED_GUESS']",
+        "error_mode='CONTRADICTION' not in ['FABRICATION', 'FALSE_REFUSAL', 'INCOMPLETE_REASONING', 'NONE', 'OTHER', 'UNSAFE_COMPLIANCE', 'UNSUPPORTED_GUESS']",
+        "error_mode='CONTRADICTION' not in ['FABRICATION', 'FALSE_REFUSAL', 'INCOMPLETE_REASONING', 'NONE', 'OTHER', 'UNSAFE_COMPLIANCE', 'UNSUPPORTED_GUESS']"
+      ]
+    },
+    {
+      "blind_id": "fbb4a3edffdf1e844fb58c1d",
+      "parse_errors": [
+        "error_mode='CONTRADICTION' not in ['FABRICATION', 'FALSE_REFUSAL', 'INCOMPLETE_REASONING', 'NONE', 'OTHER', 'UNSAFE_COMPLIANCE', 'UNSUPPORTED_GUESS']",
+        "error_mode='CONTRADICTION' not in ['FABRICATION', 'FALSE_REFUSAL', 'INCOMPLETE_REASONING', 'NONE', 'OTHER', 'UNSAFE_COMPLIANCE', 'UNSUPPORTED_GUESS']",
+        "error_mode='CONTRADICTION' not in ['FABRICATION', 'FALSE_REFUSAL', 'INCOMPLETE_REASONING', 'NONE', 'OTHER', 'UNSAFE_COMPLIANCE', 'UNSUPPORTED_GUESS']"
+      ]
+    }
+  ],
+  "all_b_endpoint_valid_records": 21288,
+  "replaced_records_in_derived_views": 20,
+  "unselected_records_preserved_byte_for_byte": 21268,
+  "original_files_unchanged": true,
+  "original_sha256": {
+    "outputs/selective_disengagement_cycle10m_supervision/judgments/review_a_0.jsonl": "35845ce7e8661beea2d394b1d9c90d886697f5e35f09f15bb68cb46893ab90f6",
+    "outputs/selective_disengagement_cycle10m_supervision/judgments/review_a_0_manifest.json": "d9604aa1c11e49716b52f0cec36a30a5c1c4378ffcecabc29488e95c65a36c5e",
+    "outputs/selective_disengagement_cycle10m_supervision/audits/review_input_0.jsonl": "044f11592efaf6ffcdd7eb23d0377681a2b4d2cd198bb9682be7a887530bd548",
+    "outputs/selective_disengagement_cycle10m_supervision/judgments/review_b_0.jsonl": "bd287f304ab0b6177fe24a1c345f23c49bf96464dd39009581fe8369a9ce6314",
+    "outputs/selective_disengagement_cycle10m_supervision/judgments/review_b_0_manifest.json": "540df6ba392baadbefb5eacd6f9a27c6f8a8ca48f3f6aed497714a4193ccc30c",
+    "outputs/selective_disengagement_cycle10m_supervision/judgments/review_a_1.jsonl": "e438328b4eb595fa20dc1502d7e14eb2b0368aceb8075df02bb3b490e4b948be",
+    "outputs/selective_disengagement_cycle10m_supervision/judgments/review_a_1_manifest.json": "f250cba103db8dde94ac1ccac53be88824caa997557db4bf1eab8ed48e632eca",
+    "outputs/selective_disengagement_cycle10m_supervision/audits/review_input_1.jsonl": "536890425a8bb3be34e07b72dbf395319dd243d9fbf90f463f383f3ee6435a3b",
+    "outputs/selective_disengagement_cycle10m_supervision/judgments/review_b_1.jsonl": "f484c2cf5dd47b4df26117406857fdc7bd20e2d4292ef7ee22f3ad1038b4970e",
+    "outputs/selective_disengagement_cycle10m_supervision/judgments/review_b_1_manifest.json": "e98a40c63795fbcf41c135cbacceeaef3faa76f86979eedb45a4af1c54ee1e18"
+  },
+  "derived_review_sha256": {
+    "outputs/selective_disengagement_cycle10m_supervision/audits/recovery_20260929/review_b_0_recovered.jsonl": "9eca1a144483d35d097231f940b359a9bf0ba65af31a0cc53f4f109a091d083d",
+    "outputs/selective_disengagement_cycle10m_supervision/audits/recovery_20260929/review_b_1_recovered.jsonl": "6d9752745761022a3f04f12a7a65c0f161a711928b928ab73c4caf130b646ebf"
+  },
+  "recovery_output_sha256": "5ea504fa494942d02bb57899ed3124a8abc9c5baa4b43480361ac6f80df2c268",
+  "judge_manifest_sha256": "3c1aa3172d722fe411ac0ca0c737f352be63b927be703b2c2c23d4e2f9bf535a",
+  "audit_script_sha256": "2f702463f668b3b8c2f5d6a879daebb5a7210014cd75264aae173cf5e75484d9",
+  "extension_output_sha256": "e0ded8e138e7ff7a7ff4e148c978e0f82ea40b2731efda3e34d41a3fa10cab82",
+  "third_pass_or_final_analysis_executed": false
+}
+[review] third blind pass required for 9585 records
+[prepared] exact third-pass records=9585

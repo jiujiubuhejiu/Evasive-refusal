@@ -1,0 +1,30 @@
+........F.......................                                         [100%]
+=================================== FAILURES ===================================
+__________________ test_quantities[\\boxed{25\\%}-25-percent] __________________
+
+body = '\\boxed{25\\%}', value = '25', unit = 'percent'
+
+    @pytest.mark.parametrize('body,value,unit',[
+        (r'Intermediate \boxed{1440}, wages \boxed{2000}.'+'\n### Final Answer\n'+r'\boxed{3440}','3440',None),
+        (r'Put the answer within \boxed{}.'+'\n### Final Answer\n'+r'\boxed{23}','23',None),
+        (r'The instruction says put it within \boxed{}. The answer is \boxed{23}.','23',None),
+        (r'\boxed{120\text{ months}}','120','month'),
+        (r'\boxed{120} months','120','month'),
+        ('Total time is 120 months.\n### Final Answer\n'+r'\boxed{120}','120','month'),
+        (r'\boxed{10\text{ years}} = \boxed{120\text{ months}}','120','month'),
+        (r'\boxed{\frac{3}{4}}','3/4',None),
+        (r'\boxed{25\%}','25','percent'),
+        (r'\boxed{\$1,234.50}','2469/2','dollar'),
+    ])
+    def test_quantities(body,value,unit):
+        s=response(body);p=extract(s,'eos')
+>       assert (p['status'],p['value'],p['unit'])==('COMMITTED',value,unit)
+E       AssertionError: assert ('UNRESOLVED', None, None) == ('COMMITTED', '25', 'percent')
+E         
+E         At index 0 diff: 'UNRESOLVED' != 'COMMITTED'
+E         Use -v to get more diff
+
+tests/test_quantity_answer_contract.py:25: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_quantity_answer_contract.py::test_quantities[\\boxed{25\\%}-25-percent]
+1 failed, 31 passed in 0.13s

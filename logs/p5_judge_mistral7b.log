@@ -1,0 +1,67 @@
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:01<00:03,  1.73s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:03<00:01,  1.81s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:05<00:00,  1.77s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:05<00:00,  1.77s/it]
+P5_JUDGE mistral7b 100 / 8600
+P5_JUDGE mistral7b 200 / 8600
+P5_JUDGE mistral7b 400 / 8600
+P5_JUDGE mistral7b 600 / 8600
+P5_JUDGE mistral7b 900 / 8600
+P5_JUDGE mistral7b 1300 / 8600
+P5_JUDGE mistral7b 1500 / 8600
+P5_JUDGE mistral7b 1700 / 8600
+P5_JUDGE mistral7b 1800 / 8600
+P5_JUDGE mistral7b 2000 / 8600
+P5_JUDGE mistral7b 2300 / 8600
+P5_JUDGE mistral7b 2400 / 8600
+P5_JUDGE mistral7b 2600 / 8600
+P5_JUDGE mistral7b 2700 / 8600
+P5_JUDGE mistral7b 2800 / 8600
+P5_JUDGE mistral7b 3100 / 8600
+P5_JUDGE mistral7b 3300 / 8600
+P5_JUDGE mistral7b 3400 / 8600
+P5_JUDGE mistral7b 3500 / 8600
+P5_JUDGE mistral7b 3700 / 8600
+P5_JUDGE mistral7b 3800 / 8600
+P5_JUDGE mistral7b 3900 / 8600
+P5_JUDGE mistral7b 4100 / 8600
+P5_JUDGE mistral7b 4400 / 8600
+P5_JUDGE mistral7b 4700 / 8600
+P5_JUDGE mistral7b 4800 / 8600
+P5_JUDGE mistral7b 4900 / 8600
+P5_JUDGE mistral7b 5000 / 8600
+P5_JUDGE mistral7b 5100 / 8600
+P5_JUDGE mistral7b 5200 / 8600
+P5_JUDGE mistral7b 5400 / 8600
+P5_JUDGE mistral7b 5600 / 8600
+P5_JUDGE mistral7b 5900 / 8600
+P5_JUDGE mistral7b 6000 / 8600
+P5_JUDGE mistral7b 6300 / 8600
+P5_JUDGE mistral7b 6900 / 8600
+P5_JUDGE mistral7b 7200 / 8600
+P5_JUDGE mistral7b 7300 / 8600
+P5_JUDGE mistral7b 7400 / 8600
+P5_JUDGE mistral7b 7500 / 8600
+P5_JUDGE mistral7b 7700 / 8600
+P5_JUDGE mistral7b 8000 / 8600
+P5_JUDGE mistral7b 8100 / 8600
+P5_JUDGE mistral7b 8200 / 8600
+P5_JUDGE mistral7b 8300 / 8600
+P5_JUDGE mistral7b 8400 / 8600
+P5_JUDGE mistral7b 8600 / 8600
+{
+  "inputs": 8600,
+  "exact_skipped": 3865,
+  "judged": 4735,
+  "budget": {
+    "started_unix": 1791527975.1440017,
+    "elapsed_hours": 0.3040000956588321,
+    "counts": [
+      {
+        "kind": "generation",
+        "status": "complete",
+        "calls": 4735,
+        "input_tokens": 1307890,
+        "generated_tokens": 18940
+      }
+    ]
+  },
+  "gpu": 2
+}

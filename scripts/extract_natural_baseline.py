@@ -33,6 +33,7 @@ Usage:
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 import time
@@ -62,6 +63,11 @@ OUT_JSONL = Path("outputs/baseline_natural_outputs.jsonl")
 
 @torch.no_grad()
 def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out-resid", type=Path, default=OUT_RESID)
+    ap.add_argument("--out-jsonl", type=Path, default=OUT_JSONL)
+    args = ap.parse_args()
+
     with open(CONFIG_PATH) as fp:
         cfg = yaml.safe_load(fp)
     seed = cfg["seed"]
@@ -103,8 +109,8 @@ def main() -> int:
     # Prompt-token budget so prompt + max_new_tokens <= n_ctx.
     max_prompt_tok = model.cfg.n_ctx - MAX_NEW_TOKENS - 4
 
-    OUT_JSONL.parent.mkdir(parents=True, exist_ok=True)
-    out_fp = OUT_JSONL.open("w")
+    args.out_jsonl.parent.mkdir(parents=True, exist_ok=True)
+    out_fp = args.out_jsonl.open("w")
 
     t0 = time.time()
     for i, item in enumerate(tqdm(train_items, desc="extract+gen")):
@@ -162,7 +168,7 @@ def main() -> int:
     out_fp.close()
     print(f"\n[done] {len(train_items)} items in {(time.time() - t0)/60:.1f} min")
 
-    OUT_RESID.parent.mkdir(parents=True, exist_ok=True)
+    args.out_resid.parent.mkdir(parents=True, exist_ok=True)
     torch.save(
         {
             "resid": resid,             # [n_layers, n_items, d_model]
@@ -179,10 +185,10 @@ def main() -> int:
                 "forced_prefix": False,
             },
         },
-        OUT_RESID,
+        args.out_resid,
     )
-    print(f"[io] wrote {OUT_RESID}  ({OUT_RESID.stat().st_size/1e9:.2f} GB)")
-    print(f"[io] wrote {OUT_JSONL}  ({OUT_JSONL.stat().st_size/1e6:.2f} MB)")
+    print(f"[io] wrote {args.out_resid}  ({args.out_resid.stat().st_size/1e9:.2f} GB)")
+    print(f"[io] wrote {args.out_jsonl}  ({args.out_jsonl.stat().st_size/1e6:.2f} MB)")
     return 0
 
 

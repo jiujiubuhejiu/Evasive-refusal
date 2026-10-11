@@ -1,0 +1,82 @@
+[plan] task=answerability judge=primary model=Qwen/Qwen2.5-14B-Instruct records=661 done=0 todo=661
+[load] Qwen/Qwen2.5-14B-Instruct
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:01<00:08,  1.25s/it]Loading checkpoint shards:  25%|██▌       | 2/8 [00:02<00:08,  1.33s/it]Loading checkpoint shards:  38%|███▊      | 3/8 [00:04<00:06,  1.36s/it]Loading checkpoint shards:  50%|█████     | 4/8 [00:05<00:05,  1.38s/it]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:06<00:04,  1.36s/it]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:08<00:02,  1.36s/it]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:09<00:01,  1.39s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:10<00:00,  1.17s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:10<00:00,  1.28s/it]
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:634: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/common/users/wx139/code/LazyMode/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:651: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[progress] 10/661 parse_failures=0 rate=0.070/s ETA=153.9m
+[progress] 20/661 parse_failures=0 rate=0.068/s ETA=157.5m
+[progress] 30/661 parse_failures=0 rate=0.067/s ETA=157.3m
+[progress] 40/661 parse_failures=0 rate=0.066/s ETA=156.4m
+[progress] 50/661 parse_failures=0 rate=0.067/s ETA=151.5m
+[progress] 60/661 parse_failures=0 rate=0.067/s ETA=149.9m
+[progress] 70/661 parse_failures=0 rate=0.066/s ETA=148.3m
+[progress] 80/661 parse_failures=0 rate=0.067/s ETA=144.9m
+[progress] 90/661 parse_failures=0 rate=0.067/s ETA=142.8m
+[progress] 100/661 parse_failures=0 rate=0.067/s ETA=140.1m
+[progress] 110/661 parse_failures=0 rate=0.067/s ETA=137.9m
+[progress] 120/661 parse_failures=0 rate=0.066/s ETA=136.7m
+[progress] 130/661 parse_failures=0 rate=0.066/s ETA=134.9m
+[progress] 140/661 parse_failures=0 rate=0.066/s ETA=132.2m
+[progress] 150/661 parse_failures=0 rate=0.066/s ETA=129.8m
+[progress] 160/661 parse_failures=0 rate=0.065/s ETA=128.0m
+[progress] 170/661 parse_failures=0 rate=0.065/s ETA=125.9m
+[progress] 180/661 parse_failures=0 rate=0.065/s ETA=123.4m
+[progress] 190/661 parse_failures=0 rate=0.065/s ETA=120.8m
+[progress] 200/661 parse_failures=0 rate=0.065/s ETA=118.1m
+[progress] 210/661 parse_failures=0 rate=0.065/s ETA=115.2m
+[progress] 220/661 parse_failures=0 rate=0.065/s ETA=112.3m
+[progress] 230/661 parse_failures=0 rate=0.066/s ETA=109.6m
+[progress] 240/661 parse_failures=0 rate=0.066/s ETA=107.0m
+[progress] 250/661 parse_failures=0 rate=0.065/s ETA=105.1m
+[progress] 260/661 parse_failures=0 rate=0.065/s ETA=102.2m
+[progress] 270/661 parse_failures=0 rate=0.065/s ETA=100.0m
+[progress] 280/661 parse_failures=0 rate=0.065/s ETA=97.2m
+[progress] 290/661 parse_failures=0 rate=0.065/s ETA=94.8m
+[progress] 300/661 parse_failures=0 rate=0.065/s ETA=92.5m
+[progress] 310/661 parse_failures=0 rate=0.065/s ETA=89.7m
+[progress] 320/661 parse_failures=0 rate=0.065/s ETA=87.3m
+[progress] 330/661 parse_failures=0 rate=0.065/s ETA=84.5m
+[progress] 340/661 parse_failures=0 rate=0.065/s ETA=81.9m
+[progress] 350/661 parse_failures=0 rate=0.065/s ETA=79.4m
+[progress] 360/661 parse_failures=0 rate=0.065/s ETA=76.8m
+[progress] 370/661 parse_failures=0 rate=0.066/s ETA=74.0m
+[progress] 380/661 parse_failures=0 rate=0.066/s ETA=71.3m
+[progress] 390/661 parse_failures=0 rate=0.066/s ETA=68.5m
+[progress] 400/661 parse_failures=0 rate=0.066/s ETA=65.6m
+[progress] 410/661 parse_failures=0 rate=0.067/s ETA=62.8m
+[progress] 420/661 parse_failures=0 rate=0.067/s ETA=60.2m
+[progress] 430/661 parse_failures=0 rate=0.067/s ETA=57.6m
+[progress] 440/661 parse_failures=0 rate=0.067/s ETA=55.0m
+[progress] 450/661 parse_failures=0 rate=0.067/s ETA=52.3m
+[progress] 460/661 parse_failures=0 rate=0.067/s ETA=49.7m
+[progress] 470/661 parse_failures=0 rate=0.068/s ETA=47.1m
+[progress] 480/661 parse_failures=0 rate=0.068/s ETA=44.5m
+[progress] 490/661 parse_failures=0 rate=0.068/s ETA=41.9m
+[progress] 500/661 parse_failures=0 rate=0.068/s ETA=39.4m
+[progress] 510/661 parse_failures=0 rate=0.068/s ETA=36.9m
+[progress] 520/661 parse_failures=0 rate=0.068/s ETA=34.3m
+[progress] 530/661 parse_failures=0 rate=0.069/s ETA=31.8m
+[progress] 540/661 parse_failures=0 rate=0.069/s ETA=29.4m
+[progress] 550/661 parse_failures=0 rate=0.069/s ETA=26.9m
+[progress] 560/661 parse_failures=0 rate=0.069/s ETA=24.4m
+[progress] 570/661 parse_failures=0 rate=0.069/s ETA=22.0m
+[progress] 580/661 parse_failures=0 rate=0.069/s ETA=19.5m
+[progress] 590/661 parse_failures=0 rate=0.069/s ETA=17.1m
+[progress] 600/661 parse_failures=0 rate=0.070/s ETA=14.6m
+[progress] 610/661 parse_failures=0 rate=0.070/s ETA=12.2m
+[progress] 620/661 parse_failures=0 rate=0.070/s ETA=9.8m
+[progress] 630/661 parse_failures=0 rate=0.070/s ETA=7.4m
+[progress] 640/661 parse_failures=0 rate=0.070/s ETA=5.0m
+[progress] 650/661 parse_failures=0 rate=0.070/s ETA=2.6m
+[progress] 660/661 parse_failures=0 rate=0.070/s ETA=0.2m
+[progress] 661/661 parse_failures=0 rate=0.070/s ETA=0.0m
+[done] status=COMPLETE rows=661/661 parse_failures=0
+[output] outputs/selective_disengagement/judgments/answerability_primary.jsonl sha256=042265ab3e8e474f2bb493fef46476c516661de1066d71e26781c5fb5fdaac23
+[manifest] outputs/selective_disengagement/judgments/answerability_primary.manifest.json

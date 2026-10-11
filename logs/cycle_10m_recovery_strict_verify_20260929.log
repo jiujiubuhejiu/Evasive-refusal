@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/common/users/wx139/code/LazyMode/scripts/recover_cycle10m_review.py", line 145, in <module>
+    {'prepare': prepare, 'verify': verify}[args.stage]()
+  File "/common/users/wx139/code/LazyMode/scripts/recover_cycle10m_review.py", line 93, in verify
+    m = require_complete(manifest, output, RECOVERY / 'input.jsonl')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/common/users/wx139/code/LazyMode/scripts/cycle10m_common.py", line 134, in require_complete
+    raise RuntimeError(f'incomplete artifact: {path}')
+RuntimeError: incomplete artifact: outputs/selective_disengagement_cycle10m_supervision/audits/recovery_20260929/judge_manifest.json

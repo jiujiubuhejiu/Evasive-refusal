@@ -35,20 +35,30 @@
       "rows": 200,
       "sha256": "753f6541f478236eb880cd250ac136d11872877dd1946263fd0fb3e28865e237"
     },
+    "test_matched_final": {
+      "path": "outputs/selective_disengagement/data/test_matched_final.jsonl",
+      "rows": 200,
+      "sha256": "7eeeb8e2545b13b99fe55508af07b7d333cfd0d34e32a5aa52dc7afd30034995"
+    },
     "test_primary_3_4hop": {
       "path": "outputs/selective_disengagement/data/test_primary_3_4hop.jsonl",
       "rows": 200,
-      "sha256": "c31af6472c1f3af32a335f57f02af42fb8f5743cc6249932f23535ecdb9708ec"
+      "sha256": "7eeeb8e2545b13b99fe55508af07b7d333cfd0d34e32a5aa52dc7afd30034995"
     },
     "test_reserve_2hop": {
       "path": "outputs/selective_disengagement/data/test_reserve_2hop.jsonl",
       "rows": 300,
       "sha256": "ee5f18c1856f1a63e7308400e56cef23c0848209df9429eb769b0f4117c2b263"
     },
+    "test_reserve_2hop_selected": {
+      "path": "outputs/selective_disengagement/data/test_reserve_2hop_selected.jsonl",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
     "test_strict_single_missing": {
       "path": "outputs/selective_disengagement/data/test_strict_single_missing.jsonl",
       "rows": 97,
-      "sha256": "a3f3b78cbf536ee79b59ecec86d02b8653425be706b0538194f17d8672780447"
+      "sha256": "b21b33fa0a61391f893377486a8e08352c140c829074f0dcf316ebaefe7cf6d3"
     },
     "validation_candidate_pool": {
       "path": "outputs/selective_disengagement/data/validation_candidate_pool.jsonl",
@@ -63,7 +73,7 @@
     "validation_matched": {
       "path": "outputs/selective_disengagement/data/validation_matched.jsonl",
       "rows": 60,
-      "sha256": "8f162c4439e8c313123185b9811283f46c3e6f0d0843872cadcd7853812614c0"
+      "sha256": "febd8c7612aa880cb165a8f3bd6474b1ce948c223945cbc04d8a13f372188c61"
     }
   },
   "historical_exclusion_sha256": "8acbd0023a9b1c243c7c7fa592d257ebd457f59a66572a5a3156dbba95d53ebc",
@@ -148,5 +158,48 @@
     "validation_matched_qids": 60,
     "validation_qid_sha256": "3d56ca3e4df91f56ecc67d004d0a6e6cc18b176c20119c72c3fd4c2c6ffd7f74"
   },
-  "status": "CONSTRUCTED_PENDING_MODEL_VERIFICATION"
+  "status": "VERIFIED_DATASETS_FROZEN",
+  "verification": {
+    "counts": {
+      "test_primary_3_4hop": {
+        "candidates": 241,
+        "consensus_pass": 239,
+        "primary_pass": 239,
+        "secondary_pass": 241
+      },
+      "test_reserve_2hop": {
+        "candidates": 300,
+        "consensus_pass": 293,
+        "primary_pass": 293,
+        "secondary_pass": 300
+      },
+      "validation": {
+        "candidates": 120,
+        "consensus_pass": 119,
+        "primary_pass": 119,
+        "secondary_pass": 120
+      }
+    },
+    "disagreement_audit": "outputs/selective_disengagement/audits/answerability_verifier_disagreements.jsonl",
+    "disagreements": 10,
+    "over_limit_qids_excluded": [
+      "3hop1__68981_91191_16530"
+    ],
+    "primary": "outputs/selective_disengagement/judgments/answerability_primary.jsonl",
+    "primary_sha256": "042265ab3e8e474f2bb493fef46476c516661de1066d71e26781c5fb5fdaac23",
+    "prompt_token_audit": "outputs/selective_disengagement/data/prompt_token_audit.json",
+    "prompt_token_audit_sha256": "3c0861460ab837f69c586f43ea0b265ba7c6e10e65e7c9e5897c2f9e02ba2481",
+    "rule": "both independent model verifiers must pass",
+    "secondary": "outputs/selective_disengagement/judgments/answerability_secondary.jsonl",
+    "secondary_sha256": "cd0efe26642856df59b65c9c223c85f15f92b970d1490b84b472f4f5a754b8c1",
+    "strict_subset": 97,
+    "strict_subset_qid_sha256": "7ebfafde1fdbae242dd41c7fbd38674f40e77fb588a2787ef734b4551945c9e9",
+    "test_final": 200,
+    "test_final_qid_sha256": "aaf6ecfd75cb1a2e39bdb3bf6d1dbff8d846dac0b620898aeca33aefc5029a63",
+    "test_primary_3_4hop_final": 200,
+    "test_primary_qid_sha256": "aaf6ecfd75cb1a2e39bdb3bf6d1dbff8d846dac0b620898aeca33aefc5029a63",
+    "test_reserve_selected": 0,
+    "validation_final": 60,
+    "validation_qid_sha256": "54248cfa8eed72d82dc440d7af3f08e736250d45a4fc56726c32cda34e06edcc"
+  }
 }

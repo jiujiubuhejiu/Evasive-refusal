@@ -1,0 +1,29 @@
+{
+  "inputs": 8600,
+  "stop_counts": {
+    "eos": 6081,
+    "period": 2036,
+    "token_cap": 442,
+    "newline": 41
+  },
+  "budget": {
+    "started_unix": 1791526185.62637,
+    "elapsed_hours": 0.48452252454227873,
+    "counts": [
+      {
+        "kind": "forward",
+        "status": "complete",
+        "calls": 8,
+        "input_tokens": 6234,
+        "generated_tokens": 0
+      },
+      {
+        "kind": "generation",
+        "status": "complete",
+        "calls": 8600,
+        "input_tokens": 5408597,
+        "generated_tokens": 44927
+      }
+    ]
+  }
+}

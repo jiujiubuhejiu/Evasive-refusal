@@ -1,0 +1,79 @@
+{
+  "purpose": "Structural feasibility audit only; no model calls, semantic labels, performance metrics, or experiment-state transitions.",
+  "date": "2026-10-02",
+  "join_checks": {
+    "matched_raw_rows": 18929,
+    "same_question": 18929,
+    "same_gold_answer": 18929,
+    "same_hard_context": 18929,
+    "same_clean_context": 18929,
+    "has_nonempty_steps_and_answers": 18929,
+    "step_count_matches_hop": 18929,
+    "references_are_earlier_positions": 18927,
+    "support_refs_exist_and_are_shown": 18929,
+    "support_refs_marked_supporting": 18929,
+    "target_rows": 18929,
+    "unmatched_targets": 0
+  },
+  "generation_inventory": {
+    "data/reused_private.jsonl": {
+      "rows": 37858,
+      "arms": {
+        "baseline": 18929,
+        "neg_vnat": 18929
+      },
+      "checks": {
+        "duplicate_qid_arm": 0,
+        "qid_in_target": 37858,
+        "context_matches_saved_hard": 37858,
+        "has_text_and_token_count": 37858
+      },
+      "termination_fields_present": []
+    },
+    "generations/correctness_merged.jsonl": {
+      "rows": 18929,
+      "arms": {
+        "neg_correctness": 18929
+      },
+      "checks": {
+        "duplicate_qid_arm": 0,
+        "qid_in_target": 18929,
+        "context_matches_saved_hard": 18929,
+        "has_text_and_token_count": 18929
+      },
+      "termination_fields_present": []
+    }
+  },
+  "source_files": [
+    {
+      "path": "outputs/selective_disengagement_cycle10m_supervision/data/test_records.jsonl",
+      "bytes": 93515718,
+      "sha256": "d77771aac32c843653d12d562c694466bdb1af50c1d35282c7c40cc362cc664e",
+      "rows": 18929
+    },
+    {
+      "path": "/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_dev.jsonl",
+      "bytes": 59422562,
+      "sha256": "8cab31d56a3a1c4ef491b205a8dab3f1ac9c66e472098c6cf1de4e20294f7a4a",
+      "rows": 4834
+    },
+    {
+      "path": "/research/cbim/vast/wx139/.cache/huggingface/hub/datasets--bdsaglam--musique/snapshots/22873a405dd809893b22ada0b499299fb612d2df/musique_full_v1.0_train.jsonl",
+      "bytes": 476696984,
+      "sha256": "b1cd998f7e0e2838d6fda024e4ad1eb0e7fc3edefdadb0bd9b5b10b0907f2034",
+      "rows": 39876
+    },
+    {
+      "path": "outputs/selective_disengagement_cycle10m_supervision/data/reused_private.jsonl",
+      "bytes": 170584534,
+      "sha256": "f2cd5693d86a23dbef889b995d1164cfe0412ada367732f4a82372188ca46e73",
+      "rows": 37858
+    },
+    {
+      "path": "outputs/selective_disengagement_cycle10m_supervision/generations/correctness_merged.jsonl",
+      "bytes": 84355657,
+      "sha256": "5a59989a9b52e5ac6ce2e1475cd33d80fb198e868d4cb43633d5ef68e1ac618f",
+      "rows": 18929
+    }
+  ]
+}
