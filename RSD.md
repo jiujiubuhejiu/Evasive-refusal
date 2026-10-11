@@ -1,8 +1,8 @@
 # Research State Document
 
 ## Status: WAITING_HUMAN
-## Phase: INTERPRET
-## Cycle: 38
+## Phase: PLAN
+## Cycle: 39
 
 ## Research Goal
 [auto-imported, please review] Characterize natural soft evasive refusal (SER) in Llama-3.1-8B-Instruct and determine whether the Layer-12 natural direction v_nat is a behaviorally meaningful and causally useful axis of unwarranted reasoning disengagement. The imported project builds a chain from natural behavior labels to representation, bidirectional intervention, cognitive-load recruitment, and early-generation mechanism. The principal unresolved goal is to test whether suppressing v_nat selectively improves grounded reasoning on answerable hard tasks while preserving epistemically warranted and safety-motivated refusal.
@@ -90,6 +90,8 @@
 ---
 
 ## Code Architecture
+
+**Cycle 39 cached SER layer profile:** Root `layer_profile.py` implements the user-supplied CPU-only all-layer readout and hop transitions, using only three existing inputs and writing JSON plus a single-column PDF/PNG. `tests/test_layer_profile.py` checks tied ranks, within-cell comparison weighting, exact transition statistics and invalid-input handling. `scripts/verify_layer_profile.py` independently replays the arithmetic with SciPy ranks/binomial tests and validates source hashes; it invokes no model. No new dependency is installed.
 
 - `scripts/audit_p1_measurement_review.py`: isolated CPU-only, fixed-parser sensitivity audit of all422 completed P1 v4 records; seals old/new identities, retains original labels, evaluates only previously selected policies and emits reference-omitted field-review packets. It neither changes subject inference nor refits a policy.
 
@@ -12825,3 +12827,28 @@ A steering direction need not be the model's sufficient decision statistic. Even
 **Research implication, not a newly launched experiment:** The next scientific question is whether a fixed, independently validated indication of insufficient premises can target closure while preserving necessary A reasoning. The motivation is now an observed U benefit plus an A cost, rather than an assumption that all extra thinking is harmful. Existing early-suspicion artifacts first need measurement qualification; keyword misses and60 judge UNKNOWN must not be recoded as negative or used to select a favorable policy. Any future conditional rule requires its own prospective freeze and untouched validation roots. No new policy training, dose scan, model change or subject generation is launched by this interpretation.
 
 **Disposition:** Cycle38/P4 COMPLETE:512 generations,256 pairing checks,244 blinded literal reviews, one registered analysis, preserved UNKNOWN sensitivity, independently recomputed statistics and reviewed figures. Root WAITING_HUMAN/INTERPRET denotes readiness for the next research decision, not unfinished P4 work or a new permission request. The separate P5 track retains its previously documented pending human semantic qualification.
+
+
+## Cycle 39 — cached SER layer profile and hop breakdown
+
+### PLAN
+
+**Proposed by:** human-refined-by-AI. **Effort level:** low. **Execution mode:** manual, one bounded retrospective analysis. **Alternatives considered:** N/A (low effort).
+
+**Human Decisions Log / explicit scope (2026-10-11):** The user supplies the full `layer_profile.py` algorithm and explicitly asks to run it on the three existing outputs, with no new generation or judging. This is the approval to implement and execute that concrete analysis, advancing the completed Cycle38 checkpoint. The user subsequently confirms that the second, sparse-feature part will be supplied later. This cycle therefore covers only the layer profile; it does not refit an SAE/probe, open a new model experiment, or alter the separate P5 human-label requirement. Earlier GitHub synchronization authorization remains applicable to the resulting project update.
+
+**Proposed:** Preserve all user-specified quantities: discovery Cohen d/AUROC, pooled cosine-score held-out AUROC, pair-count-weighted AUROC within equal (hop,k), and per-question k=4-minus-k=0 cosine push along v_nat minus the same push along the frozen seeded random control, with mean/SEM/t at every zero-based layer. Save the two-panel 3.1-by-3.3-inch figure using orange #D55E00 and purple #7B3294, marking fixed Layer12. Report SER rates at k={0,1,2,4} and both directional transitions with exact two-sided McNemar by hop. Stable transition cells are included for complete denominators. Do not select a new layer or endpoint from the result.
+
+**Grounded in / prior exposure:** `context/SOURCES.md` L4 specifies the assistant-boundary residual site; E1/E2 and E8/E9 plus the SAE diagnosis in `context/SURVEY.md` separate reconstruction/readout from sparse causal interpretation. The context inventory has no entries marked unread; local source/survey sections and the existing Cycles1/3/4 evidence were reviewed. `scripts/load_modulation_probe.py` documents unit directions and the seed-0 random control at each `blocks.L.hook_resid_post` last-prompt position. Existing `outputs/natural_ser_auroc_validation.json` already reports Layer12 pooled AUROC0.6672150808782829 and within-cell AUROC0.6823394495412844 on this same historical cohort. These two values have been inspected before the present run and are replication targets, not novel predictions. Discovery separation is in-sample dot projection; held-out scores are cosine projections. They must not be presented as identical estimands or fresh unseen confirmation. Cycles3/4 supply earlier SAE evidence only; their experiments will not be rerun in this part.
+
+**Preflight:** `logs/cycle39_layer_profile_preflight.json` freezes the three requested files and supporting provenance hashes. Residual shape is[32,600,4096];600 conditions correspond to150 qids,50 per hop2/3/4, each at four k values. Full key matching, valid labels and discovery/evaluation identity checks pass:200 discovery qids and150 evaluation qids have zero overlap. The saved hook is the final prompt token after each TransformerLens block, with zero-based layer indexing.
+
+**Prediction / primary verification metric:** The maximum absolute replication error over the two already-known Layer12 AUROCs will be at most1e-6. This prospective numerical reproduction prediction is grounded in the exposed historical result, not a claim of blind prediction. All32-layer profiles and hop outcomes are declared descriptive before execution; no significance selection, layer search or feature selection is permitted. **If wrong:** first investigate score normalization, join/order and input provenance, preserve the initial discrepancy, and do not relabel data or promote a different endpoint.
+
+**Guards and implementation refinements:** Retain the supplied mathematical definitions and two-panel design. Reject duplicate/missing keys, unexpected labels, incomplete k grids, inconsistent hop/layer indexing, nonfinite projections and zero norms. Resolve relative --out beneath --root, compute the same float64 norms one layer at a time, use tensor-only loading, save input/code hashes and serialize undefined values as JSON null. The translucent band is pointwise mean+/-1.96SEM over150 paired qids, not a simultaneous32-layer confidence statement.600 conditions are not600 independent questions. One fixed random direction per layer is not a random-direction ensemble. Hop tests are descriptive and unadjusted. Labels are the existing single-judge behavioral labels; no new semantic validation is implied.
+
+**Files to modify:** `layer_profile.py`; `scripts/verify_layer_profile.py`; `tests/test_layer_profile.py`; `outputs/figures/layer_profile.{json,pdf,png}`; `logs/cycle39_layer_profile_*`; RSD.md and its generated RSD.tex/PDF; cycle39 checkpoints. **Estimated cost:** CPU-only, less than2GB working memory expected, minutes; zero model forwards, generation, judging, training or external APIs.
+
+**Verify command:** `.venv/bin/python layer_profile.py --root . --out outputs/figures`, followed by `.venv/bin/python scripts/verify_layer_profile.py --root .`. **Guard command:** `.venv/bin/python -m unittest discover -s tests -p test_layer_profile.py -v`; source SHA256 checks before and after analysis; independent32-layer rank-based arithmetic and all hop contingency checks; visual inspection of the figure.
+
+**Approval:** Execution of this exact supplied analysis is already authorized in the user's current request. No repeated approval is required to run it after this prediction/plan commit. The sparse-feature part remains out of scope until the promised second code arrives.

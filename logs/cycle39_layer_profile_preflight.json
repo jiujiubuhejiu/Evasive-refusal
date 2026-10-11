@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "resid_shape": [
+    32,
+    600,
+    4096
+  ],
+  "n_conditions": 600,
+  "n_qids": 150,
+  "n_discovery_qids": 200,
+  "qid_overlap": 0,
+  "k_values": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "hops": [
+    2,
+    3,
+    4
+  ],
+  "readout": "last_prompt_token",
+  "inputs": {
+    "outputs/natural_layer_separation.json": {
+      "bytes": 3280,
+      "sha256": "1a4227007aa4c61a079661bc780358a0d379a5497aebd643480750bcd7e0dba6"
+    },
+    "outputs/load_modulation_finedose_resid.pt": {
+      "bytes": 315547534,
+      "sha256": "c8be8db28718d04ebc916f8cd90a6612a849da447fa1ca7088d29e5066e950db"
+    },
+    "outputs/load_modulation_finedose_labels.jsonl": {
+      "bytes": 214941,
+      "sha256": "1e0cccdd5c1db3dc5d130a136aa47a864ac5679ba8418d24fa0bf38be5e8d4e0"
+    },
+    "outputs/baseline_natural_labels.jsonl": {
+      "bytes": 64512,
+      "sha256": "72d5de8737c3d5e19c413ee298c2b2c7dc27645544dd790aaf88bc17056414f0"
+    },
+    "outputs/extraction_natural.pt": {
+      "bytes": 1574945,
+      "sha256": "59635c965ece6a2e49a17cff5a3dfea3cb1d43caf5d897364c19c775240fcf38"
+    },
+    "outputs/natural_ser_auroc_validation.json": {
+      "bytes": 4700,
+      "sha256": "700f3dce75b50d855d9521f63ed9960ea7c9305882be923a956d7fd9021a4790"
+    },
+    "scripts/load_modulation_probe.py": {
+      "bytes": 12269,
+      "sha256": "3d89796ae9b990d42771df45bd0470edd1b12a735b40ec3ed0b7990546eee54e"
+    }
+  },
+  "source_config": {
+    "hops": [
+      2,
+      3,
+      4
+    ],
+    "k_distractors": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "n_per_hop": 50,
+    "seed": 0,
+    "position": "last_prompt_token",
+    "directions": {
+      "nat": "outputs/extraction_natural.pt",
+      "deconf": "outputs/extraction_natural_deconf.pt",
+      "forced": "outputs/extraction.pt",
+      "refusal": "outputs/extraction_refusal.pt"
+    }
+  },
+  "guard_scope": "Identity, shape, and schema only; no new layerwise outcome analysis."
+}

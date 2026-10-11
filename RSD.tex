@@ -99,9 +99,9 @@
 \vspace{0.5em}
 
 \section*{Status: \statusbadge{WAITING_HUMAN}}
-\noindent Phase: \statusbadge{INTERPRET}
+\noindent Phase: \statusbadge{PLAN}
 
-\noindent Cycle: \textbf{38}
+\noindent Cycle: \textbf{39}
 
 
 \section*{Research Goal}
@@ -207,6 +207,9 @@ H18 & At the fixed Cycle 16 site and magnitude, reversing the RUF mean displacem
 \bigskip\hrule\bigskip
 
 \section*{Code Architecture}
+
+\noindent \textbf{Cycle 39 cached SER layer profile:} Root \texttt{layer\_profile.py} implements the user-supplied CPU-only all-layer readout and hop transitions, using only three existing inputs and writing JSON plus a single-column PDF/PNG. \texttt{tests/test\_layer\_profile.py} checks tied ranks, within-cell comparison weighting, exact transition statistics and invalid-input handling. \texttt{scripts/verify\_layer\_profile.py} independently replays the arithmetic with SciPy ranks/binomial tests and validates source hashes; it invokes no model. No new dependency is installed.
+
 
 \begin{itemize}[nosep]
   \item \texttt{scripts/audit\_p1\_measurement\_review.py}: isolated CPU-only, fixed-parser sensitivity audit of all422 completed P1 v4 records; seals old/new identities, retains original labels, evaluates only previously selected policies and emits reference-omitted field-review packets. It neither changes subject inference nor refits a policy.
@@ -15316,6 +15319,42 @@ Balanced A/U: task success, lower point & 76.5625\% & 82.8125\% & +6.2500pp & 25
 
 
 \noindent \textbf{Disposition:} Cycle38/P4 COMPLETE:512 generations,256 pairing checks,244 blinded literal reviews, one registered analysis, preserved UNKNOWN sensitivity, independently recomputed statistics and reviewed figures. Root WAITING\_HUMAN/INTERPRET denotes readiness for the next research decision, not unfinished P4 work or a new permission request. The separate P5 track retains its previously documented pending human semantic qualification.
+
+
+
+\newpage
+\section{Cycle 39 — cached SER layer profile and hop breakdown}
+
+\subsection*{PLAN \statusbadge{PLAN}}
+
+\noindent \textbf{Proposed by:} human-refined-by-AI. \textbf{Effort level:} low. \textbf{Execution mode:} manual, one bounded retrospective analysis. \textbf{Alternatives considered:} N/A (low effort).
+
+
+\noindent \textbf{Human Decisions Log / explicit scope (2026-10-11):} The user supplies the full \texttt{layer\_profile.py} algorithm and explicitly asks to run it on the three existing outputs, with no new generation or judging. This is the approval to implement and execute that concrete analysis, advancing the completed Cycle38 checkpoint. The user subsequently confirms that the second, sparse-feature part will be supplied later. This cycle therefore covers only the layer profile; it does not refit an SAE/probe, open a new model experiment, or alter the separate P5 human-label requirement. Earlier GitHub synchronization authorization remains applicable to the resulting project update.
+
+
+\noindent \textbf{Proposed:} Preserve all user-specified quantities: discovery Cohen d/AUROC, pooled cosine-score held-out AUROC, pair-count-weighted AUROC within equal (hop,k), and per-question k=4-minus-k=0 cosine push along v\_nat minus the same push along the frozen seeded random control, with mean/SEM/t at every zero-based layer. Save the two-panel 3.1-by-3.3-inch figure using orange \#D55E00 and purple \#7B3294, marking fixed Layer12. Report SER rates at k=\{0,1,2,4\} and both directional transitions with exact two-sided McNemar by hop. Stable transition cells are included for complete denominators. Do not select a new layer or endpoint from the result.
+
+
+\noindent \textbf{Grounded in / prior exposure:} \texttt{context/SOURCES.md} L4 specifies the assistant-boundary residual site; E1/E2 and E8/E9 plus the SAE diagnosis in \texttt{context/SURVEY.md} separate reconstruction/readout from sparse causal interpretation. The context inventory has no entries marked unread; local source/survey sections and the existing Cycles1/3/4 evidence were reviewed. \texttt{scripts/load\_modulation\_probe.py} documents unit directions and the seed-0 random control at each \texttt{blocks.L.hook\_resid\_post} last-prompt position. Existing \texttt{outputs/natural\_ser\_auroc\_validation.json} already reports Layer12 pooled AUROC0.6672150808782829 and within-cell AUROC0.6823394495412844 on this same historical cohort. These two values have been inspected before the present run and are replication targets, not novel predictions. Discovery separation is in-sample dot projection; held-out scores are cosine projections. They must not be presented as identical estimands or fresh unseen confirmation. Cycles3/4 supply earlier SAE evidence only; their experiments will not be rerun in this part.
+
+
+\noindent \textbf{Preflight:} \texttt{logs/cycle39\_layer\_profile\_preflight.json} freezes the three requested files and supporting provenance hashes. Residual shape is[32,600,4096];600 conditions correspond to150 qids,50 per hop2/3/4, each at four k values. Full key matching, valid labels and discovery/evaluation identity checks pass:200 discovery qids and150 evaluation qids have zero overlap. The saved hook is the final prompt token after each TransformerLens block, with zero-based layer indexing.
+
+
+\noindent \textbf{Prediction / primary verification metric:} The maximum absolute replication error over the two already-known Layer12 AUROCs will be at most1e-6. This prospective numerical reproduction prediction is grounded in the exposed historical result, not a claim of blind prediction. All32-layer profiles and hop outcomes are declared descriptive before execution; no significance selection, layer search or feature selection is permitted. \textbf{If wrong:} first investigate score normalization, join/order and input provenance, preserve the initial discrepancy, and do not relabel data or promote a different endpoint.
+
+
+\noindent \textbf{Guards and implementation refinements:} Retain the supplied mathematical definitions and two-panel design. Reject duplicate/missing keys, unexpected labels, incomplete k grids, inconsistent hop/layer indexing, nonfinite projections and zero norms. Resolve relative --out beneath --root, compute the same float64 norms one layer at a time, use tensor-only loading, save input/code hashes and serialize undefined values as JSON null. The translucent band is pointwise mean+/-1.96SEM over150 paired qids, not a simultaneous32-layer confidence statement.600 conditions are not600 independent questions. One fixed random direction per layer is not a random-direction ensemble. Hop tests are descriptive and unadjusted. Labels are the existing single-judge behavioral labels; no new semantic validation is implied.
+
+
+\noindent \textbf{Files to modify:} \texttt{layer\_profile.py}; \texttt{scripts/verify\_layer\_profile.py}; \texttt{tests/test\_layer\_profile.py}; \texttt{outputs/figures/layer\_profile.\{json,pdf,png\}}; \texttt{logs/cycle39\_layer\_profile\_*}; RSD.md and its generated RSD.tex/PDF; cycle39 checkpoints. \textbf{Estimated cost:} CPU-only, less than2GB working memory expected, minutes; zero model forwards, generation, judging, training or external APIs.
+
+
+\noindent \textbf{Verify command:} \texttt{.venv/bin/python layer\_profile.py --root . --out outputs/figures}, followed by \texttt{.venv/bin/python scripts/verify\_layer\_profile.py --root .}. \textbf{Guard command:} \texttt{.venv/bin/python -m unittest discover -s tests -p test\_layer\_profile.py -v}; source SHA256 checks before and after analysis; independent32-layer rank-based arithmetic and all hop contingency checks; visual inspection of the figure.
+
+
+\noindent \textbf{Approval:} Execution of this exact supplied analysis is already authorized in the user's current request. No repeated approval is required to run it after this prediction/plan commit. The sparse-feature part remains out of scope until the promised second code arrives.
 
 
 
