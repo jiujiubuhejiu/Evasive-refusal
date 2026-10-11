@@ -1,6 +1,6 @@
 # Research State Document
 
-## Status: EXECUTING
+## Status: WAITING_HUMAN
 ## Phase: INTERPRET
 ## Cycle: 39
 
@@ -12958,3 +12958,16 @@ The hop tests are unadjusted descriptive comparisons. No between-hop interaction
 **Post-state and review:** The matched-cohort evidence,10000 paired bootstrap draws and updated Figure4 are committed atf0df7e0; prospective code/prediction isb4822f9. Both requested analyses are complete. Same-Codex code review verified keyed one-to-one matching, original-label reuse, fixed200-question composition, complete four-condition clusters, shared sampling between scores, zero refitting, correct SER-minus-SAE sign and empirical paired-difference intervals. Four focused second-part tests passed before execution. Independently implemented arithmetic replay passed all30000 saved bootstrap values and all three intervals; Figure4 values match their sources. No external reviewer or new semantic annotation is claimed.
 
 **Code Architecture closure:** New root scripts expose the exact user-requested commands; two separate CPU verification scripts and the eleven total focused tests support both analyses. JSON outputs preserve the user's required schema and add provenance. Bootstrap NPZ and plotted-value JSON provide audit detail without changing scores. The original scanning/transfer scripts, frozen nine features, direction tensors, cohorts and all historical reports remain unchanged. No manuscript file is edited; no new LaTeX is authored. No blocking code or data discrepancy remains.
+
+
+### Cycle 39 INTERPRET — layer distribution and matched sparse readout
+
+**Layer-profile interpretation:** At the saved last-prompt-token residual position, pooled held-out SER AUROC increases around Layers8–12 and then forms a broad middle/late-layer plateau near0.65–0.67. Fixed Layer12 gives0.667215 pooled and0.682339 within(hop,k), while descriptive pooled and within-cell maxima are Layer28(0.673458) and Layer27(0.693807). The paired distractor push minus the single frozen random control peaks descriptively at Layer13(0.029298). Discovery separation peaks at Layer12, but the independent profile does not establish a unique best causal layer or localize a circuit/neuron. No pairwise layer superiority or simultaneous layerwise test was performed. All layers and hop strata remain in the report.
+
+**Correct same-cohort comparison:** On exactly800 conditions from200 different questions, SER-direction AUROC is0.709368,95%CI[0.654787,0.761360], versus frozen nine-feature SAE AUROC0.622470,95%CI[0.559209,0.682187]. The paired SER-minus-SAE difference is0.086899,95%CI[0.030898,0.142663]. Its interval lies above0 under the specified question bootstrap. Thus this fixed dense readout ranks the existing SER labels better than this fixed nine-feature score on this cohort. The old0.667(600 conditions)-versus-0.622(800 conditions) comparison is explicitly invalid and is absent from the updated Figure4.
+
+**Prediction delta:** Part1's maximum Layer12 historical reproduction error is0, within the prospectively fixed1e-6 tolerance. Part2's difference0.086899 lies in the predicted[0.00,0.10] range. The observed paired interval excludes0; the prior statement that it might include0 was uncertainty, not a required outcome. The exposed historical SAE point/interval reproduces to1e-12 and is correctly treated as replication.
+
+**Hypothesis/evidence boundaries:** The saved SAE score has modest transfer above chance in this dataset, but the original Cycle4 point remains below its fixed0.65 retention threshold; this comparison does not retroactively change that decision. It shows neither that all sparse feature readouts fail nor that the nine coordinates are a compact causal SER mechanism. Direction and SAE scores are both fixed before this retrospective comparison. Label validity, model/task generalization, different discovery validation protocols and absence of SAE causal intervention remain limitations. Panel(b)'s phrase counts and panel(c)'s150-question push retain their separate original denominators and endpoints.
+
+**Human Decisions Log / disposition:** Both explicitly requested CPU-only analyses, independent verification and updated Figure4 are complete at execute closure626c067. Deliver `outputs/figures/layer_profile.json` and `outputs/figures/sae_readout_compare.json` plus the revised figure, and synchronize the scripts/evidence/RSD to the already authorized GitHub repository. No requested calculation is left pending. Root WAITING_HUMAN/INTERPRET marks the completed Cycle39 boundary for any later research request; the separate P5 human-review requirement is unchanged. No paper source was supplied or edited, and no further experiment is proposed or launched here.
