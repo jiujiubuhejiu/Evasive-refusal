@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: PLAN
+## Status: EXECUTING
+## Phase: EXECUTE
 ## Cycle: 39
 
 ## Research Goal
@@ -12852,3 +12852,39 @@ A steering direction need not be the model's sufficient decision statistic. Even
 **Verify command:** `.venv/bin/python layer_profile.py --root . --out outputs/figures`, followed by `.venv/bin/python scripts/verify_layer_profile.py --root .`. **Guard command:** `.venv/bin/python -m unittest discover -s tests -p test_layer_profile.py -v`; source SHA256 checks before and after analysis; independent32-layer rank-based arithmetic and all hop contingency checks; visual inspection of the figure.
 
 **Approval:** Execution of this exact supplied analysis is already authorized in the user's current request. No repeated approval is required to run it after this prediction/plan commit. The sparse-feature part remains out of scope until the promised second code arrives.
+
+
+### Cycle 39 EXECUTE — frozen cached analysis
+
+**Pre-state:** Plan, prediction, implementation, seven synthetic tests and input manifest are frozen at commit418981d. The explicit user instruction authorizes one CPU-only execution and independent arithmetic/identity verification. `logs/cycle39_layer_profile_preflight.json` reports PASS,32 layers,600 conditions,150 paired qids and zero overlap with200 discovery qids. The untracked external SAE model repository is excluded from this work.
+
+**Execution boundary:** Run the committed `layer_profile.py` once on the frozen three inputs, then `scripts/verify_layer_profile.py`, inspect the two-panel image and record the result. Any visual-only adjustment must preserve every numerical result and be identified separately. No sparse-feature computation, new model call or semantic judging is authorized by this part.
+
+
+**Experiment39.1 — all-layer cached readout and hop transitions:** Executed the exact frozen code at418981d on600 conditions/150 qids across32 zero-based blocks, with k={0,1,2,4}. The three source files remain byte-identical to the prospective manifest. No model forward, generation, SAE encoding/fitting or judging occurred. Run receipt: `logs/cycle39_layer_profile_run.log`.
+
+| Layer / descriptive position | Discovery Cohen d | Discovery AUROC | Held-out cosine AUROC | Within-(hop,k) AUROC | Push minus random mean | Paired SEM |
+|---|---:|---:|---:|---:|---:|---:|
+| 12: fixed reference | 1.5405 | 0.8586 | 0.667215 | 0.682339 | 0.012043 | 0.001804 |
+| 13: largest push | 1.4508 | 0.8455 | 0.657159 | 0.672974 | 0.029298 | 0.002632 |
+| 27: largest within-cell AUROC | 1.3355 | 0.8219 | 0.670060 | 0.693807 | 0.016980 | 0.003630 |
+| 28: largest pooled held-out AUROC | 1.3461 | 0.8251 | 0.673458 | 0.691131 | 0.014233 | 0.003628 |
+
+All32 layers are retained in `outputs/figures/layer_profile.json`; the displayed maxima are descriptive locations in the complete profile, not newly selected endpoints, inferential winners or substitute intervention layers. The fixed Layer12 paired contrast is0.012042995 with SEM0.001804331 and t6.674492 (full-precision values are in JSON). Discovery uses the historically supplied rounded statistics, while held-out calculations use the frozen tensor projections.
+
+| Hop | qids | SER k=0 | SER k=1 | SER k=2 | SER k=4 | Non-SER to SER | SER to non-SER | Exact McNemar p |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 50 | 10/50 (20%) | 11/50 (22%) | 12/50 (24%) | 13/50 (26%) | 7 | 4 | 0.54882812 |
+| 3 | 50 | 4/50 (8%) | 9/50 (18%) | 9/50 (18%) | 12/50 (24%) | 10 | 2 | 0.03857422 |
+| 4 | 50 | 15/50 (30%) | 15/50 (30%) | 11/50 (22%) | 21/50 (42%) | 10 | 4 | 0.17956543 |
+
+The hop tests are unadjusted descriptive comparisons. No between-hop interaction was tested, and a smaller p-value in one group does not demonstrate that the groups differ. The pointwise band uses paired-question SEM; repeated k conditions are not treated as independent questions for the push.
+
+**Independent numerical verification:** `logs/cycle39_layer_profile_verification.json` reports PASS:224 scalar checks across32 layers, all3 hop contingency tables, every k-specific rate, matching source/code hashes and complete600-row identity coverage. A separately implemented SciPy midrank AUROC and exact binomial test, plus tensor-vector norms and centered-sum SEM, reproduce the reported values with maximum absolute arithmetic difference1.7763568394002505e-15. Both historical Layer12 AUROC reproduction errors are exactly0, satisfying the prospective1e-6 tolerance. This is independent arithmetic by the same Codex, not independent human or external code review.
+
+**Artifacts / presentation:** Visual inspection of `outputs/figures/layer_profile.png` confirms the requested single-column two-panel layout, orange SER and purple distractor colors, fixed Layer12 guide, unobstructed legend and paired-error band. The supplied figure layout required no post-result change. JSON carries input/code hashes, readout coordinates, discovery/held-out estimand distinction and interval/test interpretation notes.
+
+- `outputs/figures/layer_profile.json`: 14040 bytes, 433 lines.
+- `outputs/figures/layer_profile.pdf`: 18731 bytes.
+- `outputs/figures/layer_profile.png`: 115914 bytes.
+- `logs/cycle39_layer_profile_verification.json`: 932 bytes, 27 lines.

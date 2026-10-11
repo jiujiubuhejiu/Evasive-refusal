@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "per_layer_scalar_checks": 224,
+  "max_absolute_arithmetic_error": 1.7763568394002505e-15,
+  "historical_L12_replication_absolute_errors": {
+    "pooled_auroc": 0.0,
+    "within_cell_auroc": 0.0
+  },
+  "hop_groups_verified": 3,
+  "inputs_unchanged": true,
+  "model_calls": 0,
+  "method": "SciPy midrank AUROC and binomial tests; independent tensor norms and paired arithmetic; same Codex author, not external review.",
+  "artifacts": {
+    "outputs/figures/layer_profile.json": {
+      "bytes": 14040,
+      "sha256": "09dff4549bf0286d82b46a83cb271fcf2ab214a8f8752fd6b8289660e24a994d"
+    },
+    "outputs/figures/layer_profile.pdf": {
+      "bytes": 18731,
+      "sha256": "af9aa27b181b551282ccfedb388555a45f0d01d96155038ee865db69842bf7b0"
+    },
+    "outputs/figures/layer_profile.png": {
+      "bytes": 115914,
+      "sha256": "c38e4eb99da1d850e872688c10f7ecbfc03fb9ff3ea40f03b4a389543fcec8cf"
+    }
+  }
+}
