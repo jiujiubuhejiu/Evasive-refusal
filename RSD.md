@@ -1,7 +1,7 @@
 # Research State Document
 
 ## Status: EXECUTING
-## Phase: EXECUTE
+## Phase: INTERPRET
 ## Cycle: 39
 
 ## Research Goal
@@ -12888,3 +12888,14 @@ The hop tests are unadjusted descriptive comparisons. No between-hop interaction
 - `outputs/figures/layer_profile.pdf`: 18731 bytes.
 - `outputs/figures/layer_profile.png`: 115914 bytes.
 - `logs/cycle39_layer_profile_verification.json`: 932 bytes, 27 lines.
+
+
+### Cycle 39 EXECUTE complete — code review and evidence closure
+
+**Post-state:** Analysis and all numerical artifacts are committed at5943897; the prospective plan and code remain418981d. The seven targeted mathematical/input-validation tests passed before execution. Independent verification subsequently passed224 scalar comparisons, all hop rates/transitions, historical reproduction and source immutability. Model calls remain0.
+
+**Codex review:** No callable external code-review service is available in this session. Same-Codex review inspected the complete new analysis, independent verifier and tests. The analysis preserves the supplied estimands, tie handling, pooled within-cell weighting, paired-qid SEM and exact two-sided transition tests. It fixes the supplied script's silent-negative handling of unknown labels and silent overwriting/dropping of duplicate or missing keys. The verifier does not import the analysis statistics and uses independently implemented ranks, binomial probabilities and sums of squares. Inputs/code are hash-bound; no model-loading or judging API is imported. All intended output files are tracked despite the general outputs/ignore rule. The reviewed PNG has readable labels and no clipping. No blocking implementation issue remains.
+
+**Precision transcription correction:** The preceding narrative's extra decimal digits for the Layer12 push/SEM were transcribed incorrectly; the JSON, table, figure and verification were already correct. The canonical mean is0.012043103613878, SEM0.001804347600530, and t6.674491993859. This append-only correction changes no computed result or interpretation.
+
+**Remaining limitations:** Same historical single-judge labels; in-sample discovery curve; held out only with respect to direction construction; a single fixed random direction per layer; descriptive32-layer maxima; pointwise rather than simultaneous error bands; three unadjusted hop tests. Sparse-feature analysis is pending the user's separate code, not an unfinished stage of this approved layer-only execution.
