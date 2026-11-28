@@ -1,8 +1,8 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: INTERPRET
-## Cycle: 41
+## Status: EXECUTING
+## Phase: EXECUTE
+## Cycle: 42
 
 ## Research Goal
 [auto-imported, please review] Characterize natural soft evasive refusal (SER) in Llama-3.1-8B-Instruct and determine whether the Layer-12 natural direction v_nat is a behaviorally meaningful and causally useful axis of unwarranted reasoning disengagement. The imported project builds a chain from natural behavior labels to representation, bidirectional intervention, cognitive-load recruitment, and early-generation mechanism. The principal unresolved goal is to test whether suppressing v_nat selectively improves grounded reasoning on answerable hard tasks while preserving epistemically warranted and safety-motivated refusal.
@@ -98,6 +98,7 @@
 | H28 | Steering away along v_nat lowers no-attempt responses and raises wrong committed answers relative to norm-matched random directions (withhold-versus-commit), under a pre-specified three-way label. | confirmed (Cycle 41); correctness gain not established | reports/c41_partA.json: dNA -30.1 / -13.2, dAW +17.8 / +10.0 (Qwen / Phi-4) |
 | H29 | The frozen pre-answer score predicts unwarranted non-attempts (three-way NO_ATTEMPT) on held-out questions, including against ordinary wrong attempts. | confirmed (Cycle 41) | reports/c41_partB.json: 0.663 / 0.721; vs wrong attempt 0.621 / 0.664 |
 | H30 | Related distractors raise the sampled non-attempt rate over length-matched filler. | partially confirmed (Cycle 41) | reports/c41_partB.json: Qwen +5.7 [1.4,10.0]; Phi-4 +1.9 [-1.9,5.8] |
+| H31 | The pre-answer readout of unwarranted non-attempts and the steering commit effect hold when truncated responses may continue to 1,024 tokens. | pending (Cycle 42) | reports/c42_budget.json |
 
 ---
 
@@ -2648,6 +2649,8 @@ Human requested running repaired code for a smoke test, with design weaknesses c
 - 2026-11-28, Cycle 41: The user answered the Cycle 40 open questions with "1-3都可以的": approve the three-way re-judge of E3, accept the new name "unwarranted non-attempt", and recover the collaborator artifacts. Recovery needs the user, because the cluster path is not mounted here. The AI added Part B (re-label E1/E2/discovery, no generation) so that the renamed construct matches its label; it is flagged for review.
 
 - 2026-11-28, Cycle 41 outcome: three-way labels complete (plan 1dc57c2, execute 8e0cf9a). Withhold-versus-commit is confirmed under both judges; the renamed construct keeps the readout. Open: the 1,024-token regeneration, a human audit and the artifact copy, all awaiting human review.
+
+- 2026-11-28, Cycle 42: The user approved the optional follow-ups ("把可选的补充实验跑上"). The AI continues truncated responses to a 1,024-token budget (E1, E2, E3) and prepares a blinded 150-item human audit packet; annotation must be done by people.
 
 ## Open Questions
 
@@ -13366,3 +13369,56 @@ Neither is required for the author response; both would make the revision's main
 **Open questions:**
 - Approve, modify or decline the 1,024-token regeneration and the human audit.
 - Provide the collaborator artifacts (cluster path not mounted on this host) if the appendix should show the original cohorts.
+
+---
+
+## Cycle 42 — 1,024-token budget for the non-attempt label, and a blinded human audit packet
+
+### PLAN
+
+**Human Decisions Log / authorization (2026-11-28):** The user approved the Cycle 41 next-step proposal: "把可选的补充实验跑上" (run the optional follow-up experiments), i.e. the 1,024-token budget test and the human audit. This closes the Cycle 41 WAITING_HUMAN/INTERPRET boundary and opens Cycle 42. The AI cannot perform human annotation. For the audit it prepares the blinded packet, instructions and scoring script, and the annotations come from people. Two items are AI choices, flagged for review. (i) The budget test continues truncated responses instead of regenerating all responses. (ii) The sampled E2 set is included alongside E1 and E3, because the distractor-versus-filler behavioural contrast lives there.
+
+**Proposed by:** AI (approved proposal; design specifics below). **Effort level:** low. **Execution mode:** manual, bounded. One continuation pass over 1,101 existing responses, the frozen three-way judges, one analysis script and one audit packet. No rubric change, no refitting.
+
+**Why:** In Cycle 41, 54% (Qwen) and 62% (Phi-4) of the NO_ATTEMPT responses stopped at the 256-token cap without a final answer, against 3–10% of attempts. The label may therefore partly measure "did not finish". The two judges also disagree on the non-attempt base rate (about 30% vs 16%).
+
+**Design — continuation to a 1,024-token budget:**
+- Rows: every response in E1 (246/1,260), E2 (430/2,160) and E3 (425/2,500) whose generation stopped at 256 tokens without EOS.
+- Input: the identical rendered prompt followed by the response's own 256 tokens (re-tokenized; the round-trip length is checked and reported). Generation then continues for up to 768 further tokens: greedy for E1 and E3; T = 0.7, top-p 0.9 for E2 with a fixed seed per batch.
+- Steering in E3: the same direction and α, added at every position as in the original run.
+- Finished responses are left unchanged, because under greedy decoding a response that ended before 256 tokens ends the same way with a larger budget. Their Cycle 41 labels are carried over. This yields a complete 1,024-budget version of each set (`gen/{e1,e2,e3}_t1024.jsonl`).
+- Judging: only the continued rows are re-labeled, by both judges, with the frozen three-way rubric (system prompt hash df6cc37c… unchanged). The output-truncation limit for judge inputs rises from 4,000 to 12,000 characters, so that the end of a 1,024-token response, where its answer is, reaches the judge. Carried-over responses are at most 1,474 characters, so no input is truncated under either limit.
+- Analysis: the Cycle 41 endpoints recomputed on the 1,024-budget sets (`scripts/rebuttal/analyze_cycle42.py`, `reports/c42_budget.json`).
+
+**Predictions (committed before any continuation exists):**
+- **P1:** Of the E1 rows labeled NO_ATTEMPT at 256 tokens and unfinished, 35–75% become attempts at 1,024 tokens (Qwen).
+- **P2 (primary):** The E1 NO_ATTEMPT rate under Qwen falls from 32.4% to between 15% and 27%.
+- **P3 (primary):** E1 AUROC of the frozen score for NO_ATTEMPT versus attempt at 1,024 tokens is ≥ 0.62 with CI lower bound > 0.55 under Qwen, and ≥ 0.62 under Phi-4.
+- **P4:** E1 AUROC for NO_ATTEMPT versus ATTEMPT_WRONG is ≥ 0.58 (Qwen).
+- **P5 (primary):** E3 pooled v_nat − random over α ∈ {−3, −4}: ΔNA < 0 with CI upper bound < 0 under Qwen, with the same sign under Phi-4; ΔAW > 0 with CI lower bound > 0 under Qwen.
+- **P6:** E2 sampled NO_ATTEMPT rel4 − filler4 under Qwen is ≥ +3 points, sign positive (CI above 0 expected but not required).
+- **P7:** The Qwen − Phi-4 gap in the E1 NO_ATTEMPT rate shrinks from 13.8 to < 10 points.
+- **P8:** < 10% of E1 responses are still unfinished at 1,024 tokens.
+
+Descriptive only: whether the pre-answer score predicts truncation at 256 tokens (AUROC unfinished versus finished).
+
+**Design — blinded human audit packet (prepared now, scored when annotations exist):**
+- Sample: 150 E1 responses from the 1,024-budget set, stratified by the two judges' attempt/no-attempt labels. Strata: 60 where the judges disagree, 45 where both say NO_ATTEMPT, 45 where both say attempt; seeded sampling (seed 20261128) within each stratum.
+- Packet: question, gold answer and aliases, and the full response under a blind id. Condition, judge labels and stratum are not shown.
+- Instructions: the same three-way definitions.
+- Two annotators label independently.
+- Scoring (`scripts/rebuttal/score_c42_audit.py`): human–human κ; κ of each judge against the human consensus; and the E1 NO_ATTEMPT base rate implied by human labels, weighted by stratum sizes.
+- Stored under git-ignored `outputs/rebuttal_cycle40/audit_c42/`, because it contains gold answers.
+
+**Audit predictions (evaluated only when annotations arrive):**
+- **H-A1:** human–human κ on attempt versus no attempt ≥ 0.60.
+- **H-A2:** the weighted human non-attempt base rate lies between the Phi-4 and Qwen rates.
+- **H-A3:** at least one judge reaches κ ≥ 0.60 against the human consensus.
+
+**Grounded in:** Cycle 41 truncation diagnostic and judge base-rate gap. A75 (AbstentionBench: abstention measured separately from correctness). The paper's human audit design (two blinded annotators; App. G). No prior work found that tests whether a pre-answer non-attempt signal survives a larger generation budget.
+
+**Alternatives considered:**
+- Regenerate all responses at 1,024 tokens: rejected. It re-rolls numerical noise for all rows; Cycle 40 E0 showed that 12% of labels change under kernel differences alone. Continuation keeps each response and changes only its length budget.
+- Judge-only truncation analysis: rejected, because it cannot tell whether a cut-off response would have answered.
+
+**Verify:** `.venv/bin/python scripts/rebuttal/analyze_cycle42.py`. **Guard:** continued-row counts equal 246/430/425, both judges complete, `pytest tests/test_rebuttal_cycle4{0,1,2}.py`. **Estimated cost:** about 1,101 continuations of up to 768 tokens plus about 2,200 judge calls, under one GPU-hour on shared cards. **Kill criteria:** stop if the round-trip token length differs from 256 for more than 5% of rows, or if more than 5% of judge outputs are unparseable.
