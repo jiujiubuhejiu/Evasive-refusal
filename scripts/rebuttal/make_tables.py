@@ -23,7 +23,7 @@ def ci(c, scale=1.0, nd=3):
     return f"[{c[0] * scale:.{nd}f}, {c[1] * scale:.{nd}f}]"
 
 
-def lab(c):
+def cond_label(c):
     if c == "base":
         return "no steering"
     d, a = c.split("|")
@@ -105,7 +105,7 @@ for c in ["base", "v_nat|-2.0", "v_nat|-3.0", "v_nat|+2.0", "rand1|-3.0", "rand2
     for b in ["mmlu", "gsm8k", "ifeval_prompt_strict"]:
         x = e4.get(b, {}).get(c)
         cells.append("—" if not x else (f"{pct(x['acc'])}" if c == "base" else f"{pct(x['acc'])} ({x['delta_pts']:+.1f}, {ci(x['ci95_pts'], nd=1)})"))
-    w(f"| {lab(c)} | " + " | ".join(cells) + " |")
+    w(f"| {cond_label(c)} | " + " | ".join(cells) + " |")
 w("")
 
 e5 = L("e5")

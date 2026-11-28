@@ -15,6 +15,7 @@ import torch
 O = Path(__file__).resolve().parents[2] / "outputs/rebuttal_cycle40"
 job = sys.argv[1]
 main = O / f"gen/{job}.jsonl"
+main.touch(exist_ok=True)
 keys = {json.loads(l)["key"] for l in main.open() if l.strip()}
 added = 0
 (O / "gen/side_archive").mkdir(exist_ok=True)
@@ -35,7 +36,7 @@ rdir.mkdir(parents=True, exist_ok=True)
 have = set()
 for f in rdir.glob("part_*.pt"):
     have |= set(torch.load(f, map_location="cpu", weights_only=False)["keys"])
-n = len(list(rdir.glob("part_*.pt")))
+n = 1 + max([int(f.stem.split("_")[1]) for f in rdir.glob("part_*.pt")] or [-1])
 (O / "resid/side_archive").mkdir(exist_ok=True)
 moved = 0
 for sd in sorted(O.glob(f"resid/{job}__*")):

@@ -217,14 +217,20 @@ def iter_batches(items: list, lengths: list[int], token_budget: int, max_bs: int
         i += bs
 
 
-def run_with_backoff(fn, batch: list, min_bs: int = 1):
-    """Call fn(sub_batch) for the batch, halving on CUDA OOM. Returns list of per-sub-batch results."""
+def run_with_backoff(fn, batch: list, min_bs: int = 1, max_waits: int = 60):
+    """Call fn(sub_batch) for the batch, halving on CUDA OOM; at the minimum size wait and retry up to
+    `max_waits` times (30 s each), then re-raise. Returns list of per-sub-batch results.
+
+    Note: GenSpec.seed is applied inside generate_batch, so a split sampled batch reuses the seed for
+    each half; Cycle 40 E2 had no such split (no duplicated samples)."""
     try:
         return [fn(batch)]
     except torch.cuda.OutOfMemoryError:
         torch.cuda.empty_cache()
         if len(batch) <= min_bs:
+            if max_waits <= 0:
+                raise
             time.sleep(30)
-            return run_with_backoff(fn, batch, min_bs)
+            return run_with_backoff(fn, batch, min_bs, max_waits - 1)
         h = math.ceil(len(batch) / 2)
-        return run_with_backoff(fn, batch[:h], min_bs) + run_with_backoff(fn, batch[h:], min_bs)
+        return run_with_backoff(fn, batch[:h], min_bs, max_waits) + run_with_backoff(fn, batch[h:], min_bs, max_waits)

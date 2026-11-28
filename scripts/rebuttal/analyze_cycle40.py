@@ -428,7 +428,10 @@ def e4():
             ci, _ = S.cluster_bootstrap(lambda i: diff[i].mean(), np.array(q), n_boot=4000)
             res[c] = {"acc": float(np.mean([d[x] for x in q])), "delta_pts": float(100 * diff.mean()), "ci95_pts": [100 * x for x in ci], "n": len(q)}
         out["ifeval_prompt_strict"] = res
-    out["status"] = "PARTIAL" if len(gen("e4_gsm8k")) < EXPECTED["e4_gsm8k"] else "COMPLETE"
+    n_if = len(jl(if_path)) if if_path.exists() else 0
+    out["counts"] = {"mmlu": len(mm), "gsm8k": len(gen("e4_gsm8k")), "ifeval_scored": n_if}
+    out["status"] = "COMPLETE" if (len(mm) >= 3420 and len(gen("e4_gsm8k")) >= EXPECTED["e4_gsm8k"]
+                                   and n_if >= EXPECTED["e4b_ifeval"]) else "PARTIAL"
     write("e4", out)
 
 

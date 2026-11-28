@@ -208,7 +208,12 @@ def stage_gen(args):
         return
     model, tok = load_hf(model_id, max_memory=max_memory(args))
     d_model = model.config.hidden_size
-    layer = meta.get("layer", LLAMA_LAYER) if args.model != "llama" else LLAMA_LAYER
+    if args.model == "llama":
+        layer = LLAMA_LAYER
+    else:
+        layer = meta.get("layer")  # only e7s defines a model-specific steering layer
+        if any(r["direction"] == "v_nat" or r["ablate"] == "v_nat" for r in todo):
+            raise SystemExit("v_nat is a Llama-3.1-8B direction; use model_dir for other models")
     cache = {}
 
     def vec(name):

@@ -54,6 +54,8 @@ def cluster_bootstrap(fn, clusters, n_boot: int = N_BOOT, seed: int = SEED):
         if v == v:
             vals.append(v)
     vals = np.asarray(vals)
+    if len(vals) == 0:
+        return [float("nan"), float("nan")], 0
     return [float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))], int(len(vals))
 
 

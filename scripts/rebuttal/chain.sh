@@ -8,6 +8,7 @@ log="logs/cycle40_${name}.log"
 for a in "$@"; do
   echo "=== $(date -Is) START $a" >> "$log"
   .venv/bin/python scripts/rebuttal/run_cycle40.py $a >> "$log" 2>&1
-  echo "=== $(date -Is) END rc=$? $a" >> "$log"
+  rc=$?
+  echo "=== $(date -Is) END rc=$rc $a" >> "$log"
 done
 echo "=== $(date -Is) CHAIN DONE" >> "$log"
