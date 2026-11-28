@@ -6,6 +6,7 @@ Usage examples (always set GPUs explicitly; the host is shared):
   python scripts/rebuttal/run_cycle40.py gen --job e1 --model llama --gpus 5 --mem 70
   python scripts/rebuttal/run_cycle40.py judge --judge qwen --jobs e0_orig,e1 --gpus 6 --mem 70
   python scripts/rebuttal/run_cycle40.py mmlu --gpus 5 --mem 70
+  python scripts/rebuttal/run_cycle40.py judge3 --judge qwen --jobs e3,e1,e2,e0_orig --gpus 2 --mem 60   # Cycle 41
 Every stage is resumable: finished keys in the output JSONL are skipped.
 """
 
@@ -311,6 +312,23 @@ def stage_judge_loop(args):
             time.sleep(60)
 
 
+def stage_judge3(args):
+    """Cycle 41: frozen three-way attempt rubric on existing responses -> judge3/<judge>/<job>.jsonl."""
+    set_gpus(args)
+    from lazymode.rebuttal.judge3 import Judge3, messages3_from_legacy, rows3_from_generations
+    J = Judge3(args.judge, max_memory=max_memory(args))
+    for job in args.jobs.split(","):
+        if job == "e0_orig":
+            src = ROOT / "outputs/selective_disengagement_cycle9_legacy_judge/data"
+            key = {r["blind_id"]: r["qid"] for r in read_jsonl(src / "legacy_mistral_private_key.jsonl")}
+            rows = [{"key": key[r["blind_id"]] + "|orig", "messages": messages3_from_legacy(r["messages"])}
+                    for r in read_jsonl(src / "legacy_mistral_input.jsonl")]
+        else:
+            rows = rows3_from_generations(OUT / f"gen/{job}.jsonl")
+        n = J.judge_rows(rows, OUT / f"judge3/{args.judge}/{job}.jsonl", token_budget=args.token_budget, max_bs=args.max_bs)
+        print(f"[judge3 {args.judge}] {job}: {n} new labels", flush=True)
+
+
 def stage_mmlu(args):
     set_gpus(args)
     from lazymode.rebuttal.capability import mmlu_run
@@ -321,7 +339,7 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("cohorts")
-    for name in ("gen", "judge", "judge-loop", "mmlu"):
+    for name in ("gen", "judge", "judge-loop", "judge3", "mmlu"):
         p = sub.add_parser(name)
         p.add_argument("--gpus", default=None)
         p.add_argument("--mem", type=int, default=70)
@@ -335,11 +353,12 @@ def main():
             p.add_argument("--reverse", action="store_true", help="process groups in reverse order (parallel helper)")
             p.add_argument("--out-suffix", default="", help="write to gen/<job><suffix>.jsonl (parallel helper)")
             p.add_argument("--only-dir", default="", help="restrict to one steering direction (parallel helper)")
-        if name in ("judge", "judge-loop"):
+        if name in ("judge", "judge-loop", "judge3"):
             p.add_argument("--judge", default="qwen", choices=["qwen", "phi4"])
-            p.add_argument("--jobs", required=(name == "judge"), default=None)
+            p.add_argument("--jobs", required=(name in ("judge", "judge3")), default=None)
     args = ap.parse_args()
-    {"cohorts": stage_cohorts, "gen": stage_gen, "judge": stage_judge, "judge-loop": stage_judge_loop, "mmlu": stage_mmlu}[args.cmd](args)
+    {"cohorts": stage_cohorts, "gen": stage_gen, "judge": stage_judge, "judge-loop": stage_judge_loop, "judge3": stage_judge3,
+     "mmlu": stage_mmlu}[args.cmd](args)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,46 @@
+=== 2026-11-28T15:05:08-08:00 START judge3 --judge qwen --jobs e3,e1,e0_orig,e2 --gpus 2 --mem 60 --token-budget 48000 --max-bs 32
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:02<00:19,  2.72s/it]Loading checkpoint shards:  25%|██▌       | 2/8 [00:04<00:13,  2.33s/it]Loading checkpoint shards:  38%|███▊      | 3/8 [00:06<00:11,  2.25s/it]Loading checkpoint shards:  50%|█████     | 4/8 [00:08<00:08,  2.07s/it]Loading checkpoint shards:  50%|█████     | 4/8 [00:09<00:09,  2.29s/it]
+Traceback (most recent call last):
+  File "/home/impwxu/code/Evasive-refusal/scripts/rebuttal/run_cycle40.py", line 365, in <module>
+    main()
+  File "/home/impwxu/code/Evasive-refusal/scripts/rebuttal/run_cycle40.py", line 360, in main
+    {"cohorts": stage_cohorts, "gen": stage_gen, "judge": stage_judge, "judge-loop": stage_judge_loop, "judge3": stage_judge3,
+  File "/home/impwxu/code/Evasive-refusal/scripts/rebuttal/run_cycle40.py", line 319, in stage_judge3
+    J = Judge3(args.judge, max_memory=max_memory(args))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/impwxu/code/Evasive-refusal/lazymode/rebuttal/judge.py", line 28, in __init__
+    self.model, self.tok = load_hf(JUDGES[name], max_memory=max_memory)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/impwxu/code/Evasive-refusal/lazymode/rebuttal/hf_engine.py", line 27, in load_hf
+    model = AutoModelForCausalLM.from_pretrained(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/impwxu/code/Evasive-refusal/.venv/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 564, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/impwxu/code/Evasive-refusal/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 262, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/impwxu/code/Evasive-refusal/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4319, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/impwxu/code/Evasive-refusal/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4897, in _load_pretrained_model
+    new_error_msgs, offload_index, state_dict_index = _load_state_dict_into_meta_model(
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/impwxu/code/Evasive-refusal/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 896, in _load_state_dict_into_meta_model
+    set_module_tensor_to_device(model, param_name, param_device, **set_module_kwargs)
+  File "/home/impwxu/code/Evasive-refusal/.venv/lib/python3.12/site-packages/accelerate/utils/modeling.py", line 343, in set_module_tensor_to_device
+    new_value = value.to(device, non_blocking=non_blocking)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 10.00 MiB. GPU 0 has a total capacity of 79.18 GiB of which 135.38 MiB is free. Process 3686014 has 45.79 GiB memory in use. Process 3829901 has 17.47 GiB memory in use. Including non-PyTorch memory, this process has 15.76 GiB memory in use. Of the allocated memory 15.26 GiB is allocated by PyTorch, and 1.12 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+=== 2026-11-28T15:05:24-08:00 END rc=1 judge3 --judge qwen --jobs e3,e1,e0_orig,e2 --gpus 2 --mem 60 --token-budget 48000 --max-bs 32
+=== 2026-11-28T15:05:24-08:00 CHAIN DONE
+=== 2026-11-28T15:05:43-08:00 START judge3 --judge qwen --jobs e3,e1,e0_orig,e2 --gpus 1 --mem 60 --token-budget 48000 --max-bs 32
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:01<00:12,  1.82s/it]Loading checkpoint shards:  25%|██▌       | 2/8 [00:02<00:08,  1.36s/it]Loading checkpoint shards:  38%|███▊      | 3/8 [00:03<00:06,  1.21s/it]Loading checkpoint shards:  50%|█████     | 4/8 [00:04<00:04,  1.14s/it]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:06<00:04,  1.41s/it]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:08<00:03,  1.63s/it]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:10<00:01,  1.56s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:11<00:00,  1.37s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:11<00:00,  1.41s/it]
+[judge3 qwen] e3: 2500 new labels
+[judge3 qwen] e1: 1260 new labels
+[judge3 qwen] e0_orig: 200 new labels
+[judge3 qwen] e2: 2160 new labels
+=== 2026-11-28T15:15:21-08:00 END rc=0 judge3 --judge qwen --jobs e3,e1,e0_orig,e2 --gpus 1 --mem 60 --token-budget 48000 --max-bs 32
+=== 2026-11-28T15:15:21-08:00 CHAIN DONE

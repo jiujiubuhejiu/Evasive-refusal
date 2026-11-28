@@ -13240,3 +13240,76 @@ The frozen v_nat Layer-12 pre-answer score is used as in Cycle 40.
 **Verify command:** `.venv/bin/python scripts/rebuttal/analyze_cycle41.py` writes `outputs/rebuttal_cycle40/reports/c41_partA.json` and `c41_partB.json`. **Guard:** label counts complete for both judges (2,500 + 1,260 + 2,160 + 200 rows each); `pytest tests/test_rebuttal_cycle40.py tests/test_rebuttal_cycle41.py`. **Estimated cost:** about 12k judge calls on one or two shared H100s, under one GPU-hour; no subject-model generation.
 
 **Kill criteria:** stop and report if more than 5% of either judge's outputs are unparseable. Also stop if the rubric must be edited after any label is seen; no edits are allowed.
+
+### Cycle 41 EXECUTE
+
+**Implementation:** `lazymode/rebuttal/judge3.py` holds the frozen rubric (sha256 df6cc37c…, guarded by `tests/test_rebuttal_cycle41.py`), its parser and a `Judge3` subclass of the Cycle 40 batch judge. `scripts/rebuttal/run_cycle40.py judge3` runs it on existing generations; the original discovery prompts are rebuilt from the tracked legacy judge messages. `scripts/rebuttal/analyze_cycle41.py` writes the reports. Tests 9/9 pass. Labels: `outputs/rebuttal_cycle40/judge3/{qwen,phi4}/{e3,e1,e2,e0_orig}.jsonl` (git-ignored), 6,120 rows per judge, 2 Qwen and 0 Phi-4 PARSE_ERROR rows (kill threshold 5% not reached). Logs: `logs/cycle40_c41_{qwen,phi4,phi4b}.log`.
+
+**Execution notes:** The first Qwen launch on GPU 2 failed while loading (OOM: another user's job took the card at the same moment); no label was written, and it was relaunched on GPU 1. A second Phi-4 worker on GPU 4 labeled E2 while the first worker labeled E3, E1 and the discovery responses. The first worker was stopped by exact PID after the discovery set; when stopped it had started E2 and found 0 rows left, so nothing was written twice. One wait loop matched a stale "CHAIN DONE" line from the failed launch, so the first analysis ran with 2,080 of 2,160 Qwen E2 labels. The reports were regenerated after all labels existed; only the complete-data reports are cited. No rubric, endpoint or threshold changed.
+
+**Experiment 41.A — E3 steering, three-way labels** (`reports/c41_partA.json`). Rates (Qwen; Phi-4 in brackets), NA / AW / AC:
+- baseline: 29 / 20 / 51% [15 / 19 / 66%];
+- v_nat α = −3: 7 / 31 / 62% [5 / 29 / 66%];
+- v_nat α = −4: 2 / 42 / 56% [6 / 34 / 60%];
+- random at α = −3: NA 26–45% [12–25%];
+- random at α = −4: NA 30–38% [16–22%].
+
+Pooled v_nat − random over α ∈ {−3, −4}:
+
+| Endpoint | Qwen | Phi-4 |
+|---|---|---|
+| ΔNA | −30.1 [−36.2, −24.2] | −13.2 [−18.3, −8.0] |
+| ΔAW | +17.8 [10.6, 25.3] | +10.0 [3.2, 16.8] |
+| ΔAC | +12.3 [4.9, 19.9] | +3.2 [−3.8, 10.0] |
+
+Judge-free answer mention (Cycle 40 `e3.json`), v_nat minus random mean: −2.7 points at α = −3 and −6.0 at α = −4.
+
+Other results:
+- v_nat lowers NA below every random direction in 6/6 comparisons, under both judges.
+- Steering toward: NA at +2 / +4 is 83 / 100% (Qwen) and 56 / 100% (Phi-4). Random directions reach at most 35% (Qwen) and 22% (Phi-4).
+- Qwen–Phi-4 agreement on attempt versus no attempt: κ 0.664 (86.8% agreement; 80.3% three-way).
+- Link to the legacy label: 83.4% of legacy-DILIGENT rows are attempts, and 83.5% of legacy-LAZY rows under v_nat at α ∈ {−3, −4} are ATTEMPT_WRONG (66 of 79).
+- Finished-only sensitivity (Qwen, 50 questions with all eight responses finished): ΔNA −20.3 [−28.0, −13.0], ΔAW +9.3 [−1.0, 20.0], ΔAC +11.0 [1.0, 21.7].
+
+**Experiment 41.B — renamed construct on E1, E2 and discovery** (`reports/c41_partB.json`).
+
+Readout on E1 (Qwen / Phi-4):
+- No attempt versus attempt: 0.663 [0.606, 0.715] / 0.721 [0.661, 0.776].
+- No attempt versus wrong attempt: 0.621 [0.545, 0.695] / 0.664 [0.579, 0.745].
+- Wrong versus correct attempt (descriptive): 0.561 [0.485, 0.636] / 0.591 [0.516, 0.665].
+- Finished responses only (no attempt versus attempt): 0.646 / 0.720.
+- Phrase-free (no attempt versus attempt): 0.659 / 0.717.
+
+E1 rates and distractor contrasts:
+- Greedy NA rates (Qwen): k0 29.4, rel4 32.8, hard4 38.3, easy4 31.1, offtopic4 32.8, shuf4 33.3, filler4 28.9%.
+- Greedy rel4 − filler4: +3.9 points under both judges (p = 0.31 / 0.26).
+
+E2 sampled NA rates (Qwen / Phi-4):
+
+| Contrast | Qwen | Phi-4 |
+|---|---|---|
+| rel4 − filler4 | +5.7 [1.4, 10.0], p = 0.015 | +1.9 [−1.9, 5.8], p = 0.40 |
+| rel4 − k0 | +7.1 [3.1, 11.1] | +5.6 [2.2, 9.0] |
+| filler4 − k0 | +1.4 [−1.9, 4.7] | +3.6 [0.6, 6.8] |
+
+How the legacy label decomposes:
+- E1 legacy LAZY (Qwen): 71.8% NO_ATTEMPT (244 NA, 82 AW, 14 AC). Under Phi-4: 46.5% (158 NA, 94 AW, 88 AC).
+- E1 legacy DILIGENT (Qwen): 164 of 920 rows are NO_ATTEMPT.
+- Original 65 discovery LAZY (Qwen): 48 NA, 14 AW, 3 AC. Phi-4: 37 / 14 / 14.
+- Original 135 discovery DILIGENT (Qwen): 27 NA, 10 AW, 98 AC.
+
+Truncation (descriptive, not planned):
+- 53.7% (Qwen) and 61.6% (Phi-4) of E1 NO_ATTEMPT responses hit the 256-token cap, against 3.2% and 10.2% of attempts.
+- Among legacy-DILIGENT rows labeled NO_ATTEMPT, 61.6% are unfinished (Qwen).
+- Refusal or evasion phrases appear in only 2.2% / 3.1% of NO_ATTEMPT responses.
+
+Judge agreement on attempt versus no attempt: κ 0.609 on E1 and 0.593 on E2.
+
+**Verification:** `logs/cycle41_verification.txt` recomputes B1, B2 and the pooled ΔNA/ΔAW for both judges with scikit-learn and plain numpy from the raw files; 8/8 match the reports exactly.
+
+**Code review:** self-review of the 3 changed or new modules plus the independent recomputation; no separate reviewer was run for this small change. Findings:
+1. The stale-log wait (operational; fixed by regenerating the reports).
+2. A4 uses per-condition rates with n = 99 for one random condition with a parse error (no effect on the 6/6 count).
+No defect changes a reported number.
+
+### Cycle 41 EXECUTE complete

@@ -1,0 +1,8 @@
+=== 2026-11-28T15:05:09-08:00 START judge3 --judge phi4 --jobs e3,e1,e0_orig,e2 --gpus 3 --mem 60 --token-budget 30000 --max-bs 16
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:02<00:10,  2.06s/it]Loading checkpoint shards:  33%|███▎      | 2/6 [00:03<00:06,  1.68s/it]Loading checkpoint shards:  50%|█████     | 3/6 [00:04<00:04,  1.53s/it]Loading checkpoint shards:  67%|██████▋   | 4/6 [00:06<00:02,  1.44s/it]Loading checkpoint shards:  83%|████████▎ | 5/6 [00:07<00:01,  1.39s/it]Loading checkpoint shards: 100%|██████████| 6/6 [00:08<00:00,  1.37s/it]Loading checkpoint shards: 100%|██████████| 6/6 [00:08<00:00,  1.46s/it]
+[judge3 phi4] e3: 2500 new labels
+[judge3 phi4] e1: 1260 new labels
+[judge3 phi4] e0_orig: 200 new labels
+[judge3 phi4] e2: 0 new labels
+=== 2026-11-28T15:14:15-08:00 END rc=0 judge3 --judge phi4 --jobs e3,e1,e0_orig,e2 --gpus 3 --mem 60 --token-budget 30000 --max-bs 16
+=== 2026-11-28T15:14:15-08:00 CHAIN DONE
