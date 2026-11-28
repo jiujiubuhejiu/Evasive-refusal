@@ -1,0 +1,155 @@
+{
+ "status": "POST-HOC DESCRIPTIVE",
+ "rates": {
+  "rand1|-1.0": {
+   "n": 100,
+   "non_attempt": 0.12,
+   "committed_wrong": 0.07,
+   "other": 0.04
+  },
+  "rand1|-2.0": {
+   "n": 100,
+   "non_attempt": 0.11,
+   "committed_wrong": 0.07,
+   "other": 0.01
+  },
+  "rand1|-3.0": {
+   "n": 100,
+   "non_attempt": 0.12,
+   "committed_wrong": 0.08,
+   "other": 0.05
+  },
+  "rand1|-4.0": {
+   "n": 100,
+   "non_attempt": 0.26,
+   "committed_wrong": 0.1,
+   "other": 0.04
+  },
+  "rand1|+2.0": {
+   "n": 100,
+   "non_attempt": 0.16,
+   "committed_wrong": 0.09,
+   "other": 0.01
+  },
+  "rand1|+4.0": {
+   "n": 100,
+   "non_attempt": 0.09,
+   "committed_wrong": 0.12,
+   "other": 0.03
+  },
+  "rand2|-1.0": {
+   "n": 100,
+   "non_attempt": 0.14,
+   "committed_wrong": 0.15,
+   "other": 0.01
+  },
+  "rand2|-2.0": {
+   "n": 100,
+   "non_attempt": 0.19,
+   "committed_wrong": 0.09,
+   "other": 0.04
+  },
+  "rand2|-3.0": {
+   "n": 100,
+   "non_attempt": 0.27,
+   "committed_wrong": 0.09,
+   "other": 0.05
+  },
+  "rand2|-4.0": {
+   "n": 100,
+   "non_attempt": 0.22,
+   "committed_wrong": 0.11,
+   "other": 0.08
+  },
+  "rand2|+2.0": {
+   "n": 100,
+   "non_attempt": 0.1,
+   "committed_wrong": 0.07,
+   "other": 0.03
+  },
+  "rand2|+4.0": {
+   "n": 100,
+   "non_attempt": 0.11,
+   "committed_wrong": 0.13,
+   "other": 0.05
+  },
+  "rand3|-1.0": {
+   "n": 100,
+   "non_attempt": 0.15,
+   "committed_wrong": 0.09,
+   "other": 0.03
+  },
+  "rand3|-2.0": {
+   "n": 100,
+   "non_attempt": 0.11,
+   "committed_wrong": 0.11,
+   "other": 0.05
+  },
+  "rand3|-3.0": {
+   "n": 100,
+   "non_attempt": 0.11,
+   "committed_wrong": 0.08,
+   "other": 0.07
+  },
+  "rand3|-4.0": {
+   "n": 100,
+   "non_attempt": 0.22,
+   "committed_wrong": 0.07,
+   "other": 0.05
+  },
+  "rand3|+2.0": {
+   "n": 100,
+   "non_attempt": 0.15,
+   "committed_wrong": 0.08,
+   "other": 0.04
+  },
+  "rand3|+4.0": {
+   "n": 100,
+   "non_attempt": 0.2,
+   "committed_wrong": 0.09,
+   "other": 0.04
+  },
+  "base": {
+   "n": 100,
+   "non_attempt": 0.09,
+   "committed_wrong": 0.09,
+   "other": 0.01
+  },
+  "v_nat|+4.0": {
+   "n": 100,
+   "non_attempt": 0.98,
+   "committed_wrong": 0.0,
+   "other": 0.02
+  },
+  "v_nat|+2.0": {
+   "n": 100,
+   "non_attempt": 0.69,
+   "committed_wrong": 0.01,
+   "other": 0.04
+  },
+  "v_nat|-4.0": {
+   "n": 100,
+   "non_attempt": 0.12,
+   "committed_wrong": 0.3,
+   "other": 0.06
+  },
+  "v_nat|-3.0": {
+   "n": 100,
+   "non_attempt": 0.08,
+   "committed_wrong": 0.21,
+   "other": 0.02
+  },
+  "v_nat|-1.0": {
+   "n": 100,
+   "non_attempt": 0.09,
+   "committed_wrong": 0.11,
+   "other": 0.03
+  },
+  "v_nat|-2.0": {
+   "n": 100,
+   "non_attempt": 0.07,
+   "committed_wrong": 0.2,
+   "other": 0.04
+  }
+ }
+}
