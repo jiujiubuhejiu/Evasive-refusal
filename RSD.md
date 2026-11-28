@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: WAITING_HUMAN
-## Phase: PLAN
+## Status: EXECUTING
+## Phase: EXECUTE
 ## Cycle: 40
 
 ## Research Goal
@@ -2635,6 +2635,8 @@ Human requested running repaired code for a smoke test, with design weaknesses c
 - 2026-10-06, Cycle 30: User asks whether execution is still running. Inspection finds all generations completed and a final JSON report-comparison failure. Existing execution authorization covers the isolated zero-model-call verifier repair; all original stage artifacts replay byte-exactly. Cycle 30 is complete and interpreted; no follow-on experiment is launched.
 
 - 2026-11-27, Cycle 40: The user forwarded external reviewer requests and asked for the needed experiments, a self-consistent argument and a finished-experiment document. This closes the Cycle 39 WAITING_HUMAN/INTERPRET boundary and authorizes preparing the Cycle 40 PLAN; execution awaits explicit approval of that PLAN. Confidential review text stays in git-ignored docs/rebuttal/.
+
+- 2026-11-27, Cycle 40: Human approved the Cycle 40 PLAN (commit 6402374) for Tier 1 + Tier 2, stated a response deadline of about two days, authorized use of any currently free GPU memory on this host without pre-empting other jobs, and then asked to run as many of the planned experiments as possible regardless of the deadline. Execution order: E0, E1, E5, E7 (Qwen, Gemma), E3, E4, E2, then Tier 2.
 
 ## Open Questions
 
@@ -13080,3 +13082,10 @@ The hop tests are unadjusted descriptive comparisons. No between-hop interaction
 **Verify command:** `.venv/bin/python scripts/rebuttal/analyze_cycle40.py --root . --out outputs/rebuttal_cycle40/reports` (writes one JSON per sub-experiment with every primary metric). **Guard command:** `.venv/bin/python -m pytest tests/test_rebuttal_cycle40.py -q`; E0 reproduction gate; per-stage completeness manifests (row counts, unique keys, parse-failure counts); frozen direction SHA256.
 
 **Approval needed:** run Tier 1 (and Tier 2 as resources allow) exactly as written. No further strength, layer, endpoint or cohort selection is permitted after results are seen.
+
+**Approval (2026-11-27, chat):** Human selected "Approve Tier 1 + Tier 2", a deadline of about two days and use of any currently free GPU memory, then added: run as many of the planned experiments as possible regardless of the deadline. Execution follows the frozen PLAN at 6402374; the run order prioritizes E0, E1, E5, E7 (Qwen2.5-7B, Gemma-2-9B), E3, E4, E2, then Tier 2 (E7c, E8b, E9, E4b). No design field changes.
+
+### Cycle 40 EXECUTE
+
+**Pre-state:** PLAN and predictions frozen at commit 6402374 (RSD.md, checkpoints/cycle_40_plan.md). Frozen direction: `outputs/selective_disengagement_cycle7_direct/directions/direction_bundle.pt` key `v_nat` (unit norm, Layer 12). Host: 8x H100 80GB shared; project venv rebuilt from uv.lock (torch 2.4.1+cu121, transformers 4.49.0).
+
