@@ -98,8 +98,8 @@
 \end{center}
 \vspace{0.5em}
 
-\section*{Status: \statusbadge{EXECUTING}}
-\noindent Phase: \statusbadge{EXECUTE}
+\section*{Status: \statusbadge{WAITING_HUMAN}}
+\noindent Phase: \statusbadge{INTERPRET}
 
 \noindent Cycle: \textbf{42}
 
@@ -212,7 +212,7 @@ H26 & The E1 distractor and readout results hold under judge-free endpoints, wit
 H27 & Projecting v\_nat out of every block does not substantially reduce naturally occurring SER under related distractors at N = 180 (no evidence of necessity). & confirmed (Cycle 40) & reports/e9.json: +2.2 pts ns \\
 H28 & Steering away along v\_nat lowers no-attempt responses and raises wrong committed answers relative to norm-matched random directions (withhold-versus-commit), under a pre-specified three-way label. & confirmed (Cycle 41); correctness gain not established & reports/c41\_partA.json: dNA -30.1 / -13.2, dAW +17.8 / +10.0 (Qwen / Phi-4) \\
 H29 & The frozen pre-answer score predicts unwarranted non-attempts (three-way NO\_ATTEMPT) on held-out questions, including against ordinary wrong attempts. & confirmed (Cycle 41) & reports/c41\_partB.json: 0.663 / 0.721; vs wrong attempt 0.621 / 0.664 \\
-H30 & Related distractors raise the sampled non-attempt rate over length-matched filler. & partially confirmed (Cycle 41) & reports/c41\_partB.json: Qwen +5.7 [1.4,10.0]; Phi-4 +1.9 [-1.9,5.8] \\
+H30 & Related distractors raise the sampled non-attempt rate over length-matched filler. & confirmed at 1,024 tokens (Cycle 42); partial at 256 (Cycle 41) & reports/c42\_partB.json: Qwen +8.9 [4.6,13.2]; Phi-4 +3.8 [0.4,7.1] \\
 H31 & The pre-answer readout of unwarranted non-attempts and the steering commit effect hold when truncated responses may continue to 1,024 tokens. & confirmed (Cycle 42) & reports/c42\_budget.json: AUROC 0.669 / 0.720; E3 dNA -24.4 / -8.5; E2 rel4-filler4 +8.9 / +3.8 \\
 \bottomrule
 \end{longtable}
@@ -3865,6 +3865,10 @@ Zhang Appendix A.4 and Cycle 12 infrastructure: RUF/ROBUST, k0/k4, layers 9/12. 
 
 \begin{itemize}[nosep]
   \item 2026-11-28, Cycle 42: The user approved the optional follow-ups ("把可选的补充实验跑上"). The AI continues truncated responses to a 1,024-token budget (E1, E2, E3) and prepares a blinded 150-item human audit packet; annotation must be done by people.
+\end{itemize}
+
+\begin{itemize}[nosep]
+  \item 2026-11-28, Cycle 42 outcome: 1,024-token continuation complete (plan a99e205, execute 7fbc820). Truncation is not the main driver of non-attempts. Readout, steering commit effect and distractor-vs-filler hold under both judges. The audit packet awaits human annotators.
 \end{itemize}
 
 \section*{Open Questions}
@@ -16254,6 +16258,62 @@ Descriptive: the pre-answer score predicts which responses are unfinished at 256
 
 
 \subsection*{Cycle 42 EXECUTE complete}
+
+\subsection*{Cycle 42 INTERPRET}
+
+\noindent \textbf{Analysis:} The 256-token budget was not what produced the non-attempt label. When cut-off responses may continue to 1,024 tokens, only 25\% (Qwen) or 35\% (Phi-4) of the truncated non-attempts go on to give an answer. The rest loop, restate steps or never commit. The E1 non-attempt rate falls only from 32.4\% to 28.3\% (Qwen) and from 18.2\% to 15.2\% (Phi-4). These are the three failed predictions (P1, P2, P7). They failed in the direction that strengthens the construct: I had expected truncation to explain more of the label than it does.
+
+
+All substantive results hold at the larger budget:
+
+\begin{itemize}[nosep]
+  \item The frozen pre-answer readout predicts non-attempts at 0.669 / 0.720, and at 0.673 / 0.728 among responses that finish. It separates non-attempts from wrong attempts at 0.620 / 0.657.
+  \item Steering away along v\_nat lowers non-attempts by 24.4 / 8.5 points relative to random directions (6/6 comparisons) and raises wrong attempts by 14.6 / 7.5.
+  \item With the larger budget, the behavioural distractor contrast becomes judge-robust. Related distractors raise sampled non-attempts over length-matched filler by +8.9 [4.6, 13.2] (Qwen) and +3.8 [0.4, 7.1] (Phi-4), and filler does not differ from no distractors under either judge.
+  \item The Cycle 41 Phi-4 failure of this contrast was therefore a truncation artifact. At 256 tokens, filler-padded prompts more often ran out of budget mid-answer.
+\end{itemize}
+
+The judge base-rate gap (Qwen ≈ 28\%, Phi-4 ≈ 15\%) does not come from truncation. It is a boundary difference between the judges that only the human audit can settle. The pre-answer score also predicts which responses will be long or looping (AUROC 0.643 for truncation at 256). This fits a non-attempt signal and is reported descriptively.
+
+
+\noindent \textbf{Prediction delta:}
+
+\begin{itemize}[nosep]
+  \item P1 — Predicted 35–75\%. Actual 25.1\% (Phi-4 35.5\%). Assessment: wrong; fewer truncated non-attempts were hidden attempts than predicted.
+  \item P2 — Predicted 15–27\%. Actual 28.3\%. Assessment: wrong, by 1.3 points, in the same direction.
+  \item P3 — Predicted ≥ 0.62 with CI > 0.55, and Phi-4 ≥ 0.62. Actual 0.669 [0.612, 0.722], Phi-4 0.720. Assessment: accurate.
+  \item P4 — Predicted ≥ 0.58. Actual 0.620. Assessment: accurate.
+  \item P5 — Predicted ΔNA CI < 0, Phi-4 sign, ΔAW CI > 0. Actual −24.4 [−30.0, −18.9], −8.5, +14.6 [7.7, 21.7]. Assessment: accurate.
+  \item P6 — Predicted ≥ +3. Actual +8.9 [4.6, 13.2] (Phi-4 +3.8 [0.4, 7.1]). Assessment: accurate, and stronger than at 256 tokens.
+  \item P7 — Predicted gap < 10. Actual 13.2. Assessment: wrong; the gap is not about truncation.
+  \item P8 — Predicted < 10\%. Actual 4.6\%. Assessment: accurate.
+\end{itemize}
+
+\noindent \textbf{Hypothesis updates:}
+
+\begin{itemize}[nosep]
+  \item H31: confirmed.
+  \item H30: upgraded from partially confirmed to confirmed at the 1,024-token budget (both judges).
+  \item H28, H29: unchanged (confirmed), now also at 1,024 tokens.
+\end{itemize}
+
+\noindent \textbf{Implications for the paper (side-effect work for \texttt{\$research-paper}):}
+
+\begin{itemize}[nosep]
+  \item Use the 1,024-token three-way labels as the primary definition of an unwarranted non-attempt, with the 256-token labels as a continuity analysis.
+  \item Report the behavioural distractor contrast with both judges.
+  \item Report the remaining judge base-rate gap with the human audit once it exists.
+\end{itemize}
+
+\noindent \textbf{Next step proposal (requires human action):} Two annotators label \texttt{outputs/rebuttal\_cycle40/audit\_c42/} (150 items; instructions included). Then run \texttt{scripts/rebuttal/score\_c42\_audit.py} to evaluate H-A1 to H-A3. No further model experiment is proposed for the response.
+
+
+\noindent \textbf{Open questions:}
+
+\begin{itemize}[nosep]
+  \item Who annotates the audit packet, and by when?
+  \item Provide the collaborator artifacts if the appendix should show the original cohorts.
+\end{itemize}
 
 
 \end{document}
