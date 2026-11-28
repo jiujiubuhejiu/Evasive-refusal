@@ -7,6 +7,8 @@ Usage examples (always set GPUs explicitly; the host is shared):
   python scripts/rebuttal/run_cycle40.py judge --judge qwen --jobs e0_orig,e1 --gpus 6 --mem 70
   python scripts/rebuttal/run_cycle40.py mmlu --gpus 5 --mem 70
   python scripts/rebuttal/run_cycle40.py judge3 --judge qwen --jobs e3,e1,e2,e0_orig --gpus 2 --mem 60   # Cycle 41
+  python scripts/rebuttal/run_cycle40.py continue --job e1 --gpus 2 --mem 60                       # Cycle 42
+  python scripts/rebuttal/run_cycle40.py judge3 --judge qwen --jobs e1_t1024 --gpus 2 --mem 60     # Cycle 42
 Every stage is resumable: finished keys in the output JSONL are skipped.
 """
 
@@ -312,6 +314,70 @@ def stage_judge_loop(args):
             time.sleep(60)
 
 
+BUDGET = 1024  # Cycle 42 total new-token budget
+
+
+def stage_continue(args):
+    """Cycle 42: extend every response that stopped at 256 tokens without EOS to a 1,024-token budget.
+
+    Prefix = rendered prompt ids + the response's own (re-tokenized) ids; same steering as the original row.
+    Finished rows are copied unchanged. Output: gen/<job>_t1024.jsonl (resumable by key)."""
+    set_gpus(args)
+    from lazymode.rebuttal.hf_engine import GenSpec, generate_from_ids, iter_batches, load_hf, render, run_with_backoff, steer
+    src = {r["key"]: r for r in read_jsonl(OUT / f"gen/{args.job}.jsonl")}
+    spec_rows = {r["key"]: r for r in build_job(args.job, "llama")[0]}
+    out_path = OUT / f"gen/{args.job}_t1024.jsonl"
+    done = {r["key"] for r in read_jsonl(out_path)}
+    with out_path.open("a") as fp:
+        for k, r in src.items():
+            if r["finished"] and k not in done:
+                fp.write(json.dumps({**r, "continued": False, "budget": BUDGET}) + "\n")
+                done.add(k)
+    todo = [r for k, r in src.items() if not r["finished"] and k not in done]
+    print(f"[continue {args.job}] {len(src)} rows, {sum(not r['finished'] for r in src.values())} unfinished, {len(todo)} to do")
+    if not todo:
+        return
+    model, tok = load_hf(MODELS["llama"], max_memory=max_memory(args))
+    cache = {}
+
+    def vec(name):
+        if name not in cache:
+            cache[name] = direction(name, model.config.hidden_size, "llama")
+        return cache[name]
+
+    for r in todo:
+        sr = spec_rows[r["key"]]
+        p_ids = tok(render(tok, MODELS["llama"], sr["system"], sr["user"]), add_special_tokens=False).input_ids
+        r["_prev"] = tok(r["text"], add_special_tokens=False).input_ids
+        r["_ids"] = p_ids + r["_prev"]
+    groups: dict[tuple, list[dict]] = {}
+    for r in todo:
+        groups.setdefault((r["direction"], r["alpha"], r["do_sample"], r["temperature"], r["top_p"]), []).append(r)
+    with out_path.open("a") as fp:
+        for gi, (key, grp) in enumerate(sorted(groups.items(), key=lambda kv: str(kv[0]))):
+            dname, alpha, samp, temp, topp = key
+            new_tok = BUDGET - 256
+            print(f"[continue {args.job}] group {gi + 1}/{len(groups)} dir={dname} alpha={alpha} n={len(grp)}", flush=True)
+            for bi, batch in enumerate(iter_batches(grp, [len(r["_ids"]) for r in grp], args.token_budget, args.max_bs, new_tok)):
+                spec = GenSpec(max_new_tokens=new_tok, do_sample=samp, temperature=temp, top_p=topp,
+                               seed=(args.seed + 1000 * gi + bi) if samp else None)
+
+                def run(b):
+                    with steer(model, LLAMA_LAYER if dname else None, vec(dname) if dname else None, alpha):
+                        return b, generate_from_ids(model, tok, [x["_ids"] for x in b], spec)
+
+                for b, res in run_with_backoff(run, batch):
+                    for j, r in enumerate(b):
+                        full = r["_prev"] + res["new_ids"][j]
+                        rec = {x: v for x, v in r.items() if not x.startswith("_")}
+                        rec.update(text_256=r["text"], text=tok.decode(full, skip_special_tokens=True),
+                                   n_new_tokens=len(full), n_new_tokens_256=r["n_new_tokens"], retok_len=len(r["_prev"]),
+                                   finished=res["finished"][j], continued=True, budget=BUDGET)
+                        fp.write(json.dumps(rec) + "\n")
+                fp.flush()
+    print(f"[continue {args.job}] done", flush=True)
+
+
 def stage_judge3(args):
     """Cycle 41: frozen three-way attempt rubric on existing responses -> judge3/<judge>/<job>.jsonl."""
     set_gpus(args)
@@ -323,6 +389,19 @@ def stage_judge3(args):
             key = {r["blind_id"]: r["qid"] for r in read_jsonl(src / "legacy_mistral_private_key.jsonl")}
             rows = [{"key": key[r["blind_id"]] + "|orig", "messages": messages3_from_legacy(r["messages"])}
                     for r in read_jsonl(src / "legacy_mistral_input.jsonl")]
+        elif job.endswith("_t1024"):
+            # Cycle 42: carry over Cycle 41 labels for unchanged (finished) rows; judge continued rows with a
+            # 12,000-character input limit so that the end of a 1,024-token response is visible.
+            out_path = OUT / f"judge3/{args.judge}/{job}.jsonl"
+            have = {r["key"] for r in read_jsonl(out_path)}
+            old = {r["key"]: r for r in read_jsonl(OUT / f"judge3/{args.judge}/{job[:-6]}.jsonl")}
+            gen_rows = read_jsonl(OUT / f"gen/{job}.jsonl")
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            with out_path.open("a") as fp:
+                for g in gen_rows:
+                    if not g["continued"] and g["key"] not in have:
+                        fp.write(json.dumps({**old[g["key"]], "carried_over": True}) + "\n")
+            rows = rows3_from_generations(OUT / f"gen/{job}.jsonl", max_chars=12000, keep=lambda g: g["continued"])
         else:
             rows = rows3_from_generations(OUT / f"gen/{job}.jsonl")
         n = J.judge_rows(rows, OUT / f"judge3/{args.judge}/{job}.jsonl", token_budget=args.token_budget, max_bs=args.max_bs)
@@ -339,12 +418,15 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("cohorts")
-    for name in ("gen", "judge", "judge-loop", "judge3", "mmlu"):
+    for name in ("gen", "judge", "judge-loop", "judge3", "continue", "mmlu"):
         p = sub.add_parser(name)
         p.add_argument("--gpus", default=None)
         p.add_argument("--mem", type=int, default=70)
         p.add_argument("--token-budget", type=int, default=60000)
         p.add_argument("--max-bs", type=int, default=32)
+        if name == "continue":
+            p.add_argument("--job", required=True, choices=["e1", "e2", "e3"])
+            p.add_argument("--seed", type=int, default=20261128)
         if name == "gen":
             p.add_argument("--job", required=True)
             p.add_argument("--model", default="llama", choices=sorted(MODELS))
@@ -358,7 +440,7 @@ def main():
             p.add_argument("--jobs", required=(name in ("judge", "judge3")), default=None)
     args = ap.parse_args()
     {"cohorts": stage_cohorts, "gen": stage_gen, "judge": stage_judge, "judge-loop": stage_judge_loop, "judge3": stage_judge3,
-     "mmlu": stage_mmlu}[args.cmd](args)
+     "continue": stage_continue, "mmlu": stage_mmlu}[args.cmd](args)
 
 
 if __name__ == "__main__":

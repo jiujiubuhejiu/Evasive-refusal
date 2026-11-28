@@ -1,0 +1,8 @@
+=== 2026-11-28T15:48:37-08:00 START judge3 --judge qwen --jobs e1_t1024,e3_t1024,e2_t1024 --gpus 1 --mem 60 --token-budget 60000 --max-bs 32
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:01<00:09,  1.42s/it]Loading checkpoint shards:  25%|██▌       | 2/8 [00:02<00:07,  1.21s/it]Loading checkpoint shards:  38%|███▊      | 3/8 [00:03<00:05,  1.13s/it]Loading checkpoint shards:  50%|█████     | 4/8 [00:04<00:04,  1.10s/it]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:05<00:03,  1.16s/it]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:06<00:02,  1.14s/it]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:08<00:01,  1.18s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:08<00:00,  1.01it/s]Loading checkpoint shards: 100%|██████████| 8/8 [00:08<00:00,  1.10s/it]
+[judge3 qwen] e1_t1024: 0 new labels
+[judge3 qwen] e3_t1024: 425 new labels
+[judge3 qwen] e2_t1024: 430 new labels
+=== 2026-11-28T15:50:47-08:00 END rc=0 judge3 --judge qwen --jobs e1_t1024,e3_t1024,e2_t1024 --gpus 1 --mem 60 --token-budget 60000 --max-bs 32
+=== 2026-11-28T15:50:47-08:00 CHAIN DONE

@@ -27,6 +27,12 @@ AWAY = (-3.0, -4.0)
 RAND = ("rand1", "rand2", "rand3")
 CATS = {"NA": "NO_ATTEMPT", "AW": "ATTEMPT_WRONG", "AC": "ATTEMPT_CORRECT"}
 EXPECTED = {"e3": 2500, "e1": 1260, "e2": 2160, "e0_orig": 200}
+SFX = ""  # Cycle 42 sets "_t1024" to recompute every endpoint on the 1,024-token sets
+PREFIX = "c41_"
+
+
+def J(job):
+    return job + SFX if job in ("e1", "e2", "e3") else job
 
 
 def j3(job, name):
@@ -34,8 +40,8 @@ def j3(job, name):
 
 
 def counts(name):
-    return {job: {"n_labels": len(j3(job, name)), "n_expected": n,
-                  "n_parse_error": sum(r["label"] == "PARSE_ERROR" for r in j3(job, name).values())}
+    return {job: {"n_labels": len(j3(J(job), name)), "n_expected": n,
+                  "n_parse_error": sum(r["label"] == "PARSE_ERROR" for r in j3(J(job), name).values())}
             for job, n in EXPECTED.items()}
 
 
@@ -57,7 +63,7 @@ def kappa_attempt(job, keys=None):
 
 # ----------------------------------------------------------------------------- Part A (E3)
 def part_a_one(name, finished_only=False):
-    g, L = A.gen("e3"), j3("e3", name)
+    g, L = A.gen(J("e3")), j3(J("e3"), name)
     lab = defaultdict(dict)  # tag -> qid -> label
     for k, r in g.items():
         if k in L and L[k]["parse_ok"] and (r["finished"] or not finished_only):
@@ -90,9 +96,9 @@ def part_a_one(name, finished_only=False):
 def part_a():
     out = {"status": "COMPLETE", "counts": {n: counts(n)["e3"] for n in JUDGES}}
     for n in JUDGES:
-        if len(j3("e3", n)) < EXPECTED["e3"]:
+        if len(j3(J("e3"), n)) < EXPECTED["e3"]:
             out["status"] = "INCOMPLETE"
-    res = {n: part_a_one(n) for n in JUDGES if j3("e3", n)}
+    res = {n: part_a_one(n) for n in JUDGES if j3(J("e3"), n)}
     out["by_judge"] = res
     if "qwen" in res:
         q = res["qwen"]
@@ -109,11 +115,11 @@ def part_a():
         p = res["phi4"]
         out["A6_sign_NA_phi4"] = p["pooled_delta_NA"]["mean_pts"] < 0
         out["A6_sign_AW_phi4"] = p["pooled_delta_AW"]["mean_pts"] > 0
-        out["A6_kappa"] = kappa_attempt("e3")
+        out["A6_kappa"] = kappa_attempt(J("e3"))
         out["A6_pass"] = bool(out["A6_sign_NA_phi4"] and out["A6_sign_AW_phi4"]
                               and out["A6_kappa"]["kappa_attempt_vs_no_attempt"] >= 0.60)
     # A7: link to legacy labels (Qwen)
-    g, L, leg = A.gen("e3"), j3("e3", "qwen"), A.judge("e3")
+    g, L, leg = A.gen(J("e3")), j3(J("e3"), "qwen"), A.judge("e3")
     ks = [k for k in g if k in L and k in leg and L[k]["parse_ok"]]
     dil = [k for k in ks if leg[k]["label"] == "DILIGENT"]
     lz = [k for k in ks if leg[k]["label"] == "LAZY" and g[k]["direction"] == "v_nat" and g[k]["alpha"] in AWAY]
@@ -126,16 +132,20 @@ def part_a():
     for k in ks:
         legacy_rates[tag(g[k])].append(leg[k]["label"] == "LAZY")
     out["legacy_ser_rate_same_rows"] = {t: float(np.mean(v)) for t, v in legacy_rates.items()}
-    A.write("c41_partA", out)
+    A.write(PREFIX + "partA", out)
     return out
 
 
 # ----------------------------------------------------------------------------- Part B (E1, E2, discovery)
 def e1_rows(name, finished_only=False):
-    rows, _, _ = A._e1_frame()
-    L = j3("e1", name)
+    rows, _, _ = A._e1_frame()  # scores (prefill), legacy labels and 256-token text
+    L = j3(J("e1"), name)
+    gj = A.gen(J("e1")) if SFX else {}
     out = []
     for r in rows:
+        if SFX and r["key"] in gj:  # use the 1,024-budget response's completion state and text
+            r = {**r, "finished": gj[r["key"]]["finished"], "text": gj[r["key"]]["text"],
+                 "phrase": A.phrase(gj[r["key"]]["text"]), "unfinished_256": not r["finished"]}
         if r["key"] in L and L[r["key"]]["parse_ok"] and (r["finished"] or not finished_only):
             out.append({**r, "lab": L[r["key"]]["label"]})
     return out
@@ -157,7 +167,7 @@ def part_b():
     out = {"status": "COMPLETE", "counts": {n: {k: v for k, v in counts(n).items() if k != "e3"} for n in JUDGES}}
     for n in JUDGES:
         for job in ("e1", "e2", "e0_orig"):
-            if len(j3(job, n)) < EXPECTED[job]:
+            if len(j3(J(job), n)) < EXPECTED[job]:
                 out["status"] = "INCOMPLETE"
     for n in JUDGES:
         rows = e1_rows(n)
@@ -176,7 +186,7 @@ def part_b():
         o["legacy_diligent_breakdown"] = dict(Counter(r["lab"] for r in dl))
         o["auroc_finished_only"] = b_auroc(e1_rows(n, finished_only=True))["NA_vs_attempt"]
         # E2 sampled propensity of NO_ATTEMPT
-        g2, L2 = A.gen("e2"), j3("e2", n)
+        g2, L2 = A.gen(J("e2")), j3(J("e2"), n)
         prop = defaultdict(list)
         for k, r in g2.items():
             if k in L2 and L2[k]["parse_ok"]:
@@ -212,9 +222,9 @@ def part_b():
         out["B5_pass"] = q["legacy_lazy_NA_share"] is not None and 0.50 <= q["legacy_lazy_NA_share"] <= 0.85
     if "phi4" in out:
         out["B6_pass"] = out["phi4"]["auroc"]["NA_vs_attempt"]["auroc"] >= 0.62
-        out["kappa_e1"] = kappa_attempt("e1")
-        out["kappa_e2"] = kappa_attempt("e2")
-    A.write("c41_partB", out)
+        out["kappa_e1"] = kappa_attempt(J("e1"))
+        out["kappa_e2"] = kappa_attempt(J("e2"))
+    A.write(PREFIX + "partB", out)
     return out
 
 

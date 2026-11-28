@@ -199,6 +199,38 @@ def generate_batch(model, tok, prompts: list[str], spec: GenSpec, capture: bool 
 
 
 @torch.no_grad()
+def generate_from_ids(model, tok, ids: list[list[int]], spec: GenSpec):
+    """Continue generation from explicit token-id prefixes (left-padded). Returns only the new tokens.
+
+    Used by Cycle 42 to extend responses cut off at the original budget: prefix = rendered prompt ids + the
+    response's own ids, so steering hooks see the same positions as in the original run."""
+    L = max(len(x) for x in ids)
+    input_ids = torch.full((len(ids), L), tok.pad_token_id, dtype=torch.long)
+    attn = torch.zeros((len(ids), L), dtype=torch.long)
+    for i, x in enumerate(ids):
+        input_ids[i, L - len(x):] = torch.tensor(x, dtype=torch.long)
+        attn[i, L - len(x):] = 1
+    dev = first_device(model)
+    cfg = gen_config(model, tok, spec)
+    if spec.seed is not None:
+        torch.manual_seed(spec.seed)
+        torch.cuda.manual_seed_all(spec.seed)
+    out = model.generate(input_ids=input_ids.to(dev), attention_mask=attn.to(dev), generation_config=cfg,
+                         return_dict_in_generate=True)
+    eos = cfg.eos_token_id if isinstance(cfg.eos_token_id, list) else [cfg.eos_token_id]
+    new_ids, finished = [], []
+    for row in out.sequences[:, L:].cpu().tolist():
+        n, fin = len(row), False
+        for j, t in enumerate(row):
+            if t in eos:
+                n, fin = j, True
+                break
+        new_ids.append(row[:n])
+        finished.append(fin)
+    return {"new_ids": new_ids, "finished": finished}
+
+
+@torch.no_grad()
 def prefill_logits(model, tok, prompts: list[str]) -> torch.Tensor:
     enc = tok(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to(first_device(model))
     return model(**enc).logits[:, -1, :].float().cpu()

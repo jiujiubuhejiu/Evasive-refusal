@@ -1,0 +1,31 @@
+=== 2026-11-28T15:32:55-08:00 START continue --job e3 --gpus 1 --mem 70 --token-budget 90000 --max-bs 48
+[continue e3] 2500 rows, 425 unfinished, 425 to do
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.53s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.42s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.32s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.00it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.15s/it]
+[continue e3] group 1/25 dir=rand1 alpha=-1.0 n=20
+[continue e3] group 2/25 dir=rand1 alpha=-2.0 n=25
+[continue e3] group 3/25 dir=rand1 alpha=-3.0 n=21
+[continue e3] group 4/25 dir=rand1 alpha=-4.0 n=14
+[continue e3] group 5/25 dir=rand1 alpha=2.0 n=18
+[continue e3] group 6/25 dir=rand1 alpha=4.0 n=5
+[continue e3] group 7/25 dir=rand2 alpha=-1.0 n=16
+[continue e3] group 8/25 dir=rand2 alpha=-2.0 n=20
+[continue e3] group 9/25 dir=rand2 alpha=-3.0 n=18
+[continue e3] group 10/25 dir=rand2 alpha=-4.0 n=9
+[continue e3] group 11/25 dir=rand2 alpha=2.0 n=29
+[continue e3] group 12/25 dir=rand2 alpha=4.0 n=33
+[continue e3] group 13/25 dir=rand3 alpha=-1.0 n=17
+[continue e3] group 14/25 dir=rand3 alpha=-2.0 n=20
+[continue e3] group 15/25 dir=rand3 alpha=-3.0 n=17
+[continue e3] group 16/25 dir=rand3 alpha=-4.0 n=23
+[continue e3] group 17/25 dir=rand3 alpha=2.0 n=25
+[continue e3] group 18/25 dir=rand3 alpha=4.0 n=24
+[continue e3] group 19/25 dir=v_nat alpha=-1.0 n=13
+[continue e3] group 20/25 dir=v_nat alpha=-2.0 n=8
+[continue e3] group 21/25 dir=v_nat alpha=-3.0 n=2
+[continue e3] group 22/25 dir=v_nat alpha=-4.0 n=1
+[continue e3] group 23/25 dir=v_nat alpha=2.0 n=26
+[continue e3] group 24/25 dir=v_nat alpha=4.0 n=2
+[continue e3] group 25/25 dir=None alpha=0.0 n=19
+[continue e3] done
+=== 2026-11-28T15:48:38-08:00 END rc=0 continue --job e3 --gpus 1 --mem 70 --token-budget 90000 --max-bs 48
+=== 2026-11-28T15:48:38-08:00 CHAIN DONE

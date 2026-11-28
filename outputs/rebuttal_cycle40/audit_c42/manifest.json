@@ -1,0 +1,19 @@
+{
+ "seed": 20261128,
+ "source": "gen/e1_t1024.jsonl + judge3/{qwen,phi4}/e1_t1024.jsonl",
+ "population": {
+  "disagree": 180,
+  "both_no_attempt": 184,
+  "both_attempt": 896
+ },
+ "n_population": 1260,
+ "sampled": {
+  "disagree": 60,
+  "both_no_attempt": 45,
+  "both_attempt": 45
+ },
+ "judge_NA_rate_population": {
+  "qwen": 0.2833333333333333,
+  "phi4": 0.15158730158730158
+ }
+}

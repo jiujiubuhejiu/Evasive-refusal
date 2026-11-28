@@ -98,7 +98,7 @@
 | H28 | Steering away along v_nat lowers no-attempt responses and raises wrong committed answers relative to norm-matched random directions (withhold-versus-commit), under a pre-specified three-way label. | confirmed (Cycle 41); correctness gain not established | reports/c41_partA.json: dNA -30.1 / -13.2, dAW +17.8 / +10.0 (Qwen / Phi-4) |
 | H29 | The frozen pre-answer score predicts unwarranted non-attempts (three-way NO_ATTEMPT) on held-out questions, including against ordinary wrong attempts. | confirmed (Cycle 41) | reports/c41_partB.json: 0.663 / 0.721; vs wrong attempt 0.621 / 0.664 |
 | H30 | Related distractors raise the sampled non-attempt rate over length-matched filler. | partially confirmed (Cycle 41) | reports/c41_partB.json: Qwen +5.7 [1.4,10.0]; Phi-4 +1.9 [-1.9,5.8] |
-| H31 | The pre-answer readout of unwarranted non-attempts and the steering commit effect hold when truncated responses may continue to 1,024 tokens. | pending (Cycle 42) | reports/c42_budget.json |
+| H31 | The pre-answer readout of unwarranted non-attempts and the steering commit effect hold when truncated responses may continue to 1,024 tokens. | confirmed (Cycle 42) | reports/c42_budget.json: AUROC 0.669 / 0.720; E3 dNA -24.4 / -8.5; E2 rel4-filler4 +8.9 / +3.8 |
 
 ---
 
@@ -13422,3 +13422,74 @@ Descriptive only: whether the pre-answer score predicts truncation at 256 tokens
 - Judge-only truncation analysis: rejected, because it cannot tell whether a cut-off response would have answered.
 
 **Verify:** `.venv/bin/python scripts/rebuttal/analyze_cycle42.py`. **Guard:** continued-row counts equal 246/430/425, both judges complete, `pytest tests/test_rebuttal_cycle4{0,1,2}.py`. **Estimated cost:** about 1,101 continuations of up to 768 tokens plus about 2,200 judge calls, under one GPU-hour on shared cards. **Kill criteria:** stop if the round-trip token length differs from 256 for more than 5% of rows, or if more than 5% of judge outputs are unparseable.
+
+### Cycle 42 EXECUTE
+
+**Implementation:**
+- `lazymode/rebuttal/hf_engine.generate_from_ids`: continuation from explicit id prefixes. `tests/test_rebuttal_cycle42.py` checks it against unpadded greedy `generate` on a tiny random Llama, batch-invariant.
+- `scripts/rebuttal/run_cycle40.py continue`: copies finished rows; for each unfinished row, prefix = rendered prompt + the response's own ids; same steering; 768 further tokens.
+- `judge3` for `*_t1024` jobs: carries over the Cycle 41 labels of unchanged rows and judges continued rows with a 12,000-character input limit. The rubric prompt is unchanged (hash test passes).
+- `scripts/rebuttal/analyze_cycle41.py` is parameterized by job suffix. Its Cycle 41 reports are byte-identical after the refactor.
+- `scripts/rebuttal/analyze_cycle42.py` (reports `c42_partA.json`, `c42_partB.json`, `c42_budget.json`).
+- `scripts/rebuttal/build_c42_audit.py` and `score_c42_audit.py`.
+- Tests: 12/12 pass across Cycles 40–42.
+
+**Inputs and counts:**
+- Continued rows: E1 246, E2 430, E3 425, as planned.
+- Round-trip token length was exact for 1,100 of 1,101 rows; one E2 row is 255 tokens. The 5% kill threshold was not reached.
+- The continued text begins with the original 256-token text in every inspected row.
+- Still unfinished at 1,024 tokens: E1 58 rows (4.6% of all E1 rows), E2 10, E3 79.
+- Judge outputs: 0 unparseable among the newly judged rows.
+- Logs: `logs/cycle40_c42_{e1,e2,e3,e1judge,qwen,phi4}.log`.
+
+**Execution notes:** E1 was judged early on GPU 4 while E2/E3 were still continuing. The queued judges then started on E1 as well. The Qwen E1 labels came from the early worker alone (the queued worker found 0 rows left). For Phi-4, the queued worker labeled the last 70 E1 rows while the early worker was still running. The early worker was stopped by exact PID before it wrote any overlapping batch. The integrity check found 1,260 unique keys, no duplicate keys and no corrupted lines in every 1,024-budget label file. The plan text gave the 256-token Qwen − Phi-4 gap as 13.8 points; the value computed on the analysis rows is 14.2. The P7 threshold (< 10) does not depend on this.
+
+**Results** (Qwen; Phi-4 where stated). Sources: `reports/c42_budget.json`, `c42_partA.json`, `c42_partB.json`.
+- **P1 (35–75% of truncated non-attempts become attempts):** 25.1% (55/219: 29 wrong, 26 correct); Phi-4 35.5% (50/141). Most truncated non-attempts never reach an answer: repetition loops, unexecuted plans, restated steps.
+- **P2 (E1 NA rate 15–27%):** 28.3%, down from 32.4%; Phi-4 15.2%, down from 18.2%.
+- **P3 (AUROC ≥ 0.62):** 0.669 [0.612, 0.722]; Phi-4 0.720 [0.658, 0.774]. Among responses finished within 1,024 tokens (1,202 rows): 0.673 / 0.728.
+- **P4 (NA vs AW ≥ 0.58):** 0.620 [0.548, 0.690]; Phi-4 0.657. Wrong versus correct attempt: 0.574 / 0.595.
+- **P5 (E3 pooled v_nat − random over α ∈ {−3, −4}):** see the table below.
+- **P6 (E2 sampled NA rel4 − filler4 ≥ +3):** see the table below.
+- **P7 (judge gap < 10):** 13.2 points (14.2 at 256).
+- **P8 (< 10% unfinished):** 4.6%.
+
+E3 steering (P5):
+
+| Endpoint | Qwen | Phi-4 |
+|---|---|---|
+| ΔNA | −24.4 [−30.0, −18.9] | −8.5 [−13.0, −4.0] |
+| ΔAW | +14.6 [7.7, 21.7] | +7.5 [1.0, 14.0] |
+| ΔAC | +9.8 [2.7, 17.2] | +1.0 [−6.0, 8.0] |
+
+- 6/6 comparisons under both judges.
+- Finished-only (86 questions): ΔNA −23.3 [−28.9, −17.6].
+- Toward: NA 82% at +2 and 100% at +4. Random at +4: 14–24% (Qwen), 5–18% (Phi-4).
+
+E2 sampled non-attempts (P6):
+
+| Contrast | Qwen | Phi-4 |
+|---|---|---|
+| rel4 − filler4 | +8.9 [4.6, 13.2], p = 1.5e-4 | +3.8 [0.4, 7.1], p = 0.039 |
+| rel4 − k0 | +8.2 [4.0, 12.4] | +5.6 [2.2, 8.9] |
+| filler4 − k0 | −0.7 [−3.8, 2.4] | +1.8 [−0.8, 4.4] |
+
+E1 greedy contrasts (Qwen): rel4 − filler4 +6.1 points (p = 0.08); rel4 − k0 +8.9 (p = 0.026).
+
+Judge agreement on attempt versus no attempt: κ 0.591 (E1), 0.558 (E2), 0.661 (E3).
+
+Descriptive: the pre-answer score predicts which responses are unfinished at 256 tokens with AUROC 0.643 [0.575, 0.709].
+
+**Human audit packet:** `outputs/rebuttal_cycle40/audit_c42/` (git-ignored; contains gold answers).
+- Population strata at 1,024 tokens: 180 disagreements, 184 both NO_ATTEMPT, 896 both attempt.
+- Sampled 60 / 45 / 45.
+- Files: instructions, blinded packet, CSV template; key and manifest withheld from annotators.
+- Not yet annotated. H-A1 to H-A3 remain open until two people label it.
+
+**Verification:** `logs/cycle42_verification.txt` recomputes P3, P5 and P6 for both judges plus P8 from the raw files with scikit-learn and plain numpy; 7/7 match.
+
+**Code review:** self-review plus the tests and the independent recomputation; no separate reviewer was run. Findings:
+1. The double-writer window (operational; integrity verified, no effect).
+2. The 13.8 → 14.2 plan typo (no effect on the decision).
+
+### Cycle 42 EXECUTE complete

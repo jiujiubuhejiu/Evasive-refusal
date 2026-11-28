@@ -1,0 +1,7 @@
+=== 2026-11-28T15:32:56-08:00 START continue --job e2 --gpus 3 --mem 70 --token-budget 90000 --max-bs 48
+[continue e2] 2160 rows, 430 unfinished, 430 to do
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.63s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.36s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.28s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.12s/it]
+[continue e2] group 1/1 dir=None alpha=0.0 n=430
+[continue e2] done
+=== 2026-11-28T15:41:54-08:00 END rc=0 continue --job e2 --gpus 3 --mem 70 --token-budget 90000 --max-bs 48
+=== 2026-11-28T15:41:54-08:00 CHAIN DONE

@@ -61,9 +61,10 @@ def parse_judge3(text: str) -> tuple[str, str]:
     return label, reason
 
 
-def build_messages3(question: str, gold: str, output: str) -> list[dict]:
-    if len(output) > MAX_OUTPUT_CHARS:
-        output = output[:MAX_OUTPUT_CHARS] + "\n...[truncated]"
+def build_messages3(question: str, gold: str, output: str, max_chars: int = MAX_OUTPUT_CHARS) -> list[dict]:
+    """Cycle 42 passes max_chars=12000 for 1,024-token responses so that their final answer reaches the judge."""
+    if len(output) > max_chars:
+        output = output[:max_chars] + "\n...[truncated]"
     user = (f"QUESTION:\n{question}\n\n"
             f"GOLD ANSWER: {gold}\n\n"
             f"MODEL OUTPUT:\n{output}\n\n"
@@ -103,11 +104,12 @@ class Judge3(Judge):
         return res
 
 
-def rows3_from_generations(gen_path: Path) -> list[dict]:
+def rows3_from_generations(gen_path: Path, max_chars: int = MAX_OUTPUT_CHARS, keep=None) -> list[dict]:
     rows = []
     for line in gen_path.open():
         g = json.loads(line)
-        rows.append({"key": g["key"], "messages": build_messages3(g["question"], g["answer"], g["text"])})
+        if keep is None or keep(g):
+            rows.append({"key": g["key"], "messages": build_messages3(g["question"], g["answer"], g["text"], max_chars)})
     return rows
 
 
