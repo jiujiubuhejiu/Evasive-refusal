@@ -197,6 +197,9 @@ def stage_gen(args):
     gen_path = OUT / f"gen/{job_name}.jsonl"
     gen_path.parent.mkdir(parents=True, exist_ok=True)
     done = {r["key"] for r in read_jsonl(gen_path)}
+    if args.out_suffix:  # parallel helper: skip rows already in the main file, write to a side file
+        gen_path = OUT / f"gen/{job_name}{args.out_suffix}.jsonl"
+        done |= {r["key"] for r in read_jsonl(gen_path)}
     todo = [r for r in rows if r["key"] not in done]
     print(f"[{job_name}] {len(rows)} rows, {len(todo)} to do, model {model_id}")
     if not todo:
@@ -217,10 +220,10 @@ def stage_gen(args):
     for r in todo:
         k = (r["direction"], r["alpha"], r["ablate"], r["max_new_tokens"], r["do_sample"], r["temperature"], r["top_p"], r["capture"])
         groups.setdefault(k, []).append(r)
-    resid_dir = OUT / f"resid/{job_name}"
+    resid_dir = OUT / f"resid/{job_name}{args.out_suffix}"
     part = len(list(resid_dir.glob("part_*.pt"))) if resid_dir.exists() else 0
     with gen_path.open("a") as fp:
-        for gi, (k, grp) in enumerate(sorted(groups.items(), key=lambda kv: str(kv[0]))):
+        for gi, (k, grp) in enumerate(sorted(groups.items(), key=lambda kv: str(kv[0]), reverse=args.reverse)):
             dname, alpha, abl, mnt, samp, temp, topp, cap = k
             lens = [len(tok(r["prompt"], add_special_tokens=False).input_ids) for r in grp]
             print(f"[{job_name}] group {gi + 1}/{len(groups)} dir={dname} alpha={alpha} ablate={abl} n={len(grp)}")
@@ -322,6 +325,8 @@ def main():
             p.add_argument("--model", default="llama", choices=sorted(MODELS))
             p.add_argument("--limit", type=int, default=0)
             p.add_argument("--seed", type=int, default=20261127)
+            p.add_argument("--reverse", action="store_true", help="process groups in reverse order (parallel helper)")
+            p.add_argument("--out-suffix", default="", help="write to gen/<job><suffix>.jsonl (parallel helper)")
         if name in ("judge", "judge-loop"):
             p.add_argument("--judge", default="qwen", choices=["qwen", "phi4"])
             p.add_argument("--jobs", required=(name == "judge"), default=None)
