@@ -201,6 +201,8 @@ def stage_gen(args):
         gen_path = OUT / f"gen/{job_name}{args.out_suffix}.jsonl"
         done |= {r["key"] for r in read_jsonl(gen_path)}
     todo = [r for r in rows if r["key"] not in done]
+    if args.only_dir:
+        todo = [r for r in todo if r["direction"] == args.only_dir]
     print(f"[{job_name}] {len(rows)} rows, {len(todo)} to do, model {model_id}")
     if not todo:
         return
@@ -327,6 +329,7 @@ def main():
             p.add_argument("--seed", type=int, default=20261127)
             p.add_argument("--reverse", action="store_true", help="process groups in reverse order (parallel helper)")
             p.add_argument("--out-suffix", default="", help="write to gen/<job><suffix>.jsonl (parallel helper)")
+            p.add_argument("--only-dir", default="", help="restrict to one steering direction (parallel helper)")
         if name in ("judge", "judge-loop"):
             p.add_argument("--judge", default="qwen", choices=["qwen", "phi4"])
             p.add_argument("--jobs", required=(name == "judge"), default=None)

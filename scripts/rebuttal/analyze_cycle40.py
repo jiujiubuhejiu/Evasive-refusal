@@ -464,6 +464,11 @@ def e5():
     sco = [a[x]["score"] for x in q] + [b[x]["score"] for x in q]
     yy = [0] * len(q) + [1] * len(q)
     out["auroc_insuff_vs_answerable_committed"] = S.auroc_ci(sco, yy, q + q)
+    ax = {r["qid"]: r for r in rows if r["cond"] == "forced_k0" and not r["phrase_ext"]}
+    bx = {r["qid"]: r for r in rows if r["cond"] == "forced_insuff" and not r["phrase_ext"]}
+    qx = sorted(set(ax) & set(bx))
+    out["sensitivity_auroc_insuff_vs_answerable_extended_detector"] = S.auroc_ci(
+        [ax[x]["score"] for x in qx] + [bx[x]["score"] for x in qx], [0] * len(qx) + [1] * len(qx), qx + qx)
     a2 = {r["qid"]: r for r in rows if r["cond"] == "forced_k0"}
     b2 = {r["qid"]: r for r in rows if r["cond"] == "forced_insuff"}
     q2 = sorted(set(a2) & set(b2))

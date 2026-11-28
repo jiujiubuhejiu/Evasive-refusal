@@ -56,6 +56,17 @@
   "n_clusters": 172,
   "valid_resamples": 10000
  },
+ "sensitivity_auroc_insuff_vs_answerable_extended_detector": {
+  "auroc": 0.692096,
+  "ci95": [
+   0.655104,
+   0.7331855999999999
+  ],
+  "n_rows": 250,
+  "n_pos": 125,
+  "n_clusters": 125,
+  "valid_resamples": 10000
+ },
  "auroc_insuff_vs_answerable_all": {
   "auroc": 0.7053395061728395,
   "ci95": [
