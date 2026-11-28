@@ -1,0 +1,28 @@
+{
+ "judge_reproduction": {
+  "agree": 200,
+  "n": 200,
+  "kappa": 1.0,
+  "parse_failures": 0
+ },
+ "status": "COMPLETE",
+ "n": 200,
+ "n_ser": 65,
+ "cos_refit_vs_frozen": 0.9995110034942627,
+ "raw_norm": 0.4234406650066376,
+ "cohen_d": 1.539603219153919,
+ "auroc_dot": 0.8578917378917379,
+ "exact_text_reproduction": 70,
+ "regenerated_judged": {
+  "agree_with_original_labels": 176,
+  "n": 200,
+  "ser_rate_regenerated": 0.255
+ },
+ "llama_median_norm_L12": 7.111543655395508,
+ "prediction": {
+  "cos": ">=0.999",
+  "d": "1.5405+-0.01",
+  "auroc": "0.8586+-0.005",
+  "judge_agree": ">=194/200"
+ }
+}
