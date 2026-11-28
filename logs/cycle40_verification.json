@@ -1,0 +1,54 @@
+{
+ "n_checks": 8,
+ "all_pass": true,
+ "checks": [
+  {
+   "check": "E1 AUROC pooled",
+   "independent": 0.6830306905370844,
+   "reported": 0.6830306905370844,
+   "pass": true
+  },
+  {
+   "check": "E1 rel4-filler4 to_1",
+   "independent": 26,
+   "reported": 26,
+   "pass": true
+  },
+  {
+   "check": "E1 rel4-filler4 to_0",
+   "independent": 18,
+   "reported": 18,
+   "pass": true
+  },
+  {
+   "check": "E1 rel4-filler4 p",
+   "independent": 0.2912152365458951,
+   "reported": 0.2912152365458951,
+   "pass": true
+  },
+  {
+   "check": "E2 rel4-filler4 mean pts",
+   "independent": 8.472222222222223,
+   "reported": 8.472222222222223,
+   "pass": true
+  },
+  {
+   "check": "E5 AUROC wrong committed",
+   "independent": 0.6585435962951134,
+   "reported": 0.6585435962951134,
+   "pass": true
+  },
+  {
+   "check": "E4 MMLU delta a=-2",
+   "independent": -0.8771929824561431,
+   "reported": -0.8771929824561403,
+   "pass": true
+  },
+  {
+   "check": "E3 rescue diff pts",
+   "independent": -12.280701754385959,
+   "reported": -12.280701754385959,
+   "pass": true
+  }
+ ]
+}

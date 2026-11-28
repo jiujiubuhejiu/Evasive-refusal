@@ -536,7 +536,9 @@ def e7():
                 res["steering"] = {"baseline_ser_rate": float(np.mean(list(base.values()))) if base else None, "table": tab,
                                    "complete": len(js) >= EXPECTED["e7s"]}
         out[m] = res
-    out["status"] = "PARTIAL"
+    done = all(out[m].get("heldout_counts", {}).get("n_judged", 0) >= EXPECTED["e7h"]
+               and out[m].get("steering", {}).get("complete") for m in ("qwen7b", "gemma9b", "llama3b"))
+    out["status"] = "COMPLETE" if done else "PARTIAL"
     write("e7", out)
 
 
