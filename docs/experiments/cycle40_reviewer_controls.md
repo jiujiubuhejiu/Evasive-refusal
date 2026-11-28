@@ -2,6 +2,8 @@
 
 **Status:** COMPLETE (Tier 1 and Tier 2). **Plan and predictions:** RSD.md Cycle 40 PLAN, committed at `6402374` before any run; approval recorded at `952ecce`. **Code:** `lazymode/rebuttal/`, `scripts/rebuttal/`. **Per-experiment JSON:** `outputs/rebuttal_cycle40/reports/<exp>.json` (in git). **All tables below are generated from those JSON files** by `scripts/rebuttal/make_tables.py` (copy in `docs/experiments/cycle40_tables.md`). Raw generations, judge labels and residuals are in `outputs/rebuttal_cycle40/{gen,judge,resid}/` (git-ignored).
 
+> **Update 2026-11-28 (Cycle 41):** steering away was re-scored with a pre-registered three-way label (no attempt / wrong attempt / correct attempt). Under that label, the direction specifically controls whether the model commits to an answer, and the renamed construct keeps the readout. See §9, which supersedes the post-hoc wording of item 5 and claim C7.
+
 ## 中文摘要
 
 按审稿意见补做了 10 组预注册实验（预测在运行前提交）。共 14,820 条生成（另有 3,420 次 MMLU 前向）、13,360 条评审标签（Qwen 11,900 + Phi-4 1,460），覆盖 4 个模型。结论如下：
@@ -281,3 +283,80 @@ IFEval scoring needs the official checkers from the `lm-eval==0.4.8` wheel (`lm_
 | Phi-4 judge stalled at 96 labels | GPU full, 0% utilisation | 46 GB judge process beside a foreign 35 GB job; OOM backoff looping at batch 1 | restart with token budget 14k, batch 8 | 1,460 labels, 0 parse failures |
 | NLTK `punkt_tab` blocked | IFEval sentence checkers raised LookupError | NLTK downloader blocked by host policy; HF copy symlinked into blobs | `cp -rL` of the HF mirror into a local NLTK_DATA | checker smoke test passes |
 | E3 throughput | ≈25 rows/min on a contended GPU | steered outputs often run to 256 tokens | four parallel workers on side files, merged by key | `merge_side.py` output |
+
+## 9. Cycle 41 addendum — three-way attempt labels (2026-11-28)
+
+**Plan:** RSD Cycle 41 PLAN, committed at `1dc57c2` before any three-way label existed. **Execute:** `8e0cf9a`. **Interpret:** `378844e`.
+- Rubric: `lazymode/rebuttal/judge3.py`; its hash is frozen by `tests/test_rebuttal_cycle41.py`.
+- Analysis: `scripts/rebuttal/analyze_cycle41.py`, reports `outputs/rebuttal_cycle40/reports/c41_part{A,B}.json`.
+- Independent recomputation: `logs/cycle41_verification.txt` (8/8 match).
+- Labels: 6,120 existing responses per judge (E3 2,500, E1 1,260, E2 2,160, discovery 200), judged by Qwen2.5-14B and Phi-4, with no new generation. 2 of 12,240 outputs were unparseable.
+
+### 中文摘要
+- **为什么要重新标注：** 原评分标准把"自信但无依据的答案"也算作 SER，这和论文"没有真正尝试作答"的定义矛盾。三类标签把"不作答"和"答错"分开。
+- **转向结果（E3）：** 远离方向相对随机方向，把"不作答"降低 30 个点（Qwen，[−36, −24]），用 Phi-4 评审是 13 个点（[−18, −8]）；6 组比较里 6 组成立，只看完整生成的回答时依然成立。同时"答错"增加 18 / 10 个点。"答对"是否增加取决于评审：Qwen +12，Phi-4 +3（不显著），不依赖评审的答案匹配为 −3 到 −6，所以不主张能提高正确率。朝方向转向几乎只产生"不作答"（+4 时为 100%）。结论是：**这个方向控制模型是否给出答案，而不是答案对不对**。Cycle 40 里"远离转向不特异"的原因是旧标准把答错也算成了 SER。
+- **改名后的构念（E1/E2）：** 冻结的读出对"不作答"的 AUROC 是 0.663（Qwen）/ 0.721（Phi-4）。区分"不作答"和"答错"是 0.621 / 0.664，区分"答错"和"答对"只有 0.56 / 0.59，符合"作答 vs 不作答"轴的特征。采样解码下，相关干扰比填充多 +5.7 个点（Qwen，[1.4, 10.0]），但 Phi-4 只有 +1.9（不显著），而且填充本身也让"不作答"增加 3.6 个点。相关干扰相对"无干扰"在两个评审下都显著（+7.1 / +5.6）。
+- **两个测量注意点：**
+  1. 两个评审对"不作答"的基础比例分歧大（Qwen 约 30%，Phi-4 约 16%），逐条一致性 κ 为 0.59–0.66。
+  2. 超过一半的"不作答"是在 256 token 上限前没给出答案，所以论文必须说明 token 上限，并报告只看完整回答的结果。
+
+### Part A — E3 steering (100 unscreened questions)
+
+| Condition | NA (Qwen) | AW | AC | NA (Phi-4) | AW | AC |
+|---|---|---|---|---|---|---|
+| baseline | 29% | 20% | 51% | 15% | 19% | 66% |
+| v_nat α = −2 | 10% | 25% | 65% | 10% | 25% | 65% |
+| v_nat α = −3 | 7% | 31% | 62% | 5% | 29% | 66% |
+| v_nat α = −4 | 2% | 42% | 56% | 6% | 34% | 60% |
+| random α = −3 (3 dirs) | 26–45% | 11–20% | 44–54% | 12–25% | 18–22% | 57–66% |
+| random α = −4 (3 dirs) | 30–38% | 18–20% | 43–51% | 16–22% | 20–24% | 55–60% |
+| v_nat α = +2 / +4 | 83 / 100% | | | 56 / 100% | | |
+| random α = +2 / +4 | 17–35% | | | 7–22% | | |
+
+| Pooled v_nat − random (α = −3, −4) | Qwen | Phi-4 | Prediction | Verdict |
+|---|---|---|---|---|
+| Δ no attempt (A1) | −30.1 [−36.2, −24.2] | −13.2 [−18.3, −8.0] | < 0, CI < 0 | confirmed |
+| Δ wrong attempt (A2) | +17.8 [10.6, 25.3] | +10.0 [3.2, 16.8] | > 0, CI > 0 | confirmed |
+| Δ correct attempt (A3) | +12.3 [4.9, 19.9] | +3.2 [−3.8, 10.0] | ≤ +3 | failed (Qwen); judge-free mention −2.7 / −6.0 |
+| Finished responses only (50 q, Qwen) | ΔNA −20.3 [−28.0, −13.0] | | sensitivity | holds |
+
+Other checks:
+- Qwen–Phi-4 agreement on attempt versus no attempt: κ 0.664.
+- 84% of legacy-LAZY responses under v_nat at α ≤ −3 are wrong commitments (66 of 79).
+
+### Part B — renamed construct (frozen v_nat score, E1 1,260 rows; E2 sampled)
+
+| Endpoint | Qwen | Phi-4 | Prediction | Verdict |
+|---|---|---|---|---|
+| AUROC no attempt vs attempt (B1) | 0.663 [0.606, 0.715] | 0.721 [0.661, 0.776] | ≥ 0.65 | confirmed |
+| AUROC no attempt vs wrong attempt (B2) | 0.621 [0.545, 0.695] | 0.664 [0.579, 0.745] | ≥ 0.60 | confirmed |
+| AUROC wrong vs correct attempt (descriptive) | 0.561 [0.485, 0.636] | 0.591 [0.516, 0.665] | — | weaker, as expected for a commit signal |
+| Finished-only / phrase-free AUROC (B1 label) | 0.646 / 0.659 | 0.720 / 0.717 | — | holds |
+| Sampled NA rel4 − filler4 (B3) | +5.7 [1.4, 10.0], p = 0.015 | +1.9 [−1.9, 5.8], p = 0.40 | CI > 0 | Qwen only |
+| Sampled NA rel4 − k0 | +7.1 [3.1, 11.1] | +5.6 [2.2, 9.0] | — | both judges |
+| Sampled NA filler4 − k0 | +1.4 [−1.9, 4.7] | +3.6 [0.6, 6.8] | CI ∋ 0 | Qwen only |
+| Greedy NA rel4 − filler4 (B4) | +3.9 (p = 0.31) | +3.9 (p = 0.26) | sign > 0 | confirmed (sign) |
+| Legacy LAZY that is NO_ATTEMPT (B5) | 71.8% | 46.5% | 50–85% | Qwen yes |
+
+What the legacy label contains:
+- The 65 original discovery SER responses that defined the direction split into 48 non-attempts, 14 wrong attempts and 3 correct attempts (Qwen three-way). Phi-4: 37 / 14 / 14.
+
+Truncation:
+- 54% (Qwen) and 62% (Phi-4) of no-attempt responses stop at the 256-token cap without a final answer, against 3% and 10% of attempts.
+
+### Revised claim audit (supersedes C7 and refines C3)
+
+| # | Revised claim | Evidence |
+|---|---|---|
+| C7′ | Steering away along the direction turns non-attempts into commitments; it does not make answers more correct | ΔNA −30 / −13, ΔAW +18 / +10; correctness judge-dependent; judge-free mention −3 to −6 |
+| C1′ | The pre-answer state predicts unwarranted non-attempts and separates them from ordinary wrong answers | 0.663 / 0.721; vs wrong 0.621 / 0.664 |
+| C3′ | Related distractors move the state (all judges) and raise non-attempts over no distractors (both judges); over filler only under the primary judge | push t 8.1 vs filler −1.6; sampled +7.1 / +5.6; +5.7 / +1.9 |
+| D1 | Definition: unwarranted non-attempt = no committed final answer on an answerable question within a 256-token budget | rubric `judge3.py`; truncation share reported |
+
+### Run log (Cycle 41)
+
+| Issue | Symptom | Root cause | Fix | Evidence |
+|---|---|---|---|---|
+| First Qwen launch failed | OOM while loading on GPU 2 | another user's job took the card at the same moment (45.8 + 17.5 GB) | relaunched on GPU 1; nothing had been written | `logs/cycle40_c41_qwen.log` |
+| Phi-4 slower than Qwen | ≈100 rows/min | shared card | second Phi-4 worker on GPU 4 for E2; first worker stopped by PID after the discovery set, so E2 had a single writer | first worker log: "e2: 0 new labels" |
+| Early analysis ran on 2,080/2,160 Qwen E2 labels | report status INCOMPLETE | wait loop matched a stale "CHAIN DONE" line from the failed launch (chain logs append) | re-ran after the chain finished; only complete reports are cited | `c41_partB.json` status COMPLETE |
