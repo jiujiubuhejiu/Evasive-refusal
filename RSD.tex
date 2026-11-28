@@ -99,7 +99,7 @@
 \vspace{0.5em}
 
 \section*{Status: \statusbadge{WAITING_HUMAN}}
-\noindent Phase: \statusbadge{PLAN}
+\noindent Phase: \statusbadge{INTERPRET}
 
 \noindent Cycle: \textbf{40}
 
@@ -201,21 +201,24 @@ H15 & Across every eligible provenance-clean MuSiQue answerable qid not used for
 H16 & In the frozen 200-qid MuSiQue cohort, RUF reflects a causal evidence-routing failure: official gold-support source states remain prefix-identical under real distractor load, while their contribution to post-question answer computation falls relative to the same item's low-load state and neutral-filler control; exact low-load gold-route restoration preferentially rescues RUF over official-distractor/sham paths and over POF while preserving ROBUST-CAG. & rejected for the frozen route-loss conjunction at Step 2; repair stages closed untested & Dual-view Step 1 and leakage-free localization passed, but only one of six Step 2 contrasts passed. RUF mean utilization loss was 0.002836 nats/token (simultaneous lower bound -0.022284; paired d\_z=0.0398), and neutral-filler recovery was 0.013141 (lower -0.008944; d\_z=0.2099). The fixed support-to-final-question path therefore did not show the preregistered RUF-specific utilization loss; ordered gating prohibited oracle patching, generation, judging, and direction fitting. \\
 H17 & Adding the frozen opposite-half mean(h\_k0-h\_k4) at Layer 12 across all positions, beta=1 without dose tuning, preferentially restores CAG in RUF over POF on the fixed cohort. & supported for this fixed operator/cohort; specificity and preservation untested & Cycle 16: RUF 17/37, POF 9/49; DeltaR 0.275786, conditional 95\% CI [0.086045,0.472146]; all three R2 repair gates pass, result commit 761b90d. \\
 H18 & At the fixed Cycle 16 site and magnitude, reversing the RUF mean displacement induces low-load CAG failures, while its recovery orientation improves high-load CAG, including a nontrivial set of the same RUF items. & not supported at the fixed default; Cycle 17 NO-GO & D0=0.00 pp and D4=5.41 pp; both adjusted intervals cross zero. J=4/37 passes alone. Both signs impair k0 and repair k4; signed natural-state control is not established. \\
-H19 & On a fresh unified 180-question Llama cohort, related distractor paragraphs raise SER relative to length-matched placeholder filler, and natural off-topic text of the same length does not reproduce the related-distractor effect. & proposed (Cycle 40 E1) & — \\
-H20 & The RQ3 distractor-versus-filler SER contrast persists under temperature sampling, and the decoding-independent pre-answer score tracks per-question sampled SER propensity. & proposed (Cycle 40 E2) & — \\
-H21 & On questions not screened by their unsteered label, steering away along v\_nat rescues SER more than norm-matched random directions at alpha = -3 without converting more diligent responses into SER than random directions do. & proposed (Cycle 40 E3) & — \\
-H22 & Steering at the repair strength (alpha = -2) leaves MMLU and GSM8K accuracy within small margins, so the documented cost of steering away is concentrated on justified abstention. & proposed (Cycle 40 E4) & — \\
-H23 & When the output format forbids abstention wording, the frozen pre-answer score still predicts wrong committed answers and separates evidence-insufficient from answerable inputs, so v\_nat is not only a readout of the impending abstention phrase. & proposed (Cycle 40 E5) & — \\
-H24 & The v\_nat score reads SER better than the in-domain epistemic-refusal direction, the safety-refusal direction and next-token entropy, and adds held-out information beyond them. & proposed (Cycle 40 E6) & — \\
-H25 & A layer-matched diff-of-means SER direction in Qwen2.5-7B-Instruct and Gemma-2-9B-it predicts held-out SER (AUROC >= 0.60) and steers SER more than random directions. & proposed (Cycle 40 E7) & — \\
-H26 & The E1 distractor and readout results hold under judge-free endpoints, without confident-unsupported SER rows, and (Tier 2) under a different-family Phi-4 judge. & proposed (Cycle 40 E8) & — \\
-H27 & Projecting v\_nat out of every block does not substantially reduce naturally occurring SER under related distractors at N = 180 (no evidence of necessity). & proposed (Cycle 40 E9, Tier 2) & — \\
+H19 & On a fresh unified 180-question Llama cohort, related distractor paragraphs raise SER relative to length-matched placeholder filler, and natural off-topic text of the same length does not reproduce the related-distractor effect. & partially confirmed (Cycle 40) & reports/e1.json: push rel4 t 8.1, offtopic 0.4, filler -1.6; greedy rel4-filler4 +4.4 p 0.29 \\
+H20 & The RQ3 distractor-versus-filler SER contrast persists under temperature sampling, and the decoding-independent pre-answer score tracks per-question sampled SER propensity. & confirmed (Cycle 40) & reports/e2.json: +8.5 [4.3,12.6], Spearman 0.361 \\
+H21 & On questions not screened by their unsteered label, steering away along v\_nat rescues SER more than norm-matched random directions at alpha = -3 without converting more diligent responses into SER than random directions do. & rejected as stated (Cycle 40) & reports/e3.json: rescue v\_nat-random -12.3 pts \\
+H22 & Steering at the repair strength (alpha = -2) leaves MMLU and GSM8K accuracy within small margins, so the documented cost of steering away is concentrated on justified abstention. & rejected as stated (Cycle 40) & reports/e4.json: MMLU -0.9, IFEval -2.0, GSM8K -8.5 \\
+H23 & When the output format forbids abstention wording, the frozen pre-answer score still predicts wrong committed answers and separates evidence-insufficient from answerable inputs, so v\_nat is not only a readout of the impending abstention phrase. & confirmed, within-DILIGENT weak (Cycle 40) & reports/e5.json: 0.659, insuff 0.703, within-DIL 0.568 \\
+H24 & The v\_nat score reads SER better than the in-domain epistemic-refusal direction, the safety-refusal direction and next-token entropy, and adds held-out information beyond them. & confirmed (Cycle 40) & reports/e6.json: +0.117 vs v\_epi; +0.064 incremental \\
+H25 & A layer-matched diff-of-means SER direction in Qwen2.5-7B-Instruct and Gemma-2-9B-it predicts held-out SER (AUROC >= 0.60) and steers SER more than random directions. & partially confirmed (Cycle 40) & reports/e7.json: Gemma 0.663, Qwen 0.559, Llama-3B 0.673 \\
+H26 & The E1 distractor and readout results hold under judge-free endpoints, without confident-unsupported SER rows, and (Tier 2) under a different-family Phi-4 judge. & confirmed for readout (Cycle 40) & reports/e8b.json: Phi-4 AUROC 0.704, kappa 0.557; e1 judge-free 0.682 \\
+H27 & Projecting v\_nat out of every block does not substantially reduce naturally occurring SER under related distractors at N = 180 (no evidence of necessity). & confirmed (Cycle 40) & reports/e9.json: +2.2 pts ns \\
 \bottomrule
 \end{longtable}
 
 \bigskip\hrule\bigskip
 
 \section*{Code Architecture}
+
+\noindent \textbf{Cycle 40 reviewer-control package (2026-11-27):} \texttt{lazymode/rebuttal/} holds the new model-agnostic pipeline. \texttt{cohorts.py} builds fresh disjoint MuSiQue cohorts and the seven within-question contexts (k0, rel4, hard4/easy4 by TF-IDF, length-matched off-topic natural text, word-shuffled distractors, the original placeholder filler, and the final-hop-removed insufficient version). \texttt{hf\_engine.py} provides batched HF generation with block-output steering, all-block directional ablation, prefill residual capture and first-step entropy, and OOM backoff. \texttt{judge.py} batches the frozen legacy SER rubric imported unchanged from \texttt{scripts/judge\_natural\_outputs.py} (Qwen2.5-14B; Phi-4 as second judge). \texttt{capability.py} has MMLU (letter logits), GSM8K (exact match) and IFEval loaders. \texttt{stats.py} has tie-aware AUROC, exact McNemar, question-cluster bootstrap and Cohen's d/κ. CLI: \texttt{scripts/rebuttal/run\_cycle40.py} (stages cohorts/gen/judge/judge-loop/mmlu; resumable; \texttt{--reverse/--out-suffix/--only-dir} parallel helpers merged by \texttt{merge\_side.py}), \texttt{scripts/rebuttal/analyze\_cycle40.py} (fit-direction for E7; one JSON report per experiment), \texttt{scripts/rebuttal/verify\_cycle40.py} (independent sklearn/SciPy recomputation), \texttt{scripts/rebuttal/make\_tables.py} (report tables rendered from JSON), \texttt{scripts/rebuttal/score\_ifeval.py} (official lm-eval 0.4.8 checkers in a separate small env), \texttt{scripts/rebuttal/chain.sh} (sequential GPU worker). Tests: \texttt{tests/test\_rebuttal\_cycle40.py}. Outputs: \texttt{outputs/rebuttal\_cycle40/} (reports and cohort files force-added; generations, labels and residuals ignored). No existing module is modified.
+
 
 \noindent \textbf{Cycle 39 same-cohort comparison extension:} \texttt{sae\_readout\_compare.py} joins frozen SAE scores and cached Layer12 SER projections on identical(qid,k) keys, runs the specified paired question bootstrap and archives raw paired AUROCs. \texttt{fig\_organization.py} consumes that report and authenticates existing source numbers for the three-panel Figure4. \texttt{scripts/verify\_sae\_readout\_compare.py} independently replays all10000 draws with SciPy midranks; \texttt{tests/test\_sae\_readout\_compare.py} checks identity, failure cases and shared-cluster sampling.
 
@@ -3838,6 +3841,14 @@ Zhang Appendix A.4 and Cycle 12 infrastructure: RUF/ROBUST, k0/k4, layers 9/12. 
 
 \begin{itemize}[nosep]
   \item 2026-11-27, Cycle 40: The user forwarded external reviewer requests and asked for the needed experiments, a self-consistent argument and a finished-experiment document. This closes the Cycle 39 WAITING\_HUMAN/INTERPRET boundary and authorizes preparing the Cycle 40 PLAN; execution awaits explicit approval of that PLAN. Confidential review text stays in git-ignored docs/rebuttal/.
+\end{itemize}
+
+\begin{itemize}[nosep]
+  \item 2026-11-27, Cycle 40: Human approved the Cycle 40 PLAN (commit 6402374) for Tier 1 + Tier 2, stated a response deadline of about two days, authorized use of any currently free GPU memory on this host without pre-empting other jobs, and then asked to run as many of the planned experiments as possible regardless of the deadline. Execution order: E0, E1, E5, E7 (Qwen, Gemma), E3, E4, E2, then Tier 2.
+\end{itemize}
+
+\begin{itemize}[nosep]
+  \item 2026-11-27, Cycle 40 outcome: all Tier 1/Tier 2 experiments complete (commits 0b15d1a..da35b7b). Interpretation and a proposed confirmatory three-way re-judge of E3 await human review.
 \end{itemize}
 
 \section*{Open Questions}
@@ -15682,6 +15693,131 @@ SER minus SAE AUROC & 0.086898846767 & [0.030898454119, 0.142662860622] \\
 
 \noindent \textbf{Approval needed:} run Tier 1 (and Tier 2 as resources allow) exactly as written. No further strength, layer, endpoint or cohort selection is permitted after results are seen.
 
+
+\noindent \textbf{Approval (2026-11-27, chat):} Human selected "Approve Tier 1 + Tier 2", a deadline of about two days and use of any currently free GPU memory, then added: run as many of the planned experiments as possible regardless of the deadline. Execution follows the frozen PLAN at 6402374; the run order prioritizes E0, E1, E5, E7 (Qwen2.5-7B, Gemma-2-9B), E3, E4, E2, then Tier 2 (E7c, E8b, E9, E4b). No design field changes.
+
+
+\subsection*{Cycle 40 EXECUTE}
+
+\noindent \textbf{Pre-state:} PLAN and predictions frozen at commit 6402374 (RSD.md, checkpoints/cycle\_40\_plan.md). Frozen direction: \texttt{outputs/selective\_disengagement\_cycle7\_direct/directions/direction\_bundle.pt} key \texttt{v\_nat} (unit norm, Layer 12). Host: 8x H100 80GB shared; project venv rebuilt from uv.lock (torch 2.4.1+cu121, transformers 4.49.0).
+
+
+
+\noindent \textbf{Execution notes and deviations (recorded before the affected analyses):}
+
+\begin{itemize}[nosep]
+  \item \textit{Cohorts (commit 0b15d1a):} the fresh dev pool supplied all 180 E1 questions (60 per hop) after correcting the off-topic length matcher; E3 (100) and E7 discovery (300) are drawn from the MuSiQue train split as planned for E7 and as a necessary deviation for E3 (fewer than 100 fresh dev 3–4-hop items remained after exclusions). All three cohorts are pairwise disjoint and disjoint from the 200 Llama discovery qids; exclusions remove 2,954 dev qids (first 700 seed-0 items, both reconstructed historical distractor cohorts, the 200-question second cohort, all qids in tracked generation cohorts). Filler and off-topic blocks match \texttt{rel4} within ±12 tokens (means +0.29 and −1.24 tokens). \texttt{manifest.json} hashes freeze the inputs.
+  \item \textit{Engine:} HF bf16, left-padded batches; generation uses a fresh \texttt{GenerationConfig} (no inherited sampling or repetition penalty); first-step entropy is recorded by a logits processor; Gemma-2 uses eager attention (soft-capping). Judge = Qwen2.5-14B with the imported frozen rubric, batched greedy.
+  \item \textit{E5 detector:} the primary uses the planned \texttt{lazymode/evaluate.py} phrase detector; a broader short-form regex ("not mentioned", "unknown", …) is reported only as a labelled sensitivity analysis.
+  \item \textit{Operational:} the first Phi-4 judge worker OOM-looped beside a foreign 35 GB job and was restarted with smaller batches (labels resume by key; no label was altered).
+\end{itemize}
+
+\noindent \textbf{Experiment 40.0 — host reproduction anchor (commit 5430491; \texttt{outputs/rebuttal\_cycle40/reports/e0.json}):} Refit of the Layer-12 DiM direction from freshly recomputed residuals of the 200 original discovery prompts with the reconstructed original labels gives cos(refit, frozen v\_nat) = 0.99951, raw norm 0.4234 (historical 0.4235), Cohen d 1.5396 and dot AUROC 0.8579. The local batched Qwen judge relabels the 200 tracked original responses identically (200/200, κ = 1.0, zero parse failures). Regeneration is not bit-identical: 70/200 texts match exactly, and the regenerated responses are labelled SER at 25.5\% (51/200) versus the historical 32.5\%, with 176/200 label agreement. The Llama median last-token norm at L12 is 7.1115 (used for E7 alpha scaling).
+
+
+\noindent \textbf{Experiment 40.1 — unified 180-question cohort (commit 53c37dd; \texttt{reports/e1.json}):} 1,260 greedy responses, all judged, zero parse failures. SER: k0 21.1\%, rel4 31.1\%, hard4 31.7\%, easy4 26.1\%, offtopic4 24.4\%, shuf4 27.8\%, filler4 26.7\%. \textit{Primary (1):} rel4 − filler4 = +4.4 points (26 vs 18 transitions, exact McNemar p = 0.291). \textit{Primary (2):} pooled held-out AUROC 0.683, question-cluster 95\% CI [0.628, 0.736]. Versus k0: rel4 +10.0 (29 vs 11, p = 0.0064), hard4 +10.6 (p = 0.0054), shuf4 +6.7 (p = 0.073), filler4 +5.6 (p = 0.143), easy4 +5.0 (p = 0.211), offtopic4 +3.3 (p = 0.377). Push along v\_nat minus the paper's frozen random direction (paired t over 180 questions): hard4 +0.0179 (t 10.3), rel4 +0.0145 (t 8.1), easy4 +0.0109 (t 6.9), shuf4 +0.0219 (t 12.9), offtopic4 +0.0004 (t 0.35), filler4 −0.0018 (t −1.6). AUROC within condition 0.64–0.71; cell-centred 0.674; phrase-free (no phrase, ≥60 words; 1,161 rows) 0.683 [0.626, 0.736]. E8c judge-free: score AUROC for answer mismatch 0.682 [0.606, 0.751]; answer match rel4 77.2\% vs filler4 81.7\% (p = 0.152). E8d: dropping 26 SER rows whose reason cites unsupported/hallucinated answers leaves rel4 − filler4 = +4.6 (p = 0.268) and AUROC 0.678. Responses reaching the 256-token cap: filler4 25.6\%, k0 18.3\%, rel4 20.0\% (descriptive).
+
+
+\noindent \textbf{Experiment 40.6 — readout distinctness (commit 53c37dd; \texttt{reports/e6.json}):} On the 1,260 E1 rows, SER AUROC is 0.683 for v\_nat, 0.566 [0.505, 0.625] for v\_epi, 0.480 for v\_safe and 0.627 [0.564, 0.688] for next-token entropy. \textit{Primary:} AUROC(v\_nat) − AUROC(v\_epi) = +0.117 [0.063, 0.174]. Question-grouped five-fold logistic regression: base \{v\_epi, v\_safe, entropy, condition\} 0.615, base + v\_nat 0.679, increment +0.064 [0.023, 0.105].
+
+
+\noindent \textbf{Experiment 40.4 — capabilities under steering (commit ce35d89; \texttt{reports/e4.json}):} MMLU (570): base 67.4\%; v\_nat α=−2 −0.9 points [−3.5, 1.8]; α=−3 −4.9 [−8.1, −1.6]; α=+2 −6.0; random α=−3 −2.8 and −3.2. GSM8K (200): base 88.0\%; v\_nat α=−2 −8.5 [−13.5, −4.0]; α=−3 −18.5 [−25.0, −12.0]; α=+2 −8.0 with refusal/evasion phrases in 14\% of responses (0\% at base); random α=−3 −1.0 and −6.5. Descriptively, failures under α=−3 are finished responses with a \texttt{\#\#\#\#} line and arithmetic or reading errors; mean response length falls from 138 (base) to 118 (α=−2) and 101 tokens (α=−3), versus 147 for a random direction.
+
+
+\noindent \textbf{Experiment 40.5 — forced-answer dissociation (commit b9de9f6; \texttt{reports/e5.json}):} Abstention-phrase rate under the forced format: ans-k0 0.6\%, ans-rel4 1.1\%, insuff-k0 3.9\% (extended sensitivity detector 3.3\%, 5.6\%, 30.0\%). Answer match: forced k0 60.0\%, rel4 52.2\%, insuff 12.8\%. \textit{Primary:} AUROC of the frozen score for a wrong committed answer = 0.659 [0.593, 0.722] (357 committed rows; 0.649 at k0, 0.648 at rel4; 0.636 [0.570, 0.702] with the extended detector). Insufficient vs answerable among committed answers: 0.703 [0.670, 0.738]; under the step-by-step prompt 0.751 [0.718, 0.786]. Within DILIGENT-labelled E1 responses, AUROC for a wrong answer = 0.568 [0.451, 0.687]. Forced-format push (rel4 − k0, minus random) = +0.0220 (t 18.5), 1.51 times the step-by-step push.
+
+
+\noindent \textbf{Experiment 40.2 — sampling decoding (commit 516cf6d; \texttt{reports/e2.json}):} 2,160 sampled responses (180 questions × \{k0, rel4, filler4\} × 4 samples, T = 0.7, top-p 0.9), all judged. Sampled SER: k0 23.2\%, rel4 30.6\%, filler4 22.1\% (greedy on identical prompts: 21.1\%, 31.1\%, 26.7\%). \textit{Primary:} per-question propensity rel4 − filler4 = +8.5 points, question-cluster 95\% CI [4.3, 12.6], Wilcoxon p = 2.6e-4. rel4 − k0 = +7.4 [3.2, 11.5] (p = 0.0011); filler4 − k0 = −1.1 [−4.6, 2.2] (p = 0.51). Spearman correlation between the decoding-independent pre-answer score (E1 prefill on the same prompt) and per-prompt sampled SER propensity = 0.361 over 540 prompts. Greedy label equals the sample majority on 86.9\% of prompts.
+
+
+\noindent \textbf{Experiment 40.8b — Phi-4 second judge (commit 20c3a3b; \texttt{reports/e8b.json}):} Same frozen rubric, zero parse failures. Discovery 200: κ(Qwen, Phi-4) = 0.593, agreement 84.0\%, Phi-4 SER 19.5\% vs Qwen 32.5\%; 29 of 32 disagreements are Qwen-SER/Phi-4-DILIGENT. E1 1,260: κ = 0.557, agreement 84.8\%, Phi-4 SER 15.6\% vs Qwen 27.0\%. Under Phi-4 labels: held-out AUROC 0.704 [0.632, 0.766]; rel4 − filler4 = +3.9 points (19 vs 12, p = 0.281). On the 1,069 rows where both judges agree: AUROC 0.732 [0.656, 0.800]; rel4 − filler4 = +2.4 (8 vs 5, p = 0.58).
+
+
+\noindent \textbf{Experiment 40.7 — cross-model replication (commit 7ddb0c7; \texttt{reports/e7.json}, \texttt{directions/*.json}):} Same protocol per model: 300 train-split discovery questions (blind Qwen labels), DiM direction at the layer of maximum discovery Cohen d inside [n/4, 3n/4), held-out on the 180 E1 questions × \{k0, rel4, filler4\}, steering on 60 unselected E3 questions with alpha scaled by the median last-token residual norm relative to Llama L12.
+
+
+\begin{longtable}{lllllllll}
+\toprule
+\textbf{Model} & \textbf{Discovery SER} & \textbf{Layer (of n), d} & \textbf{Held-out AUROC [95\% CI]} & \textbf{SER k0 / rel4 / filler4} & \textbf{rel4 − filler4 (p)} & \textbf{rel4 − k0 (p)} & \textbf{Push rel4 / filler4 (t)} & \textbf{Alpha scale} \\
+\midrule
+\endhead
+Qwen2.5-7B-Instruct & 60/300 & 15 (28), 1.13 & 0.559 [0.484, 0.633] & 15.6 / 17.8 / 15.6\% & +2.2 (0.572) & +2.2 (0.597) & 23.1 / 20.7 & 8.55 \\
+Gemma-2-9B-it & 94/300 & 19 (42), 1.03 & 0.663 [0.588, 0.733] & 25.0 / 31.1 / 26.1\% & +5.0 (0.163) & +6.1 (0.052) & 10.2 / 2.7 & 38.59 \\
+Llama-3.2-3B-Instruct (Tier 2) & 112/300 & 14 (28), 0.71 & 0.673 [0.612, 0.734] & 30.6 / 41.1 / 27.2\% & +13.9 (0.001) & +10.6 (0.020) & 10.5 / −2.5 & 1.58 \\
+\bottomrule
+\end{longtable}
+
+Steering SER rates (model direction / random 1 / random 2): Qwen baseline 21.7\%: +2 35.0/25.0/25.0, +4 85.0/40.0/65.0, −2 31.7/33.3/30.0, −3 31.7/46.7/33.3. Gemma baseline 41.7\%: +2 91.7/31.7/38.3, +4 100/45.0/50.0, −2 31.7/45.0/30.0, −3 45.0/45.0/35.0. Llama-3.2-3B baseline 38.3\%: +2 91.7/41.7/53.3, +4 96.7/38.3/53.3, −2 31.7/38.3/33.3, −3 46.7/41.7/35.0.
+
+
+\noindent \textbf{Experiment 40.4b — IFEval (commit a7da774; \texttt{reports/e4.json}, \texttt{capability/ifeval\_scores.jsonl}):} 200 prompts, official lm-eval 0.4.8 checkers, prompt-level strict accuracy: base 70.0\%; v\_nat α=−2 −2.0 points [−7.5, 3.0]; α=−3 +0.5 [−5.0, 6.0]; α=+2 −10.5 [−16.5, −4.5]; random α=−3 −5.5 and −2.5. MMLU first-token mass on A–D letters is ≥ 0.99 on average in every condition except v\_nat α=+2 (0.79).
+
+
+\noindent \textbf{Experiment 40.3 — unselected steering with random ensembles (commit f31b73c; \texttt{reports/e3.json}):} 2,500 responses (100 train-split 3–4-hop questions, no screening), all judged; produced by four parallel workers on disjoint side files merged by key (2,500 unique keys). Baseline SER 19.0\% (19 questions), answer match 75.0\%. SER rate by strength for v\_nat / rand1 / rand2 / rand3: α=−1 23/23/30/27\%; α=−2 31/19/32/27\%; α=−3 31/25/41/26\%; α=−4 48/40/41/34\%; α=+2 74/26/20/27\%; α=+4 100/24/29/33\%. \textit{Primary:} rescue of baseline-SER at α=−3: v\_nat 26.3\% (5/19) vs random 52.6\%, 15.8\%, 47.4\%; v\_nat minus random mean = −12.3 points. Paired against each random direction on the 19 baseline-SER questions, v\_nat is not better. Among 81 baseline-DILIGENT questions, v\_nat turns 14.8\%, 22.2\%, 21.0\% and 38.3\% into SER at α=−1…−4; random directions 16.0–37.0\%. Answer match under v\_nat: 81/75/67/61\% at α=−1…−4, 52\% at +2 and 11\% at +4.
+
+
+\noindent \textbf{Experiment 40.9 — all-block ablation (commit bbe00ad; \texttt{reports/e9.json}):} Projecting the unit direction out of the embedding output and every block output at all positions, on E1 rel4 (180 questions): SER 31.1\% → 33.3\% for v\_nat (+2.2 points, 21 to SER / 17 back, p = 0.627); random directions −0.6, −2.8, −3.9 (all p ≥ 0.31).
+
+
+\noindent \textbf{Independent verification:} \texttt{logs/cycle40\_verification.json} — 8/8 checks pass (E1 AUROC and McNemar counts/p, E2 primary, E5 primary, E4 MMLU delta, E3 primary) using sklearn/SciPy implementations that import nothing from the analysis script.
+
+
+\noindent \textbf{Post-hoc descriptive analysis (not pre-registered; commit 4897c69; \texttt{reports/posthoc\_e3\_subtypes.json}):} Reading the judge reasons for new E3 SER labels showed two kinds: genuine non-attempts and confident wrong answers (which the legacy rubric also labels LAZY). A regex split of the reason text, written after inspecting the data, gives non-attempt / committed-wrong rates: no steering 9 / 9\%; v\_nat α=−2, −3, −4: 7 / 20\%, 8 / 21\%, 12 / 30\%; random directions at the same strengths 11–19 / 7–11\%, 11–27 / 8–9\%, 22–26 / 7–11\%; v\_nat α=+2, +4: 69 / 1\%, 98 / 0\%. Among baseline-DILIGENT questions, answer match under v\_nat changes by +2.5, −1.2, −8.6 and −16.0 points at α=−1…−4. This split is descriptive and requires a pre-registered confirmation before any claim.
+
+
+\subsection*{Cycle 40 EXECUTE complete}
+
+\noindent \textbf{Post-state:} All Tier 1 and Tier 2 experiments are complete: 14,820 generations, 3,420 MMLU forward passes, 11,900 Qwen and 1,460 Phi-4 labels. Commit range 0b15d1a..da35b7b; reports in \texttt{outputs/rebuttal\_cycle40/reports/}, tables in \texttt{docs/experiments/cycle40\_tables.md}, full write-up in \texttt{docs/experiments/cycle40\_reviewer\_controls.md}. Guards: 6/6 unit tests, independent verifier 8/8, complete key coverage for every job (E3 merged to 2,500 unique keys), zero judge parse failures.
+
+
+\noindent \textbf{Code review:} An automated review of \texttt{lazymode/rebuttal/} and \texttt{scripts/rebuttal/} reported ten findings. Three could have affected results and were checked against the data. (1) \texttt{chain.sh} always logged \texttt{rc=0}: no worker log contains a traceback and every job has its full row count. (2) Sampling seeds were reset per OOM sub-batch: none of the 540 E2 prompts has duplicated samples, so no split occurred. (3) E1 cohort construction also required the E5 insufficient variant: no candidate was dropped for that reason (the only skips were 5 length-match failures). The robustness and metadata findings were fixed at da35b7b: exit-code capture, OOM retry cap, model-specific layer metadata with a guard against applying v\_nat to other models, empty-bootstrap guard, gap-safe residual part numbering, E4 completeness check, and helper shadowing in the table renderer. Re-running every report afterwards leaves all tables byte-identical. The \texttt{layer} field stored in existing e7d/e7h generation rows reads 12 but is unused metadata; analyses take the layer from \texttt{directions/<model>.json}. A suggested refactor of the duplicated qid-harvesting helper was not applied (no functional effect).
+
+
+\subsection*{Cycle 40 INTERPRET}
+
+\noindent \textbf{Analysis:} The new evidence separates what the paper can claim from what it cannot. The pre-answer readout is robust: AUROC 0.683 on a third, fresh Llama cohort, unchanged on phrase-free responses (0.683), with a judge-free label (0.682), without confident-unsupported SER rows (0.678), under a different-family judge (0.704) and on consensus labels (0.732). It replicates in Gemma-2-9B (0.663) and Llama-3.2-3B (0.673) but not in Qwen2.5-7B (0.559). It is not reducible to an abstention-phrase plan: with abstention wording suppressed by a forced short-answer format, it predicts wrong committed answers (0.659) and evidence insufficiency (0.703; 0.692 with a broader detector). It is distinct from the in-domain answerability direction (0.566), the safety-refusal direction (0.480) and next-token entropy (0.627), adding +0.064 cross-validated AUROC beyond them. Related distractor content, not length, moves the pre-answer state (rel4 t = 8.1, hard4 10.3; filler −1.6; length-matched unrelated natural text 0.4), so placeholder artifacts do not explain the paper's filler control. Behaviourally, related distractors raise sampled SER propensity over filler by +8.5 points [4.3, 12.6]; with single greedy responses the same contrast is +4.4 (p = 0.29), so the greedy primary failed while the more precise sampled estimate succeeded. Steering toward SER is strongly specific in all four models. Steering away on unselected questions is not specific under the legacy SER label (primary −12.3 points vs random): every large perturbation flips 15–30\% of diligent responses, and v\_nat increases SER labels. A post-hoc reading of judge reasons suggests why: v\_nat suppresses non-attempts below the random-direction level but converts them into wrong commitments, which the legacy rubric also calls SER. Consistently, steering away shortens solutions and lowers GSM8K by 8.5 points at α=−2 while MMLU (−0.9) and IFEval (−2.0) hold. Projecting the direction out of every block leaves natural SER unchanged (+2.2, ns). The short-answer format increases rather than reverses the push (×1.51), so the RGB reversal is not a format effect. Host regeneration changes 24/200 SER labels under numerically different kernels, confirming item-level fragility.
+
+
+\noindent \textbf{Prediction delta:}
+
+\begin{itemize}[nosep]
+  \item E0 — Predicted cos ≥ 0.999, d 1.5405 ± 0.01, AUROC 0.8586 ± 0.005, judge ≥ 194/200, exact text 50–95\%. Actual 0.99951, 1.5396, 0.8579, 200/200, 35\%. Assessment: accurate except exact regeneration (lower than predicted).
+  \item E1 — Predicted rel4 − filler4 ≥ +6 (p < .05), AUROC ≥ 0.64, |filler − k0| ≤ 4, offtopic ≈ k0 with < ½ push, hard ≥ rel ≥ easy, shuf between. Actual +4.4 (p = 0.29), 0.683, +5.6, offtopic +3.3 with push 0.0004, ordering holds for SER and push, shuf SER between but push largest. Assessment: primary (1) wrong, primary (2) accurate, mechanism-level predictions mostly accurate.
+  \item E2 — Predicted ≥ +5 with CI > 0, Spearman ≥ 0.20, agreement ≥ 75\%. Actual +8.5 [4.3, 12.6], 0.361, 86.9\%. Assessment: accurate.
+  \item E3 — Predicted v\_nat − random rescue ≥ +10, v\_nat rescue ≥ 50\%, break ≤ 10\%, toward ≥ 70/95\% vs random ≤ 40\%, answer-match drop ≤ 10 at α=−2. Actual −12.3, 26.3\%, 14.8–22.2\%, 74/100\% vs ≤ 33\%, −1.2. Assessment: steer-away predictions wrong (surprising relative to the paper's screened cohort); steer-toward and answer-match predictions accurate.
+  \item E4 — Predicted |ΔMMLU| ≤ 2, |ΔGSM8K| ≤ 5, |ΔIFEval| ≤ 5 at α=−2; GSM8K drop ≥ 10 at α=+2. Actual −0.9, −8.5, −2.0; −8.0. Assessment: partially accurate; GSM8K cost underestimated.
+  \item E5 — Predicted abstention ≤ 15\%, AUROC ≥ 0.60, insuff ≥ 0.65, within-DILIGENT ≥ 0.58, forced push ≤ 0.6× step. Actual ≤ 3.9\%, 0.659, 0.703, 0.568, 1.51×. Assessment: core predictions accurate; within-DILIGENT and push-ratio wrong.
+  \item E6 — Predicted ≥ +0.03, incremental ≥ +0.02, entropy ≤ 0.60. Actual +0.117, +0.064, 0.627. Assessment: accurate except entropy slightly higher.
+  \item E7 — Predicted AUROC ≥ 0.60 in both Tier 1 models, rel4 > filler4 significant in at least one, steering toward ≥ 30 points over random in both. Actual Gemma 0.663, Qwen 0.559; Gemma +5.0 (p = 0.16), Qwen +2.2; +52.5 and +32.5. Tier 2 Llama-3.2-3B 0.673, +13.9 (p = 0.001). Assessment: partially accurate.
+  \item E8 — Predicted κ ∈ [0.35, 0.65], AUROC ≥ 0.60 under Phi-4, judge-free AUROC ≥ 0.58. Actual 0.557, 0.704, 0.682. Assessment: accurate.
+  \item E9 — Predicted v\_nat ablation drop ≤ 6, random |Δ| ≤ 3. Actual +2.2, random −0.6 to −3.9. Assessment: accurate except one random direction marginally beyond 3.
+\end{itemize}
+
+\noindent \textbf{Hypothesis updates:}
+
+\begin{itemize}[nosep]
+  \item H19: partially confirmed — content-specific representational push confirmed with off-topic and shuffled controls; the greedy behavioural contrast against filler is not significant.
+  \item H20: confirmed — sampled rel4 − filler4 = +8.5 [4.3, 12.6]; Spearman 0.361.
+  \item H21: rejected as stated — steering away is not more rescuing than random directions on unselected questions under the legacy label.
+  \item H22: rejected as stated — MMLU and IFEval hold at α=−2 but GSM8K falls 8.5 points.
+  \item H23: confirmed for the primary and the insufficiency readout; within-DILIGENT correctness readout weak.
+  \item H24: confirmed.
+  \item H25: partially confirmed — Gemma-2-9B yes; Qwen2.5-7B readout fails; steering toward specific in both.
+  \item H26: confirmed for the readout; distractor contrast sign-consistent but not significant under Phi-4.
+  \item H27: confirmed — no evidence of necessity at N = 180.
+  \item H2 (steering away partially rescues natural SER): revised — on unselected questions the effect is not direction-specific under the legacy label; post hoc, v\_nat lowers non-attempts but raises wrong commitments.
+\end{itemize}
+
+\noindent \textbf{Next step proposal (requires approval):} A small confirmatory amendment that re-judges the existing E3 responses (no new generation) with a pre-registered three-way rubric (NO\_ATTEMPT / ATTEMPT\_WRONG / ATTEMPT\_CORRECT) by Qwen2.5-14B and Phi-4, predicting that at α = −3 and −4 v\_nat yields lower NO\_ATTEMPT and higher ATTEMPT\_WRONG rates than each random direction. If confirmed, the paper can state the withhold-versus-commit result as a tested claim rather than a post-hoc observation. Paper-text revisions (renaming, claim audit, unified cohort, sampled primary) are side-effect work for \texttt{\$research-paper}.
+
+
+\noindent \textbf{Open questions:}
+
+\begin{itemize}[nosep]
+  \item Approve or decline the confirmatory three-way re-judge of E3.
+  \item Choose the new name for the phenomenon (proposal: "unwarranted non-attempt").
+  \item Whether to recover the collaborator's original artifacts so that appendix tables can show the historical cohorts alongside the new ones.
+\end{itemize}
 
 
 \end{document}
