@@ -1,0 +1,107 @@
+{
+ "status": "COMPLETE",
+ "n_gen": 720,
+ "n_judged": 0,
+ "n_expected": 720,
+ "abstention_phrase_rate": {
+  "forced_k0": 0.005555555555555556,
+  "forced_rel4": 0.011111111111111112,
+  "forced_insuff": 0.03888888888888889,
+  "step_insuff": 0.07222222222222222
+ },
+ "abstention_rate_extended_sensitivity": {
+  "forced_k0": 0.03333333333333333,
+  "forced_rel4": 0.05555555555555555,
+  "forced_insuff": 0.3,
+  "step_insuff": 0.15555555555555556
+ },
+ "sensitivity_auroc_wrong_committed_extended_detector": {
+  "auroc": 0.6362083391437735,
+  "ci95": [
+   0.5702627582312739,
+   0.7015953618547299
+  ],
+  "n_rows": 344,
+  "n_pos": 142,
+  "n_clusters": 176,
+  "valid_resamples": 10000
+ },
+ "answer_match": {
+  "forced_k0": 0.6,
+  "forced_rel4": 0.5222222222222223,
+  "forced_insuff": 0.12777777777777777,
+  "step_insuff": 0.3055555555555556
+ },
+ "primary_auroc_wrong_committed": {
+  "auroc": 0.6585435962951134,
+  "ci95": [
+   0.5927236343549417,
+   0.7215439018406612
+  ],
+  "n_rows": 357,
+  "n_pos": 155,
+  "n_clusters": 180,
+  "valid_resamples": 10000
+ },
+ "auroc_wrong_committed_forced_k0": 0.6486697965571205,
+ "auroc_wrong_committed_forced_rel4": 0.6475430597771024,
+ "auroc_insuff_vs_answerable_committed": {
+  "auroc": 0.7027109248242294,
+  "ci95": [
+   0.6696854718766901,
+   0.7379664683612763
+  ],
+  "n_rows": 344,
+  "n_pos": 172,
+  "n_clusters": 172,
+  "valid_resamples": 10000
+ },
+ "auroc_insuff_vs_answerable_all": {
+  "auroc": 0.7053395061728395,
+  "ci95": [
+   0.6732368827160493,
+   0.7399706790123457
+  ],
+  "n_rows": 360,
+  "n_pos": 180,
+  "n_clusters": 180,
+  "valid_resamples": 10000
+ },
+ "forced_push_minus_random": {
+  "mean": 0.021950032806489616,
+  "sem": 0.001187085652503937,
+  "t": 18.490690002183158,
+  "n": 180,
+  "p_two_sided": 2.2156350142510876e-43
+ },
+ "step_push_minus_random": {
+  "mean": 0.014508873898173786,
+  "sem": 0.001792950627123995,
+  "t": 8.092177039725252,
+  "n": 180,
+  "p_two_sided": 8.64318796001005e-14
+ },
+ "forced_over_step_push_ratio": 1.5128695004546453,
+ "step_auroc_insuff_vs_k0": {
+  "auroc": 0.7505555555555555,
+  "ci95": [
+   0.7179629629629629,
+   0.7861419753086419
+  ],
+  "n_rows": 360,
+  "n_pos": 180,
+  "n_clusters": 180,
+  "valid_resamples": 10000
+ },
+ "within_diligent_auroc_wrong": {
+  "auroc": 0.5680557066695681,
+  "ci95": [
+   0.4512882681520789,
+   0.686568487452417
+  ],
+  "n_rows": 920,
+  "n_pos": 101,
+  "n_clusters": 170,
+  "valid_resamples": 10000
+ }
+}
