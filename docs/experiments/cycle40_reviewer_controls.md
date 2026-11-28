@@ -2,7 +2,7 @@
 
 **Status:** COMPLETE (Tier 1 and Tier 2). **Plan and predictions:** RSD.md Cycle 40 PLAN, committed at `6402374` before any run; approval recorded at `952ecce`. **Code:** `lazymode/rebuttal/`, `scripts/rebuttal/`. **Per-experiment JSON:** `outputs/rebuttal_cycle40/reports/<exp>.json` (in git). **All tables below are generated from those JSON files** by `scripts/rebuttal/make_tables.py` (copy in `docs/experiments/cycle40_tables.md`). Raw generations, judge labels and residuals are in `outputs/rebuttal_cycle40/{gen,judge,resid}/` (git-ignored).
 
-> **Update 2026-11-28 (Cycle 41):** steering away was re-scored with a pre-registered three-way label (no attempt / wrong attempt / correct attempt). Under that label, the direction specifically controls whether the model commits to an answer, and the renamed construct keeps the readout. See §9, which supersedes the post-hoc wording of item 5 and claim C7.
+> **Update 2026-11-28 (Cycle 41):** steering away was re-scored with a pre-registered three-way label (no attempt / wrong attempt / correct attempt). Under that label, the direction specifically controls whether the model commits to an answer, and the renamed construct keeps the readout. See §9, which supersedes the post-hoc wording of item 5 and claim C7. **Update (Cycle 42):** allowing cut-off responses to continue to 1,024 tokens leaves these conclusions intact and makes the distractor-versus-filler result hold under both judges; see §10.
 
 ## 中文摘要
 
@@ -360,3 +360,55 @@ Truncation:
 | First Qwen launch failed | OOM while loading on GPU 2 | another user's job took the card at the same moment (45.8 + 17.5 GB) | relaunched on GPU 1; nothing had been written | `logs/cycle40_c41_qwen.log` |
 | Phi-4 slower than Qwen | ≈100 rows/min | shared card | second Phi-4 worker on GPU 4 for E2; first worker stopped by PID after the discovery set, so E2 had a single writer | first worker log: "e2: 0 new labels" |
 | Early analysis ran on 2,080/2,160 Qwen E2 labels | report status INCOMPLETE | wait loop matched a stale "CHAIN DONE" line from the failed launch (chain logs append) | re-ran after the chain finished; only complete reports are cited | `c41_partB.json` status COMPLETE |
+
+## 10. Cycle 42 addendum — 1,024-token budget and human audit packet (2026-11-28)
+
+**Plan:** `a99e205`, committed before any continuation. **Execute:** `7fbc820`. **Interpret:** `63f0676`.
+- Method: every response that stopped at 256 tokens without finishing (E1 246, E2 430, E3 425) was continued from its own text, with the same steering, up to 1,024 tokens in total. Finished responses are unchanged.
+- Labels: only the continued responses were re-labeled, by both judges, with the frozen three-way rubric (judge input limit 12,000 characters).
+- Reports: `reports/c42_{partA,partB,budget}.json`.
+- Verification: `logs/cycle42_verification.txt` (7/7).
+
+### 中文摘要
+- **截断不是"不作答"的主要原因。** 允许被截断的回答继续写到 1024 token 后，只有 25%（Qwen）/ 35%（Phi-4）的"不作答"给出了答案，其余是重复循环、只列步骤或始终不下结论。E1 的"不作答"比例只从 32.4% 降到 28.3%。三条失败的预测（P1、P2、P7）都朝同一个方向：截断的影响比我预计的小，这反而说明这个标签测的确实是"不作答"。
+- **核心结果在 1024 token 下都成立：**
+  - 读出 AUROC 为 0.669 / 0.720，只看写完的回答为 0.673 / 0.728；
+  - 远离方向相对随机方向，把"不作答"降低 24 / 8.5 个点（6/6 组比较成立），同时"答错"增加 15 / 7.5 个点；
+  - **采样解码下，相关干扰比填充多 +8.9（Qwen，[4.6, 13.2]）/ +3.8（Phi-4，[0.4, 7.1]）个点，两个评审下都显著。** 填充和无干扰在两个评审下都没有差别。Cycle 41 里 Phi-4 不显著，原因是 256 token 截断。
+- **两个评审的基础比例差距（约 28% 对 15%）不是截断造成的**，需要人工核对来裁定。150 条盲标材料已经准备好（`outputs/rebuttal_cycle40/audit_c42/`，不进 git），需要两位标注者。
+
+| Endpoint (1,024 tokens) | Qwen | Phi-4 | Prediction | Verdict |
+|---|---|---|---|---|
+| Truncated non-attempts that become attempts (P1) | 25.1% (55/219) | 35.5% (50/141) | 35–75% | failed (fewer than predicted) |
+| E1 non-attempt rate (P2) | 28.3% (from 32.4%) | 15.2% (from 18.2%) | 15–27% | failed by 1.3 points |
+| AUROC no attempt vs attempt (P3) | 0.669 [0.612, 0.722] | 0.720 [0.658, 0.774] | ≥ 0.62 | confirmed |
+| … among finished responses (1,202 rows) | 0.673 | 0.728 | — | holds |
+| AUROC no attempt vs wrong attempt (P4) | 0.620 [0.548, 0.690] | 0.657 [0.576, 0.733] | ≥ 0.58 | confirmed |
+| E3 Δ no attempt, v_nat − random (P5) | −24.4 [−30.0, −18.9] | −8.5 [−13.0, −4.0] | CI < 0 | confirmed (6/6 under both judges) |
+| E3 Δ wrong attempt | +14.6 [7.7, 21.7] | +7.5 [1.0, 14.0] | CI > 0 | confirmed |
+| E3 Δ correct attempt | +9.8 [2.7, 17.2] | +1.0 [−6.0, 8.0] | — | judge-dependent |
+| E2 sampled NA rel4 − filler4 (P6) | +8.9 [4.6, 13.2], p = 1.5e-4 | +3.8 [0.4, 7.1], p = 0.039 | ≥ +3 | confirmed, both judges |
+| E2 sampled NA filler4 − k0 | −0.7 [−3.8, 2.4] | +1.8 [−0.8, 4.4] | — | no filler effect |
+| Judge gap in E1 NA rate (P7) | 13.2 points (14.2 at 256) | | < 10 | failed |
+| E1 still unfinished at 1,024 (P8) | 4.6% | | < 10% | confirmed |
+
+Steering toward still produces only non-attempts: 82% at +2 and 100% at +4, against 14–24% for random directions at +4. The pre-answer score also predicts which responses will run past 256 tokens (AUROC 0.643, descriptive).
+
+**Human audit packet** (`outputs/rebuttal_cycle40/audit_c42/`, git-ignored):
+- Contents: `instructions.md`, `packet.md` (150 blinded items: question, gold answer, response) and `annotation_template.csv`.
+- Strata: 60 where the judges disagree, 45 both no-attempt, 45 both attempt; from 180 / 184 / 896 in the population.
+- To score: two annotators save `annotator_1.csv` and `annotator_2.csv`, then run `python scripts/rebuttal/score_c42_audit.py`.
+- Pre-registered checks:
+  - human–human κ ≥ 0.60;
+  - the human base rate lies between the two judges;
+  - at least one judge reaches κ ≥ 0.60 against the human consensus.
+
+### Revised definition for the paper
+An **unwarranted non-attempt** is a response that commits to no final answer within 1,024 tokens on a question whose supporting passages are all in context, labeled with the three-way rubric. The 256-token results are reported as a continuity analysis.
+
+### Run log (Cycle 42)
+
+| Issue | Symptom | Root cause | Fix | Evidence |
+|---|---|---|---|---|
+| Two writers on the Phi-4 E1 label file | early E1 judge (GPU 4) still running when the queued judges started | the early judge took longer than expected on 1,024-token inputs beside a foreign job | early worker stopped by exact PID mid-batch; file checked | 1,260 unique keys, 0 duplicates, 0 corrupted lines |
+| Plan typo | plan said 13.8-point judge gap | gap computed on the analysis rows is 14.2 | recorded in RSD EXECUTE | P7 threshold unaffected |
