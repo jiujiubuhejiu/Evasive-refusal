@@ -1,7 +1,7 @@
 # Research State Document
 
-## Status: EXECUTING
-## Phase: EXECUTE
+## Status: WAITING_HUMAN
+## Phase: INTERPRET
 ## Cycle: 41
 
 ## Research Goal
@@ -95,9 +95,9 @@
 | H25 | A layer-matched diff-of-means SER direction in Qwen2.5-7B-Instruct and Gemma-2-9B-it predicts held-out SER (AUROC >= 0.60) and steers SER more than random directions. | partially confirmed (Cycle 40) | reports/e7.json: Gemma 0.663, Qwen 0.559, Llama-3B 0.673 |
 | H26 | The E1 distractor and readout results hold under judge-free endpoints, without confident-unsupported SER rows, and (Tier 2) under a different-family Phi-4 judge. | confirmed for readout (Cycle 40) | reports/e8b.json: Phi-4 AUROC 0.704, kappa 0.557; e1 judge-free 0.682 |
 | H27 | Projecting v_nat out of every block does not substantially reduce naturally occurring SER under related distractors at N = 180 (no evidence of necessity). | confirmed (Cycle 40) | reports/e9.json: +2.2 pts ns |
-| H28 | Steering away along v_nat lowers no-attempt responses and raises wrong committed answers relative to norm-matched random directions (withhold-versus-commit), under a pre-specified three-way label. | pending (Cycle 41) | reports/c41_partA.json |
-| H29 | The frozen pre-answer score predicts unwarranted non-attempts (three-way NO_ATTEMPT) on held-out questions, including against ordinary wrong attempts. | pending (Cycle 41) | reports/c41_partB.json |
-| H30 | Related distractors raise the sampled non-attempt rate over length-matched filler. | pending (Cycle 41) | reports/c41_partB.json |
+| H28 | Steering away along v_nat lowers no-attempt responses and raises wrong committed answers relative to norm-matched random directions (withhold-versus-commit), under a pre-specified three-way label. | confirmed (Cycle 41); correctness gain not established | reports/c41_partA.json: dNA -30.1 / -13.2, dAW +17.8 / +10.0 (Qwen / Phi-4) |
+| H29 | The frozen pre-answer score predicts unwarranted non-attempts (three-way NO_ATTEMPT) on held-out questions, including against ordinary wrong attempts. | confirmed (Cycle 41) | reports/c41_partB.json: 0.663 / 0.721; vs wrong attempt 0.621 / 0.664 |
+| H30 | Related distractors raise the sampled non-attempt rate over length-matched filler. | partially confirmed (Cycle 41) | reports/c41_partB.json: Qwen +5.7 [1.4,10.0]; Phi-4 +1.9 [-1.9,5.8] |
 
 ---
 
@@ -2646,6 +2646,8 @@ Human requested running repaired code for a smoke test, with design weaknesses c
 - 2026-11-27, Cycle 40 outcome: all Tier 1/Tier 2 experiments complete (commits 0b15d1a..da35b7b). Interpretation and a proposed confirmatory three-way re-judge of E3 await human review.
 
 - 2026-11-28, Cycle 41: The user answered the Cycle 40 open questions with "1-3都可以的": approve the three-way re-judge of E3, accept the new name "unwarranted non-attempt", and recover the collaborator artifacts. Recovery needs the user, because the cluster path is not mounted here. The AI added Part B (re-label E1/E2/discovery, no generation) so that the renamed construct matches its label; it is flagged for review.
+
+- 2026-11-28, Cycle 41 outcome: three-way labels complete (plan 1dc57c2, execute 8e0cf9a). Withhold-versus-commit is confirmed under both judges; the renamed construct keeps the readout. Open: the 1,024-token regeneration, a human audit and the artifact copy, all awaiting human review.
 
 ## Open Questions
 
@@ -13313,3 +13315,54 @@ Judge agreement on attempt versus no attempt: κ 0.609 on E1 and 0.593 on E2.
 No defect changes a reported number.
 
 ### Cycle 41 EXECUTE complete
+
+### Cycle 41 INTERPRET
+
+**Analysis:** The three-way label resolves the Cycle 40 steering paradox. Steering away along v_nat reduces non-attempts specifically: relative to norm-matched random directions it lowers NO_ATTEMPT by 30 points under Qwen and 13 points under Phi-4, in all 6 strength × direction comparisons, and the effect survives restriction to finished responses. The freed responses become commitments. They are wrong more often than under random perturbations (+18 / +10 points). Whether they are also correct more often depends on the judge (+12 under Qwen; +3, not significant, under Phi-4), and the judge-free answer mention shows no gain (−3 to −6 points). Steering toward produces non-attempts almost exclusively. Read together, the direction controls whether the model commits to an answer, not whether the answer is right. Cycle 40 found steering away "not specific" because the legacy rubric also counts confident unsupported answers as LAZY: 84% of legacy-LAZY responses under v_nat at α ≤ −3 are wrong commitments.
+
+The renamed construct ("unwarranted non-attempt" = three-way NO_ATTEMPT on answerable questions) keeps the readout. The frozen pre-answer score predicts it on the held-out cohort (0.663 Qwen; 0.721 Phi-4), phrase-free (0.659 / 0.717) and among finished responses (0.646 / 0.720). It separates non-attempts from ordinary wrong attempts (0.621 / 0.664) better than it separates wrong from correct attempts (0.561 / 0.591), which is the profile expected of a withhold-versus-commit signal.
+
+Distractor effects on non-attempts are weaker than on the legacy label and partly judge-dependent:
+- Related distractors raise sampled non-attempts over no distractors under both judges (+7.1 / +5.6 points, CIs above 0).
+- They raise them over length-matched filler only under Qwen (+5.7 [1.4, 10.0]); under Phi-4 it is +1.9 [−1.9, 5.8], and filler itself raises non-attempts by +3.6 [0.6, 6.8].
+- The content-versus-length conclusion therefore rests on the representational push (Cycle 40: related t = 8.1, filler −1.6, off-topic 0.4) and on Qwen labels. It is not judge-robust at the behavioural level for this label.
+
+Two measurement caveats follow:
+1. The judges disagree on how often non-attempts occur (Qwen ≈ 30%, Phi-4 ≈ 16% on E1/E3), although their item-level agreement is moderate (κ 0.59–0.66).
+2. More than half of the NO_ATTEMPT responses hit the 256-token cap before any final answer, against 3–10% of attempts. Some of these are long unexecuted plans or repeated steps; others may be diligent reasoning cut off. The paper's 256-token budget is therefore part of the operational definition and must be stated.
+
+**Prediction delta:**
+- A1 — Predicted pooled ΔNA < 0 with CI < 0 (about −8 to −12). Actual −30.1 [−36.2, −24.2] (Phi-4 −13.2 [−18.3, −8.0]). Assessment: direction accurate, magnitude larger than predicted under Qwen.
+- A2 — Predicted ΔAW > 0 with CI > 0. Actual +17.8 [10.6, 25.3] (Phi-4 +10.0 [3.2, 16.8]). Assessment: accurate.
+- A3 — Predicted ΔAC ≤ +3. Actual +12.3 [4.9, 19.9] (Phi-4 +3.2 [−3.8, 10.0]; judge-free mention −2.7 / −6.0). Assessment: wrong under the primary judge; not supported by the second judge or the judge-free metric, so no correctness claim is made either way.
+- A4 — Predicted ≥ 5/6. Actual 6/6 under both judges. Assessment: accurate.
+- A5 — Predicted ≥ 60% / ≥ 90% at +2 / +4, random ≤ 35%. Actual 83 / 100%, random ≤ 35% (Qwen). Assessment: accurate (Phi-4 56% at +2).
+- A6 — Predicted Phi-4 signs hold, κ ≥ 0.60. Actual signs hold, κ 0.664. Assessment: accurate.
+- A7 — Predicted ≥ 80% and ≥ 50%. Actual 83.4% and 83.5%. Assessment: accurate.
+- B1 — Predicted ≥ 0.65, CI lower > 0.55. Actual 0.663 [0.606, 0.715]. Assessment: accurate.
+- B2 — Predicted ≥ 0.60, CI lower > 0.50. Actual 0.621 [0.545, 0.695]. Assessment: accurate.
+- B3 — Predicted rel4 − filler4 CI > 0 and filler − k0 CI including 0. Actual +5.7 [1.4, 10.0] and +1.4 [−1.9, 4.7] (Qwen). Assessment: accurate under Qwen; fails under Phi-4.
+- B4 — Predicted positive sign. Actual +3.9. Assessment: accurate.
+- B5 — Predicted 50–85%. Actual 71.8% (Phi-4 46.5%). Assessment: accurate under Qwen.
+- B6 — Predicted ≥ 0.62. Actual 0.721. Assessment: accurate.
+
+**Hypothesis updates:**
+- H28: confirmed — v_nat steering away lowers non-attempts and raises wrong commitments relative to random directions under both judges; a correctness gain is not established.
+- H29: confirmed — 0.663 / 0.721; non-attempt versus wrong attempt 0.621 / 0.664.
+- H30: partially confirmed — related versus filler holds under Qwen (+5.7) but not under Phi-4 (+1.9); related versus no distractors holds under both.
+- H21 (Cycle 40, rejected as stated under the legacy label): explained — the non-specificity came from wrong commitments that the legacy rubric counts as SER.
+
+**Implications for the paper (side-effect work for `$research-paper`):**
+- Define the phenomenon as an unwarranted non-attempt with the three-way label. Report the legacy label as a secondary analysis.
+- State the steering result as "steering away turns non-attempts into commitments, not into correct answers". This matches the reviewer's own summary that steering away "makes the model attempt to answer, but does not result in correct answers".
+- Report the 256-token budget and the finished-only results.
+- Keep the distractor-versus-filler behavioural claim tied to the primary judge, and rest content-versus-length on the representational push.
+
+**Next step proposal (requires approval):**
+1. Regenerate the 180-question E1 cohort (7 contexts, greedy) and the E3 steering cohort with a 1,024-token budget, and re-label them with the frozen three-way rubric. This separates truncated reasoning from non-attempts. Cost: about 3,760 generations plus 7.5k judge calls, about 2–3 GPU-hours on shared cards.
+2. A blinded human audit of 150 three-way labels (stratified by judge disagreement) to settle the Qwen/Phi-4 base-rate gap.
+Neither is required for the author response; both would make the revision's main definition sturdier.
+
+**Open questions:**
+- Approve, modify or decline the 1,024-token regeneration and the human audit.
+- Provide the collaborator artifacts (cluster path not mounted on this host) if the appendix should show the original cohorts.
