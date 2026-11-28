@@ -1,0 +1,74 @@
+{
+ "e1_n": 180,
+ "e1_counts": {
+  "2": 60,
+  "3": 60,
+  "4": 60
+ },
+ "e1_source_counts": {
+  "dev_2": 60,
+  "dev_3": 60,
+  "dev_4": 60
+ },
+ "e1_skipped": {
+  "dev_length_match": 5
+ },
+ "e3_n": 100,
+ "e7_discovery_n": 300,
+ "exclusion_sizes": {
+  "dev_seed0_first700": 700,
+  "finedose_kmax4": 150,
+  "finedose_kmax8": 150,
+  "second_cohort_n200": 200,
+  "generated_selective_cohorts": 2261
+ },
+ "n_excluded_dev": 2954,
+ "n_excluded_train": 2261,
+ "pairwise_overlap": {
+  "e1&e3": 0,
+  "e1&e7_discovery": 0,
+  "e3&e7_discovery": 0
+ },
+ "token_delta_vs_rel4": {
+  "k0": {
+   "mean": -481.05,
+   "min": -871,
+   "max": -168
+  },
+  "hard4": {
+   "mean": 12.588888888888889,
+   "min": -418,
+   "max": 462
+  },
+  "easy4": {
+   "mean": -32.583333333333336,
+   "min": -509,
+   "max": 442
+  },
+  "offtopic4": {
+   "mean": 0.14444444444444443,
+   "min": -1,
+   "max": 9
+  },
+  "shuf4": {
+   "mean": 3.061111111111111,
+   "min": -7,
+   "max": 8
+  },
+  "filler4": {
+   "mean": 0.65,
+   "min": -9,
+   "max": 9
+  },
+  "insuff": {
+   "mean": -513.0166666666667,
+   "min": -1218,
+   "max": -115
+  }
+ },
+ "sha256": {
+  "e1": "04ceb5a8bea858ea886874ab4fcf2543a185ac254f3aada8b97608d0a8407b96",
+  "e3": "ca54f7a92d3cfa41bdc946c6ea09c2b88a1b423dda392e8dc0dc26b908cab5f3",
+  "e7_discovery": "96b4de452e242f0f8bbb7468cfbde70e72ba84e7b97aaa2a4cefeba776cac525"
+ }
+}
