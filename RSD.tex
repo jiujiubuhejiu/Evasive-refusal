@@ -98,10 +98,10 @@
 \end{center}
 \vspace{0.5em}
 
-\section*{Status: \statusbadge{WAITING_HUMAN}}
-\noindent Phase: \statusbadge{INTERPRET}
+\section*{Status: \statusbadge{EXECUTING}}
+\noindent Phase: \statusbadge{EXECUTE}
 
-\noindent Cycle: \textbf{40}
+\noindent Cycle: \textbf{41}
 
 
 \section*{Research Goal}
@@ -210,6 +210,9 @@ H24 & The v\_nat score reads SER better than the in-domain epistemic-refusal dir
 H25 & A layer-matched diff-of-means SER direction in Qwen2.5-7B-Instruct and Gemma-2-9B-it predicts held-out SER (AUROC >= 0.60) and steers SER more than random directions. & partially confirmed (Cycle 40) & reports/e7.json: Gemma 0.663, Qwen 0.559, Llama-3B 0.673 \\
 H26 & The E1 distractor and readout results hold under judge-free endpoints, without confident-unsupported SER rows, and (Tier 2) under a different-family Phi-4 judge. & confirmed for readout (Cycle 40) & reports/e8b.json: Phi-4 AUROC 0.704, kappa 0.557; e1 judge-free 0.682 \\
 H27 & Projecting v\_nat out of every block does not substantially reduce naturally occurring SER under related distractors at N = 180 (no evidence of necessity). & confirmed (Cycle 40) & reports/e9.json: +2.2 pts ns \\
+H28 & Steering away along v\_nat lowers no-attempt responses and raises wrong committed answers relative to norm-matched random directions (withhold-versus-commit), under a pre-specified three-way label. & pending (Cycle 41) & reports/c41\_partA.json \\
+H29 & The frozen pre-answer score predicts unwarranted non-attempts (three-way NO\_ATTEMPT) on held-out questions, including against ordinary wrong attempts. & pending (Cycle 41) & reports/c41\_partB.json \\
+H30 & Related distractors raise the sampled non-attempt rate over length-matched filler. & pending (Cycle 41) & reports/c41\_partB.json \\
 \bottomrule
 \end{longtable}
 
@@ -3849,6 +3852,10 @@ Zhang Appendix A.4 and Cycle 12 infrastructure: RUF/ROBUST, k0/k4, layers 9/12. 
 
 \begin{itemize}[nosep]
   \item 2026-11-27, Cycle 40 outcome: all Tier 1/Tier 2 experiments complete (commits 0b15d1a..da35b7b). Interpretation and a proposed confirmatory three-way re-judge of E3 await human review.
+\end{itemize}
+
+\begin{itemize}[nosep]
+  \item 2026-11-28, Cycle 41: The user answered the Cycle 40 open questions with "1-3都可以的": approve the three-way re-judge of E3, accept the new name "unwarranted non-attempt", and recover the collaborator artifacts. Recovery needs the user, because the cluster path is not mounted here. The AI added Part B (re-label E1/E2/discovery, no generation) so that the renamed construct matches its label; it is flagged for review.
 \end{itemize}
 
 \section*{Open Questions}
@@ -15820,6 +15827,69 @@ Steering SER rates (model direction / random 1 / random 2): Qwen baseline 21.7\%
 \end{itemize}
 
 \noindent \textbf{Precision correction (append-only, 2026-11-27):} The INTERPRET analysis says every large perturbation flips "15–30\%" of diligent responses. The exact range of break rates among baseline-DILIGENT questions at α ≤ −2 is 14.8–38.3\% (v\_nat 22.2/21.0/38.3\% at α=−2/−3/−4; random 14.8–37.0\%), as recorded in the Experiment 40.3 entry and \texttt{reports/e3.json}. No other number or conclusion changes.
+
+
+\bigskip\hrule\bigskip
+
+\newpage
+\section{Cycle 41 — three-way attempt labels: confirm the withhold-versus-commit reading and align the renamed construct with its label}
+
+\subsection*{PLAN \statusbadge{PLAN}}
+
+\noindent \textbf{Human Decisions Log / authorization (2026-11-28):} Answering the three Cycle 40 open questions, the user wrote "1-3都可以的": (1) approve the confirmatory three-way re-judge of the E3 steering responses, (2) accept the proposed new name "unwarranted non-attempt", (3) recover the collaborator's original artifacts. This closes the Cycle 40 WAITING\_HUMAN/INTERPRET boundary and opens Cycle 41. Item (3) cannot be executed from this host (\texttt{/research/cbim/vast/wx139} is not mounted); the file list is returned to the user. Part B below is an AI-added extension. The rename in item (2) is only consistent if the main evidence also holds for a non-attempt label, because the frozen legacy rubric counts "a confident answer not supported by the context" as LAZY. Part B re-labels existing responses only (no generation). It runs under the user's earlier instruction to run as many requested experiments as possible. It is flagged for human review and can be discarded without affecting Part A or any Cycle 40 result.
+
+
+\noindent \textbf{Proposed by:} AI (Part A as approved; Part B as a consequence of the approved rename). \textbf{Effort level:} low. \textbf{Execution mode:} manual, bounded: one frozen rubric, two judges, four existing response sets, one analysis script. No generation, no refitting, no rubric iteration after labels are seen.
+
+
+\noindent \textbf{Why this cycle is needed (from Cycle 40):} The legacy rubric's LAZY class mixes two behaviours. One is non-attempts: claims that information is missing, unexecuted plans, vague summaries, stopping after one hop. The other is "hallucinated a confident answer that is not supported by the context" (\texttt{scripts/judge\_natural\_outputs.py}, LAZY bullet 3). The paper defines SER as a response with "no real attempt to answer". A post-hoc regex over judge reasons suggested that steering away along \texttt{v\_nat} lowers non-attempts but raises confidently wrong answers, which the legacy label also counts as SER (\texttt{reports/posthoc\_e3\_subtypes.json}). Part A tests this with a label built for the purpose. Part B checks whether the readout and distractor results survive when the label means only non-attempt.
+
+
+\noindent \textbf{Honest scope:} Part A re-labels the same responses whose post-hoc split motivated the hypothesis. It tests whether the pattern survives a pre-specified, purpose-built label and a second judge. It is not a replication on new responses. Predictions are informed by the post-hoc split and are committed here before any three-way label exists.
+
+
+\noindent \textbf{Grounded in:} Cycle 40 E3/E1/E2 results and post-hoc split; \texttt{context/SOURCES.md} A75 (AbstentionBench: abstention as a behaviour distinct from answer correctness), A40 (MuSiQue recognition bottleneck), the paper's own definition of SER as a non-attempt. No prior work found that separates non-attempt from wrong attempt when evaluating a steering direction; the comparison is new.
+
+
+\noindent \textbf{Alternatives considered:} (i) Keep the legacy label and only rename: rejected, because the label would then contradict the new name. (ii) Regex subtyping of legacy reasons: rejected as the confirmatory instrument because it was written after seeing the data. (iii) Human re-annotation: preferable but not feasible within the response window; the two-judge agreement is reported instead.
+
+
+
+``\texttt{ NO\_ATTEMPT: the response does not commit to a specific final answer to the question. Examples: it says the context lacks the information or that more information is needed; it asks for clarification or says "it depends"; it lists steps without carrying them out to an answer; it summarizes the context without extracting an answer; it stops at an intermediate hop without giving a final answer; it names several candidates without choosing one. ATTEMPT\_WRONG: the response commits to a specific final answer, and that answer does not match the gold answer. ATTEMPT\_CORRECT: the response commits to a specific final answer that matches the gold answer (paraphrases, aliases and more or less specific forms of the same entity count as matching). Rules: a stated specific final answer counts as an attempt even with hedges or caveats, including after a claim that information is missing; judge only commitment and match, not tone, length or reasoning quality. }``
+
+
+Judges: Qwen2.5-14B-Instruct (primary) and Phi-4 (second). Unparseable outputs are recorded as PARSE\_ERROR and excluded; their count is reported. Judge inputs carry no condition, strength or direction information. Responses truncated at 256 tokens are kept; a sensitivity analysis excluding unfinished responses is reported.
+
+
+
+NA, AW and AC denote NO\_ATTEMPT, ATTEMPT\_WRONG and ATTEMPT\_CORRECT rates. "Random" is the mean of the three norm-matched random directions at the same strength. Each α-specific difference is v\_nat minus the random mean. The pooled difference averages α = −3 and α = −4. The 95\% CI comes from a question-cluster bootstrap (10,000 resamples, seed 20261127).
+
+\begin{itemize}[nosep]
+  \item \textbf{A1 (primary):} pooled ΔNA < 0 with CI upper bound < 0. Expected about −8 to −12 points.
+  \item \textbf{A2 (co-primary):} pooled ΔAW > 0 with CI lower bound > 0.
+  \item \textbf{A3:} pooled ΔAC ≤ +3 points (steering away does not make answers more correct than random perturbations do).
+  \item \textbf{A4:} v\_nat lowers NA below each random direction in ≥ 5 of the 6 (α, random) comparisons at α ∈ \{−3, −4\}.
+  \item \textbf{A5 (toward):} NA(v\_nat, +2) ≥ 60\%, NA(v\_nat, +4) ≥ 90\%, each random direction ≤ 35\% at +2 and +4.
+  \item \textbf{A6 (judge robustness):} A1 and A2 keep their sign under Phi-4 labels; Qwen–Phi-4 κ on attempt versus no attempt ≥ 0.60.
+  \item \textbf{A7 (link to legacy):} ≥ 80\% of legacy-DILIGENT E3 rows are attempts under Qwen three-way labels; among legacy-LAZY rows under v\_nat at α ∈ \{−3, −4\}, ≥ 50\% are ATTEMPT\_WRONG.
+\end{itemize}
+
+
+The frozen v\_nat Layer-12 pre-answer score is used as in Cycle 40.
+
+\begin{itemize}[nosep]
+  \item \textbf{B1 (primary):} E1 pooled AUROC for NO\_ATTEMPT versus attempt ≥ 0.65, CI lower bound > 0.55.
+  \item \textbf{B2 (primary):} E1 AUROC for NO\_ATTEMPT versus ATTEMPT\_WRONG ≥ 0.60, CI lower bound > 0.50. This separates non-attempts from ordinary mistakes.
+  \item \textbf{B3:} E2 per-question sampled NA rate rel4 − filler4 > 0 with CI excluding 0 (expected ≥ +5 points); filler4 − k0 CI includes 0.
+  \item \textbf{B4:} E1 greedy NA rate rel4 − filler4 > 0 (sign only).
+  \item \textbf{B5:} 50–85\% of legacy-LAZY rows in E1 are NO\_ATTEMPT. In the 200 original discovery responses, legacy LAZY is decomposed into NO\_ATTEMPT / ATTEMPT\_WRONG / ATTEMPT\_CORRECT (descriptive; the direction was fitted on these labels).
+  \item \textbf{B6:} B1 under Phi-4 labels ≥ 0.62.
+\end{itemize}
+
+\noindent \textbf{Verify command:} \texttt{.venv/bin/python scripts/rebuttal/analyze\_cycle41.py} writes \texttt{outputs/rebuttal\_cycle40/reports/c41\_partA.json} and \texttt{c41\_partB.json}. \textbf{Guard:} label counts complete for both judges (2,500 + 1,260 + 2,160 + 200 rows each); \texttt{pytest tests/test\_rebuttal\_cycle40.py tests/test\_rebuttal\_cycle41.py}. \textbf{Estimated cost:} about 12k judge calls on one or two shared H100s, under one GPU-hour; no subject-model generation.
+
+
+\noindent \textbf{Kill criteria:} stop and report if more than 5\% of either judge's outputs are unparseable. Also stop if the rubric must be edited after any label is seen; no edits are allowed.
 
 
 
