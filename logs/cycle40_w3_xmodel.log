@@ -1,0 +1,25 @@
+=== 2026-11-27T22:14:04-08:00 START gen --job e7d --model qwen7b --gpus 5 --mem 76 --token-budget 120000 --max-bs 48
+[e7d_qwen7b] 300 rows, 300 to do, model Qwen/Qwen2.5-7B-Instruct
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:05,  1.92s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:02,  1.50s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.38s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.31s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.39s/it]
+[e7d_qwen7b] group 1/1 dir=None alpha=0.0 ablate=None n=300
+[e7d_qwen7b] done
+=== 2026-11-27T22:16:19-08:00 END rc=0 gen --job e7d --model qwen7b --gpus 5 --mem 76 --token-budget 120000 --max-bs 48
+=== 2026-11-27T22:16:19-08:00 START gen --job e7h --model qwen7b --gpus 5 --mem 76 --token-budget 120000 --max-bs 48
+[e7h_qwen7b] 540 rows, 540 to do, model Qwen/Qwen2.5-7B-Instruct
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.22s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.16s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.11s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.09s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.12s/it]
+[e7h_qwen7b] group 1/1 dir=None alpha=0.0 ablate=None n=540
+[e7h_qwen7b] done
+=== 2026-11-27T22:18:58-08:00 END rc=0 gen --job e7h --model qwen7b --gpus 5 --mem 76 --token-budget 120000 --max-bs 48
+=== 2026-11-27T22:18:58-08:00 START gen --job e7d --model gemma9b --gpus 5 --mem 76 --token-budget 40000 --max-bs 24
+[e7d_gemma9b] 300 rows, 300 to do, model google/gemma-2-9b-it
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:05,  1.90s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.66s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.62s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:06<00:00,  1.50s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:06<00:00,  1.57s/it]
+[e7d_gemma9b] group 1/1 dir=None alpha=0.0 ablate=None n=300
+[e7d_gemma9b] done
+=== 2026-11-27T22:23:41-08:00 END rc=0 gen --job e7d --model gemma9b --gpus 5 --mem 76 --token-budget 40000 --max-bs 24
+=== 2026-11-27T22:23:41-08:00 START gen --job e7h --model gemma9b --gpus 5 --mem 76 --token-budget 40000 --max-bs 24
+[e7h_gemma9b] 540 rows, 540 to do, model google/gemma-2-9b-it
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.47s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.36s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.31s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.20s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.26s/it]
+[e7h_gemma9b] group 1/1 dir=None alpha=0.0 ablate=None n=540
+[e7h_gemma9b] done

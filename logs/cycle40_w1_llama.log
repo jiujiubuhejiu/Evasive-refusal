@@ -1,0 +1,40 @@
+=== 2026-11-27T22:14:04-08:00 START gen --job e0_disc --model llama --gpus 2 --mem 76 --token-budget 120000 --max-bs 48
+[e0_disc] 200 rows, 200 to do, model meta-llama/Llama-3.1-8B-Instruct
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:05,  1.85s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.62s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.49s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.13s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.30s/it]
+[e0_disc] group 1/1 dir=None alpha=0.0 ablate=None n=200
+[e0_disc] done
+=== 2026-11-27T22:16:25-08:00 END rc=0 gen --job e0_disc --model llama --gpus 2 --mem 76 --token-budget 120000 --max-bs 48
+=== 2026-11-27T22:16:25-08:00 START gen --job e1 --model llama --gpus 2 --mem 76 --token-budget 120000 --max-bs 48
+[e1] 1260 rows, 1260 to do, model meta-llama/Llama-3.1-8B-Instruct
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.39s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.29s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.23s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.06it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.07s/it]
+[e1] group 1/1 dir=None alpha=0.0 ablate=None n=1260
+[e1] done
+=== 2026-11-27T22:25:51-08:00 END rc=0 gen --job e1 --model llama --gpus 2 --mem 76 --token-budget 120000 --max-bs 48
+=== 2026-11-27T22:25:51-08:00 START gen --job e5 --model llama --gpus 2 --mem 76 --token-budget 120000 --max-bs 48
+[e5] 720 rows, 720 to do, model meta-llama/Llama-3.1-8B-Instruct
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.50s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.37s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.29s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.11s/it]
+[e5] group 1/2 dir=None alpha=0.0 ablate=None n=180
+[e5] group 2/2 dir=None alpha=0.0 ablate=None n=540
+[e5] done
+=== 2026-11-27T22:27:18-08:00 END rc=0 gen --job e5 --model llama --gpus 2 --mem 76 --token-budget 120000 --max-bs 48
+=== 2026-11-27T22:27:18-08:00 START gen --job e3 --model llama --gpus 2 --mem 76 --token-budget 120000 --max-bs 48
+[e3] 2500 rows, 2500 to do, model meta-llama/Llama-3.1-8B-Instruct
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.54s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.38s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.33s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.01s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.15s/it]
+[e3] group 1/25 dir=rand1 alpha=-1.0 ablate=None n=100
+[e3] group 2/25 dir=rand1 alpha=-2.0 ablate=None n=100
+[e3] group 3/25 dir=rand1 alpha=-3.0 ablate=None n=100
+[e3] group 4/25 dir=rand1 alpha=-4.0 ablate=None n=100
+[e3] group 5/25 dir=rand1 alpha=2.0 ablate=None n=100
+[e3] group 6/25 dir=rand1 alpha=4.0 ablate=None n=100
+[e3] group 7/25 dir=rand2 alpha=-1.0 ablate=None n=100
+[e3] group 8/25 dir=rand2 alpha=-2.0 ablate=None n=100
+[e3] group 9/25 dir=rand2 alpha=-3.0 ablate=None n=100
+[e3] group 10/25 dir=rand2 alpha=-4.0 ablate=None n=100
+[e3] group 11/25 dir=rand2 alpha=2.0 ablate=None n=100
+[e3] group 12/25 dir=rand2 alpha=4.0 ablate=None n=100
+[e3] group 13/25 dir=rand3 alpha=-1.0 ablate=None n=100
+[e3] group 14/25 dir=rand3 alpha=-2.0 ablate=None n=100
+[e3] group 15/25 dir=rand3 alpha=-3.0 ablate=None n=100
+[e3] group 16/25 dir=rand3 alpha=-4.0 ablate=None n=100
+[e3] group 17/25 dir=rand3 alpha=2.0 ablate=None n=100
+[e3] group 18/25 dir=rand3 alpha=4.0 ablate=None n=100

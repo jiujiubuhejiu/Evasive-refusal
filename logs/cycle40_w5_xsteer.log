@@ -1,0 +1,20 @@
+=== 2026-11-27T22:18:57-08:00 START gen --job e7s --model qwen7b --gpus 4 --mem 40 --token-budget 60000 --max-bs 32
+[e7s_qwen7b] 780 rows, 780 to do, model Qwen/Qwen2.5-7B-Instruct
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.23s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.15s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.09s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.02s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.07s/it]
+[e7s_qwen7b] group 1/13 dir=model_dir alpha=-17.109083901636502 ablate=None n=60
+[e7s_qwen7b] group 2/13 dir=model_dir alpha=-25.663625852454754 ablate=None n=60
+[e7s_qwen7b] group 3/13 dir=model_dir alpha=17.109083901636502 ablate=None n=60
+[e7s_qwen7b] group 4/13 dir=model_dir alpha=34.218167803273005 ablate=None n=60
+[e7s_qwen7b] group 5/13 dir=rand1 alpha=-17.109083901636502 ablate=None n=60
+[e7s_qwen7b] group 6/13 dir=rand1 alpha=-25.663625852454754 ablate=None n=60
+[e7s_qwen7b] group 7/13 dir=rand1 alpha=17.109083901636502 ablate=None n=60
+[e7s_qwen7b] group 8/13 dir=rand1 alpha=34.218167803273005 ablate=None n=60
+[e7s_qwen7b] group 9/13 dir=rand2 alpha=-17.109083901636502 ablate=None n=60
+[e7s_qwen7b] group 10/13 dir=rand2 alpha=-25.663625852454754 ablate=None n=60
+[e7s_qwen7b] group 11/13 dir=rand2 alpha=17.109083901636502 ablate=None n=60
+[e7s_qwen7b] group 12/13 dir=rand2 alpha=34.218167803273005 ablate=None n=60
+[e7s_qwen7b] group 13/13 dir=None alpha=0.0 ablate=None n=60
+[e7s_qwen7b] done
+=== 2026-11-27T22:25:08-08:00 END rc=0 gen --job e7s --model qwen7b --gpus 4 --mem 40 --token-budget 60000 --max-bs 32
+=== 2026-11-27T22:25:08-08:00 CHAIN DONE

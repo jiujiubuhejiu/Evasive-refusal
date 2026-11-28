@@ -1,0 +1,9 @@
+=== 2026-11-27T22:40:32-08:00 START gen --job e3 --model llama --gpus 6 --mem 70 --token-budget 100000 --max-bs 48 --only-dir v_nat --out-suffix __d
+[e3] 2500 rows, 600 to do, model meta-llama/Llama-3.1-8B-Instruct
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.50s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.34s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.28s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.02it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.11s/it]
+[e3] group 1/6 dir=v_nat alpha=-1.0 ablate=None n=100
+[e3] group 2/6 dir=v_nat alpha=-2.0 ablate=None n=100
+[e3] group 3/6 dir=v_nat alpha=-3.0 ablate=None n=100
+[e3] group 4/6 dir=v_nat alpha=-4.0 ablate=None n=100
+=== 2026-11-27T22:43:46-08:00 END rc=0 gen --job e3 --model llama --gpus 6 --mem 70 --token-budget 100000 --max-bs 48 --only-dir v_nat --out-suffix __d
+=== 2026-11-27T22:43:46-08:00 CHAIN DONE

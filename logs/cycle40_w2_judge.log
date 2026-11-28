@@ -1,0 +1,135 @@
+=== 2026-11-27T22:14:04-08:00 START judge-loop --judge qwen --gpus 3 --mem 76 --token-budget 64000 --max-bs 48
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:01<00:12,  1.78s/it]Loading checkpoint shards:  25%|██▌       | 2/8 [00:02<00:08,  1.44s/it]Loading checkpoint shards:  38%|███▊      | 3/8 [00:04<00:06,  1.35s/it]Loading checkpoint shards:  50%|█████     | 4/8 [00:05<00:05,  1.32s/it]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:06<00:03,  1.28s/it]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:07<00:02,  1.26s/it]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:09<00:01,  1.25s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:09<00:00,  1.10s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:09<00:00,  1.24s/it]
+[judge-loop qwen] e0_orig: +200
+[judge-loop qwen] e7d_qwen7b: +48
+[judge-loop qwen] e0_disc: +96
+[judge-loop qwen] e7d_qwen7b: +192
+[judge-loop qwen] e0_disc: +48
+[judge-loop qwen] e7d_qwen7b: +48
+[judge-loop qwen] e0_disc: +48
+[judge-loop qwen] e7d_qwen7b: +12
+[judge-loop qwen] e0_disc: +8
+[judge-loop qwen] e1: +192
+[judge-loop qwen] e7h_qwen7b: +288
+[judge-loop qwen] e1: +96
+[judge-loop qwen] e7h_qwen7b: +96
+[judge-loop qwen] e1: +96
+[judge-loop qwen] e7h_qwen7b: +48
+[judge-loop qwen] e7h_qwen7b: +48
+[judge-loop qwen] e1: +48
+[judge-loop qwen] e1: +192
+[judge-loop qwen] e7d_gemma9b: +48
+[judge-loop qwen] e7h_qwen7b: +60
+[judge-loop qwen] e7s_qwen7b: +92
+[judge-loop qwen] e2: +192
+[judge-loop qwen] e1: +96
+[judge-loop qwen] e7d_gemma9b: +48
+[judge-loop qwen] e7s_qwen7b: +88
+[judge-loop qwen] e2: +192
+[judge-loop qwen] e1: +96
+[judge-loop qwen] e7d_gemma9b: +48
+[judge-loop qwen] e7s_qwen7b: +92
+[judge-loop qwen] e2: +144
+[judge-loop qwen] e1: +96
+[judge-loop qwen] e7d_gemma9b: +24
+[judge-loop qwen] e7s_qwen7b: +60
+[judge-loop qwen] e2: +96
+[judge-loop qwen] e1: +48
+[judge-loop qwen] e7d_gemma9b: +23
+[judge-loop qwen] e7s_qwen7b: +60
+[judge-loop qwen] e2: +48
+[judge-loop qwen] e1: +48
+[judge-loop qwen] e7d_gemma9b: +23
+[judge-loop qwen] e7s_qwen7b: +28
+[judge-loop qwen] e2: +48
+[judge-loop qwen] e7d_gemma9b: +23
+[judge-loop qwen] e7s_qwen7b: +32
+[judge-loop qwen] e2: +48
+[judge-loop qwen] e1: +48
+[judge-loop qwen] e7d_gemma9b: +22
+[judge-loop qwen] e7s_qwen7b: +28
+[judge-loop qwen] e2: +48
+[judge-loop qwen] e1: +48
+[judge-loop qwen] e7d_gemma9b: +41
+[judge-loop qwen] e7h_gemma9b: +48
+[judge-loop qwen] e7s_qwen7b: +180
+[judge-loop qwen] e2: +288
+[judge-loop qwen] e1: +96
+[judge-loop qwen] e7h_gemma9b: +96
+[judge-loop qwen] e7s_qwen7b: +120
+[judge-loop qwen] e7s_gemma9b: +15
+[judge-loop qwen] e2: +144
+[judge-loop qwen] e7h_gemma9b: +24
+[judge-loop qwen] e2: +48
+[judge-loop qwen] e1: +48
+[judge-loop qwen] e7s_gemma9b: +14
+[judge-loop qwen] e2: +48
+[judge-loop qwen] e1: +12
+[judge-loop qwen] e7h_gemma9b: +72
+[judge-loop qwen] e7s_gemma9b: +31
+[judge-loop qwen] e2: +192
+[judge-loop qwen] e7h_gemma9b: +24
+[judge-loop qwen] e2: +48
+[judge-loop qwen] e7s_gemma9b: +15
+[judge-loop qwen] e7h_gemma9b: +48
+[judge-loop qwen] e3: +100
+[judge-loop qwen] e7s_gemma9b: +28
+[judge-loop qwen] e2: +192
+[judge-loop qwen] e7h_gemma9b: +24
+[judge-loop qwen] e3: +48
+[judge-loop qwen] e7s_gemma9b: +13
+[judge-loop qwen] e2: +48
+[judge-loop qwen] e7h_gemma9b: +24
+[judge-loop qwen] e3: +48
+[judge-loop qwen] e7s_gemma9b: +4
+[judge-loop qwen] e2: +48
+[judge-loop qwen] e3: +4
+[judge-loop qwen] e7h_gemma9b: +48
+[judge-loop qwen] e3: +100
+[judge-loop qwen] e7s_gemma9b: +75
+[judge-loop qwen] e2: +144
+[judge-loop qwen] e7h_gemma9b: +24
+[judge-loop qwen] e3: +48
+[judge-loop qwen] e2: +48
+[judge-loop qwen] e3: +52
+[judge-loop qwen] e7s_gemma9b: +14
+[judge-loop qwen] e2: +48
+[judge-loop qwen] e7d_llama3b: +32
+[judge-loop qwen] e7h_gemma9b: +24
+[judge-loop qwen] e3: +100
+[judge-loop qwen] e7s_gemma9b: +74
+[judge-loop qwen] e2: +48
+[judge-loop qwen] e7d_llama3b: +224
+[judge-loop qwen] e3: +100
+[judge-loop qwen] e7s_gemma9b: +46
+[judge-loop qwen] e7d_llama3b: +44
+[judge-loop qwen] e7h_llama3b: +128
+[judge-loop qwen] e9: +64
+[judge-loop qwen] e3: +100
+[judge-loop qwen] e7s_gemma9b: +60
+[judge-loop qwen] e7h_llama3b: +256
+[judge-loop qwen] e7s_llama3b: +24
+[judge-loop qwen] e9: +104
+[judge-loop qwen] e3: +200
+[judge-loop qwen] e7s_gemma9b: +91
+[judge-loop qwen] e7h_llama3b: +156
+[judge-loop qwen] e7s_llama3b: +156
+[judge-loop qwen] e9: +140
+[judge-loop qwen] e3: +200
+[judge-loop qwen] e7s_gemma9b: +120
+[judge-loop qwen] e7s_llama3b: +240
+[judge-loop qwen] e9: +140
+[judge-loop qwen] e3: +248
+[judge-loop qwen] e7s_gemma9b: +120
+[judge-loop qwen] e7s_llama3b: +300
+[judge-loop qwen] e9: +164
+[judge-loop qwen] e3: +252
+[judge-loop qwen] e7s_gemma9b: +60
+[judge-loop qwen] e7s_llama3b: +60
+[judge-loop qwen] e9: +104
+[judge-loop qwen] e7h_gemma9b: +84
+[judge-loop qwen] e3: +900
+[judge-loop qwen] e9: +4
+=== 2026-11-27T22:46:13-08:00 END rc=0 judge-loop --judge qwen --gpus 3 --mem 76 --token-budget 64000 --max-bs 48
+=== 2026-11-27T22:46:13-08:00 CHAIN DONE

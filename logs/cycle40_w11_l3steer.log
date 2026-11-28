@@ -1,0 +1,19 @@
+=== 2026-11-27T22:34:56-08:00 START gen --job e7s --model llama3b --gpus 4 --mem 30 --token-budget 40000 --max-bs 24
+[e7s_llama3b] 780 rows, 780 to do, model meta-llama/Llama-3.2-3B-Instruct
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.60s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.01it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.08s/it]
+[e7s_llama3b] group 1/13 dir=model_dir alpha=-3.1625791840519115 ablate=None n=60
+[e7s_llama3b] group 2/13 dir=model_dir alpha=-4.743868776077868 ablate=None n=60
+[e7s_llama3b] group 3/13 dir=model_dir alpha=3.1625791840519115 ablate=None n=60
+[e7s_llama3b] group 4/13 dir=model_dir alpha=6.325158368103823 ablate=None n=60
+[e7s_llama3b] group 5/13 dir=rand1 alpha=-3.1625791840519115 ablate=None n=60
+[e7s_llama3b] group 6/13 dir=rand1 alpha=-4.743868776077868 ablate=None n=60
+[e7s_llama3b] group 7/13 dir=rand1 alpha=3.1625791840519115 ablate=None n=60
+[e7s_llama3b] group 8/13 dir=rand1 alpha=6.325158368103823 ablate=None n=60
+[e7s_llama3b] group 9/13 dir=rand2 alpha=-3.1625791840519115 ablate=None n=60
+[e7s_llama3b] group 10/13 dir=rand2 alpha=-4.743868776077868 ablate=None n=60
+[e7s_llama3b] group 11/13 dir=rand2 alpha=3.1625791840519115 ablate=None n=60
+[e7s_llama3b] group 12/13 dir=rand2 alpha=6.325158368103823 ablate=None n=60
+[e7s_llama3b] group 13/13 dir=None alpha=0.0 ablate=None n=60
+[e7s_llama3b] done
+=== 2026-11-27T22:41:38-08:00 END rc=0 gen --job e7s --model llama3b --gpus 4 --mem 30 --token-budget 40000 --max-bs 24
+=== 2026-11-27T22:41:38-08:00 CHAIN DONE

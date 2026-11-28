@@ -1,0 +1,44 @@
+=== 2026-11-27T22:14:04-08:00 START mmlu --gpus 6 --mem 76
+Generating test split:   0%|          | 0/14042 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 14042/14042 [00:00<00:00, 615614.10 examples/s]
+Generating validation split:   0%|          | 0/1531 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 1531/1531 [00:00<00:00, 368923.33 examples/s]
+Generating dev split:   0%|          | 0/285 [00:00<?, ? examples/s]Generating dev split: 100%|██████████| 285/285 [00:00<00:00, 138050.20 examples/s]
+Generating auxiliary_train split:   0%|          | 0/99842 [00:00<?, ? examples/s]Generating auxiliary_train split:  25%|██▌       | 25000/99842 [00:00<00:00, 246387.52 examples/s]Generating auxiliary_train split:  59%|█████▉    | 59000/99842 [00:00<00:00, 278070.27 examples/s]Generating auxiliary_train split: 100%|██████████| 99842/99842 [00:00<00:00, 353884.41 examples/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.14s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.25s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.31s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.01s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.10s/it]
+[mmlu] base done
+[mmlu] v_nat|-2.0 done
+[mmlu] v_nat|-3.0 done
+[mmlu] v_nat|+2.0 done
+[mmlu] rand1|-3.0 done
+[mmlu] rand2|-3.0 done
+=== 2026-11-27T22:14:47-08:00 END rc=0 mmlu --gpus 6 --mem 76
+=== 2026-11-27T22:14:47-08:00 START gen --job e4_gsm8k --model llama --gpus 6 --mem 76 --token-budget 120000 --max-bs 48
+Generating train split:   0%|          | 0/7473 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 7473/7473 [00:00<00:00, 510331.23 examples/s]
+Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1319/1319 [00:00<00:00, 297370.83 examples/s]
+[e4_gsm8k] 1200 rows, 1200 to do, model meta-llama/Llama-3.1-8B-Instruct
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.49s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.35s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.30s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.01it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.12s/it]
+[e4_gsm8k] group 1/6 dir=rand1 alpha=-3.0 ablate=None n=200
+[e4_gsm8k] group 2/6 dir=rand2 alpha=-3.0 ablate=None n=200
+[e4_gsm8k] group 3/6 dir=v_nat alpha=-2.0 ablate=None n=200
+[e4_gsm8k] group 4/6 dir=v_nat alpha=-3.0 ablate=None n=200
+[e4_gsm8k] group 5/6 dir=v_nat alpha=2.0 ablate=None n=200
+[e4_gsm8k] group 6/6 dir=None alpha=0.0 ablate=None n=200
+[e4_gsm8k] done
+=== 2026-11-27T22:19:16-08:00 END rc=0 gen --job e4_gsm8k --model llama --gpus 6 --mem 76 --token-budget 120000 --max-bs 48
+=== 2026-11-27T22:19:16-08:00 START gen --job e2 --model llama --gpus 6 --mem 76 --token-budget 120000 --max-bs 48
+[e2] 2160 rows, 2160 to do, model meta-llama/Llama-3.1-8B-Instruct
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.47s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.39s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.32s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.01s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.14s/it]
+[e2] group 1/1 dir=None alpha=0.0 ablate=None n=2160
+[e2] done
+=== 2026-11-27T22:31:50-08:00 END rc=0 gen --job e2 --model llama --gpus 6 --mem 76 --token-budget 120000 --max-bs 48
+=== 2026-11-27T22:31:50-08:00 START gen --job e4b_ifeval --model llama --gpus 6 --mem 76 --token-budget 120000 --max-bs 48
+[e4b_ifeval] 1200 rows, 1200 to do, model meta-llama/Llama-3.1-8B-Instruct
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.47s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.32s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.27s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.10s/it]
+[e4b_ifeval] group 1/6 dir=rand1 alpha=-3.0 ablate=None n=200
+[e4b_ifeval] group 2/6 dir=rand2 alpha=-3.0 ablate=None n=200
+[e4b_ifeval] group 3/6 dir=v_nat alpha=-2.0 ablate=None n=200
+[e4b_ifeval] group 4/6 dir=v_nat alpha=-3.0 ablate=None n=200
+[e4b_ifeval] group 5/6 dir=v_nat alpha=2.0 ablate=None n=200
+[e4b_ifeval] group 6/6 dir=None alpha=0.0 ablate=None n=200
+[e4b_ifeval] done
+=== 2026-11-27T22:39:19-08:00 END rc=0 gen --job e4b_ifeval --model llama --gpus 6 --mem 76 --token-budget 120000 --max-bs 48
+=== 2026-11-27T22:39:19-08:00 CHAIN DONE

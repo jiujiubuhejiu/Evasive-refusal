@@ -1,0 +1,19 @@
+=== 2026-11-27T22:24:35-08:00 START gen --job e7s --model gemma9b --gpus 5 --mem 40 --token-budget 24000 --max-bs 16
+[e7s_gemma9b] 780 rows, 780 to do, model google/gemma-2-9b-it
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.57s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.46s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.40s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.27s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.34s/it]
+[e7s_gemma9b] group 1/13 dir=model_dir alpha=-115.78175763585165 ablate=None n=60
+[e7s_gemma9b] group 2/13 dir=model_dir alpha=-77.1878384239011 ablate=None n=60
+[e7s_gemma9b] group 3/13 dir=model_dir alpha=154.3756768478022 ablate=None n=60
+[e7s_gemma9b] group 4/13 dir=model_dir alpha=77.1878384239011 ablate=None n=60
+[e7s_gemma9b] group 5/13 dir=rand1 alpha=-115.78175763585165 ablate=None n=60
+[e7s_gemma9b] group 6/13 dir=rand1 alpha=-77.1878384239011 ablate=None n=60
+[e7s_gemma9b] group 7/13 dir=rand1 alpha=154.3756768478022 ablate=None n=60
+[e7s_gemma9b] group 8/13 dir=rand1 alpha=77.1878384239011 ablate=None n=60
+[e7s_gemma9b] group 9/13 dir=rand2 alpha=-115.78175763585165 ablate=None n=60
+[e7s_gemma9b] group 10/13 dir=rand2 alpha=-77.1878384239011 ablate=None n=60
+[e7s_gemma9b] group 11/13 dir=rand2 alpha=154.3756768478022 ablate=None n=60
+[e7s_gemma9b] group 12/13 dir=rand2 alpha=77.1878384239011 ablate=None n=60
+[e7s_gemma9b] group 13/13 dir=None alpha=0.0 ablate=None n=60
+[e7s_gemma9b] done
+=== 2026-11-27T22:41:42-08:00 END rc=0 gen --job e7s --model gemma9b --gpus 5 --mem 40 --token-budget 24000 --max-bs 16
+=== 2026-11-27T22:41:42-08:00 CHAIN DONE
