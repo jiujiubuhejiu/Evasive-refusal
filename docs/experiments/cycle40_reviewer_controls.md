@@ -413,3 +413,7 @@ An **unwarranted non-attempt** is a response that commits to no final answer wit
 |---|---|---|---|---|
 | Two writers on the Phi-4 E1 label file | early E1 judge (GPU 4) still running when the queued judges started | the early judge took longer than expected on 1,024-token inputs beside a foreign job | early worker stopped by exact PID mid-batch; file checked | 1,260 unique keys, 0 duplicates, 0 corrupted lines |
 | Plan typo | plan said 13.8-point judge gap | gap computed on the analysis rows is 14.2 | recorded in RSD EXECUTE | P7 threshold unaffected |
+
+## 11. Release snapshot of generations and labels (2026-11-28)
+
+The rebuttal promises that all generations and judge labels will be released. `scripts/rebuttal/export_release.py` writes them to `outputs/rebuttal_cycle40/release/`, which is committed. It contains 51 gzip JSONL files with 58,180 rows (5.7 MB). Every Cycle 40 to 42 generation file is included, along with the legacy binary labels and the three-way labels from both judges, each with the raw judge output. Gold answers (`answer`, `aliases`) are stripped, and rows join to MuSiQue or GSM8K on `qid`. A rerun gives byte-identical files (fixed gzip mtime). A check found 0 of 58,180 rows still carrying a gold field. Not in git: the working files with gold answers, the 1.2 GB of residuals, the audit packet, and the confidential rebuttal folder, which holds the reviews, the replies and the submission PDF.
