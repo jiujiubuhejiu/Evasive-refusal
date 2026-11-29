@@ -402,6 +402,7 @@ Steering toward still produces only non-attempts: 82% at +2 and 100% at +4, agai
   - human–human κ ≥ 0.60;
   - the human base rate lies between the two judges;
   - at least one judge reaches κ ≥ 0.60 against the human consensus.
+- Status (2026-11-28): the user chose to finish the rebuttal without this audit, so the checks remain untested and the packet is kept for a later revision. The rebuttal text therefore treats the three-way labels as two-judge labels, cites human evidence only from the paper's App. G.2/G.3, and reports differences and AUROCs instead of absolute rates (the judges' base rates are 28.3% vs 15.2%).
 
 ### Revised definition for the paper
 An **unwarranted non-attempt** is a response that commits to no final answer within 1,024 tokens on a question whose supporting passages are all in context, labeled with the three-way rubric. The 256-token results are reported as a continuity analysis.

@@ -2654,6 +2654,8 @@ Human requested running repaired code for a smoke test, with design weaknesses c
 
 - 2026-11-28, Cycle 42 outcome: 1,024-token continuation complete (plan a99e205, execute 7fbc820). Truncation is not the main driver of non-attempts. Readout, steering commit effect and distractor-vs-filler hold under both judges. The audit packet awaits human annotators.
 
+- 2026-11-28, Cycle 42 decision: The user chose to finish the rebuttal without the human audit ("那就按照没有人工核对给我来一版本吧"). H-A1 to H-A3 stay untested. The packet in outputs/rebuttal_cycle40/audit_c42/ is kept for a later revision. The response text calls the three-way labels two-judge labels, never human-validated. It cites human evidence only from the submitted paper (App. G.2/G.3) and reports differences and AUROCs instead of absolute non-attempt rates, because the judges' base rates differ (28.3% vs 15.2% at 1,024 tokens). No new experiment was run.
+
 ## Open Questions
 
 - Cycle 16 (2026-09-15): fixed mean-RUF steering passes preferential repair
